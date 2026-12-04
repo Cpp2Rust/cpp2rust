@@ -1,110 +1,110 @@
-error[E0277]: the trait bound `libcc2rs::LvalueRef<i32>: From<libcc2rs::LvalueRef<libcc2rs::Const<i32>>>` is not satisfied
+error[E0277]: the trait bound `LvalueRef<i32>: From<LvalueRef<libcc2rs::Const<i32>>>` is not satisfied
  --> tests/ui/reference_binding.rs:7:7
   |
 7 |     r.into()
-  |       ^^^^ the trait `From<libcc2rs::LvalueRef<libcc2rs::Const<i32>>>` is not implemented for `libcc2rs::LvalueRef<i32>`
+  |       ^^^^ the trait `From<LvalueRef<libcc2rs::Const<i32>>>` is not implemented for `LvalueRef<i32>`
   |
   = help: the following other types implement trait `From<T>`:
-            `libcc2rs::LvalueRef<Volatile<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<T>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<Volatile<T>>>`
-            `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<libcc2rs::Const<T>>>`
-  = note: required for `libcc2rs::LvalueRef<libcc2rs::Const<i32>>` to implement `Into<libcc2rs::LvalueRef<i32>>`
+            `LvalueRef<Volatile<T>>` implements `From<LvalueRef<T>>`
+            `LvalueRef<libcc2rs::Const<T>>` implements `From<LvalueRef<T>>`
+            `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+            `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+            `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<T>>`
+            `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<Volatile<T>>>`
+            `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<libcc2rs::Const<T>>>`
+  = note: required for `LvalueRef<libcc2rs::Const<i32>>` to implement `Into<LvalueRef<i32>>`
 
-error[E0277]: the trait bound `libcc2rs::LvalueRef<i32>: From<libcc2rs::LvalueRef<Volatile<i32>>>` is not satisfied
+error[E0277]: the trait bound `LvalueRef<i32>: From<LvalueRef<Volatile<i32>>>` is not satisfied
   --> tests/ui/reference_binding.rs:11:7
    |
 11 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::LvalueRef<Volatile<i32>>>` is not implemented for `libcc2rs::LvalueRef<i32>`
+   |       ^^^^ the trait `From<LvalueRef<Volatile<i32>>>` is not implemented for `LvalueRef<i32>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::LvalueRef<Volatile<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<Volatile<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::LvalueRef<Volatile<i32>>` to implement `Into<libcc2rs::LvalueRef<i32>>`
+             `LvalueRef<Volatile<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<Volatile<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `LvalueRef<Volatile<i32>>` to implement `Into<LvalueRef<i32>>`
 
-error[E0277]: the trait bound `libcc2rs::LvalueRef<libcc2rs::Const<i32>>: From<libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>>` is not satisfied
+error[E0277]: the trait bound `LvalueRef<libcc2rs::Const<i32>>: From<LvalueRef<libcc2rs::Const<Volatile<i32>>>>` is not satisfied
   --> tests/ui/reference_binding.rs:15:7
    |
 15 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>>` is not implemented for `libcc2rs::LvalueRef<libcc2rs::Const<i32>>`
+   |       ^^^^ the trait `From<LvalueRef<libcc2rs::Const<Volatile<i32>>>>` is not implemented for `LvalueRef<libcc2rs::Const<i32>>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::LvalueRef<Volatile<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<Volatile<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>` to implement `Into<libcc2rs::LvalueRef<libcc2rs::Const<i32>>>`
+             `LvalueRef<Volatile<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<Volatile<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `LvalueRef<libcc2rs::Const<Volatile<i32>>>` to implement `Into<LvalueRef<libcc2rs::Const<i32>>>`
 
-error[E0277]: the trait bound `libcc2rs::RvalueRef<i32>: From<libcc2rs::RvalueRef<libcc2rs::Const<i32>>>` is not satisfied
+error[E0277]: the trait bound `RvalueRef<i32>: From<RvalueRef<libcc2rs::Const<i32>>>` is not satisfied
   --> tests/ui/reference_binding.rs:19:7
    |
 19 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::RvalueRef<libcc2rs::Const<i32>>>` is not implemented for `libcc2rs::RvalueRef<i32>`
+   |       ^^^^ the trait `From<RvalueRef<libcc2rs::Const<i32>>>` is not implemented for `RvalueRef<i32>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::RvalueRef<Volatile<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<Volatile<T>>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::RvalueRef<libcc2rs::Const<i32>>` to implement `Into<libcc2rs::RvalueRef<i32>>`
+             `RvalueRef<Volatile<T>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<Volatile<T>>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `RvalueRef<libcc2rs::Const<i32>>` to implement `Into<RvalueRef<i32>>`
 
-error[E0277]: the trait bound `libcc2rs::RvalueRef<i32>: From<libcc2rs::LvalueRef<i32>>` is not satisfied
+error[E0277]: the trait bound `RvalueRef<i32>: From<LvalueRef<i32>>` is not satisfied
   --> tests/ui/reference_binding.rs:23:7
    |
 23 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::LvalueRef<i32>>` is not implemented for `libcc2rs::RvalueRef<i32>`
+   |       ^^^^ the trait `From<LvalueRef<i32>>` is not implemented for `RvalueRef<i32>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::RvalueRef<Volatile<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<Volatile<T>>>`
-             `libcc2rs::RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::LvalueRef<i32>` to implement `Into<libcc2rs::RvalueRef<i32>>`
+             `RvalueRef<Volatile<T>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<T>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<Volatile<T>>>`
+             `RvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `LvalueRef<i32>` to implement `Into<RvalueRef<i32>>`
 
-error[E0277]: the trait bound `libcc2rs::LvalueRef<i32>: From<libcc2rs::RvalueRef<i32>>` is not satisfied
+error[E0277]: the trait bound `LvalueRef<i32>: From<RvalueRef<i32>>` is not satisfied
   --> tests/ui/reference_binding.rs:27:7
    |
 27 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::RvalueRef<i32>>` is not implemented for `libcc2rs::LvalueRef<i32>`
+   |       ^^^^ the trait `From<RvalueRef<i32>>` is not implemented for `LvalueRef<i32>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::LvalueRef<Volatile<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<Volatile<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::RvalueRef<i32>` to implement `Into<libcc2rs::LvalueRef<i32>>`
+             `LvalueRef<Volatile<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<Volatile<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `RvalueRef<i32>` to implement `Into<LvalueRef<i32>>`
 
-error[E0277]: the trait bound `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>: From<libcc2rs::RvalueRef<i32>>` is not satisfied
+error[E0277]: the trait bound `LvalueRef<libcc2rs::Const<Volatile<i32>>>: From<RvalueRef<i32>>` is not satisfied
   --> tests/ui/reference_binding.rs:33:7
    |
 33 |     r.into()
-   |       ^^^^ the trait `From<libcc2rs::RvalueRef<i32>>` is not implemented for `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>`
+   |       ^^^^ the trait `From<RvalueRef<i32>>` is not implemented for `LvalueRef<libcc2rs::Const<Volatile<i32>>>`
    |
    = help: the following other types implement trait `From<T>`:
-             `libcc2rs::LvalueRef<Volatile<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<T>>` implements `From<libcc2rs::RvalueRef<libcc2rs::Const<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<T>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<Volatile<T>>>`
-             `libcc2rs::LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<libcc2rs::LvalueRef<libcc2rs::Const<T>>>`
-   = note: required for `libcc2rs::RvalueRef<i32>` to implement `Into<libcc2rs::LvalueRef<libcc2rs::Const<Volatile<i32>>>>`
+             `LvalueRef<Volatile<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<T>>` implements `From<RvalueRef<libcc2rs::Const<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<T>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<Volatile<T>>>`
+             `LvalueRef<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRef<libcc2rs::Const<T>>>`
+   = note: required for `RvalueRef<i32>` to implement `Into<LvalueRef<libcc2rs::Const<Volatile<i32>>>>`
 
 error[E0277]: the trait bound `LvalueRefUnsafe<i32>: From<LvalueRefUnsafe<libcc2rs::Const<i32>>>` is not satisfied
   --> tests/ui/reference_binding.rs:37:7

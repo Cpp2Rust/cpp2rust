@@ -11,61 +11,39 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[conversions(copy = constructor_2, move = constructor_3)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub unsafe fn constructor_1(this: *mut Self, mut k: i32) {
+    pub unsafe fn construct(this: *mut Self, mut k: i32) {
         (&raw mut (*this).k).write(k);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Key>>) {
+}
+impl CopyConstructibleUnsafe for Key {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Key>>) {
         let o = (o.as_ptr() as *const Key);
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Key>) {
+}
+impl MoveConstructibleUnsafe for Key {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Key>) {
         let o = (o.as_ptr() as *mut Key);
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-    pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
+}
+impl LessThanComparableUnsafe for Key {
+    unsafe fn less(this: *const Self, o: *const Key) -> bool {
         return (((*this).k) < ((*o).k));
     }
 }
-impl std::cmp::Ord for Key {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if Key::operator_lt((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if Key::operator_lt((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for Key {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Key {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            !(Key::operator_lt((self as *const Self), (other as *const Self)))
-                && !(Key::operator_lt((other as *const Self), (self as *const Self)))
-        }
-    }
-}
-impl std::cmp::Eq for Key {}
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::constructor_1(__return, k);
+    Key::construct(__return, k);
     return;
 }
 pub fn main() {
@@ -77,9 +55,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
-    object_unsafe!(a, Key::constructor_1(1));
-    object_unsafe!(b, Key::constructor_1(2));
-    object_unsafe!(c, Key::constructor_1(3));
+    object_unsafe!(a, Key(1));
+    object_unsafe!(b, Key(2));
+    object_unsafe!(c, Key(3));
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))
@@ -98,7 +76,7 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
     {
-        let mut __tmp_1: Key = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_1: Key = <Key>::zero_init();
         (*match (({
             (unsafe { make_key_3(&raw mut __tmp_1, 4) });
             &mut __tmp_1
@@ -108,7 +86,7 @@ unsafe fn main_0() -> i32 {
         }) = 40
     };
     {
-        let mut __tmp_3: Key = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_3: Key = <Key>::zero_init();
         (*match (({
             (unsafe { make_key_3(&raw mut __tmp_3, 4) });
             &mut __tmp_3
@@ -138,9 +116,9 @@ unsafe fn main_0() -> i32 {
         != 0;
     let mut first: *const Key = (&(*m.begin().iter_deref()).0 as *const Key);
     {
-        let mut __tmp_5: Key = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_5: Key = <Key>::zero_init();
         (*match (({
-            Key::constructor_1(&raw mut __tmp_5, 0);
+            Key::construct(&raw mut __tmp_5, 0);
             &mut __tmp_5
         } as *mut Key),)
         {

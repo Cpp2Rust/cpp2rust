@@ -7,7 +7,6 @@ use std::marker::PhantomData;
 use crate::capture::{
     Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
 };
-use crate::cmp::{WeaklyEqualityComparableWith, WeaklyEqualityComparableWithUnsafe};
 use crate::constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable,
@@ -125,15 +124,27 @@ macro_rules! reference {
             }
         }
 
-        impl<T: PartialEq + ByteRepr> PartialEq for $name<T> {
-            fn eq(&self, other: &Self) -> bool {
-                self.0.with(|a| other.0.with(|b| a == b))
+        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        where
+            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+        {
+            fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::WeaklyEqualityComparableWith>::equal(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
             }
         }
 
-        impl<T: PartialOrd + ByteRepr> PartialOrd for $name<T> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                self.0.with(|a| other.0.with(|b| a.partial_cmp(b)))
+        impl<T: Cv + 'static> crate::LessThanComparable for $name<T>
+        where
+            T::Object: crate::LessThanComparable + ByteRepr,
+        {
+            fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::LessThanComparable>::less(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
             }
         }
     };
@@ -141,27 +152,6 @@ macro_rules! reference {
 
 reference!(LvalueRef);
 reference!(RvalueRef);
-
-// Comparison of references compares the objects they refer to.
-macro_rules! reference_equality {
-    ($name:ident) => {
-        impl<T: Cv + 'static> WeaklyEqualityComparableWith for $name<T>
-        where
-            T::Object: ByteRepr + WeaklyEqualityComparableWith,
-        {
-            fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-                T::Object::equal(this.with(|r| r.0.clone()), rhs.with(|r| r.0.clone()))
-            }
-
-            fn not_equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-                T::Object::not_equal(this.with(|r| r.0.clone()), rhs.with(|r| r.0.clone()))
-            }
-        }
-    };
-}
-
-reference_equality!(LvalueRef);
-reference_equality!(RvalueRef);
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
@@ -283,27 +273,33 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: PartialEq> PartialEq for $name<T> {
-            fn eq(&self, other: &Self) -> bool {
-                unsafe { *self.as_ptr().cast::<T>() == *other.as_ptr().cast::<T>() }
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<T>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
 
-        impl<T: PartialOrd> PartialOrd for $name<T> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                unsafe { (*self.as_ptr().cast::<T>()).partial_cmp(&*other.as_ptr().cast::<T>()) }
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
 
-        impl<T: PartialEq> PartialEq for $name<Const<T>> {
-            fn eq(&self, other: &Self) -> bool {
-                unsafe { *self.as_ptr().cast::<T>() == *other.as_ptr().cast::<T>() }
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe for $name<T> {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
 
-        impl<T: PartialOrd> PartialOrd for $name<Const<T>> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                unsafe { (*self.as_ptr().cast::<T>()).partial_cmp(&*other.as_ptr().cast::<T>()) }
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
     };
@@ -311,25 +307,6 @@ macro_rules! reference_unsafe {
 
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
-
-macro_rules! reference_equality_unsafe {
-    ($name:ident) => {
-        impl<T: WeaklyEqualityComparableWithUnsafe> WeaklyEqualityComparableWithUnsafe
-            for $name<T>
-        {
-            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { T::equal((*this).as_ptr(), (*rhs).as_ptr()) }
-            }
-
-            unsafe fn not_equal(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { T::not_equal((*this).as_ptr(), (*rhs).as_ptr()) }
-            }
-        }
-    };
-}
-
-reference_equality_unsafe!(LvalueRefUnsafe);
-reference_equality_unsafe!(RvalueRefUnsafe);
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {

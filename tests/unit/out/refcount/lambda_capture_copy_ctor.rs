@@ -6,8 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
-#[conversions(copy = constructor_2, move = constructor_3, default = constructor_1)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -15,17 +14,21 @@ pub struct Counted {
     #[offset(4)]
     pub moves: i32,
 }
-impl Counted {
-    pub fn constructor_1(this: Ptr<Self>) {
+impl DefaultConstructible for Counted {
+    fn default_constructor(this: Ptr<Self>) {
         field!(this, copies).write(0);
         field!(this, moves).write(0);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+}
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
+}
+impl MoveConstructible for Counted {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, copies).write(o.with(|__s| __s.copies));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -35,8 +38,8 @@ impl Default for Counted {
     fn default() -> Self {
         {
             {
-                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Counted::constructor_1(__v.as_pointer());
+                let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -45,16 +48,19 @@ impl Default for Counted {
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Conversions)]
-#[conversions(copy = constructor_2, move = constructor_3, default = constructor_1)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(1)]
 pub struct Dropped {}
-impl Dropped {
-    pub fn constructor_1(this: Ptr<Self>) {}
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
+impl DefaultConstructible for Dropped {
+    fn default_constructor(this: Ptr<Self>) {}
+}
+impl CopyConstructible for Dropped {
+    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = _a0.as_pointer();
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Dropped>) {
+}
+impl MoveConstructible for Dropped {
+    fn move_constructor(this: Ptr<Self>, _a0: RvalueRef<Dropped>) {
         let _a0 = _a0.as_pointer();
     }
 }
@@ -68,12 +74,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(c, Counted::constructor_1());
+    object!(c, Counted);
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
-                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Counted::constructor_2(__v.as_pointer(), LvalueRef::bind(c.as_pointer()));
+                let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                CopyConstructible::copy_constructor(
+                    __v.as_pointer(),
+                    LvalueRef::bind(c.as_pointer()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -88,15 +97,14 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
         {
             ({
                 lambda!(
                     {
                         let c: Value<Counted> = Rc::new(RefCell::new({
-                            let __v: Value<Counted> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Counted::constructor_2(
+                            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                            CopyConstructible::copy_constructor(
                                 __v.as_pointer(),
                                 LvalueRef::bind(c.as_pointer()),
                             );
@@ -104,7 +112,10 @@ fn main_0() -> i32 {
                         }));
                     },
                     |__return: Ptr<Counted>| {
-                        Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
+                        CopyConstructible::copy_constructor(
+                            __return.clone(),
+                            LvalueRef::bind(c.as_pointer()),
+                        );
                         return;
                     }
                 )
@@ -117,8 +128,8 @@ fn main_0() -> i32 {
     assert!((returned == 2));
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Counted::constructor_1(__v.as_pointer());
+            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+            DefaultConstructible::default_constructor(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));
@@ -126,9 +137,8 @@ fn main_0() -> i32 {
         {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
                 std::array::from_fn::<_, 2, _>(|__i: usize| {
-                    let __v: Value<Counted> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Counted::constructor_2(
+                    let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                    CopyConstructible::copy_constructor(
                         __v.as_pointer(),
                         LvalueRef::bind(arr.decay().offset(__i)),
                     );
@@ -151,9 +161,8 @@ fn main_0() -> i32 {
         let m: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
-                    let __v: Value<Dropped> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Dropped::constructor_1(__v.as_pointer());
+                    let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -170,9 +179,8 @@ fn main_0() -> i32 {
         let k: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
-                    let __v: Value<Dropped> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Dropped::constructor_1(__v.as_pointer());
+                    let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -189,9 +197,8 @@ fn main_0() -> i32 {
         let inner: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
-                    let __v: Value<Dropped> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Dropped::constructor_1(__v.as_pointer());
+                    let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },

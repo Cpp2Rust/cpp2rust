@@ -84,24 +84,12 @@ pub fn test_2() {
         Rc::new(RefCell::new(Ptr::alloc(81).to_owned_opt())),
     )));
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
-    let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new({
-        object!(__first, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
-        ));
-        object!(__second, Option<Value<i32>>, |__this| {
-            ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<Option<Value<i32>>>::bind(
-                    (*source.borrow()).1.as_pointer(),
-                ),),
-            )
-        });
-        (
-            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-        )
-    }));
+    let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new(
+            (((*source.borrow()).0.as_pointer().read()) as i64),
+        )),
+        Rc::new(RefCell::new(cpp_move!((*source.borrow()).1.as_pointer()))),
+    )));
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
     assert!(((({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) == 81));
@@ -118,24 +106,10 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     {
-        object!(__first, i64, |__this| ConvertibleTo::convert(
-            RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),
-            __this
-        ));
-        object!(__second, Option<Value<i32>>, |__this| {
-            ConvertibleTo::convert(
-                RvalueRef::<Option<Value<i32>>>::bind((*source.borrow()).1.as_pointer()),
-                __this,
-            )
-        });
-        MoveAssignable::move_assign(
-            (*target.borrow()).0.as_pointer(),
-            RvalueRef::<i64>::bind(__first.as_pointer()),
-        );
-        MoveAssignable::move_assign(
-            (*target.borrow()).1.as_pointer(),
-            RvalueRef::<Option<Value<i32>>>::bind(__second.as_pointer()),
-        );
+        let __first = (((*source.borrow()).0.as_pointer().read()) as i64);
+        let __second = cpp_move!((*source.borrow()).1.as_pointer());
+        *(*target.borrow()).0.borrow_mut() = __first;
+        *(*target.borrow()).1.borrow_mut() = __second;
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
@@ -175,16 +149,17 @@ pub fn test_4() {
             )))
         })
     );
-    assert!((*a.borrow()) < (*b.borrow()));
-    assert!(({ !((*b.borrow()) < (*a.borrow())) }));
-    assert!((*b.borrow()) < (*c.borrow()));
-    assert!((*a.borrow()) <= (*a.borrow()));
-    assert!(({ !((*c.borrow()) <= (*b.borrow())) }));
-    assert!((*c.borrow()) > (*b.borrow()));
-    assert!(({ !((*a.borrow()) > (*a.borrow())) }));
-    assert!((*c.borrow()) >= (*a.borrow()));
-    assert!(({ !((*a.borrow()) >= (*b.borrow())) }));
-    let mut ordered: bool = ((*a.borrow()) < (*b.borrow())) && ((*b.borrow()) < (*c.borrow()));
+    assert!(LessThanComparable::less(a.as_pointer(), b.as_pointer()));
+    assert!(!(LessThanComparable::less(b.as_pointer(), a.as_pointer())));
+    assert!(LessThanComparable::less(b.as_pointer(), c.as_pointer()));
+    assert!(!LessThanComparable::less(a.as_pointer(), a.as_pointer()));
+    assert!(!(!LessThanComparable::less(b.as_pointer(), c.as_pointer())));
+    assert!(LessThanComparable::less(b.as_pointer(), c.as_pointer()));
+    assert!(!(LessThanComparable::less(a.as_pointer(), a.as_pointer())));
+    assert!(!LessThanComparable::less(c.as_pointer(), a.as_pointer()));
+    assert!(!(!LessThanComparable::less(a.as_pointer(), b.as_pointer())));
+    let mut ordered: bool = (LessThanComparable::less(a.as_pointer(), b.as_pointer()))
+        && (LessThanComparable::less(b.as_pointer(), c.as_pointer()));
     assert!(ordered);
 }
 pub fn test_5() {
@@ -254,7 +229,17 @@ pub fn test_7() {
         Rc::new(RefCell::new(LvalueRef::bind(y.as_pointer()))),
         Rc::new(RefCell::new(0)),
     )));
-    assert!(({ (*to_x.borrow()) == (*to_y.borrow()) }));
+    assert!(
+        ({
+            WeaklyEqualityComparableWith::equal(
+                (*to_x.borrow()).0.as_pointer(),
+                (*to_y.borrow()).0.as_pointer(),
+            ) && WeaklyEqualityComparableWith::equal(
+                (*to_x.borrow()).1.as_pointer(),
+                (*to_y.borrow()).1.as_pointer(),
+            )
+        })
+    );
     (*y.borrow_mut()) = 5;
     assert!(
         !(WeaklyEqualityComparableWith::equal(

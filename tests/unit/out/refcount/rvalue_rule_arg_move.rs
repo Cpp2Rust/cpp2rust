@@ -17,30 +17,33 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
+    CppFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy = constructor_2, move = constructor_3)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
 impl Elem {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
+}
+impl CopyConstructible for Elem {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
+}
+impl MoveConstructible for Elem {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -58,13 +61,13 @@ fn main_0() -> i32 {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    object!(a, Elem::constructor_1(1));
-    object!(b, Elem::constructor_1(2));
+    object!(a, Elem(1));
+    object!(b, Elem(2));
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         let __a2 = {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_3(__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
+            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+            MoveConstructible::move_constructor(__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         (*v.borrow_mut()).insert(__tmp_0.index(), __a2);

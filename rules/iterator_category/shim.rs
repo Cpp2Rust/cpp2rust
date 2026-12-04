@@ -1,15 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::cmp::Ordering;
+use std::cell::RefCell;
 use std::convert::Infallible;
 use std::marker::PhantomData;
 
 use std::rc::Rc;
 
 use crate::{
-    ByteRepr, EqualityComparable, EqualityComparableUnsafe, MapNode, PostfixDec, PostfixInc,
-    PrefixDec, PrefixInc, Ptr, UnsafeMapNode, Value,
+    ByteRepr, EqualityComparable, EqualityComparableUnsafe, MapNode, PartiallyOrderedWith,
+    PartiallyOrderedWithUnsafe, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, TotallyOrdered,
+    TotallyOrderedUnsafe, UnsafeMapNode, Value,
 };
 
 pub trait CppIterator<T>: Clone {
@@ -25,7 +26,7 @@ pub trait CppBidirectionalIterator<T>: CppInputIterator<T> {
     fn iter_post_dec(&mut self) -> Self;
 }
 
-pub trait CppRandomAccessIterator<T>: CppBidirectionalIterator<T> + PartialOrd {
+pub trait CppRandomAccessIterator<T>: CppBidirectionalIterator<T> + TotallyOrdered {
     fn iter_add(&self, n: isize) -> Self;
     fn iter_add_assign(&mut self, n: isize) -> Self;
     fn iter_distance(&self, from: &Self) -> isize;
@@ -45,7 +46,9 @@ pub trait UnsafeCppBidirectionalIterator<T>: UnsafeCppInputIterator<T> {
     fn iter_post_dec(&mut self) -> Self;
 }
 
-pub trait UnsafeCppRandomAccessIterator<T>: UnsafeCppBidirectionalIterator<T> + PartialOrd {
+pub trait UnsafeCppRandomAccessIterator<T>:
+    UnsafeCppBidirectionalIterator<T> + TotallyOrderedUnsafe
+{
     fn iter_add(&self, n: isize) -> Self;
     fn iter_add_assign(&mut self, n: isize) -> Self;
     fn iter_distance(&self, from: &Self) -> isize;
@@ -170,9 +173,15 @@ macro_rules! uninhabited_iterator {
 
         impl<T: 'static> ByteRepr for $name<T> {}
 
-        impl<T> PartialEq for $name<T> {
-            fn eq(&self, _: &Self) -> bool {
-                self.never()
+        impl<T: 'static> crate::WeaklyEqualityComparableWith for $name<T> {
+            fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool {
+                this.with(|it| it.never())
+            }
+        }
+
+        impl<T> crate::WeaklyEqualityComparableWithUnsafe for $name<T> {
+            unsafe fn equal(this: *const Self, _: *const Self) -> bool {
+                unsafe { (*this).never() }
             }
         }
 
@@ -282,11 +291,13 @@ impl<T> Clone for BidirectionalIterator<T> {
 
 impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
 
-impl<T> PartialEq for BidirectionalIterator<T> {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
-        }
+impl<T: 'static> crate::WeaklyEqualityComparableWith for BidirectionalIterator<T> {
+    fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
+            })
+        })
     }
 }
 
@@ -343,10 +354,12 @@ impl<T> Clone for UnsafeBidirectionalIterator<T> {
     }
 }
 
-impl<T> PartialEq for UnsafeBidirectionalIterator<T> {
-    fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (Self::Map(a), Self::Map(b)) => a == b,
+impl<T> crate::WeaklyEqualityComparableWithUnsafe for UnsafeBidirectionalIterator<T> {
+    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Map(a), Self::Map(b)) => a == b,
+            }
         }
     }
 }
@@ -387,7 +400,7 @@ impl<T> UnsafeCppBidirectionalIterator<T> for UnsafeBidirectionalIterator<T> {
 }
 
 macro_rules! random_access_iterator {
-    ($name:ident, $ptr:ty, $iter:ident, $input:ident, $bidi:ident, $random:ident, $eq:ident, $null:expr) => {
+    ($name:ident, $ptr:ty, $iter:ident, $input:ident, $bidi:ident, $random:ident, $eq:ident, $ord:ident, $null:expr) => {
         pub enum $name<T> {
             Vec($ptr),
         }
@@ -413,28 +426,6 @@ macro_rules! random_access_iterator {
         }
 
         impl<T: 'static> ByteRepr for $name<T> {}
-
-        impl<T> PartialEq for $name<T>
-        where
-            $ptr: PartialEq,
-        {
-            fn eq(&self, other: &Self) -> bool {
-                match (self, other) {
-                    (Self::Vec(a), Self::Vec(b)) => a == b,
-                }
-            }
-        }
-
-        impl<T> PartialOrd for $name<T>
-        where
-            $ptr: PartialOrd,
-        {
-            fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-                match (self, other) {
-                    (Self::Vec(a), Self::Vec(b)) => a.partial_cmp(b),
-                }
-            }
-        }
 
         impl<T> $iter<T> for $name<T> {
             fn iter_deref(&self) -> $ptr {
@@ -487,7 +478,7 @@ macro_rules! random_access_iterator {
         impl<T> $random<T> for $name<T>
         where
             $ptr: $random<T>,
-            Self: $eq,
+            Self: $ord,
         {
             fn iter_add(&self, n: isize) -> Self {
                 match self {
@@ -521,6 +512,7 @@ random_access_iterator!(
     CppBidirectionalIterator,
     CppRandomAccessIterator,
     EqualityComparable,
+    TotallyOrdered,
     Ptr::null()
 );
 
@@ -540,6 +532,7 @@ random_access_iterator!(
     UnsafeCppBidirectionalIterator,
     UnsafeCppRandomAccessIterator,
     EqualityComparableUnsafe,
+    TotallyOrderedUnsafe,
     std::ptr::null_mut()
 );
 
@@ -548,53 +541,161 @@ crate::constructor::impl_trivial_copy_move!(
     <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
 );
 
-crate::cmp::impl_weakly_equality_comparable_with!(
-    <T> InputIterator<T>, <T> OutputIterator<T>, <T> ForwardIterator<T>,
-    <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
-);
+impl<T: ByteRepr> crate::WeaklyEqualityComparableWith for RandomAccessIterator<T> {
+    fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Vec(a), Self::Vec(b)) => a == b,
+            })
+        })
+    }
+}
 
-crate::cmp::impl_weakly_equality_comparable_with_unsafe!(
-    <T> UnsafeInputIterator<T>, <T> UnsafeOutputIterator<T>, <T> UnsafeForwardIterator<T>,
-    <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
-);
+impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
+    fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Vec(a), Self::Vec(b)) => a < b,
+            })
+        })
+    }
+    fn greater(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Vec(a), Self::Vec(b)) => a > b,
+            })
+        })
+    }
+    fn less_equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Vec(a), Self::Vec(b)) => a <= b,
+            })
+        })
+    }
+    fn greater_equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        this.with(|a| {
+            rhs.with(|b| match (a, b) {
+                (Self::Vec(a), Self::Vec(b)) => a >= b,
+            })
+        })
+    }
+}
 
-pub trait IterStep: Clone + PartialEq {
-    fn iter_step(&mut self);
+impl<T> crate::WeaklyEqualityComparableWithUnsafe for UnsafeRandomAccessIterator<T> {
+    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Vec(a), Self::Vec(b)) => a == b,
+            }
+        }
+    }
+}
+
+impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
+    unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Vec(a), Self::Vec(b)) => a < b,
+            }
+        }
+    }
+    unsafe fn greater(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Vec(a), Self::Vec(b)) => a > b,
+            }
+        }
+    }
+    unsafe fn less_equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Vec(a), Self::Vec(b)) => a <= b,
+            }
+        }
+    }
+    unsafe fn greater_equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe {
+            match (&*this, &*rhs) {
+                (Self::Vec(a), Self::Vec(b)) => a >= b,
+            }
+        }
+    }
+}
+
+pub trait IterStep: Clone {
+    type Var;
+    fn iter_var(self) -> Self::Var;
+    fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool;
+    fn iter_next(cur: &mut Self::Var) -> Self;
 }
 
 macro_rules! iter_step {
-    ($name:ty, $iter:ident) => {
+    ($name:ty) => {
         impl<T> IterStep for $name
         where
-            $name: $iter<T> + PartialEq,
+            $name: CppIterator<T> + EqualityComparable,
         {
-            fn iter_step(&mut self) {
-                $iter::<T>::iter_inc(self);
+            type Var = Value<Self>;
+            fn iter_var(self) -> Self::Var {
+                Rc::new(RefCell::new(self))
+            }
+            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
+                <Self as crate::WeaklyEqualityComparableWith>::not_equal(
+                    crate::AsPointer::<Self>::as_pointer(cur),
+                    crate::AsPointer::<Self>::as_pointer(end),
+                )
+            }
+            fn iter_next(cur: &mut Self::Var) -> Self {
+                CppIterator::<T>::iter_post_inc(&mut *cur.borrow_mut())
             }
         }
     };
 }
 
-iter_step!(Ptr<T>, CppIterator);
-iter_step!(*mut T, UnsafeCppIterator);
-iter_step!(*const T, UnsafeCppIterator);
-iter_step!(InputIterator<T>, CppIterator);
-iter_step!(ForwardIterator<T>, CppIterator);
-iter_step!(UnsafeInputIterator<T>, UnsafeCppIterator);
-iter_step!(UnsafeForwardIterator<T>, UnsafeCppIterator);
-iter_step!(BidirectionalIterator<T>, CppIterator);
-iter_step!(UnsafeBidirectionalIterator<T>, UnsafeCppIterator);
-iter_step!(RandomAccessIterator<T>, CppIterator);
-iter_step!(UnsafeRandomAccessIterator<T>, UnsafeCppIterator);
+macro_rules! iter_step_unsafe {
+    ($name:ty) => {
+        impl<T> IterStep for $name
+        where
+            $name: UnsafeCppIterator<T> + EqualityComparableUnsafe,
+        {
+            type Var = Self;
+            fn iter_var(self) -> Self::Var {
+                self
+            }
+            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
+                unsafe { <Self as crate::WeaklyEqualityComparableWithUnsafe>::not_equal(cur, end) }
+            }
+            fn iter_next(cur: &mut Self::Var) -> Self {
+                UnsafeCppIterator::<T>::iter_post_inc(cur)
+            }
+        }
+    };
+}
 
-pub struct IterRange<I> {
-    cur: I,
-    end: I,
+iter_step!(Ptr<T>);
+iter_step_unsafe!(*mut T);
+iter_step_unsafe!(*const T);
+iter_step!(InputIterator<T>);
+iter_step!(ForwardIterator<T>);
+iter_step_unsafe!(UnsafeInputIterator<T>);
+iter_step_unsafe!(UnsafeForwardIterator<T>);
+iter_step!(BidirectionalIterator<T>);
+iter_step_unsafe!(UnsafeBidirectionalIterator<T>);
+iter_step!(RandomAccessIterator<T>);
+iter_step_unsafe!(UnsafeRandomAccessIterator<T>);
+
+pub struct IterRange<I: IterStep> {
+    cur: I::Var,
+    end: I::Var,
 }
 
 impl<I: IterStep> IterRange<I> {
     pub fn new(cur: I, end: I) -> Self {
-        Self { cur, end }
+        Self {
+            cur: cur.iter_var(),
+            end: end.iter_var(),
+        }
     }
 }
 
@@ -602,12 +703,10 @@ impl<I: IterStep> Iterator for IterRange<I> {
     type Item = I;
 
     fn next(&mut self) -> Option<I> {
-        if self.cur == self.end {
+        if !I::iter_not_equal(&self.cur, &self.end) {
             return None;
         }
-        let it = self.cur.clone();
-        self.cur.iter_step();
-        Some(it)
+        Some(I::iter_next(&mut self.cur))
     }
 }
 

@@ -17,35 +17,33 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for X {
+impl LessThanComparable for X {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_lt_1(a.read(), b.read())) != 0)
+        ((operator_lt_4(a.read(), b.read())) != 0)
     }
 }
-pub fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+pub fn operator_eq_5(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
 pub fn operator_ne_0(mut a: X, mut b: X) -> i32 {
     return if (a.v != b.v) { 3 } else { 0 };
 }
-pub fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub fn operator_lt_4(mut a: X, mut b: X) -> i32 {
     return if (a.v < b.v) { 4 } else { 0 };
 }
-pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
+pub fn operator_gt_1(mut a: X, mut b: X) -> i32 {
     return if (a.v > b.v) { 5 } else { 0 };
 }
-pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
+pub fn operator_le_2(mut a: X, mut b: X) -> i32 {
     return if (a.v <= b.v) { 6 } else { 0 };
 }
-pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
+pub fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
 #[derive(
@@ -59,9 +57,7 @@ pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
@@ -78,9 +74,7 @@ pub struct Result {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Custom {
     #[offset(0)]
@@ -104,9 +98,7 @@ impl Custom {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Mixed {
     #[offset(0)]
@@ -133,7 +125,7 @@ impl Mixed {
         };
     }
 }
-impl CppLess for Mixed {
+impl LessThanComparable for Mixed {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
     }
@@ -146,27 +138,23 @@ impl CppLess for Mixed {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(bool))]
-#[conversion_function(conversion_function_2, bool, const_lvalue_ref)]
+#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
 impl MyBool {
-    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
+    pub fn construct(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-    pub fn conversion_function_2(this: LvalueRef<Const<MyBool>>, __return: Ptr<bool>) {
-        let this = this.as_pointer();
-        __return.write(this.with(|__s| __s.value));
-        return;
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return this.with(|__s| __s.value);
     }
 }
 #[derive(
@@ -180,38 +168,31 @@ impl MyBool {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for Boolish {
+impl LessThanComparable for Boolish {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(a.read(), b.read());
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MyBool::conversion_function_2(
-                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBool::construct(__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBool::construct(__v.as_pointer(), (a.v < b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -220,34 +201,31 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
+    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveAssignable,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[constructor(constructor_1, explicit, value(bool))]
-#[conversion_function(conversion_function_3, bool, const_lvalue_ref)]
+#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
 impl RefBool {
-    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
+    pub fn construct(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-    pub fn conversion_function_3(this: LvalueRef<Const<RefBool>>, __return: Ptr<bool>) {
-        let this = this.as_pointer();
-        __return.write(this.with(|__s| __s.value));
-        return;
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return this.with(|__s| __s.value);
     }
 }
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
-        let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        RefBool::constructor_1(__v.as_pointer(), true);
+        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
+        RefBool::construct(__v.as_pointer(), true);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -262,9 +240,7 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct RefInt {
     #[offset(0)]
@@ -283,13 +259,13 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!((({ operator_eq_2(a, c,) }) == 2));
-    assert!((({ operator_eq_2(a, b,) }) == 0));
+    assert!((({ operator_eq_5(a, c,) }) == 2));
+    assert!((({ operator_eq_5(a, b,) }) == 0));
     assert!((({ operator_ne_0(a, b,) }) == 3));
-    assert!((({ operator_lt_1(a, b,) }) == 4));
-    assert!((({ operator_gt_3(b, a,) }) == 5));
-    assert!((({ operator_le_4(a, c,) }) == 6));
-    assert!((({ operator_ge_5(a, c,) }) == 7));
+    assert!((({ operator_lt_4(a, b,) }) == 4));
+    assert!((({ operator_gt_1(b, a,) }) == 5));
+    assert!((({ operator_le_2(a, c,) }) == 6));
+    assert!((({ operator_ge_3(a, c,) }) == 7));
     let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::new([X { v: 3 }, X { v: 1 }, X { v: 2 }])));
     {
         let mut __tmp_0 = { xs.decay() };
@@ -329,27 +305,15 @@ fn main_0() -> i32 {
     assert!((({ Mixed::operator_lt(ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MyBool::conversion_function_2(
-            <LvalueRef<Const<MyBool>>>::bind(
-                Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
-            ),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
     assert!(
-        !({
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MyBool::conversion_function_2(
-                <LvalueRef<Const<MyBool>>>::bind(
-                    Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer(),
-                ),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        ({
+            MyBool::to_bool(
+                Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
+            )
         })
+    );
+    assert!(
+        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_6(b2, b1,) }))).as_pointer(),) })
     );
     let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
     assert!(lt.value);
@@ -371,16 +335,9 @@ fn main_0() -> i32 {
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
-    assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        RefBool::conversion_function_3(
-            <LvalueRef<Const<RefBool>>>::bind(
-                ({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer()) }),
-            ),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
+    assert!(
+        ({ RefBool::to_bool(({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer(),) }),) })
+    );
     let ris: Value<Box<[RefInt]>> =
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
@@ -401,16 +358,25 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl PartiallyOrderedWith for X {
+    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        <Self as LessThanComparable>::less(lhs, rhs)
+    }
+    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_gt_1(lhs.read(), rhs.read())) != 0)
+    }
+    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_le_2(lhs.read(), rhs.read())) != 0)
+    }
+    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_ge_3(lhs.read(), rhs.read())) != 0)
+    }
+}
 impl WeaklyEqualityComparableWith for Boolish {
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_eq_7(a.read(), b.read());
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MyBool::conversion_function_2(
-                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
 }
@@ -423,12 +389,7 @@ impl WeaklyEqualityComparableWith for RefInt {
     fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         {
             let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            RefBool::conversion_function_3(
-                <LvalueRef<Const<RefBool>>>::bind(__cmp.clone()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            RefBool::to_bool(__cmp.clone())
         }
     }
 }
@@ -437,7 +398,7 @@ impl WeaklyEqualityComparableWith for X {
         ((operator_ne_0(a.read(), b.read())) != 0)
     }
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_eq_2(a.read(), b.read())) != 0)
+        ((operator_eq_5(a.read(), b.read())) != 0)
     }
 }
 pub fn __cpp2rust_init_globals() {

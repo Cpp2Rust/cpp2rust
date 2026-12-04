@@ -16,9 +16,7 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Handler {
     pub tag: i32,
     pub cb: Option<unsafe fn(i32) -> i32>,
@@ -39,9 +37,7 @@ pub unsafe fn negate_1(mut x: i32) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct S {}
 impl S {
     pub unsafe fn pick_1(mut x: i32) -> i32 {
@@ -56,32 +52,33 @@ impl S {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[conversions(move = constructor_2)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
+    pub unsafe fn construct(this: *mut Self, mut data: i32) {
         (&raw mut (*this).data_).write(data);
-    }
-    pub unsafe fn constructor_2(this: *mut Self, x: RvalueRefUnsafe<MoveOnly>) {
-        let x = (x.as_ptr() as *mut MoveOnly);
-        (&raw mut (*this).data_).write((*x).data_);
-        (*x).data_ = 0;
     }
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).data_;
     }
 }
+impl MoveConstructibleUnsafe for MoveOnly {
+    unsafe fn move_constructor(this: *mut Self, x: RvalueRefUnsafe<MoveOnly>) {
+        let x = (x.as_ptr() as *mut MoveOnly);
+        (&raw mut (*this).data_).write((*x).data_);
+        (*x).data_ = 0;
+    }
+}
 pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
-    MoveOnly::constructor_1(__return, 4);
+    MoveOnly::construct(__return, 4);
     return;
 }
 pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: *mut MoveOnly) {
-    MoveOnly::constructor_1(
+    MoveOnly::construct(
         __return,
         ((unsafe { MoveOnly::get(&raw const (*x)) }) * (10)),
     );
@@ -123,8 +120,8 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { MoveOnly::get(&raw const m,) }) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, *mut MoveOnly)> = Some(scale_move_only_3);
     object_unsafe!(n, MoveOnly, |n| (unsafe {
-        let mut _arg0: MoveOnly = ZeroInitializationUnsafe::zero_init();
-        MoveOnly::constructor_2(&raw mut _arg0, RvalueRefUnsafe::bind(&mut m));
+        let mut _arg0: MoveOnly = <MoveOnly>::zero_init();
+        MoveConstructibleUnsafe::move_constructor(&raw mut _arg0, RvalueRefUnsafe::bind(&mut m));
         (sc).unwrap()(n, &mut _arg0)
     }));
     assert!(((unsafe { MoveOnly::get(&raw const n,) }) == (40)));

@@ -20,9 +20,7 @@ pub const E_C: E = 2;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -37,9 +35,7 @@ pub struct Pair {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Wide {
     pub c: libc::c_char,
 }
@@ -53,9 +49,7 @@ pub struct Wide {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Grid {
     pub h: i32,
     pub row: [i32; 3],
@@ -74,14 +68,12 @@ pub struct Grid {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
 }
-impl Bag {
-    pub unsafe fn constructor_1(this: *mut Self) {
+impl DefaultConstructibleUnsafe for Bag {
+    unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).items).write(Vec::new());
     }
@@ -186,7 +178,17 @@ pub unsafe fn order_physical_2() {
         let mut __tmp_0 = { ps.as_mut_ptr() };
         let __n = ps.as_mut_ptr().offset((4) as isize).iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_0.iter_at(__x)).cmp(&*__tmp_0.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_0.iter_at(__x) as *const _;
+            let __b = __tmp_0.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
@@ -318,7 +320,7 @@ pub unsafe fn nested_5() {
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
-    object_unsafe!(b, Bag::constructor_1());
+    object_unsafe!(b, Bag);
     if 4_usize > b.items.capacity() as usize {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);

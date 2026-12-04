@@ -22,9 +22,7 @@ pub unsafe fn inc_1(r: *mut i32) {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -70,9 +68,7 @@ pub unsafe trait Shape {
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     CopyableUnsafe,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Square {
     pub side: i32,
 }
@@ -170,7 +166,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut __tmp_0;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         })
     };
     assert!(((low) == (2)));

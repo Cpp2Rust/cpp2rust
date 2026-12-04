@@ -18,58 +18,23 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-impl std::cmp::Ord for Key {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_1((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for Key {
+    unsafe fn less(a: *const Key, b: *const Key) -> bool {
+        return (((*a).order) < ((*b).order));
     }
-}
-impl std::cmp::PartialOrd for Key {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Key {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Key {}
-pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
-    return (((*a).order) < ((*b).order));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
-#[conversions(copy, move, default = constructor_1)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Mapped {
     pub value: i32,
 }
-impl Mapped {
-    pub unsafe fn constructor_1(this: *mut Self) {
+impl DefaultConstructibleUnsafe for Mapped {
+    unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
@@ -78,8 +43,8 @@ impl Default for Mapped {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Mapped = ZeroInitializationUnsafe::zero_init();
-                Mapped::constructor_1(&raw mut __v);
+                let mut __v: Mapped = <Mapped>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }

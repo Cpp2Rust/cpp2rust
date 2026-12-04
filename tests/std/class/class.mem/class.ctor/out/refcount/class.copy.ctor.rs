@@ -7,19 +7,24 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Memberwise,
+    Default,
 )]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(move)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     #[offset(0)]
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
     }
 }
@@ -29,21 +34,20 @@ pub fn pass_0(
     let object: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
         Rc::new(RefCell::new(object));
     return {
-        let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        <p11_defaulted_move_constructor_is_trivial_MoveOnly as MoveConstructible>::move_constructor(
-            __v.as_pointer(),
-            RvalueRef::bind(object.as_pointer()),
-        );
+        let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(RefCell::new(
+            <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init(),
+        ));
+        MoveConstructible::move_constructor(__v.as_pointer(), RvalueRef::bind(object.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = ({
         pass_0({
-            let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(__v.as_pointer(), 7);
+            let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(
+                RefCell::new(<p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init()),
+            );
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });

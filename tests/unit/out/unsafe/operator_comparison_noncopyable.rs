@@ -6,51 +6,30 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn operator_lt_0(x: *const S, y: *const S) -> bool {
-    return (((*x).data_) < ((*y).data_));
+impl LessThanComparableUnsafe for S {
+    unsafe fn less(x: *const S, y: *const S) -> bool {
+        return (((*x).data_) < ((*y).data_));
+    }
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultInitializableUnsafe,
+    MemberwiseUnsafe,
+    Default,
 )]
 #[memberwise(move_constructor)]
-#[derive(ConversionsUnsafe)]
-#[conversions(move)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 pub struct S {
     data_: i32,
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
+    pub unsafe fn construct(this: *mut Self, mut data: i32) {
         (&raw mut (*this).data_).write(data);
     }
 }
-impl std::cmp::Ord for S {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_0((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for S {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for S {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for S {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -58,9 +37,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, S::constructor_1(1));
-    object_unsafe!(b, S::constructor_1(2));
-    object_unsafe!(c, S::constructor_1(1));
+    object_unsafe!(a, S(1));
+    object_unsafe!(b, S(2));
+    object_unsafe!(c, S(1));
     assert!(
         (unsafe {
             let _x: *const S = &a;
@@ -70,13 +49,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const S = &a;
-            operator_lt_0(_x, &b)
+            LessThanComparableUnsafe::less(_x, &b)
         })
     );
     assert!(
         !(unsafe {
             let _x: *const S = &b;
-            operator_lt_0(_x, &a)
+            LessThanComparableUnsafe::less(_x, &a)
         })
     );
     return 0;

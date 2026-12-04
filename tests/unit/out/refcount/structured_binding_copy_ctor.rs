@@ -22,9 +22,6 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy = constructor_2, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -33,11 +30,13 @@ pub struct Counted {
     pub y: i32,
 }
 impl Counted {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
+    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
+}
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.as_pointer();
         field!(this, x).write((other.with(|__s| __s.x) * 2));
         field!(this, y).write((other.with(|__s| __s.y) * 2));
@@ -45,7 +44,7 @@ impl Counted {
     }
 }
 pub fn make_counted_1(__return: Ptr<Counted>) {
-    Counted::constructor_1(__return.clone(), 5, 6);
+    Counted::construct(__return.clone(), 5, 6);
     return;
 }
 pub fn main() {
@@ -53,10 +52,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, Counted::constructor_1(1, 2));
+    object!(s, Counted(1, 2));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Counted::constructor_2(__v.as_pointer(), LvalueRef::bind(s.as_pointer()));
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        CopyConstructible::copy_constructor(__v.as_pointer(), LvalueRef::bind(s.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
@@ -70,7 +69,7 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!((__decomp_4.with(|__s| __s.x) == 1));
     let __decomp_5: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
         ({ make_counted_1(Ptr::clone(&__v.as_pointer())) });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));

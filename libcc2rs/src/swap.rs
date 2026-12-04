@@ -170,8 +170,8 @@ where
         (crate::RvalueRef::bind(this.clone()),),
     );
     T::move_assign(this, crate::RvalueRef::bind(other.clone()));
-    T::move_assign(other, crate::RvalueRef::bind(tmp.clone()));
-    T::destroy(tmp);
+    T::move_assign(other.clone(), crate::RvalueRef::bind(tmp.clone()));
+    T::destroy(tmp.clone());
 }
 
 /// # Safety
@@ -183,14 +183,11 @@ where
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
         <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
-            &mut *tmp.as_mut_ptr(),
+            tmp.as_mut_ptr(),
             (crate::RvalueRefUnsafe::bind(this),),
         );
-        MoveAssignableUnsafe::move_assign(&mut *this, crate::RvalueRefUnsafe::bind(other));
-        MoveAssignableUnsafe::move_assign(
-            &mut *other,
-            crate::RvalueRefUnsafe::bind(tmp.as_mut_ptr()),
-        );
-        DestructibleUnsafe::destroy(&mut *tmp.as_mut_ptr());
+        MoveAssignableUnsafe::move_assign(this, crate::RvalueRefUnsafe::bind(other));
+        MoveAssignableUnsafe::move_assign(other, crate::RvalueRefUnsafe::bind(tmp.as_mut_ptr()));
+        DestructibleUnsafe::destroy(tmp.as_mut_ptr());
     }
 }

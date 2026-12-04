@@ -16,65 +16,31 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct X {
     pub v: i32,
 }
-impl std::cmp::Ord for X {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if ((operator_lt_1(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            )) != 0)
-            {
-                std::cmp::Ordering::Less
-            } else if ((operator_lt_1(
-                (*(other as *const Self)).clone(),
-                (*(self as *const Self)).clone(),
-            )) != 0)
-            {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for X {
+    unsafe fn less(a: *const Self, b: *const Self) -> bool {
+        ((operator_lt_4((*a).clone(), (*b).clone())) != 0)
     }
 }
-impl std::cmp::PartialOrd for X {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for X {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            ((operator_eq_2(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            )) != 0)
-        }
-    }
-}
-impl std::cmp::Eq for X {}
-pub unsafe fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_eq_5(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
 pub unsafe fn operator_ne_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) != (b.v)) { 3 } else { 0 };
 }
-pub unsafe fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_lt_4(mut a: X, mut b: X) -> i32 {
     return if ((a.v) < (b.v)) { 4 } else { 0 };
 }
-pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_gt_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) > (b.v)) { 5 } else { 0 };
 }
-pub unsafe fn operator_le_4(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_le_2(mut a: X, mut b: X) -> i32 {
     return if ((a.v) <= (b.v)) { 6 } else { 0 };
 }
-pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     return if ((a.v) >= (b.v)) { 7 } else { 0 };
 }
 #[repr(C)]
@@ -87,9 +53,7 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Result {
     pub r: i32,
 }
@@ -103,9 +67,7 @@ pub struct Result {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Custom {
     pub v: i32,
 }
@@ -126,9 +88,7 @@ impl Custom {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Mixed {
     pub v: i32,
 }
@@ -145,30 +105,11 @@ impl Mixed {
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
-impl std::cmp::Ord for Mixed {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if ((Mixed::operator_lt((self as *const Self), (other as *const Self))) != 0) {
-                std::cmp::Ordering::Less
-            } else if ((Mixed::operator_lt((other as *const Self), (self as *const Self))) != 0) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for Mixed {
+    unsafe fn less(this: *const Self, o: *const Self) -> bool {
+        ((Mixed::operator_lt(this, o)) != 0)
     }
 }
-impl std::cmp::PartialOrd for Mixed {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Mixed {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe { ((Mixed::operator_eq((self as *const Self), (other as *const Self))) != 0) }
-    }
-}
-impl std::cmp::Eq for Mixed {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -176,25 +117,21 @@ impl std::cmp::Eq for Mixed {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(bool))]
-#[conversion_function(conversion_function_2, bool, const_lvalue_ref)]
+#[cpp_into(bool, to_bool)]
 pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
+    pub unsafe fn construct(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<MyBool>>, __return: *mut bool) {
-        let this = this.as_ptr() as *mut MyBool;
-        __return.write((*this).value);
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (*this).value;
     }
 }
 #[repr(C)]
@@ -207,82 +144,29 @@ impl MyBool {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Boolish {
     pub v: i32,
 }
-impl std::cmp::Ord for Boolish {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if {
-                let __cmp = operator_lt_6(
-                    (*(self as *const Self)).clone(),
-                    (*(other as *const Self)).clone(),
-                );
-                let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-                MyBool::conversion_function_2(
-                    <LvalueRefUnsafe<Const<MyBool>>>::bind(&raw const __cmp),
-                    &raw mut __v,
-                );
-                __v
-            } {
-                std::cmp::Ordering::Less
-            } else if {
-                let __cmp = operator_lt_6(
-                    (*(other as *const Self)).clone(),
-                    (*(self as *const Self)).clone(),
-                );
-                let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-                MyBool::conversion_function_2(
-                    <LvalueRefUnsafe<Const<MyBool>>>::bind(&raw const __cmp),
-                    &raw mut __v,
-                );
-                __v
-            } {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
+impl LessThanComparableUnsafe for Boolish {
+    unsafe fn less(a: *const Self, b: *const Self) -> bool {
+        {
+            let __cmp = operator_lt_6((*a).clone(), (*b).clone());
+            MyBool::to_bool((&raw const __cmp))
         }
     }
 }
-impl std::cmp::PartialOrd for Boolish {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Boolish {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            {
-                let __cmp = operator_eq_7(
-                    (*(self as *const Self)).clone(),
-                    (*(other as *const Self)).clone(),
-                );
-                let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-                MyBool::conversion_function_2(
-                    <LvalueRefUnsafe<Const<MyBool>>>::bind(&raw const __cmp),
-                    &raw mut __v,
-                );
-                __v
-            }
-        }
-    }
-}
-impl std::cmp::Eq for Boolish {}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
-        MyBool::constructor_1(&raw mut __v, ((a.v) == (b.v)));
+        let mut __v: MyBool = <MyBool>::zero_init();
+        MyBool::construct(&raw mut __v, ((a.v) == (b.v)));
         __v
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
-        MyBool::constructor_1(&raw mut __v, ((a.v) < (b.v)));
+        let mut __v: MyBool = <MyBool>::zero_init();
+        MyBool::construct(&raw mut __v, ((a.v) < (b.v)));
         __v
     };
 }
@@ -290,35 +174,29 @@ pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
+    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveAssignableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
-#[constructor(constructor_1, explicit, value(bool))]
-#[conversion_function(conversion_function_3, bool, const_lvalue_ref)]
+#[cpp_into(bool, to_bool)]
 pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
+    pub unsafe fn construct(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn conversion_function_3(
-        this: LvalueRefUnsafe<Const<RefBool>>,
-        __return: *mut bool,
-    ) {
-        let this = this.as_ptr() as *mut RefBool;
-        __return.write((*this).value);
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (*this).value;
     }
 }
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: RefBool = ZeroInitializationUnsafe::zero_init();
-        RefBool::constructor_1(&raw mut __v, true);
+        let mut __v: RefBool = <RefBool>::zero_init();
+        RefBool::construct(&raw mut __v, true);
         __v
     }
 });
@@ -332,9 +210,7 @@ pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::n
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct RefInt {
     pub v: i32,
 }
@@ -356,13 +232,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, c)
+            operator_eq_5(_a, c)
         }) == (2))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, b)
+            operator_eq_5(_a, b)
         }) == (0))
     );
     assert!(
@@ -374,25 +250,25 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_lt_1(_a, b)
+            operator_lt_4(_a, b)
         }) == (4))
     );
     assert!(
         ((unsafe {
             let _a: X = b;
-            operator_gt_3(_a, a)
+            operator_gt_1(_a, a)
         }) == (5))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_le_4(_a, c)
+            operator_le_2(_a, c)
         }) == (6))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_ge_5(_a, c)
+            operator_ge_3(_a, c)
         }) == (7))
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
@@ -400,7 +276,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { xs.as_mut_ptr() };
         let __n = xs.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_0.iter_at(__x)).cmp(&*__tmp_0.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_0.iter_at(__x) as *const _;
+            let __b = __tmp_0.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
@@ -426,7 +312,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { ms.as_mut_ptr() };
         let __n = ms.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_1);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_1.iter_at(__x)).cmp(&*__tmp_1.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_1.iter_at(__x) as *const _;
+            let __b = __tmp_1.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_1.iter_at(__i)))
@@ -447,32 +343,24 @@ unsafe fn main_0() -> i32 {
     );
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!({
-        let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-        MyBool::conversion_function_2(
-            <LvalueRefUnsafe<Const<MyBool>>>::bind(
-                &mut (unsafe {
+    assert!(
+        (unsafe {
+            MyBool::to_bool(
+                &(unsafe {
                     let _a: Boolish = b1;
                     operator_eq_7(_a, Boolish { v: 1 })
                 }),
-            ),
-            &raw mut __v,
-        );
-        __v
-    });
+            )
+        })
+    );
     assert!(
-        !({
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            MyBool::conversion_function_2(
-                <LvalueRefUnsafe<Const<MyBool>>>::bind(
-                    &mut (unsafe {
-                        let _a: Boolish = b2;
-                        operator_lt_6(_a, b1)
-                    }),
-                ),
-                &raw mut __v,
-            );
-            __v
+        !(unsafe {
+            MyBool::to_bool(
+                &(unsafe {
+                    let _a: Boolish = b2;
+                    operator_lt_6(_a, b1)
+                }),
+            )
         })
     );
     let mut lt: MyBool = (unsafe {
@@ -485,7 +373,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { bs.as_mut_ptr() };
         let __n = bs.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_2);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_2.iter_at(__x)).cmp(&*__tmp_2.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_2.iter_at(__x) as *const _;
+            let __b = __tmp_2.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_2.iter_at(__i)))
@@ -500,16 +398,11 @@ unsafe fn main_0() -> i32 {
     );
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
-    assert!({
-        let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-        RefBool::conversion_function_3(
-            <LvalueRefUnsafe<Const<RefBool>>>::bind(
-                (unsafe { RefInt::operator_eq(&raw const ri1, &ri2) }),
-            ),
-            &raw mut __v,
-        );
-        __v
-    });
+    assert!(
+        (unsafe {
+            RefBool::to_bool(&raw const (*(unsafe { RefInt::operator_eq(&raw const ri1, &ri2) })))
+        })
+    );
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     assert!(
         (({
@@ -525,16 +418,25 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl PartiallyOrderedWithUnsafe for X {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_gt_1((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_le_2((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_ge_3((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+}
 impl WeaklyEqualityComparableWithUnsafe for Boolish {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
         {
             let __cmp = operator_eq_7((*a).clone(), (*b).clone());
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            MyBool::conversion_function_2(
-                <LvalueRefUnsafe<Const<MyBool>>>::bind(&raw const __cmp),
-                &raw mut __v,
-            );
-            __v
+            MyBool::to_bool((&raw const __cmp))
         }
     }
 }
@@ -547,12 +449,7 @@ impl WeaklyEqualityComparableWithUnsafe for RefInt {
     unsafe fn equal(this: *const Self, _a0: *const Self) -> bool {
         {
             let __cmp = RefInt::operator_eq(this, _a0);
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            RefBool::conversion_function_3(
-                <LvalueRefUnsafe<Const<RefBool>>>::bind(&raw const *__cmp),
-                &raw mut __v,
-            );
-            __v
+            RefBool::to_bool((__cmp as *const _))
         }
     }
 }
@@ -561,7 +458,7 @@ impl WeaklyEqualityComparableWithUnsafe for X {
         ((operator_ne_0((*a).clone(), (*b).clone())) != 0)
     }
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_eq_2((*a).clone(), (*b).clone())) != 0)
+        ((operator_eq_5((*a).clone(), (*b).clone())) != 0)
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

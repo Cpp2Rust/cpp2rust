@@ -20,8 +20,6 @@ pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     SwappableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
-#[conversions(copy = constructor_2, move, default = constructor_1)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -38,18 +36,22 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
-    }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
-        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
-        (&raw mut (*this).uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
-    }
     pub unsafe fn use_(this: *const Self) {
         (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).uses).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
+    }
+}
+impl CopyConstructibleUnsafe for LifetimeTracked {
+    unsafe fn copy_constructor(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
+        (&raw mut (*this).uses).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
 impl DestructibleUnsafe for LifetimeTracked {
@@ -68,27 +70,20 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[cpp_into(i32, to_i32)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
-        __return: *mut i32,
-    ) {
-        let this =
-            this.as_ptr() as *mut p2_condition_variable_lives_for_whole_statement_ConvertsToInt;
-        __return.write((*this).value);
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (*this).value;
     }
 }
 impl DestructibleUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
@@ -105,11 +100,11 @@ pub unsafe fn test_7() {
         });
         'switch: {
             match {
-                {
-                    let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function_1(<LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(& mut selector ), &raw mut __v);
-                    __v
-                }
+                (unsafe {
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                        &raw const selector,
+                    )
+                })
             } {
                 __v if __v == 2 => {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_4))
@@ -138,7 +133,7 @@ pub unsafe fn test_10() {
     (unsafe { LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        object_unsafe!(guard, LifetimeTracked::constructor_1());
+        object_unsafe!(guard, LifetimeTracked);
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

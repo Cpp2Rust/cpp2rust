@@ -25,9 +25,7 @@ pub fn inc_1(r: Ptr<i32>) {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -77,9 +75,7 @@ pub trait Shape {
     FnPtrArg,
     DefaultInitializable,
     Copyable,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Square {
     #[offset(8)]
@@ -176,7 +172,7 @@ fn main_0() -> i32 {
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        (if CppLess::less(__tmp_0.as_pointer().clone(), high.as_pointer().clone()) {
+        (if LessThanComparable::less(__tmp_0.as_pointer().clone(), high.as_pointer().clone()) {
             __tmp_0.as_pointer()
         } else {
             high.as_pointer()

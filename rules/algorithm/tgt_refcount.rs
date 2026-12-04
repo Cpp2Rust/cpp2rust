@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::io::Write;
 use std::rc::Rc;
 
-fn f1<T1: CppRandomAccessIterator<T2>, T2: CppLess + Clone + ByteRepr>(a0: T1, a1: T1) {
+fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| cpp_cmp(&a0.iter_at(__x), &a0.iter_at(__y)));
@@ -69,14 +69,14 @@ where
     reorder(__order, |__i| a0.iter_at(__i));
 }
 
-fn f8<T1: CppInputIterator<T2>, T2: CppLess>(a0: T1, a1: T1) -> T1 {
+fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __best = __it.borrow().clone();
     if <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         __it.borrow_mut().iter_inc();
         while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+            if LessThanComparable::less(__best.iter_deref(), __it.borrow().iter_deref()) {
                 __best = __it.borrow().clone();
             }
             __it.borrow_mut().iter_inc();
@@ -154,12 +154,12 @@ where
     reorder(__order, |__i| a0.iter_at(__i));
 }
 
-fn f16<T1: CppLess>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if CppLess::less(a1.clone(), a0.clone()) { a1 } else { a0 }
+fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+    if LessThanComparable::less(a1.clone(), a0.clone()) { a1 } else { a0 }
 }
 
-fn f17<T1: CppLess>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if CppLess::less(a0.clone(), a1.clone()) { a1 } else { a0 }
+fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+    if LessThanComparable::less(a0.clone(), a1.clone()) { a1 } else { a0 }
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {

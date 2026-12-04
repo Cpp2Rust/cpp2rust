@@ -18,8 +18,6 @@ use std::rc::Rc;
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }
@@ -29,10 +27,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
-#[conversions(copy, move)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct M {
     pub v: i32,
 }
@@ -50,9 +45,7 @@ pub unsafe trait Base {
     DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Derived {
     pub factor: i32,
 }
@@ -67,9 +60,7 @@ impl Derived {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -84,18 +75,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S::constructor_1(1));
+    object_unsafe!(s, S(1));
     assert!(((unsafe { S::get(&raw const s,) }) == (1)));
     (unsafe { S::set(&raw mut s, 4) });
     assert!(((unsafe { S::get(&raw const s,) }) == (4)));
     assert!(((unsafe { S::add(&raw mut s, 2,) }) == (6)));
-    object_unsafe!(m, M::constructor_1(2));
-    object_unsafe!(n, M::constructor_2(RvalueRefUnsafe::bind(&mut m)));
+    object_unsafe!(m, M(2));
+    object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     assert!(((n.v) == (2)));
-    object_unsafe!(c, M::constructor_3(LvalueRefUnsafe::bind(&n)));
+    object_unsafe!(c, M, LvalueRefUnsafe::bind(&n));
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
-    object_unsafe!(derived, Derived::constructor_1(3));
+    object_unsafe!(derived, Derived(3));
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {
@@ -107,25 +98,29 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
         (&raw mut (*this).v).write(x);
     }
 }
 impl M {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
         (&raw mut (*this).v).write(x);
     }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRefUnsafe<M>) {
+}
+impl MoveConstructibleUnsafe for M {
+    unsafe fn move_constructor(this: *mut Self, _a0: RvalueRefUnsafe<M>) {
         let _a0 = (_a0.as_ptr() as *mut M);
         (&raw mut (*this).v).write((*_a0).v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: LvalueRefUnsafe<Const<M>>) {
+}
+impl CopyConstructibleUnsafe for M {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<M>>) {
         let o = (o.as_ptr() as *const M);
         (&raw mut (*this).v).write((((*o).v) + (1)));
     }
 }
 impl Derived {
-    pub unsafe fn constructor_1(this: *mut Self, mut factor: i32) {
+    pub unsafe fn construct(this: *mut Self, mut factor: i32) {
         (&raw mut (*this).factor).write(factor);
     }
 }
@@ -145,29 +140,15 @@ impl S {
     }
 }
 impl M {}
-impl M {}
-impl M {}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
-    object_unsafe!(m, M::constructor_1(x));
-    object_unsafe!(n, M::constructor_2(RvalueRefUnsafe::bind(&mut m)));
+    object_unsafe!(m, M(x));
+    object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     return n.v;
 }
 impl Derived {}
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
     return (((*p).first) + ((*p).second));
 }
-impl ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for M {
-    unsafe fn constructor(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
-        unreachable!("M::copy_constructor is never defined")
-    }
-}
-impl CopyConstructibleUnsafe for M {}
-impl ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for M {
-    unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
-        unreachable!("M::move_constructor is never defined")
-    }
-}
-impl MoveConstructibleUnsafe for M {}
 unsafe impl Base for Derived {
     unsafe fn apply(&mut self, x: i32) -> i32 {
         return ((self.factor) * (x));

@@ -126,35 +126,38 @@ inline constexpr RecordTrait kDefaultConstructible{
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
     {"CopyConstructible",
-     "fn copy_constructor(this: &Ptr<Self>, _: LvalueRef<Const<Self>>)",
-     "this"},
+     "fn copy_constructor(this: Ptr<Self>, _: LvalueRef<Const<Self>>)",
+     "this.clone()"},
     {"CopyConstructibleUnsafe",
-     "unsafe fn copy_constructor(&mut self, _: LvalueRefUnsafe<Const<Self>>)",
-     "&mut *self"}};
+     "unsafe fn copy_constructor(this: *mut Self, _: "
+     "LvalueRefUnsafe<Const<Self>>)",
+     "this"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
     {"MoveConstructible",
-     "fn move_constructor(this: &Ptr<Self>, _: RvalueRef<Self>)", "this"},
+     "fn move_constructor(this: Ptr<Self>, _: RvalueRef<Self>)",
+     "this.clone()"},
     {"MoveConstructibleUnsafe",
-     "unsafe fn move_constructor(&mut self, _: RvalueRefUnsafe<Self>)",
-     "&mut *self"}};
+     "unsafe fn move_constructor(this: *mut Self, _: RvalueRefUnsafe<Self>)",
+     "this"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     {"CopyAssignable",
-     "fn copy_assign(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
-     "this"},
+     "fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
+     "this.clone()"},
     {"CopyAssignableUnsafe",
-     "unsafe fn copy_assign(&mut self, _: LvalueRefUnsafe<Const<Self>>) -> "
-     "*mut Self",
-     "&mut *self"}};
+     "unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) "
+     "-> *mut Self",
+     "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     {"MoveAssignable",
-     "fn move_assign(this: &Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
-     "this"},
+     "fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
+     "this.clone()"},
     {"MoveAssignableUnsafe",
-     "unsafe fn move_assign(&mut self, _: RvalueRefUnsafe<Self>) -> *mut Self",
-     "&mut *self"}};
+     "unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> "
+     "*mut Self",
+     "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
     {"Swappable", "fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
@@ -176,6 +179,47 @@ inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
      "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
     {"WeaklyEqualityComparableWithUnsafe",
      "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kLessThanComparable{
+    "less",
+    {"LessThanComparable", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
+     "this.clone()"},
+    {"LessThanComparableUnsafe",
+     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWith{
+    "less",
+    {"PartiallyOrderedWith", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
+     "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithGreater{
+    "greater",
+    {"PartiallyOrderedWith",
+     "fn greater(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn greater(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithLessEqual{
+    "less_equal",
+    {"PartiallyOrderedWith",
+     "fn less_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn less_equal(this: *const Self, _: *const Self) -> bool",
+     "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithGreaterEqual{
+    "greater_equal",
+    {"PartiallyOrderedWith",
+     "fn greater_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn greater_equal(this: *const Self, _: *const Self) -> bool",
+     "this"}};
+inline constexpr RecordTrait kThreeWayComparable{
+    "three_way",
+    {"ThreeWayComparable",
+     "fn three_way(this: Ptr<Self>, _: Ptr<Self>) -> Self::Category",
+     "this.clone()"},
+    {"ThreeWayComparableUnsafe",
+     "unsafe fn three_way(this: *const Self, _: *const Self) -> "
+     "Self::Category",
+     "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -193,6 +237,32 @@ inline constexpr RecordTrait kMemberwise{
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
+
+const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
+
+bool IsEqualityComparableTrait(const RecordTrait &trait);
+
+bool IsPartiallyOrderedWithTrait(const RecordTrait &trait);
+
+bool HasDeferredComparisonImpl(const RecordTrait &trait);
+
+const RecordTrait &
+GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op);
+
+bool IsPartiallyOrdered(clang::ASTContext &ctx,
+                        const clang::CXXRecordDecl *record);
+
+const clang::FunctionDecl *
+GetDerivingThreeWayOperator(clang::ASTContext &ctx,
+                            const clang::CXXRecordDecl *record);
+
+clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
+
+const clang::FunctionDecl *
+FindComparisonOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                       clang::QualType rhs, clang::OverloadedOperatorKind op);
+
+const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.

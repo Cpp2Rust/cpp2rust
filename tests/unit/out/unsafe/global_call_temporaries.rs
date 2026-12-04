@@ -20,7 +20,11 @@ pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                 {
                     let __a: *const _ = &mut __tmp_0;
                     let __b: *const _ = &mut __tmp_1;
-                    if *__b < *__a { __b } else { __a }
+                    if LessThanComparableUnsafe::less(__b, __a) {
+                        __b
+                    } else {
+                        __a
+                    }
                 }
             })
         })
@@ -39,7 +43,11 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                 (*{
                     let __a: *const _ = &mut __tmp_2;
                     let __b: *const _ = &mut __tmp_3;
-                    if *__b < *__a { __b } else { __a }
+                    if LessThanComparableUnsafe::less(__b, __a) {
+                        __b
+                    } else {
+                        __a
+                    }
                 })
             };
             (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
@@ -57,7 +65,11 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
                 (*{
                     let __a: *const _ = &mut __tmp_4;
                     let __b: *const _ = &mut __tmp_5;
-                    if *__a < *__b { __b } else { __a }
+                    if LessThanComparableUnsafe::less(__a, __b) {
+                        __b
+                    } else {
+                        __a
+                    }
                 })
             };
             (*std::cell::LazyCell::force_mut(&mut *&raw mut y_3))
@@ -86,9 +98,7 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct Item {
     pub value: i32,
 }
@@ -114,7 +124,11 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                     (*{
                         let __a: *const _ = &mut __tmp_8;
                         let __b: *const _ = &mut __tmp_9;
-                        if *__b < *__a { __b } else { __a }
+                        if LessThanComparableUnsafe::less(__b, __a) {
+                            __b
+                        } else {
+                            __a
+                        }
                     })
                 }];
                 read_array_7(&mut __tmp_7)
@@ -126,7 +140,11 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                         (*{
                             let __a: *const _ = &mut __tmp_11;
                             let __b: *const _ = &mut __tmp_12;
-                            if *__a < *__b { __b } else { __a }
+                            if LessThanComparableUnsafe::less(__a, __b) {
+                                __b
+                            } else {
+                                __a
+                            }
                         })
                     },
                 };
@@ -147,7 +165,11 @@ pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
                     let __a: *const _ =
                         &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                     let __b: *const _ = &mut __tmp_13;
-                    if *__b < *__a { __b } else { __a }
+                    if LessThanComparableUnsafe::less(__b, __a) {
+                        __b
+                    } else {
+                        __a
+                    }
                 })
             }) as usize)
         }
@@ -163,7 +185,11 @@ static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| un
             (*{
                 let __a: *const _ = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                 let __b: *const _ = &mut __tmp_14;
-                if *__a < *__b { __b } else { __a }
+                if LessThanComparableUnsafe::less(__a, __b) {
+                    __b
+                } else {
+                    __a
+                }
             })
         }) as usize)
     }
@@ -200,7 +226,11 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                 (*{
                     let __a: *const _ = &mut __tmp_16;
                     let __b: *const _ = &mut __tmp_17;
-                    if *__a < *__b { __b } else { __a }
+                    if LessThanComparableUnsafe::less(__a, __b) {
+                        __b
+                    } else {
+                        __a
+                    }
                 })
             }];
             read_array_7(&mut __tmp_15)
@@ -212,7 +242,11 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                     (*{
                         let __a: *const _ = &mut __tmp_19;
                         let __b: *const _ = &mut __tmp_20;
-                        if *__b < *__a { __b } else { __a }
+                        if LessThanComparableUnsafe::less(__b, __a) {
+                            __b
+                        } else {
+                            __a
+                        }
                     })
                 },
             };

@@ -17,22 +17,15 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Lt {
     #[offset(0)]
     pub v: i32,
 }
-impl Lt {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+impl LessThanComparable for Lt {
+    fn less(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
-    }
-}
-impl CppLess for Lt {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        Lt::operator_lt(this.clone(), o.clone())
     }
 }
 #[derive(
@@ -46,9 +39,7 @@ impl CppLess for Lt {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Eq {
     #[offset(0)]
@@ -65,22 +56,26 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
+    PartiallyOrderedWith,
 )]
-#[conversions(copy, move)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
     pub v: i32,
 }
-impl Cmp {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
+impl ThreeWayComparable for Cmp {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(this.with(|__s| __s.v)),
+            &(o.with(|__s| __s.v)),
+        ));
     }
 }
-impl CppLess for Cmp {
+impl LessThanComparable for Cmp {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
     }
 }
 #[derive(
@@ -94,21 +89,16 @@ impl CppLess for Cmp {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Free {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for Free {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_0(a.clone(), b.clone())
+impl LessThanComparable for Free {
+    fn less(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
-}
-pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(
     Copy,
@@ -121,9 +111,7 @@ pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Wrapped_int_ {
     #[offset(0)]

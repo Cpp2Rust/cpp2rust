@@ -20,9 +20,7 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
 )]
-#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Key {
     #[offset(0)]
@@ -30,33 +28,19 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-impl CppLess for Key {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_1(a.clone(), b.clone())
+impl LessThanComparable for Key {
+    fn less(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+        return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
     }
 }
-pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-    return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
-}
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
-#[conversions(copy, move, default = constructor_1)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Mapped {
     #[offset(0)]
     pub value: i32,
 }
-impl Mapped {
-    pub fn constructor_1(this: Ptr<Self>) {
+impl DefaultConstructible for Mapped {
+    fn default_constructor(this: Ptr<Self>) {
         field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -65,8 +49,8 @@ impl Default for Mapped {
     fn default() -> Self {
         {
             {
-                let __v: Value<Mapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Mapped::constructor_1(__v.as_pointer());
+                let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

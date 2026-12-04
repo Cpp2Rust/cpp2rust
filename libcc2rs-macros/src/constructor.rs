@@ -212,11 +212,11 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             ))
         } else if is_assign {
             quote! {
-                this.write(src.as_pointer().with(Self::clone));
+                this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));
                 this.clone()
             }
         } else {
-            quote!(this.write(src.as_pointer().with(Self::clone));)
+            quote!(this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));)
         };
         if !is_assign {
             return quote! {

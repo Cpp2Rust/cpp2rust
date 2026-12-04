@@ -29,8 +29,6 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy = constructor_2, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -55,20 +53,24 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyConstructible for LifetimeTracked {
+    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
@@ -92,28 +94,22 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    CppFrom,
     TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]
     pub value: i32,
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub fn conversion_function_1(
-        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
-        __return: Ptr<i32>,
-    ) {
-        let this = this.as_pointer();
-        __return.write(this.with(|__s| __s.value));
-        return;
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.value);
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
@@ -132,11 +128,11 @@ pub fn test_7() {
         });
         'switch: {
             match {
-                {
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function_1(<LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(selector .as_pointer() ), Ptr::clone(&__v.as_pointer()));
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
+                ({
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                        selector.as_pointer(),
+                    )
+                })
             } {
                 __v if __v == 2 => {
                     (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -165,7 +161,7 @@ pub fn test_10() {
     ({ LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        object!(guard, LifetimeTracked::constructor_1());
+        object!(guard, LifetimeTracked);
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

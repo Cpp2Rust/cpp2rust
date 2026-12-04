@@ -24,9 +24,7 @@ pub unsafe fn test_0() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct p5_3_reference_to_rvalue_Counter {
     pub count: i32,
 }

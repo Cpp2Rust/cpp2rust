@@ -9,7 +9,7 @@ fn t1<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
     Map::new()
 }
 
-fn f1<T1: CppLess + ZeroInitialization + CopyConstructible + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
+fn f1<T1: LessThanComparable + ZeroInitialization + CopyConstructible + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
@@ -20,7 +20,7 @@ fn f2<T1, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
     a0.len()
 }
 
-fn f3<T1: CppLess + 'static, T2: 'static>(
+fn f3<T1: LessThanComparable + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
 ) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
@@ -31,17 +31,17 @@ fn f5<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
     Map::new()
 }
 
-fn f6<T1: CppLess + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
+fn f6<T1: LessThanComparable + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
 ) -> Map<T1, (Value<T1>, Value<T2>)> {
     copy_constructed(a0)
 }
 
-fn f7<T1: CppLess + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<T1>) -> Ptr<T2> {
+fn f7<T1: LessThanComparable + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<T1>) -> Ptr<T2> {
     a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
 }
 
-fn f8<T1: CppLess + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
+fn f8<T1: LessThanComparable + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
@@ -52,7 +52,7 @@ fn f9<T1: 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> Bid
     a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end())
 }
 
-fn f10<T1: CppLess + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+fn f10<T1: LessThanComparable + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
     a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1))
 }
 
@@ -64,11 +64,11 @@ fn f14<T1: 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> Bi
     a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end())
 }
 
-fn f15<T1: CppLess + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<T1>) -> Ptr<T2> {
+fn f15<T1: LessThanComparable + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<T1>) -> Ptr<T2> {
     a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
 }
 
-fn f17<T1: CppLess + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+fn f17<T1: LessThanComparable + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
     a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1))
 }
 
@@ -84,7 +84,7 @@ where
     a0
 }
 
-fn f26<T1: CppLess + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
+fn f26<T1: LessThanComparable + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
 ) -> &mut Map<T1, (Value<T1>, Value<T2>)> {
@@ -92,14 +92,14 @@ fn f26<T1: CppLess + CopyConstructible + ZeroInitialization + 'static, T2: CopyC
     a0
 }
 
-fn f27<T1: CppLess + 'static, T2: 'static>(
+fn f27<T1: LessThanComparable + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
 ) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
     Map::erase(a0, &a1)
 }
 
-fn f28<T1: CppLess + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> usize {
+fn f28<T1: LessThanComparable + 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>, a1: Ptr<T1>) -> usize {
     Map::erase_key(a0, &a1)
 }
 
@@ -107,7 +107,7 @@ fn f29<T1: 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> Bi
     a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin())
 }
 
-fn f67<T1: CppLess + 'static, T2: 'static>(
+fn f67<T1: LessThanComparable + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     init: cpp_type!("typename std::map<T1, T2, T3, T4>::value_type", (Value<T1>, Value<T2>)),
 ) -> (Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>, Value<bool>) {
@@ -115,7 +115,7 @@ fn f67<T1: CppLess + 'static, T2: 'static>(
     (Rc::new(RefCell::new(__it)), Rc::new(RefCell::new(__inserted)))
 }
 
-fn f68<T1: CppLess + 'static, T2: 'static>(
+fn f68<T1: LessThanComparable + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: BidirectionalIterator<(Value<T1>, Value<T2>)>,
     init: cpp_type!("typename std::map<T1, T2, T3, T4>::value_type", (Value<T1>, Value<T2>)),
@@ -124,7 +124,7 @@ fn f68<T1: CppLess + 'static, T2: 'static>(
     Map::emplace(a0, &init.0.as_pointer(), || init).0
 }
 
-fn f73<T1: CppLess + ZeroInitialization + CopyConstructible + 'static, T2: 'static>(
+fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
     init: T2,

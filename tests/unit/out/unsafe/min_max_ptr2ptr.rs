@@ -22,12 +22,20 @@ unsafe fn main_0() -> i32 {
     let mut r1: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if *__a < *__b { __b } else { __a }
+        if LessThanComparableUnsafe::less(__a, __b) {
+            __b
+        } else {
+            __a
+        }
     });
     let mut r2: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if *__b < *__a { __b } else { __a }
+        if LessThanComparableUnsafe::less(__b, __a) {
+            __b
+        } else {
+            __a
+        }
     });
     assert!((((r1) + (r2)) == (30)));
     let mut values: [i32; 2] = [2, 1];
@@ -37,28 +45,44 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         }) == (low))
     );
     assert!(
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         }) == (low))
     );
     assert!(
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if *__a < *__b { __b } else { __a }
+            if LessThanComparableUnsafe::less(__a, __b) {
+                __b
+            } else {
+                __a
+            }
         }) == (high))
     );
     assert!(
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if *__a < *__b { __b } else { __a }
+            if LessThanComparableUnsafe::less(__a, __b) {
+                __b
+            } else {
+                __a
+            }
         }) == (high))
     );
     return 0;

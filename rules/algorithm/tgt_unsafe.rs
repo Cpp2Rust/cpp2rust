@@ -4,10 +4,20 @@
 use libcc2rs::*;
 use std::io::{Seek, Write};
 
-unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: Ord>(a0: T1, a1: T1) {
+unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let mut __order: Vec<isize> = (0..__n).collect();
-    __order.sort_by(|&__x, &__y| (*a0.iter_at(__x)).cmp(&*a0.iter_at(__y)));
+    __order.sort_by(|&__x, &__y| {
+        let __a = a0.iter_at(__x) as *const _;
+        let __b = a0.iter_at(__y) as *const _;
+        if LessThanComparableUnsafe::less(__a, __b) {
+            std::cmp::Ordering::Less
+        } else if LessThanComparableUnsafe::less(__b, __a) {
+            std::cmp::Ordering::Greater
+        } else {
+            std::cmp::Ordering::Equal
+        }
+    });
     let __values: Vec<_> = __order
         .iter()
         .map(|&__i| std::ptr::read(a0.iter_at(__i)))
@@ -70,13 +80,13 @@ where
     }
 }
 
-unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: PartialOrd>(a0: T1, a1: T1) -> T1 {
+unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
     if WeaklyEqualityComparableWithUnsafe::not_equal(&a0, &a1) {
         let mut __it = a0;
         __it.iter_inc();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
-            if *__best.iter_deref() < *__it.iter_deref() {
+            if LessThanComparableUnsafe::less(__best.iter_deref() as *const _, __it.iter_deref() as *const _) {
                 __best = __it.clone();
             }
             __it.iter_inc();
@@ -134,7 +144,7 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     __out.try_clone().unwrap()
 }
 
-unsafe fn f14<T1: Ord + Copy, T2>(a0: *mut T1, a1: *mut T1, a2: T2)
+unsafe fn f14<T1: Copy, T2>(a0: *mut T1, a1: *mut T1, a2: T2)
 where
     T2: Callable2<T1, T1, bool>,
 {
@@ -150,16 +160,16 @@ where
     })
 }
 
-unsafe fn f16<T1: PartialOrd>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if *__b < *__a { __b } else { __a }
+    if LessThanComparableUnsafe::less(__b, __a) { __b } else { __a }
 }
 
-unsafe fn f17<T1: PartialOrd>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f17<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if *__a < *__b { __b } else { __a }
+    if LessThanComparableUnsafe::less(__a, __b) { __b } else { __a }
 }
 
 unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: SwappableUnsafe>(a0: T1, a1: T1) {

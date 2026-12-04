@@ -10,21 +10,22 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
+    CppFromUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(move = constructor_3)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<MoveOnly>) {
+}
+impl MoveConstructibleUnsafe for MoveOnly {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<MoveOnly>) {
         let o = (o.as_ptr() as *mut MoveOnly);
         (&raw mut (*this).v).write((*o).v);
         (*o).v = 0;
@@ -42,15 +43,11 @@ impl MoveAssignableUnsafe for MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
-#[conversions(default = constructor_1)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
 pub struct ConstMoveAssign {
     pub mark: i32,
 }
 impl ConstMoveAssign {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
-    }
     pub unsafe fn operator_assign_2(
         this: *mut Self,
         o: *mut ConstMoveAssign,
@@ -66,20 +63,25 @@ impl ConstMoveAssign {
         return &mut (*this);
     }
 }
+impl DefaultConstructibleUnsafe for ConstMoveAssign {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).mark).write(0);
+    }
+}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: ConstMoveAssign = ZeroInitializationUnsafe::zero_init();
-                ConstMoveAssign::constructor_1(&raw mut __v);
+                let mut __v: ConstMoveAssign = <ConstMoveAssign>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
     }
 }
 pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
-    object_unsafe!(m, MoveOnly::constructor_1(v));
-    MoveOnly::constructor_3(__return, RvalueRefUnsafe::bind(&mut m));
+    object_unsafe!(m, MoveOnly(v));
+    MoveConstructibleUnsafe::move_constructor(__return, RvalueRefUnsafe::bind(&mut m));
     return;
 }
 pub fn main() {
@@ -89,27 +91,27 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, MoveOnly::constructor_1(1));
-    object_unsafe!(b, MoveOnly::constructor_1(2));
-    object_unsafe!(c, MoveOnly::constructor_1(3));
+    object_unsafe!(a, MoveOnly(1));
+    object_unsafe!(b, MoveOnly(2));
+    object_unsafe!(c, MoveOnly(3));
     assign_unsafe!(a = RvalueRefUnsafe(b));
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
     (unsafe {
-        let mut _o: MoveOnly = ZeroInitializationUnsafe::zero_init();
-        MoveOnly::constructor_1(&raw mut _o, 3);
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::construct(&raw mut _o, 3);
         assign_unsafe!(b = RvalueRefUnsafe(_o))
     });
     assign_unsafe!(c = RvalueRefUnsafe((*assign_unsafe!(a = RvalueRefUnsafe(b)))));
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
     (unsafe {
-        let mut _o: MoveOnly = ZeroInitializationUnsafe::zero_init();
-        MoveOnly::constructor_1(&raw mut _o, 5);
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::construct(&raw mut _o, 5);
         assign_unsafe!(a = RvalueRefUnsafe(_o))
     });
     assert!(((a.v) == (5)));
     (unsafe {
-        let mut _o: MoveOnly = ZeroInitializationUnsafe::zero_init();
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
         (unsafe { make_0(&raw mut _o, 6) });
         assign_unsafe!(a = RvalueRefUnsafe(_o))
     });
@@ -121,23 +123,23 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (6)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
-        let mut __tmp_1: MoveOnly = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_1: MoveOnly = <MoveOnly>::zero_init();
         match (({
-            MoveOnly::constructor_1(&raw mut __tmp_1, 7);
+            MoveOnly::construct(&raw mut __tmp_1, 7);
             &mut __tmp_1
         } as *mut MoveOnly),)
         {
             (__tmp_0,) => vec_.push_moved(__tmp_0),
         }
     };
-    object_unsafe!(d, MoveOnly::constructor_1(8));
+    object_unsafe!(d, MoveOnly(8));
     assign_unsafe!(vec_[(0_usize)] = RvalueRefUnsafe(d));
     assert!(((vec_[(0_usize)].v) == (8)));
     assert!(((d.v) == (0)));
-    object_unsafe!(m, ConstMoveAssign::constructor_1());
-    object_unsafe!(m1, ConstMoveAssign::constructor_1());
-    object_unsafe!(m2, ConstMoveAssign::constructor_1());
-    object_unsafe!(cm, ConstMoveAssign::constructor_1());
+    object_unsafe!(m, ConstMoveAssign);
+    object_unsafe!(m1, ConstMoveAssign);
+    object_unsafe!(m2, ConstMoveAssign);
+    object_unsafe!(cm, ConstMoveAssign);
     (unsafe { ConstMoveAssign::operator_assign_2(&raw mut m1, &mut m) });
     (unsafe { ConstMoveAssign::operator_assign_3(&raw mut m2, &cm) });
     assert!(((m1.mark) == (1)));

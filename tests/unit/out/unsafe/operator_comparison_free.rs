@@ -16,54 +16,19 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }
-impl std::cmp::Ord for S {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_0((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for S {
+    unsafe fn less(a: *const S, b: *const S) -> bool {
+        return (((*a).v) < ((*b).v));
     }
 }
-impl std::cmp::PartialOrd for S {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for S {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for S {}
-pub unsafe fn operator_lt_0(a: *const S, b: *const S) -> bool {
-    return (((*a).v) < ((*b).v));
-}
-pub unsafe fn operator_gt_1(a: *const S, b: *const S) -> bool {
-    return (((*a).v) > ((*b).v));
-}
-pub unsafe fn operator_le_2(a: *const S, b: *const S) -> bool {
-    return (((*a).v) <= ((*b).v));
-}
-pub unsafe fn operator_ge_3(a: *const S, b: *const S) -> bool {
-    return (((*a).v) >= ((*b).v));
-}
-pub unsafe fn operator_lt_4(a: *const S, mut b: i32) -> bool {
+pub unsafe fn operator_lt_0(a: *const S, mut b: i32) -> bool {
     return (((*a).v) < (b));
 }
-pub unsafe fn operator_lt_5(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_lt_1(mut a: i32, b: *const S) -> bool {
     return ((a) < ((*b).v));
 }
 #[repr(C)]
@@ -76,57 +41,25 @@ pub unsafe fn operator_lt_5(mut a: i32, b: *const S) -> bool {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct V {
     pub v: i32,
 }
-impl std::cmp::Ord for V {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_7(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            ) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_7(
-                (*(other as *const Self)).clone(),
-                (*(self as *const Self)).clone(),
-            ) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for V {
+    unsafe fn less(a: *const Self, b: *const Self) -> bool {
+        operator_lt_3((*a).clone(), (*b).clone())
     }
 }
-impl std::cmp::PartialOrd for V {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for V {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            operator_eq_8(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            )
-        }
-    }
-}
-impl std::cmp::Eq for V {}
-pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_eq_4(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }
-pub unsafe fn operator_ne_6(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_ne_2(mut a: V, mut b: V) -> bool {
     return ((a.v) != (b.v));
 }
-pub unsafe fn operator_lt_7(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_lt_3(mut a: V, mut b: V) -> bool {
     return ((a.v) < (b.v));
 }
-pub unsafe fn operator_gt_9(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_gt_5(mut a: V, mut b: V) -> bool {
     return ((a.v) > (b.v));
 }
 pub fn main() {
@@ -142,31 +75,31 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_eq_8(_a, z)
+            operator_eq_4(_a, z)
         })
     );
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_ne_6(_a, y)
+            operator_ne_2(_a, y)
         })
     );
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_lt_7(_a, y)
+            operator_lt_3(_a, y)
         })
     );
     assert!(
         (unsafe {
             let _a: V = y;
-            operator_gt_9(_a, x)
+            operator_gt_5(_a, x)
         })
     );
     assert!(
         !(unsafe {
             let _a: V = y;
-            operator_lt_7(_a, x)
+            operator_lt_3(_a, x)
         })
     );
     let mut a: S = S { v: 1 };
@@ -187,41 +120,55 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_lt_0(_a, &b)
+            LessThanComparableUnsafe::less(_a, &b)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &b;
-            operator_gt_1(_a, &a)
+            PartiallyOrderedWithUnsafe::greater(_a, &a)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_le_2(_a, &c)
+            PartiallyOrderedWithUnsafe::less_equal(_a, &c)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_ge_3(_a, &c)
+            PartiallyOrderedWithUnsafe::greater_equal(_a, &c)
         })
     );
     assert!(
         !(unsafe {
             let _a: *const S = &b;
-            operator_lt_0(_a, &a)
+            LessThanComparableUnsafe::less(_a, &a)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_lt_4(_a, 5)
+            operator_lt_0(_a, 5)
         })
     );
-    assert!((unsafe { operator_lt_5(0, &a,) }));
+    assert!((unsafe { operator_lt_1(0, &a,) }));
     return 0;
+}
+impl PartiallyOrderedWithUnsafe for S {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(a: *const S, b: *const S) -> bool {
+        return (((*a).v) > ((*b).v));
+    }
+    unsafe fn less_equal(a: *const S, b: *const S) -> bool {
+        return (((*a).v) <= ((*b).v));
+    }
+    unsafe fn greater_equal(a: *const S, b: *const S) -> bool {
+        return (((*a).v) >= ((*b).v));
+    }
 }
 impl WeaklyEqualityComparableWithUnsafe for S {
     unsafe fn equal(a: *const S, b: *const S) -> bool {
@@ -233,10 +180,10 @@ impl WeaklyEqualityComparableWithUnsafe for S {
 }
 impl WeaklyEqualityComparableWithUnsafe for V {
     unsafe fn not_equal(a: *const Self, b: *const Self) -> bool {
-        operator_ne_6((*a).clone(), (*b).clone())
+        operator_ne_2((*a).clone(), (*b).clone())
     }
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        operator_eq_8((*a).clone(), (*b).clone())
+        operator_eq_4((*a).clone(), (*b).clone())
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

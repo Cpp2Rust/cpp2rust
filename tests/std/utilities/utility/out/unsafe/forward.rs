@@ -22,9 +22,7 @@ pub unsafe fn test_0() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
@@ -51,33 +49,35 @@ pub unsafe fn test_1() {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[conversions(move = constructor_2)]
-#[constructor(constructor_1, value(i32))]
+#[cpp_from(i32, construct, value)]
 pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
+}
+impl MoveConstructibleUnsafe for p10_move_constructor_A {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
 }
 pub unsafe fn test_2() {
-    object_unsafe!(source, p10_move_constructor_A::constructor_1(1));
+    object_unsafe!(source, p10_move_constructor_A(1));
     object_unsafe!(
         target,
-        p10_move_constructor_A::constructor_2(RvalueRefUnsafe::bind(&mut source))
+        p10_move_constructor_A,
+        RvalueRefUnsafe::bind(&mut source)
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    object_unsafe!(element, p10_move_constructor_A::constructor_1(2));
+    object_unsafe!(element, p10_move_constructor_A(2));
     values.push_moved(&mut element);
     assert!(((values[(0_usize)].value) == (2)));
     assert!(((element.value) == (0)));

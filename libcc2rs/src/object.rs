@@ -5,9 +5,9 @@
 // source as C++ overload resolution does, assignment picks its operator= the
 // same way, and a local object is destroyed at the end of its scope.
 //
-//     object!(a, Buffer, (i32,), (4,));             // Buffer a(4);
-//     object!(a, Buffer, (i32, i32), (4, 5));       // Buffer a(4, 5);
-//     object!(b, Buffer, LvalueRef::bind(a.as_pointer()));  // Buffer b(a);
+//     object!(a, Buffer(4));                        // Buffer a(4);
+//     object!(a, Buffer::construct_2(4, 5));        // an overload of many
+//     object!(b, Buffer, LvalueRef::bind(a.as_pointer()));  // Buffer b = a;
 //     object!(c, Buffer, RvalueRef::bind(b.as_pointer()));  // Buffer c = std::move(b);
 //     object!(d, Buffer);                           // Buffer d;
 //     object!(e, Buffer, |e| make(Ptr::clone(e)));  // Buffer e = make();
@@ -161,7 +161,7 @@ macro_rules! object {
     };
     ($name:ident, $ty:ty, RvalueRef::bind($src:expr)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        <$ty as $crate::MoveConstructible>::move_constructor(
+        $crate::MoveConstructible::move_constructor(
             $crate::AsPointer::<$ty>::as_pointer(&$name),
             $crate::RvalueRef::bind($src),
         );
@@ -207,7 +207,7 @@ macro_rules! object_unsafe {
         #[allow(unused_unsafe)]
         unsafe {
             <$ty as $crate::CopyConstructibleUnsafe>::copy_constructor(
-                &mut $name,
+                &raw mut $name,
                 $crate::LvalueRefUnsafe::bind::<$ty>($src),
             )
         };
@@ -218,7 +218,7 @@ macro_rules! object_unsafe {
         #[allow(unused_unsafe)]
         unsafe {
             <$ty as $crate::MoveConstructibleUnsafe>::move_constructor(
-                &mut $name,
+                &raw mut $name,
                 $crate::RvalueRefUnsafe::bind::<$ty>($src),
             )
         };
