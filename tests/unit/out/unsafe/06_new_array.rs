@@ -12,11 +12,7 @@ pub unsafe fn take_0(p: *mut *mut libc::c_char) -> libc::c_char {
     {
         let __p = (*p);
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<libc::c_char>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return c;
@@ -28,27 +24,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut e: *mut i32 =
-        Box::leak((0..2_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+    let mut e: *mut i32 = libcc2rs::alloc_array_unsafe::<i32>(2_usize, || 0_i32);
     (*e.offset((0) as isize)) = 6;
     (*e.offset((1) as isize)) = 7;
     {
         let __p = e;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     let mut c: libc::c_char = (unsafe {
-        let mut _p: *mut libc::c_char = Box::leak(
-            (0..4_usize)
-                .map(|_| (0 as libc::c_char))
-                .collect::<Box<[libc::c_char]>>(),
-        )
-        .as_mut_ptr();
+        let mut _p: *mut libc::c_char =
+            libcc2rs::alloc_array_unsafe::<libc::c_char>(4_usize, || (0 as libc::c_char));
         take_0(&mut _p)
     });
     return 0;

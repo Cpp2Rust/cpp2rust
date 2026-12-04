@@ -10,11 +10,7 @@ pub unsafe fn foo_0(mut array: *mut i32) {
     {
         let __p = array;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
 }

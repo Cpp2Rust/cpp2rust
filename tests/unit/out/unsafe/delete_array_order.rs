@@ -42,7 +42,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: *mut Element = Box::leak(Box::new([
+    let mut a: *mut Element = libcc2rs::alloc_array_from_unsafe::<Element, _>([
         Element {
             id: 1_i64,
             value: 10_i64,
@@ -55,22 +55,14 @@ unsafe fn main_0() -> i32 {
             id: 3_i64,
             value: 30_i64,
         },
-    ]))
-    .as_mut_ptr();
+    ]);
     {
         let __p = a;
         if !__p.is_null() {
-            for __i in (0..libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                / ::std::mem::size_of::<Element>())
-                .rev()
-            {
+            for __i in (0..libcc2rs::array_len_unsafe(__p)).rev() {
                 DestructibleUnsafe::destroy(__p.add(__i));
             }
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Element>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     (unsafe { libc::printf(c"\n".as_ptr() as *const libc::c_char) });

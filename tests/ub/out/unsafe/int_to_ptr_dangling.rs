@@ -13,16 +13,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: *mut i32 = Box::leak(Box::new([1, 2])).as_mut_ptr();
+    let mut p: *mut i32 = libcc2rs::alloc_array_from_unsafe::<i32, _>([1, 2]);
     let mut i: usize = (p as usize);
     {
         let __p = p;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return (*(i as *mut i32).offset((1) as isize));

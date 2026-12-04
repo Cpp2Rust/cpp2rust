@@ -122,38 +122,22 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(s, S::constructor_1());
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
-    let mut h: *mut Holder = Box::leak(
-        (0..1_usize)
-            .map(|_| <Holder>::default())
-            .collect::<Box<[Holder]>>(),
-    )
-    .as_mut_ptr();
+    let mut h: *mut Holder =
+        libcc2rs::alloc_array_unsafe::<Holder>(1_usize, || <Holder>::default());
     assert!((((*h.offset((0) as isize)).items[(1) as usize].a) == (11)));
     {
         let __p = h;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Holder>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
-    let mut fs: *mut FromStatic = Box::leak(
-        (0..2_usize)
-            .map(|_| <FromStatic>::default())
-            .collect::<Box<[FromStatic]>>(),
-    )
-    .as_mut_ptr();
+    let mut fs: *mut FromStatic =
+        libcc2rs::alloc_array_unsafe::<FromStatic>(2_usize, || <FromStatic>::default());
     assert!((((*fs.offset((1) as isize)).v) == (3)));
     {
         let __p = fs;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<FromStatic>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return 0;

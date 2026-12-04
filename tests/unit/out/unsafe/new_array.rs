@@ -26,20 +26,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut array: *mut i32 =
-        Box::leak((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+    let mut array: *mut i32 = libcc2rs::alloc_array_unsafe::<i32>(100_usize, || 0_i32);
     {
         let __p = array;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
-    let mut filled: *mut i32 =
-        Box::leak((0..4_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+    let mut filled: *mut i32 = libcc2rs::alloc_array_unsafe::<i32>(4_usize, || 0_i32);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (4)) {
@@ -55,11 +49,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = filled;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return 0;

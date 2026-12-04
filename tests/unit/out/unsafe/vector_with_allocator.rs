@@ -22,17 +22,13 @@ use std::rc::Rc;
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
-        return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+        return libcc2rs::alloc_array_unsafe::<i32>(n, || 0_i32);
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut _a1: usize) {
         {
             let __p = p;
             if !__p.is_null() {
-                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                    __p,
-                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                        / ::std::mem::size_of::<i32>(),
-                )))
+                libcc2rs::dealloc_array_unsafe(__p);
             }
         };
     }
@@ -53,17 +49,13 @@ impl TestAllocator_int_ {
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
-        return Box::leak((0..n).map(|_| 0_f64).collect::<Box<[f64]>>()).as_mut_ptr();
+        return libcc2rs::alloc_array_unsafe::<f64>(n, || 0_f64);
     }
     pub unsafe fn deallocate(this: *mut Self, mut p: *mut f64, mut _a1: usize) {
         {
             let __p = p;
             if !__p.is_null() {
-                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                    __p,
-                    libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                        / ::std::mem::size_of::<f64>(),
-                )))
+                libcc2rs::dealloc_array_unsafe(__p);
             }
         };
     }
