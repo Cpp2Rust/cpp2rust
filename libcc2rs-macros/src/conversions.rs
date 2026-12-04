@@ -6,13 +6,14 @@ use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote};
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
-use syn::{DeriveInput, Ident, Token, Type, parenthesized, parse_macro_input};
+use syn::{DeriveInput, Ident, Token, Type, parse_macro_input};
 
 //     #[derive(Conversions)]
 //     #[conversions(copy, move)]
-//     #[constructor(construct_1, explicit, const_lvalue_ref(W))]  // explicit S(const W &)
-//     #[constructor(construct_2, value(i32), lvalue_ref(T))]      // S(int, T &)
-//     #[conversion_function(operator_int, i32, const_lvalue_ref)] // operator int() const
+//     #[constructor(constructor_1, explicit, LvalueRef<Const<W>>)]           // explicit S(const W &)
+//     #[constructor(constructor_2, i32, LvalueRef<T>, ParameterObject<U>)]   // S(int, T &, U)
+//     #[conversion_function(to_i32, LvalueRef<Const<S>>, i32)]                // operator int() const
+//     #[conversion_function(to_t, LvalueRef<S>, T, return_slot)]               // operator T()
 //     pub struct S { ... }
 //
 // Implements libcc2rs::overload::Conversions for S, the table of its
@@ -21,87 +22,16 @@ use syn::{DeriveInput, Ident, Token, Type, parenthesized, parse_macro_input};
 // Each constructor also implements Constructor for its arguments, by calling
 // its method, such that the copy, move and default constructors implement
 // CopyConstructible, MoveConstructible and DefaultConstructible. copy and move
-// say that S is copy or move constructible. A parameter is value(T),
-// by_value(T) for a class passed by value, which the caller constructs,
-// lvalue_ref(T), const_lvalue_ref(T), rvalue_ref(T) or const_rvalue_ref(T).
-// ConversionsUnsafe is the same for the unsafe model.
-
-#[derive(Clone, Copy, PartialEq)]
-enum Kind {
-    Value,
-    ByValue,
-    Ref,
-    ConstRef,
-    RvalueRef,
-    ConstRvalueRef,
-}
-
-impl Kind {
-    fn parse(ident: &Ident) -> syn::Result<Self> {
-        Ok(match ident.to_string().as_str() {
-            "value" => Kind::Value,
-            "by_value" => Kind::ByValue,
-            "lvalue_ref" => Kind::Ref,
-            "const_lvalue_ref" => Kind::ConstRef,
-            "rvalue_ref" => Kind::RvalueRef,
-            "const_rvalue_ref" => Kind::ConstRvalueRef,
-            _ => return Err(syn::Error::new(ident.span(), "unknown parameter kind")),
-        })
-    }
-
-    fn passing(self) -> TokenStream2 {
-        let passing = match self {
-            Kind::Value | Kind::ByValue => "Value",
-            Kind::Ref => "LvalueRef",
-            Kind::ConstRef => "ConstLvalueRef",
-            Kind::RvalueRef | Kind::ConstRvalueRef => "RvalueRef",
-        };
-        let passing = format_ident!("{}", passing);
-        quote!(::libcc2rs::overload::Passing::#passing)
-    }
-
-    // The reference a parameter of this kind is in the Constructor
-    // arguments, or None for a value.
-    fn reference(self, ty: &TokenStream2, is_unsafe: bool) -> Option<TokenStream2> {
-        let (lvalue, rvalue) = if is_unsafe {
-            (
-                quote!(::libcc2rs::LvalueRefUnsafe),
-                quote!(::libcc2rs::RvalueRefUnsafe),
-            )
-        } else {
-            (quote!(::libcc2rs::LvalueRef), quote!(::libcc2rs::RvalueRef))
-        };
-        match self {
-            Kind::Value => None,
-            Kind::ByValue | Kind::Ref => Some(quote!(#lvalue<#ty>)),
-            Kind::ConstRef => Some(quote!(#lvalue<::libcc2rs::Const<#ty>>)),
-            Kind::RvalueRef => Some(quote!(#rvalue<#ty>)),
-            Kind::ConstRvalueRef => Some(quote!(#rvalue<::libcc2rs::Const<#ty>>)),
-        }
-    }
-}
-
-struct Parameter {
-    kind: Kind,
-    ty: Type,
-}
-
-impl Parse for Parameter {
-    fn parse(input: ParseStream) -> syn::Result<Self> {
-        let kind: Ident = input.parse()?;
-        let content;
-        parenthesized!(content in input);
-        Ok(Parameter {
-            kind: Kind::parse(&kind)?,
-            ty: content.parse()?,
-        })
-    }
-}
+// say that S is copy or move constructible. Parameters, and the object
+// parameter of a conversion function, are their Rust types, whose Parameter
+// impls say how they are passed. A conversion function is an ordinary method,
+// which returns its result, or writes it through its return slot with
+// return_slot. ConversionsUnsafe is the same for the unsafe model.
 
 struct Constructor {
     method: Ident,
     is_explicit: bool,
-    params: Vec<Parameter>,
+    params: Vec<Type>,
 }
 
 impl Parse for Constructor {
@@ -116,7 +46,7 @@ impl Parse for Constructor {
             is_explicit = true;
             input.parse::<Option<Token![,]>>()?;
         }
-        let params = Punctuated::<Parameter, Token![,]>::parse_terminated(input)?;
+        let params = Punctuated::<Type, Token![,]>::parse_terminated(input)?;
         Ok(Constructor {
             method,
             is_explicit,
@@ -127,37 +57,43 @@ impl Parse for Constructor {
 
 struct ConversionFunction {
     method: Ident,
+    object: Type,
     to: Type,
-    object: Kind,
     is_explicit: bool,
+    return_slot: bool,
 }
 
 impl Parse for ConversionFunction {
     fn parse(input: ParseStream) -> syn::Result<Self> {
         let method = input.parse()?;
         input.parse::<Token![,]>()?;
-        let to = input.parse()?;
+        let object = input.parse()?;
         input.parse::<Token![,]>()?;
-        let object = Kind::parse(&input.parse()?)?;
-        let mut is_explicit = false;
-        if input.parse::<Option<Token![,]>>()?.is_some() {
-            let spelled: Ident = input.parse()?;
-            if spelled != "explicit" {
-                return Err(syn::Error::new(spelled.span(), "expected `explicit`"));
+        let to = input.parse()?;
+        let (mut is_explicit, mut return_slot) = (false, false);
+        while input.parse::<Option<Token![,]>>()?.is_some() {
+            let flag: Ident = input.parse()?;
+            if flag == "explicit" {
+                is_explicit = true;
+            } else if flag == "return_slot" {
+                return_slot = true;
+            } else {
+                return Err(syn::Error::new(
+                    flag.span(),
+                    "expected `explicit` or `return_slot`",
+                ));
             }
-            is_explicit = true;
         }
         Ok(ConversionFunction {
             method,
-            to,
             object,
+            to,
             is_explicit,
+            return_slot,
         })
     }
 }
 
-// A special member: whether S has it, and the inherent method that holds its
-// body when this derive implements its trait.
 pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
@@ -193,19 +129,23 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     }
 
-    let (trait_name, table_ty, cast, ptr_ty) = if is_unsafe {
+    let (trait_name, parameter, table_ty, cast, ptr_ty, arg) = if is_unsafe {
         (
             quote!(::libcc2rs::overload::ConversionsUnsafe),
+            quote!(::libcc2rs::overload::ParameterUnsafe),
             quote!(::libcc2rs::overload::Table<*mut ::std::ffi::c_void>),
             format_ident!("cast"),
             quote!(*mut Self),
+            quote!(args),
         )
     } else {
         (
             quote!(::libcc2rs::overload::Conversions),
+            quote!(::libcc2rs::overload::Parameter),
             quote!(::libcc2rs::overload::Table<::libcc2rs::AnyPtr>),
             format_ident!("downcast"),
             quote!(::libcc2rs::Ptr<Self>),
+            quote!(&args),
         )
     };
     let suffix = if is_unsafe { "Unsafe" } else { "" };
@@ -218,23 +158,13 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         quote!(fn)
     };
     let table_of = |ty: &TokenStream2| quote!(<#ty as #trait_name>::table);
+    let param_of = |ty: &Type| quote!(<#ty as #parameter>::param());
+    let bind = |ty: &Type, i: usize| quote!(<#ty as #parameter>::bind(#arg[#i]));
 
     let candidates = constructors.iter().map(|ctor| {
         let method = &ctor.method;
-        let params = ctor.params.iter().map(|param| {
-            let ty = &param.ty;
-            let table = table_of(&quote!(#ty));
-            let passing = param.kind.passing();
-            quote!(::libcc2rs::overload::Param { table: #table, passing: #passing })
-        });
-        let values = ctor.params.iter().enumerate().map(|(i, param)| {
-            let ty = &param.ty;
-            let pointer = quote!(args[#i].#cast::<#ty>());
-            match param.kind.reference(&quote!(#ty), is_unsafe) {
-                Some(reference) => quote!(<#reference>::bind(#pointer)),
-                None => quote!(#pointer.read()),
-            }
-        });
+        let params = ctor.params.iter().map(param_of);
+        let values = ctor.params.iter().enumerate().map(|(i, ty)| bind(ty, i));
         let is_explicit = ctor.is_explicit;
         quote! {
             ::libcc2rs::overload::Candidate {
@@ -252,27 +182,24 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let conversions = functions.iter().map(|function| {
         let method = &function.method;
         let to = &function.to;
-        let object = function
-            .object
-            .reference(&self_ty, is_unsafe)
-            .expect("a conversion function takes its object by reference");
-        let passing = function.object.passing();
-        let self_table = table_of(&self_ty);
+        let param = param_of(&function.object);
         let result = table_of(&quote!(#to));
         let is_explicit = function.is_explicit;
+        let this = quote!(args[0].#cast::<#self_ty>());
+        let to_ptr = quote!(to.#cast::<#to>());
+        let body = if function.return_slot {
+            quote!(<#self_ty>::#method(#this, #to_ptr))
+        } else {
+            quote!(#to_ptr.write(<#self_ty>::#method(#this)))
+        };
         quote! {
             ::libcc2rs::overload::Candidate {
-                params: vec![::libcc2rs::overload::Param { table: #self_table, passing: #passing }],
+                params: vec![#param],
                 is_explicit: #is_explicit,
                 result: Some(#result),
                 call: |to, args| {
                     #[allow(unused_unsafe)]
-                    unsafe {
-                        <#self_ty>::#method(
-                            <#object>::bind(args[0].#cast::<#self_ty>()),
-                            to.#cast::<#to>(),
-                        )
-                    }
+                    unsafe { #body }
                 },
             }
         }
@@ -280,21 +207,11 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
 
     let impls = constructors.iter().map(|ctor| {
         let method = &ctor.method;
-        let arg_types: Vec<_> = ctor
-            .params
-            .iter()
-            .map(|param| {
-                let ty = &param.ty;
-                param
-                    .kind
-                    .reference(&quote!(#ty), is_unsafe)
-                    .unwrap_or_else(|| quote!(#ty))
-            })
-            .collect();
-        let names: Vec<_> = (0..arg_types.len()).map(|i| format_ident!("a{}", i)).collect();
+        let types = &ctor.params;
+        let names: Vec<_> = (0..types.len()).map(|i| format_ident!("a{}", i)).collect();
         quote! {
-            impl #impl_generics ::libcc2rs::#constructor<(#(#arg_types,)*)> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, (#(#names,)*): (#(#arg_types,)*)) {
+            impl #impl_generics ::libcc2rs::#constructor<(#(#types,)*)> for #self_ty #where_clause {
+                #fn_kw constructor(this: #ptr_ty, (#(#names,)*): (#(#types,)*)) {
                     #[allow(unused_unsafe)]
                     unsafe { <#self_ty>::#method(this, #(#names),*) }
                 }
@@ -302,8 +219,10 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     });
 
-    let copy_ref = Kind::ConstRef.reference(&self_ty, is_unsafe).unwrap();
-    let move_ref = Kind::RvalueRef.reference(&self_ty, is_unsafe).unwrap();
+    let lvalue_ref = format_ident!("LvalueRef{}", suffix);
+    let rvalue_ref = format_ident!("RvalueRef{}", suffix);
+    let copy_ref = quote!(::libcc2rs::#lvalue_ref<::libcc2rs::Const<#self_ty>>);
+    let move_ref = quote!(::libcc2rs::#rvalue_ref<#self_ty>);
     let special = |trait_: &Ident, method: &str, reference: &TokenStream2, exists: bool| {
         if !exists {
             let message = format!("{} has no {}", name, method);

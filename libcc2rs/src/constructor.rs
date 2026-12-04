@@ -56,14 +56,11 @@ pub trait MoveConstructible: Constructor<(RvalueRef<Self>,)> + ByteRepr + Sized 
 
 impl<T: Constructor<(RvalueRef<T>,)> + ByteRepr> MoveConstructible for T {}
 
-
 pub trait TriviallyMoveConstructible: MoveConstructible {
     fn trivial_move(src: &mut Self) -> Self;
 }
 
-pub trait CopyConstructible:
-    MoveConstructible + Constructor<(LvalueRef<Const<Self>>,)>
-{
+pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Self>>,)> {
     fn copy_constructor(this: Ptr<Self>, src: LvalueRef<Const<Self>>) {
         <Self as Constructor<(LvalueRef<Const<Self>>,)>>::constructor(this, (src,))
     }
@@ -110,7 +107,6 @@ pub trait CopyConstructible:
 }
 
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
-
 
 pub trait TriviallyCopyConstructible: CopyConstructible {
     fn trivial_copy(src: &Self) -> Self;
@@ -184,9 +180,7 @@ pub trait DefaultConstructibleUnsafe: ConstructorUnsafe<()> + Sized {
 
 impl<T: ConstructorUnsafe<()>> DefaultConstructibleUnsafe for T {}
 
-pub trait MoveConstructibleUnsafe:
-    ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> + Sized
-{
+pub trait MoveConstructibleUnsafe: ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> + Sized {
     /// # Safety
     /// `this` is storage for an object, and `src` refers to a live object.
     unsafe fn move_constructor(this: *mut Self, src: RvalueRefUnsafe<Self>) {
@@ -195,7 +189,6 @@ pub trait MoveConstructibleUnsafe:
 }
 
 impl<T: ConstructorUnsafe<(RvalueRefUnsafe<T>,)>> MoveConstructibleUnsafe for T {}
-
 
 pub trait CopyConstructibleUnsafe:
     MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
@@ -213,7 +206,6 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
     CopyConstructibleUnsafe for T
 {
 }
-
 
 pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
     /// # Safety
@@ -821,7 +813,6 @@ impl<T: FnSig> Constructor<(RvalueRef<Self>,)> for FnPtr<T> {
     }
 }
 
-
 impl<T: FnSig> TriviallyMoveConstructible for FnPtr<T> {
     fn trivial_move(src: &mut Self) -> Self {
         src.move_from()
@@ -834,7 +825,6 @@ impl<T: FnSig> Constructor<(LvalueRef<Const<Self>>,)> for FnPtr<T> {
         this.with_mut(|dst| *dst = value);
     }
 }
-
 
 impl<T: FnSig> TriviallyCopyConstructible for FnPtr<T> {
     fn trivial_copy(src: &Self) -> Self {
@@ -879,14 +869,12 @@ impl<T: FnSig> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for FnPtr<T> {
     }
 }
 
-
 impl<T: FnSig> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for FnPtr<T> {
     unsafe fn constructor(this: *mut Self, (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,)) {
         let src = src.as_const_ptr();
         unsafe { std::ptr::write(this, (*src).copy_from()) }
     }
 }
-
 
 impl<T: FnSig> TriviallyMoveConstructibleUnsafe for FnPtr<T> {
     unsafe fn trivial_move(src: *mut Self) -> Self {
@@ -959,7 +947,6 @@ impl<T: MoveConstructible + ZeroInitialization + ByteRepr> Constructor<(RvalueRe
     }
 }
 
-
 impl<T: TriviallyMoveConstructible + ZeroInitialization + ByteRepr> TriviallyMoveConstructible
     for Box<[T]>
 {
@@ -968,19 +955,15 @@ impl<T: TriviallyMoveConstructible + ZeroInitialization + ByteRepr> TriviallyMov
     }
 }
 
-impl<T: CopyConstructible + ZeroInitialization + ByteRepr>
-    Constructor<(LvalueRef<Const<Self>>,)> for Box<[T]>
+impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRef<Const<Self>>,)>
+    for Box<[T]>
 {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         construct_elems(&this, &src.as_pointer(), |dst, src| {
-            <T as Constructor<(LvalueRef<Const<T>>,)>>::constructor(
-                dst,
-                (LvalueRef::bind(src),),
-            )
+            <T as Constructor<(LvalueRef<Const<T>>,)>>::constructor(dst, (LvalueRef::bind(src),))
         });
     }
 }
-
 
 impl<T: TriviallyCopyConstructible + ZeroInitialization + ByteRepr> TriviallyCopyConstructible
     for Box<[T]>
@@ -1047,9 +1030,8 @@ impl<T: MoveConstructibleUnsafe, const N: usize> ConstructorUnsafe<(RvalueRefUns
     }
 }
 
-
-impl<T: CopyConstructibleUnsafe, const N: usize>
-    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for [T; N]
+impl<T: CopyConstructibleUnsafe, const N: usize> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
+    for [T; N]
 {
     unsafe fn constructor(this: *mut Self, (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,)) {
         let src = src.as_const_ptr();
@@ -1064,7 +1046,6 @@ impl<T: CopyConstructibleUnsafe, const N: usize>
         }
     }
 }
-
 
 impl<T: TriviallyMoveConstructibleUnsafe, const N: usize> TriviallyMoveConstructibleUnsafe
     for [T; N]

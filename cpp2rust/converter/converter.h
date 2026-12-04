@@ -101,11 +101,25 @@ public:
 
   std::string GetTemplateArgumentAsString(const clang::TemplateArgument &arg);
 
-  bool IsReferenceToObject(clang::QualType type) const;
-
   std::string GetReferenceMarkerAsString(clang::QualType type);
 
   virtual const char *GetReferenceMarker(bool is_rvalue) const;
+
+  virtual const char *GetParameterObjectMarker() const;
+
+  std::string GetParameterObjectType(clang::QualType type);
+
+  void EmitConversionsAttrs(const clang::CXXRecordDecl *decl);
+
+  virtual const char *GetConversionsTrait() const;
+
+  std::string GetConstructorArgType(const clang::ParmVarDecl *param);
+
+  virtual std::string GetParamTypeAsString(const clang::ParmVarDecl *param);
+
+
+
+
 
   virtual std::string CollapseReference(std::string_view result,
                                         clang::QualType referred,
@@ -197,8 +211,6 @@ public:
   void EmitReprC(clang::RecordDecl *decl);
   void EmitDerives(const clang::RecordDecl *decl);
 
-  void EmitConversionAttrs(clang::CXXRecordDecl *decl);
-
   virtual void EmitRustUnion(clang::RecordDecl *decl);
 
   virtual bool EmitsReprCForRecords() const { return true; }
@@ -273,9 +285,6 @@ public:
 
   virtual const char *GetConstructorWrite() const;
 
-  virtual std::string
-  GetConstructorPath(const clang::CXXConstructorDecl *ctor) const;
-
   // A variable named name that holds zero-initialized storage for a record,
   // in which a constructor constructs the record.
   virtual std::string
@@ -298,7 +307,7 @@ public:
 
   virtual const char *TakePlacementValue() const;
 
-  virtual const char *GetReturnSlotReceiver() const;
+  virtual std::string GetReturnSlotReceiver(std::string_view slot) const;
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
@@ -395,11 +404,6 @@ public:
                      llvm::ArrayRef<clang::TemplateArgument> bindings,
                      clang::Expr *expr, llvm::ArrayRef<clang::Expr *> args,
                      TempMaterializationCtx *ctx);
-
-  std::string ConvertConversion(clang::QualType to, clang::QualType from,
-                                bool is_move, const std::string &ptr);
-
-  virtual const char *GetConversionTraitName() const;
 
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
@@ -1004,6 +1008,7 @@ protected:
                                        const clang::CXXRecordDecl *decl,
                                        std::string_view value);
 
+
   virtual std::string
   GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
                               bool returns_ref, std::string_view result);
@@ -1024,7 +1029,8 @@ protected:
   virtual std::string
   GetAssignmentTraitSignature(const RecordTrait &trait) const;
 
-  std::string GetCopyOrMoveSourceType(const RecordTrait &trait) const;
+  std::string GetCopyOrMoveSourceType(const RecordTrait &trait,
+                                      std::string_view self = "Self") const;
 
   virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
 
@@ -1236,6 +1242,7 @@ protected:
   bool in_function_formals_ = false;
 
   std::string ufcs_receiver_;
+
   bool in_const_initializer_ = false;
   bool constant_evaluated_ = false;
   std::optional<bool> autoref_mut_;

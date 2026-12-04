@@ -13,7 +13,10 @@ use std::ffi::c_void;
 
 use crate::initialization::ZeroInitializationUnsafe as _;
 use crate::rc::Ptr;
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reference::{
+    Const, LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe, RvalueRef,
+    RvalueRefUnsafe,
+};
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
@@ -200,6 +203,138 @@ impl<T: ConversionsUnsafe> AsArgUnsafe for LvalueRefUnsafe<Const<T>> {
 impl<T: ConversionsUnsafe> AsArgUnsafe for RvalueRefUnsafe<T> {
     fn as_arg(&self) -> Arg<*mut c_void> {
         Arg::rvalue_unsafe(self.as_ptr())
+    }
+}
+
+pub trait Parameter: Sized {
+    fn param() -> Param<AnyPtr>;
+
+    fn bind(object: &AnyPtr) -> Self;
+}
+
+impl<T: Conversions + crate::TriviallyCopyable> Parameter for T {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::Value }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        object.downcast::<T>().read()
+    }
+}
+
+impl<T: Conversions> Parameter for ParameterObject<T> {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::Value }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        ParameterObject::bind(object.downcast::<T>())
+    }
+}
+
+impl<T: Conversions> Parameter for LvalueRef<T> {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::LvalueRef }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        LvalueRef::bind(object.downcast::<T>())
+    }
+}
+
+impl<T: Conversions> Parameter for LvalueRef<Const<T>> {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::ConstLvalueRef }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        LvalueRef::bind(object.downcast::<T>())
+    }
+}
+
+impl<T: Conversions> Parameter for RvalueRef<T> {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::RvalueRef }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        RvalueRef::bind(object.downcast::<T>())
+    }
+}
+
+impl<T: Conversions> Parameter for RvalueRef<Const<T>> {
+    fn param() -> Param<AnyPtr> {
+        Param { table: T::table, passing: Passing::RvalueRef }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        RvalueRef::bind(object.downcast::<T>())
+    }
+}
+
+pub trait ParameterUnsafe: Sized {
+    fn param() -> Param<*mut c_void>;
+
+    unsafe fn bind(object: *mut c_void) -> Self;
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for T {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::Value }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        unsafe { object.cast::<T>().read() }
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for ParameterObjectUnsafe<T> {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::Value }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        ParameterObjectUnsafe::bind(object.cast::<T>())
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<T> {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::LvalueRef }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        LvalueRefUnsafe::bind(object.cast::<T>())
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<Const<T>> {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::ConstLvalueRef }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        LvalueRefUnsafe::bind(object.cast::<T>())
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<T> {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::RvalueRef }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        RvalueRefUnsafe::bind(object.cast::<T>())
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<Const<T>> {
+    fn param() -> Param<*mut c_void> {
+        Param { table: T::table, passing: Passing::RvalueRef }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        RvalueRefUnsafe::bind(object.cast::<T>())
     }
 }
 
@@ -1159,7 +1294,9 @@ mod tests {
     fn conversions_of_equal_rank_are_ambiguous() {
         // long l = ratio; int -> long and double -> long rank the same.
         let ratio = object(Ratio(9, 2));
-        convert_with(object(0_i64).as_pointer(), Arg::const_lvalue(ratio.as_pointer()),
+        convert_with(
+            object(0_i64).as_pointer(),
+            Arg::const_lvalue(ratio.as_pointer()),
         );
     }
 
@@ -1168,11 +1305,15 @@ mod tests {
         // Meters m = 2.0; the explicit Meters(double) is not a candidate, so
         // 2.0 converts to long for Meters(long).
         let meters = object(Meters(0));
-        convert_with(meters.as_pointer(), Arg::rvalue(object(2.0_f64).as_pointer()),
+        convert_with(
+            meters.as_pointer(),
+            Arg::rvalue(object(2.0_f64).as_pointer()),
         );
         assert_eq!(meters.borrow().0, 2);
         // Meters m(2.0); direct-initialization picks the exact match.
-        construct_with(meters.as_pointer(), &[Arg::rvalue(object(2.0_f64).as_pointer())],
+        construct_with(
+            meters.as_pointer(),
+            &[Arg::rvalue(object(2.0_f64).as_pointer())],
         );
         assert_eq!(meters.borrow().0, 2000);
     }
@@ -1181,9 +1322,7 @@ mod tests {
     fn arithmetic_copy_initialization_unsafe() {
         let mut from = 300_i32;
         let mut to = 0_u8;
-        unsafe {
-            convert_with_unsafe(&raw mut to, Arg::const_lvalue_unsafe(&raw const from))
-        };
+        unsafe { convert_with_unsafe(&raw mut to, Arg::const_lvalue_unsafe(&raw const from)) };
         assert_eq!(to, 44);
         let mut pair = (0_i64, 0.0_f64);
         let mut source = (3_i64, 1.5_f64);

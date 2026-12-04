@@ -104,6 +104,16 @@ impl<T: ByteRepr> FnPtrArg for Ptr<T> {
     }
 }
 
+impl<T: ByteRepr> FnPtrArg for crate::ParameterObject<T> {
+    #[inline]
+    fn to_repr(self) -> ArgRepr {
+        self.as_pointer().to_repr()
+    }
+    fn from_repr(r: ArgRepr) -> Self {
+        Self::bind(Ptr::from_repr(r))
+    }
+}
+
 impl FnPtrArg for AnyPtr {
     #[inline]
     fn to_repr(self) -> ArgRepr {
@@ -126,6 +136,16 @@ impl FnPtrArg for Box<[VaArg]> {
     }
     fn from_repr(r: ArgRepr) -> Self {
         record_from_repr(r)
+    }
+}
+
+impl<T: 'static> FnPtrArg for crate::ParameterObjectUnsafe<T> {
+    #[inline]
+    fn to_repr(self) -> ArgRepr {
+        self.as_ptr().to_repr()
+    }
+    fn from_repr(r: ArgRepr) -> Self {
+        Self::bind(<*mut T>::from_repr(r))
     }
 }
 

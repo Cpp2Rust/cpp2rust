@@ -98,7 +98,6 @@ macro_rules! reference {
             }
         }
 
-
         impl<T: Cv + 'static> Constructor<(LvalueRef<Const<Self>>,)> for $name<T>
         where
             T::Object: ByteRepr,
@@ -107,7 +106,6 @@ macro_rules! reference {
                 this.write(src.as_pointer().with(Self::clone));
             }
         }
-
 
         impl<T: Cv + 'static> Destructible for $name<T>
         where
@@ -252,14 +250,12 @@ macro_rules! reference_unsafe {
             }
         }
 
-
         impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
             unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let src = src.as_const_ptr();
                 unsafe { std::ptr::write(this, *src) }
             }
         }
-
 
         impl<T> DestructibleUnsafe for $name<T> {
             unsafe fn destroy(_this: *mut Self) {}
@@ -307,6 +303,43 @@ macro_rules! reference_unsafe {
 
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
+
+pub struct ParameterObject<T>(Ptr<T>);
+
+impl<T> ParameterObject<T> {
+    #[inline]
+    pub fn bind(ptr: Ptr<T>) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_pointer(&self) -> Ptr<T> {
+        self.0.clone()
+    }
+}
+
+pub struct ParameterObjectUnsafe<T>(*mut T);
+
+impl<T> ParameterObjectUnsafe<T> {
+    #[inline]
+    pub fn bind(ptr: *mut T) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_ptr(&self) -> *mut T {
+        self.0
+    }
+}
+
+impl<T> Clone for ParameterObjectUnsafe<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<T> Copy for ParameterObjectUnsafe<T> {}
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
