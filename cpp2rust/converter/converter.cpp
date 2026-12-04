@@ -4583,7 +4583,9 @@ void Converter::ConvertScalarInitList(clang::InitListExpr *expr) {
 void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
                                       bool is_empty) {
   auto qual_type = expr->getType();
-  if (is_empty) {
+  auto *cxx = qual_type->getAsCXXRecordDecl();
+  if (is_empty && (!cxx || cxx->isUnion() || !IsUserDefinedDecl(cxx) ||
+                   cxx->hasTrivialDefaultConstructor())) {
     StrCat(GetDefaultAsString(qual_type));
     return;
   }
