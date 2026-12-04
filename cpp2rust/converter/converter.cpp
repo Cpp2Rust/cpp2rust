@@ -4940,6 +4940,8 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
       converted = std::format("{}::bind({})",
                               GetReferenceMarker(type->isRValueReferenceType()),
                               converted);
+    } else if (is_init && UsesPointerMarker(type)) {
+      converted = std::format("{}::bind({})", GetPointerMarker(), converted);
     }
     args += std::format("{}{}", i ? ", " : "", converted);
   }
@@ -5834,8 +5836,10 @@ void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
     for (auto *param : DefinitionParameters(decl)) {
       auto name = GetNamedDeclAsString(param);
       auto type = GetConvertedVarType(param);
-      StrCat(std::format("{}{}: {},", NeedsMut(param, type, name) ? "mut " : "",
-                         name, GetConstructorArgType(param)));
+      bool is_mut =
+          NeedsMut(param, type, name) && !UsesPointerMarker(param->getType());
+      StrCat(std::format("{}{}: {},", is_mut ? "mut " : "", name,
+                         GetConstructorArgType(param)));
     }
     return;
   }
@@ -5867,9 +5871,14 @@ void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
   }
   if (clang::isa<clang::CXXConstructorDecl>(decl)) {
     for (auto *param : DefinitionParameters(decl)) {
-      if (auto type = param->getType(); IsReferenceToObject(type)) {
-        auto name = GetNamedDeclAsString(param);
+      auto type = param->getType();
+      auto name = GetNamedDeclAsString(param);
+      if (IsReferenceToObject(type)) {
         StrCat(std::format("let {} = {};", name,
+                           GetReferredObjectPointer(name, type)));
+      } else if (UsesPointerMarker(type)) {
+        bool is_mut = NeedsMut(param, GetConvertedVarType(param), name);
+        StrCat(std::format("let {}{} = {};", is_mut ? "mut " : "", name,
                            GetReferredObjectPointer(name, type)));
       }
     }
@@ -7278,17 +7287,26 @@ std::vector<bool> Converter::ArgsToEvaluateFirst(
   return first;
 }
 
+std::string Converter::GetCvObjectAsString(clang::QualType object) {
+  auto spelling = GetUnboxedTypeAsString(object.getUnqualifiedType());
+  if (object.isVolatileQualified()) {
+    spelling = std::format("Volatile<{}>", spelling);
+  }
+  if (object.isConstQualified()) {
+    spelling = std::format("Const<{}>", spelling);
+  }
+  return spelling;
+}
+
 std::string Converter::GetReferenceMarkerAsString(clang::QualType type) {
-  auto pointee = type->getPointeeType();
-  auto object = GetUnboxedTypeAsString(pointee.getUnqualifiedType());
-  if (pointee.isVolatileQualified()) {
-    object = std::format("Volatile<{}>", object);
-  }
-  if (pointee.isConstQualified()) {
-    object = std::format("Const<{}>", object);
-  }
   return std::format("{}<{}>",
-                     GetReferenceMarker(type->isRValueReferenceType()), object);
+                     GetReferenceMarker(type->isRValueReferenceType()),
+                     GetCvObjectAsString(type->getPointeeType()));
+}
+
+std::string Converter::GetPointerMarkerAsString(clang::QualType type) {
+  return std::format("{}<{}>", GetPointerMarker(),
+                     GetCvObjectAsString(type->getPointeeType()));
 }
 
 const char *Converter::GetReferenceMarker(bool is_rvalue) const {
@@ -7298,6 +7316,8 @@ const char *Converter::GetReferenceMarker(bool is_rvalue) const {
 const char *Converter::GetParameterObjectMarker() const {
   return "ParameterObjectUnsafe";
 }
+
+const char *Converter::GetPointerMarker() const { return "PointerUnsafe"; }
 
 std::string Converter::GetParameterObjectType(clang::QualType type) {
   return std::format("{}<{}>", GetParameterObjectMarker(),
@@ -7389,6 +7409,9 @@ std::string Converter::GetConstructorArgType(const clang::ParmVarDecl *param) {
   }
   if (IsReferenceToObject(type)) {
     return GetReferenceMarkerAsString(type);
+  }
+  if (UsesPointerMarker(type)) {
+    return GetPointerMarkerAsString(type);
   }
   return GetParamTypeAsString(param);
 }

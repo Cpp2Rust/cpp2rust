@@ -303,6 +303,34 @@ macro_rules! reference_unsafe {
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
 
+pub struct Pointer<T: Cv>(Ptr<T::Object>);
+
+impl<T: Cv> Pointer<T> {
+    #[inline]
+    pub fn bind(ptr: Ptr<T::Object>) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_pointer(&self) -> Ptr<T::Object> {
+        self.0.clone()
+    }
+}
+
+pub struct PointerUnsafe<T>(*mut std::ffi::c_void, PhantomData<T>);
+
+impl<T> PointerUnsafe<T> {
+    #[inline]
+    pub fn bind<U>(ptr: *const U) -> Self {
+        Self(ptr.cast_mut().cast(), PhantomData)
+    }
+
+    #[inline]
+    pub fn as_ptr(&self) -> *mut T {
+        self.0.cast()
+    }
+}
+
 pub struct ParameterObject<T>(Ptr<T>);
 
 impl<T> ParameterObject<T> {

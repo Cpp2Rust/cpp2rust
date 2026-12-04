@@ -269,14 +269,15 @@ pub struct Tag {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, Ptr< i8 > )]
+#[constructor(constructor_1, Pointer<Const<i8 >>)]
 #[byte_size(4)]
 pub struct Name {
     #[offset(0)]
     pub len: i32,
 }
 impl Name {
-    pub fn constructor_1(this: Ptr<Self>, mut s: Ptr<i8>) {
+    pub fn constructor_1(this: Ptr<Self>, s: Pointer<Const<i8>>) {
+        let mut s = s.as_pointer();
         field!(this, len).write(0);
         'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
             field!(this, len).with_mut(|__v| {
@@ -598,12 +599,18 @@ fn main_0() -> i32 {
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"ab"));
+            Name::constructor_1(
+                __v.as_pointer(),
+                Pointer::bind(Ptr::<i8>::from_string_literal(b"ab")),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"cde"));
+            Name::constructor_1(
+                __v.as_pointer(),
+                Pointer::bind(Ptr::<i8>::from_string_literal(b"cde")),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));

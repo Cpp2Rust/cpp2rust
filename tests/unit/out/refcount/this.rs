@@ -19,9 +19,9 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[constructor(constructor_2, value(i32 ), value(Ptr< S > ))]
-#[constructor(constructor_3, value(i32 ), value(Ptr< S > ))]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, i32 , Pointer<S >)]
+#[constructor(constructor_3, i32 , Pointer<Const<S >>)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]
@@ -35,7 +35,8 @@ impl S {
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
+    pub fn constructor_2(this: Ptr<Self>, mut a: i32, other: Pointer<S>) {
+        let mut other = other.as_pointer();
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
@@ -44,7 +45,8 @@ impl S {
             field!(this, self__).write((other).clone());
         }
     }
-    pub fn constructor_3(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
+    pub fn constructor_3(this: Ptr<Self>, mut a: i32, other: Pointer<Const<S>>) {
+        let mut other = other.as_pointer();
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
@@ -127,7 +129,7 @@ pub fn bump_0(mut p: Ptr<S>) {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct D {
     #[offset(0)]
@@ -203,14 +205,17 @@ fn main_0() -> i32 {
     );
     assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
-    object!(u, S::constructor_2(1, (s.as_pointer())));
+    object!(u, S::constructor_2(1, Pointer::bind((s.as_pointer()))));
     assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     let s_const: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         S::constructor_1(__v.as_pointer(), 100);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    object!(u1, S::constructor_3(1, (s_const.as_pointer())));
+    object!(
+        u1,
+        S::constructor_3(1, Pointer::bind((s_const.as_pointer())))
+    );
     assert!(({ (*u1.borrow()).self__.clone() }).is_null());
     return 0;
 }

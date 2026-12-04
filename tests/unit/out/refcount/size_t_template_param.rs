@@ -24,14 +24,15 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, Ptr< u64 > )]
+#[constructor(constructor_1, Pointer<Const<u64 >>)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<u64>) {
+    pub fn constructor_1(this: Ptr<Self>, p: Pointer<Const<u64>>) {
+        let mut p = p.as_pointer();
         field!(this, v).write((elem!(p, 1).read()));
     }
 }
@@ -81,7 +82,9 @@ fn main_0() -> i32 {
     let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([4_usize, 5_usize])));
     object!(
         pc,
-        PtrCtor_unsigned_long_::constructor_1((a2.decay()).reinterpret_cast::<u64>())
+        PtrCtor_unsigned_long_::constructor_1(Pointer::bind(
+            (a2.decay()).reinterpret_cast::<u64>()
+        ))
     );
     assert!(({ (*pc.borrow()).v } == 5_u64));
     let v1: Value<usize> = Rc::new(RefCell::new(6_usize));

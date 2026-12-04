@@ -107,6 +107,12 @@ public:
 
   virtual const char *GetParameterObjectMarker() const;
 
+  virtual const char *GetPointerMarker() const;
+
+  std::string GetPointerMarkerAsString(clang::QualType type);
+
+  std::string GetCvObjectAsString(clang::QualType object);
+
   std::string GetParameterObjectType(clang::QualType type);
 
   void EmitConversionsAttrs(const clang::CXXRecordDecl *decl);

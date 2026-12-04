@@ -1521,13 +1521,17 @@ bool HasConversionsTable(clang::QualType type) {
     return true;
   }
   if (type->isPointerType()) {
-    return !type->getPointeeType()->isFunctionType();
+    return HasConversionsTable(type->getPointeeType());
   }
   auto *record = type->getAsCXXRecordDecl();
   return record && record->isCompleteDefinition() &&
          IsUserDefinedDecl(record) && !record->isLambda() &&
          !record->isAbstract() && !record->isUnion() &&
          !record->isDependentContext();
+}
+
+bool UsesPointerMarker(clang::QualType type) {
+  return type->isPointerType() && HasConversionsTable(type);
 }
 
 bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion) {

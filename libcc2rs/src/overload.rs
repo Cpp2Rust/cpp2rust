@@ -14,8 +14,8 @@ use std::ffi::c_void;
 use crate::initialization::ZeroInitializationUnsafe as _;
 use crate::rc::Ptr;
 use crate::reference::{
-    Const, LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe, RvalueRef,
-    RvalueRefUnsafe,
+    Const, LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe, Pointer,
+    PointerUnsafe, RvalueRef, RvalueRefUnsafe,
 };
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
@@ -105,6 +105,9 @@ pub struct Table<P> {
     pub move_from: fn(dst: P, src: P),
     pub constructors: Vec<Candidate<P>>,
     pub conversion_functions: Vec<Candidate<P>>,
+    // The type whose objects convert to this type by a qualification
+    // conversion ([conv.qual]).
+    pub qualification_of: Option<TypeId>,
 }
 
 pub trait Conversions: ByteRepr + Sized + 'static {
@@ -272,6 +275,50 @@ impl<T: Conversions> Parameter for RvalueRef<Const<T>> {
     }
 }
 
+impl<T: ByteRepr + 'static> Parameter for Pointer<T>
+where
+    Ptr<T>: Conversions,
+{
+    fn param() -> Param<AnyPtr> {
+        Param {
+            table: <Ptr<T> as Conversions>::table,
+            passing: Passing::Value,
+        }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        Pointer::bind(object.downcast::<Ptr<T>>().read())
+    }
+}
+
+fn const_pointer_table<T: ByteRepr + 'static>() -> Table<AnyPtr>
+where
+    Ptr<T>: Conversions,
+{
+    Table {
+        id: TypeId::of::<Pointer<Const<T>>>(),
+        name: "Ptr<Const>",
+        qualification_of: Some(TypeId::of::<Ptr<T>>()),
+        ..<Ptr<T> as Conversions>::table()
+    }
+}
+
+impl<T: ByteRepr + 'static> Parameter for Pointer<Const<T>>
+where
+    Ptr<T>: Conversions,
+{
+    fn param() -> Param<AnyPtr> {
+        Param {
+            table: const_pointer_table::<T>,
+            passing: Passing::Value,
+        }
+    }
+
+    fn bind(object: &AnyPtr) -> Self {
+        Pointer::bind(object.downcast::<Ptr<T>>().read())
+    }
+}
+
 pub trait ParameterUnsafe: Sized {
     fn param() -> Param<*mut c_void>;
 
@@ -295,6 +342,32 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for ParameterObjectUnsafe<T> {
 
     unsafe fn bind(object: *mut c_void) -> Self {
         ParameterObjectUnsafe::bind(object.cast::<T>())
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for PointerUnsafe<T> {
+    fn param() -> Param<*mut c_void> {
+        Param {
+            table: <*mut T as ConversionsUnsafe>::table,
+            passing: Passing::Value,
+        }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        PointerUnsafe::bind(unsafe { object.cast::<*mut T>().read() })
+    }
+}
+
+impl<T: ConversionsUnsafe> ParameterUnsafe for PointerUnsafe<Const<T>> {
+    fn param() -> Param<*mut c_void> {
+        Param {
+            table: <*const T as ConversionsUnsafe>::table,
+            passing: Passing::Value,
+        }
+    }
+
+    unsafe fn bind(object: *mut c_void) -> Self {
+        PointerUnsafe::bind(unsafe { object.cast::<*const T>().read() })
     }
 }
 
@@ -437,6 +510,7 @@ enum Rank {
 struct Standard {
     rank: Rank,
     converts: bool,
+    qualifies: bool,
     binds_rvalue_ref: bool,
     binds_to_const: bool,
 }
@@ -446,6 +520,7 @@ impl Standard {
         Standard {
             rank: Rank::Exact,
             converts: false,
+            qualifies: false,
             binds_rvalue_ref: false,
             binds_to_const: false,
         }
@@ -486,6 +561,12 @@ fn standard<P: Erased>(from: &Table<P>, to: &Table<P>) -> Option<Standard> {
     if from.id == to.id {
         return Some(Standard::identity());
     }
+    if to.qualification_of == Some(from.id) {
+        return Some(Standard {
+            qualifies: true,
+            ..Standard::identity()
+        });
+    }
     let (from_kind, to_kind) = (from.arithmetic?, to.arithmetic?);
     Some(Standard {
         rank: if promotes(from_kind, to_kind) {
@@ -494,6 +575,7 @@ fn standard<P: Erased>(from: &Table<P>, to: &Table<P>) -> Option<Standard> {
             Rank::Conversion
         },
         converts: true,
+        qualifies: false,
         binds_rvalue_ref: false,
         binds_to_const: false,
     })
@@ -590,6 +672,9 @@ fn user_sequence<P: Erased>(
 fn compare_standard(a: &Standard, b: &Standard) -> Ordering {
     a.rank
         .cmp(&b.rank)
+        // [over.ics.rank]/3.2.1: the identity is a proper subsequence of a
+        // qualification conversion.
+        .then(a.qualifies.cmp(&b.qualifies))
         // [over.ics.rank]/3.2.3: an rvalue binds better to an rvalue reference.
         .then(b.binds_rvalue_ref.cmp(&a.binds_rvalue_ref))
         // [over.ics.rank]/3.2.6: to a reference to the less cv-qualified type.
@@ -869,6 +954,7 @@ macro_rules! arithmetic_conversions {
                     move_from: |dst, src| Erased::write(&dst, Erased::read::<$ty>(&src)),
                     constructors: Vec::new(),
                     conversion_functions: Vec::new(),
+                    qualification_of: None,
                 }
             }
         }
@@ -885,6 +971,7 @@ macro_rules! arithmetic_conversions {
                     move_from: |dst, src| Erased::write(&dst, Erased::read::<$ty>(&src)),
                     constructors: Vec::new(),
                     conversion_functions: Vec::new(),
+                    qualification_of: None,
                 }
             }
         }
@@ -930,6 +1017,7 @@ where
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -965,6 +1053,7 @@ where
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -1007,6 +1096,7 @@ where
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -1031,6 +1121,7 @@ where
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -1050,23 +1141,27 @@ impl<T: 'static> ConversionsUnsafe for Option<Box<T>> {
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
 
 impl<T: 'static> ConversionsUnsafe for *mut T {
     fn table() -> Table<*mut c_void> {
-        raw_pointer_table::<*mut T>("*mut")
+        raw_pointer_table::<*mut T>("*mut", None)
     }
 }
 
 impl<T: 'static> ConversionsUnsafe for *const T {
     fn table() -> Table<*mut c_void> {
-        raw_pointer_table::<*const T>("*const")
+        raw_pointer_table::<*const T>("*const", Some(TypeId::of::<*mut T>()))
     }
 }
 
-fn raw_pointer_table<T: Copy + Default + 'static>(name: &'static str) -> Table<*mut c_void> {
+fn raw_pointer_table<T: Copy + Default + 'static>(
+    name: &'static str,
+    qualification_of: Option<TypeId>,
+) -> Table<*mut c_void> {
     Table {
         id: TypeId::of::<T>(),
         name,
@@ -1077,6 +1172,7 @@ fn raw_pointer_table<T: Copy + Default + 'static>(name: &'static str) -> Table<*
         move_from: |dst, src| unsafe { dst.cast::<T>().write(src.cast::<T>().read()) },
         constructors: Vec::new(),
         conversion_functions: Vec::new(),
+        qualification_of,
     }
 }
 
@@ -1106,6 +1202,7 @@ impl<T: ConversionsUnsafe + crate::ZeroInitializationUnsafe> ConversionsUnsafe f
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -1134,6 +1231,7 @@ where
             },
             constructors: Vec::new(),
             conversion_functions: Vec::new(),
+            qualification_of: None,
         }
     }
 }
@@ -1228,6 +1326,7 @@ mod tests {
                         },
                     },
                 ],
+                qualification_of: None,
             }
         }
     }
@@ -1281,6 +1380,7 @@ mod tests {
                     },
                 ],
                 conversion_functions: Vec::new(),
+                qualification_of: None,
             }
         }
     }
@@ -1346,6 +1446,7 @@ mod tests {
         let promote = Standard {
             rank: Rank::Promotion,
             converts: true,
+            qualifies: false,
             binds_rvalue_ref: false,
             binds_to_const: false,
         };

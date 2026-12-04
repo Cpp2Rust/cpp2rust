@@ -23,12 +23,13 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, *const u64 )]
+#[constructor(constructor_1, PointerUnsafe<Const<u64 >>)]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn constructor_1(this: *mut Self, mut p: *const u64) {
+    pub unsafe fn constructor_1(this: *mut Self, p: PointerUnsafe<Const<u64>>) {
+        let mut p = (p.as_ptr() as *const u64);
         (&raw mut (*this).v).write((*p.offset((1) as isize)));
     }
 }
@@ -77,9 +78,9 @@ unsafe fn main_0() -> i32 {
     let mut a2: [usize; 2] = [4_usize, 5_usize];
     object_unsafe!(
         pc,
-        PtrCtor_unsigned_long_::constructor_1(
+        PtrCtor_unsigned_long_::constructor_1(PointerUnsafe::bind(
             ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
-        )
+        ))
     );
     assert!(((pc.v) == (5_u64)));
     let mut v1: usize = 6_usize;

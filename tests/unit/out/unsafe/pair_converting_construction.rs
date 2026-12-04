@@ -240,12 +240,13 @@ pub struct Tag {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, *const libc::c_char )]
+#[constructor(constructor_1, PointerUnsafe<Const<libc::c_char >>)]
 pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn constructor_1(this: *mut Self, mut s: *const libc::c_char) {
+    pub unsafe fn constructor_1(this: *mut Self, s: PointerUnsafe<Const<libc::c_char>>) {
+        let mut s = (s.as_ptr() as *const libc::c_char);
         (&raw mut (*this).len).write(0);
         'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
             (*this).len.prefix_inc();
@@ -542,12 +543,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = ZeroInitializationUnsafe::zero_init();
-            Name::constructor_1(&raw mut __v, c"ab".as_ptr());
+            Name::constructor_1(&raw mut __v, PointerUnsafe::bind(c"ab".as_ptr()));
             __v
         },
         {
             let mut __v: Name = ZeroInitializationUnsafe::zero_init();
-            Name::constructor_1(&raw mut __v, c"cde".as_ptr());
+            Name::constructor_1(&raw mut __v, PointerUnsafe::bind(c"cde".as_ptr()));
             __v
         },
     );

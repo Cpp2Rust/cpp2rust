@@ -20,8 +20,8 @@ use std::rc::Rc;
 )]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, i32 , *mut S )]
-#[constructor(constructor_3, i32 , *const S )]
+#[constructor(constructor_2, i32 , PointerUnsafe<S >)]
+#[constructor(constructor_3, i32 , PointerUnsafe<Const<S >>)]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
@@ -31,7 +31,8 @@ impl S {
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, mut other: *mut S) {
+    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, other: PointerUnsafe<S>) {
+        let mut other = (other.as_ptr() as *mut S);
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
         if ((this) == (other)) {
@@ -40,7 +41,8 @@ impl S {
             (*this).self__ = other;
         }
     }
-    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, mut other: *const S) {
+    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, other: PointerUnsafe<Const<S>>) {
+        let mut other = (other.as_ptr() as *const S);
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
         if (((this).cast_const()) == (other)) {
@@ -219,14 +221,20 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    object_unsafe!(u, S::constructor_2(1, (&mut s as *mut S)));
+    object_unsafe!(
+        u,
+        S::constructor_2(1, PointerUnsafe::bind((&mut s as *mut S)))
+    );
     assert!(((u.self__) == (&mut s as *mut S)));
     let s_const: S = {
         let mut __v: S = ZeroInitializationUnsafe::zero_init();
         S::constructor_1(&raw mut __v, 100);
         __v
     };
-    object_unsafe!(u1, S::constructor_3(1, (&s_const as *const S)));
+    object_unsafe!(
+        u1,
+        S::constructor_3(1, PointerUnsafe::bind((&s_const as *const S)))
+    );
     assert!((u1.self__).is_null());
     return 0;
 }

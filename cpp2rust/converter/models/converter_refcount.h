@@ -33,6 +33,8 @@ public:
 
   const char *GetParameterObjectMarker() const override;
 
+  const char *GetPointerMarker() const override;
+
   std::string CollapseReference(std::string_view result,
                                 clang::QualType referred,
                                 bool is_place) override;

@@ -408,6 +408,8 @@ bool IsReferenceToObject(clang::QualType type);
 
 bool HasConversionsTable(clang::QualType type);
 
+bool UsesPointerMarker(clang::QualType type);
+
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
 
 bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion);

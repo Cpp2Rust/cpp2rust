@@ -65,7 +65,7 @@ impl Graph {
 )]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, Ptr< i32 > )]
+#[constructor(constructor_2, explicit, Pointer<i32 >)]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -76,7 +76,8 @@ impl Partial {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(Ptr::<i32>::null());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut q: Ptr<i32>) {
+    pub fn constructor_2(this: Ptr<Self>, q: Pointer<i32>) {
+        let mut q = q.as_pointer();
         field!(this, p).write((q).clone());
     }
 }
@@ -137,7 +138,7 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    object!(it, Partial::constructor_2(arr.decay()));
+    object!(it, Partial::constructor_2(Pointer::bind(arr.decay())));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }

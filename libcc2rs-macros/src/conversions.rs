@@ -288,6 +288,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                     move_from: #move_fn,
                     constructors: vec![#(#candidates),*],
                     conversion_functions: vec![#(#conversions),*],
+                    qualification_of: None,
                 }
             }
         }

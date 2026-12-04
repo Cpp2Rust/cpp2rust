@@ -322,6 +322,8 @@ const char *ConverterRefCount::GetParameterObjectMarker() const {
   return "ParameterObject";
 }
 
+const char *ConverterRefCount::GetPointerMarker() const { return "Pointer"; }
+
 std::string ConverterRefCount::CollapseReference(std::string_view result,
                                                  clang::QualType, bool) {
   return std::format("{}.with(|__r| __r.as_pointer())", result);

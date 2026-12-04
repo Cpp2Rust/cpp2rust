@@ -64,7 +64,7 @@ impl Graph {
 )]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, *mut i32 )]
+#[constructor(constructor_2, explicit, PointerUnsafe<i32 >)]
 pub struct Partial {
     pub p: *mut i32,
 }
@@ -72,7 +72,8 @@ impl Partial {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(std::ptr::null_mut());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut q: *mut i32) {
+    pub unsafe fn constructor_2(this: *mut Self, q: PointerUnsafe<i32>) {
+        let mut q = (q.as_ptr() as *mut i32);
         (&raw mut (*this).p).write(q);
     }
 }
@@ -129,7 +130,10 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    object_unsafe!(it, Partial::constructor_2(arr.as_mut_ptr()));
+    object_unsafe!(
+        it,
+        Partial::constructor_2(PointerUnsafe::bind(arr.as_mut_ptr()))
+    );
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
