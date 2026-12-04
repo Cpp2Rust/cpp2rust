@@ -133,7 +133,6 @@ impl AnyPtr {
         self.ptr.is_null()
     }
 
-    // The pointer this was made from, which must be a Ptr<T>.
     pub fn downcast<T: 'static>(&self) -> Ptr<T> {
         self.ptr
             .as_any()

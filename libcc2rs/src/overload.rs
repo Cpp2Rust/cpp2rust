@@ -43,15 +43,12 @@ pub enum Category {
     Rvalue,
 }
 
-// A pointer to an object of a type that its table describes: AnyPtr in the
-// refcount model, *mut c_void in the unsafe model.
 pub trait Erased: Clone + 'static {
     fn read<T: Arithmetical>(&self) -> T;
 
     fn write<T: Arithmetical>(&self, value: T);
 }
 
-// The arithmetic types, which both models read and write by value.
 pub trait Arithmetical: ByteRepr + crate::TriviallyCopyable + Copy + 'static {}
 
 impl Erased for AnyPtr {
@@ -79,15 +76,10 @@ pub struct Param<P> {
     pub passing: Passing,
 }
 
-// A constructor, whose params are its parameters, or a conversion function,
-// whose only param is the object it converts and whose result is the type it
-// converts to.
 pub struct Candidate<P> {
     pub params: Vec<Param<P>>,
     pub is_explicit: bool,
     pub result: Option<fn() -> Table<P>>,
-    // Constructs the object that `to` points to from the objects that args
-    // point to, one per parameter.
     pub call: fn(to: P, args: &[P]),
 }
 
@@ -95,12 +87,8 @@ pub struct Table<P> {
     pub id: TypeId,
     pub name: &'static str,
     pub arithmetic: Option<Arithmetic>,
-    // Allocates zero-initialized storage for an object of the type.
     pub storage: fn() -> P,
-    // Destroys the object that a pointer from storage points to and frees it.
     pub release: fn(P),
-    // Constructs the object that dst points to from the one that src points
-    // to, by the copy constructor or, for move, the move constructor.
     pub copy: fn(dst: P, src: P),
     pub move_from: fn(dst: P, src: P),
     pub constructors: Vec<Candidate<P>>,
@@ -118,7 +106,6 @@ pub trait ConversionsUnsafe: Sized + 'static {
     fn table() -> Table<*mut c_void>;
 }
 
-// T t(args...);
 pub trait ConstructibleFrom<Args>: Sized {
     fn construct(this: Ptr<Self>, args: Args);
 }
@@ -129,7 +116,6 @@ impl<T: Conversions, Args: ArgList> ConstructibleFrom<Args> for T {
     }
 }
 
-// To t = from;
 pub trait ConvertibleTo<To>: Sized {
     fn convert(self, to: Ptr<To>);
 }
@@ -164,7 +150,6 @@ impl<From: AsArgUnsafe, To: ConversionsUnsafe> ConvertibleToUnsafe<To> for From 
     }
 }
 
-// The argument that a reference is, with its value category.
 pub trait AsArg {
     fn as_arg(&self) -> Arg<AnyPtr>;
 }
@@ -449,7 +434,6 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<Const<T>> {
     }
 }
 
-// The arguments that a tuple of references is.
 pub trait ArgList {
     fn as_args(&self) -> Vec<Arg<AnyPtr>>;
 }
@@ -565,8 +549,6 @@ impl Standard {
     }
 }
 
-// The function of a user-defined conversion: a constructor of the target or a
-// conversion function of the source, at index in its table.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum UserFunction {
     Constructor(usize),
@@ -763,8 +745,6 @@ fn initialize<P: Erased>(target: &Table<P>, to: P, args: &[Arg<P>], is_direct: b
     // A class object from arguments, or from an object of its class, is
     // constructed by the best constructor ([over.match.ctor]).
     if is_class && (is_direct || sources[0].id == target.id) {
-        // The copy and move constructors, which the table holds apart, and the
-        // other constructors.
         #[derive(Clone, Copy)]
         enum Constructor {
             Copy,
@@ -851,8 +831,6 @@ fn initialize<P: Erased>(target: &Table<P>, to: P, args: &[Arg<P>], is_direct: b
     run_user(source, arg, target, to, &sequence);
 }
 
-// Calls a constructor with the arguments converted by their sequences, then
-// destroys the temporaries the conversions made.
 fn call_with<P: Erased>(ctor: &Candidate<P>, to: P, args: &[Arg<P>], sequences: &[Sequence]) {
     let mut temporaries: Vec<(Table<P>, P)> = Vec::new();
     let pointers: Vec<P> = args
@@ -866,7 +844,6 @@ fn call_with<P: Erased>(ctor: &Candidate<P>, to: P, args: &[Arg<P>], sequences: 
                 Sequence::Standard(standard) => standard.converts,
                 Sequence::User { .. } => true,
             };
-            // A reference binds to the argument itself.
             if !converts && param.passing != Passing::Value {
                 return arg.ptr.clone();
             }
@@ -925,7 +902,6 @@ fn run_user<P: Erased>(
     }
 }
 
-// The value that src points to, as a float and as an integer.
 fn read_arithmetic<P: Erased>(from: &Table<P>, src: &P) -> (f64, i128) {
     macro_rules! read {
         ($($ty:ty),*) => {
@@ -1060,8 +1036,6 @@ where
     }
 }
 
-// A vector is copied element by element, each by the copy constructor its
-// table names.
 impl<T: Conversions + crate::ZeroInitialization> Conversions for Vec<T>
 where
     Vec<T>: ByteRepr,
@@ -1096,7 +1070,6 @@ where
     }
 }
 
-// A pair is copied member by member.
 impl<A, B> Conversions for (crate::rc::Value<A>, crate::rc::Value<B>)
 where
     A: Conversions + crate::ZeroInitialization,
@@ -1139,7 +1112,6 @@ where
     }
 }
 
-// A unique_ptr moves its object and is not copied.
 impl<T: 'static> Conversions for Option<crate::rc::Value<T>>
 where
     Option<crate::rc::Value<T>>: ByteRepr,
@@ -1319,7 +1291,6 @@ mod tests {
 
     impl ByteRepr for Ratio {}
 
-    // struct Ratio { operator int() const; operator double() const; }
     impl Conversions for Ratio {
         fn table() -> Table<AnyPtr> {
             Table {
@@ -1374,7 +1345,6 @@ mod tests {
 
     impl ByteRepr for Meters {}
 
-    // struct Meters { Meters(long); explicit Meters(double); }
     impl Conversions for Meters {
         fn table() -> Table<AnyPtr> {
             Table {
@@ -1425,12 +1395,10 @@ mod tests {
 
     #[test]
     fn exact_conversion_function_is_chosen() {
-        // int i = ratio; picks operator int, whose result needs no conversion.
         let ratio = object(Ratio(9, 2));
         let to = object(0_i32);
         convert_with(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
         assert_eq!(*to.borrow(), 4);
-        // double d = ratio; picks operator double.
         let to = object(0.0_f64);
         convert_with(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
         assert_eq!(*to.borrow(), 5.0);
@@ -1439,7 +1407,6 @@ mod tests {
     #[test]
     #[should_panic(expected = "no conversion from Ratio to i64")]
     fn conversions_of_equal_rank_are_ambiguous() {
-        // long l = ratio; int -> long and double -> long rank the same.
         let ratio = object(Ratio(9, 2));
         convert_with(
             object(0_i64).as_pointer(),
@@ -1449,15 +1416,12 @@ mod tests {
 
     #[test]
     fn copy_initialization_skips_explicit_constructors() {
-        // Meters m = 2.0; the explicit Meters(double) is not a candidate, so
-        // 2.0 converts to long for Meters(long).
         let meters = object(Meters(0));
         convert_with(
             meters.as_pointer(),
             Arg::rvalue(object(2.0_f64).as_pointer()),
         );
         assert_eq!(meters.borrow().0, 2);
-        // Meters m(2.0); direct-initialization picks the exact match.
         construct_with(
             meters.as_pointer(),
             &[Arg::rvalue(object(2.0_f64).as_pointer())],
