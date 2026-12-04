@@ -75,6 +75,8 @@ public:
 
   const char *GetObjectMacro() const override;
 
+  const char *GetComparisonMacro() const override;
+
   std::string GetStorageReceiver(std::string_view name) const override;
 
   const char *GetAssignMacro() const override;
@@ -111,8 +113,6 @@ public:
   std::string GetParamTypeAsString(const clang::ParmVarDecl *param) override;
 
   std::string GetReturnSlotArg(std::string_view receiver) const override;
-
-  std::string GetReturnSlotType(std::string_view object_type) const override;
 
   bool VisitCXXThisExpr(clang::CXXThisExpr *expr) override;
 

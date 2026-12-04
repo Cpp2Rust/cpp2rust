@@ -35,29 +35,19 @@ pub struct V {
     pub x: i32,
 }
 impl Cpp17EqualityComparableUnsafe for V {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<V>>,
-        __rhs: LvalueRefUnsafe<Const<V>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const V);
-        let __rhs = (__rhs.as_ptr() as *const V);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        V,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const V = __lhs;
                 operator_eq_1(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<V>>, __rhs: LvalueRefUnsafe<Const<V>>) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const V);
-        let __rhs = (__rhs.as_ptr() as *const V);
-        return (unsafe {
-            let _a: *const V = __lhs;
-            operator_eq_1(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn get_4(w: *const W_int_) -> i32 {
     return (*w).x;

@@ -115,21 +115,14 @@ impl Counter {
     }
 }
 impl Cpp17EqualityComparable for Counter {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<Counter>>,
-        __rhs: LvalueRef<Const<Counter>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ Counter::operator_eq((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_equal(__lhs: LvalueRef<Const<Counter>>, __rhs: LvalueRef<Const<Counter>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Counter,
+        |__lhs, __rhs| { ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 #[derive(
     Copy,

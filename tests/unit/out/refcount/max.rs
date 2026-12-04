@@ -53,21 +53,14 @@ impl Bag {
     }
 }
 impl LessThanComparable for Bag {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<Bag>>,
-        __rhs: LvalueRef<Const<Bag>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ operator_lt_4((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_less(__lhs: LvalueRef<Const<Bag>>, __rhs: LvalueRef<Const<Bag>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ operator_lt_4((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        Bag,
+        |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });

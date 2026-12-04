@@ -28,21 +28,14 @@ impl P {
     }
 }
 impl Cpp17EqualityComparableUnsafe for P {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<P>>,
-        __rhs: LvalueRefUnsafe<Const<P>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const P);
-        let __rhs = (__rhs.as_ptr() as *const P);
-        __return.write((unsafe { P::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<P>>, __rhs: LvalueRefUnsafe<Const<P>>) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const P);
-        let __rhs = (__rhs.as_ptr() as *const P);
-        return (unsafe { P::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        P,
+        |__lhs, __rhs| { (unsafe { P::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 pub fn main() {
     unsafe {

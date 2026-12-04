@@ -52,32 +52,19 @@ impl MoveAssignableUnsafe for Tracked {
     }
 }
 impl LessThanComparableUnsafe for Tracked {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Tracked>>,
-        __rhs: LvalueRefUnsafe<Const<Tracked>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Tracked);
-        let __rhs = (__rhs.as_ptr() as *const Tracked);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Tracked,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Tracked = __lhs;
                 operator_lt_1(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Tracked>>,
-        __rhs: LvalueRefUnsafe<Const<Tracked>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Tracked);
-        let __rhs = (__rhs.as_ptr() as *const Tracked);
-        return (unsafe {
-            let _a: *const Tracked = __lhs;
-            operator_lt_1(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 impl Default for Tracked {
     fn default() -> Self {
@@ -118,32 +105,19 @@ impl MoveOnly {
     }
 }
 impl LessThanComparableUnsafe for MoveOnly {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<MoveOnly>>,
-        __rhs: LvalueRefUnsafe<Const<MoveOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const MoveOnly);
-        let __rhs = (__rhs.as_ptr() as *const MoveOnly);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        MoveOnly,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const MoveOnly = __lhs;
                 operator_lt_3(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<MoveOnly>>,
-        __rhs: LvalueRefUnsafe<Const<MoveOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const MoveOnly);
-        let __rhs = (__rhs.as_ptr() as *const MoveOnly);
-        return (unsafe {
-            let _a: *const MoveOnly = __lhs;
-            operator_lt_3(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     return (((*a).v) < ((*b).v));
@@ -170,60 +144,34 @@ impl Bag {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Bag {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Bag,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Bag = __lhs;
                 operator_eq_4(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        return (unsafe {
-            let _a: *const Bag = __lhs;
-            operator_eq_4(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparableUnsafe for Bag {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Bag,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Bag = __lhs;
                 operator_lt_5(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        return (unsafe {
-            let _a: *const Bag = __lhs;
-            operator_lt_5(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));

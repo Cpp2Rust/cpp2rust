@@ -38,21 +38,14 @@ pub struct V {
     pub x: i32,
 }
 impl Cpp17EqualityComparable for V {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<V>>,
-        __rhs: LvalueRef<Const<V>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ operator_eq_1((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_equal(__lhs: LvalueRef<Const<V>>, __rhs: LvalueRef<Const<V>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ operator_eq_1((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        V,
+        |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 pub fn get_4(w: Ptr<W_int_>) -> i32 {
     return w.with(|__s| __s.x);

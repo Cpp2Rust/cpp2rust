@@ -29,44 +29,24 @@ impl Eq {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Eq {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Eq>>,
-        __rhs: LvalueRefUnsafe<Const<Eq>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Eq);
-        let __rhs = (__rhs.as_ptr() as *const Eq);
-        __return.write((unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Eq>>,
-        __rhs: LvalueRefUnsafe<Const<Eq>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Eq);
-        let __rhs = (__rhs.as_ptr() as *const Eq);
-        return (unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Eq,
+        |__lhs, __rhs| { (unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Eq {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Eq>>,
-        __rhs: LvalueRefUnsafe<Const<Eq>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Eq);
-        let __rhs = (__rhs.as_ptr() as *const Eq);
-        __return.write(!(unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Eq>>,
-        __rhs: LvalueRefUnsafe<Const<Eq>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Eq);
-        let __rhs = (__rhs.as_ptr() as *const Eq);
-        return !(unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Eq,
+        |__lhs, __rhs| { !(unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -108,159 +88,86 @@ impl Cmp {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Cmp {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write((unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return (unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Cmp,
+        |__lhs, __rhs| { (unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Cmp {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(!(unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return !(unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Cmp,
+        |__lhs, __rhs| { !(unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for Cmp {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Cmp,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Cmp {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return libcc2rs::is_gt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return libcc2rs::is_lteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return libcc2rs::is_gteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Cmp,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Cmp,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Cmp,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Cmp,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for Cmp {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<Cmp>>,
-        __rhs: LvalueRefUnsafe<Const<Cmp>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const Cmp);
-        let __rhs = (__rhs.as_ptr() as *const Cmp);
-        return (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -294,159 +201,86 @@ impl Both {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Both {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write((unsafe { Both::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return (unsafe { Both::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Both,
+        |__lhs, __rhs| { (unsafe { Both::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Both {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(!(unsafe { Both::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return !(unsafe { Both::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Both,
+        |__lhs, __rhs| { !(unsafe { Both::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for Both {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return libcc2rs::is_lt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Both,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Both {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return libcc2rs::is_lt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return libcc2rs::is_gt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return libcc2rs::is_lteq((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return libcc2rs::is_gteq((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Both,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Both,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Both,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Both,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for Both {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<Both>>,
-        __rhs: LvalueRefUnsafe<Const<Both>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const Both);
-        let __rhs = (__rhs.as_ptr() as *const Both);
-        return (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -477,108 +311,58 @@ impl OrdOnly {
     }
 }
 impl LessThanComparableUnsafe for OrdOnly {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        return libcc2rs::is_lt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        OrdOnly,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for OrdOnly {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        return libcc2rs::is_lt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        return libcc2rs::is_gt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        return libcc2rs::is_lteq((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<OrdOnly>>,
-        __rhs: LvalueRefUnsafe<Const<OrdOnly>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const OrdOnly);
-        let __rhs = (__rhs.as_ptr() as *const OrdOnly);
-        return libcc2rs::is_gteq((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        OrdOnly,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        OrdOnly,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        OrdOnly,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        OrdOnly,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -612,159 +396,86 @@ impl Inner {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Inner {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write((unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return (unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Inner,
+        |__lhs, __rhs| { (unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Inner {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(!(unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return !(unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Inner,
+        |__lhs, __rhs| { !(unsafe { Inner::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for Inner {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return libcc2rs::is_lt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Inner,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Inner {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return libcc2rs::is_lt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return libcc2rs::is_gt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return libcc2rs::is_lteq((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return libcc2rs::is_gteq((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Inner,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Inner,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Inner,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Inner,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for Inner {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<Inner>>,
-        __rhs: LvalueRefUnsafe<Const<Inner>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const Inner);
-        let __rhs = (__rhs.as_ptr() as *const Inner);
-        return (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -811,159 +522,86 @@ impl Outer {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Outer {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write((unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return (unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Outer,
+        |__lhs, __rhs| { (unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Outer {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(!(unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return !(unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Outer,
+        |__lhs, __rhs| { !(unsafe { Outer::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for Outer {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return libcc2rs::is_lt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Outer,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Outer {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return libcc2rs::is_lt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return libcc2rs::is_gt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return libcc2rs::is_lteq((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return libcc2rs::is_gteq((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Outer,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Outer,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Outer,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Outer,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for Outer {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<Outer>>,
-        __rhs: LvalueRefUnsafe<Const<Outer>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const Outer);
-        let __rhs = (__rhs.as_ptr() as *const Outer);
-        return (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -1009,153 +647,80 @@ impl Secondary {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Secondary {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write((unsafe { Secondary::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Secondary,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Secondary {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write((unsafe { Secondary::operator_ne(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_ne(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Secondary,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_ne(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for Secondary {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write((unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Secondary,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Secondary {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write((unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs) });
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return libcc2rs::is_gt((unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return libcc2rs::is_lteq((unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        __return.write((unsafe { Secondary::operator_ge(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_ge(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Secondary,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs,) }) }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Secondary,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Secondary,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Secondary,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_ge(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl ThreeWayComparableUnsafe for Secondary {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<Secondary>>,
-        __rhs: LvalueRefUnsafe<Const<Secondary>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const Secondary);
-        let __rhs = (__rhs.as_ptr() as *const Secondary);
-        return (unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { Secondary::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -1192,159 +757,86 @@ impl PtrMember {
     }
 }
 impl Cpp17EqualityComparableUnsafe for PtrMember {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write((unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return (unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        PtrMember,
+        |__lhs, __rhs| { (unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for PtrMember {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(!(unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return !(unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        PtrMember,
+        |__lhs, __rhs| { !(unsafe { PtrMember::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 impl LessThanComparableUnsafe for PtrMember {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return libcc2rs::is_lt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        PtrMember,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for PtrMember {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(libcc2rs::is_lt(
-            (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return libcc2rs::is_lt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(libcc2rs::is_gt(
-            (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return libcc2rs::is_gt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return libcc2rs::is_lteq((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return libcc2rs::is_gteq((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }));
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        PtrMember,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        PtrMember,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        PtrMember,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        PtrMember,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for PtrMember {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<PtrMember>>,
-        __rhs: LvalueRefUnsafe<Const<PtrMember>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const PtrMember);
-        let __rhs = (__rhs.as_ptr() as *const PtrMember);
-        return (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| { (unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 pub fn main() {
     unsafe {

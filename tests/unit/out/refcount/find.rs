@@ -31,21 +31,14 @@ impl P {
     }
 }
 impl Cpp17EqualityComparable for P {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<P>>,
-        __rhs: LvalueRef<Const<P>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ P::operator_eq((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_equal(__lhs: LvalueRef<Const<P>>, __rhs: LvalueRef<Const<P>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ P::operator_eq((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        P,
+        |__lhs, __rhs| { ({ P::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

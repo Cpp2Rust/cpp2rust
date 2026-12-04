@@ -104,24 +104,14 @@ impl Counter {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Counter {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Counter>>,
-        __rhs: LvalueRefUnsafe<Const<Counter>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Counter);
-        let __rhs = (__rhs.as_ptr() as *const Counter);
-        __return.write((unsafe { Counter::operator_eq(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Counter>>,
-        __rhs: LvalueRefUnsafe<Const<Counter>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Counter);
-        let __rhs = (__rhs.as_ptr() as *const Counter);
-        return (unsafe { Counter::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Counter,
+        |__lhs, __rhs| { (unsafe { Counter::operator_eq(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 #[repr(C)]
 #[derive(

@@ -3584,6 +3584,10 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
 
 const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
 
+const char *ConverterRefCount::GetComparisonMacro() const {
+  return "comparison!";
+}
+
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {
   return std::format("{}.clone()", name);
 }
@@ -3662,11 +3666,6 @@ ConverterRefCount::GetReturnSlotReceiver(std::string_view slot) const {
 std::string
 ConverterRefCount::GetReturnSlotArg(std::string_view receiver) const {
   return std::format("Ptr::clone(&{})", receiver);
-}
-
-std::string
-ConverterRefCount::GetReturnSlotType(std::string_view object_type) const {
-  return std::format("Ptr<{}>", object_type);
 }
 
 std::string

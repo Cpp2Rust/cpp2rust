@@ -51,166 +51,89 @@ impl Reading {
     }
 }
 impl Cpp17EqualityComparableUnsafe for Reading {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                == (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            == (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
+                == (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for Reading {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                != (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            != (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
+                != (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
 }
 impl LessThanComparableUnsafe for Reading {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                < (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            < (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
+                < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for Reading {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                < (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            < (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+                < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                > (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            > (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+                > (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                <= (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        __return.write(
+                <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                >= (unsafe { Reading::to_i64(&raw const (*__rhs)) })),
-        );
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<Reading>>,
-        __rhs: LvalueRefUnsafe<Const<Reading>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Reading);
-        let __rhs = (__rhs.as_ptr() as *const Reading);
-        return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
-    }
+                >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        }
+    );
 }
 pub fn main() {
     unsafe {

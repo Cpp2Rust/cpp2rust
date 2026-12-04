@@ -57,162 +57,96 @@ impl Reading {
     }
 }
 impl Cpp17EqualityComparable for Reading {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } == {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_equal(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } == {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for Reading {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } != {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_not_equal(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } != {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for Reading {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl PartiallyOrderedWith for Reading {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } > {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_greater(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } > {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } <= {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less_equal(__lhs: LvalueRef<Const<Reading>>, __rhs: LvalueRef<Const<Reading>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } <= {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Reading,
+        |__lhs, __rhs| {
             ({ ({ Reading::to_i64((__lhs).clone()) }) } >= {
                 ({ Reading::to_i64((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<Reading>>,
-        __rhs: LvalueRef<Const<Reading>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ Reading::to_i64((__lhs).clone()) }) } >= {
-            ({ Reading::to_i64((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

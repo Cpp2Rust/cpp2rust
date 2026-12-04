@@ -26,183 +26,173 @@ pub struct X {
     pub v: i32,
 }
 impl Cpp17EqualityComparable for X {
-    type EqualResult = i32;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_eq_0({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_eq_0({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_eq_0({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for X {
-    type NotEqualResult = i32;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_ne_1({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_ne_1({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_not_equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_ne_1({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 impl LessThanComparable for X {
-    type Result = i32;
-    fn less(__return: Ptr<Self::Result>, __lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_lt_2({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 impl PartiallyOrderedWith for X {
-    type LessResult = i32;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_lt_2({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
-    type GreaterResult = i32;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+            }) != 0)
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_gt_3({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_gt_3({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_greater(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_gt_3({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
-    type LessEqualResult = i32;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+            }) != 0)
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_le_4({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_le_4({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_less_equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_le_4({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
-    type GreaterEqualResult = i32;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<X>>,
-        __rhs: LvalueRef<Const<X>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({
+            }) != 0)
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_ge_5({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
                 operator_ge_5({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_greater_equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({
-            operator_ge_5({ (*__lhs.upgrade().deref()) }, {
-                (*__rhs.upgrade().deref())
-            })
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
@@ -308,38 +298,30 @@ impl Mixed {
     }
 }
 impl Cpp17EqualityComparable for Mixed {
-    type EqualResult = i32;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<Mixed>>,
-        __rhs: LvalueRef<Const<Mixed>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_equal(__lhs: LvalueRef<Const<Mixed>>, __rhs: LvalueRef<Const<Mixed>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }) != 0);
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        Mixed,
+        |__return, __lhs, __rhs| {
+            __return.write(({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+        },
+        |__lhs, __rhs| { (({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone(),) }) != 0) }
+    );
 }
 impl LessThanComparable for Mixed {
-    type Result = i32;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<Mixed>>,
-        __rhs: LvalueRef<Const<Mixed>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_less(__lhs: LvalueRef<Const<Mixed>>, __rhs: LvalueRef<Const<Mixed>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }) != 0);
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = i32,
+        Mixed,
+        |__return, __lhs, __rhs| {
+            __return.write(({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }));
+        },
+        |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) }
+    );
 }
 #[derive(
     Copy,
@@ -371,173 +353,109 @@ impl MyBool {
     }
 }
 impl Cpp17EqualityComparable for MyBool {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } == {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_equal(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } == {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for MyBool {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } != {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_not_equal(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } != {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for MyBool {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl PartiallyOrderedWith for MyBool {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } > {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_greater(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } > {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } <= {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less_equal(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } <= {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
             ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } >= {
                 (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_greater_equal(__lhs: LvalueRef<Const<MyBool>>, __rhs: LvalueRef<Const<MyBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } >= {
-            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl ThreeWayComparable for MyBool {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<MyBool>>,
-        __rhs: LvalueRef<Const<MyBool>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
-            &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
-        ));
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
+                &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
 }
 #[derive(
     Copy,
@@ -559,72 +477,68 @@ pub struct Boolish {
     pub v: i32,
 }
 impl Cpp17EqualityComparable for Boolish {
-    type EqualResult = MyBool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<Boolish>>,
-        __rhs: LvalueRef<Const<Boolish>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = MyBool,
+        Boolish,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
             ({
-                operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    }
-    fn is_equal(__lhs: LvalueRef<Const<Boolish>>, __rhs: LvalueRef<Const<Boolish>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            MyBool::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        operator_eq_6({ (*__lhs.upgrade().deref()) }, {
-                            (*__rhs.upgrade().deref())
-                        })
-                    }),
-                ))
-                .as_pointer(),
-            )
-        });
-    }
+                MyBool::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ))
+                    .as_pointer(),
+                )
+            })
+        }
+    );
 }
 impl LessThanComparable for Boolish {
-    type Result = MyBool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<Boolish>>,
-        __rhs: LvalueRef<Const<Boolish>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = MyBool,
+        Boolish,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
             ({
-                operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<Boolish>>, __rhs: LvalueRef<Const<Boolish>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            MyBool::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        operator_lt_7({ (*__lhs.upgrade().deref()) }, {
-                            (*__rhs.upgrade().deref())
-                        })
-                    }),
-                ))
-                .as_pointer(),
-            )
-        });
-    }
+                MyBool::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ))
+                    .as_pointer(),
+                )
+            })
+        }
+    );
 }
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
@@ -668,176 +582,109 @@ impl RefBool {
     }
 }
 impl Cpp17EqualityComparable for RefBool {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } == {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_equal(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } == {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for RefBool {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } != {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_not_equal(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } != {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for RefBool {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl PartiallyOrderedWith for RefBool {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } > {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_greater(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } > {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } <= {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_less_equal(__lhs: LvalueRef<Const<RefBool>>, __rhs: LvalueRef<Const<RefBool>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } <= {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
             ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } >= {
                 (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } >= {
-            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+            })
+        }
+    );
 }
 impl ThreeWayComparable for RefBool {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<RefBool>>,
-        __rhs: LvalueRef<Const<RefBool>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
-            &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
-        ));
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
+                &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
 }
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
@@ -871,23 +718,8 @@ impl RefInt {
     }
 }
 impl Cpp17EqualityComparable for RefInt {
-    type EqualResult = LvalueRef<RefBool>;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<RefInt>>,
-        __rhs: LvalueRef<Const<RefInt>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(LvalueRef::bind(
-            ({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_equal(__lhs: LvalueRef<Const<RefInt>>, __rhs: LvalueRef<Const<RefInt>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ RefBool::to_bool(({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) })) });
-    }
+    comparison! ( Cpp17EqualityComparable , equal , is_equal , EqualResult = LvalueRef<RefBool > , RefInt , |__return, __lhs, __rhs| { __return .write ( LvalueRef ::bind ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ) ;
+} , |__lhs, __rhs| { ( { RefBool :: to_bool ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) , ) } ) } );
 }
 pub fn main() {
     __cpp2rust_init_globals();

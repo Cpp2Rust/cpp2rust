@@ -31,50 +31,28 @@ impl table28_equal_operator_Ticket {
     }
 }
 impl Cpp17EqualityComparableUnsafe for table28_equal_operator_Ticket {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_equal_operator_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_equal_operator_Ticket);
-        __return.write(
-            (unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_equal_operator_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_equal_operator_Ticket);
-        return (unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table28_equal_operator_Ticket,
+        |__lhs, __rhs| {
+            (unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
+        }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for table28_equal_operator_Ticket {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_equal_operator_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_equal_operator_Ticket);
-        __return.write(
-            !(unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) }),
-        );
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_equal_operator_Ticket>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_equal_operator_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_equal_operator_Ticket);
-        return !(unsafe {
-            table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs)
-        });
-    }
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table28_equal_operator_Ticket,
+        |__lhs, __rhs| {
+            !(unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
+        }
+    );
 }
 pub unsafe fn test_0() {
     let mut tickets: Vec<table28_equal_operator_Ticket> = Vec::from([
@@ -130,217 +108,127 @@ impl table28_result_convertible_to_bool_Truth {
     }
 }
 impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 == ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            == ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for table28_result_convertible_to_bool_Truth {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 != ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            != ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl LessThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 < ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            < ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for table28_result_convertible_to_bool_Truth {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 < ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            < ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 > ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            > ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 <= ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            <= ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 >= ((unsafe {
                     table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            >= ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Truth);
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32),
-            &((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32),
-        ));
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &((unsafe {
+                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs))
+                }) as i32),
+                &((unsafe {
+                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
+                }) as i32),
+            ))
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -369,37 +257,35 @@ impl table28_result_convertible_to_bool_Ticket {
     }
 }
 impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Ticket {
-    type EqualResult = table28_result_convertible_to_bool_Truth;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Ticket>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        __return.write(
-            (unsafe {
-                table28_result_convertible_to_bool_Ticket::operator_eq(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Ticket>>,
-        __rhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Ticket>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        let __rhs = (__rhs.as_ptr() as *const table28_result_convertible_to_bool_Ticket);
-        return (unsafe {
-            table28_result_convertible_to_bool_Truth::to_bool(
-                &(unsafe {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = table28_result_convertible_to_bool_Truth,
+        table28_result_convertible_to_bool_Ticket,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                (unsafe {
                     table28_result_convertible_to_bool_Ticket::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            )
-        });
-    }
+            );
+        },
+        |__lhs, __rhs| {
+            (unsafe {
+                table28_result_convertible_to_bool_Truth::to_bool(
+                    &(unsafe {
+                        table28_result_convertible_to_bool_Ticket::operator_eq(
+                            &raw const (*__lhs),
+                            __rhs,
+                        )
+                    }),
+                )
+            })
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -428,37 +314,35 @@ impl table28_result_convertible_to_bool_Badge {
     }
 }
 impl Cpp17EqualityComparableUnsafe<i32> for table28_result_convertible_to_bool_Badge {
-    type EqualResult = table28_result_convertible_to_bool_Truth;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Badge>>,
-        __rhs: LvalueRefUnsafe<Const<i32>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Badge);
-        let __rhs = (__rhs.as_ptr() as *const i32);
-        __return.write(
-            (unsafe {
-                table28_result_convertible_to_bool_Badge::operator_eq(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table28_result_convertible_to_bool_Badge>>,
-        __rhs: LvalueRefUnsafe<Const<i32>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table28_result_convertible_to_bool_Badge);
-        let __rhs = (__rhs.as_ptr() as *const i32);
-        return (unsafe {
-            table28_result_convertible_to_bool_Truth::to_bool(
-                &(unsafe {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<i32>,
+        equal,
+        is_equal,
+        EqualResult = table28_result_convertible_to_bool_Truth,
+        i32,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                (unsafe {
                     table28_result_convertible_to_bool_Badge::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            )
-        });
-    }
+            );
+        },
+        |__lhs, __rhs| {
+            (unsafe {
+                table28_result_convertible_to_bool_Truth::to_bool(
+                    &(unsafe {
+                        table28_result_convertible_to_bool_Badge::operator_eq(
+                            &raw const (*__lhs),
+                            __rhs,
+                        )
+                    }),
+                )
+            })
+        }
+    );
 }
 pub unsafe fn test_1() {
     let mut tickets: Vec<table28_result_convertible_to_bool_Ticket> = Vec::from([
@@ -531,28 +415,16 @@ impl table29_member_operator_Version {
     }
 }
 impl LessThanComparableUnsafe for table29_member_operator_Version {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_member_operator_Version>>,
-        __rhs: LvalueRefUnsafe<Const<table29_member_operator_Version>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_member_operator_Version);
-        let __rhs = (__rhs.as_ptr() as *const table29_member_operator_Version);
-        __return.write(
-            (unsafe { table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs) }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_member_operator_Version>>,
-        __rhs: LvalueRefUnsafe<Const<table29_member_operator_Version>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_member_operator_Version);
-        let __rhs = (__rhs.as_ptr() as *const table29_member_operator_Version);
-        return (unsafe {
-            table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs)
-        });
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_member_operator_Version,
+        |__lhs, __rhs| {
+            (unsafe { table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs) })
+        }
+    );
 }
 pub unsafe fn test_3() {
     let mut old_version: table29_member_operator_Version =
@@ -666,30 +538,18 @@ impl table29_other_operator_shapes_Weight {
     }
 }
 impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Weight>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Weight>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Weight);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Weight);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Weight,
+        |__lhs, __rhs| {
             (unsafe {
                 table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Weight>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Weight>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Weight);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Weight);
-        return (unsafe {
-            table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
-        });
-    }
+            })
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -708,32 +568,19 @@ pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
 impl LessThanComparableUnsafe for table29_other_operator_shapes_Height {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Height>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Height>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Height);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Height);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Height,
+        |__lhs, __rhs| {
             (unsafe {
                 let _lhs: *const table29_other_operator_shapes_Height = __lhs;
                 operator_lt_4(_lhs, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Height>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Height>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Height);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Height);
-        return (unsafe {
-            let _lhs: *const table29_other_operator_shapes_Height = __lhs;
-            operator_lt_4(_lhs, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn operator_lt_4(
     lhs: *const table29_other_operator_shapes_Height,
@@ -769,138 +616,78 @@ impl table29_other_operator_shapes_Depth {
     }
 }
 impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        __return.write(libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        return libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                (unsafe {
+                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        __return.write(libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        return libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        __return.write(libcc2rs::is_gt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        return libcc2rs::is_gt(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        return libcc2rs::is_lteq(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Depth);
-        return libcc2rs::is_gteq(
-            (unsafe {
-                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                (unsafe {
+                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                (unsafe {
+                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                (unsafe {
+                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                (unsafe {
+                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -941,203 +728,118 @@ impl table29_other_operator_shapes_Length {
     }
 }
 impl Cpp17EqualityComparableUnsafe for table29_other_operator_shapes_Length {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
             (unsafe {
                 table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return (unsafe {
-            table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for table29_other_operator_shapes_Length {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
             !(unsafe {
                 table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return !(unsafe {
-            table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparableUnsafe for table29_other_operator_shapes_Length {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                (unsafe {
+                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Length {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return libcc2rs::is_lt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(libcc2rs::is_gt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return libcc2rs::is_gt(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(libcc2rs::is_lteq(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return libcc2rs::is_lteq(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        __return.write(libcc2rs::is_gteq(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        ));
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return libcc2rs::is_gteq(
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                (unsafe {
+                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                (unsafe {
+                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                (unsafe {
+                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                (unsafe {
+                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+                }),
+            )
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for table29_other_operator_shapes_Length {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRefUnsafe<Const<table29_other_operator_shapes_Length>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        let __rhs = (__rhs.as_ptr() as *const table29_other_operator_shapes_Length);
-        return (unsafe {
-            table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-        });
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            (unsafe {
+                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+            })
+        }
+    );
 }
 pub unsafe fn test_5() {
     assert!(
@@ -1248,217 +950,127 @@ impl table29_result_convertible_to_bool_Truth {
     }
 }
 impl Cpp17EqualityComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 == ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            == ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl WeaklyEqualityComparableWithUnsafe for table29_result_convertible_to_bool_Truth {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 != ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_not_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            != ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 < ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            < ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl PartiallyOrderedWithUnsafe for table29_result_convertible_to_bool_Truth {
-    type LessResult = bool;
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 < ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            < ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 > ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_greater(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            > ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 <= ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_less_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            <= ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        __return.write(
+                }) as i32))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
                 as i32)
                 >= ((unsafe {
                     table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32)),
-        );
-    }
-    unsafe fn is_greater_equal(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-            as i32)
-            >= ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32));
-    }
+                }) as i32))
+        }
+    );
 }
 impl ThreeWayComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> Self::Category {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Truth);
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32),
-            &((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
-                as i32),
-        ));
-    }
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &((unsafe {
+                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs))
+                }) as i32),
+                &((unsafe {
+                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
+                }) as i32),
+            ))
+        }
+    );
 }
 #[repr(C)]
 #[derive(
@@ -1487,37 +1099,35 @@ impl table29_result_convertible_to_bool_Priority {
     }
 }
 impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Priority {
-    type Result = table29_result_convertible_to_bool_Truth;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Priority>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Priority>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Priority);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Priority);
-        __return.write(
-            (unsafe {
-                table29_result_convertible_to_bool_Priority::operator_lt(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Priority>>,
-        __rhs: LvalueRefUnsafe<Const<table29_result_convertible_to_bool_Priority>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const table29_result_convertible_to_bool_Priority);
-        let __rhs = (__rhs.as_ptr() as *const table29_result_convertible_to_bool_Priority);
-        return (unsafe {
-            table29_result_convertible_to_bool_Truth::to_bool(
-                &(unsafe {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = table29_result_convertible_to_bool_Truth,
+        table29_result_convertible_to_bool_Priority,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                (unsafe {
                     table29_result_convertible_to_bool_Priority::operator_lt(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            )
-        });
-    }
+            );
+        },
+        |__lhs, __rhs| {
+            (unsafe {
+                table29_result_convertible_to_bool_Truth::to_bool(
+                    &(unsafe {
+                        table29_result_convertible_to_bool_Priority::operator_lt(
+                            &raw const (*__lhs),
+                            __rhs,
+                        )
+                    }),
+                )
+            })
+        }
+    );
 }
 pub unsafe fn test_6() {
     assert!(
@@ -1586,30 +1196,18 @@ impl pairs_spec_p3_members_order_pairs_Rank {
     }
 }
 impl LessThanComparableUnsafe for pairs_spec_p3_members_order_pairs_Rank {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-        __rhs: LvalueRefUnsafe<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
-        let __rhs = (__rhs.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        pairs_spec_p3_members_order_pairs_Rank,
+        |__lhs, __rhs| {
             (unsafe {
                 pairs_spec_p3_members_order_pairs_Rank::operator_lt(&raw const (*__lhs), __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-        __rhs: LvalueRefUnsafe<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
-        let __rhs = (__rhs.as_ptr() as *const pairs_spec_p3_members_order_pairs_Rank);
-        return (unsafe {
-            pairs_spec_p3_members_order_pairs_Rank::operator_lt(&raw const (*__lhs), __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn test_7() {
     let mut low: (pairs_spec_p3_members_order_pairs_Rank, i32) =

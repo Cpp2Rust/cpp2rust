@@ -1210,3 +1210,115 @@ pub fn cpp_cmp<T: LessThanComparable>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
         Ordering::Equal
     }
 }
+
+#[macro_export]
+macro_rules! comparison {
+    ($trait:path, $method:ident, $test:ident, $result:ident = bool, $rhs:ty,
+     |$a:ident, $b:ident| $body:block) => {
+        type $result = bool;
+        fn $method(
+            __return: $crate::Ptr<bool>,
+            $a: $crate::LvalueRef<$crate::Const<Self>>,
+            $b: $crate::LvalueRef<$crate::Const<$rhs>>,
+        ) {
+            __return.write(<Self as $trait>::$test($a, $b));
+        }
+        fn $test(
+            $a: $crate::LvalueRef<$crate::Const<Self>>,
+            $b: $crate::LvalueRef<$crate::Const<$rhs>>,
+        ) -> bool {
+            let $a = $a.as_pointer();
+            let $b = $b.as_pointer();
+            $body
+        }
+    };
+    ($trait:path, $method:ident, $test:ident, $result:ident = $ty:ty, $rhs:ty,
+     |$slot:ident, $a:ident, $b:ident| $slot_body:block,
+     |$c:ident, $d:ident| $test_body:block) => {
+        type $result = $ty;
+        fn $method(
+            $slot: $crate::Ptr<$ty>,
+            $a: $crate::LvalueRef<$crate::Const<Self>>,
+            $b: $crate::LvalueRef<$crate::Const<$rhs>>,
+        ) {
+            let $a = $a.as_pointer();
+            let $b = $b.as_pointer();
+            $slot_body
+        }
+        fn $test(
+            $c: $crate::LvalueRef<$crate::Const<Self>>,
+            $d: $crate::LvalueRef<$crate::Const<$rhs>>,
+        ) -> bool {
+            let $c = $c.as_pointer();
+            let $d = $d.as_pointer();
+            $test_body
+        }
+    };
+    ($trait:path, $method:ident, $result:ident = $ty:ty, |$a:ident, $b:ident| $body:block) => {
+        type $result = $ty;
+        fn $method(
+            $a: $crate::LvalueRef<$crate::Const<Self>>,
+            $b: $crate::LvalueRef<$crate::Const<Self>>,
+        ) -> $ty {
+            let $a = $a.as_pointer();
+            let $b = $b.as_pointer();
+            $body
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! comparison_unsafe {
+    ($trait:path, $method:ident, $test:ident, $result:ident = bool, $rhs:ty,
+     |$a:ident, $b:ident| $body:block) => {
+        type $result = bool;
+        unsafe fn $method(
+            __return: *mut bool,
+            $a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            $b: $crate::LvalueRefUnsafe<$crate::Const<$rhs>>,
+        ) {
+            unsafe { __return.write(<Self as $trait>::$test($a, $b)) }
+        }
+        unsafe fn $test(
+            $a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            $b: $crate::LvalueRefUnsafe<$crate::Const<$rhs>>,
+        ) -> bool {
+            let $a = $a.as_ptr() as *const Self;
+            let $b = $b.as_ptr() as *const $rhs;
+            $body
+        }
+    };
+    ($trait:path, $method:ident, $test:ident, $result:ident = $ty:ty, $rhs:ty,
+     |$slot:ident, $a:ident, $b:ident| $slot_body:block,
+     |$c:ident, $d:ident| $test_body:block) => {
+        type $result = $ty;
+        unsafe fn $method(
+            $slot: *mut $ty,
+            $a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            $b: $crate::LvalueRefUnsafe<$crate::Const<$rhs>>,
+        ) {
+            let $a = $a.as_ptr() as *const Self;
+            let $b = $b.as_ptr() as *const $rhs;
+            $slot_body
+        }
+        unsafe fn $test(
+            $c: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            $d: $crate::LvalueRefUnsafe<$crate::Const<$rhs>>,
+        ) -> bool {
+            let $c = $c.as_ptr() as *const Self;
+            let $d = $d.as_ptr() as *const $rhs;
+            $test_body
+        }
+    };
+    ($trait:path, $method:ident, $result:ident = $ty:ty, |$a:ident, $b:ident| $body:block) => {
+        type $result = $ty;
+        unsafe fn $method(
+            $a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            $b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+        ) -> $ty {
+            let $a = $a.as_ptr() as *const Self;
+            let $b = $b.as_ptr() as *const Self;
+            $body
+        }
+    };
+}

@@ -46,21 +46,14 @@ impl Key {
     }
 }
 impl LessThanComparable for Key {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<Key>>,
-        __rhs: LvalueRef<Const<Key>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ Key::operator_lt((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_less(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ Key::operator_lt((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        Key,
+        |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();

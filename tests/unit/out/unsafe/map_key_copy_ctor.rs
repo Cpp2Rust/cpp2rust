@@ -39,24 +39,14 @@ impl Key {
     }
 }
 impl LessThanComparableUnsafe for Key {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        __return.write((unsafe { Key::operator_lt(&raw const (*__lhs), __rhs) }));
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        return (unsafe { Key::operator_lt(&raw const (*__lhs), __rhs) });
-    }
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Key,
+        |__lhs, __rhs| { (unsafe { Key::operator_lt(&raw const (*__lhs), __rhs,) }) }
+    );
 }
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();

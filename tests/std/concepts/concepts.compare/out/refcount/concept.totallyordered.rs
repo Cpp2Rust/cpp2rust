@@ -55,180 +55,96 @@ impl p1_each_relation_is_an_operator_Score {
     }
 }
 impl Cpp17EqualityComparable for p1_each_relation_is_an_operator_Score {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for p1_each_relation_is_an_operator_Score {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             !({
                 p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return !({
-            p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for p1_each_relation_is_an_operator_Score {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 impl PartiallyOrderedWith for p1_each_relation_is_an_operator_Score {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone())
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone())
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_each_relation_is_an_operator_Score,
+        |__lhs, __rhs| {
             ({
                 p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-        __rhs: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 pub fn test_3() {
     let low: Value<p1_each_relation_is_an_operator_Score> =
@@ -307,179 +223,127 @@ impl p1_relations_from_three_way_Level {
     }
 }
 impl Cpp17EqualityComparable for p1_relations_from_three_way_Level {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for p1_relations_from_three_way_Level {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return !({
-            p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 impl LessThanComparable for p1_relations_from_three_way_Level {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p1_relations_from_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gt(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        ));
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gteq(
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p1_relations_from_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    p1_relations_from_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    p1_relations_from_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_relations_from_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    p1_relations_from_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl ThreeWayComparable for p1_relations_from_three_way_Level {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone())
-        });
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 pub fn test_4() {
     let shallow: Value<p1_relations_from_three_way_Level> =
@@ -566,166 +430,91 @@ impl p1_operator_preferred_over_three_way_Level {
     }
 }
 impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        );
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p1_operator_preferred_over_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p1_operator_preferred_over_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        );
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        p1_operator_preferred_over_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p1_operator_preferred_over_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_operator_preferred_over_three_way_Level,
+        |__lhs, __rhs| {
             ({
                 p1_operator_preferred_over_three_way_Level::operator_gt(
                     (__lhs).clone(),
                     (__rhs).clone(),
                 )
-            }),
-        );
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            p1_operator_preferred_over_three_way_Level::operator_gt(
-                (__lhs).clone(),
-                (__rhs).clone(),
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_operator_preferred_over_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    p1_operator_preferred_over_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
             )
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        ));
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        ));
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-        __rhs: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            }),
-        );
-    }
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_operator_preferred_over_three_way_Level,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    p1_operator_preferred_over_three_way_Level::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 pub fn test_6() {
     let shallow: Value<p1_operator_preferred_over_three_way_Level> =

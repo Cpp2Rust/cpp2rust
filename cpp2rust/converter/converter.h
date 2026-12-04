@@ -314,8 +314,6 @@ public:
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
-  virtual std::string GetReturnSlotType(std::string_view object_type) const;
-
   void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
 
   std::string GetReturnSlotParam(clang::QualType type);
@@ -514,14 +512,13 @@ public:
   void EmitComparisonTrait(const ComparisonTrait &trait,
                            const Comparisons &comparisons);
 
-  void EmitComparisonMethod(const ComparisonRelation &relation,
+  void EmitComparisonMethod(std::string_view trait,
+                            const ComparisonRelation &relation,
                             const Comparisons &comparisons);
 
-  void EmitComparisonFunction(std::string_view method,
-                              std::string_view slot_param,
-                              std::string_view return_type,
-                              const Comparisons &comparisons,
-                              llvm::function_ref<void()> body);
+  void EmitComparisonBody(llvm::function_ref<void()> body);
+
+  virtual const char *GetComparisonMacro() const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

@@ -46,32 +46,19 @@ impl Bag {
     }
 }
 impl LessThanComparableUnsafe for Bag {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Bag,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Bag = __lhs;
                 operator_lt_4(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Bag>>,
-        __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Bag);
-        let __rhs = (__rhs.as_ptr() as *const Bag);
-        return (unsafe {
-            let _a: *const Bag = __lhs;
-            operator_lt_4(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));

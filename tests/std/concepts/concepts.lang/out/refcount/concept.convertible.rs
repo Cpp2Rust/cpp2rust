@@ -84,194 +84,109 @@ impl p1_convertible_to_Ratio {
     }
 }
 impl Cpp17EqualityComparable for p1_convertible_to_Ratio {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for p1_convertible_to_Ratio {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for p1_convertible_to_Ratio {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl PartiallyOrderedWith for p1_convertible_to_Ratio {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
             ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
                 ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
-            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-        });
-    }
+            })
+        }
+    );
 }
 impl ThreeWayComparable for p1_convertible_to_Ratio {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
-            &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
-        ));
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
+                &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
+            ))
+        }
+    );
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");

@@ -46,120 +46,89 @@ impl S {
     }
 }
 impl Cpp17EqualityComparableUnsafe<i32> for S {
-    type EqualResult = i32;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<i32>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const i32);
-        __return.write((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs)) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<i32>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const i32);
-        return ((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs)) }) != 0);
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<i32>,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        i32,
+        |__return, __lhs, __rhs| {
+            __return.write((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs)) }));
+        },
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs),) }) != 0) }
+    );
 }
 impl Cpp17EqualityComparableUnsafe<S> for i32 {
-    type EqualResult = i32;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<i32>>,
-        __rhs: LvalueRefUnsafe<Const<S>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const i32);
-        let __rhs = (__rhs.as_ptr() as *const S);
-        __return.write(
-            (unsafe {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<S>,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        S,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                (unsafe {
+                    let _a: i32 = (*__lhs);
+                    operator_eq_0(_a, (*__rhs))
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            ((unsafe {
                 let _a: i32 = (*__lhs);
                 operator_eq_0(_a, (*__rhs))
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<i32>>,
-        __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const i32);
-        let __rhs = (__rhs.as_ptr() as *const S);
-        return ((unsafe {
-            let _a: i32 = (*__lhs);
-            operator_eq_0(_a, (*__rhs))
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 impl Cpp17EqualityComparableUnsafe<i64> for S {
-    type EqualResult = i32;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<i64>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const i64);
-        __return.write((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs)) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<i64>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const i64);
-        return ((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs)) }) != 0);
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<i64>,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        i64,
+        |__return, __lhs, __rhs| {
+            __return.write((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs)) }));
+        },
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs),) }) != 0) }
+    );
 }
 impl Cpp17EqualityComparableUnsafe<S> for i64 {
-    type EqualResult = i32;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<i64>>,
-        __rhs: LvalueRefUnsafe<Const<S>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const i64);
-        let __rhs = (__rhs.as_ptr() as *const S);
-        __return.write(
-            (unsafe {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<S>,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        S,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                (unsafe {
+                    let _a: i64 = (*__lhs);
+                    operator_eq_1(_a, __rhs)
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            ((unsafe {
                 let _a: i64 = (*__lhs);
                 operator_eq_1(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<i64>>,
-        __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const i64);
-        let __rhs = (__rhs.as_ptr() as *const S);
-        return ((unsafe {
-            let _a: i64 = (*__lhs);
-            operator_eq_1(_a, __rhs)
-        }) != 0);
-    }
+            }) != 0)
+        }
+    );
 }
 impl Cpp17EqualityComparableUnsafe<f64> for S {
-    type EqualResult = i32;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<f64>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const f64);
-        __return.write((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs)) }));
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<S>>,
-        __rhs: LvalueRefUnsafe<Const<f64>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const S);
-        let __rhs = (__rhs.as_ptr() as *const f64);
-        return ((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs)) }) != 0);
-    }
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe<f64>,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        f64,
+        |__return, __lhs, __rhs| {
+            __return.write((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs)) }));
+        },
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs),) }) != 0) }
+    );
 }
 pub unsafe fn operator_div_2(a: *const S, b: *const S) -> i32 {
     return (((*a).v) / ((*b).v));

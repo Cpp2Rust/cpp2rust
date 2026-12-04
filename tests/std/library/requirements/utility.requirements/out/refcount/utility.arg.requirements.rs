@@ -31,48 +31,28 @@ impl table28_equal_operator_Ticket {
     }
 }
 impl Cpp17EqualityComparable for table28_equal_operator_Ticket {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table28_equal_operator_Ticket,
+        |__lhs, __rhs| {
+            ({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for table28_equal_operator_Ticket {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            !({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-        __rhs: LvalueRef<Const<table28_equal_operator_Ticket>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return !({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table28_equal_operator_Ticket,
+        |__lhs, __rhs| {
+            !({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 pub fn test_0() {
     let tickets: Value<Vec<table28_equal_operator_Ticket>> = Rc::new(RefCell::new(Vec::from([
@@ -123,222 +103,123 @@ impl table28_result_convertible_to_bool_Truth {
     }
 }
 impl Cpp17EqualityComparable for table28_result_convertible_to_bool_Truth {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 == {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } == {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for table28_result_convertible_to_bool_Truth {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 != {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } != {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl LessThanComparable for table28_result_convertible_to_bool_Truth {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 < {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } < {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl PartiallyOrderedWith for table28_result_convertible_to_bool_Truth {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 < {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } < {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 > {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } > {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 <= {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } <= {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table28_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 >= {
                     (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } >= {
-            (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl ThreeWayComparable for table28_result_convertible_to_bool_Truth {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Truth>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
-            &(({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
-        ));
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
+                &(({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
 }
 #[derive(
     Copy,
@@ -370,43 +251,38 @@ impl table28_result_convertible_to_bool_Ticket {
     }
 }
 impl Cpp17EqualityComparable for table28_result_convertible_to_bool_Ticket {
-    type EqualResult = table28_result_convertible_to_bool_Truth;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = table28_result_convertible_to_bool_Truth,
+        table28_result_convertible_to_bool_Ticket,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    table28_result_convertible_to_bool_Ticket::operator_eq(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            );
+        },
+        |__lhs, __rhs| {
             ({
-                table28_result_convertible_to_bool_Ticket::operator_eq(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                table28_result_convertible_to_bool_Truth::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Ticket::operator_eq(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        }),
+                    ))
+                    .as_pointer(),
                 )
-            }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-        __rhs: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table28_result_convertible_to_bool_Truth::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        table28_result_convertible_to_bool_Ticket::operator_eq(
-                            (__lhs).clone(),
-                            (__rhs).clone(),
-                        )
-                    }),
-                ))
-                .as_pointer(),
-            )
-        });
-    }
+            })
+        }
+    );
 }
 #[derive(
     Copy,
@@ -438,43 +314,38 @@ impl table28_result_convertible_to_bool_Badge {
     }
 }
 impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
-    type EqualResult = table28_result_convertible_to_bool_Truth;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
-        __rhs: LvalueRef<Const<i32>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable<i32>,
+        equal,
+        is_equal,
+        EqualResult = table28_result_convertible_to_bool_Truth,
+        i32,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    table28_result_convertible_to_bool_Badge::operator_eq(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            );
+        },
+        |__lhs, __rhs| {
             ({
-                table28_result_convertible_to_bool_Badge::operator_eq(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                table28_result_convertible_to_bool_Truth::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            table28_result_convertible_to_bool_Badge::operator_eq(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        }),
+                    ))
+                    .as_pointer(),
                 )
-            }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table28_result_convertible_to_bool_Badge>>,
-        __rhs: LvalueRef<Const<i32>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table28_result_convertible_to_bool_Truth::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        table28_result_convertible_to_bool_Badge::operator_eq(
-                            (__lhs).clone(),
-                            (__rhs).clone(),
-                        )
-                    }),
-                ))
-                .as_pointer(),
-            )
-        });
-    }
+            })
+        }
+    );
 }
 pub fn test_1() {
     let tickets: Value<Vec<table28_result_convertible_to_bool_Ticket>> =
@@ -527,28 +398,16 @@ impl table29_member_operator_Version {
     }
 }
 impl LessThanComparable for table29_member_operator_Version {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_member_operator_Version>>,
-        __rhs: LvalueRef<Const<table29_member_operator_Version>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
-            ({ table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone()) }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_member_operator_Version>>,
-        __rhs: LvalueRef<Const<table29_member_operator_Version>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone())
-        });
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_member_operator_Version,
+        |__lhs, __rhs| {
+            ({ table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
 }
 pub fn test_3() {
     let old_version: Value<table29_member_operator_Version> =
@@ -688,34 +547,20 @@ impl table29_other_operator_shapes_Weight {
     }
 }
 impl LessThanComparable for table29_other_operator_shapes_Weight {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Weight,
+        |__lhs, __rhs| {
             ({
                 table29_other_operator_shapes_Weight::operator_lt((__lhs).clone(), {
                     (*__rhs.upgrade().deref())
                 })
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table29_other_operator_shapes_Weight::operator_lt((__lhs).clone(), {
-                (*__rhs.upgrade().deref())
             })
-        });
-    }
+        }
+    );
 }
 #[derive(
     Copy,
@@ -737,24 +582,14 @@ pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
 impl LessThanComparable for table29_other_operator_shapes_Height {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(({ operator_lt_4((__lhs).clone(), (__rhs).clone()) }));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({ operator_lt_4((__lhs).clone(), (__rhs).clone()) });
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Height,
+        |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
 pub fn operator_lt_4(
     lhs: Ptr<table29_other_operator_shapes_Height>,
@@ -793,138 +628,93 @@ impl table29_other_operator_shapes_Depth {
     }
 }
 impl LessThanComparable for table29_other_operator_shapes_Depth {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    table29_other_operator_shapes_Depth::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gt(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lteq(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lteq(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gteq(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gteq(
-            ({
-                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    table29_other_operator_shapes_Depth::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    table29_other_operator_shapes_Depth::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    table29_other_operator_shapes_Depth::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_other_operator_shapes_Depth,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    table29_other_operator_shapes_Depth::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 #[derive(
     Copy,
@@ -968,203 +758,133 @@ impl table29_other_operator_shapes_Length {
     }
 }
 impl Cpp17EqualityComparable for table29_other_operator_shapes_Length {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
             ({
                 table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for table29_other_operator_shapes_Length {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
             !({
                 table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return !({
-            table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparable for table29_other_operator_shapes_Length {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    table29_other_operator_shapes_Length::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl PartiallyOrderedWith for table29_other_operator_shapes_Length {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gt(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_lteq(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_lteq(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(libcc2rs::is_gteq(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        ));
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::is_gteq(
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            }),
-        );
-    }
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    table29_other_operator_shapes_Length::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    table29_other_operator_shapes_Length::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    table29_other_operator_shapes_Length::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_other_operator_shapes_Length,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    table29_other_operator_shapes_Length::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 impl ThreeWayComparable for table29_other_operator_shapes_Length {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-        __rhs: LvalueRef<Const<table29_other_operator_shapes_Length>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-        });
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            ({
+                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
+            })
+        }
+    );
 }
 pub fn test_5() {
     assert!(
@@ -1294,222 +1014,123 @@ impl table29_result_convertible_to_bool_Truth {
     }
 }
 impl Cpp17EqualityComparable for table29_result_convertible_to_bool_Truth {
-    type EqualResult = bool;
-    fn equal(
-        __return: Ptr<Self::EqualResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 == {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_equal(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } == {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl WeaklyEqualityComparableWith for table29_result_convertible_to_bool_Truth {
-    type NotEqualResult = bool;
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 != {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_not_equal(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } != {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl LessThanComparable for table29_result_convertible_to_bool_Truth {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 < {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } < {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl PartiallyOrderedWith for table29_result_convertible_to_bool_Truth {
-    type LessResult = bool;
-    fn less(
-        __return: Ptr<Self::LessResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        PartiallyOrderedWith,
+        less,
+        is_less,
+        LessResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 < {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } < {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterResult = bool;
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 > {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_greater(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } > {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type LessEqualResult = bool;
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 <= {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_less_equal(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } <= {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+                })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        table29_result_convertible_to_bool_Truth,
+        |__lhs, __rhs| {
             ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
                 >= {
                     (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
                         as i32)
-                }),
-        );
-    }
-    fn is_greater_equal(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32)
-        } >= {
-            (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32)
-        });
-    }
+                })
+        }
+    );
 }
 impl ThreeWayComparable for table29_result_convertible_to_bool_Truth {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Truth>>,
-    ) -> Self::Category {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
-            &(({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
-        ));
-    }
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
+                &(({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
 }
 #[derive(
     Copy,
@@ -1541,43 +1162,38 @@ impl table29_result_convertible_to_bool_Priority {
     }
 }
 impl LessThanComparable for table29_result_convertible_to_bool_Priority {
-    type Result = table29_result_convertible_to_bool_Truth;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = table29_result_convertible_to_bool_Truth,
+        table29_result_convertible_to_bool_Priority,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    table29_result_convertible_to_bool_Priority::operator_lt(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            );
+        },
+        |__lhs, __rhs| {
             ({
-                table29_result_convertible_to_bool_Priority::operator_lt(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
+                table29_result_convertible_to_bool_Truth::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            table29_result_convertible_to_bool_Priority::operator_lt(
+                                (__lhs).clone(),
+                                (__rhs).clone(),
+                            )
+                        }),
+                    ))
+                    .as_pointer(),
                 )
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
-        __rhs: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            table29_result_convertible_to_bool_Truth::to_bool(
-                Rc::new(RefCell::new(
-                    ({
-                        table29_result_convertible_to_bool_Priority::operator_lt(
-                            (__lhs).clone(),
-                            (__rhs).clone(),
-                        )
-                    }),
-                ))
-                .as_pointer(),
-            )
-        });
-    }
+            })
+        }
+    );
 }
 pub fn test_6() {
     assert!(
@@ -1676,33 +1292,21 @@ impl pairs_spec_p3_members_order_pairs_Rank {
     }
 }
 impl LessThanComparable for pairs_spec_p3_members_order_pairs_Rank {
-    type Result = bool;
-    fn less(
-        __return: Ptr<Self::Result>,
-        __lhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-        __rhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-    ) {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        __return.write(
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        pairs_spec_p3_members_order_pairs_Rank,
+        |__lhs, __rhs| {
             ({
                 pairs_spec_p3_members_order_pairs_Rank::operator_lt(
                     (__lhs).clone(),
                     (__rhs).clone(),
                 )
-            }),
-        );
-    }
-    fn is_less(
-        __lhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-        __rhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
-    ) -> bool {
-        let __lhs = __lhs.as_pointer();
-        let __rhs = __rhs.as_pointer();
-        return ({
-            pairs_spec_p3_members_order_pairs_Rank::operator_lt((__lhs).clone(), (__rhs).clone())
-        });
-    }
+            })
+        }
+    );
 }
 pub fn test_7() {
     let low: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =

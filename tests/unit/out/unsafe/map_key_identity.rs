@@ -26,60 +26,34 @@ pub struct Key {
     pub identity: i32,
 }
 impl Cpp17EqualityComparableUnsafe for Key {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        __return.write(
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Key,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Key = __lhs;
                 operator_eq_1(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_equal(
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        return (unsafe {
-            let _a: *const Key = __lhs;
-            operator_eq_1(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 impl LessThanComparableUnsafe for Key {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut Self::Result,
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        __return.write(
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Key,
+        |__lhs, __rhs| {
             (unsafe {
                 let _a: *const Key = __lhs;
                 operator_lt_2(_a, __rhs)
-            }),
-        );
-    }
-    unsafe fn is_less(
-        __lhs: LvalueRefUnsafe<Const<Key>>,
-        __rhs: LvalueRefUnsafe<Const<Key>>,
-    ) -> bool {
-        let __lhs = (__lhs.as_ptr() as *const Key);
-        let __rhs = (__rhs.as_ptr() as *const Key);
-        return (unsafe {
-            let _a: *const Key = __lhs;
-            operator_lt_2(_a, __rhs)
-        });
-    }
+            })
+        }
+    );
 }
 pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));

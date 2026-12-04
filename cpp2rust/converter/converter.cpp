@@ -5922,72 +5922,59 @@ void Converter::EmitComparisonTrait(const ComparisonTrait &trait,
                      GetUnboxedTypeAsString(comparisons.lhs_type)));
   PushBrace impl_brace(*this);
   for (const auto &relation : trait.relations) {
-    EmitComparisonMethod(relation, comparisons);
+    EmitComparisonMethod(name, relation, comparisons);
   }
 }
 
-void Converter::EmitComparisonMethod(const ComparisonRelation &relation,
+void Converter::EmitComparisonMethod(std::string_view trait,
+                                     const ComparisonRelation &relation,
                                      const Comparisons &comparisons) {
   auto *expr = comparisons.exprs.at(relation.op);
   auto type = ctx_.getReferenceQualifiedType(expr);
-  StrCat(std::format("type {} = {};", relation.result,
-                     type->isReferenceType()
-                         ? GetReferenceMarkerAsString(type)
-                         : GetUnboxedTypeAsString(type.getUnqualifiedType())));
+  auto operands = std::format("|{}, {}|", GetNamedDeclAsString(comparisons.lhs),
+                              GetNamedDeclAsString(comparisons.rhs));
+  StrCat(GetComparisonMacro(), token::kOpenParen, trait, token::kComma,
+         relation.method, token::kComma);
+  if (relation.test_method) {
+    StrCat(relation.test_method, token::kComma);
+  }
+  StrCat(relation.result, "=",
+         type->isReferenceType()
+             ? GetReferenceMarkerAsString(type)
+             : GetUnboxedTypeAsString(type.getUnqualifiedType()),
+         token::kComma);
   if (!relation.test_method) {
     assert(!type->isReferenceType() && !UsesReturnSlot(type));
-    EmitComparisonFunction(relation.method, "",
-                           std::format("Self::{}", relation.result),
-                           comparisons, [&] {
-                             HoistMaterializedTempBindings hoist_temps(*this);
-                             StrCat(keyword::kReturn);
-                             ConvertVarInit(type, expr);
-                             StrCat(token::kSemiColon);
-                           });
-    return;
+    StrCat(operands);
+    EmitComparisonBody([&] {
+      HoistMaterializedTempBindings hoist_temps(*this);
+      ConvertVarInit(type, expr);
+    });
+  } else {
+    StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
+    if (!type->isBooleanType()) {
+      StrCat("|__return,", operands.substr(1));
+      EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
+      StrCat(token::kComma, operands);
+    } else {
+      StrCat(operands);
+    }
+    EmitComparisonBody([&] {
+      HoistMaterializedTempBindings hoist_temps(*this);
+      ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
+    });
   }
-  EmitComparisonFunction(
-      relation.method,
-      std::format("__return: {},",
-                  GetReturnSlotType(std::format("Self::{}", relation.result))),
-      "", comparisons, [&] { InitializeReturnSlot(type, expr); });
-  EmitComparisonFunction(relation.test_method, "", "bool", comparisons, [&] {
-    HoistMaterializedTempBindings hoist_temps(*this);
-    StrCat(keyword::kReturn);
-    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
-    StrCat(token::kSemiColon);
-  });
+  StrCat(token::kCloseParen, token::kSemiColon);
 }
 
-void Converter::EmitComparisonFunction(std::string_view method,
-                                       std::string_view slot_param,
-                                       std::string_view return_type,
-                                       const Comparisons &comparisons,
-                                       llvm::function_ref<void()> body) {
-  StrCat(keyword_unsafe_, keyword::kFn, method);
-  {
-    PushParen params(*this);
-    StrCat(slot_param);
-    for (auto *operand : {comparisons.lhs, comparisons.rhs}) {
-      StrCat(GetNamedDeclAsString(operand), token::kColon,
-             GetReferenceMarkerAsString(operand->getType()), token::kComma);
-    }
-  }
-  if (!return_type.empty()) {
-    StrCat(token::kArrow, return_type);
-  }
+void Converter::EmitComparisonBody(llvm::function_ref<void()> body) {
   PushBrace brace(*this);
-  for (auto *operand : {comparisons.lhs, comparisons.rhs}) {
-    auto name = GetNamedDeclAsString(operand);
-    StrCat(std::format("let {} = {};", name,
-                       GetReferredObjectPointer(name, operand->getType())));
-  }
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression(body);
 }
 
-std::string Converter::GetReturnSlotType(std::string_view object_type) const {
-  return std::format("*mut {}", object_type);
+const char *Converter::GetComparisonMacro() const {
+  return "comparison_unsafe!";
 }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
