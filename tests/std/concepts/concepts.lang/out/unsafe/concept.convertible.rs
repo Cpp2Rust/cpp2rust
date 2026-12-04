@@ -86,9 +86,9 @@ impl Cpp17EqualityComparableUnsafe for p1_convertible_to_Ratio {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_convertible_to_Ratio {
+impl NotEqualComparableUnsafe for p1_convertible_to_Ratio {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -112,9 +112,9 @@ impl LessThanComparableUnsafe for p1_convertible_to_Ratio {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p1_convertible_to_Ratio {
+impl GreaterThanComparableUnsafe for p1_convertible_to_Ratio {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -124,8 +124,10 @@ impl PartiallyOrderedWithUnsafe for p1_convertible_to_Ratio {
                 > (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
         }
     );
+}
+impl LessEqualComparableUnsafe for p1_convertible_to_Ratio {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -135,8 +137,10 @@ impl PartiallyOrderedWithUnsafe for p1_convertible_to_Ratio {
                 <= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p1_convertible_to_Ratio {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

@@ -55,9 +55,9 @@ impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int
         |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+impl NotEqualComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

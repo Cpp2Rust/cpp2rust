@@ -41,9 +41,9 @@ impl Cpp17EqualityComparable for Defaulted {
         |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Defaulted {
+impl NotEqualComparable for Defaulted {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -95,9 +95,9 @@ impl Cpp17EqualityComparable for DefaultedOrd {
         |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for DefaultedOrd {
+impl NotEqualComparable for DefaultedOrd {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -115,17 +115,19 @@ impl LessThanComparable for DefaultedOrd {
         |__lhs, __rhs| { libcc2rs::is_lt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) }
     );
 }
-impl PartiallyOrderedWith for DefaultedOrd {
+impl GreaterThanComparable for DefaultedOrd {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
         DefaultedOrd,
         |__lhs, __rhs| { libcc2rs::is_gt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) }
     );
+}
+impl LessEqualComparable for DefaultedOrd {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -134,8 +136,10 @@ impl PartiallyOrderedWith for DefaultedOrd {
             libcc2rs::is_lteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for DefaultedOrd {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -193,9 +197,9 @@ impl Cpp17EqualityComparable for Inline {
         |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Inline {
+impl NotEqualComparable for Inline {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -242,9 +246,9 @@ impl Cpp17EqualityComparable for OutOfLine {
         |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for OutOfLine {
+impl NotEqualComparable for OutOfLine {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -296,9 +300,9 @@ impl Cpp17EqualityComparable for Tmpl_int_ {
         |__lhs, __rhs| { ({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Tmpl_int_ {
+impl NotEqualComparable for Tmpl_int_ {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -351,9 +355,9 @@ impl Cpp17EqualityComparable for Tmpl_long_ {
         |__lhs, __rhs| { ({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Tmpl_long_ {
+impl NotEqualComparable for Tmpl_long_ {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -403,9 +407,9 @@ impl Cpp17EqualityComparable for TmplDefaulted_int_ {
         |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for TmplDefaulted_int_ {
+impl NotEqualComparable for TmplDefaulted_int_ {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

@@ -37,9 +37,9 @@ impl Cpp17EqualityComparableUnsafe for S {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl NotEqualComparableUnsafe for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -67,9 +67,9 @@ impl LessThanComparableUnsafe for S {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for S {
+impl GreaterThanComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -81,8 +81,10 @@ impl PartiallyOrderedWithUnsafe for S {
             })
         }
     );
+}
+impl LessEqualComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -94,8 +96,10 @@ impl PartiallyOrderedWithUnsafe for S {
             })
         }
     );
+}
+impl GreaterEqualComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -193,9 +197,9 @@ impl Cpp17EqualityComparableUnsafe for V {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for V {
+impl NotEqualComparableUnsafe for V {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -219,6 +223,21 @@ impl LessThanComparableUnsafe for V {
             (unsafe {
                 let _a: V = (*__lhs);
                 operator_lt_10(_a, (*__rhs))
+            })
+        }
+    );
+}
+impl GreaterThanComparableUnsafe for V {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        V,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: V = (*__lhs);
+                operator_gt_11(_a, (*__rhs))
             })
         }
     );

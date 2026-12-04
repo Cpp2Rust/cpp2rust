@@ -35,9 +35,9 @@ impl Cpp17EqualityComparable for S {
         |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for S {
+impl NotEqualComparable for S {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -55,25 +55,29 @@ impl LessThanComparable for S {
         |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl PartiallyOrderedWith for S {
+impl GreaterThanComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
         S,
         |__lhs, __rhs| { ({ operator_gt_3((__lhs).clone(), (__rhs).clone(),) }) }
     );
+}
+impl LessEqualComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
         S,
         |__lhs, __rhs| { ({ operator_le_4((__lhs).clone(), (__rhs).clone(),) }) }
     );
+}
+impl GreaterEqualComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -160,9 +164,9 @@ impl Cpp17EqualityComparable for V {
         }
     );
 }
-impl WeaklyEqualityComparableWith for V {
+impl NotEqualComparable for V {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -186,6 +190,22 @@ impl LessThanComparable for V {
         |__lhs, __rhs| {
             ({
                 operator_lt_10({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            })
+        }
+    );
+}
+impl GreaterThanComparable for V {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        V,
+        |__lhs, __rhs| {
+            ({
+                operator_gt_11({ (*__lhs.upgrade().deref()) }, {
                     (*__rhs.upgrade().deref())
                 })
             })

@@ -42,9 +42,9 @@ impl Cpp17EqualityComparableUnsafe for table28_equal_operator_Ticket {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for table28_equal_operator_Ticket {
+impl NotEqualComparableUnsafe for table28_equal_operator_Ticket {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -62,14 +62,14 @@ pub unsafe fn test_0() {
         table28_equal_operator_Ticket { number: 9 },
         table28_equal_operator_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_1 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 7 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
+    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_1 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 7 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
     assert!(Cpp17EqualityComparableUnsafe::is_equal(
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
             &{
                 let mut __tmp_2 = { tickets.begin() };
                 let mut __tmp_3 = { tickets.end() };
                 let mut __it = (__tmp_2).clone();
-                while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_3 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
+                while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_3 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
                 __it
             }
         ),
@@ -80,7 +80,7 @@ pub unsafe fn test_0() {
     let mut last: UnsafeRandomAccessIterator<table28_equal_operator_Ticket> = {
         let mut __tmp_4 = { tickets.begin() };
         let mut __tmp_5 = { tickets.end() };
-        if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_4 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { (__tmp_5 ).clone() } else { let mut __write = __tmp_4 .clone(); let mut __it = (__tmp_4 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__write.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
+        if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_4 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { (__tmp_5 ).clone() } else { let mut __write = __tmp_4 .clone(); let mut __it = (__tmp_4 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__write.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
     };
     assert!(((last.iter_distance(&tickets.begin())) == (3_isize)));
     assert!(((tickets[(1_usize)].number) == (7)) && ((tickets[(2_usize)].number) == (9)));
@@ -123,9 +123,9 @@ impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Truth 
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for table28_result_convertible_to_bool_Truth {
+impl NotEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -155,9 +155,9 @@ impl LessThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for table28_result_convertible_to_bool_Truth {
+impl GreaterThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -170,8 +170,10 @@ impl PartiallyOrderedWithUnsafe for table28_result_convertible_to_bool_Truth {
                 }) as i32))
         }
     );
+}
+impl LessEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -184,8 +186,10 @@ impl PartiallyOrderedWithUnsafe for table28_result_convertible_to_bool_Truth {
                 }) as i32))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -336,7 +340,7 @@ pub unsafe fn test_1() {
         table28_result_convertible_to_bool_Ticket { number: 7 },
         table28_result_convertible_to_bool_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_6 = { tickets .begin()  };let mut __tmp_7 = { tickets .end()  }; let mut __it = (__tmp_6 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_7 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 9 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
+    assert!(( ( ( * { let mut __tmp_6 = { tickets .begin()  };let mut __tmp_7 = { tickets .end()  }; let mut __it = (__tmp_6 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_7 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 9 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
     assert!(Cpp17EqualityComparableUnsafe::is_equal(
         LvalueRefUnsafe::<
             Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>>,
@@ -344,7 +348,7 @@ pub unsafe fn test_1() {
             let mut __tmp_8 = { tickets.begin() };
             let mut __tmp_9 = { tickets.end() };
             let mut __it = (__tmp_8).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_9 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_9 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
             __it
         }),
         LvalueRefUnsafe::<
@@ -356,7 +360,7 @@ pub unsafe fn test_1() {
         table28_result_convertible_to_bool_Badge { id: 2 },
         table28_result_convertible_to_bool_Badge { id: 3 },
     ]);
-    assert!(( ( ( * { let mut __tmp_10 = { badges .begin()  };let mut __tmp_11 = { badges .end()  }; let mut __it = (__tmp_10 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_11 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
+    assert!(( ( ( * { let mut __tmp_10 = { badges .begin()  };let mut __tmp_11 = { badges .end()  }; let mut __it = (__tmp_10 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_11 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
     assert!(Cpp17EqualityComparableUnsafe::is_equal(
         LvalueRefUnsafe::<
             Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>>,
@@ -364,7 +368,7 @@ pub unsafe fn test_1() {
             let mut __tmp_12 = { badges.begin() };
             let mut __tmp_13 = { badges.end() };
             let mut __it = (__tmp_12).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_13 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&8 ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_13 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&8 ), ) { __it.iter_inc(); }
             __it
         }),
         LvalueRefUnsafe::<
@@ -487,7 +491,7 @@ pub unsafe fn test_3() {
     assert!(((versions[(0_usize)].major) == (1)) && ((versions[(0_usize)].minor) == (9)));
     assert!(((versions[(1_usize)].major) == (2)) && ((versions[(1_usize)].minor) == (0)));
     assert!(((versions[(2_usize)].major) == (2)) && ((versions[(2_usize)].minor) == (1)));
-    assert!(( ( ( * { let mut __tmp_15 = { versions .begin()  };let mut __tmp_16 = { versions .end()  }; let mut __best = __tmp_15 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_15 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { let mut __it = (__tmp_15 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { if <table29_member_operator_Version  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
+    assert!(( ( ( * { let mut __tmp_15 = { versions .begin()  };let mut __tmp_16 = { versions .end()  }; let mut __best = __tmp_15 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_15 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { let mut __it = (__tmp_15 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { if <table29_member_operator_Version  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
     let mut downloads: UnsafeMap<
         table29_member_operator_Version,
         (table29_member_operator_Version, i32),
@@ -617,9 +621,9 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
+impl GreaterThanComparableUnsafe for table29_other_operator_shapes_Depth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -632,8 +636,10 @@ impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for table29_other_operator_shapes_Depth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -646,8 +652,10 @@ impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for table29_other_operator_shapes_Depth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -713,9 +721,9 @@ impl Cpp17EqualityComparableUnsafe for table29_other_operator_shapes_Length {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for table29_other_operator_shapes_Length {
+impl NotEqualComparableUnsafe for table29_other_operator_shapes_Length {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -743,9 +751,9 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Length {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Length {
+impl GreaterThanComparableUnsafe for table29_other_operator_shapes_Length {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -758,8 +766,10 @@ impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Length {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for table29_other_operator_shapes_Length {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -772,8 +782,10 @@ impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Length {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for table29_other_operator_shapes_Length {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -923,9 +935,9 @@ impl Cpp17EqualityComparableUnsafe for table29_result_convertible_to_bool_Truth 
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for table29_result_convertible_to_bool_Truth {
+impl NotEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -955,9 +967,9 @@ impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for table29_result_convertible_to_bool_Truth {
+impl GreaterThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -970,8 +982,10 @@ impl PartiallyOrderedWithUnsafe for table29_result_convertible_to_bool_Truth {
                 }) as i32))
         }
     );
+}
+impl LessEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -984,8 +998,10 @@ impl PartiallyOrderedWithUnsafe for table29_result_convertible_to_bool_Truth {
                 }) as i32))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -1113,7 +1129,7 @@ pub unsafe fn test_6() {
     assert!(((priorities[(0_usize)].level) == (1)));
     assert!(((priorities[(1_usize)].level) == (3)));
     assert!(((priorities[(2_usize)].level) == (5)));
-    assert!(( ( ( * { let mut __tmp_30 = { priorities .begin()  };let mut __tmp_31 = { priorities .end()  }; let mut __best = __tmp_30 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_30 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { let mut __it = (__tmp_30 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
+    assert!(( ( ( * { let mut __tmp_30 = { priorities .begin()  };let mut __tmp_31 = { priorities .end()  }; let mut __best = __tmp_30 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_30 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { let mut __it = (__tmp_30 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
 }
 #[repr(C)]
 #[derive(

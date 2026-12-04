@@ -150,13 +150,13 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        if <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_2),
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
         ) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
                 LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
                 LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
             ) {

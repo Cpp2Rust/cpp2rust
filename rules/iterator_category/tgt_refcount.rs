@@ -66,7 +66,7 @@ fn f9<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
 }
 
 fn f10<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    WeaklyEqualityComparableWith::is_not_equal(
+    NotEqualComparable::is_not_equal(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     )
@@ -119,21 +119,21 @@ fn f20<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
 }
 
 fn f21<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::is_greater(
+    GreaterThanComparable::is_greater(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     )
 }
 
 fn f22<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::is_less_equal(
+    LessEqualComparable::is_less_equal(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     )
 }
 
 fn f23<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::is_greater_equal(
+    GreaterEqualComparable::is_greater_equal(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     )

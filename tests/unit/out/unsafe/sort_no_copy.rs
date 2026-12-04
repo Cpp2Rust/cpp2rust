@@ -522,7 +522,15 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_8 ), ) && !<Bag  as Cpp17EqualityComparableUnsafe<Bag >>::is_equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<Bag> as NotEqualComparableUnsafe>::is_not_equal(
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__it),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_8),
+            ) && !<Bag as Cpp17EqualityComparableUnsafe<Bag>>::is_equal(
+                LvalueRefUnsafe::<Const<Bag>>::bind(__it.iter_deref()),
+                LvalueRefUnsafe::<Const<Bag>>::bind(&bags[(1) as usize]),
+            ) {
+                __it.iter_inc();
+            }
             __it
         }),
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
@@ -534,13 +542,24 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { bag_vec.begin() };
             let mut __tmp_10 = { bag_vec.end() };
             let mut __best = __tmp_9.clone();
-            if <UnsafeRandomAccessIterator<Bag> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            if <UnsafeRandomAccessIterator<Bag> as NotEqualComparableUnsafe>::is_not_equal(
                 LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_9),
                 LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_10),
             ) {
                 let mut __it = (__tmp_9).clone();
                 __it.iter_inc();
-                while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_10 ), ) { if <Bag  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<Bag >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); }
+                while <UnsafeRandomAccessIterator<Bag> as NotEqualComparableUnsafe>::is_not_equal(
+                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__it),
+                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_10),
+                ) {
+                    if <Bag as LessThanComparableUnsafe>::is_less(
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__best.iter_deref()),
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__it.iter_deref()),
+                    ) {
+                        __best = __it.clone();
+                    }
+                    __it.iter_inc();
+                }
             }
             __best
         }),

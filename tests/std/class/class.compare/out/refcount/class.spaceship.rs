@@ -86,9 +86,9 @@ impl Cpp17EqualityComparable for p1_memberwise_in_declaration_order_Date {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_memberwise_in_declaration_order_Date {
+impl NotEqualComparable for p1_memberwise_in_declaration_order_Date {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -122,9 +122,9 @@ impl LessThanComparable for p1_memberwise_in_declaration_order_Date {
         }
     );
 }
-impl PartiallyOrderedWith for p1_memberwise_in_declaration_order_Date {
+impl GreaterThanComparable for p1_memberwise_in_declaration_order_Date {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -140,8 +140,10 @@ impl PartiallyOrderedWith for p1_memberwise_in_declaration_order_Date {
             )
         }
     );
+}
+impl LessEqualComparable for p1_memberwise_in_declaration_order_Date {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -157,8 +159,10 @@ impl PartiallyOrderedWith for p1_memberwise_in_declaration_order_Date {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_memberwise_in_declaration_order_Date {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -354,9 +358,9 @@ impl Cpp17EqualityComparable for p2_common_comparison_category_Reading {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p2_common_comparison_category_Reading {
+impl NotEqualComparable for p2_common_comparison_category_Reading {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -387,9 +391,9 @@ impl LessThanComparable for p2_common_comparison_category_Reading {
         }
     );
 }
-impl PartiallyOrderedWith for p2_common_comparison_category_Reading {
+impl GreaterThanComparable for p2_common_comparison_category_Reading {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -405,8 +409,10 @@ impl PartiallyOrderedWith for p2_common_comparison_category_Reading {
             )
         }
     );
+}
+impl LessEqualComparable for p2_common_comparison_category_Reading {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -422,8 +428,10 @@ impl PartiallyOrderedWith for p2_common_comparison_category_Reading {
             )
         }
     );
+}
+impl GreaterEqualComparable for p2_common_comparison_category_Reading {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -544,9 +552,9 @@ impl LessThanComparable for weak_ordering_from_user_operator_Fraction {
         }
     );
 }
-impl PartiallyOrderedWith for weak_ordering_from_user_operator_Fraction {
+impl GreaterThanComparable for weak_ordering_from_user_operator_Fraction {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -562,8 +570,10 @@ impl PartiallyOrderedWith for weak_ordering_from_user_operator_Fraction {
             )
         }
     );
+}
+impl LessEqualComparable for weak_ordering_from_user_operator_Fraction {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -579,8 +589,10 @@ impl PartiallyOrderedWith for weak_ordering_from_user_operator_Fraction {
             )
         }
     );
+}
+impl GreaterEqualComparable for weak_ordering_from_user_operator_Fraction {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -753,9 +765,9 @@ impl LessThanComparable for partial_ordering_from_user_operator_Interval {
         }
     );
 }
-impl PartiallyOrderedWith for partial_ordering_from_user_operator_Interval {
+impl GreaterThanComparable for partial_ordering_from_user_operator_Interval {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -771,8 +783,10 @@ impl PartiallyOrderedWith for partial_ordering_from_user_operator_Interval {
             )
         }
     );
+}
+impl LessEqualComparable for partial_ordering_from_user_operator_Interval {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -788,8 +802,10 @@ impl PartiallyOrderedWith for partial_ordering_from_user_operator_Interval {
             )
         }
     );
+}
+impl GreaterEqualComparable for partial_ordering_from_user_operator_Interval {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

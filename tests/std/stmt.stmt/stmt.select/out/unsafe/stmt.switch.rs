@@ -114,11 +114,9 @@ impl Cpp17EqualityComparableUnsafe
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe
-    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
-{
+impl NotEqualComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -156,9 +154,9 @@ impl LessThanComparableUnsafe for p2_condition_variable_lives_for_whole_statemen
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+impl GreaterThanComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -175,8 +173,10 @@ impl PartiallyOrderedWithUnsafe for p2_condition_variable_lives_for_whole_statem
             }))
         }
     );
+}
+impl LessEqualComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -193,8 +193,12 @@ impl PartiallyOrderedWithUnsafe for p2_condition_variable_lives_for_whole_statem
             }))
         }
     );
+}
+impl GreaterEqualComparableUnsafe
+    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

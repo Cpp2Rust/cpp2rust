@@ -37,9 +37,9 @@ impl Cpp17EqualityComparable for S {
         |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for S {
+impl NotEqualComparable for S {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

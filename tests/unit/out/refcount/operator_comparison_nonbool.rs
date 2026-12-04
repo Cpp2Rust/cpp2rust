@@ -50,9 +50,9 @@ impl Cpp17EqualityComparable for X {
         }
     );
 }
-impl WeaklyEqualityComparableWith for X {
+impl NotEqualComparable for X {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = i32,
@@ -100,9 +100,9 @@ impl LessThanComparable for X {
         }
     );
 }
-impl PartiallyOrderedWith for X {
+impl GreaterThanComparable for X {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = i32,
@@ -124,8 +124,10 @@ impl PartiallyOrderedWith for X {
             }) != 0)
         }
     );
+}
+impl LessEqualComparable for X {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = i32,
@@ -147,8 +149,10 @@ impl PartiallyOrderedWith for X {
             }) != 0)
         }
     );
+}
+impl GreaterEqualComparable for X {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = i32,
@@ -343,9 +347,9 @@ impl Cpp17EqualityComparable for MyBool {
         }
     );
 }
-impl WeaklyEqualityComparableWith for MyBool {
+impl NotEqualComparable for MyBool {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -371,9 +375,9 @@ impl LessThanComparable for MyBool {
         }
     );
 }
-impl PartiallyOrderedWith for MyBool {
+impl GreaterThanComparable for MyBool {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -384,8 +388,10 @@ impl PartiallyOrderedWith for MyBool {
             })
         }
     );
+}
+impl LessEqualComparable for MyBool {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -396,8 +402,10 @@ impl PartiallyOrderedWith for MyBool {
             })
         }
     );
+}
+impl GreaterEqualComparable for MyBool {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -560,9 +568,9 @@ impl Cpp17EqualityComparable for RefBool {
         }
     );
 }
-impl WeaklyEqualityComparableWith for RefBool {
+impl NotEqualComparable for RefBool {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -588,9 +596,9 @@ impl LessThanComparable for RefBool {
         }
     );
 }
-impl PartiallyOrderedWith for RefBool {
+impl GreaterThanComparable for RefBool {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -601,8 +609,10 @@ impl PartiallyOrderedWith for RefBool {
             })
         }
     );
+}
+impl LessEqualComparable for RefBool {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -613,8 +623,10 @@ impl PartiallyOrderedWith for RefBool {
             })
         }
     );
+}
+impl GreaterEqualComparable for RefBool {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -768,7 +780,7 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while <Ptr<RefInt> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<RefInt> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
             ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(

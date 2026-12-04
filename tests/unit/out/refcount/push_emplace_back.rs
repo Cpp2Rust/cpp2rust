@@ -96,7 +96,7 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         let __v: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new(head.decay()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(head.decay().offset((3) as isize)));
-        while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<u8> as NotEqualComparable>::is_not_equal(
             LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
             LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
         ) {
@@ -136,7 +136,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                 let __it: Value<Ptr<u8>> = Rc::new(RefCell::new(head.decay()));
                 let __last: Value<Ptr<u8>> =
                     Rc::new(RefCell::new(head.decay().offset((3) as isize)));
-                while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
+                while <Ptr<u8> as NotEqualComparable>::is_not_equal(
                     LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
                     LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
                 ) {
@@ -411,7 +411,7 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
                 let __it: Value<Ptr<u8>> = Rc::new(RefCell::new(({ (*p.borrow()).clone() })));
                 let __last: Value<Ptr<u8>> =
                     Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)));
-                while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
+                while <Ptr<u8> as NotEqualComparable>::is_not_equal(
                     LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
                     LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
                 ) {
@@ -526,7 +526,7 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                 let __it: Value<Ptr<u8>> = Rc::new(RefCell::new(({ (*p.borrow()).clone() })));
                 let __last: Value<Ptr<u8>> =
                     Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)));
-                while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
+                while <Ptr<u8> as NotEqualComparable>::is_not_equal(
                     LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
                     LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
                 ) {

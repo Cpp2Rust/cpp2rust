@@ -142,11 +142,9 @@ impl Cpp17EqualityComparable for p2_condition_variable_lives_for_whole_statement
         }
     );
 }
-impl WeaklyEqualityComparableWith
-    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
-{
+impl NotEqualComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -192,9 +190,9 @@ impl LessThanComparable for p2_condition_variable_lives_for_whole_statement_Conv
         }
     );
 }
-impl PartiallyOrderedWith for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+impl GreaterThanComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -215,8 +213,10 @@ impl PartiallyOrderedWith for p2_condition_variable_lives_for_whole_statement_Co
             })
         }
     );
+}
+impl LessEqualComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -237,8 +237,10 @@ impl PartiallyOrderedWith for p2_condition_variable_lives_for_whole_statement_Co
             })
         }
     );
+}
+impl GreaterEqualComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

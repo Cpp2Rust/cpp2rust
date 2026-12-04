@@ -74,9 +74,9 @@ impl Cpp17EqualityComparable for Eq {
         |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Eq {
+impl NotEqualComparable for Eq {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -124,9 +124,9 @@ impl Cpp17EqualityComparable for Cmp {
         |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Cmp {
+impl NotEqualComparable for Cmp {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -146,9 +146,9 @@ impl LessThanComparable for Cmp {
         }
     );
 }
-impl PartiallyOrderedWith for Cmp {
+impl GreaterThanComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -157,8 +157,10 @@ impl PartiallyOrderedWith for Cmp {
             libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -167,8 +169,10 @@ impl PartiallyOrderedWith for Cmp {
             libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -215,9 +219,9 @@ impl Cpp17EqualityComparable for Free {
         |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Free {
+impl NotEqualComparable for Free {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -276,9 +280,9 @@ impl Cpp17EqualityComparable for Wrapped_int_ {
         |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Wrapped_int_ {
+impl NotEqualComparable for Wrapped_int_ {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -330,7 +334,7 @@ fn main_0() -> i32 {
         ({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__last.as_pointer()),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
@@ -349,7 +353,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__last.as_pointer()),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
@@ -392,7 +396,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(cmps.decay().begin()));
             let __last: Value<RandomAccessIterator<Cmp>> =
                 Rc::new(RefCell::new(cmps.decay().end()));
-            while <RandomAccessIterator<Cmp> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Cmp> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Cmp>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Cmp>>>::bind(__last.as_pointer()),
             ) && !<Cmp as Cpp17EqualityComparable<Cmp>>::is_equal(
@@ -423,7 +427,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(frees.decay().begin()));
             let __last: Value<RandomAccessIterator<Free>> =
                 Rc::new(RefCell::new(frees.decay().end()));
-            while <RandomAccessIterator<Free> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Free> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Free>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Free>>>::bind(__last.as_pointer()),
             ) && !<Free as Cpp17EqualityComparable<Free>>::is_equal(

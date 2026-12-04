@@ -461,7 +461,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(bag_vec.decay().begin()));
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
-            while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
             ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
@@ -489,12 +489,12 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
             let mut __best = __it.borrow().clone();
-            if <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+            if <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
             ) {
                 __it.borrow_mut().iter_inc();
-                while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+                while <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                     LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
                     LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
                 ) {

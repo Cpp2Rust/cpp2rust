@@ -63,9 +63,9 @@ impl Cpp17EqualityComparableUnsafe for Meters {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for Meters {
+impl NotEqualComparableUnsafe for Meters {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -89,9 +89,9 @@ impl LessThanComparableUnsafe for Meters {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for Meters {
+impl GreaterThanComparableUnsafe for Meters {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -101,8 +101,10 @@ impl PartiallyOrderedWithUnsafe for Meters {
                 > (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
         }
     );
+}
+impl LessEqualComparableUnsafe for Meters {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -112,8 +114,10 @@ impl PartiallyOrderedWithUnsafe for Meters {
                 <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for Meters {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

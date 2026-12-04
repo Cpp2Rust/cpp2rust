@@ -67,9 +67,9 @@ impl Cpp17EqualityComparableUnsafe<S> for i32 {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<i32> for S {
+impl NotEqualComparableUnsafe<i32> for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<i32>,
+        NotEqualComparableUnsafe<i32>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -77,9 +77,9 @@ impl WeaklyEqualityComparableWithUnsafe<i32> for S {
         |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), (*__rhs),) }) }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<S> for i32 {
+impl NotEqualComparableUnsafe<S> for i32 {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<S>,
+        NotEqualComparableUnsafe<S>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -117,6 +117,56 @@ impl LessThanComparableUnsafe<S> for i32 {
         }
     );
 }
+impl GreaterThanComparableUnsafe<i32> for S {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<i32>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        i32,
+        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) }) }
+    );
+}
+impl GreaterThanComparableUnsafe<S> for i32 {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<S>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: f64 = ((*__lhs) as f64);
+                operator_gt_3(_a, __rhs)
+            })
+        }
+    );
+}
+impl LessEqualComparableUnsafe<i32> for S {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<i32>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        i32,
+        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) }
+    );
+}
+impl LessEqualComparableUnsafe<S> for i32 {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<S>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i64 = ((*__lhs) as i64);
+                operator_le_4(_a, __rhs)
+            })
+        }
+    );
+}
 impl Cpp17EqualityComparableUnsafe<f64> for S {
     comparison_unsafe!(
         Cpp17EqualityComparableUnsafe<f64>,
@@ -142,9 +192,9 @@ impl Cpp17EqualityComparableUnsafe<S> for f64 {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<f64> for S {
+impl NotEqualComparableUnsafe<f64> for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<f64>,
+        NotEqualComparableUnsafe<f64>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -152,9 +202,9 @@ impl WeaklyEqualityComparableWithUnsafe<f64> for S {
         |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<S> for f64 {
+impl NotEqualComparableUnsafe<S> for f64 {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<S>,
+        NotEqualComparableUnsafe<S>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -192,6 +242,56 @@ impl LessThanComparableUnsafe<S> for f64 {
         }
     );
 }
+impl GreaterThanComparableUnsafe<f64> for S {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<f64>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        f64,
+        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), (*__rhs),) }) }
+    );
+}
+impl GreaterThanComparableUnsafe<S> for f64 {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<S>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: f64 = (*__lhs);
+                operator_gt_3(_a, __rhs)
+            })
+        }
+    );
+}
+impl LessEqualComparableUnsafe<f64> for S {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<f64>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        f64,
+        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) }
+    );
+}
+impl LessEqualComparableUnsafe<S> for f64 {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<S>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i64 = ((*__lhs) as i64);
+                operator_le_4(_a, __rhs)
+            })
+        }
+    );
+}
 impl Cpp17EqualityComparableUnsafe<i64> for S {
     comparison_unsafe!(
         Cpp17EqualityComparableUnsafe<i64>,
@@ -217,9 +317,9 @@ impl Cpp17EqualityComparableUnsafe<S> for i64 {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<i64> for S {
+impl NotEqualComparableUnsafe<i64> for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<i64>,
+        NotEqualComparableUnsafe<i64>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -227,9 +327,9 @@ impl WeaklyEqualityComparableWithUnsafe<i64> for S {
         |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<S> for i64 {
+impl NotEqualComparableUnsafe<S> for i64 {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<S>,
+        NotEqualComparableUnsafe<S>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -263,6 +363,81 @@ impl LessThanComparableUnsafe<S> for i64 {
             (unsafe {
                 let _a: i32 = ((*__lhs) as i32);
                 operator_lt_2(_a, __rhs)
+            })
+        }
+    );
+}
+impl GreaterThanComparableUnsafe<i64> for S {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<i64>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        i64,
+        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) }) }
+    );
+}
+impl GreaterThanComparableUnsafe<S> for i64 {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe<S>,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: f64 = ((*__lhs) as f64);
+                operator_gt_3(_a, __rhs)
+            })
+        }
+    );
+}
+impl LessEqualComparableUnsafe<i64> for S {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<i64>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        i64,
+        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), (*__rhs),) }) }
+    );
+}
+impl LessEqualComparableUnsafe<S> for i64 {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe<S>,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i64 = (*__lhs);
+                operator_le_4(_a, __rhs)
+            })
+        }
+    );
+}
+impl GreaterEqualComparableUnsafe<*const libc::c_char> for S {
+    comparison_unsafe!(
+        GreaterEqualComparableUnsafe<*const libc::c_char>,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        *const libc::c_char,
+        |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), (*__rhs),) }) }
+    );
+}
+impl GreaterEqualComparableUnsafe<S> for *const libc::c_char {
+    comparison_unsafe!(
+        GreaterEqualComparableUnsafe<S>,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: *const libc::c_char = (*__lhs);
+                operator_ge_5(_a, __rhs)
             })
         }
     );

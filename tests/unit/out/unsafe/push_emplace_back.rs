@@ -82,7 +82,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         let mut __tmp_2 = { head.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = head.as_mut_ptr();
-        while <*mut u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__it),
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__tmp_2),
         ) {
@@ -117,7 +117,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
         let mut __tmp_3 = { head.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = head.as_mut_ptr();
-        while <*mut u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__it),
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__tmp_3),
         ) {
@@ -282,7 +282,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
         let mut __tmp_4 = { p.offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = p;
-        while <*mut u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__it),
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__tmp_4),
         ) {
@@ -361,7 +361,7 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
         let mut __tmp_5 = { p.offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = p;
-        while <*mut u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__it),
             LvalueRefUnsafe::<Const<*mut u8>>::bind(&__tmp_5),
         ) {

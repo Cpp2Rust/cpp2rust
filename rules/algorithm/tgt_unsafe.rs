@@ -49,7 +49,7 @@ where
 {
     let mut __first = a0;
     let mut __out = a2;
-    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+    while <T1 as NotEqualComparableUnsafe>::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&__first),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
@@ -73,7 +73,7 @@ unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparableUnsa
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
-    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+    while <T1 as NotEqualComparableUnsafe>::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&__it),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) && !<T3 as Cpp17EqualityComparableUnsafe<T2>>::is_equal(
@@ -113,13 +113,13 @@ where
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
-    if <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+    if <T1 as NotEqualComparableUnsafe>::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <T1 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<T1>>::bind(&__it),
             LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ) {
@@ -154,7 +154,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<
         let mut __write = a0.clone();
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <T1 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<T1>>::bind(&__it),
             LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ) {
@@ -174,7 +174,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<
 
 unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
-    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+    while <T1 as NotEqualComparableUnsafe>::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&__it),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
@@ -191,7 +191,7 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+    while <T1 as NotEqualComparableUnsafe>::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&__it),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {

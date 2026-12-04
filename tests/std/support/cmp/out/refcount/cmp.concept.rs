@@ -69,9 +69,9 @@ impl Cpp17EqualityComparable for p1_defaulted_three_way_Version {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_defaulted_three_way_Version {
+impl NotEqualComparable for p1_defaulted_three_way_Version {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -97,9 +97,9 @@ impl LessThanComparable for p1_defaulted_three_way_Version {
         }
     );
 }
-impl PartiallyOrderedWith for p1_defaulted_three_way_Version {
+impl GreaterThanComparable for p1_defaulted_three_way_Version {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -112,8 +112,10 @@ impl PartiallyOrderedWith for p1_defaulted_three_way_Version {
             )
         }
     );
+}
+impl LessEqualComparable for p1_defaulted_three_way_Version {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -126,8 +128,10 @@ impl PartiallyOrderedWith for p1_defaulted_three_way_Version {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_defaulted_three_way_Version {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -266,9 +270,9 @@ impl Cpp17EqualityComparable for p1_user_written_three_way_Money {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_user_written_three_way_Money {
+impl NotEqualComparable for p1_user_written_three_way_Money {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -294,9 +298,9 @@ impl LessThanComparable for p1_user_written_three_way_Money {
         }
     );
 }
-impl PartiallyOrderedWith for p1_user_written_three_way_Money {
+impl GreaterThanComparable for p1_user_written_three_way_Money {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -309,8 +313,10 @@ impl PartiallyOrderedWith for p1_user_written_three_way_Money {
             )
         }
     );
+}
+impl LessEqualComparable for p1_user_written_three_way_Money {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -323,8 +329,10 @@ impl PartiallyOrderedWith for p1_user_written_three_way_Money {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_user_written_three_way_Money {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -430,9 +438,9 @@ impl Cpp17EqualityComparable for p1_weaker_category_Temperature {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_weaker_category_Temperature {
+impl NotEqualComparable for p1_weaker_category_Temperature {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -458,9 +466,9 @@ impl LessThanComparable for p1_weaker_category_Temperature {
         }
     );
 }
-impl PartiallyOrderedWith for p1_weaker_category_Temperature {
+impl GreaterThanComparable for p1_weaker_category_Temperature {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -473,8 +481,10 @@ impl PartiallyOrderedWith for p1_weaker_category_Temperature {
             )
         }
     );
+}
+impl LessEqualComparable for p1_weaker_category_Temperature {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -487,8 +497,10 @@ impl PartiallyOrderedWith for p1_weaker_category_Temperature {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_weaker_category_Temperature {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -586,9 +598,9 @@ impl LessThanComparable for p1_three_way_without_equality_Rank {
         }
     );
 }
-impl PartiallyOrderedWith for p1_three_way_without_equality_Rank {
+impl GreaterThanComparable for p1_three_way_without_equality_Rank {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -604,8 +616,10 @@ impl PartiallyOrderedWith for p1_three_way_without_equality_Rank {
             )
         }
     );
+}
+impl LessEqualComparable for p1_three_way_without_equality_Rank {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -621,8 +635,10 @@ impl PartiallyOrderedWith for p1_three_way_without_equality_Rank {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_three_way_without_equality_Rank {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

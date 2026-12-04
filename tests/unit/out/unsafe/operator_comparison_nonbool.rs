@@ -45,9 +45,9 @@ impl Cpp17EqualityComparableUnsafe for X {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for X {
+impl NotEqualComparableUnsafe for X {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = i32,
@@ -91,9 +91,9 @@ impl LessThanComparableUnsafe for X {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for X {
+impl GreaterThanComparableUnsafe for X {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = i32,
@@ -113,8 +113,10 @@ impl PartiallyOrderedWithUnsafe for X {
             }) != 0)
         }
     );
+}
+impl LessEqualComparableUnsafe for X {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = i32,
@@ -134,8 +136,10 @@ impl PartiallyOrderedWithUnsafe for X {
             }) != 0)
         }
     );
+}
+impl GreaterEqualComparableUnsafe for X {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = i32,
@@ -307,9 +311,9 @@ impl Cpp17EqualityComparableUnsafe for MyBool {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for MyBool {
+impl NotEqualComparableUnsafe for MyBool {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -333,9 +337,9 @@ impl LessThanComparableUnsafe for MyBool {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for MyBool {
+impl GreaterThanComparableUnsafe for MyBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -345,8 +349,10 @@ impl PartiallyOrderedWithUnsafe for MyBool {
                 > ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32))
         }
     );
+}
+impl LessEqualComparableUnsafe for MyBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -356,8 +362,10 @@ impl PartiallyOrderedWithUnsafe for MyBool {
                 <= ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for MyBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -502,9 +510,9 @@ impl Cpp17EqualityComparableUnsafe for RefBool {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for RefBool {
+impl NotEqualComparableUnsafe for RefBool {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -528,9 +536,9 @@ impl LessThanComparableUnsafe for RefBool {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for RefBool {
+impl GreaterThanComparableUnsafe for RefBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -540,8 +548,10 @@ impl PartiallyOrderedWithUnsafe for RefBool {
                 > ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32))
         }
     );
+}
+impl LessEqualComparableUnsafe for RefBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -551,8 +561,10 @@ impl PartiallyOrderedWithUnsafe for RefBool {
                 <= ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32))
         }
     );
+}
+impl GreaterEqualComparableUnsafe for RefBool {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -815,7 +827,7 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            while <*mut RefInt as NotEqualComparableUnsafe>::is_not_equal(
                 LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__it),
                 LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
             ) && !<RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::is_equal(

@@ -75,9 +75,9 @@ impl Cpp17EqualityComparableUnsafe for p1_memberwise_in_declaration_order_Date {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_Date {
+impl NotEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -108,9 +108,9 @@ impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
+impl GreaterThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -126,8 +126,10 @@ impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -143,8 +145,10 @@ impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -303,9 +307,9 @@ impl Cpp17EqualityComparableUnsafe for p2_common_comparison_category_Reading {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Reading {
+impl NotEqualComparableUnsafe for p2_common_comparison_category_Reading {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -333,9 +337,9 @@ impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
+impl GreaterThanComparableUnsafe for p2_common_comparison_category_Reading {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -348,8 +352,10 @@ impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for p2_common_comparison_category_Reading {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -362,8 +368,10 @@ impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p2_common_comparison_category_Reading {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -464,9 +472,9 @@ impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
+impl GreaterThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -482,8 +490,10 @@ impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for weak_ordering_from_user_operator_Fraction {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -499,8 +509,10 @@ impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for weak_ordering_from_user_operator_Fraction {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -649,9 +661,9 @@ impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval {
+impl GreaterThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -667,8 +679,10 @@ impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for partial_ordering_from_user_operator_Interval {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -684,8 +698,10 @@ impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for partial_ordering_from_user_operator_Interval {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

@@ -36,7 +36,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __first = src.as_mut_ptr();
         let mut __out = (dst.as_mut_ptr() as *mut usize).cast::<u64>();
-        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__first),
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_0),
         ) {
@@ -85,7 +85,7 @@ pub unsafe fn size_t_in_rules_3() {
         |__k| cpp_move_unsafe!(__k),
         || 0_u64,
     )) = 4_u64;
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(u64, u64)>>>::bind(&m.find(&1_u64)),
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(u64, u64)>>>::bind(&m.end()),
     ));
@@ -207,7 +207,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_6 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
             LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_6),
         ) {
@@ -231,7 +231,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_8 = { v.begin() };
         let mut __tmp_9 = { v.end() };
         let mut __it = (__tmp_8).clone();
-        while <UnsafeRandomAccessIterator<u64> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <UnsafeRandomAccessIterator<u64> as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__it),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__tmp_9),
         ) {
@@ -303,12 +303,20 @@ pub unsafe fn size_t_in_rules_3() {
             v3.push(__a2)
         }
     };
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&{
             let mut __tmp_13 = { v3.begin() };
             let mut __tmp_14 = { v3.end() };
             let mut __it = (__tmp_13).clone();
-            while <UnsafeRandomAccessIterator<u64 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64 > >>::bind(&__tmp_14 ), ) && !<u64  as Cpp17EqualityComparableUnsafe<u64 >>::is_equal( LvalueRefUnsafe::<Const<u64 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<u64 >>::bind(&( k as u64 ) ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<u64> as NotEqualComparableUnsafe>::is_not_equal(
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__it),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__tmp_14),
+            ) && !<u64 as Cpp17EqualityComparableUnsafe<u64>>::is_equal(
+                LvalueRefUnsafe::<Const<u64>>::bind(__it.iter_deref()),
+                LvalueRefUnsafe::<Const<u64>>::bind(&(k as u64)),
+            ) {
+                __it.iter_inc();
+            }
             __it
         }),
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&v3.end()),

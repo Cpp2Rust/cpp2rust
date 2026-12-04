@@ -68,9 +68,9 @@ impl Cpp17EqualityComparable for p1_each_relation_is_an_operator_Score {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_each_relation_is_an_operator_Score {
+impl NotEqualComparable for p1_each_relation_is_an_operator_Score {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -96,9 +96,9 @@ impl LessThanComparable for p1_each_relation_is_an_operator_Score {
         }
     );
 }
-impl PartiallyOrderedWith for p1_each_relation_is_an_operator_Score {
+impl GreaterThanComparable for p1_each_relation_is_an_operator_Score {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -109,8 +109,10 @@ impl PartiallyOrderedWith for p1_each_relation_is_an_operator_Score {
             })
         }
     );
+}
+impl LessEqualComparable for p1_each_relation_is_an_operator_Score {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -121,8 +123,10 @@ impl PartiallyOrderedWith for p1_each_relation_is_an_operator_Score {
             })
         }
     );
+}
+impl GreaterEqualComparable for p1_each_relation_is_an_operator_Score {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -222,9 +226,9 @@ impl Cpp17EqualityComparable for p1_relations_from_three_way_Level {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p1_relations_from_three_way_Level {
+impl NotEqualComparable for p1_relations_from_three_way_Level {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -253,9 +257,9 @@ impl LessThanComparable for p1_relations_from_three_way_Level {
         }
     );
 }
-impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
+impl GreaterThanComparable for p1_relations_from_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -271,8 +275,10 @@ impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
             )
         }
     );
+}
+impl LessEqualComparable for p1_relations_from_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -288,8 +294,10 @@ impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_relations_from_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -419,9 +427,9 @@ impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
         }
     );
 }
-impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
+impl GreaterThanComparable for p1_operator_preferred_over_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -435,8 +443,10 @@ impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
             })
         }
     );
+}
+impl LessEqualComparable for p1_operator_preferred_over_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -452,8 +462,10 @@ impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
             )
         }
     );
+}
+impl GreaterEqualComparable for p1_operator_preferred_over_three_way_Level {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

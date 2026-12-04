@@ -305,7 +305,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*const_it4.iter_deref()).1) == (6_u32)));
     let r: *mut UnsafeMap<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.find(&4_i16)),
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
     ));

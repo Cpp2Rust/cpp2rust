@@ -43,7 +43,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
-        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
             LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = widened.decay().begin();
-        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
             LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
@@ -105,7 +105,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = constructed.decay().begin();
-        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
             LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = floating.decay().begin();
-        while <Ptr<i64> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i64> as NotEqualComparable>::is_not_equal(
             LvalueRef::<Const<Ptr<i64>>>::bind(__first.as_pointer()),
             LvalueRef::<Const<Ptr<i64>>>::bind(__last.as_pointer()),
         ) {

@@ -512,10 +512,6 @@ public:
   void EmitComparisonTrait(const ComparisonTrait &trait,
                            const Comparisons &comparisons);
 
-  void EmitComparisonMethod(std::string_view trait,
-                            const ComparisonRelation &relation,
-                            const Comparisons &comparisons);
-
   void EmitComparisonBody(llvm::function_ref<void()> body);
 
   virtual const char *GetComparisonMacro() const;

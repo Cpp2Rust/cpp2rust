@@ -45,9 +45,9 @@ impl Cpp17EqualityComparable for p38_insert_range_by_conversion_function_Ratio {
         }
     );
 }
-impl WeaklyEqualityComparableWith for p38_insert_range_by_conversion_function_Ratio {
+impl NotEqualComparable for p38_insert_range_by_conversion_function_Ratio {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -73,9 +73,9 @@ impl LessThanComparable for p38_insert_range_by_conversion_function_Ratio {
         }
     );
 }
-impl PartiallyOrderedWith for p38_insert_range_by_conversion_function_Ratio {
+impl GreaterThanComparable for p38_insert_range_by_conversion_function_Ratio {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -86,8 +86,10 @@ impl PartiallyOrderedWith for p38_insert_range_by_conversion_function_Ratio {
             })
         }
     );
+}
+impl LessEqualComparable for p38_insert_range_by_conversion_function_Ratio {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -98,8 +100,10 @@ impl PartiallyOrderedWith for p38_insert_range_by_conversion_function_Ratio {
             })
         }
     );
+}
+impl GreaterEqualComparable for p38_insert_range_by_conversion_function_Ratio {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -126,7 +130,26 @@ pub fn test_0() {
             Rc::new(RefCell::new(ratios.decay()));
         let __last: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>> =
             Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
-        while <Ptr< p38_insert_range_by_conversion_function_Ratio >  as WeaklyEqualityComparableWith>::is_not_equal( LvalueRef::<Const<Ptr< p38_insert_range_by_conversion_function_Ratio > >>::bind(__it.as_pointer()), LvalueRef::<Const<Ptr< p38_insert_range_by_conversion_function_Ratio > >>::bind(__last.as_pointer()), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
+        while
+            <Ptr<p38_insert_range_by_conversion_function_Ratio> as NotEqualComparable>::is_not_equal(
+                LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
+                    __it.as_pointer(),
+                ),
+                LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
+                    __last.as_pointer(),
+                ),
+            )
+        {
+            let __i = temp_vec.borrow().len();
+            temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                temp_vec.as_pointer().decay().offset(__i),
+                (LvalueRef::<
+                    Const<p38_insert_range_by_conversion_function_Ratio>,
+                >::bind(__it.borrow().iter_deref()),),
+            );
+            __it.borrow_mut().iter_inc();
+        }
         longs.as_pointer().with_mut(|v: &mut Vec<i64>| {
             v.splice(
                 start_idx..start_idx,
@@ -181,7 +204,7 @@ pub fn test_1() {
             Rc::new(RefCell::new(levels.decay()));
         let __last: Value<Ptr<p38_insert_range_best_conversion_function_Level>> =
             Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
-        while <Ptr< p38_insert_range_best_conversion_function_Level >  as WeaklyEqualityComparableWith>::is_not_equal( LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__it.as_pointer()), LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__last.as_pointer()), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
+        while <Ptr< p38_insert_range_best_conversion_function_Level >  as NotEqualComparable>::is_not_equal( LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__it.as_pointer()), LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__last.as_pointer()), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
         ints.as_pointer().with_mut(|v: &mut Vec<i32>| {
             v.splice(
                 start_idx..start_idx,

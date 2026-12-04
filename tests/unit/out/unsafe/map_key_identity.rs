@@ -151,7 +151,7 @@ unsafe fn main_0() -> i32 {
         )) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((WeaklyEqualityComparableWithUnsafe::is_not_equal(
+        & ((NotEqualComparableUnsafe::is_not_equal(
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&b_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
                 &distinct.end(),
@@ -213,7 +213,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
         ok = ((ok as i32)
-            & ((WeaklyEqualityComparableWithUnsafe::is_not_equal(
+            & ((NotEqualComparableUnsafe::is_not_equal(
                 LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
                     &first_it,
                 ),

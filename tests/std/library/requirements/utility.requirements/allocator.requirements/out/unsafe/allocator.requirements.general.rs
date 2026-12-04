@@ -55,9 +55,9 @@ impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_in
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+impl NotEqualComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

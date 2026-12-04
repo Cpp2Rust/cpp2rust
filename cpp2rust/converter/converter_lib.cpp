@@ -2344,18 +2344,7 @@ static clang::Expr *BuildComparison(clang::Sema &sema,
 }
 
 bool Comparisons::Has(const ComparisonTrait &trait) const {
-  return llvm::all_of(trait.relations,
-                      [&](const ComparisonRelation &relation) {
-                        return exprs.at(relation.op) &&
-                               (!relation.test_method || tests.at(relation.op));
-                      }) &&
-         (!trait.supertrait || Has(*trait.supertrait));
-}
-
-bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
-                              const Comparisons &forward,
-                              const Comparisons &reverse) {
-  return forward.Has(trait) && (!trait.is_symmetric || reverse.Has(trait));
+  return exprs.at(trait.op) && (!trait.test_method || tests.at(trait.op));
 }
 
 static Comparisons
@@ -2378,23 +2367,22 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
                                       clang::VK_LValue);
   };
   for (const auto *trait : traits) {
-    for (const auto &relation : trait->relations) {
-      if (comparisons.exprs.contains(relation.op)) {
-        continue;
-      }
-      auto *result = BuildComparison(sema, relation.op, refer(comparisons.lhs),
-                                     refer(comparisons.rhs), false);
-      comparisons.exprs.emplace(relation.op, result);
-      if (result && relation.test_method) {
-        comparisons.tests.emplace(
-            relation.op,
-            BuildComparison(sema, relation.op, refer(comparisons.lhs),
-                            refer(comparisons.rhs), true));
-      }
+    auto *result = BuildComparison(sema, trait->op, refer(comparisons.lhs),
+                                   refer(comparisons.rhs), false);
+    comparisons.exprs.emplace(trait->op, result);
+    if (result && trait->test_method) {
+      comparisons.tests.emplace(
+          trait->op, BuildComparison(sema, trait->op, refer(comparisons.lhs),
+                                     refer(comparisons.rhs), true));
     }
   }
   return comparisons;
 }
+
+static constexpr const ComparisonTrait *kHomogeneousComparisonTraits[] = {
+    &kCpp17EqualityComparable, &kNotEqualComparable,  &kLessThanComparable,
+    &kGreaterThanComparable,   &kLessEqualComparable, &kGreaterEqualComparable,
+    &kThreeWayComparable};
 
 const RecordComparisons &
 GetRecordComparisons(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
@@ -2415,9 +2403,9 @@ GetRecordComparisons(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
     comparisons.others.push_back(
         {other,
          BuildComparisons(sema, context, self, other,
-                          kHeterogeneousComparisonTraits),
+                          kRelationalComparisonTraits),
          BuildComparisons(sema, context, other, self,
-                          kHeterogeneousComparisonTraits)});
+                          kRelationalComparisonTraits)});
   }
   return built.emplace(decl, std::move(comparisons)).first->second;
 }

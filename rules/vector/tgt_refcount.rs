@@ -110,7 +110,7 @@ fn f92<
     let __v: Value<Vec<T1>> = Rc::new(RefCell::new(Vec::new()));
     let __it: Value<T3> = Rc::new(RefCell::new(a0));
     let __last: Value<T3> = Rc::new(RefCell::new(a1));
-    while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T3 as NotEqualComparable>::is_not_equal(
         LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
     ) {
@@ -168,7 +168,7 @@ fn f101<
     let temp_vec: Value<Vec<T1>> = Rc::new(RefCell::new(Vec::new()));
     let __it: Value<T3> = Rc::new(RefCell::new(a2));
     let __last: Value<T3> = Rc::new(RefCell::new(a3));
-    while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T3 as NotEqualComparable>::is_not_equal(
         LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
     ) {

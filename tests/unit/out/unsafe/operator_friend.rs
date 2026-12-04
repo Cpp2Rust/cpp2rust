@@ -41,9 +41,9 @@ impl Cpp17EqualityComparableUnsafe for Defaulted {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for Defaulted {
+impl NotEqualComparableUnsafe for Defaulted {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -103,9 +103,9 @@ impl Cpp17EqualityComparableUnsafe for DefaultedOrd {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for DefaultedOrd {
+impl NotEqualComparableUnsafe for DefaultedOrd {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -135,9 +135,9 @@ impl LessThanComparableUnsafe for DefaultedOrd {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for DefaultedOrd {
+impl GreaterThanComparableUnsafe for DefaultedOrd {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -151,8 +151,10 @@ impl PartiallyOrderedWithUnsafe for DefaultedOrd {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for DefaultedOrd {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -166,8 +168,10 @@ impl PartiallyOrderedWithUnsafe for DefaultedOrd {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for DefaultedOrd {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -237,9 +241,9 @@ impl Cpp17EqualityComparableUnsafe for Inline {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for Inline {
+impl NotEqualComparableUnsafe for Inline {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -298,9 +302,9 @@ impl Cpp17EqualityComparableUnsafe for OutOfLine {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for OutOfLine {
+impl NotEqualComparableUnsafe for OutOfLine {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -362,9 +366,9 @@ impl Cpp17EqualityComparableUnsafe for Tmpl_int_ {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for Tmpl_int_ {
+impl NotEqualComparableUnsafe for Tmpl_int_ {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -429,9 +433,9 @@ impl Cpp17EqualityComparableUnsafe for Tmpl_long_ {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for Tmpl_long_ {
+impl NotEqualComparableUnsafe for Tmpl_long_ {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -496,9 +500,9 @@ impl Cpp17EqualityComparableUnsafe for TmplDefaulted_int_ {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for TmplDefaulted_int_ {
+impl NotEqualComparableUnsafe for TmplDefaulted_int_ {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

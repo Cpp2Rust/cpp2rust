@@ -68,9 +68,9 @@ impl Cpp17EqualityComparable for Meters {
         }
     );
 }
-impl WeaklyEqualityComparableWith for Meters {
+impl NotEqualComparable for Meters {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -92,9 +92,9 @@ impl LessThanComparable for Meters {
         }
     );
 }
-impl PartiallyOrderedWith for Meters {
+impl GreaterThanComparable for Meters {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -103,8 +103,10 @@ impl PartiallyOrderedWith for Meters {
             ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
         }
     );
+}
+impl LessEqualComparable for Meters {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -113,8 +115,10 @@ impl PartiallyOrderedWith for Meters {
             ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
         }
     );
+}
+impl GreaterEqualComparable for Meters {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

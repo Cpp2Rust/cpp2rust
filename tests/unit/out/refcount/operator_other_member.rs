@@ -82,9 +82,9 @@ impl Cpp17EqualityComparable for S {
         }
     );
 }
-impl WeaklyEqualityComparableWith for S {
+impl NotEqualComparable for S {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -106,9 +106,9 @@ impl LessThanComparable for S {
         }
     );
 }
-impl PartiallyOrderedWith for S {
+impl GreaterThanComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -117,8 +117,10 @@ impl PartiallyOrderedWith for S {
             ({ ({ S::to_i32((__lhs).clone()) }) } > { ({ S::to_i32((__rhs).clone()) }) })
         }
     );
+}
+impl LessEqualComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -127,8 +129,10 @@ impl PartiallyOrderedWith for S {
             ({ ({ S::to_i32((__lhs).clone()) }) } <= { ({ S::to_i32((__rhs).clone()) }) })
         }
     );
+}
+impl GreaterEqualComparable for S {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

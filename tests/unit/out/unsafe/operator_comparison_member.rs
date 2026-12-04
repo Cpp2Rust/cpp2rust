@@ -55,9 +55,9 @@ impl Cpp17EqualityComparableUnsafe for S {
         |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl NotEqualComparableUnsafe for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -75,25 +75,29 @@ impl LessThanComparableUnsafe for S {
         |__lhs, __rhs| { (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs,) }) }
     );
 }
-impl PartiallyOrderedWithUnsafe for S {
+impl GreaterThanComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
         S,
         |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), __rhs,) }) }
     );
+}
+impl LessEqualComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
         S,
         |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), __rhs,) }) }
     );
+}
+impl GreaterEqualComparableUnsafe for S {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

@@ -38,9 +38,9 @@ impl Cpp17EqualityComparableUnsafe for S {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl NotEqualComparableUnsafe for S {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,

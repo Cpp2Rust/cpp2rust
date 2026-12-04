@@ -43,9 +43,9 @@ impl Cpp17EqualityComparable for Eq {
         |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Eq {
+impl NotEqualComparable for Eq {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -111,9 +111,9 @@ impl Cpp17EqualityComparable for Cmp {
         |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Cmp {
+impl NotEqualComparable for Cmp {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -133,9 +133,9 @@ impl LessThanComparable for Cmp {
         }
     );
 }
-impl PartiallyOrderedWith for Cmp {
+impl GreaterThanComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -144,8 +144,10 @@ impl PartiallyOrderedWith for Cmp {
             libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -154,8 +156,10 @@ impl PartiallyOrderedWith for Cmp {
             libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Cmp {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -219,9 +223,9 @@ impl Cpp17EqualityComparable for Both {
         |__lhs, __rhs| { ({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Both {
+impl NotEqualComparable for Both {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -241,9 +245,9 @@ impl LessThanComparable for Both {
         }
     );
 }
-impl PartiallyOrderedWith for Both {
+impl GreaterThanComparable for Both {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -252,8 +256,10 @@ impl PartiallyOrderedWith for Both {
             libcc2rs::is_gt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Both {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -262,8 +268,10 @@ impl PartiallyOrderedWith for Both {
             libcc2rs::is_lteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Both {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -326,9 +334,9 @@ impl LessThanComparable for OrdOnly {
         }
     );
 }
-impl PartiallyOrderedWith for OrdOnly {
+impl GreaterThanComparable for OrdOnly {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -337,8 +345,10 @@ impl PartiallyOrderedWith for OrdOnly {
             libcc2rs::is_gt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for OrdOnly {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -347,8 +357,10 @@ impl PartiallyOrderedWith for OrdOnly {
             libcc2rs::is_lteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for OrdOnly {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -404,9 +416,9 @@ impl Cpp17EqualityComparable for Inner {
         |__lhs, __rhs| { ({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Inner {
+impl NotEqualComparable for Inner {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -426,9 +438,9 @@ impl LessThanComparable for Inner {
         }
     );
 }
-impl PartiallyOrderedWith for Inner {
+impl GreaterThanComparable for Inner {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -437,8 +449,10 @@ impl PartiallyOrderedWith for Inner {
             libcc2rs::is_gt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Inner {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -447,8 +461,10 @@ impl PartiallyOrderedWith for Inner {
             libcc2rs::is_lteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Inner {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -524,9 +540,9 @@ impl Cpp17EqualityComparable for Outer {
         |__lhs, __rhs| { ({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Outer {
+impl NotEqualComparable for Outer {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -546,9 +562,9 @@ impl LessThanComparable for Outer {
         }
     );
 }
-impl PartiallyOrderedWith for Outer {
+impl GreaterThanComparable for Outer {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -557,8 +573,10 @@ impl PartiallyOrderedWith for Outer {
             libcc2rs::is_gt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Outer {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -567,8 +585,10 @@ impl PartiallyOrderedWith for Outer {
             libcc2rs::is_lteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Outer {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -641,9 +661,9 @@ impl Cpp17EqualityComparable for Secondary {
         |__lhs, __rhs| { ({ Secondary::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for Secondary {
+impl NotEqualComparable for Secondary {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -661,9 +681,9 @@ impl LessThanComparable for Secondary {
         |__lhs, __rhs| { ({ Secondary::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl PartiallyOrderedWith for Secondary {
+impl GreaterThanComparable for Secondary {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -672,8 +692,10 @@ impl PartiallyOrderedWith for Secondary {
             libcc2rs::is_gt(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for Secondary {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -682,8 +704,10 @@ impl PartiallyOrderedWith for Secondary {
             libcc2rs::is_lteq(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for Secondary {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -747,9 +771,9 @@ impl Cpp17EqualityComparable for PtrMember {
         |__lhs, __rhs| { ({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
     );
 }
-impl WeaklyEqualityComparableWith for PtrMember {
+impl NotEqualComparable for PtrMember {
     comparison!(
-        WeaklyEqualityComparableWith,
+        NotEqualComparable,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -769,9 +793,9 @@ impl LessThanComparable for PtrMember {
         }
     );
 }
-impl PartiallyOrderedWith for PtrMember {
+impl GreaterThanComparable for PtrMember {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterThanComparable,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -780,8 +804,10 @@ impl PartiallyOrderedWith for PtrMember {
             libcc2rs::is_gt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl LessEqualComparable for PtrMember {
     comparison!(
-        PartiallyOrderedWith,
+        LessEqualComparable,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -790,8 +816,10 @@ impl PartiallyOrderedWith for PtrMember {
             libcc2rs::is_lteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
         }
     );
+}
+impl GreaterEqualComparable for PtrMember {
     comparison!(
-        PartiallyOrderedWith,
+        GreaterEqualComparable,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

@@ -77,9 +77,9 @@ impl Cpp17EqualityComparableUnsafe for p1_each_relation_is_an_operator_Score {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {
+impl NotEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -105,9 +105,9 @@ impl LessThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
+impl GreaterThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -118,8 +118,10 @@ impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
             })
         }
     );
+}
+impl LessEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -130,8 +132,10 @@ impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
             })
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -218,9 +222,9 @@ impl Cpp17EqualityComparableUnsafe for p1_relations_from_three_way_Level {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
+impl NotEqualComparableUnsafe for p1_relations_from_three_way_Level {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -246,9 +250,9 @@ impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
+impl GreaterThanComparableUnsafe for p1_relations_from_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -261,8 +265,10 @@ impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
             )
         }
     );
+}
+impl LessEqualComparableUnsafe for p1_relations_from_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -275,8 +281,10 @@ impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p1_relations_from_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,
@@ -386,9 +394,9 @@ impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
         }
     );
 }
-impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
+impl GreaterThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterThanComparableUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -399,8 +407,10 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
             })
         }
     );
+}
+impl LessEqualComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        LessEqualComparableUnsafe,
         less_equal,
         is_less_equal,
         LessEqualResult = bool,
@@ -416,8 +426,10 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
             )
         }
     );
+}
+impl GreaterEqualComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
+        GreaterEqualComparableUnsafe,
         greater_equal,
         is_greater_equal,
         GreaterEqualResult = bool,

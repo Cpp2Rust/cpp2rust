@@ -59,7 +59,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         Rc::new(RefCell::new(items.decay().begin()));
                     let __last: Value<RandomAccessIterator<u32>> =
                         Rc::new(RefCell::new(items.decay().end()));
-                    while <RandomAccessIterator<u32> as WeaklyEqualityComparableWith>::is_not_equal(
+                    while <RandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
                         LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__it.as_pointer()),
                         LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__last.as_pointer()),
                     ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
@@ -73,7 +73,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 assert!(
                     match (Rc::new(RefCell::new(items.decay().end())).as_pointer(),) {
                         (__tmp_0,) => {
-                            WeaklyEqualityComparableWith::is_not_equal(
+                            NotEqualComparable::is_not_equal(
                                 LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
                                     it.as_pointer(),
                                 ),
@@ -104,7 +104,7 @@ pub fn sum_4(v: Ptr<Vec<i32>>) -> i32 {
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
         'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
+            (__tmp_2,) => NotEqualComparable::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(it.as_pointer()),
                 LvalueRef::<Const<RandomAccessIterator<i32>>>::bind((__tmp_2).clone()),
             ),

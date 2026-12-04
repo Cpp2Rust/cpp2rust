@@ -193,54 +193,60 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
-struct ComparisonRelation {
+struct ComparisonTrait {
+  RecordTrait trait;
   clang::BinaryOperatorKind op;
   const char *method;
   const char *test_method;
   const char *result;
 };
 
-struct ComparisonTrait {
-  RecordTrait trait;
-  std::span<const ComparisonRelation> relations;
-  const ComparisonTrait *supertrait = nullptr;
-  bool is_symmetric = false;
-};
-
-inline constexpr ComparisonRelation kEqualRelations[] = {
-    {clang::BO_EQ, "equal", "is_equal", "EqualResult"}};
-inline constexpr ComparisonRelation kNotEqualRelations[] = {
-    {clang::BO_NE, "not_equal", "is_not_equal", "NotEqualResult"}};
-inline constexpr ComparisonRelation kLessThanRelations[] = {
-    {clang::BO_LT, "less", "is_less", "Result"}};
-inline constexpr ComparisonRelation kOrderingRelations[] = {
-    {clang::BO_GT, "greater", "is_greater", "GreaterResult"},
-    {clang::BO_LE, "less_equal", "is_less_equal", "LessEqualResult"},
-    {clang::BO_GE, "greater_equal", "is_greater_equal", "GreaterEqualResult"}};
-inline constexpr ComparisonRelation kThreeWayRelations[] = {
-    {clang::BO_Cmp, "three_way", nullptr, "Category"}};
-
 inline constexpr ComparisonTrait kCpp17EqualityComparable{
     {nullptr, {"Cpp17EqualityComparable"}, {"Cpp17EqualityComparableUnsafe"}},
-    kEqualRelations};
-inline constexpr ComparisonTrait kWeaklyEqualityComparableWith{
-    {nullptr,
-     {"WeaklyEqualityComparableWith"},
-     {"WeaklyEqualityComparableWithUnsafe"}},
-    kNotEqualRelations,
-    &kCpp17EqualityComparable,
-    true};
+    clang::BO_EQ,
+    "equal",
+    "is_equal",
+    "EqualResult"};
+inline constexpr ComparisonTrait kNotEqualComparable{
+    {nullptr, {"NotEqualComparable"}, {"NotEqualComparableUnsafe"}},
+    clang::BO_NE,
+    "not_equal",
+    "is_not_equal",
+    "NotEqualResult"};
 inline constexpr ComparisonTrait kLessThanComparable{
     {nullptr, {"LessThanComparable"}, {"LessThanComparableUnsafe"}},
-    kLessThanRelations};
-inline constexpr ComparisonTrait kPartiallyOrderedWith{
-    {nullptr, {"PartiallyOrderedWith"}, {"PartiallyOrderedWithUnsafe"}},
-    kOrderingRelations,
-    &kLessThanComparable,
-    true};
+    clang::BO_LT,
+    "less",
+    "is_less",
+    "Result"};
+inline constexpr ComparisonTrait kGreaterThanComparable{
+    {nullptr, {"GreaterThanComparable"}, {"GreaterThanComparableUnsafe"}},
+    clang::BO_GT,
+    "greater",
+    "is_greater",
+    "GreaterResult"};
+inline constexpr ComparisonTrait kLessEqualComparable{
+    {nullptr, {"LessEqualComparable"}, {"LessEqualComparableUnsafe"}},
+    clang::BO_LE,
+    "less_equal",
+    "is_less_equal",
+    "LessEqualResult"};
+inline constexpr ComparisonTrait kGreaterEqualComparable{
+    {nullptr, {"GreaterEqualComparable"}, {"GreaterEqualComparableUnsafe"}},
+    clang::BO_GE,
+    "greater_equal",
+    "is_greater_equal",
+    "GreaterEqualResult"};
 inline constexpr ComparisonTrait kThreeWayComparable{
     {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
-    kThreeWayRelations};
+    clang::BO_Cmp,
+    "three_way",
+    nullptr,
+    "Category"};
+
+inline constexpr const ComparisonTrait *kRelationalComparisonTraits[] = {
+    &kCpp17EqualityComparable, &kNotEqualComparable,  &kLessThanComparable,
+    &kGreaterThanComparable,   &kLessEqualComparable, &kGreaterEqualComparable};
 
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 
@@ -270,18 +276,6 @@ struct RecordComparisons {
   Comparisons self;
   std::vector<HeterogeneousComparisons> others;
 };
-
-inline constexpr const ComparisonTrait *kHomogeneousComparisonTraits[] = {
-    &kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
-    &kLessThanComparable, &kPartiallyOrderedWith, &kThreeWayComparable};
-
-inline constexpr const ComparisonTrait *kHeterogeneousComparisonTraits[] = {
-    &kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
-    &kLessThanComparable, &kPartiallyOrderedWith};
-
-bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
-                              const Comparisons &forward,
-                              const Comparisons &reverse);
 
 const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
                                               const clang::CXXRecordDecl *decl);

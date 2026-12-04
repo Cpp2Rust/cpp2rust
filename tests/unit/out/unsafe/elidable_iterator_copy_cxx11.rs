@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { v.begin() };
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
-        while <UnsafeRandomAccessIterator<i32> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <UnsafeRandomAccessIterator<i32> as NotEqualComparableUnsafe>::is_not_equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__it),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
         ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
         }
         __it
     };
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&v.end()),
     ));

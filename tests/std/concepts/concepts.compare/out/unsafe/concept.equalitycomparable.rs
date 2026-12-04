@@ -45,9 +45,9 @@ impl Cpp17EqualityComparableUnsafe for p1_3_not_equal_Meters {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_3_not_equal_Meters {
+impl NotEqualComparableUnsafe for p1_3_not_equal_Meters {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
+        NotEqualComparableUnsafe,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -111,9 +111,9 @@ impl Cpp17EqualityComparableUnsafe<p1_2_reversed_operands_Meters> for i32 {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<i32> for p1_2_reversed_operands_Meters {
+impl NotEqualComparableUnsafe<i32> for p1_2_reversed_operands_Meters {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<i32>,
+        NotEqualComparableUnsafe<i32>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -123,9 +123,9 @@ impl WeaklyEqualityComparableWithUnsafe<i32> for p1_2_reversed_operands_Meters {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<p1_2_reversed_operands_Meters> for i32 {
+impl NotEqualComparableUnsafe<p1_2_reversed_operands_Meters> for i32 {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<p1_2_reversed_operands_Meters>,
+        NotEqualComparableUnsafe<p1_2_reversed_operands_Meters>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -207,9 +207,9 @@ impl Cpp17EqualityComparableUnsafe<p1_different_types_Meters> for i32 {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<i32> for p1_different_types_Meters {
+impl NotEqualComparableUnsafe<i32> for p1_different_types_Meters {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<i32>,
+        NotEqualComparableUnsafe<i32>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -219,9 +219,9 @@ impl WeaklyEqualityComparableWithUnsafe<i32> for p1_different_types_Meters {
         }
     );
 }
-impl WeaklyEqualityComparableWithUnsafe<p1_different_types_Meters> for i32 {
+impl NotEqualComparableUnsafe<p1_different_types_Meters> for i32 {
     comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe<p1_different_types_Meters>,
+        NotEqualComparableUnsafe<p1_different_types_Meters>,
         not_equal,
         is_not_equal,
         NotEqualResult = bool,
@@ -241,10 +241,10 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_1 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); }
+        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_1 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); }
         __it
     };
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
             &found
         ),
@@ -258,7 +258,7 @@ pub unsafe fn test_3() {
             let mut __tmp_2 = { lengths.begin() };
             let mut __tmp_3 = { lengths.end() };
             let mut __it = (__tmp_2).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_3 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_3 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ) { __it.iter_inc(); }
             __it
         }),
         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
