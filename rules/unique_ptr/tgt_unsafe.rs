@@ -20,7 +20,11 @@ fn t4<T1>() -> *mut T1 {
 }
 
 fn f1<T1: CppArray<T2>, T2: DefaultConstructibleUnsafe>(a0: usize) -> Option<Box<[T2]>> {
-    Some((0..a0).map(|_| <T2>::default_constructed()).collect::<Box<[_]>>())
+    Some(
+        (0..a0)
+            .map(|_| <T2>::default_constructed())
+            .collect::<Box<[_]>>(),
+    )
 }
 fn f2<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
     a0.as_deref_mut()

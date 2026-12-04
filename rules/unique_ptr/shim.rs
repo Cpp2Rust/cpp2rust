@@ -2,8 +2,8 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr,
-    RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
+    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef,
+    RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -28,7 +28,6 @@ where
     }
 }
 
-
 impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
@@ -46,7 +45,6 @@ impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
         unsafe { std::ptr::write(this, (*src).take()) }
     }
 }
-
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {

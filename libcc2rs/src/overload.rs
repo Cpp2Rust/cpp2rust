@@ -217,7 +217,10 @@ pub trait Parameter: Sized {
 
 impl<T: Conversions + crate::TriviallyCopyable> Parameter for T {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::Value }
+        Param {
+            table: T::table,
+            passing: Passing::Value,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -227,7 +230,10 @@ impl<T: Conversions + crate::TriviallyCopyable> Parameter for T {
 
 impl<T: Conversions> Parameter for ParameterObject<T> {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::Value }
+        Param {
+            table: T::table,
+            passing: Passing::Value,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -237,7 +243,10 @@ impl<T: Conversions> Parameter for ParameterObject<T> {
 
 impl<T: Conversions> Parameter for LvalueRef<T> {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::LvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::LvalueRef,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -247,7 +256,10 @@ impl<T: Conversions> Parameter for LvalueRef<T> {
 
 impl<T: Conversions> Parameter for LvalueRef<Const<T>> {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::ConstLvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::ConstLvalueRef,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -257,7 +269,10 @@ impl<T: Conversions> Parameter for LvalueRef<Const<T>> {
 
 impl<T: Conversions> Parameter for RvalueRef<T> {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::RvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::RvalueRef,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -267,7 +282,10 @@ impl<T: Conversions> Parameter for RvalueRef<T> {
 
 impl<T: Conversions> Parameter for RvalueRef<Const<T>> {
     fn param() -> Param<AnyPtr> {
-        Param { table: T::table, passing: Passing::RvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::RvalueRef,
+        }
     }
 
     fn bind(object: &AnyPtr) -> Self {
@@ -322,12 +340,17 @@ where
 pub trait ParameterUnsafe: Sized {
     fn param() -> Param<*mut c_void>;
 
+    /// # Safety
+    /// `object` points to a live object of the parameter's table type.
     unsafe fn bind(object: *mut c_void) -> Self;
 }
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for T {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::Value }
+        Param {
+            table: T::table,
+            passing: Passing::Value,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {
@@ -337,7 +360,10 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for T {
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for ParameterObjectUnsafe<T> {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::Value }
+        Param {
+            table: T::table,
+            passing: Passing::Value,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {
@@ -373,7 +399,10 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for PointerUnsafe<Const<T>> {
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<T> {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::LvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::LvalueRef,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {
@@ -383,7 +412,10 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<T> {
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<Const<T>> {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::ConstLvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::ConstLvalueRef,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {
@@ -393,7 +425,10 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for LvalueRefUnsafe<Const<T>> {
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<T> {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::RvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::RvalueRef,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {
@@ -403,7 +438,10 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<T> {
 
 impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<Const<T>> {
     fn param() -> Param<*mut c_void> {
-        Param { table: T::table, passing: Passing::RvalueRef }
+        Param {
+            table: T::table,
+            passing: Passing::RvalueRef,
+        }
     }
 
     unsafe fn bind(object: *mut c_void) -> Self {

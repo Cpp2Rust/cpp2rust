@@ -658,11 +658,10 @@ ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
     return std::format("{}.read()", value);
   }
   auto record = GetRecordName(decl);
-  return std::format(
-      "{{ {} <{} as CopyConstructible>::copy_constructor({}, "
-      "LvalueRef::bind({}.clone())); {} }}",
-      CreatePlacementStorage(record), record, GetPlacementReceiver(), value,
-      TakePlacementValue());
+  return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
+                     "LvalueRef::bind({}.clone())); {} }}",
+                     CreatePlacementStorage(record), record,
+                     GetPlacementReceiver(), value, TakePlacementValue());
 }
 
 std::string ConverterRefCount::GetComparisonResultReceiver(

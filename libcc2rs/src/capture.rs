@@ -96,7 +96,9 @@ impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&&Capture<'_, Value<FnPtr<S>>> {
         let dst: Value<FnPtr<S>> = Rc::new(RefCell::new(FnPtr::zero_init()));
         <FnPtr<S> as crate::Constructor<(crate::LvalueRef<crate::Const<FnPtr<S>>>,)>>::constructor(
             AsPointer::<FnPtr<S>>::as_pointer(&dst),
-            (crate::LvalueRef::bind(AsPointer::<FnPtr<S>>::as_pointer(self.0)),),
+            (crate::LvalueRef::bind(AsPointer::<FnPtr<S>>::as_pointer(
+                self.0,
+            )),),
         );
         dst
     }

@@ -19,13 +19,20 @@ fn f8(a0: Option<Box<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: 'static>(a0: &mut Option<Box<dyn std::any::Any>>, init: cpp_type!("std::decay_t<T1>", T1)) -> &mut T1 {
+fn f14<T1: 'static>(
+    a0: &mut Option<Box<dyn std::any::Any>>,
+    init: cpp_type!("std::decay_t<T1>", T1),
+) -> &mut T1 {
     *a0 = Some(Box::new(init));
     a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
 }
 
 unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
-    match a0.as_mut().and_then(|__a| __a.as_mut()).and_then(|__b| __b.downcast_mut::<T1>()) {
+    match a0
+        .as_mut()
+        .and_then(|__a| __a.as_mut())
+        .and_then(|__b| __b.downcast_mut::<T1>())
+    {
         Some(__v) => __v as *mut T1,
         None => std::ptr::null_mut(),
     }

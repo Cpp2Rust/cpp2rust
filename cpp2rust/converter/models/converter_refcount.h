@@ -126,7 +126,6 @@ public:
 
   std::string GetParamTypeAsString(const clang::ParmVarDecl *param) override;
 
-
   std::string GetReturnSlotArg(std::string_view receiver) const override;
 
   bool VisitCXXThisExpr(clang::CXXThisExpr *expr) override;

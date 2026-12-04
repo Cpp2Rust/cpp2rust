@@ -473,7 +473,8 @@ Converter::ConvertFunctionPointerType(const clang::FunctionProtoType *proto) {
     result += ',';
   }
   for (auto p_ty : proto->param_types()) {
-    result += UsesReturnSlot(p_ty) ? GetParameterObjectType(p_ty) : ToString(p_ty);
+    result +=
+        UsesReturnSlot(p_ty) ? GetParameterObjectType(p_ty) : ToString(p_ty);
     result += ',';
   }
   if (proto->isVariadic()) {
@@ -1447,16 +1448,14 @@ std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
   }
   if (auto *conversion = clang::dyn_cast<clang::CXXConversionDecl>(decl)) {
     auto name = GetConversionName(conversion);
-    bool shared =
-        llvm::any_of(conversion->getParent()->methods(),
-                     [&](const clang::CXXMethodDecl *method) {
-                       auto *other =
-                           clang::dyn_cast<clang::CXXConversionDecl>(method);
-                       return other &&
-                              other->getCanonicalDecl() !=
-                                  conversion->getCanonicalDecl() &&
-                              GetConversionName(other) == name;
-                     });
+    bool shared = llvm::any_of(
+        conversion->getParent()->methods(),
+        [&](const clang::CXXMethodDecl *method) {
+          auto *other = clang::dyn_cast<clang::CXXConversionDecl>(method);
+          return other &&
+                 other->getCanonicalDecl() != conversion->getCanonicalDecl() &&
+                 GetConversionName(other) == name;
+        });
     return shared ? name + std::format("_{}", GetMethodIndex(conversion))
                   : name;
   }
@@ -1763,8 +1762,7 @@ bool Converter::VisitDeclStmt(clang::DeclStmt *stmt) {
 bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   ScopedValue return_value(return_value_, stmt->getRetValue());
   auto return_type = curr_function_->getReturnType();
-  if (auto *value = stmt->getRetValue();
-      value && UsesReturnSlot(return_type)) {
+  if (auto *value = stmt->getRetValue(); value && UsesReturnSlot(return_type)) {
     std::string_view slot = "__return";
     if (auto *construct = GetPlacementInitializer(value)) {
       ConstructInPlace(value, construct, GetReturnSlotReceiver(slot));
@@ -7385,15 +7383,15 @@ void Converter::EmitConversionsAttrs(const clang::CXXRecordDecl *decl) {
     auto to = conversion->getConversionType();
     auto object = ctx_.getQualifiedType(ctx_.getCanonicalTagType(decl),
                                         conversion->getMethodQualifiers());
-    StrCat(std::format(
-        "#[conversion_function({}, {}, {}{}{})]", GetMethodName(conversion),
-        GetReferenceMarkerAsString(
-            conversion->getRefQualifier() == clang::RQ_RValue
-                ? ctx_.getRValueReferenceType(object)
-                : ctx_.getLValueReferenceType(object)),
-        GetUnboxedTypeAsString(to.getUnqualifiedType()),
-        conversion->isExplicit() ? ", explicit" : "",
-        UsesReturnSlot(to) ? ", return_slot" : ""));
+    StrCat(std::format("#[conversion_function({}, {}, {}{}{})]",
+                       GetMethodName(conversion),
+                       GetReferenceMarkerAsString(
+                           conversion->getRefQualifier() == clang::RQ_RValue
+                               ? ctx_.getRValueReferenceType(object)
+                               : ctx_.getLValueReferenceType(object)),
+                       GetUnboxedTypeAsString(to.getUnqualifiedType()),
+                       conversion->isExplicit() ? ", explicit" : "",
+                       UsesReturnSlot(to) ? ", return_slot" : ""));
   }
 }
 

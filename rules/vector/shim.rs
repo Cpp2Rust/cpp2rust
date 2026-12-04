@@ -2,10 +2,10 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ArgRepr, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
-    CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, FnPtrArg, LvalueRef,
-    LvalueRefUnsafe, MoveConstructibleUnsafe, Ptr, RvalueRefUnsafe, ZeroInitialization,
-    copy_constructed_unsafe, record_from_repr,
+    ArgRepr, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe,
+    MoveConstructibleUnsafe, Ptr, RvalueRefUnsafe, ZeroInitialization, copy_constructed_unsafe,
+    record_from_repr,
 };
 
 impl<T: ByteRepr> ByteRepr for Vec<T> {}
@@ -33,8 +33,8 @@ impl<T> crate::DestructibleUnsafe for Vec<T> {
 }
 
 // A vector is copied by copying its elements, each with its copy constructor.
-impl<T: CopyConstructible + ZeroInitialization + ByteRepr>
-    Constructor<(LvalueRef<Const<Self>>,)> for Vec<T>
+impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRef<Const<Self>>,)>
+    for Vec<T>
 {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(T::copied_elems(&src.as_pointer()));
@@ -125,9 +125,7 @@ unsafe fn copied_elems_unsafe<T: CopyConstructibleUnsafe>(src: *const Vec<T>) ->
     }
 }
 
-impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
-    for Vec<T>
-{
+impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Vec<T> {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         let src = src.as_const_ptr();
         unsafe { std::ptr::write(this, copied_elems_unsafe(src)) }

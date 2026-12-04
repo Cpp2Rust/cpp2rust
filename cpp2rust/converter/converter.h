@@ -123,10 +123,6 @@ public:
 
   virtual std::string GetParamTypeAsString(const clang::ParmVarDecl *param);
 
-
-
-
-
   virtual std::string CollapseReference(std::string_view result,
                                         clang::QualType referred,
                                         bool is_place);
@@ -1013,7 +1009,6 @@ protected:
   virtual std::string GetComparisonArg(const clang::ParmVarDecl *param,
                                        const clang::CXXRecordDecl *decl,
                                        std::string_view value);
-
 
   virtual std::string
   GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
