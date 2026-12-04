@@ -28,17 +28,6 @@ impl S {
         (&raw mut (*this).b).write(true);
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: S = ZeroInitializationUnsafe::zero_init();
-                S::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -47,7 +36,6 @@ impl Default for S {
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -63,7 +51,6 @@ impl Declared {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -101,15 +88,6 @@ impl FromStatic {
         (&raw mut (*this).v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
     }
 }
-impl Default for FromStatic {
-    fn default() -> Self {
-        unsafe {
-            FromStatic {
-                v: (*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)),
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -122,11 +100,18 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(s, S::constructor_1());
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
-    let mut h: *mut Holder = Box::leak(
-        (0..1_usize)
-            .map(|_| <Holder>::default())
-            .collect::<Box<[Holder]>>(),
-    )
+    let mut h: *mut Holder = {
+        let __n = (1_usize) as usize;
+        let __p: &mut [Holder] = Box::leak(
+            (0..__n)
+                .map(|_| <Holder>::zero_init())
+                .collect::<Box<[Holder]>>(),
+        );
+        for __i in 0..__n {
+            Holder::constructor_1(&raw mut __p[__i]);
+        }
+        __p
+    }
     .as_mut_ptr();
     assert!((((*h.offset((0) as isize)).items[(1) as usize].a) == (11)));
     {
@@ -139,11 +124,18 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    let mut fs: *mut FromStatic = Box::leak(
-        (0..2_usize)
-            .map(|_| <FromStatic>::default())
-            .collect::<Box<[FromStatic]>>(),
-    )
+    let mut fs: *mut FromStatic = {
+        let __n = (2_usize) as usize;
+        let __p: &mut [FromStatic] = Box::leak(
+            (0..__n)
+                .map(|_| <FromStatic>::zero_init())
+                .collect::<Box<[FromStatic]>>(),
+        );
+        for __i in 0..__n {
+            FromStatic::constructor_1(&raw mut __p[__i]);
+        }
+        __p
+    }
     .as_mut_ptr();
     assert!((((*fs.offset((1) as isize)).v) == (3)));
     {

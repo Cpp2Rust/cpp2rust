@@ -32,11 +32,6 @@ impl Inner {
         field!(this, y).write(4);
     }
 }
-impl Default for Inner {
-    fn default() -> Self {
-        { Inner { x: 3, y: 4 } }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -67,20 +62,8 @@ impl S {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(1);
         field!(this, b).write(2_i8);
-        field!(this, c).write(<Inner>::default());
+        field!(this, c).write(Inner { x: 3, y: 4 });
         Inner::constructor_1(field_ptr!(this, d));
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                a: 1,
-                b: 2_i8,
-                c: <Inner>::default(),
-                d: <Inner>::default(),
-            }
-        }
     }
 }
 #[derive(
@@ -108,11 +91,6 @@ impl Boxed_int_ {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut t: i32) {
         field!(this, v).write(x);
         field!(this, tag).write(t);
-    }
-}
-impl Default for Boxed_int_ {
-    fn default() -> Self {
-        { <Boxed_int_>::zero_init() }
     }
 }
 pub fn main() {

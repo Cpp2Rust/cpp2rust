@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,7 +48,6 @@ pub struct Header {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -79,8 +76,8 @@ impl Outer {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0_i32);
-        (&raw mut (*this).inner).write(<Inner>::default());
-        (&raw mut (*this).items).write([<Inner>::default(); 3]);
+        (&raw mut (*this).inner).write(unsafe { <Inner>::zero_init() });
+        (&raw mut (*this).items).write([unsafe { <Inner>::zero_init() }; 3]);
         (&raw mut (*this).v).write(Vec::new());
         (&raw mut (*this).cursor).write(std::ptr::null_mut());
         (&raw mut (*this).buf).write([0_i32; 4]);
@@ -100,7 +97,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Outer = <Outer>::default();
+    let mut o: Outer = Outer {
+        x: 0_i32,
+        inner: unsafe { <Inner>::zero_init() },
+        items: [unsafe { <Inner>::zero_init() }; 3],
+        v: Vec::new(),
+        cursor: std::ptr::null_mut(),
+        buf: [0; 4],
+    };
     o.x = 1;
     let mut px: *mut i32 = (&mut o.x as *mut i32);
     (*px) = 2;

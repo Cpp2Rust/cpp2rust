@@ -16,7 +16,6 @@ pub unsafe fn f_0(mut list: Vec<i32>) {}
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -48,15 +47,6 @@ impl Holder {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
 }
-impl Default for Holder {
-    fn default() -> Self {
-        unsafe {
-            Holder {
-                p: Pair { a: 0, b: 0 },
-            }
-        }
-    }
-}
 pub unsafe fn sum_1(p: *const Pair) -> i32 {
     return (((*p).a) + ((*p).b));
 }
@@ -80,11 +70,6 @@ impl Seven {
         (&raw mut (*this).v).write(7);
     }
 }
-impl Default for Seven {
-    fn default() -> Self {
-        unsafe { Seven { v: 7 } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -104,7 +89,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { Holder::operator_assign_1(&raw mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));
-    let mut sevens: [Seven; 4] = [<Seven>::default(); 4];
+    let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (4)) {

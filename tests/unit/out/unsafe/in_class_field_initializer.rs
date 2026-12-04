@@ -28,11 +28,6 @@ impl Inner {
         (&raw mut (*this).y).write(4);
     }
 }
-impl Default for Inner {
-    fn default() -> Self {
-        unsafe { Inner { x: 3, y: 4 } }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -55,20 +50,8 @@ impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(1);
         (&raw mut (*this).b).write((2 as libc::c_char));
-        (&raw mut (*this).c).write(<Inner>::default());
+        (&raw mut (*this).c).write(Inner { x: 3, y: 4 });
         Inner::constructor_1(&raw mut (*this).d);
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            S {
-                a: 1,
-                b: (2 as libc::c_char),
-                c: <Inner>::default(),
-                d: <Inner>::default(),
-            }
-        }
     }
 }
 #[repr(C)]
@@ -92,11 +75,6 @@ impl Boxed_int_ {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut t: i32) {
         (&raw mut (*this).v).write(x);
         (&raw mut (*this).tag).write(t);
-    }
-}
-impl Default for Boxed_int_ {
-    fn default() -> Self {
-        unsafe { <Boxed_int_>::zero_init() }
     }
 }
 pub fn main() {

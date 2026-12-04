@@ -16,7 +16,6 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -206,16 +205,21 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
+    DestructibleUnsafe,
     CopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
+impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
+    pub unsafe fn constructor_1(this: *mut Self) {}
+}
 pub unsafe fn test_11() {
-    let mut d: p4_1_pure_virtual_without_definition_OverridesPureVirtual =
-        <p4_1_pure_virtual_without_definition_OverridesPureVirtual>::default();
+    object_unsafe!(
+        d,
+        p4_1_pure_virtual_without_definition_OverridesPureVirtual::constructor_1()
+    );
     let mut p: *mut dyn p4_1_pure_virtual_without_definition_HasPureVirtual =
         (&mut d as *mut p4_1_pure_virtual_without_definition_OverridesPureVirtual);
     (unsafe { (*p).f() });
@@ -333,7 +337,6 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -593,18 +596,6 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
 }
-impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p9_unused_copy_constructor_HasUndefinedCopyCtor =
-                    ZeroInitializationUnsafe::zero_init();
-                p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub unsafe fn read_30(object: *const p9_unused_copy_constructor_HasUndefinedCopyCtor) -> i32 {
     return (*object).value;
 }
@@ -637,20 +628,6 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }
-impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p9_unused_implicit_assignment_HasUndefinedCopyAssignment =
-                    ZeroInitializationUnsafe::zero_init();
-                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::constructor_1(
-                    &raw mut __v,
-                );
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -660,7 +637,6 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -82,27 +81,13 @@ impl S {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        field!(this, c).write(<Counter>::default());
+        field!(this, c).write({ <Counter>::zero_init() });
         field!(this, arr).write(
             (0..2)
-                .map(|_| <Counter>::default())
+                .map(|_| <Counter>::zero_init())
                 .collect::<Box<[Counter]>>(),
         );
         field!(this, v).write(Vec::new());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                tag: 0_i32,
-                c: <Counter>::default(),
-                arr: (0..2)
-                    .map(|_| <Counter>::default())
-                    .collect::<Box<[Counter]>>(),
-                v: Default::default(),
-            }
-        }
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -144,10 +129,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = Rc::new(RefCell::new(<S>::default()));
+    let local: Value<S> = Rc::new(RefCell::new(S {
+        tag: 0_i32,
+        c: { <Counter>::zero_init() },
+        arr: Box::new([{ <Counter>::zero_init() }; 2]),
+        v: Vec::new(),
+    }));
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
-    let mut heap: Ptr<S> = Ptr::alloc(<S>::default());
+    let mut heap: Ptr<S> = Ptr::alloc(S {
+        tag: 0_i32,
+        c: { <Counter>::zero_init() },
+        arr: Box::new([{ <Counter>::zero_init() }; 2]),
+        v: Vec::new(),
+    });
     field!(heap, tag).write(1);
     ({ run_0((heap).clone()) });
     heap.delete();

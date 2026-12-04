@@ -102,6 +102,47 @@ pub unsafe fn test_6() {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_4)) == (100)));
 }
+pub static mut member_calls_7: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut base_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
+pub unsafe fn scaled_9(mut amount: i32) -> i32 {
+    return ((amount) * (1000));
+}
+pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
+    pub first: i32,
+    pub second: i32,
+}
+impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
+    pub unsafe fn scaled(this: *const Self, mut amount: i32) -> i32 {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)).prefix_inc();
+        return ((amount) * (10));
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).first)
+            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
+        (&raw mut (*this).second).write(( unsafe { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
+    }
+}
+pub unsafe fn test_11() {
+    object_unsafe!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
+    assert!(((object.first) == (5)));
+    assert!(((object.second) == (50)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_8)) == (100)));
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -111,10 +152,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     (unsafe { test_3() });
     (unsafe { test_6() });
+    (unsafe { test_11() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const stock_0);
     std::cell::LazyCell::force(&*&raw const step_4);
     std::cell::LazyCell::force(&*&raw const step_5);
+    std::cell::LazyCell::force(&*&raw const member_calls_7);
+    std::cell::LazyCell::force(&*&raw const base_8);
+    std::cell::LazyCell::force(&*&raw const base_10);
 }

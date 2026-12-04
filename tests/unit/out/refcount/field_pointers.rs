@@ -27,16 +27,6 @@ pub struct Inner {
     #[array_len(8)]
     pub name: Box<[i8]>,
 }
-impl Default for Inner {
-    fn default() -> Self {
-        {
-            Inner {
-                a: 0_i32,
-                name: (0..8).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -47,7 +37,6 @@ impl Default for Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -111,25 +100,15 @@ impl Outer {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);
-        field!(this, inner).write(<Inner>::default());
-        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!(this, inner).write({ <Inner>::zero_init() });
+        field!(this, items).write(
+            (0..3)
+                .map(|_| <Inner>::zero_init())
+                .collect::<Box<[Inner]>>(),
+        );
         field!(this, v).write(Vec::new());
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                x: 0_i32,
-                inner: <Inner>::default(),
-                items: (0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
-                v: Default::default(),
-                cursor: Ptr::<i32>::null(),
-                buf: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
@@ -144,7 +123,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
+    let o: Value<Outer> = Rc::new(RefCell::new(Outer {
+        x: 0_i32,
+        inner: { <Inner>::zero_init() },
+        items: Box::new([{ <Inner>::zero_init() }, { <Inner>::zero_init() }, {
+            <Inner>::zero_init()
+        }]),
+        v: Vec::new(),
+        cursor: Ptr::<i32>::null(),
+        buf: Box::new([0; 4]),
+    }));
     (*o.borrow_mut()).x = 1;
     let mut px: Ptr<i32> = (field_ptr!(o.as_pointer(), x));
     px.write(2);

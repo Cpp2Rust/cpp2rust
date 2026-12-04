@@ -32,17 +32,6 @@ impl S {
         field!(this, b).write(true);
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                S::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -52,7 +41,6 @@ impl Default for S {
     VaArg,
     FnPtrArg,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -83,15 +71,6 @@ impl Holder {
         })));
     }
 }
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                items: (0..2).map(|_| <S>::default()).collect::<Box<[S]>>(),
-            }
-        }
-    }
-}
 thread_local!(
     pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
 );
@@ -118,15 +97,6 @@ impl FromStatic {
         field!(this, v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
-impl Default for FromStatic {
-    fn default() -> Self {
-        {
-            FromStatic {
-                v: kInit_0.with(|rc| *rc.borrow()),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -137,18 +107,32 @@ fn main_0() -> i32 {
     object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).a } == 11));
     assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
-    let mut h: Ptr<Holder> = Ptr::alloc_array(
-        (0..1_usize)
-            .map(|_| <Holder>::default())
-            .collect::<Box<[Holder]>>(),
-    );
+    let mut h: Ptr<Holder> = {
+        let __n = (1_usize) as usize;
+        let __p = Ptr::alloc_array(
+            (0..__n)
+                .map(|_| <Holder>::zero_init())
+                .collect::<Box<[Holder]>>(),
+        );
+        for __i in 0..__n {
+            Holder::constructor_1(__p.offset(__i));
+        }
+        __p
+    };
     assert!((array_elem!(h.offset((0) as isize), items, 1).with(|__s| __s.a) == 11));
     h.delete();
-    let mut fs: Ptr<FromStatic> = Ptr::alloc_array(
-        (0..2_usize)
-            .map(|_| <FromStatic>::default())
-            .collect::<Box<[FromStatic]>>(),
-    );
+    let mut fs: Ptr<FromStatic> = {
+        let __n = (2_usize) as usize;
+        let __p = Ptr::alloc_array(
+            (0..__n)
+                .map(|_| <FromStatic>::zero_init())
+                .collect::<Box<[FromStatic]>>(),
+        );
+        for __i in 0..__n {
+            FromStatic::constructor_1(__p.offset(__i));
+        }
+        __p
+    };
     assert!((elem!(fs, 1).with(|__s| __s.v) == 3));
     fs.delete();
     return 0;
