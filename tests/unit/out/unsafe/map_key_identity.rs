@@ -17,7 +17,6 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -51,17 +50,6 @@ impl Mapped {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
-impl Default for Mapped {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Mapped = ZeroInitializationUnsafe::zero_init();
-                Mapped::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -85,7 +73,8 @@ unsafe fn main_0() -> i32 {
         }) as i32))
         != 0;
     let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
-    let a: *mut Mapped = &mut (*distinct.subscript(&distinct_a, || <Mapped>::default()));
+    let a: *mut Mapped =
+        &mut (*distinct.subscript(&distinct_a, || <Mapped>::default_constructed()));
     (*a).value = 11;
     let mut a_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_a);
     let mut a_value: *mut Mapped = (&mut (*a_it.iter_deref()).1 as *mut Mapped);
@@ -93,7 +82,8 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (1))
             as i32))
         != 0;
-    let b: *mut Mapped = &mut (*distinct.subscript(&distinct_b, || <Mapped>::default()));
+    let b: *mut Mapped =
+        &mut (*distinct.subscript(&distinct_b, || <Mapped>::default_constructed()));
     (*b).value = 22;
     let mut b_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_b);
     ok = ((ok as i32)
@@ -152,7 +142,8 @@ unsafe fn main_0() -> i32 {
     let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
-    let first: *mut Mapped = &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default()));
+    let first: *mut Mapped =
+        &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default_constructed()));
     (*first).value = 31;
     let mut first_it: UnsafeBidirectionalIterator<(Key, Mapped)> = equivalent.find(&equivalent_a);
     let mut first_value: *mut Mapped = (&mut (*first_it.iter_deref()).1 as *mut Mapped);
@@ -160,7 +151,8 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_equivalent) + (1))) as i32))
         != 0;
-    let second: *mut Mapped = &mut (*equivalent.subscript(&equivalent_b, || <Mapped>::default()));
+    let second: *mut Mapped =
+        &mut (*equivalent.subscript(&equivalent_b, || <Mapped>::default_constructed()));
     let reused: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
         == ((before_equivalent) + (1)));
     ok = ((ok as i32) & (reused as i32)) != 0;
@@ -210,7 +202,8 @@ unsafe fn main_0() -> i32 {
         order: 4,
         identity: 10,
     };
-    let later: *mut Mapped = &mut (*equivalent.subscript(&later_key, || <Mapped>::default()));
+    let later: *mut Mapped =
+        &mut (*equivalent.subscript(&later_key, || <Mapped>::default_constructed()));
     (*later).value = 41;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -244,7 +237,8 @@ unsafe fn main_0() -> i32 {
     let before_matching: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
     let mut matching: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
-    let matched: *mut Mapped = &mut (*matching.subscript(&matching_a, || <Mapped>::default()));
+    let matched: *mut Mapped =
+        &mut (*matching.subscript(&matching_a, || <Mapped>::default_constructed()));
     (*matched).value = 51;
     let mut matched_it: UnsafeBidirectionalIterator<(Key, Mapped)> = matching.find(&matching_a);
     let mut matched_value: *mut Mapped = (&mut (*matched_it.iter_deref()).1 as *mut Mapped);
@@ -253,7 +247,7 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (1))) as i32))
         != 0;
     let matched_again: *mut Mapped =
-        &mut (*matching.subscript(&matching_b, || <Mapped>::default()));
+        &mut (*matching.subscript(&matching_b, || <Mapped>::default_constructed()));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_matching) + (1))) as i32))
@@ -268,7 +262,8 @@ unsafe fn main_0() -> i32 {
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;
     ok = ((ok as i32) & ((((*matched_it.iter_deref()).1.value) == (51)) as i32)) != 0;
-    let other: *mut Mapped = &mut (*matching.subscript(&matching_c, || <Mapped>::default()));
+    let other: *mut Mapped =
+        &mut (*matching.subscript(&matching_c, || <Mapped>::default_constructed()));
     (*other).value = 61;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))

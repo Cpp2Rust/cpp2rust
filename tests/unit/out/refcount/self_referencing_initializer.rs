@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -34,7 +33,6 @@ pub struct list_head {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -65,16 +63,6 @@ impl node_with_defaults {
         field!(this, value).write(3);
     }
 }
-impl Default for node_with_defaults {
-    fn default() -> Self {
-        {
-            node_with_defaults {
-                next: Ptr::<node_with_defaults>::null(),
-                value: 3,
-            }
-        }
-    }
-}
 pub fn init_0(mut l: Ptr<list_head>) -> Ptr<list_head> {
     field!(l, next).write(Ptr::<list_head>::null());
     return l;
@@ -84,12 +72,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let list: Value<list_head> = <Value<list_head>>::default();
+    let list: Value<list_head> = <Value<list_head>>::zero_init();
     *list.borrow_mut() = list_head {
         next: (list.as_pointer()),
     };
     assert!(({ { (*list.borrow()).next.clone() } } == { (list.as_pointer()) }));
-    let n: Value<node> = <Value<node>>::default();
+    let n: Value<node> = <Value<node>>::zero_init();
     *n.borrow_mut() = node {
         value: 42,
         value_ptr: (field_ptr!(n.as_pointer(), value)),
@@ -99,7 +87,7 @@ fn main_0() -> i32 {
     assert!(({ (*n.borrow()).value } == 7));
     let arr: Value<Box<[list_head]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <list_head>::default())
+            .map(|_| <list_head>::zero_init())
             .collect::<Box<[list_head]>>(),
     ));
     *arr.borrow_mut() = Box::new([
@@ -112,14 +100,14 @@ fn main_0() -> i32 {
     ]);
     assert!(({ { (*arr.borrow())[(0) as usize].next.clone() } } == { (arr.decay().offset(1)) }));
     assert!(({ { (*arr.borrow())[(1) as usize].next.clone() } } == { (arr.decay().offset(0)) }));
-    let d: Value<node_with_defaults> = <Value<node_with_defaults>>::default();
+    let d: Value<node_with_defaults> = <Value<node_with_defaults>>::zero_init();
     *d.borrow_mut() = node_with_defaults {
         next: (d.as_pointer()),
         value: 3,
     };
     assert!(({ { (*d.borrow()).next.clone() } } == { (d.as_pointer()) }));
     assert!(({ (*d.borrow()).value } == 3));
-    let called: Value<list_head> = <Value<list_head>>::default();
+    let called: Value<list_head> = <Value<list_head>>::zero_init();
     *called.borrow_mut() = list_head {
         next: ({ init_0((called.as_pointer())) }),
     };

@@ -43,32 +43,39 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
-    pub selector: isize,
+    pub selector: DataMemberPointer,
 }
 thread_local!(
-    pub static static_pm_0: Value<isize> = Rc::new(RefCell::new(-1_isize));
+    pub static static_pm_0: Value<DataMemberPointer> =
+        Rc::new(RefCell::new(DataMemberPointer::null()));
 );
 pub fn test_1() {
-    assert!(((static_pm_0.with(|rc| *rc.borrow())) == -1_isize));
+    assert!((static_pm_0.with(|rc| *rc.borrow())).is_null());
     assert!(
         (static_pm_0.with(|rc| *rc.borrow())
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
-    let mut value_initialized: isize = -1_isize;
-    assert!(((value_initialized) == -1_isize));
+    let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
+    assert!((value_initialized).is_null());
     assert!(
         (value_initialized
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
-    assert!(((holder.selector) == -1_isize));
+    assert!((holder.selector).is_null());
     assert!(
         (holder.selector
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
 }
 pub type p6_1_zero_initialized_scalars_Color = i32;

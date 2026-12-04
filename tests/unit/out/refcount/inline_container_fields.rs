@@ -41,17 +41,6 @@ impl Elem {
         field!(this, coeffs).write(Vec::new());
     }
 }
-impl Default for Elem {
-    fn default() -> Self {
-        {
-            Elem {
-                id: 0_i32,
-                hist: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                coeffs: Default::default(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -102,21 +91,6 @@ impl State {
         field!(this, rows).write(Vec::new());
     }
 }
-impl Default for State {
-    fn default() -> Self {
-        {
-            State {
-                count: 0_i32,
-                grid: (0..2)
-                    .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-                    .collect::<Box<[Box<[i32]>]>>(),
-                arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
-                elems: Default::default(),
-                rows: Default::default(),
-            }
-        }
-    }
-}
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
@@ -149,7 +123,8 @@ pub fn fill_1(mut s: Ptr<State>) {
         }
     }
     elem!(field_ref!(s, arr).decay(), 1_usize).write(7);
-    field!(s, elems).with_mut(|__v: &mut Vec<Elem>| __v.resize_with(3_usize, || <Elem>::default()));
+    field!(s, elems)
+        .with_mut(|__v: &mut Vec<Elem>| __v.resize_with(3_usize, || <Elem>::default_constructed()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
@@ -231,17 +206,18 @@ impl MoveAssignable for Counted {
         return (this).clone();
     }
 }
-impl Default for Counted {
-    fn default() -> Self {
-        { Counted { v: 0 } }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<State> = Rc::new(RefCell::new(<State>::default()));
+    let s: Value<State> = Rc::new(RefCell::new(State {
+        count: 0_i32,
+        grid: Box::new(std::array::from_fn::<_, 2, _>(|_| Default::default())),
+        arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
+        elems: Vec::new(),
+        rows: Vec::new(),
+    }));
     ({ fill_1((s.as_pointer())) });
     assert!(
         ({
@@ -341,8 +317,9 @@ fn main_0() -> i32 {
                 && ((index!(field!(vec_elem!(p, elems, 3_usize), hist), 0).read()) == 100)
         })
     );
-    let elems: Value<Vec<Elem>> =
-        Rc::new(RefCell::new(Vec::from_fn(2_usize, |_| <Elem>::default())));
+    let elems: Value<Vec<Elem>> = Rc::new(RefCell::new(Vec::from_fn(2_usize, |_| {
+        <Elem>::default_constructed()
+    })));
     let mut first: Ptr<Elem> = (elems.decay().offset(0_usize));
     (*elems.borrow_mut())[1_usize]
         .coeffs
@@ -376,7 +353,13 @@ fn main_0() -> i32 {
         ((elem!(field_ref!(moved.as_pointer(), arr).decay(), 1_usize).read()) == 7)
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
-    let assigned: Value<State> = Rc::new(RefCell::new(<State>::default()));
+    let assigned: Value<State> = Rc::new(RefCell::new(State {
+        count: 0_i32,
+        grid: Box::new(std::array::from_fn::<_, 2, _>(|_| Default::default())),
+        arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
+        elems: Vec::new(),
+        rows: Vec::new(),
+    }));
     assign!(assigned = RvalueRef(moved));
     assert!(
         ({
@@ -405,7 +388,7 @@ fn main_0() -> i32 {
             3,
             _,
         >(|_| {
-            <Counted>::default()
+            <Counted>::default_constructed()
         }))));
     (*ca.borrow_mut())[1_usize].v = 5;
     let cb: Value<Box<[Counted]>> = Rc::new(RefCell::new({

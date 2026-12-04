@@ -51,17 +51,6 @@ impl MoveAssignableUnsafe for Tracked {
         return &mut (*this);
     }
 }
-impl Default for Tracked {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 impl LessThanComparableUnsafe for Tracked {
     unsafe fn less(a: *const Tracked, b: *const Tracked) -> bool {
         return (((*a).v) < ((*b).v));
@@ -77,7 +66,6 @@ pub unsafe fn greater_1(a: *const Tracked, b: *const Tracked) -> bool {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -98,12 +86,7 @@ impl LessThanComparableUnsafe for MoveOnly {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -392,7 +375,7 @@ unsafe fn main_0() -> i32 {
             && ((bags[(2) as usize].items.len()) == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bag_vec: Vec<Bag> = Vec::from_fn(3_usize, |_| <Bag>::default());
+    let mut bag_vec: Vec<Bag> = Vec::from_fn(3_usize, |_| <Bag>::default_constructed());
     bag_vec[(1_usize)].items.push_mut({
         let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
         Tracked::constructor_2(&raw mut __v, 4);

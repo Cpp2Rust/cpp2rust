@@ -47,7 +47,7 @@ pub fn test_1() {
     let mut outer: Ptr<p1_own_address_in_initializer_SelfLinked> = (node.as_pointer());
     {
         let node: Value<p1_own_address_in_initializer_SelfLinked> =
-            { <Value<p1_own_address_in_initializer_SelfLinked>>::zero_init() };
+            <Value<p1_own_address_in_initializer_SelfLinked>>::zero_init();
         *node.borrow_mut() = p1_own_address_in_initializer_SelfLinked {
             next: (node.as_pointer()),
             value: 7,

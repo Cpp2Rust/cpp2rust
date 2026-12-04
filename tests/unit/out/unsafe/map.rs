@@ -42,17 +42,6 @@ impl Point {
         (&raw mut (*this).y).write(y);
     }
 }
-impl Default for Point {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
-                Point::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -498,7 +487,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_31,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (3))
@@ -512,7 +501,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_32,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (4))
@@ -531,7 +520,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_33,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (5))
@@ -545,7 +534,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_34,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (6))

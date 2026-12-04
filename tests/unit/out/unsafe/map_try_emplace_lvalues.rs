@@ -37,17 +37,6 @@ impl Item {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     }
 }
-impl Default for Item {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub unsafe fn receiver_2(m: *mut UnsafeMap<i32, (i32, Item)>) -> *mut UnsafeMap<i32, (i32, Item)> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
     return m;
@@ -81,17 +70,6 @@ impl Temporary {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
-impl Default for Temporary {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Temporary = ZeroInitializationUnsafe::zero_init();
-                Temporary::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -100,7 +78,6 @@ impl Default for Temporary {
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -153,17 +130,6 @@ impl Owner {
         .n;
     }
 }
-impl Default for Owner {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Owner = ZeroInitializationUnsafe::zero_init();
-                Owner::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
 #[constructor(constructor_1)]
@@ -173,11 +139,6 @@ pub struct Noncopy {
 impl Noncopy {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(5);
-    }
-}
-impl Default for Noncopy {
-    fn default() -> Self {
-        unsafe { Noncopy { n: 5 } }
     }
 }
 #[repr(C)]
@@ -206,17 +167,6 @@ impl Held {
     }
     pub unsafe fn constructor_3(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
         (&raw mut (*this).ptr).write((*n).as_ptr());
-    }
-}
-impl Default for Held {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Held = ZeroInitializationUnsafe::zero_init();
-                Held::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 pub static mut global_values_7: std::cell::LazyCell<UnsafeMap<i32, (i32, i32)>> =
@@ -739,7 +689,8 @@ unsafe fn main_0() -> i32 {
                                     keys.as_ptr().offset((3_i64) as isize),
                                 ) {
                                     let mut k: i32 = (*k);
-                                    (*selected.subscript(&k, || <Item>::default())).value = 42;
+                                    (*selected.subscript(&k, || <Item>::default_constructed()))
+                                        .value = 42;
                                 }
                             }
                             let mut a: i32 = 0;
@@ -1005,8 +956,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value =
-                                        (*(*references.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*references
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(
@@ -1062,9 +1014,10 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value = (*(*arrays.subscript(&key, || <Held>::default()))
-                                        .ptr
-                                        .offset((1) as isize))
+                                    value = (*(*arrays
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr
+                                    .offset((1) as isize))
                                 }
                             };
                             assert!(
@@ -1309,8 +1262,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value =
-                                        (*(*references.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*references
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(
@@ -1350,7 +1304,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value = (*(*owners.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*owners
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(((value) == (5)));

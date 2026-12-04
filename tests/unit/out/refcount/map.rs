@@ -46,17 +46,6 @@ impl Point {
         field!(this, y).write(y);
     }
 }
-impl Default for Point {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Point::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -847,7 +836,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_65,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -862,7 +851,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_66,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -895,7 +884,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_68,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -910,7 +899,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_69,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }

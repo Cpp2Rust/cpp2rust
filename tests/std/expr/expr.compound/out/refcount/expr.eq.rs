@@ -27,8 +27,8 @@ pub struct p4_1_both_null_HasTwoInts {
     pub second: i32,
 }
 pub fn test_0() {
-    let mut first_null: isize = -1_isize;
-    let mut second_null: isize = -1_isize;
+    let mut first_null: DataMemberPointer = DataMemberPointer::null();
+    let mut second_null: DataMemberPointer = DataMemberPointer::null();
     assert!((first_null == second_null));
     assert!(!(first_null != second_null));
 }
@@ -53,8 +53,9 @@ pub struct p4_2_one_null_HasTwoInts {
     pub second: i32,
 }
 pub fn test_1() {
-    let mut null_pm: isize = -1_isize;
-    let mut first_pm: isize = (offset_of_field!(p4_2_one_null_HasTwoInts, first) as isize);
+    let mut null_pm: DataMemberPointer = DataMemberPointer::null();
+    let mut first_pm: DataMemberPointer =
+        DataMemberPointer::from_offset(offset_of_field!(p4_2_one_null_HasTwoInts, first) as isize);
     assert!((first_pm != null_pm));
     assert!(!(first_pm == null_pm));
     assert!((null_pm != first_pm));
@@ -85,8 +86,8 @@ impl p4_5_members_of_same_union_HasTwoIntMembers {
     }
 }
 pub fn test_2() {
-    let mut first_pm: isize = 0_isize;
-    let mut second_pm: isize = 0_isize;
+    let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
+    let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     assert!((first_pm == second_pm));
     assert!(!(first_pm != second_pm));
 }
@@ -111,9 +112,18 @@ pub struct p4_6_data_members_HasTwoInts {
     pub second: i32,
 }
 pub fn test_3() {
-    let mut first_pm: isize = (offset_of_field!(p4_6_data_members_HasTwoInts, first) as isize);
-    let mut also_first_pm: isize = (offset_of_field!(p4_6_data_members_HasTwoInts, first) as isize);
-    let mut second_pm: isize = (offset_of_field!(p4_6_data_members_HasTwoInts, second) as isize);
+    let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p4_6_data_members_HasTwoInts,
+        first
+    ) as isize);
+    let mut also_first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p4_6_data_members_HasTwoInts,
+        first
+    ) as isize);
+    let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p4_6_data_members_HasTwoInts,
+        second
+    ) as isize);
     assert!((first_pm == also_first_pm));
     assert!(!(first_pm != also_first_pm));
     assert!((first_pm != second_pm));

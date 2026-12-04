@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -31,7 +30,6 @@ pub struct list_head {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -61,16 +59,6 @@ impl node_with_defaults {
         (&raw mut (*this).value).write(3);
     }
 }
-impl Default for node_with_defaults {
-    fn default() -> Self {
-        unsafe {
-            node_with_defaults {
-                next: std::ptr::null_mut(),
-                value: 3,
-            }
-        }
-    }
-}
 pub unsafe fn init_0(mut l: *mut list_head) -> *mut list_head {
     (*l).next = std::ptr::null_mut();
     return l;
@@ -82,12 +70,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut list: list_head = <list_head>::default();
+    let mut list: list_head = unsafe { <list_head>::zero_init() };
     list = list_head {
         next: (&mut list as *mut list_head),
     };
     assert!(((list.next) == (&mut list as *mut list_head)));
-    let mut n: node = <node>::default();
+    let mut n: node = unsafe { <node>::zero_init() };
     n = node {
         value: 42,
         value_ptr: (&mut n.value as *mut i32),
@@ -95,7 +83,7 @@ unsafe fn main_0() -> i32 {
     assert!(((n.value_ptr) == (&mut n.value as *mut i32)));
     (*n.value_ptr) = 7;
     assert!(((n.value) == (7)));
-    let mut arr: [list_head; 2] = [<list_head>::default(); 2];
+    let mut arr: [list_head; 2] = [unsafe { <list_head>::zero_init() }; 2];
     arr = [
         list_head {
             next: (&mut arr[(1) as usize] as *mut list_head),
@@ -106,14 +94,14 @@ unsafe fn main_0() -> i32 {
     ];
     assert!(((arr[(0) as usize].next) == (&mut arr[(1) as usize] as *mut list_head)));
     assert!(((arr[(1) as usize].next) == (&mut arr[(0) as usize] as *mut list_head)));
-    let mut d: node_with_defaults = <node_with_defaults>::default();
+    let mut d: node_with_defaults = unsafe { <node_with_defaults>::zero_init() };
     d = node_with_defaults {
         next: (&mut d as *mut node_with_defaults),
         value: 3,
     };
     assert!(((d.next) == (&mut d as *mut node_with_defaults)));
     assert!(((d.value) == (3)));
-    let mut called: list_head = <list_head>::default();
+    let mut called: list_head = unsafe { <list_head>::zero_init() };
     called = list_head {
         next: (unsafe { init_0((&mut called as *mut list_head)) }),
     };

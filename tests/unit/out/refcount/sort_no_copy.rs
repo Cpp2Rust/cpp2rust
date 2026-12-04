@@ -52,17 +52,6 @@ impl MoveAssignable for Tracked {
         return (this).clone();
     }
 }
-impl Default for Tracked {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 impl LessThanComparable for Tracked {
     fn less(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
         return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
@@ -72,14 +61,7 @@ pub fn greater_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -100,9 +82,7 @@ impl LessThanComparable for MoveOnly {
         return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -358,8 +338,9 @@ fn main_0() -> i32 {
         })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<Vec<Bag>> =
-        Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| <Bag>::default())));
+    let bag_vec: Value<Vec<Bag>> = Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| {
+        <Bag>::default_constructed()
+    })));
     match (
         field_ref!(bag_vec.decay().offset(1_usize), items).as_pointer(),
         {

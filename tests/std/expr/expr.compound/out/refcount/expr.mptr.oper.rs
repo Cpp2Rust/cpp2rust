@@ -27,7 +27,8 @@ pub struct p3_arrow_star_HasTwoInts {
     pub second: i32,
 }
 pub fn test_0() {
-    let mut pm: isize = (offset_of_field!(p3_arrow_star_HasTwoInts, second) as isize);
+    let mut pm: DataMemberPointer =
+        DataMemberPointer::from_offset(offset_of_field!(p3_arrow_star_HasTwoInts, second) as isize);
     let obj: Value<p3_arrow_star_HasTwoInts> = Rc::new(RefCell::new(p3_arrow_star_HasTwoInts {
         first: 3,
         second: 4,
@@ -77,11 +78,14 @@ pub fn select_object_5() -> Ptr<p4_object_expression_sequenced_first_HasValue> {
     });
     return object_4.with(|v| v.as_pointer());
 }
-pub fn select_member_6() -> isize {
+pub fn select_member_6() -> DataMemberPointer {
     member_stamp_3.with(|rc| {
         *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
     });
-    return (offset_of_field!(p4_object_expression_sequenced_first_HasValue, value) as isize);
+    return DataMemberPointer::from_offset(offset_of_field!(
+        p4_object_expression_sequenced_first_HasValue,
+        value
+    ) as isize);
 }
 pub fn test_7() {
     assert!(
@@ -114,8 +118,10 @@ pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub second: i32,
 }
 pub fn test_8() {
-    let mut pm: isize =
-        (offset_of_field!(p6_data_member_of_lvalue_is_lvalue_HasTwoInts, second) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p6_data_member_of_lvalue_is_lvalue_HasTwoInts,
+        second
+    ) as isize);
     let obj: Value<p6_data_member_of_lvalue_is_lvalue_HasTwoInts> = Rc::new(RefCell::new(
         p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
             first: 3,
@@ -184,8 +190,10 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
 pub fn test_11() {
-    let mut pm: isize =
-        (offset_of_field!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
+        member
+    ) as isize);
     let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new({
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::zero_init()
     }));

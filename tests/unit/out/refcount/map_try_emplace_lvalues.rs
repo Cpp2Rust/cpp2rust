@@ -46,17 +46,6 @@ impl Item {
         (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for Item {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Item::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn receiver_2(
     m: Ptr<Map<i32, (Value<i32>, Value<Item>)>>,
 ) -> Ptr<Map<i32, (Value<i32>, Value<Item>)>> {
@@ -91,27 +80,8 @@ impl Temporary {
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for Temporary {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Temporary::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Default,
-    Conversions,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
@@ -163,17 +133,6 @@ impl Owner {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
 }
-impl Default for Owner {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Owner> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Owner::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -184,11 +143,6 @@ pub struct Noncopy {
 impl Noncopy {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(5);
-    }
-}
-impl Default for Noncopy {
-    fn default() -> Self {
-        { Noncopy { n: 5 } }
     }
 }
 #[derive(
@@ -213,17 +167,6 @@ impl Held {
     }
     pub fn constructor_3(this: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
         field!(this, ptr).write((n).clone());
-    }
-}
-impl Default for Held {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Held> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Held::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 thread_local!(
@@ -1302,7 +1245,9 @@ fn main_0() -> i32 {
                                     field!(
                                         ({
                                             (*selected.borrow_mut())
-                                                .subscript(k.as_pointer(), || <Item>::default())
+                                                .subscript(k.as_pointer(), || {
+                                                    <Item>::default_constructed()
+                                                })
                                         }),
                                         value
                                     )
@@ -1798,7 +1743,9 @@ fn main_0() -> i32 {
                                     };
                                     value = (({
                                         (*references.borrow_mut())
-                                            .subscript(key.as_pointer(), || <Held>::default())
+                                            .subscript(key.as_pointer(), || {
+                                                <Held>::default_constructed()
+                                            })
                                     })
                                     .with(|__s| __s.ptr.clone())
                                     .read())
@@ -1910,7 +1857,9 @@ fn main_0() -> i32 {
                                     value = (elem!(
                                         ({
                                             (*arrays.borrow_mut())
-                                                .subscript(key.as_pointer(), || <Held>::default())
+                                                .subscript(key.as_pointer(), || {
+                                                    <Held>::default_constructed()
+                                                })
                                         })
                                         .with(|__s| __s.ptr.clone()),
                                         1
@@ -2311,7 +2260,9 @@ fn main_0() -> i32 {
                                     };
                                     value = (({
                                         (*references.borrow_mut())
-                                            .subscript(key.as_pointer(), || <Held>::default())
+                                            .subscript(key.as_pointer(), || {
+                                                <Held>::default_constructed()
+                                            })
                                     })
                                     .with(|__s| __s.ptr.clone())
                                     .read())
@@ -2377,8 +2328,9 @@ fn main_0() -> i32 {
                                         }
                                     };
                                     value = (({
-                                        (*owners.borrow_mut())
-                                            .subscript(key.as_pointer(), || <Held>::default())
+                                        (*owners.borrow_mut()).subscript(key.as_pointer(), || {
+                                            <Held>::default_constructed()
+                                        })
                                     })
                                     .with(|__s| __s.ptr.clone())
                                     .read())

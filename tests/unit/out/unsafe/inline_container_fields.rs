@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -65,19 +64,6 @@ impl State {
         (&raw mut (*this).rows).write(Vec::new());
     }
 }
-impl Default for State {
-    fn default() -> Self {
-        unsafe {
-            State {
-                count: 0_i32,
-                grid: [[0_i32; 3]; 2],
-                arr: std::array::from_fn::<_, 3, _>(|_| 0_i32),
-                elems: Default::default(),
-                rows: Default::default(),
-            }
-        }
-    }
-}
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
@@ -110,7 +96,8 @@ pub unsafe fn fill_1(mut s: *mut State) {
         }
     }
     (&mut (*s)).arr[(1_usize)] = 7;
-    (*s).elems.resize_with(3_usize, || <Elem>::default());
+    (*s).elems
+        .resize_with(3_usize, || <Elem>::default_constructed());
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (3)) {
@@ -187,11 +174,6 @@ impl MoveAssignableUnsafe for Counted {
         return &mut (*this);
     }
 }
-impl Default for Counted {
-    fn default() -> Self {
-        unsafe { Counted { v: 0 } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -199,7 +181,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: State = <State>::default();
+    let mut s: State = State {
+        count: 0_i32,
+        grid: std::array::from_fn::<_, 2, _>(|_| Default::default()),
+        arr: std::array::from_fn::<_, 3, _>(|_| 0_i32),
+        elems: Vec::new(),
+        rows: Vec::new(),
+    };
     (unsafe { fill_1((&mut s as *mut State)) });
     assert!(
         ((s.grid[(1) as usize][(2) as usize]) == (5))
@@ -253,7 +241,7 @@ unsafe fn main_0() -> i32 {
         (((*p).elems.len()) == (4_usize))
             && (((&mut (*p)).elems[(3_usize)].hist[(0) as usize]) == (100))
     );
-    let mut elems: Vec<Elem> = Vec::from_fn(2_usize, |_| <Elem>::default());
+    let mut elems: Vec<Elem> = Vec::from_fn(2_usize, |_| <Elem>::default_constructed());
     let mut first: *mut Elem = (&mut elems[(0_usize)] as *mut Elem);
     elems[(1_usize)].coeffs.resize_with(2_usize, || 0_i16);
     elems[(1_usize)].coeffs[(1_usize)] = 4_i16;
@@ -270,7 +258,13 @@ unsafe fn main_0() -> i32 {
     );
     assert!((((moved.elems.len()) == (4_usize)) && (t.elems.is_empty())) && (t.rows.is_empty()));
     assert!(((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7)));
-    let mut assigned: State = <State>::default();
+    let mut assigned: State = State {
+        count: 0_i32,
+        grid: std::array::from_fn::<_, 2, _>(|_| Default::default()),
+        arr: std::array::from_fn::<_, 3, _>(|_| 0_i32),
+        elems: Vec::new(),
+        rows: Vec::new(),
+    };
     assign_unsafe!(assigned = RvalueRefUnsafe(moved));
     assert!(
         ((assigned.grid[(0) as usize][(0) as usize]) == (100))
@@ -280,7 +274,7 @@ unsafe fn main_0() -> i32 {
         ((assigned.elems[(2_usize)].coeffs[(1_usize)] as i32) == (7)) && (moved.elems.is_empty())
     );
     assert!(((assigned.arr[(1_usize)]) == (7)) && ((moved.arr[(1_usize)]) == (7)));
-    let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default());
+    let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default_constructed());
     ca[(1_usize)].v = 5;
     let mut cb: [Counted; 3] = std::array::from_fn(|__i| move_constructed_unsafe(&raw mut ca[__i]));
     assert!(

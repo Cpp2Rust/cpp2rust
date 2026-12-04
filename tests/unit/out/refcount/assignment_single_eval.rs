@@ -1394,7 +1394,7 @@ pub fn test_borrows_29() {
             )
         })
     );
-    let first: Value<Link_33> = { <Value<Link_33>>::zero_init() };
+    let first: Value<Link_33> = <Value<Link_33>>::zero_init();
     *first.borrow_mut() = Link_33 {
         next: (first.as_pointer()),
     };

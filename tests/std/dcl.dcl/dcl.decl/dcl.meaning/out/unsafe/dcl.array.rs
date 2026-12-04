@@ -24,11 +24,19 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     pub third: i32,
 }
 pub unsafe fn test_0() {
-    let mut members: [isize; 3] = [
-        (::std::mem::offset_of!(p6_array_of_pointers_to_data_members_HasThreeInts, third) as isize),
-        (::std::mem::offset_of!(p6_array_of_pointers_to_data_members_HasThreeInts, first) as isize),
-        (::std::mem::offset_of!(p6_array_of_pointers_to_data_members_HasThreeInts, second)
-            as isize),
+    let mut members: [DataMemberPointer; 3] = [
+        DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            third
+        ) as isize),
+        DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            first
+        ) as isize),
+        DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            second
+        ) as isize),
     ];
     let mut obj: p6_array_of_pointers_to_data_members_HasThreeInts =
         p6_array_of_pointers_to_data_members_HasThreeInts {
@@ -38,44 +46,48 @@ pub unsafe fn test_0() {
         };
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset(members[(0) as usize])
+            .wrapping_byte_offset((members[(0) as usize]).offset())
             .cast::<i32>())
             == (6))
     );
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset(members[(1) as usize])
+            .wrapping_byte_offset((members[(1) as usize]).offset())
             .cast::<i32>())
             == (4))
     );
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset(members[(2) as usize])
+            .wrapping_byte_offset((members[(2) as usize]).offset())
             .cast::<i32>())
             == (5))
     );
-    let mut element: *mut isize = members.as_mut_ptr();
-    assert!(((element.offset((1) as isize)) == (&mut members[(1) as usize] as *mut isize)));
+    let mut element: *mut DataMemberPointer = members.as_mut_ptr();
+    assert!(
+        ((element.offset((1) as isize)) == (&mut members[(1) as usize] as *mut DataMemberPointer))
+    );
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset((*element.offset((1) as isize)))
+            .wrapping_byte_offset((*element.offset((1) as isize)).offset())
             .cast::<i32>())
             == (4))
     );
     element.prefix_inc();
     element.prefix_inc();
-    assert!(((element) == (&mut members[(2) as usize] as *mut isize)));
+    assert!(((element) == (&mut members[(2) as usize] as *mut DataMemberPointer)));
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset((*element))
+            .wrapping_byte_offset((*element).offset())
             .cast::<i32>())
             == (5))
     );
-    members[(2) as usize] =
-        (::std::mem::offset_of!(p6_array_of_pointers_to_data_members_HasThreeInts, third) as isize);
+    members[(2) as usize] = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p6_array_of_pointers_to_data_members_HasThreeInts,
+        third
+    ) as isize);
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)
-            .wrapping_byte_offset((*element))
+            .wrapping_byte_offset((*element).offset())
             .cast::<i32>())
             == (6))
     );

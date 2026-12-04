@@ -35,31 +35,37 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 )]
 #[conversions(copy, move)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    pub selector: isize,
+    pub selector: DataMemberPointer,
 }
-pub static mut static_pm_0: std::cell::LazyCell<isize> =
-    std::cell::LazyCell::new(|| unsafe { -1_isize });
+pub static mut static_pm_0: std::cell::LazyCell<DataMemberPointer> =
+    std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
 pub unsafe fn test_1() {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0)) == -1_isize));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0)).is_null());
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0))
-            != (::std::mem::offset_of!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != (DataMemberPointer::from_offset(::std::mem::offset_of!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize)))
     );
-    let mut value_initialized: isize = -1_isize;
-    assert!(((value_initialized) == -1_isize));
+    let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
+    assert!((value_initialized).is_null());
     assert!(
         ((value_initialized)
-            != (::std::mem::offset_of!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != (DataMemberPointer::from_offset(::std::mem::offset_of!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize)))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         unsafe { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
-    assert!(((holder.selector) == -1_isize));
+    assert!((holder.selector).is_null());
     assert!(
         ((holder.selector)
-            != (::std::mem::offset_of!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != (DataMemberPointer::from_offset(::std::mem::offset_of!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize)))
     );
 }
 pub type p6_1_zero_initialized_scalars_Color = i32;

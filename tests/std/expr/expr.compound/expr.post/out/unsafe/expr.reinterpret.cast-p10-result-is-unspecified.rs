@@ -45,7 +45,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut converted: isize = (::std::mem::offset_of!(HasTwoInts, second) as isize);
-    return (((converted) == (::std::mem::offset_of!(AlsoHasTwoInts, second) as isize)) as i32);
+    let mut converted: DataMemberPointer =
+        DataMemberPointer::from_offset(::std::mem::offset_of!(HasTwoInts, second) as isize);
+    return (((converted)
+        == (DataMemberPointer::from_offset(::std::mem::offset_of!(AlsoHasTwoInts, second) as isize)))
+        as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

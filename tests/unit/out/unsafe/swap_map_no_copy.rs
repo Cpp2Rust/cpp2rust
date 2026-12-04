@@ -51,25 +51,9 @@ impl MoveAssignableUnsafe for Tracked {
         return &mut (*this);
     }
 }
-impl Default for Tracked {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -87,12 +71,7 @@ impl Pair {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -266,12 +245,7 @@ pub unsafe fn swapped_once_6() -> bool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -313,7 +287,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*m1.subscript_move(
                         &mut __tmp_0,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                 }) = RvalueRefUnsafe(_o)
             )
@@ -330,7 +304,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*m1.subscript_move(
                         &mut __tmp_1,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                 }) = RvalueRefUnsafe(_o)
             )
@@ -348,7 +322,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*m2.subscript_move(
                         &mut __tmp_2,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                 }) = RvalueRefUnsafe(_o)
             )
@@ -364,7 +338,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*m1.subscript_move(
                     &mut __tmp_3,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Tracked>::default(),
+                    || <Tracked>::default_constructed(),
                 ))
             };
             let __b: *mut _ = {
@@ -372,7 +346,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*m1.subscript_move(
                     &mut __tmp_4,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Tracked>::default(),
+                    || <Tracked>::default_constructed(),
                 ))
             };
             SwappableUnsafe::swap(&mut *__a, __b)
@@ -386,7 +360,7 @@ unsafe fn main_0() -> i32 {
                 (*m1.subscript_move(
                     &mut __tmp_5,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Tracked>::default(),
+                    || <Tracked>::default_constructed(),
                 ))
                 .v
             }) == (20))
@@ -397,7 +371,7 @@ unsafe fn main_0() -> i32 {
                 (*m1.subscript_move(
                     &mut __tmp_6,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Tracked>::default(),
+                    || <Tracked>::default_constructed(),
                 ))
                 .v
             }) == (10))
@@ -418,7 +392,7 @@ unsafe fn main_0() -> i32 {
                     (*m1.subscript_move(
                         &mut __tmp_7,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                     .v
                 }) == (30))
@@ -433,7 +407,7 @@ unsafe fn main_0() -> i32 {
                     (*m2.subscript_move(
                         &mut __tmp_8,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                     .v
                 }) == (20))
@@ -445,7 +419,7 @@ unsafe fn main_0() -> i32 {
                     (*m2.subscript_move(
                         &mut __tmp_9,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                     .v
                 }) == (10))
@@ -622,7 +596,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*maps[(0) as usize].subscript_move(
                         &mut __tmp_10,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                 }) = RvalueRefUnsafe(_o)
             )
@@ -639,7 +613,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*maps[(1) as usize].subscript_move(
                         &mut __tmp_11,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                 }) = RvalueRefUnsafe(_o)
             )
@@ -659,7 +633,7 @@ unsafe fn main_0() -> i32 {
                     (*maps[(0) as usize].subscript_move(
                         &mut __tmp_12,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                     .v
                 }) == (2))
@@ -674,7 +648,7 @@ unsafe fn main_0() -> i32 {
                     (*maps[(1) as usize].subscript_move(
                         &mut __tmp_13,
                         |__k| cpp_move_unsafe!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     ))
                     .v
                 }) == (1))
