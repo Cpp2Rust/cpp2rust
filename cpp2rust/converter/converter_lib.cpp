@@ -1376,8 +1376,13 @@ public:
   }
 
   bool VisitCastExpr(const clang::CastExpr *expr) {
-    return expr->getCastKind() == clang::CK_ConstructorConversion &&
+    return (expr->getCastKind() == clang::CK_ConstructorConversion ||
+            expr->getCastKind() == clang::CK_UserDefinedConversion) &&
            Visit(expr->getSubExpr());
+  }
+
+  bool VisitBinComma(const clang::BinaryOperator *expr) {
+    return Visit(expr->getRHS());
   }
 
   bool VisitConditionalOperator(const clang::ConditionalOperator *expr) {

@@ -27,6 +27,37 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
+#[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
+#[byte_size(4)]
+pub struct Counted {
+    #[offset(0)]
+    pub value: i32,
+}
+impl Counted {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
+        field!(this, value).write(v);
+    }
+    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
+        let other = other.as_pointer();
+        field!(this, value).write((other.with(|__s| __s.value) + 100));
+    }
+}
 pub fn twice_0(v: Ptr<i64>) -> i64 {
     return ((v.read()) * 2_i64);
 }
@@ -113,6 +144,12 @@ fn main_0() -> i32 {
         }) == 3)
     );
     assert!((a == 7));
+    object!(c, Counted, |c| {
+        a = 8;
+        Counted::constructor_1(c.clone(), 4)
+    });
+    assert!((a == 8));
+    assert!(({ (*c.borrow()).value } == 4));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

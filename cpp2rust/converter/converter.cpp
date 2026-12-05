@@ -3240,6 +3240,7 @@ bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
 
 bool Converter::VisitCastExpr(clang::CastExpr *expr) {
   bool forwards = expr->getCastKind() == clang::CK_ConstructorConversion ||
+                  expr->getCastKind() == clang::CK_UserDefinedConversion ||
                   (clang::isa<clang::ImplicitCastExpr>(expr) &&
                    expr->getCastKind() == clang::CK_NoOp && expr->isPRValue());
   if (forwards && ForwardsStorage(expr, expr->getSubExpr())) {
@@ -3740,6 +3741,9 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
       return;
     }
 
+    if (ForwardsStorage(expr, rhs)) {
+      in_place_.object_tail = nullptr;
+    }
     PushBrace brace(*this);
     StrCat(effect, token::kSemiColon);
     if (isRValue()) {
