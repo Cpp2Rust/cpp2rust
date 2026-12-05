@@ -59,6 +59,84 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
+impl Cpp17EqualityComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                == (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl NotEqualComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        NotEqualComparableUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                != (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessThanComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                < (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterThanComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                > (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessEqualComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                <= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterEqualComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    comparison_unsafe!(
+        GreaterEqualComparableUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+                >= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,

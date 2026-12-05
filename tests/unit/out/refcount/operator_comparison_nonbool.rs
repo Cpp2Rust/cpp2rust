@@ -25,27 +25,172 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-impl LessThanComparable for X {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_lt_4(a.read(), b.read())) != 0)
-    }
+impl Cpp17EqualityComparable for X {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_eq_0({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_eq_0({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
 }
-pub fn operator_eq_5(mut a: X, mut b: X) -> i32 {
+impl NotEqualComparable for X {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_ne_1({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_ne_1({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
+}
+impl LessThanComparable for X {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
+}
+impl GreaterThanComparable for X {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_gt_3({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_gt_3({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
+}
+impl LessEqualComparable for X {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_le_4({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_le_4({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
+}
+impl GreaterEqualComparable for X {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = i32,
+        X,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_ge_5({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            (({
+                operator_ge_5({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }) != 0)
+        }
+    );
+}
+pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
-pub fn operator_ne_0(mut a: X, mut b: X) -> i32 {
+pub fn operator_ne_1(mut a: X, mut b: X) -> i32 {
     return if (a.v != b.v) { 3 } else { 0 };
 }
-pub fn operator_lt_4(mut a: X, mut b: X) -> i32 {
+pub fn operator_lt_2(mut a: X, mut b: X) -> i32 {
     return if (a.v < b.v) { 4 } else { 0 };
 }
-pub fn operator_gt_1(mut a: X, mut b: X) -> i32 {
+pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
     return if (a.v > b.v) { 5 } else { 0 };
 }
-pub fn operator_le_2(mut a: X, mut b: X) -> i32 {
+pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
     return if (a.v <= b.v) { 6 } else { 0 };
 }
-pub fn operator_ge_3(mut a: X, mut b: X) -> i32 {
+pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
 #[derive(
@@ -133,10 +278,31 @@ impl Mixed {
         };
     }
 }
+impl Cpp17EqualityComparable for Mixed {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = i32,
+        Mixed,
+        |__return, __lhs, __rhs| {
+            __return.write(({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+        },
+        |__lhs, __rhs| { (({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone(),) }) != 0) }
+    );
+}
 impl LessThanComparable for Mixed {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = i32,
+        Mixed,
+        |__return, __lhs, __rhs| {
+            __return.write(({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }));
+        },
+        |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) }
+    );
 }
 #[derive(
     Copy,
@@ -167,6 +333,103 @@ impl MyBool {
         return this.with(|__s| __s.value);
     }
 }
+impl Cpp17EqualityComparable for MyBool {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } == {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl NotEqualComparable for MyBool {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } != {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl LessThanComparable for MyBool {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl GreaterThanComparable for MyBool {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } > {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl LessEqualComparable for MyBool {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } <= {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl GreaterEqualComparable for MyBool {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        MyBool,
+        |__lhs, __rhs| {
+            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } >= {
+                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl ThreeWayComparable for MyBool {
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
+                &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
+}
 #[derive(
     Copy,
     Clone,
@@ -186,22 +449,78 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-impl LessThanComparable for Boolish {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        {
-            let __cmp = operator_lt_6(a.read(), b.read());
-            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
+impl Cpp17EqualityComparable for Boolish {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = MyBool,
+        Boolish,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            ({
+                MyBool::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ))
+                    .as_pointer(),
+                )
+            })
         }
-    }
+    );
 }
-pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+impl LessThanComparable for Boolish {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = MyBool,
+        Boolish,
+        |__return, __lhs, __rhs| {
+            __return.write(
+                ({
+                    operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                        (*__rhs.upgrade().deref())
+                    })
+                }),
+            );
+        },
+        |__lhs, __rhs| {
+            ({
+                MyBool::to_bool(
+                    Rc::new(RefCell::new(
+                        ({
+                            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                                (*__rhs.upgrade().deref())
+                            })
+                        }),
+                    ))
+                    .as_pointer(),
+                )
+            })
+        }
+    );
+}
+pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
@@ -235,6 +554,103 @@ impl RefBool {
         return this.with(|__s| __s.value);
     }
 }
+impl Cpp17EqualityComparable for RefBool {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } == {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl NotEqualComparable for RefBool {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } != {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl LessThanComparable for RefBool {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl GreaterThanComparable for RefBool {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } > {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl LessEqualComparable for RefBool {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } <= {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl GreaterEqualComparable for RefBool {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        RefBool,
+        |__lhs, __rhs| {
+            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } >= {
+                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+            })
+        }
+    );
+}
+impl ThreeWayComparable for RefBool {
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
+                &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
+            ))
+        }
+    );
+}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -266,6 +682,10 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
+impl Cpp17EqualityComparable for RefInt {
+    comparison! ( Cpp17EqualityComparable , equal , is_equal , EqualResult = LvalueRef<RefBool > , RefInt , |__return, __lhs, __rhs| { __return .write ( LvalueRef ::bind ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ) ;
+} , |__lhs, __rhs| { ( { RefBool :: to_bool ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) , ) } ) } );
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -274,13 +694,13 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!((({ operator_eq_5(a, c,) }) == 2));
-    assert!((({ operator_eq_5(a, b,) }) == 0));
-    assert!((({ operator_ne_0(a, b,) }) == 3));
-    assert!((({ operator_lt_4(a, b,) }) == 4));
-    assert!((({ operator_gt_1(b, a,) }) == 5));
-    assert!((({ operator_le_2(a, c,) }) == 6));
-    assert!((({ operator_ge_3(a, c,) }) == 7));
+    assert!((({ operator_eq_0(a, c,) }) == 2));
+    assert!((({ operator_eq_0(a, b,) }) == 0));
+    assert!((({ operator_ne_1(a, b,) }) == 3));
+    assert!((({ operator_lt_2(a, b,) }) == 4));
+    assert!((({ operator_gt_3(b, a,) }) == 5));
+    assert!((({ operator_le_4(a, c,) }) == 6));
+    assert!((({ operator_ge_5(a, c,) }) == 7));
     let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::new([X { v: 3 }, X { v: 1 }, X { v: 2 }])));
     {
         let mut __tmp_0 = { xs.decay() };
@@ -323,14 +743,14 @@ fn main_0() -> i32 {
     assert!(
         ({
             MyBool::to_bool(
-                Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
+                Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 }) }))).as_pointer(),
             )
         })
     );
     assert!(
-        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_6(b2, b1,) }))).as_pointer(),) })
+        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))).as_pointer(),) })
     );
-    let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
+    let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
     assert!(lt.value);
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::new([
         Boolish { v: 3 },
@@ -360,61 +780,19 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while <Ptr<RefInt>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    ri2.as_pointer().clone(),
-                )
-            {
+            while <Ptr<RefInt> as NotEqualComparable>::is_not_equal(
+                LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
+            ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(
+                LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
+                LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
         } == ris.decay())
     );
     return 0;
-}
-impl PartiallyOrderedWith for X {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        ((operator_gt_1(lhs.read(), rhs.read())) != 0)
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        ((operator_le_2(lhs.read(), rhs.read())) != 0)
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        ((operator_ge_3(lhs.read(), rhs.read())) != 0)
-    }
-}
-impl WeaklyEqualityComparableWith for Boolish {
-    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        {
-            let __cmp = operator_eq_7(a.read(), b.read());
-            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
-        }
-    }
-}
-impl WeaklyEqualityComparableWith for Mixed {
-    fn equal(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        ((Mixed::operator_eq(this.clone(), o.clone())) != 0)
-    }
-}
-impl WeaklyEqualityComparableWith for RefInt {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        {
-            let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
-            RefBool::to_bool(__cmp.clone())
-        }
-    }
-}
-impl WeaklyEqualityComparableWith for X {
-    fn not_equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_ne_0(a.read(), b.read())) != 0)
-    }
-    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_eq_5(a.read(), b.read())) != 0)
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ref_true_8.with(|_| ());

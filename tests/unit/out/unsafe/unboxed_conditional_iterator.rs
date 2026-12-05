@@ -55,19 +55,24 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     let mut __tmp_0 = { items.begin() };
                     let mut __tmp_1 = { items.end() };
                     let mut __it = (__tmp_0).clone();
-                    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1)
-                        && !WeaklyEqualityComparableWithUnsafe::equal(
-                            &*__it.iter_deref(),
-                            &(*sigma.offset((i) as isize)),
+                    while
+                        <UnsafeRandomAccessIterator<u32> as NotEqualComparableUnsafe>::is_not_equal(
+                            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&__it),
+                            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
+                                &__tmp_1,
+                            ),
+                        ) && !<u32 as Cpp17EqualityComparableUnsafe<u32>>::is_equal(
+                            LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),
+                            LvalueRefUnsafe::<Const<u32>>::bind(&(*sigma.offset((i) as isize))),
                         )
                     {
                         __it.iter_inc();
                     }
                     __it
                 };
-                assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
-                    &it,
-                    &items.end()
+                assert!(NotEqualComparableUnsafe::is_not_equal(
+                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&it),
+                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&items.end()),
                 ));
                 (*code.offset((i) as isize)) = ((it.iter_distance(&items.begin())) as u32);
                 {
@@ -87,7 +92,10 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
-        'loop_: while WeaklyEqualityComparableWithUnsafe::not_equal(&it, &(*v).end()) {
+        'loop_: while NotEqualComparableUnsafe::is_not_equal(
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&(*v).end()),
+        ) {
             'for_body: {
                 s += (*it.iter_deref());
             }

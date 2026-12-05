@@ -65,6 +65,84 @@ impl S {
         return (((*this).v) != (0));
     }
 }
+impl Cpp17EqualityComparableUnsafe for S {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                == (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl NotEqualComparableUnsafe for S {
+    comparison_unsafe!(
+        NotEqualComparableUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                != (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessThanComparableUnsafe for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                < (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterThanComparableUnsafe for S {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                > (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessEqualComparableUnsafe for S {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                <= (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterEqualComparableUnsafe for S {
+    comparison_unsafe!(
+        GreaterEqualComparableUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            ((unsafe { S::to_i32(&raw const (*__lhs)) })
+                >= (unsafe { S::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -73,6 +73,97 @@ impl p1_convertible_to_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
+impl Cpp17EqualityComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                == (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl NotEqualComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        NotEqualComparableUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                != (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessThanComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                < (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterThanComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        GreaterThanComparableUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                > (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessEqualComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        LessEqualComparableUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                <= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl GreaterEqualComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        GreaterEqualComparableUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_convertible_to_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+                >= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl ThreeWayComparableUnsafe for p1_convertible_to_Ratio {
+    comparison_unsafe!(
+        ThreeWayComparableUnsafe,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) }),
+                &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }),
+            ))
+        }
+    );
+}
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

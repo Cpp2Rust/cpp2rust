@@ -17,10 +17,8 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(ThreeWayComparable::three_way)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(12)]
 pub struct p1_memberwise_in_declaration_order_Date {
@@ -31,9 +29,8 @@ pub struct p1_memberwise_in_declaration_order_Date {
     #[offset(8)]
     pub day: i32,
 }
-impl ThreeWayComparable for p1_memberwise_in_declaration_order_Date {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(
+impl p1_memberwise_in_declaration_order_Date {
+    pub fn operator_cmp(
         this: Ptr<Self>,
         _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
     ) -> libcc2rs::StrongOrdering {
@@ -66,11 +63,136 @@ impl ThreeWayComparable for p1_memberwise_in_declaration_order_Date {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
+    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p1_memberwise_in_declaration_order_Date>) -> bool {
+        return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
+            && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
+                && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
+    }
+}
+impl Cpp17EqualityComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_eq(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            })
+        }
+    );
+}
+impl NotEqualComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            !({
+                p1_memberwise_in_declaration_order_Date::operator_eq(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            })
+        }
+    );
 }
 impl LessThanComparable for p1_memberwise_in_declaration_order_Date {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p1_memberwise_in_declaration_order_Date::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterThanComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    p1_memberwise_in_declaration_order_Date::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl LessEqualComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    p1_memberwise_in_declaration_order_Date::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterEqualComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p1_memberwise_in_declaration_order_Date,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    p1_memberwise_in_declaration_order_Date::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl ThreeWayComparable for p1_memberwise_in_declaration_order_Date {
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::StrongOrdering,
+        |__lhs, __rhs| {
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            })
+        }
+    );
 }
 pub fn test_0() {
     let earlier: Value<p1_memberwise_in_declaration_order_Date> =
@@ -92,29 +214,76 @@ pub fn test_0() {
             day: 1,
         }));
     assert!(libcc2rs::is_lt(
-        ({ ThreeWayComparable::three_way(earlier.as_pointer(), later_day.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                earlier.as_pointer(),
+                later_day.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_gt(
-        ({ ThreeWayComparable::three_way(later_year.as_pointer(), later_day.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                later_year.as_pointer(),
+                later_day.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_eq(
-        ({ ThreeWayComparable::three_way(earlier.as_pointer(), earlier.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                earlier.as_pointer(),
+                earlier.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_lt(
-        ({ ThreeWayComparable::three_way(earlier.as_pointer(), later_day.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                earlier.as_pointer(),
+                later_day.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_gt(
-        ({ ThreeWayComparable::three_way(later_year.as_pointer(), earlier.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                later_year.as_pointer(),
+                earlier.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_lteq(
-        ({ ThreeWayComparable::three_way(earlier.as_pointer(), earlier.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                earlier.as_pointer(),
+                earlier.as_pointer(),
+            )
+        })
     ));
     assert!(libcc2rs::is_gteq(
-        ({ ThreeWayComparable::three_way(later_year.as_pointer(), later_day.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                later_year.as_pointer(),
+                later_day.as_pointer(),
+            )
+        })
     ));
-    assert!(({ WeaklyEqualityComparableWith::equal(earlier.as_pointer(), earlier.as_pointer(),) }));
     assert!(
-        !({ WeaklyEqualityComparableWith::equal(earlier.as_pointer(), later_day.as_pointer(),) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_eq(
+                earlier.as_pointer(),
+                earlier.as_pointer(),
+            )
+        })
+    );
+    assert!(
+        !({
+            p1_memberwise_in_declaration_order_Date::operator_eq(
+                earlier.as_pointer(),
+                later_day.as_pointer(),
+            )
+        })
     );
 }
 #[derive(
@@ -128,10 +297,8 @@ pub fn test_0() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(ThreeWayComparable::three_way)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p2_common_comparison_category_Reading {
@@ -140,9 +307,8 @@ pub struct p2_common_comparison_category_Reading {
     #[offset(8)]
     pub value: f64,
 }
-impl ThreeWayComparable for p2_common_comparison_category_Reading {
-    type Category = libcc2rs::PartialOrdering;
-    fn three_way(
+impl p2_common_comparison_category_Reading {
+    pub fn operator_cmp(
         this: Ptr<Self>,
         _a0: Ptr<p2_common_comparison_category_Reading>,
     ) -> libcc2rs::PartialOrdering {
@@ -173,11 +339,129 @@ impl ThreeWayComparable for p2_common_comparison_category_Reading {
             ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
         );
     }
+    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p2_common_comparison_category_Reading>) -> bool {
+        return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
+            && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
+    }
+}
+impl Cpp17EqualityComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            ({
+                p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone())
+            })
+        }
+    );
+}
+impl NotEqualComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            !({
+                p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone())
+            })
+        }
+    );
 }
 impl LessThanComparable for p2_common_comparison_category_Reading {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    p2_common_comparison_category_Reading::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterThanComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    p2_common_comparison_category_Reading::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl LessEqualComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    p2_common_comparison_category_Reading::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterEqualComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p2_common_comparison_category_Reading,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    p2_common_comparison_category_Reading::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl ThreeWayComparable for p2_common_comparison_category_Reading {
+    comparison!(
+        ThreeWayComparable,
+        three_way,
+        Category = libcc2rs::PartialOrdering,
+        |__lhs, __rhs| {
+            ({
+                p2_common_comparison_category_Reading::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            })
+        }
+    );
 }
 pub fn test_1() {
     let low: Value<p2_common_comparison_category_Reading> =
@@ -191,20 +475,30 @@ pub fn test_1() {
             value: 2.5_f64,
         }));
     let order: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        ({ ThreeWayComparable::three_way(low.as_pointer(), high.as_pointer()) }),
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
+        }),
     ));
     assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
     assert!(libcc2rs::is_lt(
-        ({ ThreeWayComparable::three_way(low.as_pointer(), high.as_pointer(),) })
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
+        })
     ));
     assert!(libcc2rs::is_gt(
-        ({ ThreeWayComparable::three_way(high.as_pointer(), low.as_pointer(),) })
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
+        })
     ));
     assert!(libcc2rs::is_lteq(
-        ({ ThreeWayComparable::three_way(low.as_pointer(), low.as_pointer(),) })
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), low.as_pointer())
+        })
     ));
     assert!(libcc2rs::is_gteq(
-        ({ ThreeWayComparable::three_way(high.as_pointer(), low.as_pointer(),) })
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
+        })
     ));
 }
 #[derive(
@@ -218,10 +512,8 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct weak_ordering_from_user_operator_Fraction {
@@ -242,12 +534,80 @@ impl weak_ordering_from_user_operator_Fraction {
     }
 }
 impl LessThanComparable for weak_ordering_from_user_operator_Fraction {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(weak_ordering_from_user_operator_Fraction::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        weak_ordering_from_user_operator_Fraction,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    weak_ordering_from_user_operator_Fraction::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterThanComparable for weak_ordering_from_user_operator_Fraction {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        weak_ordering_from_user_operator_Fraction,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    weak_ordering_from_user_operator_Fraction::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl LessEqualComparable for weak_ordering_from_user_operator_Fraction {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        weak_ordering_from_user_operator_Fraction,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    weak_ordering_from_user_operator_Fraction::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterEqualComparable for weak_ordering_from_user_operator_Fraction {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        weak_ordering_from_user_operator_Fraction,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    weak_ordering_from_user_operator_Fraction::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 pub fn test_2() {
     let half: Value<weak_ordering_from_user_operator_Fraction> =
@@ -314,7 +674,14 @@ pub fn test_2() {
         })
     ));
     assert!(
-        (if LessThanComparable::less(third.as_pointer().clone(), half.as_pointer().clone()) {
+        (if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
+            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                third.as_pointer().clone()
+            ),
+            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                half.as_pointer().clone()
+            ),
+        ) {
             half.as_pointer()
         } else {
             third.as_pointer()
@@ -323,7 +690,14 @@ pub fn test_2() {
             == 2)
     );
     assert!(
-        (if LessThanComparable::less(half.as_pointer().clone(), third.as_pointer().clone()) {
+        (if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
+            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                half.as_pointer().clone()
+            ),
+            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                third.as_pointer().clone()
+            ),
+        ) {
             half.as_pointer()
         } else {
             third.as_pointer()
@@ -343,10 +717,8 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct partial_ordering_from_user_operator_Interval {
@@ -375,12 +747,80 @@ impl partial_ordering_from_user_operator_Interval {
     }
 }
 impl LessThanComparable for partial_ordering_from_user_operator_Interval {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        partial_ordering_from_user_operator_Interval,
+        |__lhs, __rhs| {
+            libcc2rs::is_lt(
+                ({
+                    partial_ordering_from_user_operator_Interval::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterThanComparable for partial_ordering_from_user_operator_Interval {
+    comparison!(
+        GreaterThanComparable,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        partial_ordering_from_user_operator_Interval,
+        |__lhs, __rhs| {
+            libcc2rs::is_gt(
+                ({
+                    partial_ordering_from_user_operator_Interval::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl LessEqualComparable for partial_ordering_from_user_operator_Interval {
+    comparison!(
+        LessEqualComparable,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        partial_ordering_from_user_operator_Interval,
+        |__lhs, __rhs| {
+            libcc2rs::is_lteq(
+                ({
+                    partial_ordering_from_user_operator_Interval::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
+}
+impl GreaterEqualComparable for partial_ordering_from_user_operator_Interval {
+    comparison!(
+        GreaterEqualComparable,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        partial_ordering_from_user_operator_Interval,
+        |__lhs, __rhs| {
+            libcc2rs::is_gteq(
+                ({
+                    partial_ordering_from_user_operator_Interval::operator_cmp(
+                        (__lhs).clone(),
+                        (__rhs).clone(),
+                    )
+                }),
+            )
+        }
+    );
 }
 pub fn test_3() {
     let early: Value<partial_ordering_from_user_operator_Interval> =
@@ -489,18 +929,5 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_3() });
     return 0;
-}
-impl WeaklyEqualityComparableWith for p1_memberwise_in_declaration_order_Date {
-    fn equal(this: Ptr<Self>, _a0: Ptr<p1_memberwise_in_declaration_order_Date>) -> bool {
-        return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
-            && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
-                && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
-    }
-}
-impl WeaklyEqualityComparableWith for p2_common_comparison_category_Reading {
-    fn equal(this: Ptr<Self>, _a0: Ptr<p2_common_comparison_category_Reading>) -> bool {
-        return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
-            && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}
