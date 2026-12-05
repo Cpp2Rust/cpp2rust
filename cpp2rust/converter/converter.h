@@ -129,6 +129,10 @@ public:
 
   bool VisitRecoveryExpr(clang::RecoveryExpr *expr);
   bool VisitExprWithCleanups(clang::ExprWithCleanups *expr);
+
+  bool VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr);
+
+  bool VisitCastExpr(clang::CastExpr *expr);
   bool VisitMaterializeTemporaryExpr(clang::MaterializeTemporaryExpr *expr);
 
   virtual void EmitFilePreamble();
@@ -772,7 +776,6 @@ public:
 
   virtual void ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr);
 
-  // The construction of an element of the array that expr constructs.
   clang::CXXConstructExpr *GetElementConstruct(clang::CXXConstructExpr *expr);
 
   virtual bool
@@ -1305,9 +1308,6 @@ protected:
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
 
-  // The storage, which receiver gives, offered to the producer expr. A local
-  // object also gets, in object_tail, the arguments of the object! macro after
-  // its name, if the constructor call is all that its construction emits.
   struct InPlaceConstruct {
     const clang::Expr *expr = nullptr;
     std::string receiver;
@@ -1330,25 +1330,19 @@ protected:
                                         const clang::Expr *init,
                                         std::string *declarations);
 
-  // Converts init, which builds in storage, to a statement that builds its
-  // object in the storage that receiver gives.
   void ConstructInPlace(clang::Expr *init, std::string receiver);
 
-  // Converts expr, whose object is built in the storage that receiver gives,
-  // to the code that builds it there.
   void ConvertIntoStorage(clang::Expr *expr, std::string receiver,
                           std::optional<std::string> *object_tail = nullptr);
 
-  // Converts producer, unless a parent offers storage to it, in a block that
-  // builds its object in a local storage and results in the object, unless it
-  // is discarded. Returns whether it converted producer.
+  bool ForwardsStorage(const clang::Expr *expr, const clang::Expr *operand);
+
+  void ConvertConditionalIntoStorage(clang::ConditionalOperator *expr);
+
   bool ConvertInBlockStorage(clang::Expr *producer);
 
-  // Whether decl is constructed in its storage by its initializer.
   bool ConstructsVarInPlace(clang::VarDecl *decl);
 
-  // Declares decl, which its initializer builds in place, with the object!
-  // macro, which also destroys it at the end of its scope.
   void EmitLocalObject(clang::VarDecl *decl);
   bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {

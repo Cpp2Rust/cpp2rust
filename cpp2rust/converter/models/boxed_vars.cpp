@@ -160,8 +160,6 @@ public:
 
   bool TraverseDecltypeType(clang::DecltypeType *, bool) { return true; }
 
-  // A variable whose initializer builds it in its storage gives a pointer to
-  // the storage to the initializer.
   bool VisitVarDecl(clang::VarDecl *decl) {
     if (decl->isLocalVarDecl() && decl->hasInit() &&
         BuildsInStorage(decl->getInit())) {

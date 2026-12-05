@@ -2037,6 +2037,10 @@ bool Converter::Convert(clang::Expr *expr,
 }
 
 bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
+  if (ForwardsStorage(expr, expr->getSubExpr())) {
+    Convert(expr->getSubExpr());
+    return false;
+  }
   ConvertFullExpression([&] { Convert(expr->getSubExpr()); });
   return false;
 }
@@ -3229,6 +3233,22 @@ bool Converter::IsCastRedundantInRust(clang::Expr *expr,
   return GetUnsafeTypeAsString(expr->getType()) == target;
 }
 
+bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
+  ForwardsStorage(expr, expr->getSubExpr());
+  return true;
+}
+
+bool Converter::VisitCastExpr(clang::CastExpr *expr) {
+  bool forwards = expr->getCastKind() == clang::CK_ConstructorConversion ||
+                  (clang::isa<clang::ImplicitCastExpr>(expr) &&
+                   expr->getCastKind() == clang::CK_NoOp && expr->isPRValue());
+  if (forwards && ForwardsStorage(expr, expr->getSubExpr())) {
+    Convert(expr->getSubExpr());
+    return false;
+  }
+  return true;
+}
+
 bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto *sub_expr = expr->getSubExpr();
   auto type = expr->getType();
@@ -4075,6 +4095,10 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
 }
 
 bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
+  if (in_place_.expr == expr) {
+    ConvertConditionalIntoStorage(expr);
+    return false;
+  }
   if (ConvertLValueConditional(expr)) {
     return false;
   }
@@ -4213,6 +4237,10 @@ void Converter::ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) {
 }
 
 bool Converter::VisitParenExpr(clang::ParenExpr *expr) {
+  if (ForwardsStorage(expr, expr->getSubExpr())) {
+    Convert(expr->getSubExpr());
+    return false;
+  }
   if (auto *bin = clang::dyn_cast<clang::BinaryOperator>(expr->getSubExpr());
       bin && (bin->isCommaOp() || (bin->isAssignmentOp() && isVoid()))) {
     Convert(expr->getSubExpr());
@@ -4966,43 +4994,48 @@ void Converter::ConstructInPlace(clang::Expr *init, std::string receiver) {
 
 void Converter::ConvertIntoStorage(clang::Expr *expr, std::string receiver,
                                    std::optional<std::string> *object_tail) {
-  if (IsStorageProducer(expr)) {
-    PushExprKind push(*this, ExprKind::Void);
-    ScopedValue in_place(in_place_, {expr, std::move(receiver), object_tail});
-    Convert(expr);
-    return;
+  PushExprKind push(*this, ExprKind::Void);
+  ScopedValue in_place(in_place_, {expr, std::move(receiver), object_tail});
+  Convert(expr);
+}
+
+bool Converter::ForwardsStorage(const clang::Expr *expr,
+                                const clang::Expr *operand) {
+  if (in_place_.expr != expr) {
+    return false;
   }
-  if (auto *wrapped = GetStorageWrappedExpr(expr)) {
-    ConvertIntoStorage(const_cast<clang::Expr *>(wrapped), std::move(receiver),
-                       object_tail);
-    return;
-  }
-  if (auto *conditional = clang::dyn_cast<clang::ConditionalOperator>(expr);
-      conditional && BuildsInStorage(conditional)) {
-    auto branch = [&](clang::Expr *branch_expr) {
-      PushBrace brace(*this);
+  in_place_.expr = operand;
+  return true;
+}
+
+void Converter::ConvertConditionalIntoStorage(
+    clang::ConditionalOperator *expr) {
+  auto receiver = in_place_.receiver;
+  auto branch = [&](clang::Expr *branch_expr) {
+    PushBrace brace(*this);
+    if (BuildsInStorage(branch_expr)) {
       ConvertIntoStorage(branch_expr, receiver);
-      StrCat(token::kSemiColon);
-    };
-    StrCat(keyword::kIf);
-    ConvertIfCondition(conditional->getCond());
-    branch(conditional->getTrueExpr());
-    StrCat(keyword::kElse);
-    branch(conditional->getFalseExpr());
-    return;
-  }
-  std::string value;
-  {
-    Buffer buf(*this);
-    PushExprKind push(*this, ExprKind::RValue);
-    ConvertVarInit(expr->getType(), expr);
-    value = std::move(buf).str();
-  }
-  StrCat(std::format("({}).write({})", receiver, value));
+    } else {
+      std::string value;
+      {
+        Buffer buf(*this);
+        PushExprKind push(*this, ExprKind::RValue);
+        ConvertVarInit(branch_expr->getType(), branch_expr);
+        value = std::move(buf).str();
+      }
+      StrCat(std::format("({}).write({})", receiver, value));
+    }
+    StrCat(token::kSemiColon);
+  };
+  StrCat(keyword::kIf);
+  ConvertIfCondition(expr->getCond());
+  branch(expr->getTrueExpr());
+  StrCat(keyword::kElse);
+  branch(expr->getFalseExpr());
 }
 
 bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
-  assert(IsStorageProducer(producer));
+  assert(BuildsInStorage(producer));
   if (in_place_.expr == producer) {
     return false;
   }
@@ -5471,6 +5504,7 @@ bool Converter::VisitSwitchStmt(clang::SwitchStmt *stmt) {
 // TODO: right now defaults go into the constructor, but they should also be
 // placed in the Default trait impl.
 bool Converter::VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr) {
+  ForwardsStorage(expr, expr->getExpr());
   Convert(expr->getExpr());
   return false;
 }

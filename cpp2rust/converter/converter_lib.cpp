@@ -9,6 +9,7 @@
 #include <clang/AST/ExprConcepts.h>
 #include <clang/AST/Mangle.h>
 #include <clang/AST/ParentMapContext.h>
+#include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/Version.h>
 #include <clang/Lex/Lexer.h>
@@ -1346,48 +1347,56 @@ static bool IsStorageConstruct(const clang::Expr *expr) {
   return ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor);
 }
 
-bool IsStorageProducer(const clang::Expr *expr) {
-  return IsStorageConstruct(expr) || IsReturnSlotCall(expr);
-}
+namespace {
+class StorageTarget : public clang::ConstStmtVisitor<StorageTarget, bool> {
+public:
+  bool VisitStmt(const clang::Stmt *) { return false; }
 
-const clang::Expr *GetStorageWrappedExpr(const clang::Expr *expr) {
-  if (auto *paren = clang::dyn_cast<clang::ParenExpr>(expr)) {
-    return paren->getSubExpr();
+  bool VisitParenExpr(const clang::ParenExpr *expr) {
+    return Visit(expr->getSubExpr());
   }
-  if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr)) {
-    return cleanups->getSubExpr();
+
+  bool VisitExprWithCleanups(const clang::ExprWithCleanups *expr) {
+    return Visit(expr->getSubExpr());
   }
-  if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(expr)) {
-    return bind->getSubExpr();
+
+  bool VisitCXXBindTemporaryExpr(const clang::CXXBindTemporaryExpr *expr) {
+    return Visit(expr->getSubExpr());
   }
-  if (auto *default_init = clang::dyn_cast<clang::CXXDefaultInitExpr>(expr)) {
-    return default_init->getExpr();
+
+  bool VisitCXXDefaultInitExpr(const clang::CXXDefaultInitExpr *expr) {
+    return Visit(expr->getExpr());
   }
-  if (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr);
-      cast && cast->getCastKind() == clang::CK_NoOp && cast->isPRValue()) {
-    return cast->getSubExpr();
+
+  bool VisitImplicitCastExpr(const clang::ImplicitCastExpr *expr) {
+    if (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue()) {
+      return Visit(expr->getSubExpr());
+    }
+    return VisitCastExpr(expr);
   }
-  if (auto *cast = clang::dyn_cast<clang::CastExpr>(expr);
-      cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
-    return cast->getSubExpr();
+
+  bool VisitCastExpr(const clang::CastExpr *expr) {
+    return expr->getCastKind() == clang::CK_ConstructorConversion &&
+           Visit(expr->getSubExpr());
   }
-  return nullptr;
-}
+
+  bool VisitConditionalOperator(const clang::ConditionalOperator *expr) {
+    return expr->isPRValue() && expr->getType()->isRecordType() &&
+           (Visit(expr->getTrueExpr()) || Visit(expr->getFalseExpr()));
+  }
+
+  bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
+    return IsStorageConstruct(expr);
+  }
+
+  bool VisitCallExpr(const clang::CallExpr *expr) {
+    return IsReturnSlotCall(expr);
+  }
+};
+} // namespace
 
 bool BuildsInStorage(const clang::Expr *expr) {
-  if (IsStorageProducer(expr)) {
-    return true;
-  }
-  if (auto *wrapped = GetStorageWrappedExpr(expr)) {
-    return BuildsInStorage(wrapped);
-  }
-  if (auto *conditional = clang::dyn_cast<clang::ConditionalOperator>(expr);
-      conditional && conditional->isPRValue() &&
-      conditional->getType()->isRecordType()) {
-    return BuildsInStorage(conditional->getTrueExpr()) ||
-           BuildsInStorage(conditional->getFalseExpr());
-  }
-  return false;
+  return StorageTarget().Visit(expr);
 }
 
 const clang::Expr *
