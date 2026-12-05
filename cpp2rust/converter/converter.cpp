@@ -5051,8 +5051,7 @@ void Converter::ConvertConditionalIntoStorage(
   branch(expr->getFalseExpr());
 }
 
-void Converter::BuildOrWriteIntoStorage(clang::QualType type,
-                                        clang::Expr *expr,
+void Converter::BuildOrWriteIntoStorage(clang::QualType type, clang::Expr *expr,
                                         std::string_view receiver) {
   if (BuildsInStorage(expr)) {
     ConvertIntoStorage(expr, std::string(receiver));
@@ -5089,12 +5088,11 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
               GetElementReceiver(receiver, std::to_string(index++)));
     }
     if (list->hasArrayFiller()) {
-      ConvertElementsIntoStorage(receiver, index,
-                                 array_type->getSize().getZExtValue(),
-                                 [&](std::string_view element_receiver) {
-                                   element(element_type, list->getArrayFiller(),
-                                           element_receiver);
-                                 });
+      ConvertElementsIntoStorage(
+          receiver, index, array_type->getSize().getZExtValue(),
+          [&](std::string_view element_receiver) {
+            element(element_type, list->getArrayFiller(), element_receiver);
+          });
     }
     return;
   }
