@@ -172,24 +172,74 @@ pub unsafe fn test_4() {
     let mut b: (i32, i32) = (1, 3);
     let mut c: (i32, i32) = (2, 0);
     assert!(
-        !(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &b.0)
-            && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &b.1))
+        !(<i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+            LvalueRefUnsafe::<Const<i32>>::bind(&b.0),
+        ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+            LvalueRefUnsafe::<Const<i32>>::bind(&b.1),
+        ))
     );
     assert!(
-        !(!(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &a.0)
-            && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &a.1)))
+        !(!(<i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+        ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+        )))
     );
-    assert!(LessThanComparableUnsafe::less(&a, &b));
-    assert!(!(LessThanComparableUnsafe::less(&b, &a)));
-    assert!(LessThanComparableUnsafe::less(&b, &c));
-    assert!(!LessThanComparableUnsafe::less(&a, &a));
-    assert!(!(!LessThanComparableUnsafe::less(&b, &c)));
-    assert!(LessThanComparableUnsafe::less(&b, &c));
-    assert!(!(LessThanComparableUnsafe::less(&a, &a)));
-    assert!(!LessThanComparableUnsafe::less(&c, &a));
-    assert!(!(!LessThanComparableUnsafe::less(&a, &b)));
-    let mut ordered: bool =
-        (LessThanComparableUnsafe::less(&a, &b)) && (LessThanComparableUnsafe::less(&b, &c));
+    assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+    ));
+    assert!(
+        !(<(i32, i32) as LessThanComparableUnsafe>::is_less(
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        ))
+    );
+    assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+    ));
+    assert!(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+    ));
+    assert!(
+        !(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+        ))
+    );
+    assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+    ));
+    assert!(
+        !(<(i32, i32) as LessThanComparableUnsafe>::is_less(
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        ))
+    );
+    assert!(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+    ));
+    assert!(
+        !(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        ))
+    );
+    let mut ordered: bool = (<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+    )) && (<(i32, i32) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+    ));
     assert!(ordered);
 }
 pub unsafe fn test_5() {
@@ -236,13 +286,23 @@ pub unsafe fn test_7() {
     let mut to_x: (LvalueRefUnsafe<i32>, i32) = (LvalueRefUnsafe::bind(&mut x), 0);
     let mut to_y: (LvalueRefUnsafe<i32>, i32) = (LvalueRefUnsafe::bind(&mut y), 0);
     assert!(
-        WeaklyEqualityComparableWithUnsafe::equal(&to_x.0, &to_y.0)
-            && WeaklyEqualityComparableWithUnsafe::equal(&to_x.1, &to_y.1)
+        <LvalueRefUnsafe<i32> as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
+            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+        ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
+            LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+        )
     );
     y = 5;
     assert!(
-        !(WeaklyEqualityComparableWithUnsafe::equal(&to_x.0, &to_y.0)
-            && WeaklyEqualityComparableWithUnsafe::equal(&to_x.1, &to_y.1))
+        !(<LvalueRefUnsafe<i32> as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
+            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+        ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
+            LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+        ))
     );
 }
 pub unsafe fn test_8() {

@@ -53,11 +53,19 @@ impl Bag {
     }
 }
 impl LessThanComparable for Bag {
-    fn less(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-        return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
-    }
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        Bag,
+        |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) }
+    );
 }
-pub fn make_4(__return: Ptr<Bag>, mut n: i32) {
+pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+    return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
+}
+pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
     Bag::constructor_1(__return.clone(), n);
     return;
 }
@@ -72,38 +80,49 @@ fn main_0() -> i32 {
     let x4: Value<i32> = Rc::new(RefCell::new(20));
     let mut p1: Ptr<i32> = (x1.as_pointer());
     let mut p2: Ptr<i32> = (x2.as_pointer());
-    let mut r1: i32 =
-        (if LessThanComparable::less(x1.as_pointer().clone(), x2.as_pointer().clone()) {
-            x2.as_pointer()
-        } else {
-            x1.as_pointer()
-        }
-        .read());
-    let mut r2: i32 =
-        (if LessThanComparable::less(x4.as_pointer().clone(), x3.as_pointer().clone()) {
-            x4.as_pointer()
-        } else {
-            x3.as_pointer()
-        }
-        .read());
-    let mut r3: i32 =
-        (if LessThanComparable::less((p1).clone().clone(), x2.as_pointer().clone()) {
-            x2.as_pointer()
-        } else {
-            (p1).clone()
-        }
-        .read());
-    let mut r4: i32 =
-        (if LessThanComparable::less(x3.as_pointer().clone(), (p2).clone().clone()) {
-            x3.as_pointer()
-        } else {
-            (p2).clone()
-        }
-        .read());
+    let mut r1: i32 = (if <i32 as LessThanComparable>::is_less(
+        LvalueRef::<Const<i32>>::bind(x1.as_pointer().clone()),
+        LvalueRef::<Const<i32>>::bind(x2.as_pointer().clone()),
+    ) {
+        x2.as_pointer()
+    } else {
+        x1.as_pointer()
+    }
+    .read());
+    let mut r2: i32 = (if <i32 as LessThanComparable>::is_less(
+        LvalueRef::<Const<i32>>::bind(x4.as_pointer().clone()),
+        LvalueRef::<Const<i32>>::bind(x3.as_pointer().clone()),
+    ) {
+        x4.as_pointer()
+    } else {
+        x3.as_pointer()
+    }
+    .read());
+    let mut r3: i32 = (if <i32 as LessThanComparable>::is_less(
+        LvalueRef::<Const<i32>>::bind((p1).clone().clone()),
+        LvalueRef::<Const<i32>>::bind(x2.as_pointer().clone()),
+    ) {
+        x2.as_pointer()
+    } else {
+        (p1).clone()
+    }
+    .read());
+    let mut r4: i32 = (if <i32 as LessThanComparable>::is_less(
+        LvalueRef::<Const<i32>>::bind(x3.as_pointer().clone()),
+        LvalueRef::<Const<i32>>::bind((p2).clone().clone()),
+    ) {
+        x3.as_pointer()
+    } else {
+        (p2).clone()
+    }
+    .read());
     let mut r5: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(30));
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(40));
-        (if LessThanComparable::less(__tmp_0.as_pointer().clone(), __tmp_1.as_pointer().clone()) {
+        (if <i32 as LessThanComparable>::is_less(
+            LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
+            LvalueRef::<Const<i32>>::bind(__tmp_1.as_pointer().clone()),
+        ) {
             __tmp_1.as_pointer()
         } else {
             __tmp_0.as_pointer()
@@ -116,10 +135,19 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
         let mut __best = __it.borrow().clone();
-        if <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+        if <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+        ) {
             __it.borrow_mut().iter_inc();
-            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                if LessThanComparable::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+            ) {
+                if <i32 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<i32>>::bind(__best.iter_deref()),
+                    LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),
+                ) {
                     __best = __it.borrow().clone();
                 }
                 __it.borrow_mut().iter_inc();
@@ -131,7 +159,10 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
             (__tmp_2, __tmp_3) => {
-                if LessThanComparable::less((__tmp_2).clone().clone(), (__tmp_3).clone().clone()) {
+                if <i32 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<i32>>::bind((__tmp_2).clone().clone()),
+                    LvalueRef::<Const<i32>>::bind((__tmp_3).clone().clone()),
+                ) {
                     (__tmp_3).clone()
                 } else {
                     (__tmp_2).clone()
@@ -145,7 +176,10 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
             (__tmp_4, __tmp_5) => {
-                if LessThanComparable::less((__tmp_5).clone().clone(), (__tmp_4).clone().clone()) {
+                if <i32 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<i32>>::bind((__tmp_5).clone().clone()),
+                    LvalueRef::<Const<i32>>::bind((__tmp_4).clone().clone()),
+                ) {
                     (__tmp_5).clone()
                 } else {
                     (__tmp_4).clone()
@@ -163,18 +197,18 @@ fn main_0() -> i32 {
             let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
-                    ({ make_4(Ptr::clone(&__tmp_7.as_pointer()), 1) });
+                    ({ make_5(Ptr::clone(&__tmp_7.as_pointer()), 1) });
                     __tmp_7.as_pointer()
                 },
                 {
-                    ({ make_4(Ptr::clone(&__tmp_9.as_pointer()), 2) });
+                    ({ make_5(Ptr::clone(&__tmp_9.as_pointer()), 2) });
                     __tmp_9.as_pointer()
                 },
             ) {
                 (__tmp_6, __tmp_8) => {
-                    if LessThanComparable::less(
-                        (__tmp_6).clone().clone(),
-                        (__tmp_8).clone().clone(),
+                    if <Bag as LessThanComparable>::is_less(
+                        LvalueRef::<Const<Bag>>::bind((__tmp_6).clone().clone()),
+                        LvalueRef::<Const<Bag>>::bind((__tmp_8).clone().clone()),
                     ) {
                         (__tmp_8).clone()
                     } else {
@@ -189,18 +223,18 @@ fn main_0() -> i32 {
             let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
-                    ({ make_4(Ptr::clone(&__tmp_11.as_pointer()), 1) });
+                    ({ make_5(Ptr::clone(&__tmp_11.as_pointer()), 1) });
                     __tmp_11.as_pointer()
                 },
                 {
-                    ({ make_4(Ptr::clone(&__tmp_13.as_pointer()), 2) });
+                    ({ make_5(Ptr::clone(&__tmp_13.as_pointer()), 2) });
                     __tmp_13.as_pointer()
                 },
             ) {
                 (__tmp_10, __tmp_12) => {
-                    if LessThanComparable::less(
-                        (__tmp_12).clone().clone(),
-                        (__tmp_10).clone().clone(),
+                    if <Bag as LessThanComparable>::is_less(
+                        LvalueRef::<Const<Bag>>::bind((__tmp_12).clone().clone()),
+                        LvalueRef::<Const<Bag>>::bind((__tmp_10).clone().clone()),
                     ) {
                         (__tmp_12).clone()
                     } else {
@@ -222,9 +256,9 @@ fn main_0() -> i32 {
                     let __tmp_15: Value<u64> = Rc::new(RefCell::new((largest as u64)));
                     (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
                         (__tmp_14,) => {
-                            if LessThanComparable::less(
-                                __tmp_15.as_pointer().clone(),
-                                (__tmp_14).clone().clone(),
+                            if <u64 as LessThanComparable>::is_less(
+                                LvalueRef::<Const<u64>>::bind(__tmp_15.as_pointer().clone()),
+                                LvalueRef::<Const<u64>>::bind((__tmp_14).clone().clone()),
                             ) {
                                 (__tmp_14).clone()
                             } else {

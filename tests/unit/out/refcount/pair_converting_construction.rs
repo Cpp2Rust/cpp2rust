@@ -56,6 +56,74 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
+impl Cpp17EqualityComparable for Meters {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+}
+impl WeaklyEqualityComparableWith for Meters {
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } != { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+}
+impl LessThanComparable for Meters {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+}
+impl PartiallyOrderedWith for Meters {
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
+        }
+    );
+}
 #[derive(
     Copy,
     Clone,

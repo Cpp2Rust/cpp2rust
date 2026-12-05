@@ -6,10 +6,11 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-impl LessThanComparableUnsafe for S {
-    unsafe fn less(x: *const S, y: *const S) -> bool {
-        return (((*x).data_) < ((*y).data_));
-    }
+pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
+    return (((*x).data_) == ((*y).data_));
+}
+pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
+    return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
 #[derive(
@@ -27,6 +28,36 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
+impl Cpp17EqualityComparableUnsafe for S {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _x: *const S = __lhs;
+                operator_eq_0(_x, __rhs)
+            })
+        }
+    );
+}
+impl LessThanComparableUnsafe for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _x: *const S = __lhs;
+                operator_lt_1(_x, __rhs)
+            })
+        }
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -40,26 +71,21 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const S = &a;
-            WeaklyEqualityComparableWithUnsafe::equal(_x, &c)
+            operator_eq_0(_x, &c)
         })
     );
     assert!(
         (unsafe {
             let _x: *const S = &a;
-            LessThanComparableUnsafe::less(_x, &b)
+            operator_lt_1(_x, &b)
         })
     );
     assert!(
         !(unsafe {
             let _x: *const S = &b;
-            LessThanComparableUnsafe::less(_x, &a)
+            operator_lt_1(_x, &a)
         })
     );
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(x: *const S, y: *const S) -> bool {
-        return (((*x).data_) == ((*y).data_));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

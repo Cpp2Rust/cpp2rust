@@ -36,7 +36,10 @@ fn main_0() -> i32 {
                 let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
                     (alias).decay().offset(0_usize).decay().offset((3) as isize),
                 ));
-                while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+                while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                ) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
                     ConstructibleFrom::construct(

@@ -45,12 +45,38 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         field!(this, id).write(0);
     }
 }
+impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p16_rebind_member_Alloc_std_pair_const_int__int__,
+        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
+    );
+}
+impl WeaklyEqualityComparableWith for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p16_rebind_member_Alloc_std_pair_const_int__int__,
+        |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
+    );
+}
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }
     }
 }
-pub fn test_0() {
+pub fn operator_eq_0(
+    a: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
+    b: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
+) -> bool {
+    return ({ a.with(|__s| __s.id) } == { b.with(|__s| __s.id) });
+}
+pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let n: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
@@ -89,7 +115,7 @@ pub fn test_0() {
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
-pub fn test_1() {
+pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
         (__tmp_2,) => {
@@ -113,8 +139,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_0() });
     ({ test_1() });
+    ({ test_2() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

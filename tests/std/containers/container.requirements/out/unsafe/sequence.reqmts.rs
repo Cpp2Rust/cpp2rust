@@ -28,6 +28,98 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
+impl Cpp17EqualityComparableUnsafe for p38_insert_range_by_conversion_function_Ratio {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) == (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+}
+impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) != (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+}
+impl LessThanComparableUnsafe for p38_insert_range_by_conversion_function_Ratio {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) < (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+}
+impl PartiallyOrderedWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) > (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) <= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p38_insert_range_by_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) >= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+        }
+    );
+}
 pub unsafe fn test_0() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
@@ -41,16 +133,7 @@ pub unsafe fn test_0() {
             __tmp_0.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i64> = Vec::new();
         let mut __it = ratios.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
-            __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
-                __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                (LvalueRefUnsafe::<
-                    Const<p38_insert_range_by_conversion_function_Ratio>,
-                >::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+        while <*mut p38_insert_range_by_conversion_function_Ratio  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__tmp_1 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         longs.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
     };
@@ -95,16 +178,7 @@ pub unsafe fn test_1() {
             __tmp_2.iter_distance(&UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i32> = Vec::new();
         let mut __it = levels.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
-            __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
-                __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                (LvalueRefUnsafe::<
-                    Const<p38_insert_range_best_conversion_function_Level>,
-                >::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+        while <*mut p38_insert_range_best_conversion_function_Level  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__tmp_3 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         ints.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr().add(__off))
     };

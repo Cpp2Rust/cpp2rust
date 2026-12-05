@@ -156,36 +156,76 @@ pub fn test_4() {
         Rc::new(RefCell::new(0)),
     )));
     assert!(
-        !(WeaklyEqualityComparableWith::equal(
-            (*a.borrow()).0.as_pointer(),
-            (*b.borrow()).0.as_pointer()
-        ) && WeaklyEqualityComparableWith::equal(
-            (*a.borrow()).1.as_pointer(),
-            (*b.borrow()).1.as_pointer()
+        !(<i32 as Cpp17EqualityComparable>::is_equal(
+            LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+            LvalueRef::<Const<i32>>::bind((*b.borrow()).0.as_pointer()),
+        ) && <i32 as Cpp17EqualityComparable>::is_equal(
+            LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+            LvalueRef::<Const<i32>>::bind((*b.borrow()).1.as_pointer()),
         ))
     );
     assert!(
         ({
-            !(!(WeaklyEqualityComparableWith::equal(
-                (*a.borrow()).0.as_pointer(),
-                (*a.borrow()).0.as_pointer(),
-            ) && WeaklyEqualityComparableWith::equal(
-                (*a.borrow()).1.as_pointer(),
-                (*a.borrow()).1.as_pointer(),
+            !(!(<i32 as Cpp17EqualityComparable>::is_equal(
+                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+            ) && <i32 as Cpp17EqualityComparable>::is_equal(
+                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
             )))
         })
     );
-    assert!(LessThanComparable::less(a.as_pointer(), b.as_pointer()));
-    assert!(!(LessThanComparable::less(b.as_pointer(), a.as_pointer())));
-    assert!(LessThanComparable::less(b.as_pointer(), c.as_pointer()));
-    assert!(!LessThanComparable::less(a.as_pointer(), a.as_pointer()));
-    assert!(!(!LessThanComparable::less(b.as_pointer(), c.as_pointer())));
-    assert!(LessThanComparable::less(b.as_pointer(), c.as_pointer()));
-    assert!(!(LessThanComparable::less(a.as_pointer(), a.as_pointer())));
-    assert!(!LessThanComparable::less(c.as_pointer(), a.as_pointer()));
-    assert!(!(!LessThanComparable::less(a.as_pointer(), b.as_pointer())));
-    let mut ordered: bool = (LessThanComparable::less(a.as_pointer(), b.as_pointer()))
-        && (LessThanComparable::less(b.as_pointer(), c.as_pointer()));
+    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+    ));
+    assert!(
+        !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        ))
+    );
+    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+    ));
+    assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+    ));
+    assert!(
+        !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+        ))
+    );
+    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+    ));
+    assert!(
+        !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        ))
+    );
+    assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+    ));
+    assert!(
+        !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        ))
+    );
+    let mut ordered: bool = (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+    )) && (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+    ));
     assert!(ordered);
 }
 pub fn test_5() {
@@ -257,23 +297,23 @@ pub fn test_7() {
     )));
     assert!(
         ({
-            WeaklyEqualityComparableWith::equal(
-                (*to_x.borrow()).0.as_pointer(),
-                (*to_y.borrow()).0.as_pointer(),
-            ) && WeaklyEqualityComparableWith::equal(
-                (*to_x.borrow()).1.as_pointer(),
-                (*to_y.borrow()).1.as_pointer(),
+            <LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
+                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
+                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+            ) && <i32 as Cpp17EqualityComparable>::is_equal(
+                LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
+                LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
             )
         })
     );
     (*y.borrow_mut()) = 5;
     assert!(
-        !(WeaklyEqualityComparableWith::equal(
-            (*to_x.borrow()).0.as_pointer(),
-            (*to_y.borrow()).0.as_pointer()
-        ) && WeaklyEqualityComparableWith::equal(
-            (*to_x.borrow()).1.as_pointer(),
-            (*to_y.borrow()).1.as_pointer()
+        !(<LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
+            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
+            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+        ) && <i32 as Cpp17EqualityComparable>::is_equal(
+            LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
+            LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
         ))
     );
 }

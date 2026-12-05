@@ -203,54 +203,70 @@ where
     &*a0.get::<T1>()
 }
 
-unsafe fn f28<
-    T1: WeaklyEqualityComparableWithUnsafe<T1>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f28<T1: Cpp17EqualityComparableUnsafe<T1>, T2: Cpp17EqualityComparableUnsafe<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    !(WeaklyEqualityComparableWithUnsafe::equal(&a0.0, &a1.0)
-        && WeaklyEqualityComparableWithUnsafe::equal(&a0.1, &a1.1))
+    !(<T1 as Cpp17EqualityComparableUnsafe>::is_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&a0.0),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1.0),
+    ) && <T2 as Cpp17EqualityComparableUnsafe>::is_equal(
+        LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
+        LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
+    ))
 }
 
 unsafe fn f29<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    LessThanComparableUnsafe::less(&a0, &a1)
+    <(T1, T2) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a0),
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a1),
+    )
 }
 
 unsafe fn f30<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    !LessThanComparableUnsafe::less(&a1, &a0)
+    !<(T1, T2) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a1),
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a0),
+    )
 }
 
 unsafe fn f31<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    LessThanComparableUnsafe::less(&a1, &a0)
+    <(T1, T2) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a1),
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a0),
+    )
 }
 
 unsafe fn f32<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    !LessThanComparableUnsafe::less(&a0, &a1)
+    !<(T1, T2) as LessThanComparableUnsafe>::is_less(
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a0),
+        LvalueRefUnsafe::<Const<(T1, T2)>>::bind(&a1),
+    )
 }
 
-unsafe fn f33<
-    T1: WeaklyEqualityComparableWithUnsafe<T1>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f33<T1: Cpp17EqualityComparableUnsafe<T1>, T2: Cpp17EqualityComparableUnsafe<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    WeaklyEqualityComparableWithUnsafe::equal(&a0.0, &a1.0)
-        && WeaklyEqualityComparableWithUnsafe::equal(&a0.1, &a1.1)
+    <T1 as Cpp17EqualityComparableUnsafe>::is_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&a0.0),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1.0),
+    ) && <T2 as Cpp17EqualityComparableUnsafe>::is_equal(
+        LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
+        LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
+    )
 }
 
 unsafe fn f34<

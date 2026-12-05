@@ -646,46 +646,6 @@ bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
   return false;
 }
 
-// The operands of comparison operators are pointers to the values (&Ptr).
-std::string
-ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
-                                    const clang::CXXRecordDecl *decl,
-                                    std::string_view value) {
-  if (param->getType()->isReferenceType()) {
-    return std::format("{}.clone()", value);
-  }
-  if (IsTriviallyCopyable(decl)) {
-    return std::format("{}.read()", value);
-  }
-  auto record = GetRecordName(decl);
-  return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
-                     "LvalueRef::bind({}.clone())); {} }}",
-                     CreatePlacementStorage(record), record,
-                     GetPlacementReceiver(), value, TakePlacementValue());
-}
-
-std::string ConverterRefCount::GetComparisonResultReceiver(
-    const clang::CXXMethodDecl *, bool returns_ref, std::string_view result) {
-  if (returns_ref) {
-    return std::format("{}.clone()", result);
-  }
-  PushConversionKind push(*this, ConversionKind::FullRefCount);
-  return std::format("{}.as_pointer()", BoxValue(std::string(result)));
-}
-
-std::string
-ConverterRefCount::GetComparisonReceiver(const clang::CXXMethodDecl *,
-                                         std::string_view lhs) {
-  return std::format("{}.clone()", lhs);
-}
-
-std::string ConverterRefCount::GetComparisonTraitSignature(
-    const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
-    std::string_view rhs_type) const {
-  return std::format("fn {}({}: Ptr<Self>, {}: Ptr<{}>) -> bool", trait.method,
-                     lhs, rhs, rhs_type);
-}
-
 // Whether decl is copied by copying its bytes or the pointers it holds.
 static bool IsClonedShallowly(const clang::RecordDecl *decl) {
   return decl->isUnion() || (HasDefaultedCopyConstructor(decl) &&
@@ -3623,6 +3583,10 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
 }
 
 const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
+
+const char *ConverterRefCount::GetComparisonMacro() const {
+  return "comparison!";
+}
 
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {
   return std::format("{}.clone()", name);

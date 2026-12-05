@@ -50,6 +50,80 @@ impl Meters {
         return (*this).value;
     }
 }
+impl Cpp17EqualityComparableUnsafe for Meters {
+    comparison_unsafe!(
+        Cpp17EqualityComparableUnsafe,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                == (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl WeaklyEqualityComparableWithUnsafe for Meters {
+    comparison_unsafe!(
+        WeaklyEqualityComparableWithUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                != (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl LessThanComparableUnsafe for Meters {
+    comparison_unsafe!(
+        LessThanComparableUnsafe,
+        less,
+        is_less,
+        Result = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                < (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
+impl PartiallyOrderedWithUnsafe for Meters {
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                > (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+    comparison_unsafe!(
+        PartiallyOrderedWithUnsafe,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        Meters,
+        |__lhs, __rhs| {
+            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+                >= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+        }
+    );
+}
 #[repr(C)]
 #[derive(
     Copy,

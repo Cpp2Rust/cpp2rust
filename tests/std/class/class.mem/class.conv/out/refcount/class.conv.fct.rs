@@ -68,6 +68,86 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
+impl Cpp17EqualityComparable for p2_implicit_conversion_function_Ratio {
+    comparison!(
+        Cpp17EqualityComparable,
+        equal,
+        is_equal,
+        EqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+}
+impl WeaklyEqualityComparableWith for p2_implicit_conversion_function_Ratio {
+    comparison!(
+        WeaklyEqualityComparableWith,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+}
+impl LessThanComparable for p2_implicit_conversion_function_Ratio {
+    comparison!(
+        LessThanComparable,
+        less,
+        is_less,
+        Result = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+}
+impl PartiallyOrderedWith for p2_implicit_conversion_function_Ratio {
+    comparison!(
+        PartiallyOrderedWith,
+        greater,
+        is_greater,
+        GreaterResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        less_equal,
+        is_less_equal,
+        LessEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+    comparison!(
+        PartiallyOrderedWith,
+        greater_equal,
+        is_greater_equal,
+        GreaterEqualResult = bool,
+        p2_implicit_conversion_function_Ratio,
+        |__lhs, __rhs| {
+            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+            })
+        }
+    );
+}
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {

@@ -59,11 +59,17 @@ fn f8<T1: CppInputIterator<T2>, T2>(a0: T1) -> Ptr<T2> {
 }
 
 fn f9<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    WeaklyEqualityComparableWith::equal(a0, a1)
+    Cpp17EqualityComparable::is_equal(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f10<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    WeaklyEqualityComparableWith::not_equal(a0, a1)
+    WeaklyEqualityComparableWith::is_not_equal(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f11<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -106,19 +112,31 @@ fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> Ptr<T2> {
 }
 
 fn f20<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::less(a0, a1)
+    LessThanComparable::is_less(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f21<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::greater(a0, a1)
+    PartiallyOrderedWith::is_greater(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f22<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::less_equal(a0, a1)
+    PartiallyOrderedWith::is_less_equal(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f23<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::greater_equal(a0, a1)
+    PartiallyOrderedWith::is_greater_equal(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T1>>::bind(a1),
+    )
 }
 
 fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {
@@ -135,13 +153,12 @@ fn f26<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-fn f27<
-    T1: CppInputIterator<T3> + WeaklyEqualityComparableWith<T2>,
-    T2: CppInputIterator<T3> + WeaklyEqualityComparableWith<T1>,
-    T3,
->(
+fn f27<T1: CppInputIterator<T3> + Cpp17EqualityComparable<T2>, T2: CppInputIterator<T3>, T3>(
     a0: Ptr<T1>,
     a1: Ptr<T2>,
 ) -> bool {
-    WeaklyEqualityComparableWith::equal(a0, a1)
+    Cpp17EqualityComparable::is_equal(
+        LvalueRef::<Const<T1>>::bind(a0),
+        LvalueRef::<Const<T2>>::bind(a1),
+    )
 }
