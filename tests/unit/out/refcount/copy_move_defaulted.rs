@@ -714,14 +714,15 @@ fn main_0() -> i32 {
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
     let vec_: Value<Vec<Explicit>> = Rc::new(RefCell::new(Vec::new()));
     CopyConstructible::push_copied(&vec_.as_pointer(), b.as_pointer());
-    match (Rc::new(RefCell::new({
-        let __v: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Explicit::constructor_1(__v.as_pointer(), 9);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }))
-    .as_pointer(),)
     {
-        (__tmp_1,) => MoveConstructible::push_moved(&vec_.as_pointer(), (__tmp_1).clone()),
+        let __tmp_2: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        match ({
+            Explicit::constructor_1(__tmp_2.as_pointer(), 9);
+            __tmp_2.as_pointer()
+        },)
+        {
+            (__tmp_1,) => MoveConstructible::push_moved(&vec_.as_pointer(), (__tmp_1).clone()),
+        }
     };
     assert!(({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 9));
     object!(m, DefaultCopyUserMove::constructor_1(7));
@@ -796,7 +797,7 @@ fn main_0() -> i32 {
     let bufs: Value<Vec<Buffer>> = Rc::new(RefCell::new(Vec::new()));
     MoveConstructible::push_moved(&bufs.as_pointer(), r.as_pointer());
     {
-        let mut __tmp_2 = {
+        let mut __tmp_3 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 <Buffer as MoveConstructible>::move_constructor(
@@ -806,7 +807,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bufs.borrow_mut()).push(__tmp_2);
+        (*bufs.borrow_mut()).push(__tmp_3);
     };
     assert!(
         ({
@@ -817,10 +818,10 @@ fn main_0() -> i32 {
     );
     object!(o1, Owner::constructor_1());
     ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(5));
+        let __tmp_4: Value<i32> = Rc::new(RefCell::new(5));
         MoveConstructible::push_moved(
             &field_ref!(o1.as_pointer(), data).as_pointer(),
-            __tmp_3.as_pointer(),
+            __tmp_4.as_pointer(),
         )
     });
     (*o1.borrow_mut()).n = 5;
@@ -986,10 +987,10 @@ fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         (*a1.borrow_mut()).v = 3;
         ({
-            let __tmp_4: Value<i32> = Rc::new(RefCell::new(4));
+            let __tmp_5: Value<i32> = Rc::new(RefCell::new(4));
             MoveConstructible::push_moved(
                 &field_ref!(a1.as_pointer(), w).as_pointer(),
-                __tmp_4.as_pointer(),
+                __tmp_5.as_pointer(),
             )
         });
         assign!(a2 = a1);

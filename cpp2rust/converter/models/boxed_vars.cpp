@@ -160,11 +160,9 @@ public:
 
   bool TraverseDecltypeType(clang::DecltypeType *, bool) { return true; }
 
-  // A variable that a translated constructor constructs is passed to the
-  // constructor as `this`, which constructs it in place.
   bool VisitVarDecl(clang::VarDecl *decl) {
     if (decl->isLocalVarDecl() && decl->hasInit() &&
-        GetPlacementInitializer(decl->getInit())) {
+        BuildsInStorage(decl->getInit())) {
       AddressTaken(decl);
     }
     return true;

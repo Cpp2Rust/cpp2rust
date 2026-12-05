@@ -56,6 +56,27 @@ void test() {
 }
 } // namespace p2_explicit_conversion_function
 
+// N4950 [class.conv.fct]/2: a conversion function to a class type specifies a
+// conversion from X to that class type.
+namespace p2_conversion_function_to_class {
+struct Celsius {
+  int degrees;
+  Celsius(int d) : degrees(d) {}
+  Celsius(const Celsius &other) : degrees(other.degrees + 100) {}
+};
+
+struct Kelvin {
+  int degrees;
+  operator Celsius() const { return Celsius(degrees - 273); }
+};
+
+void test() {
+  Kelvin kelvin{300};
+  Celsius celsius = kelvin;
+  assert(celsius.degrees == 27);
+}
+} // namespace p2_conversion_function_to_class
+
 // N4950 [class.conv.fct]/1, [dcl.init.ref]/5.1.2: a conversion function to an
 // lvalue reference returns a reference that a reference binds to directly.
 namespace p1_conversion_function_to_reference {
@@ -76,6 +97,7 @@ int main() {
   p2_non_const_conversion_function::test();
   p2_implicit_conversion_function::test();
   p2_explicit_conversion_function::test();
+  p2_conversion_function_to_class::test();
   p1_conversion_function_to_reference::test();
   return 0;
 }
