@@ -142,7 +142,7 @@ fn main_0() -> i32 {
     assert!((c.inner.b == 6));
     assert!(((c.color as u32) == ((Color_GREEN as i32) as u32)));
     assert!((c.count == 42));
-    let mut c2: Container = { <Container>::zero_init() };
+    let mut c2: Container = <Container>::default();
     c2.color = Color_BLUE;
     assert!(((c2.color as u32) == 2_u32));
     return 0;

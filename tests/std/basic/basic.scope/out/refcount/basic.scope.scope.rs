@@ -74,10 +74,9 @@ pub fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == 8));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == 8));
-    let object: Value<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum> =
-        Rc::new(RefCell::new({
-            <p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::zero_init()
-        }));
+    let object: Value<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum> = Rc::new(
+        RefCell::new(<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::default()),
+    );
     assert!(
         (({
             p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum::scale(object.as_pointer(), 2)
@@ -141,7 +140,7 @@ impl anon_8 {
     }
 }
 thread_local!(
-    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new({ <anon_8>::zero_init() }));
+    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
 #[derive(
     VaArg,
@@ -197,10 +196,9 @@ pub fn test_10() {
     assert!(((anon_8::namespace_count(anon_8.with(|v| v.as_pointer())).read()) == 4));
     anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).write(0.25_f64);
     assert!(((anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).read()) == 0.25_f64));
-    let object: Value<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion> =
-        Rc::new(RefCell::new({
-            <p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::zero_init()
-        }));
+    let object: Value<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion> = Rc::new(
+        RefCell::new(<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::default()),
+    );
     (*object.borrow_mut()).tag = 1;
     anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).write(6);
     assert!(((anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).read()) == 6));
@@ -214,7 +212,7 @@ pub fn test_10() {
     anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).write(0.5_f64);
     assert!(((anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).read()) == 0.5_f64));
     assert!(({ (*object.borrow()).tag } == 1));
-    let anon_11: Value<anon_11> = Rc::new(RefCell::new({ <anon_11>::zero_init() }));
+    let anon_11: Value<anon_11> = Rc::new(RefCell::new(<anon_11>::default()));
     anon_11::block_count(anon_11.as_pointer()).write(9);
     assert!(((anon_11::block_count(anon_11.as_pointer()).read()) == 9));
     anon_11::block_ratio(anon_11.as_pointer()).write(0.75_f64);
@@ -399,10 +397,9 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     }
 }
 pub fn test_18() {
-    let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> =
-        Rc::new(RefCell::new({
-            <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init()
-        }));
+    let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> = Rc::new(
+        RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default()),
+    );
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_1(
@@ -415,9 +412,9 @@ pub fn test_18() {
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
-                Rc::new(RefCell::new({
-                    <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init()
-                }))
+                Rc::new(RefCell::new(
+                    <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(),
+                ))
                 .as_pointer(),
             )
         }) == 4)
@@ -533,11 +530,7 @@ impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOve
     }
 }
 pub fn test_22() {
-    let object: Value<
-        p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
-    > = Rc::new(RefCell::new({
-        <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init()
-    }));
+    let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
     assert!(
         (({
             p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( object .as_pointer() , 10 , )
@@ -547,7 +540,7 @@ pub fn test_22() {
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( Rc::new(RefCell::new( { <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init() } )).as_pointer() , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )).as_pointer() , 10 , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));

@@ -257,8 +257,8 @@ fn main_0() -> i32 {
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
     ({ Pair::method({ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
-    let mut x: X1 = { <X1>::zero_init() };
-    let mut y: X1 = { <X1>::zero_init() };
+    let mut x: X1 = <X1>::default();
+    let mut y: X1 = <X1>::default();
     let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });
     (*x1.borrow_mut()) = __rhs;
     let __rhs = (({ zero_0() }) + 5);

@@ -70,7 +70,7 @@ pub unsafe fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == (8)));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == (8)));
     let mut object: p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum =
-        unsafe { <p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::zero_init() };
+        <p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::default();
     assert!(
         ((unsafe {
             p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum::scale(&raw const object, 2)
@@ -120,7 +120,7 @@ pub union anon_8 {
     pub namespace_ratio: f64,
 }
 pub static mut anon_8: std::cell::LazyCell<anon_8> =
-    std::cell::LazyCell::new(|| unsafe { unsafe { <anon_8>::zero_init() } });
+    std::cell::LazyCell::new(|| unsafe { <anon_8>::default() });
 #[repr(C)]
 #[derive(
     Copy,
@@ -164,7 +164,7 @@ pub unsafe fn test_10() {
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut anon_8)).namespace_ratio) == (0.25_f64))
     );
     let mut object: p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion =
-        unsafe { <p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::zero_init() };
+        <p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::default();
     object.tag = 1;
     object.anon_9.member_count = 6;
     assert!(((object.anon_9.member_count) == (6)));
@@ -178,7 +178,7 @@ pub unsafe fn test_10() {
     object.anon_9.member_ratio = 0.5_f64;
     assert!(((object.anon_9.member_ratio) == (0.5_f64)));
     assert!(((object.tag) == (1)));
-    let mut anon_11: anon_11 = unsafe { <anon_11>::zero_init() };
+    let mut anon_11: anon_11 = <anon_11>::default();
     anon_11.block_count = 9;
     assert!(((anon_11.block_count) == (9)));
     anon_11.block_ratio = 0.75_f64;
@@ -336,7 +336,7 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
 }
 pub unsafe fn test_18() {
     let mut object: p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads =
-        unsafe { <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init() };
+        <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default();
     assert!(
         ((unsafe {
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_1(&raw mut object)
@@ -346,9 +346,9 @@ pub unsafe fn test_18() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)) == (0)));
     assert!(
         ((unsafe {
-            p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(&mut unsafe {
-                <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init()
-            })
+            p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
+                &mut <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(),
+            )
         }) == (4))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_16)) == (1)));
@@ -448,7 +448,7 @@ impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOve
     }
 }
 pub unsafe fn test_22() {
-    let mut object : p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads = unsafe { <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init() } ;
+    let mut object : p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads = <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ;
     assert!(
         ((unsafe {
             p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( &raw mut object , 10 , )
@@ -458,7 +458,7 @@ pub unsafe fn test_22() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)) == (0)));
     assert!(
         ((unsafe {
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( &mut unsafe { <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init() } , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( &mut <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() , 10 , )
         }) == (14))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)) == (1)));

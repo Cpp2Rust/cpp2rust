@@ -91,7 +91,7 @@ fn main_0() -> i32 {
     assert!(({ S::to_bool(s.as_pointer(),) }));
     assert!(!({ S::to_bool(z.as_pointer(),) }));
     assert!(({ S::to_bool(s.as_pointer(),) }) && (!({ S::to_bool(z.as_pointer(),) })));
-    let st: Value<Static> = Rc::new(RefCell::new({ <Static>::zero_init() }));
+    let st: Value<Static> = Rc::new(RefCell::new(<Static>::default()));
     assert!((({ Static::operator_call(6, 7,) }) == 42));
     assert!((({ S::operator_call_1(Rc::new(RefCell::new(S { v: 5 })).as_pointer(),) }) == 5));
     assert!((({ S::operator_call_3(Rc::new(RefCell::new(S { v: 5 })).as_pointer(), 1, 1,) }) == 7));

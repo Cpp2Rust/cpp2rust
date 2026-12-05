@@ -274,7 +274,7 @@ pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
         next: 0,
         alloc: Some(
             (0..10000_usize)
-                .map(|_| unsafe { <MinHeapNode>::zero_init() })
+                .map(|_| <MinHeapNode>::default())
                 .collect::<Box<[_]>>(),
         ),
     }));

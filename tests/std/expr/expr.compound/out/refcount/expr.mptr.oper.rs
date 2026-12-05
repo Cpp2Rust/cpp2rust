@@ -194,9 +194,9 @@ pub fn test_11() {
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
         member
     ) as isize);
-    let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new({
-        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::zero_init()
-    }));
+    let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new(
+        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default(),
+    ));
     object!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(LvalueRef::bind(

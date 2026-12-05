@@ -73,7 +73,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let ctx: Value<context> = { <Value<context>>::zero_init() };
+    let ctx: Value<context> = <Value<context>>::default();
     (*ctx.borrow_mut()).verbose = 1;
     (*ctx.borrow_mut()).last_error = 0;
     ({
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(({ (*ctx.borrow()).last_error } == 42));
-    let v: Value<value> = { <Value<value>>::zero_init() };
+    let v: Value<value> = <Value<value>>::default();
     value::l(v.as_pointer()).write((1_i64 << 40));
     assert!(({ (({ pick_1(1, Box::new([((*v.borrow()).clone()).into(),])) }) == (1_i64 << 40)) }));
     value::i(v.as_pointer()).write(7);

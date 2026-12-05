@@ -67,7 +67,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut default_pointers: *mut Pointers = Box::leak(
         (0..10_usize)
-            .map(|_| unsafe { <Pointers>::zero_init() })
+            .map(|_| <Pointers>::default())
             .collect::<Box<[Pointers]>>(),
     )
     .as_mut_ptr();
@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut small: *mut SmallArrays = Box::leak(
         (0..2_usize)
-            .map(|_| unsafe { <SmallArrays>::zero_init() })
+            .map(|_| <SmallArrays>::default())
             .collect::<Box<[SmallArrays]>>(),
     )
     .as_mut_ptr();
@@ -99,7 +99,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut big: *mut BigArray = Box::leak(
         (0..2_usize)
-            .map(|_| unsafe { <BigArray>::zero_init() })
+            .map(|_| <BigArray>::default())
             .collect::<Box<[BigArray]>>(),
     )
     .as_mut_ptr();

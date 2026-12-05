@@ -121,9 +121,9 @@ unsafe fn main_0() -> i32 {
     assert!((((d[(0) as usize]) == (0_f64)) && ((d[(3) as usize]) == (0_f64))));
     let mut p: [P; 4] = [
         P { x: 1, y: 2 },
-        unsafe { <P>::zero_init() },
-        unsafe { <P>::zero_init() },
-        unsafe { <P>::zero_init() },
+        <P>::default(),
+        <P>::default(),
+        <P>::default(),
     ];
     assert!((((p[(0) as usize].x) == (1)) && ((p[(0) as usize].y) == (2))));
     assert!((((p[(3) as usize].x) == (0)) && ((p[(3) as usize].y) == (0))));

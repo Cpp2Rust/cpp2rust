@@ -113,7 +113,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
 }
 pub fn Consume_1(mut safe_ptr: Option<Value<SafePointer>>) -> i32 {
     let mut x: Option<Value<SafePointer>> = safe_ptr.take();
-    let mut p: Option<Value<Pair>> = Ptr::alloc({ <Pair>::zero_init() }).to_owned_opt();
+    let mut p: Option<Value<Pair>> = Ptr::alloc(<Pair>::default()).to_owned_opt();
     return ((x
         .as_pointer()
         .with(|__s| (__s).ptr.clone())
@@ -159,7 +159,7 @@ pub fn RndStuff_2() {
     }
     let x3: Value<Option<Value<Box<[Pair]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..10_usize)
-            .map(|_| <Pair>::zero_init())
+            .map(|_| <Pair>::default())
             .collect::<Box<[_]>>(),
     )))));
     {
@@ -188,7 +188,7 @@ pub fn RndStuff_2() {
     x3.as_pointer().write(
         Ptr::alloc_array(
             (0..50_usize)
-                .map(|_| <Pair>::zero_init())
+                .map(|_| <Pair>::default())
                 .collect::<Box<[Pair]>>(),
         )
         .to_owned_opt(),

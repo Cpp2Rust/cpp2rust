@@ -85,7 +85,7 @@ pub fn address_taken_8(n: Ptr<node>) -> Ptr<node> {
     };
 }
 pub fn ret_struct_9(mut a: i32, mut n: Ptr<node>) -> pair_t {
-    let mut p: pair_t = { <pair_t>::zero_init() };
+    let mut p: pair_t = <pair_t>::default();
     p.a = a;
     p.n = (n).clone();
     return p;

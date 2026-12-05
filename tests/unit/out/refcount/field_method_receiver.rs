@@ -81,10 +81,10 @@ impl S {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        field!(this, c).write({ <Counter>::zero_init() });
+        field!(this, c).write(<Counter>::default());
         field!(this, arr).write(
             (0..2)
-                .map(|_| <Counter>::zero_init())
+                .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
         field!(this, v).write(Vec::new());
@@ -131,16 +131,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let local: Value<S> = Rc::new(RefCell::new(S {
         tag: 0_i32,
-        c: { <Counter>::zero_init() },
-        arr: Box::new([{ <Counter>::zero_init() }; 2]),
+        c: <Counter>::default(),
+        arr: Box::new([<Counter>::default(); 2]),
         v: Vec::new(),
     }));
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
     let mut heap: Ptr<S> = Ptr::alloc(S {
         tag: 0_i32,
-        c: { <Counter>::zero_init() },
-        arr: Box::new([{ <Counter>::zero_init() }; 2]),
+        c: <Counter>::default(),
+        arr: Box::new([<Counter>::default(); 2]),
         v: Vec::new(),
     });
     field!(heap, tag).write(1);

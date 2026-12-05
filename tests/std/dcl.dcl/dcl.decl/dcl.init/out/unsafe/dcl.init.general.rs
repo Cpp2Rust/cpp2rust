@@ -58,7 +58,7 @@ pub unsafe fn test_1() {
             ) as isize)))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
-        unsafe { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
+        <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
     assert!((holder.selector).is_null());
     assert!(
         ((holder.selector)
@@ -163,9 +163,7 @@ pub struct p6_2_zero_initialized_class_Outer {
     pub inners: [p6_2_zero_initialized_class_Inner; 2],
 }
 pub static mut static_outer_13: std::cell::LazyCell<p6_2_zero_initialized_class_Outer> =
-    std::cell::LazyCell::new(|| unsafe {
-        unsafe { <p6_2_zero_initialized_class_Outer>::zero_init() }
-    });
+    std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_class_Outer>::default() });
 pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
     assert!((((*outer).letter as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*outer).inner.number) == (0)));
@@ -195,12 +193,11 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
 pub unsafe fn test_15() {
     (unsafe { check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13))) });
     let mut value_outer: p6_2_zero_initialized_class_Outer =
-        unsafe { <p6_2_zero_initialized_class_Outer>::zero_init() };
+        <p6_2_zero_initialized_class_Outer>::default();
     (unsafe { check_14(&value_outer) });
-    let mut heap_outer: *mut p6_2_zero_initialized_class_Outer = (Box::leak(Box::new(unsafe {
-        <p6_2_zero_initialized_class_Outer>::zero_init()
-    }))
-        as *mut p6_2_zero_initialized_class_Outer);
+    let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
+        (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
+            as *mut p6_2_zero_initialized_class_Outer);
     (unsafe { check_14(&(*heap_outer)) });
     {
         let __p = heap_outer;
@@ -224,13 +221,11 @@ pub union p6_3_zero_initialized_union_Number {
     pub bytes: [libc::c_char; 8],
 }
 pub static mut static_number_16: std::cell::LazyCell<p6_3_zero_initialized_union_Number> =
-    std::cell::LazyCell::new(|| unsafe {
-        unsafe { <p6_3_zero_initialized_union_Number>::zero_init() }
-    });
+    std::cell::LazyCell::new(|| unsafe { <p6_3_zero_initialized_union_Number>::default() });
 pub unsafe fn test_17() {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut static_number_16)).integer) == (0)));
     let mut value_number: p6_3_zero_initialized_union_Number =
-        unsafe { <p6_3_zero_initialized_union_Number>::zero_init() };
+        <p6_3_zero_initialized_union_Number>::default();
     assert!(((value_number.integer) == (0)));
 }
 #[repr(C)]
@@ -254,9 +249,7 @@ pub static mut static_numbers_18: std::cell::LazyCell<[i32; 4]> =
 pub static mut static_matrix_19: std::cell::LazyCell<[[i32; 3]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[0_i32; 3]; 2] });
 pub static mut static_pairs_20: std::cell::LazyCell<[p6_4_zero_initialized_array_Pair; 2]> =
-    std::cell::LazyCell::new(|| unsafe {
-        [unsafe { <p6_4_zero_initialized_array_Pair>::zero_init() }; 2]
-    });
+    std::cell::LazyCell::new(|| unsafe { [<p6_4_zero_initialized_array_Pair>::default(); 2] });
 pub unsafe fn test_21() {
     {
         let mut i: i32 = 0;

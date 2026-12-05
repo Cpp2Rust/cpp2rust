@@ -56,23 +56,15 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub small: i16,
 }
 pub static mut static_padded_0: std::cell::LazyCell<p6_2_zero_initialized_padding_Padded> =
-    std::cell::LazyCell::new(|| unsafe {
-        unsafe { <p6_2_zero_initialized_padding_Padded>::zero_init() }
-    });
+    std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_padding_Padded>::default() });
 pub static mut static_tail_padded_1: std::cell::LazyCell<p6_2_zero_initialized_padding_TailPadded> =
-    std::cell::LazyCell::new(|| unsafe {
-        unsafe { <p6_2_zero_initialized_padding_TailPadded>::zero_init() }
-    });
+    std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_padding_TailPadded>::default() });
 pub static mut static_holds_padded_2: std::cell::LazyCell<
     p6_2_zero_initialized_padding_HoldsPadded,
-> = std::cell::LazyCell::new(|| unsafe {
-    unsafe { <p6_2_zero_initialized_padding_HoldsPadded>::zero_init() }
-});
+> = std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_padding_HoldsPadded>::default() });
 pub static mut static_padded_array_3: std::cell::LazyCell<
     [p6_2_zero_initialized_padding_Padded; 2],
-> = std::cell::LazyCell::new(|| unsafe {
-    [unsafe { <p6_2_zero_initialized_padding_Padded>::zero_init() }; 2]
-});
+> = std::cell::LazyCell::new(|| unsafe { [<p6_2_zero_initialized_padding_Padded>::default(); 2] });
 pub unsafe fn check_zero_bytes_4(mut bytes: *const u8, mut size: u64) {
     {
         let mut i: u64 = 0_u64;
@@ -115,7 +107,7 @@ pub unsafe fn test_5() {
         check_zero_bytes_4(_bytes, _size)
     });
     let mut value_padded: p6_2_zero_initialized_padding_Padded =
-        unsafe { <p6_2_zero_initialized_padding_Padded>::zero_init() };
+        <p6_2_zero_initialized_padding_Padded>::default();
     (unsafe {
         check_zero_bytes_4(
             ((&mut value_padded as *mut p6_2_zero_initialized_padding_Padded) as *const u8),
@@ -123,7 +115,7 @@ pub unsafe fn test_5() {
         )
     });
     let mut value_holds_padded: p6_2_zero_initialized_padding_HoldsPadded =
-        unsafe { <p6_2_zero_initialized_padding_HoldsPadded>::zero_init() };
+        <p6_2_zero_initialized_padding_HoldsPadded>::default();
     (unsafe {
         check_zero_bytes_4(
             ((&mut value_holds_padded as *mut p6_2_zero_initialized_padding_HoldsPadded)
@@ -131,10 +123,9 @@ pub unsafe fn test_5() {
             (::std::mem::size_of::<p6_2_zero_initialized_padding_HoldsPadded>() as u64),
         )
     });
-    let mut heap_padded: *mut p6_2_zero_initialized_padding_Padded = (Box::leak(Box::new(unsafe {
-        <p6_2_zero_initialized_padding_Padded>::zero_init()
-    }))
-        as *mut p6_2_zero_initialized_padding_Padded);
+    let mut heap_padded: *mut p6_2_zero_initialized_padding_Padded =
+        (Box::leak(Box::new(<p6_2_zero_initialized_padding_Padded>::default()))
+            as *mut p6_2_zero_initialized_padding_Padded);
     (unsafe {
         check_zero_bytes_4(
             (heap_padded as *const u8),
@@ -147,10 +138,10 @@ pub unsafe fn test_5() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut heap_tail_padded: *mut p6_2_zero_initialized_padding_TailPadded =
-        (Box::leak(Box::new(unsafe {
-            <p6_2_zero_initialized_padding_TailPadded>::zero_init()
-        })) as *mut p6_2_zero_initialized_padding_TailPadded);
+    let mut heap_tail_padded: *mut p6_2_zero_initialized_padding_TailPadded = (Box::leak(Box::new(
+        <p6_2_zero_initialized_padding_TailPadded>::default(),
+    ))
+        as *mut p6_2_zero_initialized_padding_TailPadded);
     (unsafe {
         check_zero_bytes_4(
             (heap_tail_padded as *const u8),

@@ -315,7 +315,7 @@ fn main_0() -> i32 {
     let graph: Value<Graph> = Rc::new(RefCell::new(Graph {
         edges: Some(Rc::new(RefCell::new(
             (0..(E as usize))
-                .map(|_| <Edge>::zero_init())
+                .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
         ))),
         V: V,

@@ -91,7 +91,7 @@ fn main_0() -> i32 {
     let buf64: Value<i64> = Rc::new(RefCell::new(0_i64));
     let buf32: Value<i32> = Rc::new(RefCell::new(0));
     let buf16: Value<i16> = Rc::new(RefCell::new(0_i16));
-    let s: Value<Sink> = { <Value<Sink>>::zero_init() };
+    let s: Value<Sink> = <Value<Sink>>::default();
     (*s.borrow_mut()).width = Width_enum_W_64;
     anon_0::handle(field_ptr!(s.as_pointer(), out)).write((buf64.as_pointer()).to_any());
     ({ write_count_1((s.as_pointer()), 1234605616436508552_i64) });

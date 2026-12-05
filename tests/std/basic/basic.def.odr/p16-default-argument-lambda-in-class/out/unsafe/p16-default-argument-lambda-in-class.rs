@@ -150,7 +150,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
-    let mut x: X = unsafe { <X>::zero_init() };
+    let mut x: X = <X>::default();
     (unsafe {
         X::h(
             &raw mut x,
@@ -172,7 +172,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn b_call_6() {
-    let mut x: X = unsafe { <X>::zero_init() };
+    let mut x: X = <X>::default();
     (unsafe {
         X::h(
             &raw mut x,

@@ -62,10 +62,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let c: Value<C> = Rc::new(RefCell::new({ <C>::zero_init() }));
+    let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
     assert!((({ C::get(c.as_pointer(),) }) == 1));
     assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
-    let s: Value<S> = Rc::new(RefCell::new({ <S>::zero_init() }));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     let mut p: Ptr<S> = (s.as_pointer());
     assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
     assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));

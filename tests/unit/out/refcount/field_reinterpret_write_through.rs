@@ -1104,7 +1104,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = { <Value<S>>::zero_init() };
+    let local: Value<S> = <Value<S>>::default();
     {
         let mut __tmp_3 = { (local.as_pointer()).to_any() };
         __tmp_3.memset((0) as u8, 40usize);
@@ -1112,7 +1112,7 @@ fn main_0() -> i32 {
     };
     ({ check_struct_3((local.as_pointer())) });
     let arr: Value<Box<[S]>> = Rc::new(RefCell::new(
-        (0..2).map(|_| <S>::zero_init()).collect::<Box<[S]>>(),
+        (0..2).map(|_| <S>::default()).collect::<Box<[S]>>(),
     ));
     {
         let mut __tmp_4 = { (arr.decay()).to_any() };

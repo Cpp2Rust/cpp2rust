@@ -640,8 +640,10 @@ void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
   if (ConvertVarDeclSkipInit(decl)) {
     auto *record = decl->getType()->getAsRecordDecl();
     StrCat(token::kAssign,
-           record && IsUserDefinedDecl(record) ? ConvertVarZeroInit(decl)
-                                               : ConvertVarDefaultInit(decl),
+           record && IsUserDefinedDecl(record) &&
+                   !IsTriviallyDefaultConstructible(record)
+               ? ConvertVarZeroInit(decl)
+               : ConvertVarDefaultInit(decl),
            token::kSemiColon);
   }
 }
@@ -5502,6 +5504,10 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
     ENSURE((!cxx || !cxx->hasDefaultConstructor() ||
             cxx->hasTrivialDefaultConstructor()) &&
            "a non-trivial default constructor constructs into storage");
+    if (IsTriviallyDefaultConstructible(record)) {
+      return std::format("<{}>::default()",
+                         ToString(qual_type.getUnqualifiedType()));
+    }
     return std::format("{} {{ <{}>::zero_init() }}", keyword_unsafe_,
                        ToString(qual_type.getUnqualifiedType()));
   }
@@ -6216,8 +6222,7 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                        provided_trait->refcount.name);
     }
   };
-  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  bool trivial_default = !cxx || cxx->hasTrivialDefaultConstructor();
+  bool trivial_default = IsTriviallyDefaultConstructible(decl);
   if (trivial_default) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kTriviallyDefaultConstructible));
   }

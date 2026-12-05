@@ -70,28 +70,25 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub small: i16,
 }
 thread_local!(
-    pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> =
-        Rc::new(RefCell::new({
-            <p6_2_zero_initialized_padding_Padded>::zero_init()
-        }));
+    pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_Padded>::default()),
+    );
 );
 thread_local!(
-    pub static static_tail_padded_1: Value<p6_2_zero_initialized_padding_TailPadded> =
-        Rc::new(RefCell::new({
-            <p6_2_zero_initialized_padding_TailPadded>::zero_init()
-        }));
+    pub static static_tail_padded_1: Value<p6_2_zero_initialized_padding_TailPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_TailPadded>::default()),
+    );
 );
 thread_local!(
-    pub static static_holds_padded_2: Value<p6_2_zero_initialized_padding_HoldsPadded> =
-        Rc::new(RefCell::new({
-            <p6_2_zero_initialized_padding_HoldsPadded>::zero_init()
-        }));
+    pub static static_holds_padded_2: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
+    );
 );
 thread_local!(
     pub static static_padded_array_3: Value<Box<[p6_2_zero_initialized_padding_Padded]>> =
         Rc::new(RefCell::new(
             (0..2)
-                .map(|_| <p6_2_zero_initialized_padding_Padded>::zero_init())
+                .map(|_| <p6_2_zero_initialized_padding_Padded>::default())
                 .collect::<Box<[p6_2_zero_initialized_padding_Padded]>>(),
         ));
 );
@@ -131,19 +128,18 @@ pub fn test_5() {
             (16usize as u64),
         )
     });
-    let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new({
-        <p6_2_zero_initialized_padding_Padded>::zero_init()
-    }));
+    let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new(
+        <p6_2_zero_initialized_padding_Padded>::default(),
+    ));
     ({
         check_zero_bytes_4(
             (value_padded.as_pointer()).reinterpret_cast::<u8>(),
             (8usize as u64),
         )
     });
-    let value_holds_padded: Value<p6_2_zero_initialized_padding_HoldsPadded> =
-        Rc::new(RefCell::new({
-            <p6_2_zero_initialized_padding_HoldsPadded>::zero_init()
-        }));
+    let value_holds_padded: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
+    );
     ({
         check_zero_bytes_4(
             (value_holds_padded.as_pointer()).reinterpret_cast::<u8>(),
@@ -151,11 +147,11 @@ pub fn test_5() {
         )
     });
     let mut heap_padded: Ptr<p6_2_zero_initialized_padding_Padded> =
-        Ptr::alloc({ <p6_2_zero_initialized_padding_Padded>::zero_init() });
+        Ptr::alloc(<p6_2_zero_initialized_padding_Padded>::default());
     ({ check_zero_bytes_4(heap_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
     heap_padded.delete();
     let mut heap_tail_padded: Ptr<p6_2_zero_initialized_padding_TailPadded> =
-        Ptr::alloc({ <p6_2_zero_initialized_padding_TailPadded>::zero_init() });
+        Ptr::alloc(<p6_2_zero_initialized_padding_TailPadded>::default());
     ({ check_zero_bytes_4(heap_tail_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
     heap_tail_padded.delete();
 }

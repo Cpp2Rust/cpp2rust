@@ -53,7 +53,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(o, Outer::constructor_1());
-    let mut info: Outer_RunInfo = unsafe { <Outer_RunInfo>::zero_init() };
+    let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
     o.runs.push_copied(&mut info);

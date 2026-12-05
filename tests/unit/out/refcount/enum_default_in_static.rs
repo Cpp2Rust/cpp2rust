@@ -29,7 +29,7 @@ pub struct Config {
     pub mode: Mode,
 }
 thread_local!(
-    pub static config_0: Value<Config> = { <Value<Config>>::zero_init() };
+    pub static config_0: Value<Config> = <Value<Config>>::default();
 );
 pub fn main() {
     __cpp2rust_init_globals();

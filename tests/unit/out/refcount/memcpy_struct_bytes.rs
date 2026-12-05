@@ -39,7 +39,7 @@ fn main_0() -> i32 {
         );
         (__tmp_0).clone()
     };
-    let dst: Value<point> = { <Value<point>>::zero_init() };
+    let dst: Value<point> = <Value<point>>::default();
     {
         let mut __tmp_1 = { (dst.as_pointer()).to_any() };
         __tmp_1.memcpy(&(buf.decay()).to_any(), 8usize);

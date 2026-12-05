@@ -52,8 +52,8 @@ fn main_0() -> i32 {
     let mut c: Ptr<i32> = Ptr::alloc(3);
     c.delete();
     D::operator_call(
-        Rc::new(RefCell::new({ <D>::zero_init() })).as_pointer(),
-        Ptr::alloc({ <A>::zero_init() }),
+        Rc::new(RefCell::new(<D>::default())).as_pointer(),
+        Ptr::alloc(<A>::default()),
     );
     return 0;
 }

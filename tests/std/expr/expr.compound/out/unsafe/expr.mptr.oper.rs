@@ -180,7 +180,7 @@ pub unsafe fn test_11() {
         member
     ) as isize);
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
-        unsafe { <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::zero_init() };
+        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
     object_unsafe!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(

@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<i64> = Rc::new(RefCell::new((-1_i32 as i64)));
-    let pp: Value<anon_0> = { <Value<anon_0>>::zero_init() };
+    let pp: Value<anon_0> = <Value<anon_0>>::default();
     anon_0::as_signed(pp.as_pointer()).write((x.as_pointer()));
     (anon_0::as_unsigned(pp.as_pointer()).read()).write(42_u64);
     assert!(({ ((*x.borrow()) == 42_i64) }));

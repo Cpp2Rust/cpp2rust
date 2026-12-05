@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { S::to_bool(&raw const s,) }));
     assert!(!(unsafe { S::to_bool(&raw const z,) }));
     assert!((unsafe { S::to_bool(&raw const s,) }) && (!(unsafe { S::to_bool(&raw const z,) })));
-    let mut st: Static = unsafe { <Static>::zero_init() };
+    let mut st: Static = <Static>::default();
     assert!(((unsafe { Static::operator_call(6, 7,) }) == (42)));
     assert!(((unsafe { S::operator_call_1(&S { v: 5 },) }) == (5)));
     assert!(((unsafe { S::operator_call_3(&S { v: 5 }, 1, 1,) }) == (7)));

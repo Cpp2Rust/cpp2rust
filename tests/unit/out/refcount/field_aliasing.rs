@@ -91,7 +91,7 @@ fn main_0() -> i32 {
             && (q.with(|__s| __s.n) == 1))
     );
     libcc2rs::free_refcount((p).to_any());
-    let s: Value<Node> = { <Value<Node>>::zero_init() };
+    let s: Value<Node> = <Value<Node>>::default();
     (*s.borrow_mut()).x = 1;
     (*s.borrow_mut()).self_ = (s.as_pointer());
     field!({ (*s.borrow()).self_.clone() }, x).write(({ (*s.borrow()).x } + 1));

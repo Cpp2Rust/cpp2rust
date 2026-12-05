@@ -79,7 +79,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: Container = unsafe { <Container>::zero_init() };
+    let mut c: Container = <Container>::default();
     {
         let mut __tmp_1 = { ((&mut c as *mut Container) as *mut ::libc::c_void) };
         let byte_0 = __tmp_1 as *mut u8;

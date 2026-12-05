@@ -6,13 +6,7 @@ use crate::{ByteRepr, Ptr, Record, Sockaddr, TriviallyCopyable, ZeroInitializati
 use std::mem::{offset_of, size_of};
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::addrinfo>())]
 pub struct Addrinfo {

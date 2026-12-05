@@ -168,10 +168,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut o: Outer = Outer {
         named: Named { a: 0, b: 0_i32 },
-        anon0: { <anon_0>::zero_init() },
-        anon1: { <anon_1>::zero_init() },
-        anon_2: { <anon_2>::zero_init() },
-        anon_3: { <anon_3>::zero_init() },
+        anon0: <anon_0>::default(),
+        anon1: <anon_1>::default(),
+        anon_2: <anon_2>::default(),
+        anon_3: <anon_3>::default(),
     };
     o.named.a = 1;
     o.named.b = 2;
@@ -195,7 +195,7 @@ fn main_0() -> i32 {
     assert!((o.anon_3.i == 9));
     assert!((o.anon_3.inner_named.j == 10));
     assert!((o.anon_3.anon_5.k == 11));
-    let mut s: anon_6 = { <anon_6>::zero_init() };
+    let mut s: anon_6 = <anon_6>::default();
     s.x = 1;
     s.z = 2;
     assert!(

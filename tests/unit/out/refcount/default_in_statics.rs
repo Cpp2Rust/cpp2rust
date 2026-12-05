@@ -99,13 +99,11 @@ thread_local!(
         Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::null()));
 );
 thread_local!(
-    pub static static_outer_1: Value<Outer> = Rc::new(RefCell::new({ <Outer>::zero_init() }));
+    pub static static_outer_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
 );
 thread_local!(
     pub static static_inner_array_2: Value<Box<[Inner]>> = Rc::new(RefCell::new(
-        (0..2)
-            .map(|_| <Inner>::zero_init())
-            .collect::<Box<[Inner]>>(),
+        (0..2).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
     ));
 );
 thread_local!(
@@ -142,7 +140,7 @@ pub fn check_local_static_5() {
     assert!(({ (*local_p_8.with(Value::clone).borrow()).is_null() }));
 }
 thread_local!(
-    static local_outer_6: Value<Outer> = Rc::new(RefCell::new({ <Outer>::zero_init() }));
+    static local_outer_6: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
 );
 thread_local!(
     static local_fn_7: Value<FnPtr<fn(i32) -> i32>> =

@@ -43,7 +43,7 @@ pub struct Command {
     pub data: AnyPtr,
 }
 pub fn test_void_ptr_to_fn_3() {
-    let mut cmd: Command = { <Command>::zero_init() };
+    let mut cmd: Command = <Command>::default();
     cmd.data = FnPtr::<fn(i32) -> i32>::new(double_it_0).to_any();
     let mut fn_: FnPtr<fn(i32) -> i32> = cmd
         .data

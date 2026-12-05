@@ -50,7 +50,7 @@ pub fn Neg_2(mut z1: Complex) -> Complex {
 pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<Box<[Complex]>>> {
     let mut y: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize))
-            .map(|_| <Complex>::zero_init())
+            .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     )));
     if (N == 1) {
@@ -62,7 +62,7 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
     }
     let mut w: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize))
-            .map(|_| <Complex>::zero_init())
+            .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     )));
     {
@@ -83,13 +83,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
     let A0: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..((N / 2) as usize))
-                .map(|_| <Complex>::zero_init())
+                .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
     let A1: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..((N / 2) as usize))
-                .map(|_| <Complex>::zero_init())
+                .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
     {
@@ -174,7 +174,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..(N as usize))
-                .map(|_| <Complex>::zero_init())
+                .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
         )))));
     {

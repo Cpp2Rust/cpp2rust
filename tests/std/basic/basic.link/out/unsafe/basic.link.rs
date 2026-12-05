@@ -51,7 +51,7 @@ pub union anon_13 {
     pub fraction: f32,
 }
 pub static mut anon_13: std::cell::LazyCell<anon_13> =
-    std::cell::LazyCell::new(|| unsafe { unsafe { <anon_13>::zero_init() } });
+    std::cell::LazyCell::new(|| unsafe { <anon_13>::default() });
 pub unsafe fn test_14() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut anon_13)).whole = 5;
     (unsafe { set_whole_in_b_15(6) });
@@ -126,7 +126,7 @@ impl Tally_31 {
 }
 pub static mut total_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn test_33() {
-    let mut tally: Tally_31 = unsafe { <Tally_31>::zero_init() };
+    let mut tally: Tally_31 = <Tally_31>::default();
     assert!(((unsafe { Tally_31::add(&raw mut tally, 1,) }) == (11)));
     assert!(((unsafe { add_in_b_34(1,) }) == (102)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) == (11)));
@@ -311,7 +311,7 @@ pub union anon_62 {
     pub fraction: f32,
 }
 pub static mut anon_62: std::cell::LazyCell<anon_62> =
-    std::cell::LazyCell::new(|| unsafe { unsafe { <anon_62>::zero_init() } });
+    std::cell::LazyCell::new(|| unsafe { <anon_62>::default() });
 pub unsafe fn set_whole_in_b_15(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut anon_62)).whole = value;
 }
@@ -386,7 +386,7 @@ impl Tally_67 {
 }
 pub static mut total_68: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn add_in_b_34(mut amount: i32) -> i32 {
-    let mut tally: Tally_67 = unsafe { <Tally_67>::zero_init() };
+    let mut tally: Tally_67 = <Tally_67>::default();
     return (unsafe { Tally_67::add(&raw mut tally, amount) });
 }
 pub static mut balance_35: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });

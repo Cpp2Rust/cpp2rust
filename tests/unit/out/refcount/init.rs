@@ -37,7 +37,7 @@ fn main_0() -> i32 {
     let g: Ptr<i32> = x.as_pointer();
     let mut q: Ptr<i32> = (x.as_pointer());
     let mut z: Ptr<i32> = (p).clone();
-    let xx: Value<X> = Rc::new(RefCell::new({ <X>::zero_init() }));
+    let xx: Value<X> = Rc::new(RefCell::new(<X>::default()));
     let mut zz: Ptr<X> = (xx.as_pointer());
     (*xx.borrow_mut()).x = 1;
     q = (field_ptr!(xx.as_pointer(), x));

@@ -128,7 +128,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p_list: Value<Branch> = { <Value<Branch>>::zero_init() };
+    let p_list: Value<Branch> = <Value<Branch>>::default();
     (*p_list.borrow_mut()).choice = Choice_enum_C_LIST;
     (*p_list.borrow_mut()).index = 0;
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), items)
@@ -148,7 +148,7 @@ fn main_0() -> i32 {
         .read()) as i32)
             == ('b' as i32))
     );
-    let p_letters: Value<Branch> = { <Value<Branch>>::zero_init() };
+    let p_letters: Value<Branch> = <Value<Branch>>::default();
     (*p_letters.borrow_mut()).choice = Choice_enum_C_LETTERS;
     (*p_letters.borrow_mut()).index = 1;
     field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).write(('a' as i32));
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
             - anon_0::letters(field_ptr!(p_letters.as_pointer(), v)).with(|__s| __s.lo))
             == 25)
     );
-    let p_integers: Value<Branch> = { <Value<Branch>>::zero_init() };
+    let p_integers: Value<Branch> = <Value<Branch>>::default();
     (*p_integers.borrow_mut()).choice = Choice_enum_C_INTEGERS;
     (*p_integers.borrow_mut()).index = 2;
     field!(anon_0::integers(field_ptr!(p_integers.as_pointer(), v)), lo).write(1_i64);

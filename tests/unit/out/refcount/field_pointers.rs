@@ -100,12 +100,8 @@ impl Outer {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);
-        field!(this, inner).write({ <Inner>::zero_init() });
-        field!(this, items).write(
-            (0..3)
-                .map(|_| <Inner>::zero_init())
-                .collect::<Box<[Inner]>>(),
-        );
+        field!(this, inner).write(<Inner>::default());
+        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
         field!(this, v).write(Vec::new());
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
@@ -125,10 +121,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let o: Value<Outer> = Rc::new(RefCell::new(Outer {
         x: 0_i32,
-        inner: { <Inner>::zero_init() },
-        items: Box::new([{ <Inner>::zero_init() }, { <Inner>::zero_init() }, {
-            <Inner>::zero_init()
-        }]),
+        inner: <Inner>::default(),
+        items: Box::new([<Inner>::default(), <Inner>::default(), <Inner>::default()]),
         v: Vec::new(),
         cursor: Ptr::<i32>::null(),
         buf: Box::new([0; 4]),

@@ -72,11 +72,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let standalone: Value<Inner> = { <Value<Inner>>::zero_init() };
+    let standalone: Value<Inner> = <Value<Inner>>::default();
     (*standalone.borrow_mut()).a = 3;
     (*standalone.borrow_mut()).b = 4;
     assert!((({ sum_inner_0((standalone.as_pointer()),) }) == 7));
-    let outer: Value<Outer> = { <Value<Outer>>::zero_init() };
+    let outer: Value<Outer> = <Value<Outer>>::default();
     {
         let mut __tmp_0 = { (outer.as_pointer()).to_any() };
         __tmp_0.memset((0) as u8, 16usize);

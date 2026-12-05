@@ -70,7 +70,7 @@ pub struct P {
     pub arr: Box<[Ptr<i32>]>,
 }
 pub fn typed_0() {
-    let w: Value<W> = Rc::new(RefCell::new({ <W>::zero_init() }));
+    let w: Value<W> = Rc::new(RefCell::new(<W>::default()));
     let mut p: Ptr<S> = (array_field_ptr!(w.as_pointer(), arr).offset((2) as isize));
     let mut q: Ptr<S> = ((w.as_pointer())
         .reinterpret_cast::<i8>()
@@ -100,7 +100,7 @@ pub fn typed_0() {
     assert!(({ (ptrs.decay().offset(1)) } < { (f).clone() }));
     assert!(({ (f).clone() } < { (ptrs.decay().offset(3)) }));
     assert!((((f).clone() - ptrs.decay()) as i64 == 2_i64));
-    let s: Value<P> = Rc::new(RefCell::new({ <P>::zero_init() }));
+    let s: Value<P> = Rc::new(RefCell::new(<P>::default()));
     let mut a: Ptr<Ptr<i32>> = (field_ptr!(s.as_pointer(), a));
     let mut b: Ptr<Ptr<i32>> = (array_field_ptr!(s.as_pointer(), arr).offset((1) as isize));
     assert!(({ (a).clone() } < { (b).clone() }));

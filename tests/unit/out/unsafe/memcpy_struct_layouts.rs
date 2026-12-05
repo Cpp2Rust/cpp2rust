@@ -112,7 +112,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((buf[((::std::mem::size_of::<packed>() as usize).wrapping_add(4_usize))] as i32) == (6))
     );
-    let mut p2: [packed; 2] = [unsafe { <packed>::zero_init() }; 2];
+    let mut p2: [packed; 2] = [<packed>::default(); 2];
     {
         let mut __tmp_2 = { (p2.as_mut_ptr() as *mut ::libc::c_void) };
         let mut __tmp_3 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
@@ -154,7 +154,7 @@ unsafe fn main_0() -> i32 {
         ((buf[((::std::mem::size_of::<reordered>() as usize).wrapping_add(8_usize))] as i32)
             == (6))
     );
-    let mut r2: [reordered; 2] = [unsafe { <reordered>::zero_init() }; 2];
+    let mut r2: [reordered; 2] = [<reordered>::default(); 2];
     {
         let mut __tmp_6 = { (r2.as_mut_ptr() as *mut ::libc::c_void) };
         let mut __tmp_7 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
@@ -198,7 +198,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((buf[((::std::mem::size_of::<nested>() as usize).wrapping_add(16_usize))] as i32) == (6))
     );
-    let mut n2: [nested; 2] = [unsafe { <nested>::zero_init() }; 2];
+    let mut n2: [nested; 2] = [<nested>::default(); 2];
     {
         let mut __tmp_10 = { (n2.as_mut_ptr() as *mut ::libc::c_void) };
         let mut __tmp_11 = { (buf.as_mut_ptr() as *const ::libc::c_void) };
@@ -237,7 +237,7 @@ unsafe fn main_0() -> i32 {
         ((buf[((::std::mem::size_of::<array>() as usize).wrapping_add(1_usize))] as i32)
             == ('d' as i32))
     );
-    let mut a2: [array; 2] = [unsafe { <array>::zero_init() }; 2];
+    let mut a2: [array; 2] = [<array>::default(); 2];
     {
         let mut __tmp_14 = { (a2.as_mut_ptr() as *mut ::libc::c_void) };
         let mut __tmp_15 = { (buf.as_mut_ptr() as *const ::libc::c_void) };

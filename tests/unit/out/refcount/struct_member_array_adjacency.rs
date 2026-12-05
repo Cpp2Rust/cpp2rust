@@ -32,7 +32,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<pair> = { <Value<pair>>::zero_init() };
+    let s: Value<pair> = <Value<pair>>::default();
     assert!(
         (array_field_ptr!(s.as_pointer(), a).offset((4) as isize)
             == array_field_ptr!(s.as_pointer(), b))

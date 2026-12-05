@@ -44,7 +44,7 @@ pub unsafe fn test_1() {
         (&mut node as *mut p1_own_address_in_initializer_SelfLinked);
     {
         let mut node: p1_own_address_in_initializer_SelfLinked =
-            unsafe { <p1_own_address_in_initializer_SelfLinked>::zero_init() };
+            <p1_own_address_in_initializer_SelfLinked>::default();
         node = p1_own_address_in_initializer_SelfLinked {
             next: (&mut node as *mut p1_own_address_in_initializer_SelfLinked),
             value: 7,

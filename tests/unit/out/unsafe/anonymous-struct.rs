@@ -143,7 +143,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Outer = unsafe { <Outer>::zero_init() };
+    let mut o: Outer = <Outer>::default();
     o.named.a = 1;
     o.named.b = 2;
     o.anonymous_named_0.c = 3;
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
     assert!(((o.anon_3.i) == (9)));
     assert!(((o.anon_3.inner_named.j) == (10)));
     assert!(((o.anon_3.anon_5.k) == (11)));
-    let mut s: anon_6 = unsafe { <anon_6>::zero_init() };
+    let mut s: anon_6 = <anon_6>::default();
     s.x = 1;
     s.z = 2;
     assert!(

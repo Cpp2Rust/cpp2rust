@@ -121,7 +121,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let data: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0, 0, 0])));
     let in_: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
-    let cookie: Value<Cookie> = Rc::new(RefCell::new({ <Cookie>::zero_init() }));
+    let cookie: Value<Cookie> = Rc::new(RefCell::new(<Cookie>::default()));
     (*cookie.borrow_mut()).x = 2;
     (*cookie.borrow_mut()).data = data.decay();
     (*cookie.borrow_mut()).in_ = in_.decay();
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
         })
     );
     assert!((({ get_1(cookie.as_pointer(),) }) == 2));
-    let mut local: Inner = { <Inner>::zero_init() };
+    let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = (local.a * 2);
     local.a.postfix_inc();

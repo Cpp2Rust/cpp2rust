@@ -1375,7 +1375,7 @@ pub unsafe fn test_borrows_29() {
             }),
         )
     });
-    let mut first: Link_33 = unsafe { <Link_33>::zero_init() };
+    let mut first: Link_33 = <Link_33>::default();
     first = Link_33 {
         next: (&mut first as *mut Link_33),
     };
@@ -1482,7 +1482,7 @@ impl IndexedBinding {
     }
 }
 pub unsafe fn test_binding_35() {
-    let mut owner: IndexedBinding = unsafe { <IndexedBinding>::zero_init() };
+    let mut owner: IndexedBinding = <IndexedBinding>::default();
     let __decomp_36: *mut IndexedBinding = &mut owner;
     let value: *mut u32 = (unsafe { IndexedBinding::get_1_0(&raw mut (*__decomp_36)) });
     let mut result: u32 = (match (

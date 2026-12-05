@@ -190,7 +190,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i8> = array_field_ptr!(local.as_pointer(), rows).offset(2).decay();
     assert!((((elem!(p, 0).read()) as i32) == ('t' as i32)));
     assert!(({ (*local.borrow()).count } == 3_usize));
-    let copy: Value<table> = { <Value<table>>::zero_init() };
+    let copy: Value<table> = <Value<table>>::default();
     {
         let mut __tmp_0 = { (array_field_ptr!(copy.as_pointer(), rows)).to_any() };
         __tmp_0.memcpy(

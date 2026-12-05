@@ -54,8 +54,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut u: basic = unsafe { <basic>::zero_init() };
-    let mut e: empty = unsafe { <empty>::zero_init() };
+    let mut u: basic = <basic>::default();
+    let mut e: empty = <empty>::default();
     u.i = 42;
     assert!(((u.i) == (42)));
     u.f = 3.14_f32;
@@ -83,13 +83,13 @@ unsafe fn main_0() -> i32 {
     let mut copied: basic = basic { i: 7 };
     assert!(((copied.i) == (7)));
     {
-        let mut anon_0: anon_0 = unsafe { <anon_0>::zero_init() };
+        let mut anon_0: anon_0 = <anon_0>::default();
         anon_0.ai = 11;
         assert!(((anon_0.ai) == (11)));
         anon_0.ai = 1065353216;
         assert!(((anon_0.af) == (1_f32)));
     }
-    let mut us: underscores = unsafe { <underscores>::zero_init() };
+    let mut us: underscores = <underscores>::default();
     us.__ = 5;
     assert!(((us.__) == (5)));
     us.___ = 2.5_f64;

@@ -118,31 +118,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut w: widget = unsafe { <widget>::zero_init() };
+    let mut w: widget = <widget>::default();
     w.id = 7;
     w.mode = widget_enum_MODE_ACTIVE;
     assert!(((unsafe { is_active_0((&mut w as *mut widget),) }) != 0));
     w.mode = widget_enum_MODE_DONE;
     assert!(((w.mode as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
-    let mut p: point_struct = unsafe { <point_struct>::zero_init() };
+    let mut p: point_struct = <point_struct>::default();
     p.x = 3;
     p.y = 4;
     assert!((((p.x) + (p.y)) == (7)));
-    let mut up: point = unsafe { <point>::zero_init() };
+    let mut up: point = <point>::default();
     up.whole = 5;
     assert!(((up.whole) == (5)));
-    let mut b: slot_union = unsafe { <slot_union>::zero_init() };
+    let mut b: slot_union = <slot_union>::default();
     b.i = 9;
     assert!(((b.i) == (9)));
     let mut e: slot = slot_SLOT_B;
     assert!(((e as u32) == ((slot_SLOT_B as i32) as u32)));
-    let mut inner_tag: Inner = unsafe { <Inner>::zero_init() };
+    let mut inner_tag: Inner = <Inner>::default();
     inner_tag.tag_field = 11;
     assert!(((inner_tag.tag_field) == (11)));
-    let mut inner_typedef: Inner_struct = unsafe { <Inner_struct>::zero_init() };
+    let mut inner_typedef: Inner_struct = <Inner_struct>::default();
     inner_typedef.typedef_field = 22;
     assert!(((inner_typedef.typedef_field) == (22)));
-    let mut o: Outer = unsafe { <Outer>::zero_init() };
+    let mut o: Outer = <Outer>::default();
     o.field.tag_field = 33;
     assert!(((o.field.tag_field) == (33)));
     assert!(((w.id) == (7)));

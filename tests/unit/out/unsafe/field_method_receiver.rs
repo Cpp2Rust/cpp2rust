@@ -66,8 +66,8 @@ impl S {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
-        (&raw mut (*this).c).write(unsafe { <Counter>::zero_init() });
-        (&raw mut (*this).arr).write([unsafe { <Counter>::zero_init() }; 2]);
+        (&raw mut (*this).c).write(<Counter>::default());
+        (&raw mut (*this).arr).write([<Counter>::default(); 2]);
         (&raw mut (*this).v).write(Vec::new());
     }
 }
@@ -109,16 +109,16 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut local: S = S {
         tag: 0_i32,
-        c: unsafe { <Counter>::zero_init() },
-        arr: [unsafe { <Counter>::zero_init() }; 2],
+        c: <Counter>::default(),
+        arr: [<Counter>::default(); 2],
         v: Vec::new(),
     };
     local.tag = 1;
     (unsafe { run_0((&mut local as *mut S)) });
     let mut heap: *mut S = (Box::leak(Box::new(S {
         tag: 0_i32,
-        c: unsafe { <Counter>::zero_init() },
-        arr: [unsafe { <Counter>::zero_init() }; 2],
+        c: <Counter>::default(),
+        arr: [<Counter>::default(); 2],
         v: Vec::new(),
     })) as *mut S);
     (*heap).tag = 1;

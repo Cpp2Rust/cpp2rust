@@ -1394,7 +1394,7 @@ pub fn test_borrows_29() {
             )
         })
     );
-    let first: Value<Link_33> = <Value<Link_33>>::zero_init();
+    let first: Value<Link_33> = <Value<Link_33>>::default();
     *first.borrow_mut() = Link_33 {
         next: (first.as_pointer()),
     };
@@ -1523,7 +1523,7 @@ impl IndexedBinding {
     }
 }
 pub fn test_binding_35() {
-    let owner: Value<IndexedBinding> = Rc::new(RefCell::new({ <IndexedBinding>::zero_init() }));
+    let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
     let value: Ptr<u32> = ({ IndexedBinding::get_1_0((__decomp_36).clone()) });
     let mut result: u32 = ({

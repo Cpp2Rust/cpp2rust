@@ -72,12 +72,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let list: Value<list_head> = <Value<list_head>>::zero_init();
+    let list: Value<list_head> = <Value<list_head>>::default();
     *list.borrow_mut() = list_head {
         next: (list.as_pointer()),
     };
     assert!(({ { (*list.borrow()).next.clone() } } == { (list.as_pointer()) }));
-    let n: Value<node> = <Value<node>>::zero_init();
+    let n: Value<node> = <Value<node>>::default();
     *n.borrow_mut() = node {
         value: 42,
         value_ptr: (field_ptr!(n.as_pointer(), value)),
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
     assert!(({ (*n.borrow()).value } == 7));
     let arr: Value<Box<[list_head]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <list_head>::zero_init())
+            .map(|_| <list_head>::default())
             .collect::<Box<[list_head]>>(),
     ));
     *arr.borrow_mut() = Box::new([
@@ -107,7 +107,7 @@ fn main_0() -> i32 {
     };
     assert!(({ { (*d.borrow()).next.clone() } } == { (d.as_pointer()) }));
     assert!(({ (*d.borrow()).value } == 3));
-    let called: Value<list_head> = <Value<list_head>>::zero_init();
+    let called: Value<list_head> = <Value<list_head>>::default();
     *called.borrow_mut() = list_head {
         next: ({ init_0((called.as_pointer())) }),
     };

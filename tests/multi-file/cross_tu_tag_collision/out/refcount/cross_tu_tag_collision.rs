@@ -23,7 +23,7 @@ pub struct widget {
     pub id: i32,
 }
 pub fn a_value_0() -> i32 {
-    let mut w: widget = { <widget>::zero_init() };
+    let mut w: widget = <widget>::default();
     w.id = 11;
     return w.id;
 }

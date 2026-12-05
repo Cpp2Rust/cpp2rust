@@ -27,8 +27,8 @@ thread_local!(
     static kX2_5: Value<i32> = Rc::new(RefCell::new(2));
 );
 pub fn from_local_class_6() -> i32 {
-    return (({ S_8::get(Rc::new(RefCell::new({ <S_8>::zero_init() })).as_pointer()) })
-        + ({ S_8::get(Rc::new(RefCell::new({ <S_8>::zero_init() })).as_pointer()) }));
+    return (({ S_8::get(Rc::new(RefCell::new(<S_8>::default())).as_pointer()) })
+        + ({ S_8::get(Rc::new(RefCell::new(<S_8>::default())).as_pointer()) }));
 }
 thread_local!(
     static x_7: Value<i32> = Rc::new(RefCell::new(3));

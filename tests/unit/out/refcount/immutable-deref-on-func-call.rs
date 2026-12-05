@@ -36,7 +36,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut arr: Ptr<Item> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <Item>::zero_init())
+            .map(|_| <Item>::default())
             .collect::<Box<[Item]>>(),
     );
     field!(elem!(arr, 0), value).write(1);

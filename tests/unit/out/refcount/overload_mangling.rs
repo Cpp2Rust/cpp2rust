@@ -235,7 +235,7 @@ fn main_0() -> i32 {
         }) == 107)
     );
     assert!(({ ((*z.borrow()) == 6) }));
-    let a: Value<Access_S_> = Rc::new(RefCell::new({ <Access_S_>::zero_init() }));
+    let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));
     let mut cs: Ptr<S> = (s.as_pointer());
     let cr: Ptr<S> = s.as_pointer();
     assert!((({ Access_S_::get_1(a.as_pointer(), (s.as_pointer()),) }) == 100));

@@ -66,8 +66,8 @@ unsafe fn main_0() -> i32 {
     };
     (unsafe {
         D::operator_call(
-            &unsafe { <D>::zero_init() },
-            (Box::leak(Box::new(unsafe { <A>::zero_init() })) as *mut A).cast_const(),
+            &<D>::default(),
+            (Box::leak(Box::new(<A>::default())) as *mut A).cast_const(),
         )
     });
     return 0;

@@ -76,8 +76,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let u: Value<basic> = Rc::new(RefCell::new({ <basic>::zero_init() }));
-    let e: Value<empty> = Rc::new(RefCell::new({ <empty>::zero_init() }));
+    let u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
+    let e: Value<empty> = Rc::new(RefCell::new(<empty>::default()));
     basic::i(u.as_pointer()).write(42);
     assert!(((basic::i(u.as_pointer()).read()) == 42));
     basic::f(u.as_pointer()).write(3.14_f32);
@@ -98,25 +98,25 @@ fn main_0() -> i32 {
     assert!(((pf.read()) == 1_f32));
     assert!(({ (((*buf.borrow())[(3) as usize] as i32) == 63) }));
     let braced: Value<basic> = Rc::new(RefCell::new({
-        let __u: Value<basic> = Rc::new(RefCell::new({ <basic>::zero_init() }));
+        let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
         basic::i(__u.as_pointer()).write(5);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
     assert!(((basic::i(braced.as_pointer()).read()) == 5));
     let copied: Value<basic> = Rc::new(RefCell::new({
-        let __u: Value<basic> = Rc::new(RefCell::new({ <basic>::zero_init() }));
+        let __u: Value<basic> = Rc::new(RefCell::new(<basic>::default()));
         basic::i(__u.as_pointer()).write(7);
         Rc::try_unwrap(__u).ok().unwrap().into_inner()
     }));
     assert!(((basic::i(copied.as_pointer()).read()) == 7));
     {
-        let anon_0: Value<anon_0> = Rc::new(RefCell::new({ <anon_0>::zero_init() }));
+        let anon_0: Value<anon_0> = Rc::new(RefCell::new(<anon_0>::default()));
         anon_0::ai(anon_0.as_pointer()).write(11);
         assert!(((anon_0::ai(anon_0.as_pointer()).read()) == 11));
         anon_0::ai(anon_0.as_pointer()).write(1065353216);
         assert!(((anon_0::af(anon_0.as_pointer()).read()) == 1_f32));
     }
-    let us: Value<underscores> = Rc::new(RefCell::new({ <underscores>::zero_init() }));
+    let us: Value<underscores> = Rc::new(RefCell::new(<underscores>::default()));
     underscores::__(us.as_pointer()).write(5);
     assert!(((underscores::__(us.as_pointer()).read()) == 5));
     underscores::___(us.as_pointer()).write(2.5_f64);

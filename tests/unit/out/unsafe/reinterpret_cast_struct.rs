@@ -29,7 +29,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: Point = unsafe { <Point>::zero_init() };
+    let mut p: Point = <Point>::default();
     p.x = 67305985;
     p.y = 134678021;
     let mut bytes: *mut u8 = ((&mut p as *mut Point) as *mut u8);

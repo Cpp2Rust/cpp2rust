@@ -134,7 +134,7 @@ fn main_0() -> i32 {
     );
     let p2: Value<Box<[packed]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <packed>::zero_init())
+            .map(|_| <packed>::default())
             .collect::<Box<[packed]>>(),
     ));
     {
@@ -170,7 +170,7 @@ fn main_0() -> i32 {
     );
     let r2: Value<Box<[reordered]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <reordered>::zero_init())
+            .map(|_| <reordered>::default())
             .collect::<Box<[reordered]>>(),
     ));
     {
@@ -209,7 +209,7 @@ fn main_0() -> i32 {
     );
     let n2: Value<Box<[nested]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <nested>::zero_init())
+            .map(|_| <nested>::default())
             .collect::<Box<[nested]>>(),
     ));
     {
@@ -244,9 +244,7 @@ fn main_0() -> i32 {
         })
     );
     let a2: Value<Box<[array]>> = Rc::new(RefCell::new(
-        (0..2)
-            .map(|_| <array>::zero_init())
-            .collect::<Box<[array]>>(),
+        (0..2).map(|_| <array>::default()).collect::<Box<[array]>>(),
     ));
     {
         let mut __tmp_7 = { (a2.decay()).to_any() };

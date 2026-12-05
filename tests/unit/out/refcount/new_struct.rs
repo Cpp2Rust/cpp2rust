@@ -61,7 +61,7 @@ fn main_0() -> i32 {
     let mut t: Triple = Triple {
         a: 1,
         b: 0_i32,
-        p: { <Pair>::zero_init() },
+        p: <Pair>::default(),
     };
     assert!((t.a == 1));
     assert!((t.b == 0));
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
     let mut q: Ptr<Triple> = Ptr::alloc(Triple {
         a: 2,
         b: 3,
-        p: { <Pair>::zero_init() },
+        p: <Pair>::default(),
     });
     assert!((q.with(|__s| __s.a) == 2));
     assert!((q.with(|__s| __s.b) == 3));

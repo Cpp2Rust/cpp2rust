@@ -106,7 +106,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut data: [i32; 4] = [0, 0, 0, 0];
     let mut in_: [i32; 4] = [1, 2, 3, 4];
-    let mut cookie: Cookie = unsafe { <Cookie>::zero_init() };
+    let mut cookie: Cookie = <Cookie>::default();
     cookie.x = 2;
     cookie.data = data.as_mut_ptr();
     cookie.in_ = (in_.as_mut_ptr()).cast_const();
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
             && ((data[(3) as usize]) == (8))
     );
     assert!(((unsafe { get_1(&cookie,) }) == (2)));
-    let mut local: Inner = unsafe { <Inner>::zero_init() };
+    let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = ((local.a) * (2));
     local.a.postfix_inc();

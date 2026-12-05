@@ -59,7 +59,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(o, Outer::constructor_1());
-    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new({ <Outer_RunInfo>::zero_init() }));
+    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;
     CopyConstructible::push_copied(

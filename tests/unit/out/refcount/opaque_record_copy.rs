@@ -47,7 +47,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut a: Wrapper_Probe_ = { <Wrapper_Probe_>::zero_init() };
+    let mut a: Wrapper_Probe_ = <Wrapper_Probe_>::default();
     a.tag = 3;
     let mut b: Wrapper_Probe_ = a;
     assert!((b.tag == 3));

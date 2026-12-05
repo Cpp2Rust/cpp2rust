@@ -54,7 +54,7 @@ impl anon_13 {
     }
 }
 thread_local!(
-    pub static anon_13: Value<anon_13> = Rc::new(RefCell::new({ <anon_13>::zero_init() }));
+    pub static anon_13: Value<anon_13> = Rc::new(RefCell::new(<anon_13>::default()));
 );
 pub fn test_14() {
     anon_13::whole(anon_13.with(|v| v.as_pointer())).write(5);
@@ -141,7 +141,7 @@ thread_local!(
     pub static total_32: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub fn test_33() {
-    let tally: Value<Tally_31> = Rc::new(RefCell::new({ <Tally_31>::zero_init() }));
+    let tally: Value<Tally_31> = Rc::new(RefCell::new(<Tally_31>::default()));
     assert!((({ Tally_31::add(tally.as_pointer(), 1,) }) == 11));
     assert!((({ add_in_b_34(1,) }) == 102));
     assert!((total_32.with(|rc| *rc.borrow()) == 11));
@@ -359,7 +359,7 @@ impl anon_62 {
     }
 }
 thread_local!(
-    pub static anon_62: Value<anon_62> = Rc::new(RefCell::new({ <anon_62>::zero_init() }));
+    pub static anon_62: Value<anon_62> = Rc::new(RefCell::new(<anon_62>::default()));
 );
 pub fn set_whole_in_b_15(mut value: i32) {
     anon_62::whole(anon_62.with(|v| v.as_pointer())).write(value);
@@ -450,7 +450,7 @@ thread_local!(
     pub static total_68: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn add_in_b_34(mut amount: i32) -> i32 {
-    let tally: Value<Tally_67> = Rc::new(RefCell::new({ <Tally_67>::zero_init() }));
+    let tally: Value<Tally_67> = Rc::new(RefCell::new(<Tally_67>::default()));
     return ({ Tally_67::add(tally.as_pointer(), amount) });
 }
 thread_local!(

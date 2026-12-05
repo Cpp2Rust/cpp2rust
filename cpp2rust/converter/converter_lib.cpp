@@ -2809,6 +2809,11 @@ bool RefersToPointer(const clang::Stmt *stmt) {
   return std::ranges::any_of(GetAllVars(stmt), IsPointerVar);
 }
 
+bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return !cxx || cxx->hasTrivialDefaultConstructor();
+}
+
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type) {
   auto *record = ctx.getBaseElementType(type)->getAsCXXRecordDecl();

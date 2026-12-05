@@ -93,19 +93,19 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut default_pointers: Ptr<Pointers> = Ptr::alloc_array(
         (0..10_usize)
-            .map(|_| <Pointers>::zero_init())
+            .map(|_| <Pointers>::default())
             .collect::<Box<[Pointers]>>(),
     );
     default_pointers.delete();
     let mut small: Ptr<SmallArrays> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <SmallArrays>::zero_init())
+            .map(|_| <SmallArrays>::default())
             .collect::<Box<[SmallArrays]>>(),
     );
     small.delete();
     let mut big: Ptr<BigArray> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <BigArray>::zero_init())
+            .map(|_| <BigArray>::default())
             .collect::<Box<[BigArray]>>(),
     );
     big.delete();

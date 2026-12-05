@@ -70,12 +70,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut list: list_head = unsafe { <list_head>::zero_init() };
+    let mut list: list_head = <list_head>::default();
     list = list_head {
         next: (&mut list as *mut list_head),
     };
     assert!(((list.next) == (&mut list as *mut list_head)));
-    let mut n: node = unsafe { <node>::zero_init() };
+    let mut n: node = <node>::default();
     n = node {
         value: 42,
         value_ptr: (&mut n.value as *mut i32),
@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
     assert!(((n.value_ptr) == (&mut n.value as *mut i32)));
     (*n.value_ptr) = 7;
     assert!(((n.value) == (7)));
-    let mut arr: [list_head; 2] = [unsafe { <list_head>::zero_init() }; 2];
+    let mut arr: [list_head; 2] = [<list_head>::default(); 2];
     arr = [
         list_head {
             next: (&mut arr[(1) as usize] as *mut list_head),
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((d.next) == (&mut d as *mut node_with_defaults)));
     assert!(((d.value) == (3)));
-    let mut called: list_head = unsafe { <list_head>::zero_init() };
+    let mut called: list_head = <list_head>::default();
     called = list_head {
         next: (unsafe { init_0((&mut called as *mut list_head)) }),
     };

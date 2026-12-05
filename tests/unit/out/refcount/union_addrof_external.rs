@@ -94,7 +94,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let c: Value<Container> = { <Value<Container>>::zero_init() };
+    let c: Value<Container> = <Value<Container>>::default();
     {
         let mut __tmp_0 = { (c.as_pointer()).to_any() };
         __tmp_0.memset((0) as u8, 128usize);

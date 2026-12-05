@@ -109,7 +109,7 @@ fn main_0() -> i32 {
     assert!(((p.read()) == 1));
     p.write(5);
     assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));
-    let t: Value<Table> = Rc::new(RefCell::new({ <Table>::zero_init() }));
+    let t: Value<Table> = Rc::new(RefCell::new(<Table>::default()));
     assert!(((({ Table::operator_index(1,) }).read()) == 8));
     ({ Table::operator_index(1) }).write(80);
     assert!(

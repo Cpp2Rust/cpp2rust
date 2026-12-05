@@ -61,7 +61,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ctx: context = unsafe { <context>::zero_init() };
+    let mut ctx: context = <context>::default();
     ctx.verbose = 1;
     ctx.last_error = 0;
     (unsafe {
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     assert!(((ctx.last_error) == (42)));
-    let mut v: value = unsafe { <value>::zero_init() };
+    let mut v: value = <value>::default();
     v.l = ((1_i64) << (40));
     assert!(((unsafe { pick_1(1, Box::new([(v).into(),])) }) == ((1_i64) << (40))));
     v.i = 7;

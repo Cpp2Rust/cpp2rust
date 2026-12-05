@@ -77,7 +77,7 @@ unsafe fn main_0() -> i32 {
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));
-    let mut filt: FieldIsLibcType = unsafe { <FieldIsLibcType>::zero_init() };
+    let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));
     return 0;

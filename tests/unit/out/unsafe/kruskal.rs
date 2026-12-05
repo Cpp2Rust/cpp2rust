@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
     let mut graph: Graph = Graph {
         edges: Some(
             (0..(E as usize))
-                .map(|_| unsafe { <Edge>::zero_init() })
+                .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
         ),
         V: V,

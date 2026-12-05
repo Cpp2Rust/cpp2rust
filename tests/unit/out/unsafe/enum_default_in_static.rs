@@ -25,7 +25,7 @@ pub struct Config {
     pub mode: Mode,
 }
 pub static mut config_0: std::cell::LazyCell<Config> =
-    std::cell::LazyCell::new(|| unsafe { unsafe { <Config>::zero_init() } });
+    std::cell::LazyCell::new(|| unsafe { <Config>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

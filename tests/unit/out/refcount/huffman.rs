@@ -256,7 +256,7 @@ pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
         next: 0,
         alloc: Some(Rc::new(RefCell::new(
             (0..10000_usize)
-                .map(|_| <MinHeapNode>::zero_init())
+                .map(|_| <MinHeapNode>::default())
                 .collect::<Box<[_]>>(),
         ))),
     })));

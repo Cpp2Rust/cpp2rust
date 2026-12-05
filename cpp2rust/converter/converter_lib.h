@@ -589,6 +589,8 @@ bool RefersToPointer(const clang::Stmt *stmt);
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type);
 
+bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
+
 bool ReferencesThis(const clang::Stmt *stmt);
 
 // Whether evaluating `stmt` reads a value from memory, e.g., a pointer.

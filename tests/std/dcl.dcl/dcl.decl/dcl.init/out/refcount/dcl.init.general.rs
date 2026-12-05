@@ -68,7 +68,7 @@ pub fn test_1() {
             ) as isize))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
-        { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
+        <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
     assert!((holder.selector).is_null());
     assert!(
         (holder.selector
@@ -188,9 +188,8 @@ pub struct p6_2_zero_initialized_class_Outer {
     pub inners: Box<[p6_2_zero_initialized_class_Inner]>,
 }
 thread_local!(
-    pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> = Rc::new(RefCell::new({
-        <p6_2_zero_initialized_class_Outer>::zero_init()
-    }));
+    pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
+        Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
 );
 pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
     assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
@@ -220,12 +219,11 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
 }
 pub fn test_15() {
     ({ check_14(static_outer_13.with(|v| v.as_pointer())) });
-    let value_outer: Value<p6_2_zero_initialized_class_Outer> = Rc::new(RefCell::new({
-        <p6_2_zero_initialized_class_Outer>::zero_init()
-    }));
+    let value_outer: Value<p6_2_zero_initialized_class_Outer> =
+        Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
     ({ check_14(value_outer.as_pointer()) });
     let mut heap_outer: Ptr<p6_2_zero_initialized_class_Outer> =
-        Ptr::alloc({ <p6_2_zero_initialized_class_Outer>::zero_init() });
+        Ptr::alloc(<p6_2_zero_initialized_class_Outer>::default());
     ({ check_14((heap_outer).clone()) });
     heap_outer.delete();
 }
@@ -255,9 +253,7 @@ impl p6_3_zero_initialized_union_Number {
 }
 thread_local!(
     pub static static_number_16: Value<p6_3_zero_initialized_union_Number> =
-        Rc::new(RefCell::new({
-            <p6_3_zero_initialized_union_Number>::zero_init()
-        }));
+        Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
 );
 pub fn test_17() {
     assert!(
@@ -265,9 +261,8 @@ pub fn test_17() {
             .read())
             == 0)
     );
-    let value_number: Value<p6_3_zero_initialized_union_Number> = Rc::new(RefCell::new({
-        <p6_3_zero_initialized_union_Number>::zero_init()
-    }));
+    let value_number: Value<p6_3_zero_initialized_union_Number> =
+        Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
     assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
 }
 #[derive(
@@ -305,7 +300,7 @@ thread_local!(
     pub static static_pairs_20: Value<Box<[p6_4_zero_initialized_array_Pair]>> =
         Rc::new(RefCell::new(
             (0..2)
-                .map(|_| <p6_4_zero_initialized_array_Pair>::zero_init())
+                .map(|_| <p6_4_zero_initialized_array_Pair>::default())
                 .collect::<Box<[p6_4_zero_initialized_array_Pair]>>(),
         ));
 );

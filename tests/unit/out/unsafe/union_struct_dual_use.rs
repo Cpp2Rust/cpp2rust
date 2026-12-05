@@ -57,11 +57,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut standalone: Inner = unsafe { <Inner>::zero_init() };
+    let mut standalone: Inner = <Inner>::default();
     standalone.a = 3;
     standalone.b = 4;
     assert!(((unsafe { sum_inner_0((&mut standalone as *mut Inner),) }) == (7)));
-    let mut outer: Outer = unsafe { <Outer>::zero_init() };
+    let mut outer: Outer = <Outer>::default();
     {
         let mut __tmp_0 = { ((&mut outer as *mut Outer) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;

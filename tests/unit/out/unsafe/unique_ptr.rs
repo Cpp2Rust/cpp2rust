@@ -141,7 +141,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
 pub unsafe fn Consume_1(mut safe_ptr: Option<Box<SafePointer>>) -> i32 {
     let mut x: Option<Box<SafePointer>> = safe_ptr.take();
     let mut p: Option<Box<Pair>> = Some(Box::from_raw(
-        (Box::leak(Box::new(unsafe { <Pair>::zero_init() })) as *mut Pair),
+        (Box::leak(Box::new(<Pair>::default())) as *mut Pair),
     ));
     return ((*(*x.as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const SafePointer as *mut SafePointer
@@ -198,7 +198,7 @@ pub unsafe fn RndStuff_2() {
     }
     let mut x3: Option<Box<[Pair]>> = Some(
         (0..10_usize)
-            .map(|_| unsafe { <Pair>::zero_init() })
+            .map(|_| <Pair>::default())
             .collect::<Box<[_]>>(),
     );
     {
@@ -238,7 +238,7 @@ pub unsafe fn RndStuff_2() {
     }
     x3 = Some(Box::from_raw(Box::leak(
         (0..50_usize)
-            .map(|_| unsafe { <Pair>::zero_init() })
+            .map(|_| <Pair>::default())
             .collect::<Box<[Pair]>>(),
     )));
     {

@@ -533,7 +533,7 @@ fn main_0() -> i32 {
     let chunks: Value<Vec<Chunk>> = Rc::new(RefCell::new(Vec::new()));
     ({ shrink_through_ptr_2((chunks.as_pointer())) });
     assert!(({ (*chunks.borrow()).is_empty() }));
-    let w: Value<Writer> = Rc::new(RefCell::new({ <Writer>::zero_init() }));
+    let w: Value<Writer> = Rc::new(RefCell::new(<Writer>::default()));
     (*w.borrow_mut()).chunk.data = 42;
     (*w.borrow_mut()).output = (chunks.as_pointer());
     ({ nested_push_move_3((w.as_pointer())) });

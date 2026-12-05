@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
     assert!(((td as u32) == ((TdEnum_enum_TD_A as i32) as u32)));
     td = TdEnum_enum_TD_B;
     assert!(((td as u32) == ((TdEnum_enum_TD_B as i32) as u32)));
-    let mut w: WithAnonField = unsafe { <WithAnonField>::zero_init() };
+    let mut w: WithAnonField = <WithAnonField>::default();
     w.field = anon_2_FIELD_A;
     assert!(((w.field as u32) == ((anon_2_FIELD_A as i32) as u32)));
     w.field = anon_2_FIELD_B;

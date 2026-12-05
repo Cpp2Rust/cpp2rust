@@ -154,31 +154,31 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let w: Value<widget> = { <Value<widget>>::zero_init() };
+    let w: Value<widget> = <Value<widget>>::default();
     (*w.borrow_mut()).id = 7;
     (*w.borrow_mut()).mode = widget_enum_MODE_ACTIVE;
     assert!((({ is_active_0((w.as_pointer()),) }) != 0));
     (*w.borrow_mut()).mode = widget_enum_MODE_DONE;
     assert!((({ (*w.borrow()).mode } as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
-    let mut p: point_struct = { <point_struct>::zero_init() };
+    let mut p: point_struct = <point_struct>::default();
     p.x = 3;
     p.y = 4;
     assert!(((p.x + p.y) == 7));
-    let up: Value<point> = { <Value<point>>::zero_init() };
+    let up: Value<point> = <Value<point>>::default();
     point::whole(up.as_pointer()).write(5);
     assert!(((point::whole(up.as_pointer()).read()) == 5));
-    let b: Value<slot_union> = { <Value<slot_union>>::zero_init() };
+    let b: Value<slot_union> = <Value<slot_union>>::default();
     slot_union::i(b.as_pointer()).write(9);
     assert!(((slot_union::i(b.as_pointer()).read()) == 9));
     let mut e: slot = slot_SLOT_B;
     assert!(((e as u32) == ((slot_SLOT_B as i32) as u32)));
-    let mut inner_tag: Inner = { <Inner>::zero_init() };
+    let mut inner_tag: Inner = <Inner>::default();
     inner_tag.tag_field = 11;
     assert!((inner_tag.tag_field == 11));
-    let mut inner_typedef: Inner_struct = { <Inner_struct>::zero_init() };
+    let mut inner_typedef: Inner_struct = <Inner_struct>::default();
     inner_typedef.typedef_field = 22;
     assert!((inner_typedef.typedef_field == 22));
-    let mut o: Outer = { <Outer>::zero_init() };
+    let mut o: Outer = <Outer>::default();
     o.field.tag_field = 33;
     assert!((o.field.tag_field == 33));
     assert!(({ (*w.borrow()).id } == 7));

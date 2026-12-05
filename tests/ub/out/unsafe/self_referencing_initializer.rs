@@ -31,7 +31,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0_i32;
     x = ((x) + (1));
-    let mut p: pair = unsafe { <pair>::zero_init() };
+    let mut p: pair = <pair>::default();
     p = pair {
         a: 1,
         b: ((p.a) + (1)),
