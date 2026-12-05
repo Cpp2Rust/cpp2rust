@@ -100,8 +100,17 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(0_i32);
-        field!(this, items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        {
+            Bag {
+                n: 0_i32,
+                items: Vec::new(),
+            }
+        }
     }
 }
 pub fn adjacent_arrays_0() {
@@ -373,7 +382,7 @@ pub fn nested_5() {
     assert!(({ ((*m.borrow())[(1) as usize][(1) as usize] == 42) }));
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
-    object!(b, Bag::constructor_1());
+    let b: Value<Bag> = Rc::new(RefCell::new(<Bag>::default()));
     if 4_usize > (*b.borrow()).items.capacity() as usize {
         let len_0 = (*b.borrow()).items.len();
         (*b.borrow_mut())

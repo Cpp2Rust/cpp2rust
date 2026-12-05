@@ -43,8 +43,17 @@ pub struct Foo {
 }
 impl Foo {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(Vec::new());
-        (&raw mut (*this).b).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Foo {
+    fn default() -> Self {
+        unsafe {
+            Foo {
+                a: Vec::new(),
+                b: Vec::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -425,7 +434,7 @@ unsafe fn main_0() -> i32 {
         ((((v10.len()) == (1_usize)) && ((v10[(0_usize)]) == (4))) && ((v11.len()) == (3_usize)))
             && ((v11[(2_usize)]) == (3))
     );
-    object_unsafe!(foo, Foo::constructor_1());
+    let mut foo: Foo = <Foo>::default();
     {
         let mut __tmp_15: i32 = 5;
         foo.a.push_moved(&mut __tmp_15)

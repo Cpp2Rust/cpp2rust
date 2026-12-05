@@ -67,7 +67,12 @@ pub struct Seven {
 }
 impl Seven {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(7);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Seven {
+    fn default() -> Self {
+        unsafe { Seven { v: 7 } }
     }
 }
 pub fn main() {

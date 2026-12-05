@@ -1383,7 +1383,8 @@ const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
   if (ctor->isCopyOrMoveConstructor()) {
     return IsConvertibleCopyOrMoveConstructor(ctor) ? construct : nullptr;
   }
-  return ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)
+  return (ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)) &&
+                 !ConstructsDefaultValue(ctor)
              ? construct
              : nullptr;
 }
@@ -2812,6 +2813,85 @@ bool RefersToPointer(const clang::Stmt *stmt) {
 bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   return !cxx || cxx->hasTrivialDefaultConstructor();
+}
+
+clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
+                                 const clang::FieldDecl *field) {
+  for (const auto *init : ctor->inits()) {
+    if (init->isMemberInitializer() && init->getMember() == field) {
+      return init->getInit();
+    }
+  }
+  return field->getInClassInitializer();
+}
+
+static bool IsValueDefaultFieldInit(const clang::FieldDecl *field,
+                                    const clang::Expr *init) {
+  if (auto *default_init = clang::dyn_cast_or_null<clang::CXXDefaultInitExpr>(
+          init ? init->IgnoreImplicit() : nullptr)) {
+    init = default_init->getExpr();
+  }
+  if (init && ReferencesThis(init)) {
+    return false;
+  }
+  auto *record =
+      field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
+  if (!record || !IsUserDefinedDecl(record)) {
+    return true;
+  }
+  if (!HasValueDefaultConstructor(record)) {
+    return false;
+  }
+  if (!init) {
+    return true;
+  }
+  init = init->IgnoreImplicit();
+  if (auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init)) {
+    return construct->getConstructor()->isDefaultConstructor() &&
+           construct->getNumArgs() == 0;
+  }
+  if (auto *list = clang::dyn_cast<clang::InitListExpr>(init)) {
+    return list->getNumInits() == 0;
+  }
+  return clang::isa<clang::ImplicitValueInitExpr>(init);
+}
+
+bool ConstructsDefaultValue(const clang::CXXConstructorDecl *ctor) {
+  auto *parent = ctor->getParent();
+  if (!ctor->isDefaultConstructor() || !IsUserDefinedDecl(parent)) {
+    return false;
+  }
+  auto *default_ctor = GetConvertedDefaultConstructor(parent);
+  return default_ctor &&
+         default_ctor->getCanonicalDecl() == ctor->getCanonicalDecl() &&
+         HasValueDefaultConstructor(parent);
+}
+
+bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
+  if (IsTriviallyDefaultConstructible(decl)) {
+    return true;
+  }
+  auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
+  auto *ctor = GetConvertedDefaultConstructor(cxx);
+  if (!ctor || ctor->getNumParams() != 0 || cxx->isPolymorphic() ||
+      cxx->getNumBases() != 0) {
+    return false;
+  }
+  auto *definition =
+      clang::dyn_cast_or_null<clang::CXXConstructorDecl>(ctor->getDefinition());
+  if (!definition) {
+    return false;
+  }
+  if (auto *body = definition->getBody()) {
+    auto *compound = clang::dyn_cast<clang::CompoundStmt>(body);
+    if (!compound || !compound->body_empty()) {
+      return false;
+    }
+  }
+  return llvm::all_of(cxx->fields(), [&](const clang::FieldDecl *field) {
+    return IsValueDefaultFieldInit(field,
+                                   GetFieldInitializer(definition, field));
+  });
 }
 
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,

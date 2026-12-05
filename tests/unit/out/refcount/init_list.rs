@@ -80,7 +80,12 @@ pub struct Seven {
 }
 impl Seven {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(7);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Seven {
+    fn default() -> Self {
+        { Seven { v: 7 } }
     }
 }
 pub fn main() {

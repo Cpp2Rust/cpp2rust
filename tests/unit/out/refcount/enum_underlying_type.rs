@@ -45,7 +45,16 @@ pub struct HoldsEmpty {
 }
 impl HoldsEmpty {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, e).write(<Empty>::default());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HoldsEmpty {
+    fn default() -> Self {
+        {
+            HoldsEmpty {
+                e: <Empty>::default(),
+            }
+        }
     }
 }
 pub fn main() {
@@ -79,10 +88,10 @@ fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == -2_i32));
     assert!((((Scoped_POS as i8) as i32) == 2));
-    object!(he, HoldsEmpty::constructor_1());
-    assert!(!({ (*he.borrow()).e }));
+    let mut he: HoldsEmpty = <HoldsEmpty>::default();
+    assert!(!(he.e));
     let mut ev: Empty = <Empty>::default();
-    assert!(((ev as i32) == ({ (*he.borrow()).e } as i32)));
+    assert!(((ev as i32) == (he.e as i32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

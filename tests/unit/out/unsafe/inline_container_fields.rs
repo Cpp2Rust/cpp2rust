@@ -28,9 +28,18 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).id).write(0_i32);
-        (&raw mut (*this).hist).write([0_i32; 4]);
-        (&raw mut (*this).coeffs).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Elem {
+    fn default() -> Self {
+        unsafe {
+            Elem {
+                id: 0_i32,
+                hist: [0_i32; 4],
+                coeffs: Vec::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -57,11 +66,20 @@ pub struct State {
 }
 impl State {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).count).write(0_i32);
-        (&raw mut (*this).grid).write([[0_i32; 3]; 2]);
-        (&raw mut (*this).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
-        (&raw mut (*this).elems).write(Vec::new());
-        (&raw mut (*this).rows).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for State {
+    fn default() -> Self {
+        unsafe {
+            State {
+                count: 0_i32,
+                grid: [[0_i32; 3]; 2],
+                arr: std::array::from_fn::<_, 3, _>(|_| 0_i32),
+                elems: Vec::new(),
+                rows: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
@@ -143,7 +161,7 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Counted>>) {
         let o = (o.as_ptr() as *const Counted);
@@ -172,6 +190,11 @@ impl MoveAssignableUnsafe for Counted {
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
         return &mut (*this);
+    }
+}
+impl Default for Counted {
+    fn default() -> Self {
+        unsafe { Counted { v: 0 } }
     }
 }
 pub fn main() {

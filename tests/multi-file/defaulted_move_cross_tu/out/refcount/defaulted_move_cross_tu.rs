@@ -61,7 +61,12 @@ impl T {
         return (((*this.upgrade().deref()).v.len()) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for T {
+    fn default() -> Self {
+        { T { v: Vec::new() } }
     }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
@@ -100,7 +105,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         u.clone(),
         RvalueRef::bind(t.as_pointer())
     ));
-    object!(w, T::constructor_1());
+    let w: Value<T> = Rc::new(RefCell::new(<T>::default()));
     assign!(w = RvalueRef(u));
     assert!(
         ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))

@@ -1025,6 +1025,9 @@ protected:
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
+  virtual void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
+                                   const clang::CXXConstructorDecl *ctor);
+
   // The CopyAssignable and MoveAssignable impls that call a copy assignment
   // operator that isn't their method (GetWrappedCopyAssignment).
   void AddAssignmentTraits(const clang::CXXRecordDecl *decl);

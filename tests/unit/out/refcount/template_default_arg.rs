@@ -27,10 +27,15 @@ pub struct A {
 }
 impl A {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(1);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
+    }
+}
+impl Default for A {
+    fn default() -> Self {
+        { A { v: 1 } }
     }
 }
 #[derive(
@@ -53,7 +58,12 @@ pub struct B {
 }
 impl B {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(2);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for B {
+    fn default() -> Self {
+        { B { v: 2 } }
     }
 }
 #[derive(
@@ -124,15 +134,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(
-        (({
-            used_0({
-                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                A::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        }) == 1)
-    );
+    assert!((({ used_0(<A>::default(),) }) == 1));
     assert!(
         (({
             used_0({
@@ -142,15 +144,7 @@ fn main_0() -> i32 {
             })
         }) == 5)
     );
-    assert!(
-        (({
-            used_1({
-                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                B::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        }) == 2)
-    );
+    assert!((({ used_1(<B>::default(),) }) == 2));
     assert!(
         (({
             scaled_2(

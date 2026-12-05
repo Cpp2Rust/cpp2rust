@@ -403,8 +403,17 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
 }
 impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, zeroed).write(0_i32);
-        field!(this, five).write(5);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    fn default() -> Self {
+        {
+            p9_1_2_zero_then_default_initialized_WithDefaultMember {
+                zeroed: 0_i32,
+                five: 5,
+            }
+        }
     }
 }
 #[derive(
@@ -427,7 +436,12 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, untouched).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    fn default() -> Self {
+        { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
 }
 #[derive(
@@ -453,39 +467,35 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, number).write(0_i32);
-        p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(field_ptr!(
-            this, member
-        ));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    fn default() -> Self {
+        {
+            p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+                number: 0_i32,
+                member: <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::default(),
+            }
+        }
     }
 }
 pub fn test_22() {
-    object!(
-        value,
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1()
-    );
-    assert!(({ (*value.borrow()).zeroed } == 0));
-    assert!(({ (*value.borrow()).five } == 5));
-    let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> = {
-        let __p = Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init());
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1(__p.clone());
-        __p
-    };
+    let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
+        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
+    assert!((value.zeroed == 0));
+    assert!((value.five == 5));
+    let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> =
+        Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default());
     assert!((heap.with(|__s| __s.zeroed) == 0));
     assert!((heap.with(|__s| __s.five) == 5));
     heap.delete();
-    object!(
-        holder,
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1()
-    );
-    assert!(({ (*holder.borrow()).number } == 0));
-    assert!(({ (*holder.borrow()).member.untouched } == 0));
-    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = {
-        let __p =
-            Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init());
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1(__p.clone());
-        __p
-    };
+    let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
+        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
+    assert!((holder.number == 0));
+    assert!((holder.member.untouched == 0));
+    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> =
+        Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default());
     assert!((heap_holder.with(|__s| __s.number) == 0));
     assert!((heap_holder.with(|__s| __s.member.untouched) == 0));
     heap_holder.delete();

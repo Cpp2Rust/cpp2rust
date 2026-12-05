@@ -49,7 +49,12 @@ impl MyContainer_int_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_int_ {
+    fn default() -> Self {
+        { MyContainer_int_ { vec_: Vec::new() } }
     }
 }
 #[derive(
@@ -95,7 +100,12 @@ impl MyContainer_char_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_char_ {
+    fn default() -> Self {
+        { MyContainer_char_ { vec_: Vec::new() } }
     }
 }
 #[derive(
@@ -141,7 +151,12 @@ impl MyContainer_float_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_float_ {
+    fn default() -> Self {
+        { MyContainer_float_ { vec_: Vec::new() } }
     }
 }
 #[derive(
@@ -406,7 +421,7 @@ fn main_0() -> i32 {
     assert!((({ Boxed_long_::twice(10_i64,) }) == 20_i64));
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_::plus(bl.as_pointer(), 1_i64,) }) == 8_i64));
-    object!(imc, MyContainer_int_::constructor_1());
+    let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::default()));
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -418,7 +433,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_int_::pop_back(imc.as_pointer()) });
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
-    object!(cmc, MyContainer_char_::constructor_1());
+    let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::default()));
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -431,7 +446,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_char_::pop_back(cmc.as_pointer()) });
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
-    object!(fmc, MyContainer_float_::constructor_1());
+    let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::default()));
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));

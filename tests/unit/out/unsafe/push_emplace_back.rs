@@ -58,8 +58,17 @@ pub struct JPEGData {
 }
 impl JPEGData {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).com_data).write(Vec::new());
-        (&raw mut (*this).app_data).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for JPEGData {
+    fn default() -> Self {
+        unsafe {
+            JPEGData {
+                com_data: Vec::new(),
+                app_data: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
@@ -148,8 +157,7 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).first).write(-1_i32);
-        (&raw mut (*this).second).write(-1_i32);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut a: i32) {
         (&raw mut (*this).first).write(a);
@@ -160,12 +168,18 @@ impl Pair {
         (&raw mut (*this).second).write(((b) * (2)));
     }
 }
+impl Default for Pair {
+    fn default() -> Self {
+        unsafe {
+            Pair {
+                first: -1_i32,
+                second: -1_i32,
+            }
+        }
+    }
+}
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
-    (*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
-        Pair::constructor_1(&raw mut __v);
-        __v
-    });
+    (*pairs).push_mut(<Pair>::default());
     (*pairs).push_mut({
         let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
         Pair::constructor_2(&raw mut __v, 3);
@@ -183,11 +197,7 @@ pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
         Pair::constructor_3(&raw mut __v, 6, 7);
         __v
     });
-    (*queue).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
-        Pair::constructor_1(&raw mut __v);
-        __v
-    });
+    (*queue).push_mut(<Pair>::default());
 }
 pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
     (*values).push_mut(0_i64);
@@ -251,8 +261,17 @@ pub struct Bytes {
 }
 impl Bytes {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(Vec::new());
-        (&raw mut (*this).b).write([0_u8; 3]);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bytes {
+    fn default() -> Self {
+        unsafe {
+            Bytes {
+                v: Vec::new(),
+                b: [0_u8; 3],
+            }
+        }
     }
 }
 pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
@@ -357,7 +376,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { push_param_0((&mut vecs as *mut Vec<Vec<u8>>)) });
     assert!(((vecs.len()) == (1_usize)));
     assert!(vecs[(0_usize)].is_empty());
-    object_unsafe!(jpg, JPEGData::constructor_1());
+    let mut jpg: JPEGData = <JPEGData>::default();
     (unsafe { push_local_from_field_1((&mut jpg as *mut JPEGData), true) });
     assert!(((jpg.com_data.len()) == (1_usize)));
     assert!(((jpg.com_data[(0_usize)].len()) == (3_usize)));

@@ -346,8 +346,17 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
 }
 impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).zeroed).write(0_i32);
-        (&raw mut (*this).five).write(5);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    fn default() -> Self {
+        unsafe {
+            p9_1_2_zero_then_default_initialized_WithDefaultMember {
+                zeroed: 0_i32,
+                five: 5,
+            }
+        }
     }
 }
 #[repr(C)]
@@ -367,7 +376,12 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).untouched).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    fn default() -> Self {
+        unsafe { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
 }
 #[repr(C)]
@@ -388,26 +402,28 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).number).write(0_i32);
-        p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(
-            &raw mut (*this).member,
-        );
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    fn default() -> Self {
+        unsafe {
+            p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+                number: 0_i32,
+                member: <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::default(),
+            }
+        }
     }
 }
 pub unsafe fn test_22() {
-    object_unsafe!(
-        value,
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1()
-    );
+    let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
+        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
     assert!(((value.zeroed) == (0)));
     assert!(((value.five) == (5)));
-    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = {
-        let __p: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = Box::leak(Box::new(
-            <p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init(),
-        ));
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1(__p);
-        __p
-    };
+    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = (Box::leak(
+        Box::new(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default()),
+    )
+        as *mut p9_1_2_zero_then_default_initialized_WithDefaultMember);
     assert!((((*heap).zeroed) == (0)));
     assert!((((*heap).five) == (5)));
     {
@@ -416,19 +432,14 @@ pub unsafe fn test_22() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    object_unsafe!(
-        holder,
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1()
-    );
+    let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
+        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
     assert!(((holder.number) == (0)));
     assert!(((holder.member.untouched) == (0)));
-    let mut heap_holder: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone = {
-        let __p: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone = Box::leak(
-            Box::new(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init()),
-        );
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1(__p);
-        __p
-    };
+    let mut heap_holder: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
+        (Box::leak(Box::new(
+            <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default(),
+        )) as *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone);
     assert!((((*heap_holder).number) == (0)));
     assert!((((*heap_holder).member.untouched) == (0)));
     {

@@ -81,7 +81,12 @@ impl Counter {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Counter {
+    fn default() -> Self {
+        { Counter { n: 0 } }
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
@@ -143,7 +148,7 @@ fn main_0() -> i32 {
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
-    object!(counter, Counter::constructor_1());
+    let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
     ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;

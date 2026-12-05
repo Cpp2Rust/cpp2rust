@@ -41,7 +41,12 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 }
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    fn default() -> Self {
+        { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }
     }
 }
 pub fn test_0() {

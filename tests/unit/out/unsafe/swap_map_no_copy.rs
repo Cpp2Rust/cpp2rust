@@ -21,7 +21,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
@@ -51,6 +51,11 @@ impl MoveAssignableUnsafe for Tracked {
         return &mut (*this);
     }
 }
+impl Default for Tracked {
+    fn default() -> Self {
+        unsafe { Tracked { v: 0 } }
+    }
+}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
@@ -65,8 +70,17 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn constructor_1(this: *mut Self) {
-        Tracked::constructor_1(&raw mut (*this).x);
-        Tracked::constructor_1(&raw mut (*this).y);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Pair {
+    fn default() -> Self {
+        unsafe {
+            Pair {
+                x: <Tracked>::default(),
+                y: <Tracked>::default(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -83,16 +97,17 @@ pub struct Arrays {
 }
 impl Arrays {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(std::array::from_fn::<_, 2, _>(|_| {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_1(&raw mut __v);
-            __v
-        }));
-        (&raw mut (*this).b).write(std::array::from_fn::<_, 2, _>(|_| {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_1(&raw mut __v);
-            __v
-        }));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Arrays {
+    fn default() -> Self {
+        unsafe {
+            Arrays {
+                a: std::array::from_fn::<_, 2, _>(|_| <Tracked>::default()),
+                b: std::array::from_fn::<_, 2, _>(|_| <Tracked>::default()),
+            }
+        }
     }
 }
 pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
@@ -256,7 +271,12 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        unsafe { Owner { p: None } }
     }
 }
 pub fn main() {
@@ -538,7 +558,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object_unsafe!(arrays, Arrays::constructor_1());
+    let mut arrays: Arrays = <Arrays>::default();
     arrays.a[(0) as usize].v = 1;
     arrays.b[(1) as usize].v = 2;
     {

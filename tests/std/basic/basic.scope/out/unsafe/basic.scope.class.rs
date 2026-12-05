@@ -32,14 +32,17 @@ impl p1_member_hides_namespace_variable_HasBalance {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).balance).write(7);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p1_member_hides_namespace_variable_HasBalance {
+    fn default() -> Self {
+        unsafe { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
     }
 }
 pub unsafe fn test_1() {
-    object_unsafe!(
-        object,
-        p1_member_hides_namespace_variable_HasBalance::constructor_1()
-    );
+    let mut object: p1_member_hides_namespace_variable_HasBalance =
+        <p1_member_hides_namespace_variable_HasBalance>::default();
     assert!(
         ((unsafe { p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,) })
             == (10))
@@ -72,7 +75,12 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 }
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).held).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    fn default() -> Self {
+        unsafe { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
 }
 pub static mut initial_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 });
@@ -89,10 +97,8 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 }
 pub unsafe fn test_5() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (7)));
-    object_unsafe!(
-        object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
-    );
+    let mut object: p1_out_of_class_definition_is_in_class_scope_HasStaticTotal =
+        <p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default();
     assert!(
         ((unsafe {
             p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(&raw mut object, 4)

@@ -24,10 +24,15 @@ pub struct A {
 }
 impl A {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(1);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
+    }
+}
+impl Default for A {
+    fn default() -> Self {
+        unsafe { A { v: 1 } }
     }
 }
 #[repr(C)]
@@ -47,7 +52,12 @@ pub struct B {
 }
 impl B {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(2);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for B {
+    fn default() -> Self {
+        unsafe { B { v: 2 } }
     }
 }
 #[repr(C)]
@@ -114,15 +124,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(
-        ((unsafe {
-            used_0({
-                let mut __v: A = ZeroInitializationUnsafe::zero_init();
-                A::constructor_1(&raw mut __v);
-                __v
-            })
-        }) == (1))
-    );
+    assert!(((unsafe { used_0(<A>::default(),) }) == (1)));
     assert!(
         ((unsafe {
             used_0({
@@ -132,15 +134,7 @@ unsafe fn main_0() -> i32 {
             })
         }) == (5))
     );
-    assert!(
-        ((unsafe {
-            used_1({
-                let mut __v: B = ZeroInitializationUnsafe::zero_init();
-                B::constructor_1(&raw mut __v);
-                __v
-            })
-        }) == (2))
-    );
+    assert!(((unsafe { used_1(<B>::default(),) }) == (2)));
     assert!(
         ((unsafe {
             scaled_2(

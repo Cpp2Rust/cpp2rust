@@ -64,7 +64,7 @@ pub struct NonConstAssign {
 }
 impl NonConstAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn operator_assign_2(
         this: *mut Self,
@@ -79,6 +79,11 @@ impl NonConstAssign {
     ) -> *mut NonConstAssign {
         (*this).mark = (((*o).mark) + (10));
         return &mut (*this);
+    }
+}
+impl Default for NonConstAssign {
+    fn default() -> Self {
+        unsafe { NonConstAssign { mark: 0 } }
     }
 }
 #[repr(C)]
@@ -100,7 +105,7 @@ pub struct RefQualified {
 }
 impl RefQualified {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignableUnsafe for RefQualified {
@@ -111,6 +116,11 @@ impl CopyAssignableUnsafe for RefQualified {
         let o = (o.as_ptr() as *const RefQualified);
         (*this).mark = (((*o).mark) + (1));
         return &mut (*this);
+    }
+}
+impl Default for RefQualified {
+    fn default() -> Self {
+        unsafe { RefQualified { mark: 0 } }
     }
 }
 #[repr(C)]
@@ -192,7 +202,7 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).w).write(Vec::new());
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignableUnsafe for ExplicitOperatorCall {
@@ -205,6 +215,11 @@ impl CopyAssignableUnsafe for ExplicitOperatorCall {
             CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, LvalueRefUnsafe::bind(&(*o).w));
         };
         return &mut (*this);
+    }
+}
+impl Default for ExplicitOperatorCall {
+    fn default() -> Self {
+        unsafe { ExplicitOperatorCall { w: Vec::new() } }
     }
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -297,7 +312,7 @@ pub struct VoidAssign {
 }
 impl VoidAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn copy_assign(this: *mut Self, o: *const VoidAssign) {
         (*this).x = (((*o).x) + (5));
@@ -313,6 +328,11 @@ impl MoveAssignableUnsafe for VoidAssign {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
         VoidAssign::copy_assign(this, (src.as_ptr() as *mut VoidAssign));
         this
+    }
+}
+impl Default for VoidAssign {
+    fn default() -> Self {
+        unsafe { VoidAssign { x: 0 } }
     }
 }
 #[repr(C)]
@@ -336,7 +356,16 @@ pub struct HoldsVoidAssign {
 }
 impl HoldsVoidAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
-        VoidAssign::constructor_1(&raw mut (*this).v);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HoldsVoidAssign {
+    fn default() -> Self {
+        unsafe {
+            HoldsVoidAssign {
+                v: <VoidAssign>::default(),
+            }
+        }
     }
 }
 pub fn main() {
@@ -398,16 +427,16 @@ unsafe fn main_0() -> i32 {
     assert!(((h.p.v) == (2)) && ((h.p.keep) == (40)));
     assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
-    object_unsafe!(n, NonConstAssign::constructor_1());
-    object_unsafe!(n1, NonConstAssign::constructor_1());
-    object_unsafe!(n2, NonConstAssign::constructor_1());
-    object_unsafe!(cn, NonConstAssign::constructor_1());
+    let mut n: NonConstAssign = <NonConstAssign>::default();
+    let mut n1: NonConstAssign = <NonConstAssign>::default();
+    let mut n2: NonConstAssign = <NonConstAssign>::default();
+    let cn: NonConstAssign = <NonConstAssign>::default();
     (unsafe { NonConstAssign::operator_assign_2(&raw mut n1, &mut n) });
     (unsafe { NonConstAssign::operator_assign_3(&raw mut n2, &cn) });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
-    object_unsafe!(r, RefQualified::constructor_1());
-    object_unsafe!(r1, RefQualified::constructor_1());
+    let mut r: RefQualified = <RefQualified>::default();
+    let mut r1: RefQualified = <RefQualified>::default();
     assign_unsafe!(r1 = r);
     assert!(((r1.mark) == (1)));
     let mut h2: Holder = Holder {
@@ -481,8 +510,8 @@ unsafe fn main_0() -> i32 {
             && ((hc1.arr[(1) as usize].v) == (6))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
-    object_unsafe!(e1, ExplicitOperatorCall::constructor_1());
-    object_unsafe!(e2, ExplicitOperatorCall::constructor_1());
+    let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
+    let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
     {
         let mut __tmp_0: i32 = 5;
         e1.w.push_moved(&mut __tmp_0)
@@ -521,8 +550,8 @@ unsafe fn main_0() -> i32 {
         ((hs1.s.v) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (2))
     );
-    object_unsafe!(hv1, HoldsVoidAssign::constructor_1());
-    object_unsafe!(hv2, HoldsVoidAssign::constructor_1());
+    let mut hv1: HoldsVoidAssign = <HoldsVoidAssign>::default();
+    let mut hv2: HoldsVoidAssign = <HoldsVoidAssign>::default();
     assign_unsafe!(hv1 = hv2);
     assert!(((hv1.v.x) == (5)));
     return 0;

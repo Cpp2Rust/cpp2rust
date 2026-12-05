@@ -55,8 +55,17 @@ pub struct node_with_defaults {
 }
 impl node_with_defaults {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).next).write(std::ptr::null_mut());
-        (&raw mut (*this).value).write(3);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for node_with_defaults {
+    fn default() -> Self {
+        unsafe {
+            node_with_defaults {
+                next: std::ptr::null_mut(),
+                value: 3,
+            }
+        }
     }
 }
 pub unsafe fn init_0(mut l: *mut list_head) -> *mut list_head {
@@ -94,7 +103,7 @@ unsafe fn main_0() -> i32 {
     ];
     assert!(((arr[(0) as usize].next) == (&mut arr[(1) as usize] as *mut list_head)));
     assert!(((arr[(1) as usize].next) == (&mut arr[(0) as usize] as *mut list_head)));
-    let mut d: node_with_defaults = unsafe { <node_with_defaults>::zero_init() };
+    let mut d: node_with_defaults = <node_with_defaults>::default();
     d = node_with_defaults {
         next: (&mut d as *mut node_with_defaults),
         value: 3,

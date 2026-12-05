@@ -40,14 +40,17 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         return 2;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).stock).write(9);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
+    fn default() -> Self {
+        unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
     }
 }
 pub unsafe fn test_3() {
-    object_unsafe!(
-        object,
-        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
-    );
+    let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
+        <p7_1_function_body_names_later_member_HasLaterMembers>::default();
     assert!(
         ((unsafe {
             p7_1_function_body_names_later_member_HasLaterMembers::take(&raw mut object, 3)
@@ -79,14 +82,17 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         return (*this).total;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).total).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    fn default() -> Self {
+        unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
 }
 pub unsafe fn test_6() {
-    object_unsafe!(
-        object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
-    );
+    let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
+        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::default();
     assert!(
         ((unsafe {
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(

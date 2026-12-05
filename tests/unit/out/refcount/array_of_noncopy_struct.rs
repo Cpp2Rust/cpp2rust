@@ -32,8 +32,17 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(Vec::new());
-        field!(this, tag).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for NonCopy {
+    fn default() -> Self {
+        {
+            NonCopy {
+                data: Vec::new(),
+                tag: 0,
+            }
+        }
     }
 }
 pub fn main() {
@@ -41,13 +50,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(Box::new(
-        std::array::from_fn::<_, 3, _>(|_| {
-            let __v: Value<NonCopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            NonCopy::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }),
-    )));
+    let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(
+        (0..3)
+            .map(|_| <NonCopy>::default())
+            .collect::<Box<[NonCopy]>>(),
+    ));
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));

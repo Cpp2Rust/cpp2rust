@@ -224,15 +224,22 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
         return 2;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).plain_calls).write(0);
-        (&raw mut (*this).const_calls).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
+    fn default() -> Self {
+        unsafe {
+            p3_2_const_qualified_member_is_distinct_HasConstOverload {
+                plain_calls: 0,
+                const_calls: 0,
+            }
+        }
     }
 }
 pub unsafe fn test_12() {
-    object_unsafe!(
-        object,
-        p3_2_const_qualified_member_is_distinct_HasConstOverload::constructor_1()
-    );
+    let mut object: p3_2_const_qualified_member_is_distinct_HasConstOverload =
+        <p3_2_const_qualified_member_is_distinct_HasConstOverload>::default();
     let view: *const p3_2_const_qualified_member_is_distinct_HasConstOverload = &object;
     assert!(
         ((unsafe {
@@ -281,11 +288,21 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         return ((((*this).base) + (amount)) + (100));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).base).write(10);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
+    fn default() -> Self {
+        unsafe {
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
+                base: 10,
+            }
+        }
     }
 }
 pub unsafe fn test_15() {
-    object_unsafe!(object, p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1());
+    let mut object: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload =
+        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
     assert!(
         ((unsafe {
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
@@ -296,14 +313,11 @@ pub unsafe fn test_15() {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (0)));
-    {
-        let mut __tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload = ZeroInitializationUnsafe::zero_init();
-        assert!(
-            ((unsafe {
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1(&raw mut __tmp_0) ; & mut __tmp_0 } ) , 2 , )
-            }) == (112))
-        )
-    };
+    assert!(
+        ((unsafe {
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() , 2 , )
+        }) == (112))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (1)));
 }
@@ -379,8 +393,7 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
 }
 impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).plain_calls).write(0);
-        (&raw mut (*this).const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn get_1_int(this: *mut Self, mut value: i32) -> i32 {
         (*this).plain_calls.prefix_inc();
@@ -391,12 +404,19 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         return ((value) + (2));
     }
 }
+impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
+    fn default() -> Self {
+        unsafe {
+            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
+                plain_calls: 0,
+                const_calls: 0,
+            }
+        }
+    }
+}
 pub unsafe fn test_19() {
-    object_unsafe!(
-        object,
-        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::constructor_1(
-        )
-    );
+    let mut object: p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
+        <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default();
     let view: *const p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
         &object;
     assert!(

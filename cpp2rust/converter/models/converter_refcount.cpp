@@ -745,6 +745,12 @@ void ConverterRefCount::AddDefaultTrait(const clang::RecordDecl *decl) {
   Converter::AddDefaultTrait(decl);
 }
 
+void ConverterRefCount::ConvertDefaultValue(
+    const clang::CXXRecordDecl *decl, const clang::CXXConstructorDecl *ctor) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  Converter::ConvertDefaultValue(decl, ctor);
+}
+
 void ConverterRefCount::EmitNullPointer() {
   EmitFresh("Ptr::<()>::null().to_any()");
 }
@@ -2172,9 +2178,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
-  if (ctor->isDefaultConstructor() &&
-      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
-      !IsConvertibleDefaultConstructor(ctor)) {
+  if ((ctor->isDefaultConstructor() &&
+       !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
+       !IsConvertibleDefaultConstructor(ctor)) ||
+      (ConstructsDefaultValue(ctor) && in_place_.expr != expr)) {
     EmitFresh(GetDefaultAsString(expr->getType()));
     return false;
   }

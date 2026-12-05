@@ -33,7 +33,7 @@ pub struct Item {
 }
 impl Item {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = counter.as_pointer();
@@ -44,6 +44,11 @@ impl Item {
             (counter.read())
         });
         (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Default for Item {
+    fn default() -> Self {
+        { Item { value: 0 } }
     }
 }
 pub fn receiver_2(
@@ -123,14 +128,24 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(Some(Rc::new(RefCell::new({
-            let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Temporary::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))));
+        this.write(<Self as Default>::default());
     }
     pub fn value(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        {
+            Owner {
+                ptr: Some(Rc::new(RefCell::new({
+                    let __v: Value<Temporary> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Temporary::constructor_1(__v.as_pointer());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }))),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
@@ -142,7 +157,12 @@ pub struct Noncopy {
 }
 impl Noncopy {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(5);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Noncopy {
+    fn default() -> Self {
+        { Noncopy { n: 5 } }
     }
 }
 #[derive(
@@ -159,7 +179,7 @@ pub struct Held {
 }
 impl Held {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(Ptr::<i32>::null());
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, n: LvalueRef<Const<i32>>) {
         let n = n.as_pointer();
@@ -167,6 +187,15 @@ impl Held {
     }
     pub fn constructor_3(this: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
         field!(this, ptr).write((n).clone());
+    }
+}
+impl Default for Held {
+    fn default() -> Self {
+        {
+            Held {
+                ptr: Ptr::<i32>::null(),
+            }
+        }
     }
 }
 thread_local!(
@@ -2283,12 +2312,11 @@ fn main_0() -> i32 {
                             let owners: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
                             {
-                                let __tmp_109: Value<Owner> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                let __tmp_109: Value<Owner>;
                                 {
                                     match (({
                                         Owner::value({
-                                            Owner::constructor_1(__tmp_109.as_pointer());
+                                            __tmp_109 = Rc::new(RefCell::new(<Owner>::default()));
                                             __tmp_109.as_pointer()
                                         })
                                     }),)
@@ -2365,11 +2393,9 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __tmp_111: Value<Option<Value<Noncopy>>>;
         match ({
-            __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                let __v: Value<Noncopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Noncopy::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })))));
+            __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                <Noncopy>::default(),
+            )))));
             __tmp_111.as_pointer()
         },)
         {
@@ -2405,11 +2431,9 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __tmp_113: Value<Option<Value<Noncopy>>>;
         match ({
-            __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                let __v: Value<Noncopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Noncopy::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })))));
+            __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                <Noncopy>::default(),
+            )))));
             __tmp_113.as_pointer()
         },)
         {

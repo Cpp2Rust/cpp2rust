@@ -36,9 +36,18 @@ pub struct Elem {
 }
 impl Elem {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(0_i32);
-        field!(this, hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, coeffs).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Elem {
+    fn default() -> Self {
+        {
+            Elem {
+                id: 0_i32,
+                hist: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+                coeffs: Vec::new(),
+            }
+        }
     }
 }
 #[derive(
@@ -78,17 +87,22 @@ pub struct State {
 }
 impl State {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, count).write(0_i32);
-        field!(this, grid).write(
-            (0..2)
-                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-                .collect::<Box<[Box<[i32]>]>>(),
-        );
-        field!(this, arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
-            0_i32
-        })));
-        field!(this, elems).write(Vec::new());
-        field!(this, rows).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for State {
+    fn default() -> Self {
+        {
+            State {
+                count: 0_i32,
+                grid: (0..2)
+                    .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+                    .collect::<Box<[Box<[i32]>]>>(),
+                arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
+                elems: Vec::new(),
+                rows: Vec::new(),
+            }
+        }
     }
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
@@ -175,7 +189,7 @@ pub struct Counted {
 }
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
@@ -204,6 +218,11 @@ impl MoveAssignable for Counted {
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
+    }
+}
+impl Default for Counted {
+    fn default() -> Self {
+        { Counted { v: 0 } }
     }
 }
 pub fn main() {

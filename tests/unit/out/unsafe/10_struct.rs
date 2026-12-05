@@ -68,11 +68,20 @@ pub struct Partial {
 }
 impl Partial {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(std::ptr::null_mut());
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, q: PointerUnsafe<i32>) {
         let mut q = (q.as_ptr() as *mut i32);
         (&raw mut (*this).p).write(q);
+    }
+}
+impl Default for Partial {
+    fn default() -> Self {
+        unsafe {
+            Partial {
+                p: std::ptr::null_mut(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -124,7 +133,7 @@ unsafe fn main_0() -> i32 {
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    object_unsafe!(def, Partial::constructor_1());
+    let mut def: Partial = <Partial>::default();
     if !((def.p).is_null()) {
         return 1;
     }

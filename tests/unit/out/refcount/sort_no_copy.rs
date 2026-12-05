@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -50,6 +50,11 @@ impl MoveAssignable for Tracked {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return (this).clone();
+    }
+}
+impl Default for Tracked {
+    fn default() -> Self {
+        { Tracked { v: 0 } }
     }
 }
 impl LessThanComparable for Tracked {
@@ -95,7 +100,12 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        { Bag { items: Vec::new() } }
     }
 }
 impl LessThanComparable for Bag {
@@ -286,13 +296,9 @@ fn main_0() -> i32 {
             && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
-        |_| {
-            let __v: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bag::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ))));
+    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
+    ));
     {
         let mut __tmp_9 = {
             {

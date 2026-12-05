@@ -80,13 +80,17 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         return this.with(|__s| __s.total);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, total).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
+    fn default() -> Self {
+        { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
     }
 }
 pub fn test_11() {
-    object!(
-        object,
-        p9_static_member_hides_namespace_variable_HasStaticStep::constructor_1()
+    let object: Value<p9_static_member_hides_namespace_variable_HasStaticStep> = Rc::new(
+        RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::default()),
     );
     assert!(
         (({
@@ -191,7 +195,12 @@ impl p9_evaluated_each_time_called_Account {
         base_15.with(|rc| *rc.borrow_mut() = value);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, balance).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_evaluated_each_time_called_Account {
+    fn default() -> Self {
+        { p9_evaluated_each_time_called_Account { balance: 0 } }
     }
 }
 pub fn test_17() {
@@ -217,10 +226,9 @@ pub fn test_17() {
     assert!(({ (*b.borrow()).id } == 40));
     assert!(({ (*c.borrow()).id } == 5));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
-    object!(
-        account,
-        p9_evaluated_each_time_called_Account::constructor_1()
-    );
+    let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
+        <p9_evaluated_each_time_called_Account>::default(),
+    ));
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(

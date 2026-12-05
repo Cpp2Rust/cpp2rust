@@ -39,7 +39,12 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, inner).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        { Outer { inner: None } }
     }
 }
 pub fn main() {

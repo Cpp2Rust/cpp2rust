@@ -28,8 +28,12 @@ pub struct Inner {
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(3);
-        field!(this, y).write(4);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Inner {
+    fn default() -> Self {
+        { Inner { x: 3, y: 4 } }
     }
 }
 #[derive(
@@ -63,7 +67,7 @@ impl S {
         field!(this, a).write(1);
         field!(this, b).write(2_i8);
         field!(this, c).write(Inner { x: 3, y: 4 });
-        Inner::constructor_1(field_ptr!(this, d));
+        field!(this, d).write(<Inner>::default());
     }
 }
 #[derive(

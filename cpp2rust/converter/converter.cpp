@@ -641,7 +641,7 @@ void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
     auto *record = decl->getType()->getAsRecordDecl();
     StrCat(token::kAssign,
            record && IsUserDefinedDecl(record) &&
-                   !IsTriviallyDefaultConstructible(record)
+                   !HasValueDefaultConstructor(record)
                ? ConvertVarZeroInit(decl)
                : ConvertVarDefaultInit(decl),
            token::kSemiColon);
@@ -1503,6 +1503,11 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
 
 void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
   EmitFunctionPreamble(decl);
+  if (ConstructsDefaultValue(decl)) {
+    StrCat(std::format("{}(<Self as Default>::default());",
+                       GetConstructorWrite()));
+    return;
+  }
   EmitConstructorInit(decl);
   ConvertBodyStmts(decl->getBody());
 }
@@ -1533,16 +1538,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
 
   for (const auto *field : record_decl->fields()) {
     auto field_name = GetNamedDeclAsString(field);
-    const clang::CXXCtorInitializer *ctor_initializer = nullptr;
-    for (const auto *init : definition->inits()) {
-      if (init->isMemberInitializer() && init->getMember() == field) {
-        ctor_initializer = init;
-        break;
-      }
-    }
-
-    auto *init = ctor_initializer ? ctor_initializer->getInit()
-                                  : field->getInClassInitializer();
+    auto *init = GetFieldInitializer(definition, field);
     if (auto *construct = init ? GetPlacementInitializer(init) : nullptr) {
       ConstructInPlace(init, construct, GetFieldPlacementReceiver(field_name));
       continue;
@@ -5090,9 +5086,10 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
-  if (ctor->isDefaultConstructor() &&
-      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
-      !IsConvertibleDefaultConstructor(ctor)) {
+  if ((ctor->isDefaultConstructor() &&
+       !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
+       !IsConvertibleDefaultConstructor(ctor)) ||
+      (ConstructsDefaultValue(ctor) && in_place_.expr != expr)) {
     EmitFresh(GetDefaultAsString(expr->getType()));
     return false;
   }
@@ -5502,9 +5499,9 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
       record && IsUserDefinedDecl(record)) {
     auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record);
     ENSURE((!cxx || !cxx->hasDefaultConstructor() ||
-            cxx->hasTrivialDefaultConstructor()) &&
-           "a non-trivial default constructor constructs into storage");
-    if (IsTriviallyDefaultConstructible(record)) {
+            HasValueDefaultConstructor(cxx)) &&
+           "a default constructor that uses this constructs into storage");
+    if (HasValueDefaultConstructor(record)) {
       return std::format("<{}>::default()",
                          ToString(qual_type.getUnqualifiedType()));
     }
@@ -6297,10 +6294,33 @@ bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {
 }
 
 void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
-  if (auto *default_ctor = GetConvertedDefaultConstructor(decl);
-      default_ctor && !GetRecordTrait(default_ctor)) {
+  auto *default_ctor = GetConvertedDefaultConstructor(decl);
+  if (default_ctor && !GetRecordTrait(default_ctor)) {
     AddDefaultConstructibleTrait(clang::cast<clang::CXXRecordDecl>(decl),
                                  default_ctor);
+  }
+  if (default_ctor && !IsTriviallyDefaultConstructible(decl) &&
+      HasValueDefaultConstructor(decl)) {
+    StrCat(keyword::kImpl, "Default for", GetRecordName(decl));
+    PushBrace impl_brace(*this);
+    StrCat("fn default() -> Self");
+    PushBrace fn_brace(*this);
+    StrCat(keyword_unsafe_);
+    PushBrace unsafe_brace(*this);
+    ConvertDefaultValue(clang::cast<clang::CXXRecordDecl>(decl), default_ctor);
+  }
+}
+
+void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
+                                    const clang::CXXConstructorDecl *ctor) {
+  auto *definition =
+      clang::cast<clang::CXXConstructorDecl>(ctor->getDefinition());
+  StrCat(GetRecordName(decl));
+  PushBrace brace(*this);
+  for (const auto *field : decl->fields()) {
+    StrCat(GetNamedDeclAsString(field), token::kColon);
+    ConvertFieldInit(field, GetFieldInitializer(definition, field));
+    StrCat(token::kComma);
   }
 }
 

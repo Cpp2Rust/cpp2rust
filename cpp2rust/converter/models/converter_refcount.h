@@ -81,6 +81,9 @@ public:
 
   void AddDefaultTrait(const clang::RecordDecl *decl) override;
 
+  void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
+                           const clang::CXXConstructorDecl *ctor) override;
+
   void EmitNullPointer() override;
 
   std::string GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) override;

@@ -45,13 +45,17 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, stock).write(9);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
+    fn default() -> Self {
+        { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
     }
 }
 pub fn test_3() {
-    object!(
-        object,
-        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
+    let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
+        RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
     );
     assert!(
         (({
@@ -93,13 +97,17 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         return this.with(|__s| __s.total);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, total).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    fn default() -> Self {
+        { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
 }
 pub fn test_6() {
-    object!(
-        object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
+    let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
+        RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::default()),
     );
     assert!(
         (({

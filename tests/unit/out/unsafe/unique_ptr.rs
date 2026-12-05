@@ -26,7 +26,12 @@ impl SafePointer {
         .prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for SafePointer {
+    fn default() -> Self {
+        unsafe { SafePointer { ptr: None } }
     }
 }
 #[repr(C)]

@@ -59,8 +59,17 @@ pub struct node_with_defaults {
 }
 impl node_with_defaults {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, next).write(Ptr::<node_with_defaults>::null());
-        field!(this, value).write(3);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for node_with_defaults {
+    fn default() -> Self {
+        {
+            node_with_defaults {
+                next: Ptr::<node_with_defaults>::null(),
+                value: 3,
+            }
+        }
     }
 }
 pub fn init_0(mut l: Ptr<list_head>) -> Ptr<list_head> {
@@ -100,7 +109,7 @@ fn main_0() -> i32 {
     ]);
     assert!(({ { (*arr.borrow())[(0) as usize].next.clone() } } == { (arr.decay().offset(1)) }));
     assert!(({ { (*arr.borrow())[(1) as usize].next.clone() } } == { (arr.decay().offset(0)) }));
-    let d: Value<node_with_defaults> = <Value<node_with_defaults>>::zero_init();
+    let d: Value<node_with_defaults> = <Value<node_with_defaults>>::default();
     *d.borrow_mut() = node_with_defaults {
         next: (d.as_pointer()),
         value: 3,

@@ -53,7 +53,12 @@ impl T {
         return (((*this).v.len()) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for T {
+    fn default() -> Self {
+        unsafe { T { v: Vec::new() } }
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
@@ -92,7 +97,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         u,
         RvalueRefUnsafe::bind(&mut t)
     ));
-    object_unsafe!(w, T::constructor_1());
+    let mut w: T = <T>::default();
     assign_unsafe!(w = RvalueRefUnsafe(u));
     assert!(
         (((unsafe { T::size(&raw const t,) }) == (0))

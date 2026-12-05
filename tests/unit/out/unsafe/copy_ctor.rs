@@ -56,7 +56,7 @@ pub struct NonConst {
 }
 impl NonConst {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<NonConst>) {
         let o = (o.as_ptr() as *mut NonConst);
@@ -65,6 +65,11 @@ impl NonConst {
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRefUnsafe<Const<NonConst>>) {
         let o = (o.as_ptr() as *const NonConst);
         (&raw mut (*this).mark).write((((*o).mark) + (10)));
+    }
+}
+impl Default for NonConst {
+    fn default() -> Self {
+        unsafe { NonConst { mark: 0 } }
     }
 }
 #[repr(C)]
@@ -186,7 +191,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).copied_from).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
@@ -199,6 +204,11 @@ impl CopyAssignableUnsafe for Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
         return &mut (*this);
+    }
+}
+impl Default for Tracked {
+    fn default() -> Self {
+        unsafe { Tracked { copied_from: 0 } }
     }
 }
 pub unsafe fn touch_1(mut t: *const Tracked) {
@@ -345,17 +355,17 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(ol2, OutOfLine::constructor_2(LvalueRefUnsafe::bind(&ol1)));
     assert!(((ol2.v) == (105)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
-    object_unsafe!(n, NonConst::constructor_1());
+    let mut n: NonConst = <NonConst>::default();
     object_unsafe!(n1, NonConst::constructor_2(LvalueRefUnsafe::bind(&mut n)));
-    object_unsafe!(cn, NonConst::constructor_1());
+    let cn: NonConst = <NonConst>::default();
     object_unsafe!(n2, NonConst::constructor_3(LvalueRefUnsafe::bind(&cn)));
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
-    object_unsafe!(t1, Tracked::constructor_1());
+    let mut t1: Tracked = <Tracked>::default();
     object_unsafe!(t2, Tracked::constructor_2(LvalueRefUnsafe::bind(&t1)));
     assign_unsafe!(t2 = t1);
     assert!(((t1.copied_from) == (2)));
-    object_unsafe!(ct, Tracked::constructor_1());
+    let ct: Tracked = <Tracked>::default();
     object_unsafe!(t3, Tracked::constructor_2(LvalueRefUnsafe::bind(&ct)));
     (unsafe { touch_1((&ct as *const Tracked)) });
     assert!(((ct.copied_from) == (2)));

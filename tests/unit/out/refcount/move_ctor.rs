@@ -37,7 +37,7 @@ pub struct ConstMove {
 }
 impl ConstMove {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<ConstMove>) {
         let o = o.as_pointer();
@@ -46,6 +46,11 @@ impl ConstMove {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Const<ConstMove>>) {
         let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+    }
+}
+impl Default for ConstMove {
+    fn default() -> Self {
+        { ConstMove { mark: 0 } }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
@@ -172,12 +177,12 @@ fn main_0() -> i32 {
     MoveConstructible::push_moved(&vec_.as_pointer(), f.as_pointer());
     assert!(({ (*vec_.borrow())[0_usize].v } == 7) && ({ (*vec_.borrow())[1_usize].v } == 8));
     assert!(({ (*f.borrow()).v } == 0));
-    object!(m, ConstMove::constructor_1());
+    let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
     object!(
         m1,
         ConstMove::constructor_2(RvalueRef::bind(m.as_pointer()))
     );
-    object!(cm, ConstMove::constructor_1());
+    let cm: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
     object!(
         m2,
         ConstMove::constructor_3(RvalueRef::bind(cm.as_pointer()))

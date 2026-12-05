@@ -88,7 +88,12 @@ pub struct Record_19 {
 }
 impl Record_19 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(100);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Record_19 {
+    fn default() -> Self {
+        { Record_19 { id: 100 } }
     }
 }
 thread_local!(
@@ -98,8 +103,8 @@ pub fn test_21() {
     assert!((({ bump_18() }) == 2));
     assert!((({ bump_in_b_22() }) == 51));
     assert!((counter_17.with(|rc| *rc.borrow()) == 2));
-    object!(record, Record_19::constructor_1());
-    assert!(({ (*record.borrow()).id } == 100));
+    let mut record: Record_19 = <Record_19>::default();
+    assert!((record.id == 100));
     assert!((({ record_id_in_b_23() }) == 200));
     assert!((depth_20.with(|rc| *rc.borrow()) == 3));
     assert!((({ depth_in_b_24() }) == 4));
@@ -214,12 +219,12 @@ thread_local!(
     static count_48: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn first_key_51() -> i32 {
-    object!(entry, Entry_52::constructor_1());
-    return { (*entry.borrow()).key };
+    let mut entry: Entry_52 = <Entry_52>::default();
+    return entry.key;
 }
 pub fn second_key_plus_value_53() -> i32 {
-    object!(entry, Entry_54::constructor_1());
-    return ({ (*entry.borrow()).key } + { (*entry.borrow()).value });
+    let mut entry: Entry_54 = <Entry_54>::default();
+    return (entry.key + entry.value);
 }
 pub fn test_55() {
     assert!((({ first_key_51() }) == 1));
@@ -246,7 +251,12 @@ pub struct Entry_52 {
 }
 impl Entry_52 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, key).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_52 {
+    fn default() -> Self {
+        { Entry_52 { key: 1 } }
     }
 }
 #[derive(
@@ -271,8 +281,12 @@ pub struct Entry_54 {
 }
 impl Entry_54 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, key).write(2);
-        field!(this, value).write(30);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_54 {
+    fn default() -> Self {
+        { Entry_54 { key: 2, value: 30 } }
     }
 }
 pub fn test_58() {
@@ -395,8 +409,17 @@ pub struct Record_65 {
 }
 impl Record_65 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(200_i64);
-        field!(this, extra).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Record_65 {
+    fn default() -> Self {
+        {
+            Record_65 {
+                id: 200_i64,
+                extra: 1,
+            }
+        }
     }
 }
 thread_local!(
@@ -406,8 +429,8 @@ pub fn bump_in_b_22() -> i32 {
     return ({ bump_64() });
 }
 pub fn record_id_in_b_23() -> i32 {
-    object!(record, Record_65::constructor_1());
-    return ({ (*record.borrow()).id } as i32);
+    let mut record: Record_65 = <Record_65>::default();
+    return (record.id as i32);
 }
 pub fn depth_in_b_24() -> i32 {
     return depth_66.with(|rc| *rc.borrow());
@@ -482,8 +505,8 @@ thread_local!(
     static count_70: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn key_in_b_56() -> i32 {
-    object!(entry, Entry_71::constructor_1());
-    return ({ (*entry.borrow()).key } as i32);
+    let mut entry: Entry_71 = <Entry_71>::default();
+    return (entry.key as i32);
 }
 #[derive(
     Copy,
@@ -505,7 +528,12 @@ pub struct Entry_71 {
 }
 impl Entry_71 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, key).write(400_i64);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_71 {
+    fn default() -> Self {
+        { Entry_71 { key: 400_i64 } }
     }
 }
 thread_local!(

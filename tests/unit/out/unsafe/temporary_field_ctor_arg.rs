@@ -26,7 +26,12 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        unsafe { Outer { values: Vec::new() } }
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {

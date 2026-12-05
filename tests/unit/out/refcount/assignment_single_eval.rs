@@ -2391,7 +2391,12 @@ pub struct Counts_59 {
 }
 impl Counts_59 {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, counts).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Counts_59 {
+    fn default() -> Self {
+        { Counts_59 { counts: Vec::new() } }
     }
 }
 #[derive(

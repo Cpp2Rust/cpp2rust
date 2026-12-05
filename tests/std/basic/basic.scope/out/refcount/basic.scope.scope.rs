@@ -276,14 +276,22 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, plain_calls).write(0);
-        field!(this, const_calls).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
+    fn default() -> Self {
+        {
+            p3_2_const_qualified_member_is_distinct_HasConstOverload {
+                plain_calls: 0,
+                const_calls: 0,
+            }
+        }
     }
 }
 pub fn test_12() {
-    object!(
-        object,
-        p3_2_const_qualified_member_is_distinct_HasConstOverload::constructor_1()
+    let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
+        RefCell::new(<p3_2_const_qualified_member_is_distinct_HasConstOverload>::default()),
     );
     let view: Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload> = object.as_pointer();
     assert!(
@@ -337,11 +345,24 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         return ((this.with(|__s| __s.base) + amount) + 100);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, base).write(10);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
+    fn default() -> Self {
+        {
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
+                base: 10,
+            }
+        }
     }
 }
 pub fn test_15() {
-    object!(object, p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1());
+    let object: Value<
+        p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+    > = Rc::new(RefCell::new(
+        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default(),
+    ));
     assert!(
         (({
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
@@ -352,16 +373,11 @@ pub fn test_15() {
     );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
-    {
-        let __tmp_0: Value<
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
-        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(
-            (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1(__tmp_0.as_pointer()) ; __tmp_0.as_pointer() } , 2 , )
-            }) == 112)
-        )
-    };
+    assert!(
+        (({
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )).as_pointer() , 2 , )
+        }) == 112)
+    );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 1));
 }
@@ -453,8 +469,7 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
 }
 impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, plain_calls).write(0);
-        field!(this, const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
         field!(this, plain_calls).with_mut(|__v| {
@@ -469,12 +484,22 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         return (value + 2);
     }
 }
+impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
+    fn default() -> Self {
+        {
+            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
+                plain_calls: 0,
+                const_calls: 0,
+            }
+        }
+    }
+}
 pub fn test_19() {
-    object!(
-        object,
-        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::constructor_1(
-        )
-    );
+    let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
+        Rc::new(RefCell::new(
+            <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default(
+            ),
+        ));
     let view: Ptr<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         object.as_pointer();
     assert!(

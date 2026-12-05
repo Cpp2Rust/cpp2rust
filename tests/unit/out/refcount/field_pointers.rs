@@ -99,12 +99,21 @@ impl Outer {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0_i32);
-        field!(this, inner).write(<Inner>::default());
-        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        field!(this, v).write(Vec::new());
-        field!(this, cursor).write(Ptr::<i32>::null());
-        field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        {
+            Outer {
+                x: 0_i32,
+                inner: <Inner>::default(),
+                items: (0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
+                v: Vec::new(),
+                cursor: Ptr::<i32>::null(),
+                buf: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+            }
+        }
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {

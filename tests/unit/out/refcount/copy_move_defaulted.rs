@@ -221,10 +221,19 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(Vec::new());
-        field!(this, n).write(0_i32);
-        field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        {
+            Owner {
+                data: Vec::new(),
+                n: 0_i32,
+                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
+                p: None,
+            }
+        }
     }
 }
 #[derive(
@@ -251,7 +260,12 @@ pub struct Copyable {
 }
 impl Copyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Copyable {
+    fn default() -> Self {
+        { Copyable { data: Vec::new() } }
     }
 }
 #[derive(
@@ -297,7 +311,7 @@ pub struct SeesThis {
 }
 impl SeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, self_).write(Ptr::<SeesThis>::null());
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignable for SeesThis {
@@ -312,6 +326,15 @@ impl MoveAssignable for SeesThis {
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return (this).clone();
+    }
+}
+impl Default for SeesThis {
+    fn default() -> Self {
+        {
+            SeesThis {
+                self_: Ptr::<SeesThis>::null(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
@@ -329,8 +352,17 @@ pub struct HasSeesThis {
 }
 impl HasSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
-        SeesThis::constructor_1(field_ptr!(this, s));
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HasSeesThis {
+    fn default() -> Self {
+        {
+            HasSeesThis {
+                s: <SeesThis>::default(),
+                v: Vec::new(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Conversions)]
@@ -346,8 +378,7 @@ pub struct Counted_int_ {
 }
 impl Counted_int_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0_i32);
-        field!(this, moves).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<Counted_int_>) {
         let o = o.as_pointer();
@@ -361,6 +392,11 @@ impl MoveAssignable for Counted_int_ {
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
         return (this).clone();
+    }
+}
+impl Default for Counted_int_ {
+    fn default() -> Self {
+        { Counted_int_ { v: 0_i32, moves: 0 } }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
@@ -379,8 +415,17 @@ pub struct HasCounted {
 }
 impl HasCounted {
     pub fn constructor_1(this: Ptr<Self>) {
-        Counted_int_::constructor_1(field_ptr!(this, c));
-        field!(this, w).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HasCounted {
+    fn default() -> Self {
+        {
+            HasCounted {
+                c: <Counted_int_>::default(),
+                w: Vec::new(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Conversions)]
@@ -527,9 +572,18 @@ pub struct OutOfLineAssign {
 }
 impl OutOfLineAssign {
     pub fn constructor_1(this: Ptr<Self>) {
-        SeesThis::constructor_1(field_ptr!(this, s));
-        field!(this, v).write(1);
-        field!(this, w).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for OutOfLineAssign {
+    fn default() -> Self {
+        {
+            OutOfLineAssign {
+                s: <SeesThis>::default(),
+                v: 1,
+                w: Vec::new(),
+            }
+        }
     }
 }
 impl CopyAssignable for OutOfLineAssign {
@@ -712,7 +766,7 @@ fn main_0() -> i32 {
                 && ((*bufs.borrow())[0_usize].data.is_empty())
         })
     );
-    object!(o1, Owner::constructor_1());
+    let o1: Value<Owner> = Rc::new(RefCell::new(<Owner>::default()));
     ({
         let __tmp_3: Value<i32> = Rc::new(RefCell::new(5));
         MoveConstructible::push_moved(
@@ -740,7 +794,7 @@ fn main_0() -> i32 {
                 && (({ (*o1.borrow()).p.clone() }.as_pointer()).is_null())
         })
     );
-    object!(o3, Owner::constructor_1());
+    let o3: Value<Owner> = Rc::new(RefCell::new(<Owner>::default()));
     assign!(o3 = RvalueRef(o2));
     assert!(
         ((({ (*o3.borrow()).n } == 5)
@@ -766,7 +820,7 @@ fn main_0() -> i32 {
     });
     assert!(({ (c2.data.len() == 2_usize) && ((*c3.borrow()).data.len() == 2_usize) }));
     assert!(({ (*c1.borrow()).data.is_empty() }));
-    object!(c4, Copyable::constructor_1());
+    let c4: Value<Copyable> = Rc::new(RefCell::new(<Copyable>::default()));
     assign!(c4 = RvalueRef(c3));
     assert!(
         ({
@@ -795,14 +849,14 @@ fn main_0() -> i32 {
             && (({ (*h3.borrow()).p.clone() }.as_pointer().read()) == 9))
             && (({ (*h2.borrow()).p.clone() }.as_pointer()).is_null())
     );
-    object!(t1, HasSeesThis::constructor_1());
-    object!(t2, HasSeesThis::constructor_1());
-    object!(t3, HasSeesThis::constructor_1());
+    let t1: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::default()));
+    let t2: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::default()));
+    let t3: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::default()));
     assign!(t2 = RvalueRef(t1));
     assert!(({ { (*t2.borrow()).s.self_.clone() } } == { (field_ptr!(t2.as_pointer(), s)) }));
     assign!(t3 = t2);
     assert!(({ { (*t3.borrow()).s.self_.clone() } } == { (field_ptr!(t3.as_pointer(), s)) }));
-    object!(k1, HasCounted::constructor_1());
+    let k1: Value<HasCounted> = Rc::new(RefCell::new(<HasCounted>::default()));
     object!(k2, HasCounted, |k2| {
         <HasCounted as MoveConstructible>::move_constructor(
             k2.clone(),
@@ -810,7 +864,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(({ (*k2.borrow()).c.moves } == 1));
-    object!(k3, HasCounted::constructor_1());
+    let k3: Value<HasCounted> = Rc::new(RefCell::new(<HasCounted>::default()));
     assign!(k3 = RvalueRef(k2));
     assert!(({ (*k3.borrow()).c.moves } == 2));
     {
@@ -878,9 +932,9 @@ fn main_0() -> i32 {
             ({ (*o2.borrow()).v } == 2)
                 && ({ { (*o2.borrow()).x.self_.clone() } } == { (field_ptr!(o2.as_pointer(), x)) })
         );
-        object!(a1, OutOfLineAssign::constructor_1());
-        object!(a2, OutOfLineAssign::constructor_1());
-        object!(a3, OutOfLineAssign::constructor_1());
+        let a1: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
+        let a2: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
+        let a3: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
         (*a1.borrow_mut()).v = 3;
         ({
             let __tmp_4: Value<i32> = Rc::new(RefCell::new(4));

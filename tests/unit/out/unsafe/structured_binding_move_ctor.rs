@@ -66,8 +66,17 @@ impl Holder {
         return;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).xs).write(Vec::new());
-        (&raw mut (*this).ys).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        unsafe {
+            Holder {
+                xs: Vec::new(),
+                ys: Vec::new(),
+            }
+        }
     }
 }
 pub fn main() {

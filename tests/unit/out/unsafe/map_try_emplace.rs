@@ -22,7 +22,7 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
@@ -38,6 +38,11 @@ impl Item {
         (&raw mut (*this).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
         (*other).value = -1_i32;
+    }
+}
+impl Default for Item {
+    fn default() -> Self {
+        unsafe { Item { value: 0 } }
     }
 }
 pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
@@ -62,7 +67,7 @@ pub struct RefItem {
 }
 impl RefItem {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRefUnsafe<i32>, mut amount: i32) {
         let counter = (counter.as_ptr() as *mut i32);
@@ -71,6 +76,11 @@ impl RefItem {
             (*counter)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
+    }
+}
+impl Default for RefItem {
+    fn default() -> Self {
+        unsafe { RefItem { value: 0 } }
     }
 }
 pub unsafe fn reference_5(counter: *mut i32) -> *mut i32 {

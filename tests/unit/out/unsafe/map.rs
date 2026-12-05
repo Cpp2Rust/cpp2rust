@@ -34,12 +34,16 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0);
-        (&raw mut (*this).y).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
+    }
+}
+impl Default for Point {
+    fn default() -> Self {
+        unsafe { Point { x: 0, y: 0 } }
     }
 }
 pub fn main() {

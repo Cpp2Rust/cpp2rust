@@ -29,7 +29,12 @@ impl S_int_ {
         field!(this, x).write(v);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S_int_ {
+    fn default() -> Self {
+        { S_int_ { x: 0 } }
     }
 }
 pub fn main() {
@@ -37,7 +42,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(p, S_int_::constructor_1());
+    let p: Value<S_int_> = Rc::new(RefCell::new(<S_int_>::default()));
     ({ S_int_::set(p.as_pointer(), 3) });
     assert!((({ f_0((p.as_pointer()),) }) == 3));
     return 0;

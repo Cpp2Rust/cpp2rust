@@ -591,6 +591,13 @@ bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
 
 bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
 
+clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
+                                 const clang::FieldDecl *field);
+
+bool HasValueDefaultConstructor(const clang::RecordDecl *decl);
+
+bool ConstructsDefaultValue(const clang::CXXConstructorDecl *ctor);
+
 bool ReferencesThis(const clang::Stmt *stmt);
 
 // Whether evaluating `stmt` reads a value from memory, e.g., a pointer.

@@ -21,7 +21,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
@@ -49,6 +49,11 @@ impl MoveAssignableUnsafe for Tracked {
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return &mut (*this);
+    }
+}
+impl Default for Tracked {
+    fn default() -> Self {
+        unsafe { Tracked { v: 0 } }
     }
 }
 impl LessThanComparableUnsafe for Tracked {
@@ -97,7 +102,12 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        unsafe { Bag { items: Vec::new() } }
     }
 }
 impl LessThanComparableUnsafe for Bag {
@@ -324,11 +334,7 @@ unsafe fn main_0() -> i32 {
             && ((vec_[(3_usize)].v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| {
-        let mut __v: Bag = ZeroInitializationUnsafe::zero_init();
-        Bag::constructor_1(&raw mut __v);
-        __v
-    });
+    let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
         Tracked::constructor_2(&raw mut __v, 1);

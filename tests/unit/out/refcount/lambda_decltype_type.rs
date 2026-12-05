@@ -40,15 +40,22 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(0);
-        field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
-            |mut a: i32, mut b: i32| -> bool {
-                {
-                    return (a > b);
-                }
-            },
-        ));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    fn default() -> Self {
+        {
+            Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+                items: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+                size: 0,
+                cmp: FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
+                    {
+                        return (a > b);
+                    }
+                }),
+            }
+        }
     }
 }
 #[derive(
@@ -85,15 +92,22 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(0);
-        field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
-            |mut a: i32, mut b: i32| -> bool {
-                {
-                    return (a < b);
-                }
-            },
-        ));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    fn default() -> Self {
+        {
+            Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+                items: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+                size: 0,
+                cmp: FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
+                    {
+                        return (a < b);
+                    }
+                }),
+            }
+        }
     }
 }
 pub fn main() {
@@ -109,20 +123,18 @@ fn main_0() -> i32 {
                 }
             },
         )));
-    object!(
-        desc,
-        Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::constructor_1()
-    );
+    let desc: Value<Sorted__lambda_at_lambda_decltype_type_cpp_22_18__> = Rc::new(RefCell::new(
+        <Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>::default(),
+    ));
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 4) });
     assert!(((array_elem!(desc.as_pointer(), items, 0).read()) == 7));
     assert!(((array_elem!(desc.as_pointer(), items, 1).read()) == 4));
     assert!(((array_elem!(desc.as_pointer(), items, 2).read()) == 2));
-    object!(
-        asc,
-        Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
-    );
+    let asc: Value<Sorted__lambda_at_lambda_decltype_type_cpp_19_23__> = Rc::new(RefCell::new(
+        <Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>::default(),
+    ));
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 4) });

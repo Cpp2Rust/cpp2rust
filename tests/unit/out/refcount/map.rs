@@ -38,12 +38,16 @@ pub struct Point {
 }
 impl Point {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0);
-        field!(this, y).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
+    }
+}
+impl Default for Point {
+    fn default() -> Self {
+        { Point { x: 0, y: 0 } }
     }
 }
 pub fn main() {

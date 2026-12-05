@@ -30,7 +30,12 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, values).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        { Outer { values: Vec::new() } }
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {

@@ -31,7 +31,7 @@ pub struct Item {
 }
 impl Item {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
@@ -47,6 +47,11 @@ impl Item {
         field!(this, value).write(other.with(|__s| __s.value));
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
         field!(other, value).write(-1_i32);
+    }
+}
+impl Default for Item {
+    fn default() -> Self {
+        { Item { value: 0 } }
     }
 }
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
@@ -74,7 +79,7 @@ pub struct RefItem {
 }
 impl RefItem {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = counter.as_pointer();
@@ -85,6 +90,11 @@ impl RefItem {
             (counter.read())
         });
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Default for RefItem {
+    fn default() -> Self {
+        { RefItem { value: 0 } }
     }
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {

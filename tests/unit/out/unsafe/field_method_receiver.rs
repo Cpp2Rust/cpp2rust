@@ -65,10 +65,19 @@ impl S {
         });
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).tag).write(0_i32);
-        (&raw mut (*this).c).write(<Counter>::default());
-        (&raw mut (*this).arr).write([<Counter>::default(); 2]);
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        unsafe {
+            S {
+                tag: 0_i32,
+                c: <Counter>::default(),
+                arr: [<Counter>::default(); 2],
+                v: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {

@@ -80,14 +80,21 @@ impl S {
         ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, tag).write(0_i32);
-        field!(this, c).write(<Counter>::default());
-        field!(this, arr).write(
-            (0..2)
-                .map(|_| <Counter>::default())
-                .collect::<Box<[Counter]>>(),
-        );
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        {
+            S {
+                tag: 0_i32,
+                c: <Counter>::default(),
+                arr: (0..2)
+                    .map(|_| <Counter>::default())
+                    .collect::<Box<[Counter]>>(),
+                v: Vec::new(),
+            }
+        }
     }
 }
 pub fn run_0(mut o: Ptr<S>) {

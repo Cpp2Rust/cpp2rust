@@ -24,7 +24,7 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl p2_reference_does_not_instantiate_Member {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(1);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
@@ -32,6 +32,11 @@ impl p2_reference_does_not_instantiate_Member {
     ) {
         let _a0 = (_a0.as_ptr() as *const p2_reference_does_not_instantiate_Wrapper_int_);
         (&raw mut (*this).value).write(2);
+    }
+}
+impl Default for p2_reference_does_not_instantiate_Member {
+    fn default() -> Self {
+        unsafe { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
 #[repr(C)]
@@ -45,14 +50,21 @@ pub struct p2_reference_does_not_instantiate_Holder {
 }
 impl p2_reference_does_not_instantiate_Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        p2_reference_does_not_instantiate_Member::constructor_1(&raw mut (*this).member);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p2_reference_does_not_instantiate_Holder {
+    fn default() -> Self {
+        unsafe {
+            p2_reference_does_not_instantiate_Holder {
+                member: <p2_reference_does_not_instantiate_Member>::default(),
+            }
+        }
     }
 }
 pub unsafe fn test_0() {
-    object_unsafe!(
-        holder,
-        p2_reference_does_not_instantiate_Holder::constructor_1()
-    );
+    let mut holder: p2_reference_does_not_instantiate_Holder =
+        <p2_reference_does_not_instantiate_Holder>::default();
     assert!(((holder.member.value) == (1)));
     holder.member.value = 3;
     assert!(((holder.member.value) == (3)));

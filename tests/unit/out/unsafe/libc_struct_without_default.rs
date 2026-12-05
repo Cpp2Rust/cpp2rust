@@ -27,8 +27,17 @@ pub struct UserDefined {
 }
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for UserDefined {
+    fn default() -> Self {
+        unsafe {
+            UserDefined {
+                a: std::array::from_fn::<_, 1, _>(|_| 0_i32),
+                v: Vec::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -73,7 +82,7 @@ unsafe fn main_0() -> i32 {
     let mut st: ::libc::stat = std::mem::zeroed();
     st.st_size = (1024 as ::libc::off_t);
     assert!(((st.st_size) == (1024 as ::libc::off_t)));
-    object_unsafe!(ud, UserDefined::constructor_1());
+    let mut ud: UserDefined = <UserDefined>::default();
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));

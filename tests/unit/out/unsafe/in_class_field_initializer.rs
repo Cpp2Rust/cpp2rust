@@ -24,8 +24,12 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(3);
-        (&raw mut (*this).y).write(4);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Inner {
+    fn default() -> Self {
+        unsafe { Inner { x: 3, y: 4 } }
     }
 }
 #[repr(C)]
@@ -51,7 +55,7 @@ impl S {
         (&raw mut (*this).a).write(1);
         (&raw mut (*this).b).write((2 as libc::c_char));
         (&raw mut (*this).c).write(Inner { x: 3, y: 4 });
-        Inner::constructor_1(&raw mut (*this).d);
+        (&raw mut (*this).d).write(<Inner>::default());
     }
 }
 #[repr(C)]

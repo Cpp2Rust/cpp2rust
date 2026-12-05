@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -52,6 +52,11 @@ impl MoveAssignable for Tracked {
         return (this).clone();
     }
 }
+impl Default for Tracked {
+    fn default() -> Self {
+        { Tracked { v: 0 } }
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -68,8 +73,17 @@ pub struct Pair {
 }
 impl Pair {
     pub fn constructor_1(this: Ptr<Self>) {
-        Tracked::constructor_1(field_ptr!(this, x));
-        Tracked::constructor_1(field_ptr!(this, y));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Pair {
+    fn default() -> Self {
+        {
+            Pair {
+                x: <Tracked>::default(),
+                y: <Tracked>::default(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
@@ -90,16 +104,21 @@ pub struct Arrays {
 }
 impl Arrays {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })));
-        field!(this, b).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Arrays {
+    fn default() -> Self {
+        {
+            Arrays {
+                a: (0..2)
+                    .map(|_| <Tracked>::default())
+                    .collect::<Box<[Tracked]>>(),
+                b: (0..2)
+                    .map(|_| <Tracked>::default())
+                    .collect::<Box<[Tracked]>>(),
+            }
+        }
     }
 }
 thread_local!(
@@ -275,7 +294,12 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        { Owner { p: None } }
     }
 }
 pub fn main() {
@@ -550,7 +574,7 @@ fn main_0() -> i32 {
             && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(arrays, Arrays::constructor_1());
+    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(

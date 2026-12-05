@@ -27,17 +27,24 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).j).write(10);
-        (&raw mut (*this).k).write(
-            ((unsafe {
-                FnPtr::<fn() -> i32>::new(|| -> i32 {
-                    unsafe {
-                        return 3;
-                    }
-                })
-                .call()
-            }) + (1)),
-        );
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        unsafe {
+            S {
+                j: 10,
+                k: ((unsafe {
+                    FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        unsafe {
+                            return 3;
+                        }
+                    })
+                    .call()
+                }) + (1)),
+            }
+        }
     }
 }
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
@@ -82,7 +89,7 @@ unsafe fn main_0() -> i32 {
         }) == (237))
     );
     assert!(((unsafe { pick_0(1,) }) == (1)));
-    object_unsafe!(s, S::constructor_1());
+    let mut s: S = <S>::default();
     assert!(((s.k) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;

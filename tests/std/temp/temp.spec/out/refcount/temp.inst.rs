@@ -27,7 +27,7 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl p2_reference_does_not_instantiate_Member {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(1);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(
         this: Ptr<Self>,
@@ -35,6 +35,11 @@ impl p2_reference_does_not_instantiate_Member {
     ) {
         let _a0 = _a0.as_pointer();
         field!(this, value).write(2);
+    }
+}
+impl Default for p2_reference_does_not_instantiate_Member {
+    fn default() -> Self {
+        { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
@@ -50,17 +55,24 @@ pub struct p2_reference_does_not_instantiate_Holder {
 }
 impl p2_reference_does_not_instantiate_Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        p2_reference_does_not_instantiate_Member::constructor_1(field_ptr!(this, member));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p2_reference_does_not_instantiate_Holder {
+    fn default() -> Self {
+        {
+            p2_reference_does_not_instantiate_Holder {
+                member: <p2_reference_does_not_instantiate_Member>::default(),
+            }
+        }
     }
 }
 pub fn test_0() {
-    object!(
-        holder,
-        p2_reference_does_not_instantiate_Holder::constructor_1()
-    );
-    assert!(({ (*holder.borrow()).member.value } == 1));
-    (*holder.borrow_mut()).member.value = 3;
-    assert!(({ (*holder.borrow()).member.value } == 3));
+    let mut holder: p2_reference_does_not_instantiate_Holder =
+        <p2_reference_does_not_instantiate_Holder>::default();
+    assert!((holder.member.value == 1));
+    holder.member.value = 3;
+    assert!((holder.member.value == 3));
 }
 pub fn main() {
     __cpp2rust_init_globals();

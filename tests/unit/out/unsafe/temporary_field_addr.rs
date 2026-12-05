@@ -26,7 +26,12 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Inner {
+    fn default() -> Self {
+        unsafe { Inner { values: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -51,9 +56,18 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
-        Inner::constructor_1(&raw mut (*this).inner);
-        (&raw mut (*this).name).write([(0 as libc::c_char); 8]);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        unsafe {
+            Outer {
+                values: Vec::new(),
+                inner: <Inner>::default(),
+                name: [(0 as libc::c_char); 8],
+            }
+        }
     }
 }
 pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {

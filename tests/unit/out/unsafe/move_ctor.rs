@@ -35,7 +35,7 @@ pub struct ConstMove {
 }
 impl ConstMove {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: RvalueRefUnsafe<ConstMove>) {
         let o = (o.as_ptr() as *mut ConstMove);
@@ -44,6 +44,11 @@ impl ConstMove {
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Const<ConstMove>>) {
         let o = (o.as_ptr() as *const ConstMove);
         (&raw mut (*this).mark).write((((*o).mark) + (10)));
+    }
+}
+impl Default for ConstMove {
+    fn default() -> Self {
+        unsafe { ConstMove { mark: 0 } }
     }
 }
 #[repr(C)]
@@ -166,9 +171,9 @@ unsafe fn main_0() -> i32 {
     vec_.push_moved(&mut f);
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
     assert!(((f.v) == (0)));
-    object_unsafe!(m, ConstMove::constructor_1());
+    let mut m: ConstMove = <ConstMove>::default();
     object_unsafe!(m1, ConstMove::constructor_2(RvalueRefUnsafe::bind(&mut m)));
-    object_unsafe!(cm, ConstMove::constructor_1());
+    let cm: ConstMove = <ConstMove>::default();
     object_unsafe!(m2, ConstMove::constructor_3(RvalueRefUnsafe::bind(&cm)));
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));

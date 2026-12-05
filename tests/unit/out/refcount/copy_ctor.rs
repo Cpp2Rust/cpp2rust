@@ -64,7 +64,7 @@ pub struct NonConst {
 }
 impl NonConst {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<NonConst>) {
         let o = o.as_pointer();
@@ -73,6 +73,11 @@ impl NonConst {
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<NonConst>>) {
         let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
+    }
+}
+impl Default for NonConst {
+    fn default() -> Self {
+        { NonConst { mark: 0 } }
     }
 }
 #[derive(
@@ -207,7 +212,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, copied_from).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
@@ -224,6 +229,11 @@ impl CopyAssignable for Tracked {
             __v.prefix_inc();
         });
         return (this).clone();
+    }
+}
+impl Default for Tracked {
+    fn default() -> Self {
+        { Tracked { copied_from: 0 } }
     }
 }
 pub fn touch_1(mut t: Ptr<Tracked>) {
@@ -383,20 +393,20 @@ fn main_0() -> i32 {
     );
     assert!(({ (*ol2.borrow()).v } == 105));
     assert!((copies_0.with(|rc| *rc.borrow()) == 12));
-    object!(n, NonConst::constructor_1());
+    let n: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
     object!(n1, NonConst::constructor_2(LvalueRef::bind(n.as_pointer())));
-    object!(cn, NonConst::constructor_1());
+    let cn: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
     object!(
         n2,
         NonConst::constructor_3(LvalueRef::bind(cn.as_pointer()))
     );
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
-    object!(t1, Tracked::constructor_1());
+    let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t2, Tracked::constructor_2(LvalueRef::bind(t1.as_pointer())));
     assign!(t2 = t1);
     assert!(({ (*t1.borrow()).copied_from } == 2));
-    object!(ct, Tracked::constructor_1());
+    let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t3, Tracked::constructor_2(LvalueRef::bind(ct.as_pointer())));
     ({ touch_1((ct.as_pointer())) });
     assert!(({ (*ct.borrow()).copied_from } == 2));

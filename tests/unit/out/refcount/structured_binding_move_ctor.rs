@@ -78,8 +78,17 @@ impl Holder {
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, xs).write(Vec::new());
-        field!(this, ys).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        {
+            Holder {
+                xs: Vec::new(),
+                ys: Vec::new(),
+            }
+        }
     }
 }
 pub fn main() {

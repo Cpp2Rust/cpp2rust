@@ -79,7 +79,12 @@ pub struct Record_19 {
 }
 impl Record_19 {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).id).write(100);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Record_19 {
+    fn default() -> Self {
+        unsafe { Record_19 { id: 100 } }
     }
 }
 pub static mut depth_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
@@ -87,7 +92,7 @@ pub unsafe fn test_21() {
     assert!(((unsafe { bump_18() }) == (2)));
     assert!(((unsafe { bump_in_b_22() }) == (51)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)) == (2)));
-    object_unsafe!(record, Record_19::constructor_1());
+    let mut record: Record_19 = <Record_19>::default();
     assert!(((record.id) == (100)));
     assert!(((unsafe { record_id_in_b_23() }) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depth_20)) == (3)));
@@ -191,11 +196,11 @@ pub unsafe fn test_49() {
 static mut count_46: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut count_48: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn first_key_51() -> i32 {
-    object_unsafe!(entry, Entry_52::constructor_1());
+    let mut entry: Entry_52 = <Entry_52>::default();
     return entry.key;
 }
 pub unsafe fn second_key_plus_value_53() -> i32 {
-    object_unsafe!(entry, Entry_54::constructor_1());
+    let mut entry: Entry_54 = <Entry_54>::default();
     return ((entry.key) + (entry.value));
 }
 pub unsafe fn test_55() {
@@ -220,7 +225,12 @@ pub struct Entry_52 {
 }
 impl Entry_52 {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).key).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_52 {
+    fn default() -> Self {
+        unsafe { Entry_52 { key: 1 } }
     }
 }
 #[repr(C)]
@@ -241,8 +251,12 @@ pub struct Entry_54 {
 }
 impl Entry_54 {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).key).write(2);
-        (&raw mut (*this).value).write(30);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_54 {
+    fn default() -> Self {
+        unsafe { Entry_54 { key: 2, value: 30 } }
     }
 }
 pub unsafe fn test_58() {
@@ -340,8 +354,17 @@ pub struct Record_65 {
 }
 impl Record_65 {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).id).write(200_i64);
-        (&raw mut (*this).extra).write(1);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Record_65 {
+    fn default() -> Self {
+        unsafe {
+            Record_65 {
+                id: 200_i64,
+                extra: 1,
+            }
+        }
     }
 }
 pub static mut depth_66: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
@@ -349,7 +372,7 @@ pub unsafe fn bump_in_b_22() -> i32 {
     return (unsafe { bump_64() });
 }
 pub unsafe fn record_id_in_b_23() -> i32 {
-    object_unsafe!(record, Record_65::constructor_1());
+    let mut record: Record_65 = <Record_65>::default();
     return (record.id as i32);
 }
 pub unsafe fn depth_in_b_24() -> i32 {
@@ -410,7 +433,7 @@ pub unsafe fn next_in_b_50() -> i32 {
 }
 static mut count_70: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn key_in_b_56() -> i32 {
-    object_unsafe!(entry, Entry_71::constructor_1());
+    let mut entry: Entry_71 = <Entry_71>::default();
     return (entry.key as i32);
 }
 #[repr(C)]
@@ -430,7 +453,12 @@ pub struct Entry_71 {
 }
 impl Entry_71 {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).key).write(400_i64);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Entry_71 {
+    fn default() -> Self {
+        unsafe { Entry_71 { key: 400_i64 } }
     }
 }
 pub static mut table_57: std::cell::LazyCell<[i32; 3]> =

@@ -42,7 +42,12 @@ pub struct HoldsEmpty {
 }
 impl HoldsEmpty {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).e).write(false);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HoldsEmpty {
+    fn default() -> Self {
+        unsafe { HoldsEmpty { e: false } }
     }
 }
 pub fn main() {
@@ -78,7 +83,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
-    object_unsafe!(he, HoldsEmpty::constructor_1());
+    let mut he: HoldsEmpty = <HoldsEmpty>::default();
     assert!(!(he.e));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));

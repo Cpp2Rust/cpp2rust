@@ -42,7 +42,12 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).runs).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        unsafe { Outer { runs: Vec::new() } }
     }
 }
 pub fn main() {
@@ -52,7 +57,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(o, Outer::constructor_1());
+    let mut o: Outer = <Outer>::default();
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
