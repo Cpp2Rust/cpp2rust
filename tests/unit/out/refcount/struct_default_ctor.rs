@@ -76,11 +76,9 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            S::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })));
+        for __tmp_0 in 0..2 {
+            S::constructor_1(field_ptr!(this, items).decay().offset(__tmp_0));
+        }
     }
 }
 impl Default for Holder {

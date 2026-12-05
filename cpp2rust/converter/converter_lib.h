@@ -345,16 +345,15 @@ bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);
 
 bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
-// The call of a translated constructor that init, the initializer of an
-// object, is. The constructor can construct the object in its storage, as it
-// is translated to a function that receives the storage.
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init);
-
 bool UsesReturnSlot(clang::QualType type);
 
 bool IsReturnSlotCall(const clang::Expr *expr);
 
-const clang::Expr *GetPlacementInitializer(const clang::Expr *init);
+const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list);
+
+bool IsStorageInitList(const clang::InitListExpr *list);
+
+bool BuildsInStorage(const clang::Expr *expr);
 
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,

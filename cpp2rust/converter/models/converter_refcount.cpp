@@ -557,28 +557,29 @@ std::pair<std::string, std::string> ConverterRefCount::MaterializeTemp(
   }
   auto pointee = param_type.getNonReferenceType();
   bool is_static = in_const_initializer_ && !declarations;
+  std::string binding;
   if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
       init && !is_static) {
-    return {ConstructTemporaryInPlace(binding_name, expr, init, declarations),
-            binding_name + ".as_pointer()"};
-  }
-  const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
-  std::string type, value;
-  if (pointee->isConstantArrayType()) {
-    PushConversionKind push(*this, ConversionKind::FullRefCount);
-    type = ToString(pointee);
-    value = BoxValue(ConvertVarInitValue(pointee, expr));
+    binding = ConstructTemporaryInPlace(binding_name, expr, init, declarations);
   } else {
-    auto unboxed = ConvertFreshRValue(expr, pointee);
-    type = std::format("Value<{}>", ToStringBase(pointee));
-    value = std::format("Rc::new(RefCell::new({}))", unboxed);
-  }
-  std::string binding;
-  if (declarations) {
-    *declarations += std::format("let {} : {};", binding_name, type);
-    binding = std::format("{} = {};", binding_name, value);
-  } else {
-    binding = std::format("{} {} : {} = {};", decl, binding_name, type, value);
+    const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
+    std::string type, value;
+    if (pointee->isConstantArrayType()) {
+      PushConversionKind push(*this, ConversionKind::FullRefCount);
+      type = ToString(pointee);
+      value = BoxValue(ConvertVarInitValue(pointee, expr));
+    } else {
+      auto unboxed = ConvertFreshRValue(expr, pointee);
+      type = std::format("Value<{}>", ToStringBase(pointee));
+      value = std::format("Rc::new(RefCell::new({}))", unboxed);
+    }
+    if (declarations) {
+      *declarations += std::format("let {} : {};", binding_name, type);
+      binding = std::format("{} = {};", binding_name, value);
+    } else {
+      binding =
+          std::format("{} {} : {} = {};", decl, binding_name, type, value);
+    }
   }
   auto ref = is_static ? ".with(Value::as_pointer)" : ".as_pointer()";
   // A reference to an array is a pointer to its first element.
@@ -660,8 +661,9 @@ ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
   auto record = GetRecordName(decl);
   return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
                      "LvalueRef::bind({}.clone())); {} }}",
-                     CreatePlacementStorage(record), record,
-                     GetPlacementReceiver(), value, TakePlacementValue());
+                     CreatePlacementStorage(ctx_.getCanonicalTagType(decl)),
+                     record, GetPlacementReceiver(), value,
+                     TakePlacementValue());
 }
 
 std::string ConverterRefCount::GetComparisonResultReceiver(
@@ -2038,15 +2040,13 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (auto *construct =
-                 expr->getInitializer()
-                     ? GetPlacementInitializer(expr->getInitializer())
-                     : nullptr) {
+  } else if (expr->getInitializer() &&
+             BuildsInStorage(expr->getInitializer())) {
     PushBrace block(*this);
-    StrCat(
-        std::format("let __p = Ptr::alloc(<{}>::zero_init());",
-                    GetRecordName(construct->getType()->getAsCXXRecordDecl())));
-    ConstructInPlace(expr->getInitializer(), construct, "__p.clone()");
+    StrCat(std::format(
+        "let __p = Ptr::alloc(<{}>::zero_init());",
+        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+    ConstructInPlace(expr->getInitializer(), "__p.clone()");
     StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
@@ -2085,8 +2085,11 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
 }
 
 bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
+  if (BuildsInStorage(expr)) {
+    return Converter::VisitArrayInitLoopExpr(expr);
+  }
   // Arrays are boxed slices, also when they are elements of arrays.
-  StrCat(array_init_depth_ == 0 ? "Box::new" : "Box::<[_]>::from");
+  StrCat(array_init_indices_.empty() ? "Box::new" : "Box::<[_]>::from");
   PushParen outer(*this);
   PushConversionKind push(*this, ConversionKind::Unboxed);
   return Converter::VisitArrayInitLoopExpr(expr);
@@ -2104,7 +2107,7 @@ void ConverterRefCount::ConvertArrayCXXConstructExpr(
   PushParen inner(*this);
   StrCat("|_|");
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  ConvertCXXConstructExprArgs(expr);
+  Convert(GetElementConstruct(expr));
 }
 
 std::string ConverterRefCount::ConvertStream(clang::Expr *expr) {
@@ -2170,7 +2173,7 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   if (expr->getType()->isArrayType()) {
-    ConvertArrayCXXConstructExpr(expr);
+    ConvertArrayConstruct(expr);
   } else {
     ConvertCXXConstructExprArgs(expr);
   }
@@ -3662,12 +3665,26 @@ const char *ConverterRefCount::GetConstructorWrite() const {
   return "this.write";
 }
 
-std::string
-ConverterRefCount::CreatePlacementStorage(const std::string &record_name,
-                                          std::string_view name) const {
-  return std::format("let {1}: Value<{0}> = "
-                     "Rc::new(RefCell::new(ZeroInitialization::zero_init()));",
-                     record_name, name);
+std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
+                                                      std::string_view name) {
+  std::string type_name;
+  if (auto *record = type->getAsRecordDecl()) {
+    type_name = GetRecordName(record);
+  } else {
+    PushConversionKind push(*this, ConversionKind::Pointee);
+    type_name = ToString(type);
+  }
+  return std::format("let {}: Value<{}> = Rc::new(RefCell::new({}));", name,
+                     type_name, GetZeroStorageValue(type));
+}
+
+std::string ConverterRefCount::GetZeroStorageValue(clang::QualType type) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(type)) {
+    return std::format("(0..{}).map(|_| {}).collect()",
+                       array_type->getSize().getZExtValue(),
+                       GetZeroStorageValue(array_type->getElementType()));
+  }
+  return "ZeroInitialization::zero_init()";
 }
 
 std::string
@@ -3677,7 +3694,24 @@ ConverterRefCount::GetPlacementReceiver(std::string_view name) const {
 
 std::string
 ConverterRefCount::GetFieldPlacementReceiver(std::string_view field) const {
-  return std::format("field_ptr!({}, {})", SelfName(), field);
+  return GetFieldReceiver(SelfName(), field);
+}
+
+std::string ConverterRefCount::GetFieldReceiver(std::string_view receiver,
+                                                std::string_view field) const {
+  return std::format("field_ptr!({}, {})", receiver, field);
+}
+
+std::string
+ConverterRefCount::GetElementReceiver(std::string_view receiver,
+                                      std::string_view index) const {
+  return std::format("{}.decay().offset({})", receiver, index);
+}
+
+void ConverterRefCount::ConvertStoredValue(clang::QualType type,
+                                           clang::Expr *expr) {
+  PushConversionKind push(*this, ConversionKind::Pointee);
+  Converter::ConvertStoredValue(type, expr);
 }
 
 const char *ConverterRefCount::GetDelegatingReceiver() const {

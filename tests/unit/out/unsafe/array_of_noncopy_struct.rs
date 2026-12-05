@@ -48,15 +48,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| {
-        let mut __v: NonCopy = ZeroInitializationUnsafe::zero_init();
-        NonCopy::constructor_1(&raw mut __v);
-        __v
-    });
+    let mut arr: [NonCopy; 3] = ZeroInitializationUnsafe::zero_init();
+    for __tmp_0 in 0..3 {
+        NonCopy::constructor_1(&raw mut (*&raw mut arr)[__tmp_0]);
+    }
     arr[(0) as usize].tag = 7;
     {
-        let mut __tmp_0: i32 = 42;
-        arr[(1) as usize].data.push_moved(&mut __tmp_0)
+        let mut __tmp_1: i32 = 42;
+        arr[(1) as usize].data.push_moved(&mut __tmp_1)
     };
     assert!(((arr[(0) as usize].tag) == (7)));
     assert!(((arr[(1) as usize].data.len()) == (1_usize)));

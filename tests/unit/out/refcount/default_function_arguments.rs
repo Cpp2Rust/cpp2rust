@@ -129,25 +129,16 @@ fn main_0() -> i32 {
                 == 2)
         )
     };
-    let mut arr: [Bar; 3] = [
-        {
-            let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bar::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ];
-    assert!((arr[(0) as usize].v == 1));
-    assert!((arr[(2) as usize].v == 1));
+    let arr: Value<Box<[Bar]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    {
+        for __tmp_1 in 0..3 {
+            Bar::constructor_1(arr.as_pointer().decay().offset(__tmp_1), 1);
+        }
+    };
+    assert!(({ (*arr.borrow())[(0) as usize].v } == 1));
+    assert!(({ (*arr.borrow())[(2) as usize].v } == 1));
     assert!((({ lazy_4(5,) }) == 5));
     assert!((counter_2.with(|rc| *rc.borrow()) == 0));
     assert!((({ lazy_4(({ next_3() }),) }) == 1));

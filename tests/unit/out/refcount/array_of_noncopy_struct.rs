@@ -51,19 +51,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(Box::new(
-        std::array::from_fn::<_, 3, _>(|_| {
-            let __v: Value<NonCopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            NonCopy::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }),
-    )));
+    let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    for __tmp_0 in 0..3 {
+        NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
+    }
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(42));
         MoveConstructible::push_moved(
             &field_ref!(arr.decay().offset(1), data).as_pointer(),
-            __tmp_0.as_pointer(),
+            __tmp_1.as_pointer(),
         )
     });
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));

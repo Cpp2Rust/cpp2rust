@@ -91,11 +91,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(m, Movable::constructor_1(3, 4));
-    let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
-        let __v: Value<Movable> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Movable::constructor_3(__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    object!(
+        __decomp_2,
+        Movable::constructor_3(RvalueRef::bind(m.as_pointer()))
+    );
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     assert!(({ (*__decomp_2.borrow()).x } == 3));
@@ -106,10 +105,8 @@ fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     }));
-    let __decomp_3: Value<Holder> = Rc::new(RefCell::new({
-        let __v: Value<Holder> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ Holder::extract(h.as_pointer(), Ptr::clone(&__v.as_pointer())) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    object!(__decomp_3, Holder, |__decomp_3| ({
+        Holder::extract(h.as_pointer(), Ptr::clone(&__decomp_3.clone()))
     }));
     assert!(({ ((*__decomp_3.borrow()).xs.len() == 3_usize) }));
     assert!(({ ((*__decomp_3.borrow()).ys.len() == 2_usize) }));

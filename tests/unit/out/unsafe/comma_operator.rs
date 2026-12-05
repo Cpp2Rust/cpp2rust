@@ -23,6 +23,34 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
+#[repr(C)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<Counted >>)]
+pub struct Counted {
+    pub value: i32,
+}
+impl Counted {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRefUnsafe<Const<Counted>>) {
+        let other = (other.as_ptr() as *const Counted);
+        (&raw mut (*this).value).write((((*other).value) + (100)));
+    }
+}
 pub unsafe fn twice_0(v: *const i64) -> i64 {
     return ((*v) * (2_i64));
 }
@@ -111,6 +139,12 @@ unsafe fn main_0() -> i32 {
         }) == (3))
     );
     assert!(((a) == (7)));
+    object_unsafe!(c, Counted, |c| {
+        a = 8;
+        Counted::constructor_1(c, 4)
+    });
+    assert!(((a) == (8)));
+    assert!(((c.value) == (4)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

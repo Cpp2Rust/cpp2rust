@@ -128,33 +128,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(Box::new([
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 5);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ])));
+    let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
+        (0..5).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    {
+        Tracked::constructor_2(arr.as_pointer().decay().offset(0), 3);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(1), 1);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(2), 4);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(3), 1);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(4), 5);
+    };
     {
         let mut __tmp_0 = { arr.decay() };
         let __n = arr.decay().offset((5) as isize).iter_distance(&__tmp_0);
@@ -306,28 +289,17 @@ fn main_0() -> i32 {
             && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
-        |_| {
-            let __v: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bag::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ))));
-    {
-        let mut __tmp_9 = {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), 1);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*bags.borrow_mut())[(0) as usize].items.push(__tmp_9);
-    };
+    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    for __tmp_9 in 0..3 {
+        Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_9));
+    }
     {
         let mut __tmp_10 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), 2);
+                Tracked::constructor_2(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -337,18 +309,28 @@ fn main_0() -> i32 {
         let mut __tmp_11 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Tracked::constructor_2(__v.as_pointer(), 2);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*bags.borrow_mut())[(0) as usize].items.push(__tmp_11);
+    };
+    {
+        let mut __tmp_12 = {
+            {
+                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bags.borrow_mut())[(2) as usize].items.push(__tmp_11);
+        (*bags.borrow_mut())[(2) as usize].items.push(__tmp_12);
     };
     {
-        let mut __tmp_12 = { bags.decay() };
-        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_12);
+        let mut __tmp_13 = { bags.decay() };
+        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_13);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_12.iter_at(__x), &__tmp_12.iter_at(__y)));
-        reorder(__order, |__i| __tmp_12.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_13.iter_at(__x), &__tmp_13.iter_at(__y)));
+        reorder(__order, |__i| __tmp_13.iter_at(__i));
     };
     assert!(
         ({
@@ -370,8 +352,8 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_13, mut __tmp_14) => {
-            __tmp_13.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_14));
+        (__tmp_14, mut __tmp_15) => {
+            __tmp_14.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_15));
         }
     };
     match (
@@ -384,8 +366,8 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_15, mut __tmp_16) => {
-            __tmp_15.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_16));
+        (__tmp_16, mut __tmp_17) => {
+            __tmp_16.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_17));
         }
     };
     match (
@@ -398,16 +380,16 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_17, mut __tmp_18) => {
-            __tmp_17.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_18));
+        (__tmp_18, mut __tmp_19) => {
+            __tmp_18.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_19));
         }
     };
     {
-        let mut __tmp_19 = { bag_vec.decay().begin() };
-        let __n = bag_vec.decay().end().iter_distance(&__tmp_19);
+        let mut __tmp_20 = { bag_vec.decay().begin() };
+        let __n = bag_vec.decay().end().iter_distance(&__tmp_20);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_19.iter_at(__x), &__tmp_19.iter_at(__y)));
-        reorder(__order, |__i| __tmp_19.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_20.iter_at(__x), &__tmp_20.iter_at(__y)));
+        reorder(__order, |__i| __tmp_20.iter_at(__i));
     };
     assert!(
         ({
@@ -437,8 +419,8 @@ fn main_0() -> i32 {
         .as_pointer(),
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(1_isize))).as_pointer(),
     ) {
-        (__tmp_20, __tmp_21) => {
-            WeaklyEqualityComparableWith::equal((__tmp_20).clone(), (__tmp_21).clone())
+        (__tmp_21, __tmp_22) => {
+            WeaklyEqualityComparableWith::equal((__tmp_21).clone(), (__tmp_22).clone())
         }
     });
     assert!(match (
@@ -463,8 +445,8 @@ fn main_0() -> i32 {
         .as_pointer(),
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(2_isize))).as_pointer(),
     ) {
-        (__tmp_22, __tmp_23) => {
-            WeaklyEqualityComparableWith::equal((__tmp_22).clone(), (__tmp_23).clone())
+        (__tmp_23, __tmp_24) => {
+            WeaklyEqualityComparableWith::equal((__tmp_23).clone(), (__tmp_24).clone())
         }
     });
     assert!(
@@ -490,14 +472,14 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (bag_vec.decay().offset(2_usize),) {
-        (__tmp_24,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_24, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_25,) => {
+            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_25, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(2);
     match (bag_vec.decay().offset(0_usize),) {
-        (__tmp_25,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_25, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_26,) => {
+            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_26, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(0);
@@ -524,27 +506,17 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_26, __tmp_27) => {
-            WeaklyEqualityComparableWith::equal((__tmp_26).clone(), (__tmp_27).clone())
+        (__tmp_27, __tmp_28) => {
+            WeaklyEqualityComparableWith::equal((__tmp_27).clone(), (__tmp_28).clone())
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let moves: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_28 = {
-            {
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveOnly::constructor_1(__v.as_pointer(), 3);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*moves.borrow_mut()).push(__tmp_28);
-    };
-    {
         let mut __tmp_29 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveOnly::constructor_1(__v.as_pointer(), 1);
+                MoveOnly::constructor_1(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -554,30 +526,40 @@ fn main_0() -> i32 {
         let mut __tmp_30 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveOnly::constructor_1(__v.as_pointer(), 2);
+                MoveOnly::constructor_1(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         (*moves.borrow_mut()).push(__tmp_30);
     };
     {
-        let mut __tmp_31 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_31);
+        let mut __tmp_31 = {
+            {
+                let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                MoveOnly::constructor_1(__v.as_pointer(), 2);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*moves.borrow_mut()).push(__tmp_31);
+    };
+    {
+        let mut __tmp_32 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_32);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_31.iter_at(__x), &__tmp_31.iter_at(__y)));
-        reorder(__order, |__i| __tmp_31.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_32.iter_at(__x), &__tmp_32.iter_at(__y)));
+        reorder(__order, |__i| __tmp_32.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
             && ({ (*moves.borrow())[2_usize].v } == 3)
     );
     {
-        let mut __tmp_32 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_32);
+        let mut __tmp_33 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_33);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_32.iter_at(__x);
-            let __b = __tmp_32.iter_at(__y);
+            let __a = __tmp_33.iter_at(__x);
+            let __b = __tmp_33.iter_at(__y);
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
@@ -602,7 +584,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_32.iter_at(__i));
+        reorder(__order, |__i| __tmp_33.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))

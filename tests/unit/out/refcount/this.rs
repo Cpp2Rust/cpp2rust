@@ -207,11 +207,7 @@ fn main_0() -> i32 {
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
     object!(u, S::constructor_2(1, Pointer::bind((s.as_pointer()))));
     assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));
-    let s_const: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        S::constructor_1(__v.as_pointer(), 100);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    object!(s_const, S::constructor_1(100));
     object!(
         u1,
         S::constructor_3(1, Pointer::bind((s_const.as_pointer())))

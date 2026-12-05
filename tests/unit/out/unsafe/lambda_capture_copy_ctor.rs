@@ -115,18 +115,22 @@ unsafe fn main_0() -> i32 {
         .copies
     };
     assert!(((returned) == (2)));
-    let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| {
-        let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-        Counted::constructor_1(&raw mut __v);
-        __v
-    });
+    let mut arr: [Counted; 2] = ZeroInitializationUnsafe::zero_init();
+    for __tmp_1 in 0..2 {
+        Counted::constructor_1(&raw mut (*&raw mut arr)[__tmp_1]);
+    }
     let mut a: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|__i: usize| {
-                let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-                Counted::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(&arr[(__i)]));
+            let arr: [Counted; 2] = {
+                let mut __v: [Counted; 2] = ZeroInitializationUnsafe::zero_init();
+                for __tmp_2 in 0..2 {
+                    Counted::constructor_2(
+                        &raw mut (*&raw mut __v)[__tmp_2],
+                        LvalueRefUnsafe::bind(&arr[(__tmp_2)]),
+                    );
+                }
                 __v
-            });
+            };
         },
         || -> i32 {
             return ((arr[(0) as usize].copies) + (arr[(1) as usize].copies));
