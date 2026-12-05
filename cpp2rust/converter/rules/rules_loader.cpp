@@ -53,6 +53,11 @@ public:
   }
 
   bool VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
+    if (auto *spec =
+            clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);
+        spec && IsLibraryOnlySpecialization(spec)) {
+      return true;
+    }
     if (decl->isThisDeclarationADefinition() && !decl->isDependentType() &&
         IsConvertibleCXXRecordDecl(decl) &&
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {

@@ -82,8 +82,32 @@ pub unsafe fn test_0() {
         let mut __tmp_5 = { tickets.end() };
         if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_4 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { (__tmp_5 ).clone() } else { let mut __write = __tmp_4 .clone(); let mut __it = (__tmp_4 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__write.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
     };
-    assert!(((last.iter_distance(&tickets.begin())) == (3_isize)));
-    assert!(((tickets[(1_usize)].number) == (7)) && ((tickets[(2_usize)].number) == (9)));
+    assert!(
+        (((tickets[(0_usize)].number) == (4)) && ((tickets[(1_usize)].number) == (7)))
+            && ((tickets[(2_usize)].number) == (9))
+    );
+    {
+        last.iter_inc();
+    };
+    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
+            &last
+        ),
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
+            &tickets.end()
+        ),
+    ));
+    {
+        last.iter_inc();
+    };
+    assert!(Cpp17EqualityComparableUnsafe::is_equal(
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
+            &last
+        ),
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
+            &tickets.end()
+        ),
+    ));
 }
 #[repr(C)]
 #[derive(
