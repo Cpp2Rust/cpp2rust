@@ -19,8 +19,12 @@ void test() {
   assert(std::find(tickets.begin(), tickets.end(), Ticket{7})->number == 7);
   assert(std::find(tickets.begin(), tickets.end(), Ticket{5}) == tickets.end());
   auto last = std::unique(tickets.begin(), tickets.end());
-  assert(last - tickets.begin() == 3);
-  assert(tickets[1].number == 7 && tickets[2].number == 9);
+  assert(tickets[0].number == 4 && tickets[1].number == 7 &&
+         tickets[2].number == 9);
+  ++last;
+  assert(last != tickets.end());
+  ++last;
+  assert(last == tickets.end());
 }
 } // namespace table28_equal_operator
 
