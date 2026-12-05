@@ -777,6 +777,8 @@ public:
 
   void ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr);
 
+  void ConvertArrayConstruct(clang::CXXConstructExpr *expr);
+
   virtual void ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr);
 
   clang::CXXConstructExpr *GetElementConstruct(clang::CXXConstructExpr *expr);

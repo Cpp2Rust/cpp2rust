@@ -1390,17 +1390,11 @@ public:
     return Visit(expr->getExpr());
   }
 
-  bool VisitImplicitCastExpr(const clang::ImplicitCastExpr *expr) {
-    if (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
-        expr->getSubExpr()->isPRValue()) {
-      return Visit(expr->getSubExpr());
-    }
-    return VisitCastExpr(expr);
-  }
-
   bool VisitCastExpr(const clang::CastExpr *expr) {
     return (expr->getCastKind() == clang::CK_ConstructorConversion ||
-            expr->getCastKind() == clang::CK_UserDefinedConversion) &&
+            expr->getCastKind() == clang::CK_UserDefinedConversion ||
+            (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
+             expr->getSubExpr()->isPRValue())) &&
            Visit(expr->getSubExpr());
   }
 

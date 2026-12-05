@@ -3240,8 +3240,7 @@ bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
 bool Converter::VisitCastExpr(clang::CastExpr *expr) {
   bool forwards = expr->getCastKind() == clang::CK_ConstructorConversion ||
                   expr->getCastKind() == clang::CK_UserDefinedConversion ||
-                  (clang::isa<clang::ImplicitCastExpr>(expr) &&
-                   expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
+                  (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
                    expr->getSubExpr()->isPRValue());
   if (forwards && ForwardsStorage(expr, expr->getSubExpr())) {
     Convert(expr->getSubExpr());
@@ -4606,14 +4605,17 @@ bool Converter::VisitArrayInitIndexExpr(clang::ArrayInitIndexExpr *expr) {
 }
 
 bool Converter::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
-  if (in_place_.expr == expr) {
-    auto receiver = in_place_.receiver;
-    array_init_outer_depth_[expr->getCommonExpr()] = array_init_indices_.size();
-    ConvertElementsIntoStorage(receiver, 0, GetArraySize(expr->getType()),
-                               [&](std::string_view element) {
-                                 ConvertIntoStorage(expr->getSubExpr(),
-                                                    std::string(element));
-                               });
+  if (BuildsInStorage(expr)) {
+    if (!ConvertInBlockStorage(expr)) {
+      auto receiver = in_place_.receiver;
+      array_init_outer_depth_[expr->getCommonExpr()] =
+          array_init_indices_.size();
+      ConvertElementsIntoStorage(receiver, 0, GetArraySize(expr->getType()),
+                                 [&](std::string_view element) {
+                                   ConvertIntoStorage(expr->getSubExpr(),
+                                                      std::string(element));
+                                 });
+    }
     return false;
   }
   StrCat(std::format("std::array::from_fn::<_, {}, _>",
@@ -4633,19 +4635,21 @@ bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
   auto *syntactic = expr->isSyntacticForm() ? expr : expr->getSyntacticForm();
   if (auto form = expr->getSemanticForm())
     expr = form;
-  bool targeted = in_place_.expr == expr || in_place_.expr == syntactic;
+  if (in_place_.expr == syntactic) {
+    in_place_.expr = expr;
+  }
 
   if (expr->isTransparent()) {
-    if (targeted) {
-      in_place_.expr = expr->getInit(0);
-    }
+    ForwardsStorage(expr, expr->getInit(0));
     Convert(expr->getInit(0));
     return false;
   }
 
-  if (targeted) {
-    auto receiver = in_place_.receiver;
-    ConvertInitListIntoStorage(expr, receiver);
+  if (BuildsInStorage(expr)) {
+    if (!ConvertInBlockStorage(expr)) {
+      auto receiver = in_place_.receiver;
+      ConvertInitListIntoStorage(expr, receiver);
+    }
     return false;
   }
 
@@ -4939,12 +4943,18 @@ void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
   }
 }
 
-void Converter::ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr) {
-  if (in_place_.expr == expr) {
-    auto receiver = in_place_.receiver;
-    ConvertArrayConstructIntoStorage(expr, expr->getType(), receiver);
+void Converter::ConvertArrayConstruct(clang::CXXConstructExpr *expr) {
+  if (!BuildsInStorage(expr)) {
+    ConvertArrayCXXConstructExpr(expr);
     return;
   }
+  if (!ConvertInBlockStorage(expr)) {
+    auto receiver = in_place_.receiver;
+    ConvertArrayConstructIntoStorage(expr, expr->getType(), receiver);
+  }
+}
+
+void Converter::ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr) {
   StrCat(std::format("std::array::from_fn::<_, {}, _>",
                      GetArraySize(expr->getType())));
   PushParen paren(*this);
@@ -5303,7 +5313,7 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   if (expr->getType()->isArrayType()) {
-    ConvertArrayCXXConstructExpr(expr);
+    ConvertArrayConstruct(expr);
   } else {
     ConvertCXXConstructExprArgs(expr);
   }

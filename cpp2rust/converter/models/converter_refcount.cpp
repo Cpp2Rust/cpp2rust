@@ -2084,7 +2084,7 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
 }
 
 bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
-  if (in_place_.expr == expr) {
+  if (BuildsInStorage(expr)) {
     return Converter::VisitArrayInitLoopExpr(expr);
   }
   // Arrays are boxed slices, also when they are elements of arrays.
@@ -2096,10 +2096,6 @@ bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
 
 void ConverterRefCount::ConvertArrayCXXConstructExpr(
     clang::CXXConstructExpr *expr) {
-  if (in_place_.expr == expr) {
-    Converter::ConvertArrayCXXConstructExpr(expr);
-    return;
-  }
   bool boxed = getConversionKind() != ConversionKind::Unboxed;
   if (boxed) {
     StrCat("Box::new");
@@ -2176,7 +2172,7 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   if (expr->getType()->isArrayType()) {
-    ConvertArrayCXXConstructExpr(expr);
+    ConvertArrayConstruct(expr);
   } else {
     ConvertCXXConstructExprArgs(expr);
   }
