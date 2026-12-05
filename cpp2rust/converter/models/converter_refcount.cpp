@@ -660,8 +660,9 @@ ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
   auto record = GetRecordName(decl);
   return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
                      "LvalueRef::bind({}.clone())); {} }}",
-                     CreatePlacementStorage(record), record,
-                     GetPlacementReceiver(), value, TakePlacementValue());
+                     CreatePlacementStorage(ctx_.getCanonicalTagType(decl)),
+                     record, GetPlacementReceiver(), value,
+                     TakePlacementValue());
 }
 
 std::string ConverterRefCount::GetComparisonResultReceiver(
@@ -2083,8 +2084,11 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
 }
 
 bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
+  if (in_place_.expr == expr) {
+    return Converter::VisitArrayInitLoopExpr(expr);
+  }
   // Arrays are boxed slices, also when they are elements of arrays.
-  StrCat(array_init_depth_ == 0 ? "Box::new" : "Box::<[_]>::from");
+  StrCat(array_init_indices_.empty() ? "Box::new" : "Box::<[_]>::from");
   PushParen outer(*this);
   PushConversionKind push(*this, ConversionKind::Unboxed);
   return Converter::VisitArrayInitLoopExpr(expr);
@@ -2092,6 +2096,10 @@ bool ConverterRefCount::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
 
 void ConverterRefCount::ConvertArrayCXXConstructExpr(
     clang::CXXConstructExpr *expr) {
+  if (in_place_.expr == expr) {
+    Converter::ConvertArrayCXXConstructExpr(expr);
+    return;
+  }
   bool boxed = getConversionKind() != ConversionKind::Unboxed;
   if (boxed) {
     StrCat("Box::new");
@@ -3660,12 +3668,26 @@ const char *ConverterRefCount::GetConstructorWrite() const {
   return "this.write";
 }
 
-std::string
-ConverterRefCount::CreatePlacementStorage(const std::string &record_name,
-                                          std::string_view name) const {
-  return std::format("let {1}: Value<{0}> = "
-                     "Rc::new(RefCell::new(ZeroInitialization::zero_init()));",
-                     record_name, name);
+std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
+                                                      std::string_view name) {
+  std::string type_name;
+  if (auto *record = type->getAsRecordDecl()) {
+    type_name = GetRecordName(record);
+  } else {
+    PushConversionKind push(*this, ConversionKind::Pointee);
+    type_name = ToString(type);
+  }
+  return std::format("let {}: Value<{}> = Rc::new(RefCell::new({}));", name,
+                     type_name, GetZeroStorageValue(type));
+}
+
+std::string ConverterRefCount::GetZeroStorageValue(clang::QualType type) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(type)) {
+    return std::format("(0..{}).map(|_| {}).collect()",
+                       array_type->getSize().getZExtValue(),
+                       GetZeroStorageValue(array_type->getElementType()));
+  }
+  return "ZeroInitialization::zero_init()";
 }
 
 std::string
@@ -3675,7 +3697,24 @@ ConverterRefCount::GetPlacementReceiver(std::string_view name) const {
 
 std::string
 ConverterRefCount::GetFieldPlacementReceiver(std::string_view field) const {
-  return std::format("field_ptr!({}, {})", SelfName(), field);
+  return GetFieldReceiver(SelfName(), field);
+}
+
+std::string ConverterRefCount::GetFieldReceiver(std::string_view receiver,
+                                                std::string_view field) const {
+  return std::format("field_ptr!({}, {})", receiver, field);
+}
+
+std::string
+ConverterRefCount::GetElementReceiver(std::string_view receiver,
+                                      std::string_view index) const {
+  return std::format("{}.decay().offset({})", receiver, index);
+}
+
+void ConverterRefCount::ConvertStoredValue(clang::QualType type,
+                                           clang::Expr *expr) {
+  PushConversionKind push(*this, ConversionKind::Pointee);
+  Converter::ConvertStoredValue(type, expr);
 }
 
 const char *ConverterRefCount::GetDelegatingReceiver() const {

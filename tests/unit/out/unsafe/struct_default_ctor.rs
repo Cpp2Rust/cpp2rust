@@ -73,11 +73,9 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write(std::array::from_fn::<_, 2, _>(|_| {
-            let mut __v: S = ZeroInitializationUnsafe::zero_init();
-            S::constructor_1(&raw mut __v);
-            __v
-        }));
+        for __tmp_0 in 0..2 {
+            S::constructor_1(&raw mut (*&raw mut (*this).items)[__tmp_0]);
+        }
     }
 }
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });

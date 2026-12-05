@@ -121,13 +121,12 @@ fn main_0() -> i32 {
         .with(|__s| __s.copies)
     };
     assert!((returned == 2));
-    let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
-        std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Counted::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }),
-    )));
+    let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(
+        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    for __tmp_1 in 0..2 {
+        Counted::constructor_1(arr.as_pointer().decay().offset(__tmp_1));
+    }
     let a: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(

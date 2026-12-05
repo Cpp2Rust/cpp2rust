@@ -291,11 +291,8 @@ public:
 
   virtual const char *GetConstructorWrite() const;
 
-  // A variable named name that holds zero-initialized storage for a record,
-  // in which a constructor constructs the record.
-  virtual std::string
-  CreatePlacementStorage(const std::string &record_name,
-                         std::string_view name = "__v") const;
+  virtual std::string CreatePlacementStorage(clang::QualType type,
+                                             std::string_view name = "__v");
 
   // The receiver of a constructor that constructs the record in the storage of
   // the variable named name.
@@ -304,6 +301,12 @@ public:
   // The receiver of a constructor that constructs field of the record that
   // the converted constructor constructs.
   virtual std::string GetFieldPlacementReceiver(std::string_view field) const;
+
+  virtual std::string GetFieldReceiver(std::string_view receiver,
+                                       std::string_view field) const;
+
+  virtual std::string GetElementReceiver(std::string_view receiver,
+                                         std::string_view index) const;
 
   // The receiver of the constructor that a delegating constructor calls.
   virtual const char *GetDelegatingReceiver() const;
@@ -1282,14 +1285,13 @@ protected:
   bool DeferTemporaries(const clang::Expr *call,
                         const TempMaterializationCtx *temps);
 
-  // The number of array init loops being converted, which copy arrays
+  // The indices of the array init loops being converted, which copy arrays
   // element by element, e.g., in implicit copy constructors, and the number
   // of loops outside each of them, whose indices their common expressions
   // use.
-  unsigned array_init_depth_ = 0;
+  std::vector<std::string> array_init_indices_;
   std::unordered_map<const clang::OpaqueValueExpr *, unsigned>
       array_init_outer_depth_;
-  std::string ArrayInitIndexName() const;
 
   unsigned materialized_temp_id_ = 0;
   std::string NewTempName() {
@@ -1338,6 +1340,22 @@ protected:
   bool ForwardsStorage(const clang::Expr *expr, const clang::Expr *operand);
 
   void ConvertConditionalIntoStorage(clang::ConditionalOperator *expr);
+
+  void BuildOrWriteIntoStorage(clang::QualType type, clang::Expr *expr,
+                               std::string_view receiver);
+
+  virtual void ConvertStoredValue(clang::QualType type, clang::Expr *expr);
+
+  void ConvertInitListIntoStorage(const clang::InitListExpr *list,
+                                  std::string_view receiver);
+
+  void ConvertArrayConstructIntoStorage(clang::CXXConstructExpr *expr,
+                                        clang::QualType type,
+                                        std::string_view receiver);
+
+  void ConvertElementsIntoStorage(
+      std::string_view receiver, uint64_t begin, uint64_t end,
+      const std::function<void(std::string_view)> &element);
 
   bool ConvertInBlockStorage(clang::Expr *producer);
 

@@ -384,25 +384,13 @@ fn main_0() -> i32 {
     object!(h, Counted::constructor_2(LvalueRef::bind(g.as_pointer())));
     assert!(({ (*h.borrow()).v } == 7));
     assert!((copies_0.with(|rc| *rc.borrow()) == 6));
-    let hold: Value<Holder> = Rc::new(RefCell::new(Holder {
-        c: {
-            let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Counted::constructor_1(__v.as_pointer(), 8);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        arr: Box::new([
-            {
-                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Counted::constructor_1(__v.as_pointer(), 9);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Counted::constructor_1(__v.as_pointer(), 10);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        ]),
-    }));
+    object!(hold, Holder, |hold| {
+        Counted::constructor_1(field_ptr!(hold.clone(), c), 8);
+        {
+            Counted::constructor_1(field_ptr!(hold.clone(), arr).decay().offset(0), 9);
+            Counted::constructor_1(field_ptr!(hold.clone(), arr).decay().offset(1), 10);
+        };
+    });
     object!(hold2, Holder, |hold2| {
         <Holder as CopyConstructible>::copy_constructor(
             hold2.clone(),
@@ -423,13 +411,9 @@ fn main_0() -> i32 {
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
     assert!(({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32));
     assert!((copies_0.with(|rc| *rc.borrow()) == 11));
-    let o: Value<Owner> = Rc::new(RefCell::new(Owner {
-        box_: {
-            let __v: Value<Box_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Box_int_::constructor_1(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    }));
+    object!(o, Owner, |o| {
+        Box_int_::constructor_1(field_ptr!(o.clone(), box_), 3);
+    });
     object!(o2, Owner, |o2| {
         <Owner as MoveConstructible>::move_constructor(o2.clone(), RvalueRef::bind(o.as_pointer()))
     });

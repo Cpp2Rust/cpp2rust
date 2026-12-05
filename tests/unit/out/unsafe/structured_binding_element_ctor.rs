@@ -48,18 +48,10 @@ pub struct Two {
 }
 impl Two {}
 pub unsafe fn make_two_2(__return: *mut Two) {
-    __return.write(Two {
-        a: {
-            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __v, 1);
-            __v
-        },
-        b: {
-            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __v, 2);
-            __v
-        },
-    });
+    {
+        Elem::constructor_1(&raw mut (*__return).a, 1);
+        Elem::constructor_1(&raw mut (*__return).b, 2);
+    };
     return;
 }
 pub fn main() {
@@ -69,18 +61,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut t: Two = Two {
-        a: {
-            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __v, 1);
-            __v
-        },
-        b: {
-            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __v, 2);
-            __v
-        },
-    };
+    object_unsafe!(t, Two, |t| {
+        Elem::constructor_1(&raw mut (*t).a, 1);
+        Elem::constructor_1(&raw mut (*t).b, 2);
+    });
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
     object_unsafe!(__decomp_3, Two, |__decomp_3| {

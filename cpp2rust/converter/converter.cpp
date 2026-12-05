@@ -2067,8 +2067,7 @@ std::string Converter::ConstructTemporaryInPlace(const std::string &name,
                                                  clang::Expr *temporary,
                                                  const clang::Expr *init,
                                                  std::string *declarations) {
-  auto storage = CreatePlacementStorage(
-      GetRecordName(init->getType()->getAsCXXRecordDecl()), name);
+  auto storage = CreatePlacementStorage(init->getType(), name);
   std::string construct;
   {
     Buffer buf(*this);
@@ -3242,7 +3241,8 @@ bool Converter::VisitCastExpr(clang::CastExpr *expr) {
   bool forwards = expr->getCastKind() == clang::CK_ConstructorConversion ||
                   expr->getCastKind() == clang::CK_UserDefinedConversion ||
                   (clang::isa<clang::ImplicitCastExpr>(expr) &&
-                   expr->getCastKind() == clang::CK_NoOp && expr->isPRValue());
+                   expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
+                   expr->getSubExpr()->isPRValue());
   if (forwards && ForwardsStorage(expr, expr->getSubExpr())) {
     Convert(expr->getSubExpr());
     return false;
@@ -4593,29 +4593,38 @@ bool Converter::VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr) {
     Convert(expr->getSourceExpr());
     return false;
   }
-  ScopedValue depth(array_init_depth_, outer->second);
+  ScopedValue indices(array_init_indices_,
+                      std::vector(array_init_indices_.begin(),
+                                  array_init_indices_.begin() + outer->second));
   Convert(expr->getSourceExpr());
   return false;
 }
 
-std::string Converter::ArrayInitIndexName() const {
-  return array_init_depth_ == 1 ? "__i"
-                                : std::format("__i{}", array_init_depth_);
-}
-
 bool Converter::VisitArrayInitIndexExpr(clang::ArrayInitIndexExpr *expr) {
-  EmitFresh(ArrayInitIndexName());
+  EmitFresh(array_init_indices_.back());
   return false;
 }
 
 bool Converter::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
+  if (in_place_.expr == expr) {
+    auto receiver = in_place_.receiver;
+    array_init_outer_depth_[expr->getCommonExpr()] = array_init_indices_.size();
+    ConvertElementsIntoStorage(receiver, 0, GetArraySize(expr->getType()),
+                               [&](std::string_view element) {
+                                 ConvertIntoStorage(expr->getSubExpr(),
+                                                    std::string(element));
+                               });
+    return false;
+  }
   StrCat(std::format("std::array::from_fn::<_, {}, _>",
                      GetArraySize(expr->getType())));
   PushParen paren(*this);
-  array_init_outer_depth_[expr->getCommonExpr()] = array_init_depth_++;
-  StrCat(std::format("|{}: usize|", ArrayInitIndexName()));
+  auto depth = array_init_indices_.size();
+  array_init_outer_depth_[expr->getCommonExpr()] = depth;
+  ScopedPush index(array_init_indices_,
+                   depth == 0 ? "__i" : std::format("__i{}", depth + 1));
+  StrCat(std::format("|{}: usize|", array_init_indices_.back()));
   ConvertVarInit(expr->getSubExpr()->getType(), expr->getSubExpr());
-  --array_init_depth_;
   MarkFresh();
   return false;
 }
@@ -4624,9 +4633,19 @@ bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
   auto *syntactic = expr->isSyntacticForm() ? expr : expr->getSyntacticForm();
   if (auto form = expr->getSemanticForm())
     expr = form;
+  bool targeted = in_place_.expr == expr || in_place_.expr == syntactic;
 
   if (expr->isTransparent()) {
+    if (targeted) {
+      in_place_.expr = expr->getInit(0);
+    }
     Convert(expr->getInit(0));
+    return false;
+  }
+
+  if (targeted) {
+    auto receiver = in_place_.receiver;
+    ConvertInitListIntoStorage(expr, receiver);
     return false;
   }
 
@@ -4921,6 +4940,11 @@ void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
 }
 
 void Converter::ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr) {
+  if (in_place_.expr == expr) {
+    auto receiver = in_place_.receiver;
+    ConvertArrayConstructIntoStorage(expr, expr->getType(), receiver);
+    return;
+  }
   StrCat(std::format("std::array::from_fn::<_, {}, _>",
                      GetArraySize(expr->getType())));
   PushParen paren(*this);
@@ -5017,18 +5041,7 @@ void Converter::ConvertConditionalIntoStorage(
   auto receiver = in_place_.receiver;
   auto branch = [&](clang::Expr *branch_expr) {
     PushBrace brace(*this);
-    if (BuildsInStorage(branch_expr)) {
-      ConvertIntoStorage(branch_expr, receiver);
-    } else {
-      std::string value;
-      {
-        Buffer buf(*this);
-        PushExprKind push(*this, ExprKind::RValue);
-        ConvertVarInit(branch_expr->getType(), branch_expr);
-        value = std::move(buf).str();
-      }
-      StrCat(std::format("({}).write({})", receiver, value));
-    }
+    BuildOrWriteIntoStorage(branch_expr->getType(), branch_expr, receiver);
     StrCat(token::kSemiColon);
   };
   StrCat(keyword::kIf);
@@ -5038,14 +5051,100 @@ void Converter::ConvertConditionalIntoStorage(
   branch(expr->getFalseExpr());
 }
 
+void Converter::BuildOrWriteIntoStorage(clang::QualType type,
+                                        clang::Expr *expr,
+                                        std::string_view receiver) {
+  if (BuildsInStorage(expr)) {
+    ConvertIntoStorage(expr, std::string(receiver));
+    return;
+  }
+  std::string value;
+  {
+    Buffer buf(*this);
+    ConvertStoredValue(type, expr);
+    value = std::move(buf).str();
+  }
+  StrCat(std::format("({}).write({})", receiver, value));
+}
+
+void Converter::ConvertStoredValue(clang::QualType type, clang::Expr *expr) {
+  PushExprKind push(*this, ExprKind::RValue);
+  ConvertVarInit(type, expr);
+}
+
+void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
+                                           std::string_view receiver) {
+  PushBrace block(*this);
+  auto element = [&](clang::QualType type, const clang::Expr *init,
+                     std::string_view element_receiver) {
+    BuildOrWriteIntoStorage(type, const_cast<clang::Expr *>(init),
+                            element_receiver);
+    StrCat(token::kSemiColon);
+  };
+  if (auto *array_type = ctx_.getAsConstantArrayType(list->getType())) {
+    auto element_type = array_type->getElementType();
+    unsigned index = 0;
+    for (auto *init : list->inits()) {
+      element(element_type, init,
+              GetElementReceiver(receiver, std::to_string(index++)));
+    }
+    if (list->hasArrayFiller()) {
+      ConvertElementsIntoStorage(receiver, index,
+                                 array_type->getSize().getZExtValue(),
+                                 [&](std::string_view element_receiver) {
+                                   element(element_type, list->getArrayFiller(),
+                                           element_receiver);
+                                 });
+    }
+    return;
+  }
+  auto *record = list->getType()->getAsRecordDecl();
+  if (auto *cxx_record = clang::dyn_cast<clang::CXXRecordDecl>(record)) {
+    assert(cxx_record->getNumBases() == 0);
+  }
+  unsigned index = 0;
+  for (const auto *field : record->fields()) {
+    assert(index < list->getNumInits());
+    element(field->getType(), list->getInit(index++),
+            GetFieldReceiver(receiver, GetNamedDeclAsString(field)));
+  }
+}
+
+void Converter::ConvertArrayConstructIntoStorage(clang::CXXConstructExpr *expr,
+                                                 clang::QualType type,
+                                                 std::string_view receiver) {
+  auto element_type = ctx_.getAsConstantArrayType(type)->getElementType();
+  ConvertElementsIntoStorage(
+      receiver, 0, GetArraySize(type), [&](std::string_view element) {
+        if (element_type->isArrayType()) {
+          ConvertArrayConstructIntoStorage(expr, element_type, element);
+        } else {
+          ConvertIntoStorage(GetElementConstruct(expr), std::string(element));
+        }
+      });
+}
+
+void Converter::ConvertElementsIntoStorage(
+    std::string_view receiver, uint64_t begin, uint64_t end,
+    const std::function<void(std::string_view)> &element) {
+  if (begin == end) {
+    return;
+  }
+  ScopedPush index(array_init_indices_, NewTempName());
+  StrCat(
+      std::format("for {} in {}..{}", array_init_indices_.back(), begin, end));
+  PushBrace body(*this);
+  element(GetElementReceiver(receiver, array_init_indices_.back()));
+  StrCat(token::kSemiColon);
+}
+
 bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   assert(BuildsInStorage(producer));
   if (in_place_.expr == producer) {
     return false;
   }
   PushBrace block(*this);
-  StrCat(CreatePlacementStorage(
-      GetRecordName(producer->getType()->getAsCXXRecordDecl())));
+  StrCat(CreatePlacementStorage(producer->getType()));
   ConvertIntoStorage(producer, GetPlacementReceiver());
   StrCat(token::kSemiColon);
   if (!isVoid()) {
@@ -5063,6 +5162,11 @@ bool Converter::ConstructsVarInPlace(clang::VarDecl *decl) {
 
 void Converter::EmitLocalObject(clang::VarDecl *decl) {
   auto name = GetNamedDeclAsString(decl);
+  if (decl->getType()->isArrayType()) {
+    StrCat(CreatePlacementStorage(decl->getType(), name));
+    ConstructInPlace(decl->getInit(), GetPlacementReceiver(name));
+    return;
+  }
   std::optional<std::string> tail;
   std::string declarations;
   std::string init;
@@ -5105,11 +5209,11 @@ const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
 const char *Converter::GetConstructorWrite() const { return "this.write"; }
 
-std::string Converter::CreatePlacementStorage(const std::string &record_name,
-                                              std::string_view name) const {
-  return std::format(
-      "let mut {1}: {0} = ZeroInitializationUnsafe::zero_init();", record_name,
-      name);
+std::string Converter::CreatePlacementStorage(clang::QualType type,
+                                              std::string_view name) {
+  auto *record = type->getAsRecordDecl();
+  return std::format("let mut {}: {} = ZeroInitializationUnsafe::zero_init();",
+                     name, record ? GetRecordName(record) : ToString(type));
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {
@@ -5117,7 +5221,17 @@ std::string Converter::GetPlacementReceiver(std::string_view name) const {
 }
 
 std::string Converter::GetFieldPlacementReceiver(std::string_view field) const {
-  return std::format("&raw mut (*this).{}", field);
+  return GetFieldReceiver("this", field);
+}
+
+std::string Converter::GetFieldReceiver(std::string_view receiver,
+                                        std::string_view field) const {
+  return std::format("&raw mut (*{}).{}", receiver, field);
+}
+
+std::string Converter::GetElementReceiver(std::string_view receiver,
+                                          std::string_view index) const {
+  return std::format("&raw mut (*{})[{}]", receiver, index);
 }
 
 const char *Converter::GetDelegatingReceiver() const { return "this"; }

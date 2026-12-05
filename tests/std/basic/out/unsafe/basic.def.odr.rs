@@ -94,18 +94,11 @@ impl DestructibleUnsafe for LifetimeTracked {
 }
 pub unsafe fn test_5() {
     (unsafe { HasConstexprCtor::reset() });
-    let arr: [HasConstexprCtor; 2] = [
-        {
-            let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
-            HasConstexprCtor::constructor_1(&raw mut __v, 3);
-            __v
-        },
-        {
-            let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
-            HasConstexprCtor::constructor_1(&raw mut __v, 4);
-            __v
-        },
-    ];
+    let mut arr: [HasConstexprCtor; 2] = ZeroInitializationUnsafe::zero_init();
+    {
+        HasConstexprCtor::constructor_1(&raw mut (*&raw mut arr)[0], 3);
+        HasConstexprCtor::constructor_1(&raw mut (*&raw mut arr)[1], 4);
+    };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
             return [
@@ -406,22 +399,14 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
 }
 pub unsafe fn test_20() {
     (unsafe { LifetimeTracked::reset() });
-    let mut p: p6_unevaluated_binding_needs_no_capture_HasTwoMembers =
-        p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-            a: {
-                let mut __v: LifetimeTracked = ZeroInitializationUnsafe::zero_init();
-                LifetimeTracked::constructor_1(&raw mut __v);
-                __v
-            },
-            b: {
-                let mut __v: LifetimeTracked = ZeroInitializationUnsafe::zero_init();
-                LifetimeTracked::constructor_1(&raw mut __v);
-                __v
-            },
-        };
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        DestructibleUnsafe::destroy(__p)
-    });
+    object_unsafe!(
+        p,
+        p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
+        |p| {
+            LifetimeTracked::constructor_1(&raw mut (*p).a);
+            LifetimeTracked::constructor_1(&raw mut (*p).b);
+        }
+    );
     let __decomp_21: *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers = &mut p;
     let mut f: FnPtr<fn() -> usize> = FnPtr::<fn() -> usize>::new(|| -> usize {
         unsafe {

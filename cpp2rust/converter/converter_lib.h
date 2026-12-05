@@ -349,6 +349,10 @@ bool UsesReturnSlot(clang::QualType type);
 
 bool IsReturnSlotCall(const clang::Expr *expr);
 
+const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list);
+
+bool IsStorageInitList(const clang::InitListExpr *list);
+
 bool BuildsInStorage(const clang::Expr *expr);
 
 const clang::Expr *

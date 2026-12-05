@@ -118,38 +118,33 @@ impl Destructible for LifetimeTracked {
 }
 pub fn test_5() {
     ({ HasConstexprCtor::reset() });
-    let mut arr: [HasConstexprCtor; 2] = [
-        {
-            let __v: Value<HasConstexprCtor> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            HasConstexprCtor::constructor_1(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<HasConstexprCtor> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            HasConstexprCtor::constructor_1(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ];
+    let arr: Value<Box<[HasConstexprCtor]>> = Rc::new(RefCell::new(
+        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    {
+        HasConstexprCtor::constructor_1(arr.as_pointer().decay().offset(0), 3);
+        HasConstexprCtor::constructor_1(arr.as_pointer().decay().offset(1), 4);
+    };
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return [
-                    {
-                        let __v: Value<HasConstexprCtor> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        HasConstexprCtor::constructor_1(__v.as_pointer(), 3);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    },
-                    {
-                        let __v: Value<HasConstexprCtor> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        HasConstexprCtor::constructor_1(__v.as_pointer(), 4);
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    },
-                ][(1) as usize]
-                    .m;
+                return {
+                    [
+                        {
+                            let __v: Value<HasConstexprCtor> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            HasConstexprCtor::constructor_1(__v.as_pointer(), 3);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        },
+                        {
+                            let __v: Value<HasConstexprCtor> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            HasConstexprCtor::constructor_1(__v.as_pointer(), 4);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        },
+                    ][(1) as usize]
+                        .m
+                };
             }
         })));
     assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
@@ -460,24 +455,14 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
 }
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
-    let p: Value<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = Rc::new(RefCell::new(
-        p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-            a: {
-                let __v: Value<LifetimeTracked> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                LifetimeTracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            b: {
-                let __v: Value<LifetimeTracked> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                LifetimeTracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        },
-    ));
-    let _dtor_p =
-        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    object!(
+        p,
+        p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
+        |p| {
+            LifetimeTracked::constructor_1(field_ptr!(p.clone(), a));
+            LifetimeTracked::constructor_1(field_ptr!(p.clone(), b));
+        }
+    );
     let __decomp_21: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = p.as_pointer();
     let f: Value<FnPtr<fn() -> usize>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> usize>::new(|| -> usize {

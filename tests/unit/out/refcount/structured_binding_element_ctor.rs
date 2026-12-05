@@ -57,18 +57,10 @@ pub struct Two {
 }
 impl Two {}
 pub fn make_two_2(__return: Ptr<Two>) {
-    __return.write(Two {
-        a: {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        b: {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_1(__v.as_pointer(), 2);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    });
+    {
+        Elem::constructor_1(field_ptr!(__return.clone(), a), 1);
+        Elem::constructor_1(field_ptr!(__return.clone(), b), 2);
+    };
     return;
 }
 pub fn main() {
@@ -76,18 +68,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let t: Value<Two> = Rc::new(RefCell::new(Two {
-        a: {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        b: {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_1(__v.as_pointer(), 2);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    }));
+    object!(t, Two, |t| {
+        Elem::constructor_1(field_ptr!(t.clone(), a), 1);
+        Elem::constructor_1(field_ptr!(t.clone(), b), 2);
+    });
     let mut base_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut base_moves: i32 = moves_1.with(|rc| *rc.borrow());
     object!(__decomp_3, Two, |__decomp_3| {

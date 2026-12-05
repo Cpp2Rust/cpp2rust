@@ -105,14 +105,23 @@ public:
   std::string ConvertConstructorFieldWrite(const std::string &field_name,
                                            const std::string &value) override;
 
-  std::string
-  CreatePlacementStorage(const std::string &record_name,
-                         std::string_view name = "__v") const override;
+  std::string CreatePlacementStorage(clang::QualType type,
+                                     std::string_view name = "__v") override;
+
+  std::string GetZeroStorageValue(clang::QualType type);
 
   std::string
   GetPlacementReceiver(std::string_view name = "__v") const override;
 
   std::string GetFieldPlacementReceiver(std::string_view field) const override;
+
+  std::string GetFieldReceiver(std::string_view receiver,
+                               std::string_view field) const override;
+
+  std::string GetElementReceiver(std::string_view receiver,
+                                 std::string_view index) const override;
+
+  void ConvertStoredValue(clang::QualType type, clang::Expr *expr) override;
 
   const char *GetDelegatingReceiver() const override;
 

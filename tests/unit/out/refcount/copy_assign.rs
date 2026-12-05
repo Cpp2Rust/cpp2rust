@@ -464,25 +464,13 @@ fn main_0() -> i32 {
     assign!(*pa = b);
     assert!(({ (*a.borrow()).v } == 2));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 6));
-    let h: Value<Holder> = Rc::new(RefCell::new(Holder {
-        p: {
-            let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Partial::constructor_1(__v.as_pointer(), 4, 40);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        arr: Box::new([
-            {
-                let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Partial::constructor_1(__v.as_pointer(), 5, 50);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Partial::constructor_1(__v.as_pointer(), 6, 60);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        ]),
-    }));
+    object!(h, Holder, |h| {
+        Partial::constructor_1(field_ptr!(h.clone(), p), 4, 40);
+        {
+            Partial::constructor_1(field_ptr!(h.clone(), arr).decay().offset(0), 5, 50);
+            Partial::constructor_1(field_ptr!(h.clone(), arr).decay().offset(1), 6, 60);
+        };
+    });
     assign!(*field_ptr!(h.as_pointer(), p) = b);
     assign!(*array_field_ptr!(h.as_pointer(), arr).offset((1) as isize) = c);
     assert!(({ (*h.borrow()).p.v } == 2) && ({ (*h.borrow()).p.keep } == 40));
@@ -503,25 +491,13 @@ fn main_0() -> i32 {
     object!(r1, RefQualified::constructor_1());
     assign!(r1 = r);
     assert!(({ (*r1.borrow()).mark } == 1));
-    let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
-        p: {
-            let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Partial::constructor_1(__v.as_pointer(), 7, 70);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        arr: Box::new([
-            {
-                let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Partial::constructor_1(__v.as_pointer(), 8, 80);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<Partial> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Partial::constructor_1(__v.as_pointer(), 9, 90);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        ]),
-    }));
+    object!(h2, Holder, |h2| {
+        Partial::constructor_1(field_ptr!(h2.clone(), p), 7, 70);
+        {
+            Partial::constructor_1(field_ptr!(h2.clone(), arr).decay().offset(0), 8, 80);
+            Partial::constructor_1(field_ptr!(h2.clone(), arr).decay().offset(1), 9, 90);
+        };
+    });
     assign!(h2 = h);
     assert!(({ (*h2.borrow()).p.v } == 2) && ({ (*h2.borrow()).p.keep } == 70));
     assert!(
@@ -533,48 +509,20 @@ fn main_0() -> i32 {
     object!(cc2, CopyCounted::constructor_1(2));
     assign!(cc1 = cc2);
     assert!(({ (*cc1.borrow()).v } == 2));
-    let hc1: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
-        c: {
-            let __v: Value<CopyCounted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyCounted::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        arr: Box::new([
-            {
-                let __v: Value<CopyCounted> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyCounted::constructor_1(__v.as_pointer(), 2);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<CopyCounted> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyCounted::constructor_1(__v.as_pointer(), 3);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        ]),
-    }));
-    let hc2: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
-        c: {
-            let __v: Value<CopyCounted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyCounted::constructor_1(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        arr: Box::new([
-            {
-                let __v: Value<CopyCounted> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyCounted::constructor_1(__v.as_pointer(), 5);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            {
-                let __v: Value<CopyCounted> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyCounted::constructor_1(__v.as_pointer(), 6);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        ]),
-    }));
+    object!(hc1, HasCopyCounted, |hc1| {
+        CopyCounted::constructor_1(field_ptr!(hc1.clone(), c), 1);
+        {
+            CopyCounted::constructor_1(field_ptr!(hc1.clone(), arr).decay().offset(0), 2);
+            CopyCounted::constructor_1(field_ptr!(hc1.clone(), arr).decay().offset(1), 3);
+        };
+    });
+    object!(hc2, HasCopyCounted, |hc2| {
+        CopyCounted::constructor_1(field_ptr!(hc2.clone(), c), 4);
+        {
+            CopyCounted::constructor_1(field_ptr!(hc2.clone(), arr).decay().offset(0), 5);
+            CopyCounted::constructor_1(field_ptr!(hc2.clone(), arr).decay().offset(1), 6);
+        };
+    });
     assign!(hc1 = hc2);
     assert!(
         (({ (*hc1.borrow()).c.v } == 4)
@@ -607,20 +555,12 @@ fn main_0() -> i32 {
         Swapped::copy_assign(sw1.as_pointer(), ParameterObject::bind(_o.as_pointer()))
     });
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
-    let hs1: Value<HoldsSwapped> = Rc::new(RefCell::new(HoldsSwapped {
-        s: {
-            let __v: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Swapped::constructor_1(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    }));
-    let hs2: Value<HoldsSwapped> = Rc::new(RefCell::new(HoldsSwapped {
-        s: {
-            let __v: Value<Swapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Swapped::constructor_1(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    }));
+    object!(hs1, HoldsSwapped, |hs1| {
+        Swapped::constructor_1(field_ptr!(hs1.clone(), s), 3);
+    });
+    object!(hs2, HoldsSwapped, |hs2| {
+        Swapped::constructor_1(field_ptr!(hs2.clone(), s), 4);
+    });
     assign!(hs1 = hs2);
     assert!(({ (*hs1.borrow()).s.v } == 4) && (swap_copies_2.with(|rc| *rc.borrow()) == 2));
     object!(hv1, HoldsVoidAssign::constructor_1());
