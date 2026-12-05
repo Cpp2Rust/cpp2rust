@@ -226,11 +226,7 @@ unsafe fn main_0() -> i32 {
         S::constructor_2(1, PointerUnsafe::bind((&mut s as *mut S)))
     );
     assert!(((u.self__) == (&mut s as *mut S)));
-    let s_const: S = {
-        let mut __v: S = ZeroInitializationUnsafe::zero_init();
-        S::constructor_1(&raw mut __v, 100);
-        __v
-    };
+    object_unsafe!(s_const, S::constructor_1(100));
     object_unsafe!(
         u1,
         S::constructor_3(1, PointerUnsafe::bind((&s_const as *const S)))

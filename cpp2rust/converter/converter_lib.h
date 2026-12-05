@@ -345,17 +345,24 @@ bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);
 
 bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
-// The call of a translated constructor that init, the initializer of an
-// object, is. The constructor can construct the object in its storage, as it
-// is translated to a function that receives the storage.
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init);
-
 bool UsesReturnSlot(clang::QualType type);
 
 bool IsReturnSlotCall(const clang::Expr *expr);
 
-const clang::Expr *GetPlacementInitializer(const clang::Expr *init);
+// Whether expr is a prvalue that is built only through a receiver of the
+// storage of its object: the call of a translated constructor, or a call that
+// returns its object through a return slot.
+bool IsStorageProducer(const clang::Expr *expr);
 
+// The operand of expr, which only wraps it, whose object is the object of
+// expr.
+const clang::Expr *GetStorageWrappedExpr(const clang::Expr *expr);
+
+// Whether expr builds its object in the storage that its parent offers, by a
+// producer that the nodes above it forward the storage to.
+bool BuildsInStorage(const clang::Expr *expr);
+
+// The initializer of temporary that builds it in its storage, if it has type.
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
                                  const clang::Expr *temporary,
