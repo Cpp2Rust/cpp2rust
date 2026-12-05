@@ -1722,12 +1722,12 @@ unsigned GetArraySize(clang::QualType array_type) {
 }
 
 static std::string GetLocationID(const clang::Decl *decl) {
-  auto id = GetFileName(decl) + std::to_string(GetLineNumber(decl)) +
-            std::to_string(GetColumnNumber(decl));
+  auto id = std::format("{}:{}:{}", GetFileName(decl), GetLineNumber(decl),
+                        GetColumnNumber(decl));
   if (auto loc = decl->getLocation(); loc.isMacroID()) {
     const auto &src_mgr = decl->getASTContext().getSourceManager();
-    id += std::to_string(src_mgr.getSpellingLineNumber(loc)) +
-          std::to_string(src_mgr.getSpellingColumnNumber(loc));
+    id += std::format(":{}:{}", src_mgr.getSpellingLineNumber(loc),
+                      src_mgr.getSpellingColumnNumber(loc));
   }
   return id;
 }

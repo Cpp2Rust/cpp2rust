@@ -101,14 +101,14 @@ pub unsafe fn test_5() {
     };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return {
+            return ({
                 let mut __v: [HasConstexprCtor; 2] = ZeroInitializationUnsafe::zero_init();
                 {
                     HasConstexprCtor::constructor_1(&raw mut (*&raw mut __v)[0], 3);
                     HasConstexprCtor::constructor_1(&raw mut (*&raw mut __v)[1], 4);
                 };
                 __v
-            }[(1) as usize]
+            })[(1) as usize]
                 .m;
         }
     });
@@ -121,11 +121,11 @@ pub unsafe fn test_6() {
     object_unsafe!(k, HasConstexprCtor::constructor_1(5));
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return {
+            return ({
                 let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
                 HasConstexprCtor::constructor_1(&raw mut __v, 5);
                 __v
-            }
+            })
             .m;
         }
     });
@@ -140,17 +140,17 @@ pub unsafe fn test_7() {
     let mut f: FnPtr<fn(bool) -> i32> = FnPtr::<fn(bool) -> i32>::new(|mut b: bool| -> i32 {
         unsafe {
             return (if b {
-                {
+                ({
                     let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 7);
                     __v
-                }
+                })
             } else {
-                {
+                ({
                     let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 9);
                     __v
-                }
+                })
             })
             .m;
         }
@@ -168,11 +168,11 @@ pub unsafe fn test_9() {
         unsafe {
             return {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)).prefix_inc();
-                {
+                ({
                     let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
                     HasConstexprCtor::constructor_1(&raw mut __v, 5);
                     __v
-                }
+                })
             }
             .m;
         }
@@ -307,7 +307,7 @@ pub unsafe fn test_17() {
     let n: i32 = 5;
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return 5;
+            return (5);
         }
     });
     assert!(((unsafe { f.call() }) == (5)));

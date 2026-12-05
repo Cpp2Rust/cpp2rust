@@ -40,7 +40,7 @@ fn main_0() -> i32 {
     let constants: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return ((x + 3) + 4);
+                return ((x + (3)) + (4));
             }
         }),
     ));
@@ -49,7 +49,7 @@ fn main_0() -> i32 {
     let derived: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + (3 + 4));
+                return (x + ((3) + (4)));
             }
         }),
     ));
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
     let implicit: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
             {
-                return (x + 3);
+                return (x + (3));
             }
         }),
     ));

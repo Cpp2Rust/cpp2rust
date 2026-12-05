@@ -129,7 +129,7 @@ pub fn test_5() {
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 return {
-                    {
+                    ({
                         let __v: Value<Box<[HasConstexprCtor]>> = Rc::new(RefCell::new(
                             (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
                         ));
@@ -138,8 +138,8 @@ pub fn test_5() {
                             HasConstexprCtor::constructor_1(__v.as_pointer().decay().offset(1), 4);
                         };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }
-                    [(1) as usize].m
+                    })[(1) as usize]
+                        .m
                 };
             }
         })));
@@ -154,12 +154,12 @@ pub fn test_6() {
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 return {
-                    {
+                    ({
                         let __v: Value<HasConstexprCtor> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         HasConstexprCtor::constructor_1(__v.as_pointer(), 5);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }
+                    })
                     .m
                 };
             }
@@ -177,19 +177,19 @@ pub fn test_7() {
             {
                 return {
                     (if b {
-                        {
+                        ({
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 7);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }
+                        })
                     } else {
-                        {
+                        ({
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 9);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }
+                        })
                     })
                     .m
                 };
@@ -213,12 +213,12 @@ pub fn test_9() {
                 return {
                     {
                         (*left_8.with(Value::clone).borrow_mut()).prefix_inc();
-                        {
+                        ({
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             HasConstexprCtor::constructor_1(__v.as_pointer(), 5);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }
+                        })
                     }
                     .m
                 };
@@ -279,7 +279,7 @@ pub fn test_13() {
     ({ LifetimeTracked::reset() });
     let r: Ptr<LifetimeTracked> = global_12.with(|v| v.as_pointer());
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::new(|| {
-        ({ LifetimeTracked::use_(global_12.with(|v| v.as_pointer())) });
+        ({ LifetimeTracked::use_((global_12.with(|v| v.as_pointer()))) });
     })));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     ({ (*f.borrow()).call() });
@@ -354,7 +354,7 @@ pub fn test_17() {
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return 5;
+                return (5);
             }
         })));
     assert!(({ (({ (*f.borrow()).call() }) == 5) }));

@@ -557,28 +557,29 @@ std::pair<std::string, std::string> ConverterRefCount::MaterializeTemp(
   }
   auto pointee = param_type.getNonReferenceType();
   bool is_static = in_const_initializer_ && !declarations;
+  std::string binding;
   if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
       init && !is_static) {
-    return {ConstructTemporaryInPlace(binding_name, expr, init, declarations),
-            binding_name + ".as_pointer()"};
-  }
-  const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
-  std::string type, value;
-  if (pointee->isConstantArrayType()) {
-    PushConversionKind push(*this, ConversionKind::FullRefCount);
-    type = ToString(pointee);
-    value = BoxValue(ConvertVarInitValue(pointee, expr));
+    binding = ConstructTemporaryInPlace(binding_name, expr, init, declarations);
   } else {
-    auto unboxed = ConvertFreshRValue(expr, pointee);
-    type = std::format("Value<{}>", ToStringBase(pointee));
-    value = std::format("Rc::new(RefCell::new({}))", unboxed);
-  }
-  std::string binding;
-  if (declarations) {
-    *declarations += std::format("let {} : {};", binding_name, type);
-    binding = std::format("{} = {};", binding_name, value);
-  } else {
-    binding = std::format("{} {} : {} = {};", decl, binding_name, type, value);
+    const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
+    std::string type, value;
+    if (pointee->isConstantArrayType()) {
+      PushConversionKind push(*this, ConversionKind::FullRefCount);
+      type = ToString(pointee);
+      value = BoxValue(ConvertVarInitValue(pointee, expr));
+    } else {
+      auto unboxed = ConvertFreshRValue(expr, pointee);
+      type = std::format("Value<{}>", ToStringBase(pointee));
+      value = std::format("Rc::new(RefCell::new({}))", unboxed);
+    }
+    if (declarations) {
+      *declarations += std::format("let {} : {};", binding_name, type);
+      binding = std::format("{} = {};", binding_name, value);
+    } else {
+      binding =
+          std::format("{} {} : {} = {};", decl, binding_name, type, value);
+    }
   }
   auto ref = is_static ? ".with(Value::as_pointer)" : ".as_pointer()";
   // A reference to an array is a pointer to its first element.

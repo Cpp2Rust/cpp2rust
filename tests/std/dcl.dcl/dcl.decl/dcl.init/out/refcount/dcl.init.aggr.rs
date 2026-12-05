@@ -621,7 +621,7 @@ pub fn test_7() {
                     16,
                 );
             };
-            second_of_6(_items.as_pointer())
+            second_of_6(_items.decay())
         }) == 16)
     );
     assert!((copies_5.with(|rc| *rc.borrow()) == 0));

@@ -4192,6 +4192,7 @@ bool Converter::VisitDeclRefExpr(clang::DeclRefExpr *expr) {
         constant_evaluated_,
         HasConstantEvaluatedInit(ctx_,
                                  clang::cast<clang::VarDecl>(expr->getDecl())));
+    PushParen paren(*this);
     Convert(init);
     return false;
   }
