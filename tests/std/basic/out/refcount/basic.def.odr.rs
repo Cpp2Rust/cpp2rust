@@ -129,21 +129,17 @@ pub fn test_5() {
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 return {
-                    [
+                    {
+                        let __v: Value<Box<[HasConstexprCtor]>> = Rc::new(RefCell::new(
+                            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+                        ));
                         {
-                            let __v: Value<HasConstexprCtor> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            HasConstexprCtor::constructor_1(__v.as_pointer(), 3);
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        },
-                        {
-                            let __v: Value<HasConstexprCtor> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            HasConstexprCtor::constructor_1(__v.as_pointer(), 4);
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        },
-                    ][(1) as usize]
-                        .m
+                            HasConstexprCtor::constructor_1(__v.as_pointer().decay().offset(0), 3);
+                            HasConstexprCtor::constructor_1(__v.as_pointer().decay().offset(1), 4);
+                        };
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }
+                    [(1) as usize].m
                 };
             }
         })));

@@ -101,18 +101,14 @@ pub unsafe fn test_5() {
     };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return [
+            return {
+                let mut __v: [HasConstexprCtor; 2] = ZeroInitializationUnsafe::zero_init();
                 {
-                    let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
-                    HasConstexprCtor::constructor_1(&raw mut __v, 3);
-                    __v
-                },
-                {
-                    let mut __v: HasConstexprCtor = ZeroInitializationUnsafe::zero_init();
-                    HasConstexprCtor::constructor_1(&raw mut __v, 4);
-                    __v
-                },
-            ][(1) as usize]
+                    HasConstexprCtor::constructor_1(&raw mut (*&raw mut __v)[0], 3);
+                    HasConstexprCtor::constructor_1(&raw mut (*&raw mut __v)[1], 4);
+                };
+                __v
+            }[(1) as usize]
                 .m;
         }
     });

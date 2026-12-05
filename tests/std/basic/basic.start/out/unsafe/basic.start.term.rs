@@ -153,12 +153,12 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
 });
 pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = HoldsTracker {
-            member: {
-                let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
-                Tracker::constructor_1(&raw mut __v, 5);
-                __v
-            },
+        let __static = {
+            let mut __v: HoldsTracker = ZeroInitializationUnsafe::zero_init();
+            {
+                Tracker::constructor_1(&raw mut (*&raw mut __v).member, 5);
+            };
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut holder_8))
