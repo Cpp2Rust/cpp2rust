@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -59,7 +58,6 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -100,17 +98,6 @@ impl Ptr_ {
     pub fn constructor_1(this: Ptr<Self>) {
         Value_::constructor_1(field_ptr!(this, v1), 11);
         Value_::constructor_1(field_ptr!(this, v2), 22);
-    }
-}
-impl Default for Ptr_ {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Ptr_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Ptr_::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn main() {

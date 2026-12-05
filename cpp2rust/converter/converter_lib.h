@@ -559,6 +559,14 @@ clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,
                                            clang::CXXConstructorDecl *ctor,
                                            llvm::ArrayRef<clang::Expr *> args);
 
+clang::CXXConstructExpr *
+MakeDefaultConstructExpr(clang::ASTContext &ctx,
+                         const clang::CXXRecordDecl *decl,
+                         clang::CXXConstructorDecl *ctor);
+
+clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
+                                                     clang::CXXNewExpr *expr);
+
 std::optional<clang::ArrayRef<clang::TemplateArgument>>
 GetTemplateArgs(clang::QualType qual_type, clang::Expr *expr = nullptr);
 
@@ -580,6 +588,15 @@ bool RefersToPointer(const clang::Stmt *stmt);
 
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type);
+
+bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
+
+clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
+                                 const clang::FieldDecl *field);
+
+bool HasValueDefaultConstructor(const clang::RecordDecl *decl);
+
+bool ConstructsDefaultValue(const clang::CXXConstructorDecl *ctor);
 
 bool ReferencesThis(const clang::Stmt *stmt);
 

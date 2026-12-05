@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ impl Degrees {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

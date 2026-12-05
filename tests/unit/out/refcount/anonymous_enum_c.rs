@@ -22,7 +22,6 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct S {
@@ -45,7 +44,6 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct WithAnonField {

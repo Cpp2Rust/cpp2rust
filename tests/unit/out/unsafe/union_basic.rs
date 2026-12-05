@@ -20,11 +20,6 @@ pub union basic {
     pub i: i32,
     pub f: f32,
 }
-impl Default for basic {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -37,11 +32,6 @@ impl Default for basic {
 )]
 pub union empty {
     __empty: u8,
-}
-impl Default for empty {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 #[repr(C)]
 #[derive(
@@ -56,11 +46,6 @@ impl Default for empty {
 pub union underscores {
     pub __: i32,
     pub ___: f64,
-}
-impl Default for underscores {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub fn main() {
     unsafe {
@@ -127,10 +112,5 @@ unsafe fn main_0() -> i32 {
 pub union anon_0 {
     pub ai: i32,
     pub af: f32,
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

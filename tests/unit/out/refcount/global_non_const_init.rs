@@ -53,7 +53,7 @@ pub struct Ctor {
 }
 impl Ctor {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(({ next_0() }));
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut x: i32) {
         field!(this, v).write(x);
@@ -61,21 +61,11 @@ impl Ctor {
 }
 impl Default for Ctor {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Ctor::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Ctor { v: ({ next_0() }) } }
     }
 }
 thread_local!(
-    pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
-        let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Ctor::constructor_1(__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::default()));
 );
 thread_local!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
@@ -108,7 +98,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -150,7 +139,7 @@ pub struct Singleton {
 }
 impl Singleton {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, hits).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn instance() -> Ptr<Singleton> {
         return s_15.with(|v| v.as_pointer());
@@ -158,21 +147,11 @@ impl Singleton {
 }
 impl Default for Singleton {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Singleton> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Singleton::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Singleton { hits: 0 } }
     }
 }
 thread_local!(
-    static s_15: Value<Singleton> = Rc::new(RefCell::new({
-        let __v: Value<Singleton> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Singleton::constructor_1(__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    static s_15: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::default()));
 );
 pub fn main() {
     __cpp2rust_init_globals();

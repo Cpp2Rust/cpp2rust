@@ -17,14 +17,17 @@ pub trait Animal {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultInitializable,
+    Destructible,
     Copyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Dog {}
+impl Dog {
+    pub fn constructor_1(this: Ptr<Self>) {}
+}
 #[derive(
     Copy,
     Clone,
@@ -33,28 +36,29 @@ pub struct Dog {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultInitializable,
+    Destructible,
     Copyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Cat {}
 impl Cat {
     fn meow(this: Ptr<Self>) -> bool {
         return true;
     }
+    pub fn constructor_1(this: Ptr<Self>) {}
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let dog: Value<Dog> = Rc::new(RefCell::new(<Dog>::default()));
+    object!(dog, Dog::constructor_1());
     let mut animal: PtrDyn<dyn Animal> = (dog.as_pointer()).to_dyn::<dyn Animal>(|w| w);
     let mut eat1: bool = ({ (*animal.upgrade().deref()).bark() });
-    let cat: Value<Cat> = Rc::new(RefCell::new(<Cat>::default()));
+    object!(cat, Cat::constructor_1());
     animal = (cat.as_pointer()).to_dyn::<dyn Animal>(|w| w);
     let mut eat2: bool = ({ (*animal.upgrade().deref()).bark() });
     assert!((eat1) && (!(eat2)));

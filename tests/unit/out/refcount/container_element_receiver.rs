@@ -19,7 +19,6 @@ use std::rc::{Rc, Weak};
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]

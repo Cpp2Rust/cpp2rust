@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -34,7 +33,6 @@ pub struct list_head {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -61,8 +59,7 @@ pub struct node_with_defaults {
 }
 impl node_with_defaults {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, next).write(Ptr::<node_with_defaults>::null());
-        field!(this, value).write(3);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for node_with_defaults {

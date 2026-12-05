@@ -45,7 +45,7 @@ pub struct Ctor {
 }
 impl Ctor {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write((unsafe { next_0() }));
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32) {
         (&raw mut (*this).v).write(x);
@@ -54,21 +54,14 @@ impl Ctor {
 impl Default for Ctor {
     fn default() -> Self {
         unsafe {
-            {
-                let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
-                Ctor::constructor_1(&raw mut __v);
-                __v
+            Ctor {
+                v: (unsafe { next_0() }),
             }
         }
     }
 }
-pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
-        Ctor::constructor_1(&raw mut __v);
-        __v
-    }
-});
+pub static mut default_ctor_7: std::cell::LazyCell<Ctor> =
+    std::cell::LazyCell::new(|| unsafe { <Ctor>::default() });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
@@ -100,7 +93,6 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -137,7 +129,7 @@ pub struct Singleton {
 }
 impl Singleton {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).hits).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn instance() -> *mut Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
@@ -145,22 +137,11 @@ impl Singleton {
 }
 impl Default for Singleton {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Singleton = ZeroInitializationUnsafe::zero_init();
-                Singleton::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { Singleton { hits: 0 } }
     }
 }
-static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
-    {
-        let mut __v: Singleton = ZeroInitializationUnsafe::zero_init();
-        Singleton::constructor_1(&raw mut __v);
-        __v
-    }
-});
+static mut s_15: std::cell::LazyCell<Singleton> =
+    std::cell::LazyCell::new(|| unsafe { <Singleton>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

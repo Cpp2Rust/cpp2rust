@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -54,13 +54,7 @@ impl MoveAssignable for Tracked {
 }
 impl Default for Tracked {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Tracked { v: 0 } }
     }
 }
 impl LessThanComparable for Tracked {
@@ -72,14 +66,7 @@ pub fn greater_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -100,9 +87,7 @@ impl LessThanComparable for MoveOnly {
         return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -115,7 +100,12 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        { Bag { items: Vec::new() } }
     }
 }
 impl LessThanComparable for Bag {
@@ -306,13 +296,9 @@ fn main_0() -> i32 {
             && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
-        |_| {
-            let __v: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Bag::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ))));
+    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
+    ));
     {
         let mut __tmp_9 = {
             {
@@ -358,8 +344,9 @@ fn main_0() -> i32 {
         })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<Vec<Bag>> =
-        Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| <Bag>::default())));
+    let bag_vec: Value<Vec<Bag>> = Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| {
+        <Bag>::default_constructed()
+    })));
     match (
         field_ref!(bag_vec.decay().offset(1_usize), items).as_pointer(),
         {

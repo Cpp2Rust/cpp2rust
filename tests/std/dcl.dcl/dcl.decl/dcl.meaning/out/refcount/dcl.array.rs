@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -30,10 +29,19 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     pub third: i32,
 }
 pub fn test_0() {
-    let members: Value<Box<[isize]>> = Rc::new(RefCell::new(Box::new([
-        (offset_of_field!(p6_array_of_pointers_to_data_members_HasThreeInts, third) as isize),
-        (offset_of_field!(p6_array_of_pointers_to_data_members_HasThreeInts, first) as isize),
-        (offset_of_field!(p6_array_of_pointers_to_data_members_HasThreeInts, second) as isize),
+    let members: Value<Box<[DataMemberPointer]>> = Rc::new(RefCell::new(Box::new([
+        DataMemberPointer::from_offset(offset_of_field!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            third
+        ) as isize),
+        DataMemberPointer::from_offset(offset_of_field!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            first
+        ) as isize),
+        DataMemberPointer::from_offset(offset_of_field!(
+            p6_array_of_pointers_to_data_members_HasThreeInts,
+            second
+        ) as isize),
     ])));
     let obj: Value<p6_array_of_pointers_to_data_members_HasThreeInts> = Rc::new(RefCell::new(
         p6_array_of_pointers_to_data_members_HasThreeInts {
@@ -66,7 +74,7 @@ pub fn test_0() {
                 == 5)
         })
     );
-    let mut element: Ptr<isize> = members.decay();
+    let mut element: Ptr<DataMemberPointer> = members.decay();
     assert!(({ element.offset((1) as isize) } == { (members.decay().offset(1)) }));
     assert!(
         (((obj.as_pointer())
@@ -78,8 +86,10 @@ pub fn test_0() {
     element.prefix_inc();
     assert!(({ (element).clone() } == { (members.decay().offset(2)) }));
     assert!((((obj.as_pointer()).member::<i32>((element.read())).read()) == 5));
-    (*members.borrow_mut())[(2) as usize] =
-        (offset_of_field!(p6_array_of_pointers_to_data_members_HasThreeInts, third) as isize);
+    (*members.borrow_mut())[(2) as usize] = DataMemberPointer::from_offset(offset_of_field!(
+        p6_array_of_pointers_to_data_members_HasThreeInts,
+        third
+    ) as isize);
     assert!((((obj.as_pointer()).member::<i32>((element.read())).read()) == 6));
 }
 pub fn main() {

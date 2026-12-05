@@ -20,7 +20,6 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -46,7 +45,6 @@ impl PtrCtor_unsigned_long_ {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

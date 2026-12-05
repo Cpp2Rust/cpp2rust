@@ -40,13 +40,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -56,7 +49,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct Sink {

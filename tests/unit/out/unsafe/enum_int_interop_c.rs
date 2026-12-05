@@ -28,7 +28,6 @@ pub const Tag_enum_TAG_TWO: Tag_enum = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Entry {
     pub name: *const libc::c_char,

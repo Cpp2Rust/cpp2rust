@@ -30,7 +30,6 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]

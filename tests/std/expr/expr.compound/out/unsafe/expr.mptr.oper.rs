@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -24,20 +23,23 @@ pub struct p3_arrow_star_HasTwoInts {
     pub second: i32,
 }
 pub unsafe fn test_0() {
-    let mut pm: isize = (::std::mem::offset_of!(p3_arrow_star_HasTwoInts, second) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p3_arrow_star_HasTwoInts,
+        second
+    ) as isize);
     let mut obj: p3_arrow_star_HasTwoInts = p3_arrow_star_HasTwoInts {
         first: 3,
         second: 4,
     };
     let mut p: *mut p3_arrow_star_HasTwoInts = (&mut obj as *mut p3_arrow_star_HasTwoInts);
-    assert!(((*(p).wrapping_byte_offset(pm).cast::<i32>()) == (4)));
-    (*(p).wrapping_byte_offset(pm).cast::<i32>()) = 5;
+    assert!(((*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) == (4)));
+    (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) = 5;
     assert!(((obj.second) == (5)));
     assert!(((obj.first) == (3)));
     assert!(
-        ((&mut (*(p).wrapping_byte_offset(pm).cast::<i32>()) as *mut i32)
+        ((&mut (*(p).wrapping_byte_offset((pm).offset()).cast::<i32>()) as *mut i32)
             == (&mut (*(&mut (*p) as *mut p3_arrow_star_HasTwoInts)
-                .wrapping_byte_offset(pm)
+                .wrapping_byte_offset((pm).offset())
                 .cast::<i32>()) as *mut i32))
     );
 }
@@ -50,7 +52,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -71,15 +72,18 @@ pub unsafe fn select_object_5() -> *mut p4_object_expression_sequenced_first_Has
         (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4));
 }
-pub unsafe fn select_member_6() -> isize {
+pub unsafe fn select_member_6() -> DataMemberPointer {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
         (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
-    return (::std::mem::offset_of!(p4_object_expression_sequenced_first_HasValue, value) as isize);
+    return DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p4_object_expression_sequenced_first_HasValue,
+        value
+    ) as isize);
 }
 pub unsafe fn test_7() {
     assert!(
         ((*(unsafe { select_object_5() })
-            .wrapping_byte_offset((unsafe { select_member_6() }))
+            .wrapping_byte_offset((unsafe { select_member_6() }).offset())
             .cast::<i32>())
             == (7))
     );
@@ -95,7 +99,6 @@ pub unsafe fn test_7() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -104,8 +107,10 @@ pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub second: i32,
 }
 pub unsafe fn test_8() {
-    let mut pm: isize =
-        (::std::mem::offset_of!(p6_data_member_of_lvalue_is_lvalue_HasTwoInts, second) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p6_data_member_of_lvalue_is_lvalue_HasTwoInts,
+        second
+    ) as isize);
     let mut obj: p6_data_member_of_lvalue_is_lvalue_HasTwoInts =
         p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
             first: 3,
@@ -113,12 +118,12 @@ pub unsafe fn test_8() {
         };
     assert!(
         ((&mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
-            .wrapping_byte_offset(pm)
+            .wrapping_byte_offset((pm).offset())
             .cast::<i32>()) as *mut i32)
             == (&mut obj.second as *mut i32))
     );
     let ref_: *mut i32 = &mut (*(&mut obj as *mut p6_data_member_of_lvalue_is_lvalue_HasTwoInts)
-        .wrapping_byte_offset(pm)
+        .wrapping_byte_offset((pm).offset())
         .cast::<i32>());
     (*ref_) = 5;
     assert!(((obj.second) == (5)));
@@ -132,7 +137,6 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -162,7 +166,6 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(ConversionsUnsafe)]
@@ -172,8 +175,10 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
 pub unsafe fn test_11() {
-    let mut pm: isize =
-        (::std::mem::offset_of!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
+        member
+    ) as isize);
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
     object_unsafe!(
@@ -181,7 +186,7 @@ pub unsafe fn test_11() {
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
             LvalueRefUnsafe::bind(
                 &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset(pm)
+                    .wrapping_byte_offset((pm).offset())
                     .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
             )
         )
@@ -193,7 +198,7 @@ pub unsafe fn test_11() {
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
             RvalueRefUnsafe::bind(
                 &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset(pm)
+                    .wrapping_byte_offset((pm).offset())
                     .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
             )
         )

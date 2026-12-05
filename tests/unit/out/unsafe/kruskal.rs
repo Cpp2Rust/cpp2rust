@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -176,12 +175,7 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -297,19 +291,23 @@ impl DisjointSet {
         }
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).rank).write(None);
-        (&raw mut (*this).parent).write(None);
-        (&raw mut (*this).n).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for DisjointSet {
+    fn default() -> Self {
+        unsafe {
+            DisjointSet {
+                rank: None,
+                parent: None,
+                n: 0_i32,
+            }
+        }
     }
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -322,9 +320,18 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).edges).write(None);
-        (&raw mut (*this).V).write(0_i32);
-        (&raw mut (*this).E).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Graph {
+    fn default() -> Self {
+        unsafe {
+            Graph {
+                edges: None,
+                V: 0_i32,
+                E: 0_i32,
+            }
+        }
     }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {

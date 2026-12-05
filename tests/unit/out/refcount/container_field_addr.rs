@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -33,8 +32,17 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, tag).write(0_i32);
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        {
+            S {
+                tag: 0_i32,
+                v: Vec::new(),
+            }
+        }
     }
 }
 pub fn add_0(mut v: Ptr<Vec<i32>>, k: i32) {
@@ -61,14 +69,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(local, S::constructor_1());
+    let local: Value<S> = Rc::new(RefCell::new(<S>::default()));
     (*local.borrow_mut()).tag = 7;
     ({ run_1((local.as_pointer())) });
-    let mut heap: Ptr<S> = {
-        let __p = Ptr::alloc(<S>::zero_init());
-        S::constructor_1(__p.clone());
-        __p
-    };
+    let mut heap: Ptr<S> = Ptr::alloc(<S>::default());
     field!(heap, tag).write(7);
     ({ run_1((heap).clone()) });
     heap.delete();

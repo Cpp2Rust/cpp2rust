@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct packed {
@@ -39,7 +38,6 @@ pub struct packed {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(12)]
 pub struct reordered {
@@ -60,7 +58,6 @@ pub struct reordered {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct tail {
@@ -79,7 +76,6 @@ pub struct tail {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(24)]
 pub struct nested {
@@ -107,16 +103,6 @@ pub struct array {
     pub name: Box<[i8]>,
     #[offset(4)]
     pub x: i32,
-}
-impl Default for array {
-    fn default() -> Self {
-        {
-            array {
-                name: (0..3).map(|_| 0_i8).collect::<Box<[i8]>>(),
-                x: 0_i32,
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

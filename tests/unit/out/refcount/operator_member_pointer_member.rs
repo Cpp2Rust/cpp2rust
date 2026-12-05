@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -35,7 +34,6 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -86,16 +84,6 @@ impl S {
     }
     pub fn operator_addr(this: Ptr<Self>) -> Ptr<i32> {
         return (array_field_ptr!(this, data).offset((0) as isize));
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                data: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                inner: <Inner>::default(),
-            }
-        }
     }
 }
 pub fn main() {

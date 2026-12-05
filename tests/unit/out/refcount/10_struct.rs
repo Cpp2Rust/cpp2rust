@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -36,7 +35,6 @@ pub struct GraphNode {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -74,7 +72,7 @@ pub struct Partial {
 }
 impl Partial {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(Ptr::<i32>::null());
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, q: Pointer<i32>) {
         let mut q = q.as_pointer();
@@ -100,7 +98,6 @@ impl Default for Partial {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -116,7 +113,6 @@ impl Declared {}
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -142,8 +138,8 @@ fn main_0() -> i32 {
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    object!(def, Partial::constructor_1());
-    if !(({ (*def.borrow()).p.clone() }).is_null()) {
+    let mut def: Partial = <Partial>::default();
+    if !((def.p).is_null()) {
         return 1;
     }
     let mut s: S = S {

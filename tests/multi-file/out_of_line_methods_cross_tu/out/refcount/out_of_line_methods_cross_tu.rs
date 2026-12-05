@@ -31,9 +31,7 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct M {
@@ -54,7 +52,6 @@ pub trait Base {
     FnPtrArg,
     DefaultInitializable,
     Copyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -74,7 +71,6 @@ impl Derived {}
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
