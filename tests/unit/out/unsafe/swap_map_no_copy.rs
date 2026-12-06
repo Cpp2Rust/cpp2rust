@@ -446,23 +446,12 @@ unsafe fn main_0() -> i32 {
             })
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut arr: [Tracked; 3] = [
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 2);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 3);
-            __v
-        },
-    ];
+    let mut arr: [Tracked; 3] = ZeroInitializationUnsafe::zero_init();
+    {
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[0], 1);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[1], 2);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[2], 3);
+    };
     {
         let __a: *mut _ = &mut arr[(0) as usize];
         let __b: *mut _ = &mut arr[(2) as usize];
@@ -494,44 +483,21 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((vec_[(0_usize)].v) == (5)) && ((vec_[(1_usize)].v) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut pairs: [Pair; 2] = [
-        Pair {
-            x: {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_2(&raw mut __v, 6);
-                __v
-            },
-            y: {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_2(&raw mut __v, 7);
-                __v
-            },
-        },
-        Pair {
-            x: {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_2(&raw mut __v, 8);
-                __v
-            },
-            y: {
-                let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-                Tracked::constructor_2(&raw mut __v, 9);
-                __v
-            },
-        },
-    ];
-    let mut p: Pair = Pair {
-        x: {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 10);
-            __v
-        },
-        y: {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 11);
-            __v
-        },
+    let mut pairs: [Pair; 2] = ZeroInitializationUnsafe::zero_init();
+    {
+        {
+            Tracked::constructor_2(&raw mut (*&raw mut (*&raw mut pairs)[0]).x, 6);
+            Tracked::constructor_2(&raw mut (*&raw mut (*&raw mut pairs)[0]).y, 7);
+        };
+        {
+            Tracked::constructor_2(&raw mut (*&raw mut (*&raw mut pairs)[1]).x, 8);
+            Tracked::constructor_2(&raw mut (*&raw mut (*&raw mut pairs)[1]).y, 9);
+        };
     };
+    object_unsafe!(p, Pair, |p| {
+        Tracked::constructor_2(&raw mut (*p).x, 10);
+        Tracked::constructor_2(&raw mut (*p).y, 11);
+    });
     {
         let __a: *mut _ = &mut pairs[(0) as usize].x;
         let __b: *mut _ = &mut p.y;
@@ -687,20 +653,9 @@ unsafe fn main_0() -> i32 {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1))
     );
-    let mut cp: CopyOnlyPair = CopyOnlyPair {
-        x: {
-            let mut __v: CopyOnly = ZeroInitializationUnsafe::zero_init();
-            CopyOnly::constructor_1(&raw mut __v, 3);
-            __v
-        },
-        y: {
-            let mut __v: CopyOnly = ZeroInitializationUnsafe::zero_init();
-            CopyOnly::constructor_1(&raw mut __v, 4);
-            __v
-        },
-    };
-    let _dtor_cp = std::mem::DropGuard::new(&raw mut cp, |__p| unsafe {
-        DestructibleUnsafe::destroy(__p)
+    object_unsafe!(cp, CopyOnlyPair, |cp| {
+        CopyOnly::constructor_1(&raw mut (*cp).x, 3);
+        CopyOnly::constructor_1(&raw mut (*cp).y, 4);
     });
     {
         let __a: *mut _ = &mut cp.x;
@@ -712,18 +667,11 @@ unsafe fn main_0() -> i32 {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (2))
     );
-    let mut carr: [CopyOnly; 2] = [
-        {
-            let mut __v: CopyOnly = ZeroInitializationUnsafe::zero_init();
-            CopyOnly::constructor_1(&raw mut __v, 5);
-            __v
-        },
-        {
-            let mut __v: CopyOnly = ZeroInitializationUnsafe::zero_init();
-            CopyOnly::constructor_1(&raw mut __v, 6);
-            __v
-        },
-    ];
+    let mut carr: [CopyOnly; 2] = ZeroInitializationUnsafe::zero_init();
+    {
+        CopyOnly::constructor_1(&raw mut (*&raw mut carr)[0], 5);
+        CopyOnly::constructor_1(&raw mut (*&raw mut carr)[1], 6);
+    };
     {
         let __a: *mut _ = &mut carr[(0) as usize];
         let __b: *mut _ = &mut carr[(1) as usize];
@@ -743,20 +691,9 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!((unsafe { swapped_once_6() }));
-    let mut mp: MovedPair = MovedPair {
-        x: {
-            let mut __v: Moved = ZeroInitializationUnsafe::zero_init();
-            Moved::constructor_1(&raw mut __v, 3);
-            __v
-        },
-        y: {
-            let mut __v: Moved = ZeroInitializationUnsafe::zero_init();
-            Moved::constructor_1(&raw mut __v, 4);
-            __v
-        },
-    };
-    let _dtor_mp = std::mem::DropGuard::new(&raw mut mp, |__p| unsafe {
-        DestructibleUnsafe::destroy(__p)
+    object_unsafe!(mp, MovedPair, |mp| {
+        Moved::constructor_1(&raw mut (*mp).x, 3);
+        Moved::constructor_1(&raw mut (*mp).y, 4);
     });
     {
         let __a: *mut _ = &mut mp.x;
@@ -765,18 +702,11 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!((unsafe { swapped_once_6() }));
-    let mut marr: [Moved; 2] = [
-        {
-            let mut __v: Moved = ZeroInitializationUnsafe::zero_init();
-            Moved::constructor_1(&raw mut __v, 5);
-            __v
-        },
-        {
-            let mut __v: Moved = ZeroInitializationUnsafe::zero_init();
-            Moved::constructor_1(&raw mut __v, 6);
-            __v
-        },
-    ];
+    let mut marr: [Moved; 2] = ZeroInitializationUnsafe::zero_init();
+    {
+        Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
+        Moved::constructor_1(&raw mut (*&raw mut marr)[1], 6);
+    };
     {
         let __a: *mut _ = &mut marr[(0) as usize];
         let __b: *mut _ = &mut marr[(1) as usize];

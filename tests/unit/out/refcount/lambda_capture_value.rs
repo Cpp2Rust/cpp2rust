@@ -85,7 +85,7 @@ fn main_0() -> i32 {
             let k: Value<i32> = Rc::new(RefCell::new((*k.borrow())));
         },
         |mut x: i32| -> i32 {
-            return (x + 3);
+            return (x + (3));
         }
     )));
     assert!(({ (({ (*by_copy.borrow()).call(1,) }) == 4) }));
@@ -112,7 +112,7 @@ fn main_0() -> i32 {
             let k: Ptr<i32> = k.as_pointer();
         },
         |mut x: i32| -> i32 {
-            return (x + 3);
+            return (x + (3));
         }
     )));
     assert!(({ (({ (*by_ref.borrow()).call(1,) }) == 4) }));

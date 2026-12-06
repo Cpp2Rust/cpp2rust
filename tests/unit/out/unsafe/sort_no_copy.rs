@@ -152,33 +152,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut arr: [Tracked; 5] = [
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 3);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 4);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        },
-        {
-            let mut __v: Tracked = ZeroInitializationUnsafe::zero_init();
-            Tracked::constructor_2(&raw mut __v, 5);
-            __v
-        },
-    ];
+    let mut arr: [Tracked; 5] = ZeroInitializationUnsafe::zero_init();
+    {
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[0], 3);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[1], 1);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[2], 4);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[3], 1);
+        Tracked::constructor_2(&raw mut (*&raw mut arr)[4], 5);
+    };
     {
         let mut __tmp_0 = { arr.as_mut_ptr() };
         let __n = arr

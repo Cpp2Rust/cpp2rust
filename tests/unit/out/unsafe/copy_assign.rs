@@ -403,25 +403,13 @@ unsafe fn main_0() -> i32 {
     assign_unsafe!((*pa) = b);
     assert!(((a.v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
-    let mut h: Holder = Holder {
-        p: {
-            let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-            Partial::constructor_1(&raw mut __v, 4, 40);
-            __v
-        },
-        arr: [
-            {
-                let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-                Partial::constructor_1(&raw mut __v, 5, 50);
-                __v
-            },
-            {
-                let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-                Partial::constructor_1(&raw mut __v, 6, 60);
-                __v
-            },
-        ],
-    };
+    object_unsafe!(h, Holder, |h| {
+        Partial::constructor_1(&raw mut (*h).p, 4, 40);
+        {
+            Partial::constructor_1(&raw mut (*&raw mut (*h).arr)[0], 5, 50);
+            Partial::constructor_1(&raw mut (*&raw mut (*h).arr)[1], 6, 60);
+        };
+    });
     assign_unsafe!(h.p = b);
     assign_unsafe!(h.arr[(1) as usize] = c);
     assert!(((h.p.v) == (2)) && ((h.p.keep) == (40)));
@@ -439,25 +427,13 @@ unsafe fn main_0() -> i32 {
     let mut r1: RefQualified = <RefQualified>::default();
     assign_unsafe!(r1 = r);
     assert!(((r1.mark) == (1)));
-    let mut h2: Holder = Holder {
-        p: {
-            let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-            Partial::constructor_1(&raw mut __v, 7, 70);
-            __v
-        },
-        arr: [
-            {
-                let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-                Partial::constructor_1(&raw mut __v, 8, 80);
-                __v
-            },
-            {
-                let mut __v: Partial = ZeroInitializationUnsafe::zero_init();
-                Partial::constructor_1(&raw mut __v, 9, 90);
-                __v
-            },
-        ],
-    };
+    object_unsafe!(h2, Holder, |h2| {
+        Partial::constructor_1(&raw mut (*h2).p, 7, 70);
+        {
+            Partial::constructor_1(&raw mut (*&raw mut (*h2).arr)[0], 8, 80);
+            Partial::constructor_1(&raw mut (*&raw mut (*h2).arr)[1], 9, 90);
+        };
+    });
     assign_unsafe!(h2 = h);
     assert!(((h2.p.v) == (2)) && ((h2.p.keep) == (70)));
     assert!(((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90)));
@@ -466,44 +442,20 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(cc2, CopyCounted::constructor_1(2));
     assign_unsafe!(cc1 = cc2);
     assert!(((cc1.v) == (2)));
-    let mut hc1: HasCopyCounted = HasCopyCounted {
-        c: {
-            let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-            CopyCounted::constructor_1(&raw mut __v, 1);
-            __v
-        },
-        arr: [
-            {
-                let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-                CopyCounted::constructor_1(&raw mut __v, 2);
-                __v
-            },
-            {
-                let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-                CopyCounted::constructor_1(&raw mut __v, 3);
-                __v
-            },
-        ],
-    };
-    let mut hc2: HasCopyCounted = HasCopyCounted {
-        c: {
-            let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-            CopyCounted::constructor_1(&raw mut __v, 4);
-            __v
-        },
-        arr: [
-            {
-                let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-                CopyCounted::constructor_1(&raw mut __v, 5);
-                __v
-            },
-            {
-                let mut __v: CopyCounted = ZeroInitializationUnsafe::zero_init();
-                CopyCounted::constructor_1(&raw mut __v, 6);
-                __v
-            },
-        ],
-    };
+    object_unsafe!(hc1, HasCopyCounted, |hc1| {
+        CopyCounted::constructor_1(&raw mut (*hc1).c, 1);
+        {
+            CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[0], 2);
+            CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[1], 3);
+        };
+    });
+    object_unsafe!(hc2, HasCopyCounted, |hc2| {
+        CopyCounted::constructor_1(&raw mut (*hc2).c, 4);
+        {
+            CopyCounted::constructor_1(&raw mut (*&raw mut (*hc2).arr)[0], 5);
+            CopyCounted::constructor_1(&raw mut (*&raw mut (*hc2).arr)[1], 6);
+        };
+    });
     assign_unsafe!(hc1 = hc2);
     assert!(
         (((hc1.c.v) == (4)) && ((hc1.arr[(0) as usize].v) == (5)))
@@ -531,20 +483,12 @@ unsafe fn main_0() -> i32 {
         ((sw1.v) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))
     );
-    let mut hs1: HoldsSwapped = HoldsSwapped {
-        s: {
-            let mut __v: Swapped = ZeroInitializationUnsafe::zero_init();
-            Swapped::constructor_1(&raw mut __v, 3);
-            __v
-        },
-    };
-    let mut hs2: HoldsSwapped = HoldsSwapped {
-        s: {
-            let mut __v: Swapped = ZeroInitializationUnsafe::zero_init();
-            Swapped::constructor_1(&raw mut __v, 4);
-            __v
-        },
-    };
+    object_unsafe!(hs1, HoldsSwapped, |hs1| {
+        Swapped::constructor_1(&raw mut (*hs1).s, 3);
+    });
+    object_unsafe!(hs2, HoldsSwapped, |hs2| {
+        Swapped::constructor_1(&raw mut (*hs2).s, 4);
+    });
     assign_unsafe!(hs1 = hs2);
     assert!(
         ((hs1.s.v) == (4))

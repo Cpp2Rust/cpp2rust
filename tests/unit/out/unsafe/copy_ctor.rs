@@ -305,25 +305,13 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(h, Counted::constructor_2(LvalueRefUnsafe::bind(&g)));
     assert!(((h.v) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (6)));
-    let mut hold: Holder = Holder {
-        c: {
-            let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-            Counted::constructor_1(&raw mut __v, 8);
-            __v
-        },
-        arr: [
-            {
-                let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-                Counted::constructor_1(&raw mut __v, 9);
-                __v
-            },
-            {
-                let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-                Counted::constructor_1(&raw mut __v, 10);
-                __v
-            },
-        ],
-    };
+    object_unsafe!(hold, Holder, |hold| {
+        Counted::constructor_1(&raw mut (*hold).c, 8);
+        {
+            Counted::constructor_1(&raw mut (*&raw mut (*hold).arr)[0], 9);
+            Counted::constructor_1(&raw mut (*&raw mut (*hold).arr)[1], 10);
+        };
+    });
     object_unsafe!(hold2, Holder, |hold2| {
         <Holder as CopyConstructibleUnsafe>::copy_constructor(hold2, LvalueRefUnsafe::bind(&hold))
     });
@@ -340,13 +328,9 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(i2, Ignored::constructor_2(LvalueRefUnsafe::bind(&i1)));
     assert!(((i1.v) == (1)) && ((i2.v) == (-1_i32)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (11)));
-    let mut o: Owner = Owner {
-        box_: {
-            let mut __v: Box_int_ = ZeroInitializationUnsafe::zero_init();
-            Box_int_::constructor_1(&raw mut __v, 3);
-            __v
-        },
-    };
+    object_unsafe!(o, Owner, |o| {
+        Box_int_::constructor_1(&raw mut (*o).box_, 3);
+    });
     object_unsafe!(o2, Owner, |o2| {
         <Owner as MoveConstructibleUnsafe>::move_constructor(o2, RvalueRefUnsafe::bind(&mut o))
     });

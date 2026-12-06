@@ -42,8 +42,49 @@ void test() {
 }
 } // namespace p14_trivial_move_keeps_source
 
+// N4950 [class.copy.ctor]/14: the implicitly-defined copy constructor
+// direct-initializes each element of an array member with the corresponding
+// element of the source.
+namespace p14_array_member_copied_elementwise {
+int copies = 0;
+
+struct S {
+  int value;
+  S(int v) : value(v) {}
+  S(const S &other) : value(other.value + 100) { ++copies; }
+};
+
+struct WithArray {
+  S items[2];
+};
+
+struct WithGrid {
+  S grid[2][2];
+};
+
+WithArray pass_through(WithArray holder) { return holder; }
+
+void test() {
+  WithArray source{{S(1), S(2)}};
+  WithArray copy = source;
+  assert(copy.items[0].value == 101);
+  assert(copy.items[1].value == 102);
+  assert(source.items[0].value == 1);
+
+  WithGrid grid_source{{{S(3), S(4)}, {S(5), S(6)}}};
+  WithGrid grid_copy(grid_source);
+  assert(grid_copy.grid[0][1].value == 104);
+  assert(grid_copy.grid[1][0].value == 105);
+
+  assert(WithArray(source).items[1].value == 102);
+
+  assert(copies == 8);
+}
+} // namespace p14_array_member_copied_elementwise
+
 int main() {
   p11_defaulted_move_constructor_is_trivial::test();
   p14_trivial_move_keeps_source::test();
+  p14_array_member_copied_elementwise::test();
   return 0;
 }

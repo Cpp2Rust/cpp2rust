@@ -155,14 +155,10 @@ unsafe fn main_0() -> i32 {
     (unsafe { bump_ref_1(&mut im) });
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
-    let mut c: Container = Container {
-        inner: {
-            let mut __v: NoCopy = ZeroInitializationUnsafe::zero_init();
-            NoCopy::constructor_1(&raw mut __v, 6);
-            __v
-        },
-        tag: 7,
-    };
+    object_unsafe!(c, Container, |c| {
+        NoCopy::constructor_1(&raw mut (*c).inner, 6);
+        (&raw mut (*c).tag).write(7);
+    });
     object_unsafe!(d, Container, |d| {
         <Container as MoveConstructibleUnsafe>::move_constructor(d, RvalueRefUnsafe::bind(&mut c))
     });

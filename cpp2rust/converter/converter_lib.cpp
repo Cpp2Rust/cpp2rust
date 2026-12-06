@@ -1183,13 +1183,7 @@ bool IsReturnSlotCall(const clang::Expr *expr) {
   return !callee || IsUserDefinedDecl(callee);
 }
 
-static bool IsStorageConstruct(const clang::Expr *expr) {
-  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(expr);
-  if (!construct || construct->isElidable() ||
-      construct->getType()->isArrayType()) {
-    return false;
-  }
-  auto *ctor = construct->getConstructor();
+static bool IsStorageConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
   if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
     return false;
@@ -1199,6 +1193,34 @@ static bool IsStorageConstruct(const clang::Expr *expr) {
   }
   return (ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)) &&
          !ConstructsDefaultValue(ctor);
+}
+
+static bool IsStorageConstruct(const clang::CXXConstructExpr *expr) {
+  return !expr->isElidable() && !expr->getType()->isArrayType() &&
+         IsStorageConstructor(expr->getConstructor());
+}
+
+static bool IsStorageArrayConstruct(const clang::CXXConstructExpr *expr) {
+  return expr->getType()->isConstantArrayType() &&
+         IsStorageConstructor(expr->getConstructor());
+}
+
+const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list) {
+  if (auto *semantic = list->getSemanticForm()) {
+    return semantic;
+  }
+  return list;
+}
+
+bool IsStorageInitList(const clang::InitListExpr *list) {
+  if (list->isTransparent() || IsInitExprOfStringLiteral(list)) {
+    return false;
+  }
+  if (list->getType()->isConstantArrayType()) {
+    return true;
+  }
+  auto *record = list->getType()->getAsRecordDecl();
+  return record && !record->isUnion() && IsUserDefinedDecl(record);
 }
 
 namespace {
@@ -1222,16 +1244,11 @@ public:
     return Visit(expr->getExpr());
   }
 
-  bool VisitImplicitCastExpr(const clang::ImplicitCastExpr *expr) {
-    if (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue()) {
-      return Visit(expr->getSubExpr());
-    }
-    return VisitCastExpr(expr);
-  }
-
   bool VisitCastExpr(const clang::CastExpr *expr) {
     return (expr->getCastKind() == clang::CK_ConstructorConversion ||
-            expr->getCastKind() == clang::CK_UserDefinedConversion) &&
+            expr->getCastKind() == clang::CK_UserDefinedConversion ||
+            (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue() &&
+             expr->getSubExpr()->isPRValue())) &&
            Visit(expr->getSubExpr());
   }
 
@@ -1245,7 +1262,24 @@ public:
   }
 
   bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
-    return IsStorageConstruct(expr);
+    return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr);
+  }
+
+  bool VisitInitListExpr(const clang::InitListExpr *expr) {
+    auto *list = GetSemanticForm(expr);
+    if (list->isTransparent()) {
+      return Visit(list->getInit(0));
+    }
+    if (!IsStorageInitList(list)) {
+      return false;
+    }
+    return llvm::any_of(list->inits(),
+                        [&](const clang::Expr *init) { return Visit(init); }) ||
+           (list->hasArrayFiller() && Visit(list->getArrayFiller()));
+  }
+
+  bool VisitArrayInitLoopExpr(const clang::ArrayInitLoopExpr *expr) {
+    return Visit(expr->getSubExpr());
   }
 
   bool VisitCallExpr(const clang::CallExpr *expr) {
@@ -1542,12 +1576,12 @@ unsigned GetArraySize(clang::QualType array_type) {
 }
 
 static std::string GetLocationID(const clang::Decl *decl) {
-  auto id = GetFileName(decl) + std::to_string(GetLineNumber(decl)) +
-            std::to_string(GetColumnNumber(decl));
+  auto id = std::format("{}:{}:{}", GetFileName(decl), GetLineNumber(decl),
+                        GetColumnNumber(decl));
   if (auto loc = decl->getLocation(); loc.isMacroID()) {
     const auto &src_mgr = decl->getASTContext().getSourceManager();
-    id += std::to_string(src_mgr.getSpellingLineNumber(loc)) +
-          std::to_string(src_mgr.getSpellingColumnNumber(loc));
+    id += std::format(":{}:{}", src_mgr.getSpellingLineNumber(loc),
+                      src_mgr.getSpellingColumnNumber(loc));
   }
   return id;
 }

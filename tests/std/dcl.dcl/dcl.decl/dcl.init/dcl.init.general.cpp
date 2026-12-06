@@ -166,6 +166,41 @@ void test() {
 }
 } // namespace p6_4_zero_initialized_array
 
+// N4950 [dcl.init.general]/7.2: default-initializing an array
+// default-initializes each element.
+namespace p7_2_default_initialized_array {
+int constructed = 0;
+
+struct S {
+  int value;
+  S() : value(7) { ++constructed; }
+  S(const S &other) : value(other.value + 100) { ++constructed; }
+};
+
+struct WithArray {
+  S items[2];
+};
+
+void test() {
+  S items[3];
+  assert(items[0].value == 7);
+  assert(items[2].value == 7);
+
+  S grid[2][3];
+  assert(grid[0][0].value == 7);
+  assert(grid[1][2].value == 7);
+
+  WithArray holder;
+  assert(holder.items[1].value == 7);
+
+  S *allocated = new S[2];
+  assert(allocated[1].value == 7);
+  delete[] allocated;
+
+  assert(constructed == 13);
+}
+} // namespace p7_2_default_initialized_array
+
 // N4950 [dcl.init.general]/9.1.2: value-initializing a class whose default
 // constructor is not user-provided zero-initializes the object, then
 // default-initializes it if the default constructor is non-trivial.
@@ -210,6 +245,7 @@ int main() {
   p6_2_zero_initialized_class::test();
   p6_3_zero_initialized_union::test();
   p6_4_zero_initialized_array::test();
+  p7_2_default_initialized_array::test();
   p9_1_2_zero_then_default_initialized::test();
   return 0;
 }

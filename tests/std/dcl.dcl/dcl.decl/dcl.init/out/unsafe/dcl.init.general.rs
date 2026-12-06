@@ -328,6 +328,108 @@ pub unsafe fn test_21() {
         }
     };
 }
+pub static mut constructed_22: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+#[repr(C)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
+#[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<p7_2_default_initialized_array_S >>)]
+pub struct p7_2_default_initialized_array_S {
+    pub value: i32,
+}
+impl p7_2_default_initialized_array_S {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).value).write(7);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)).prefix_inc();
+    }
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p7_2_default_initialized_array_S>>,
+    ) {
+        let other = (other.as_ptr() as *const p7_2_default_initialized_array_S);
+        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)).prefix_inc();
+    }
+}
+#[repr(C)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
+)]
+#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+pub struct p7_2_default_initialized_array_WithArray {
+    pub items: [p7_2_default_initialized_array_S; 2],
+}
+impl p7_2_default_initialized_array_WithArray {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        for __tmp_0 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_1(
+                &raw mut (*&raw mut (*this).items)[__tmp_0],
+            );
+        }
+    }
+}
+pub unsafe fn test_23() {
+    let mut items: [p7_2_default_initialized_array_S; 3] = ZeroInitializationUnsafe::zero_init();
+    for __tmp_1 in 0..3 {
+        p7_2_default_initialized_array_S::constructor_1(&raw mut (*&raw mut items)[__tmp_1]);
+    }
+    assert!(((items[(0) as usize].value) == (7)));
+    assert!(((items[(2) as usize].value) == (7)));
+    let mut grid: [[p7_2_default_initialized_array_S; 3]; 2] =
+        ZeroInitializationUnsafe::zero_init();
+    for __tmp_2 in 0..2 {
+        for __tmp_3 in 0..3 {
+            p7_2_default_initialized_array_S::constructor_1(
+                &raw mut (*&raw mut (*&raw mut grid)[__tmp_2])[__tmp_3],
+            );
+        }
+    }
+    assert!(((grid[(0) as usize][(0) as usize].value) == (7)));
+    assert!(((grid[(1) as usize][(2) as usize].value) == (7)));
+    object_unsafe!(
+        holder,
+        p7_2_default_initialized_array_WithArray::constructor_1()
+    );
+    assert!(((holder.items[(1) as usize].value) == (7)));
+    let mut allocated: *mut p7_2_default_initialized_array_S = {
+        let __n = (2_usize) as usize;
+        let __p: &mut [p7_2_default_initialized_array_S] = Box::leak(
+            (0..__n)
+                .map(|_| <p7_2_default_initialized_array_S>::zero_init())
+                .collect::<Box<[p7_2_default_initialized_array_S]>>(),
+        );
+        for __i in 0..__n {
+            p7_2_default_initialized_array_S::constructor_1(&raw mut __p[__i]);
+        }
+        __p
+    }
+    .as_mut_ptr();
+    assert!((((*allocated.offset((1) as isize)).value) == (7)));
+    {
+        let __p = allocated;
+        if !__p.is_null() {
+            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                __p,
+                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
+                    / ::std::mem::size_of::<p7_2_default_initialized_array_S>(),
+            )))
+        }
+    };
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)) == (13)));
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -415,7 +517,7 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
         }
     }
 }
-pub unsafe fn test_22() {
+pub unsafe fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
         <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
     assert!(((value.zeroed) == (0)));
@@ -461,7 +563,8 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_15() });
     (unsafe { test_17() });
     (unsafe { test_21() });
-    (unsafe { test_22() });
+    (unsafe { test_23() });
+    (unsafe { test_24() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
@@ -479,4 +582,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const static_numbers_18);
     std::cell::LazyCell::force(&*&raw const static_matrix_19);
     std::cell::LazyCell::force(&*&raw const static_pairs_20);
+    std::cell::LazyCell::force(&*&raw const constructed_22);
 }

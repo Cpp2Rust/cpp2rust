@@ -128,33 +128,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(Box::new([
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 5);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-    ])));
+    let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
+        (0..5).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    {
+        Tracked::constructor_2(arr.as_pointer().decay().offset(0), 3);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(1), 1);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(2), 4);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(3), 1);
+        Tracked::constructor_2(arr.as_pointer().decay().offset(4), 5);
+    };
     {
         let mut __tmp_0 = { arr.decay() };
         let __n = arr.decay().offset((5) as isize).iter_distance(&__tmp_0);

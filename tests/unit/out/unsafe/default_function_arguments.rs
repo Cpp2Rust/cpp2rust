@@ -120,23 +120,12 @@ unsafe fn main_0() -> i32 {
             .v) == (2))
         )
     };
-    let mut arr: [Bar; 3] = [
-        {
-            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
-            Bar::constructor_1(&raw mut __v, 1);
-            __v
-        },
-        {
-            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
-            Bar::constructor_1(&raw mut __v, 1);
-            __v
-        },
-        {
-            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
-            Bar::constructor_1(&raw mut __v, 1);
-            __v
-        },
-    ];
+    let mut arr: [Bar; 3] = ZeroInitializationUnsafe::zero_init();
+    {
+        for __tmp_1 in 0..3 {
+            Bar::constructor_1(&raw mut (*&raw mut arr)[__tmp_1], 1);
+        }
+    };
     assert!(((arr[(0) as usize].v) == (1)));
     assert!(((arr[(2) as usize].v) == (1)));
     assert!(((unsafe { lazy_4(5,) }) == (5)));

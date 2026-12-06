@@ -381,6 +381,113 @@ pub fn test_21() {
     }
     heap_numbers.delete();
 }
+thread_local!(
+    pub static constructed_22: Value<i32> = Rc::new(RefCell::new(0));
+);
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+)]
+#[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRef<Const<p7_2_default_initialized_array_S >>)]
+#[byte_size(4)]
+pub struct p7_2_default_initialized_array_S {
+    #[offset(0)]
+    pub value: i32,
+}
+impl p7_2_default_initialized_array_S {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, value).write(7);
+        (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
+    ) {
+        let other = other.as_pointer();
+        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[byte_size(8)]
+pub struct p7_2_default_initialized_array_WithArray {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(2)]
+    pub items: Box<[p7_2_default_initialized_array_S]>,
+}
+impl p7_2_default_initialized_array_WithArray {
+    pub fn constructor_1(this: Ptr<Self>) {
+        for __tmp_0 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_1(
+                field_ptr!(this, items).decay().offset(__tmp_0),
+            );
+        }
+    }
+}
+pub fn test_23() {
+    let items: Value<Box<[p7_2_default_initialized_array_S]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    for __tmp_1 in 0..3 {
+        p7_2_default_initialized_array_S::constructor_1(items.as_pointer().decay().offset(__tmp_1));
+    }
+    assert!(({ (*items.borrow())[(0) as usize].value } == 7));
+    assert!(({ (*items.borrow())[(2) as usize].value } == 7));
+    let grid: Value<Box<[Box<[p7_2_default_initialized_array_S]>]>> = Rc::new(RefCell::new(
+        (0..2)
+            .map(|_| (0..3).map(|_| ZeroInitialization::zero_init()).collect())
+            .collect(),
+    ));
+    for __tmp_2 in 0..2 {
+        for __tmp_3 in 0..3 {
+            p7_2_default_initialized_array_S::constructor_1(
+                grid.as_pointer()
+                    .decay()
+                    .offset(__tmp_2)
+                    .decay()
+                    .offset(__tmp_3),
+            );
+        }
+    }
+    assert!(({ (*grid.borrow())[(0) as usize][(0) as usize].value } == 7));
+    assert!(({ (*grid.borrow())[(1) as usize][(2) as usize].value } == 7));
+    object!(
+        holder,
+        p7_2_default_initialized_array_WithArray::constructor_1()
+    );
+    assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 7));
+    let mut allocated: Ptr<p7_2_default_initialized_array_S> = {
+        let __n = (2_usize) as usize;
+        let __p = Ptr::alloc_array(
+            (0..__n)
+                .map(|_| <p7_2_default_initialized_array_S>::zero_init())
+                .collect::<Box<[p7_2_default_initialized_array_S]>>(),
+        );
+        for __i in 0..__n {
+            p7_2_default_initialized_array_S::constructor_1(__p.offset(__i));
+        }
+        __p
+    };
+    assert!((elem!(allocated, 1).with(|__s| __s.value) == 7));
+    allocated.delete();
+    assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
+}
 #[derive(
     Copy,
     Clone,
@@ -480,7 +587,7 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
         }
     }
 }
-pub fn test_22() {
+pub fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
         <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
     assert!((value.zeroed == 0));
@@ -510,7 +617,8 @@ fn main_0() -> i32 {
     ({ test_15() });
     ({ test_17() });
     ({ test_21() });
-    ({ test_22() });
+    ({ test_23() });
+    ({ test_24() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
@@ -528,4 +636,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = static_numbers_18.with(|_| ());
     let _ = static_matrix_19.with(|_| ());
     let _ = static_pairs_20.with(|_| ());
+    let _ = constructed_22.with(|_| ());
 }

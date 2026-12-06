@@ -152,14 +152,10 @@ fn main_0() -> i32 {
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
     assert!((pim.with(|__s| __s.v) == 5));
-    let c: Value<Container> = Rc::new(RefCell::new(Container {
-        inner: {
-            let __v: Value<NoCopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            NoCopy::constructor_1(__v.as_pointer(), 6);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        tag: 7,
-    }));
+    object!(c, Container, |c| {
+        NoCopy::constructor_1(field_ptr!(c.clone(), inner), 6);
+        (field_ptr!(c.clone(), tag)).write(7);
+    });
     object!(d, Container, |d| {
         <Container as MoveConstructible>::move_constructor(
             d.clone(),
