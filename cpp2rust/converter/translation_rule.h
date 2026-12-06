@@ -114,6 +114,7 @@ struct TypeInfo {
   bool is_reference = false;
   std::optional<Elems> elems;
   unsigned generic = 0;
+  bool is_reference_marker = false;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 

@@ -53,12 +53,33 @@ public:
   }
 
   bool VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
+    if (auto *spec =
+            clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(decl);
+        spec && IsLibraryOnlySpecialization(spec)) {
+      return true;
+    }
     if (decl->isThisDeclarationADefinition() && !decl->isDependentType() &&
         IsConvertibleCXXRecordDecl(decl) &&
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
       DefineImplicitMembers(sema_, decl);
+      const auto &comparisons = GetRecordComparisons(sema_, decl);
+      TraverseComparisons(comparisons.self);
+      for (const auto &other : comparisons.others) {
+        TraverseComparisons(other.forward);
+        TraverseComparisons(other.reverse);
+      }
     }
     return true;
+  }
+
+  void TraverseComparisons(const Comparisons &comparisons) {
+    for (const auto *exprs : {&comparisons.exprs, &comparisons.tests}) {
+      for (const auto &[op, expr] : *exprs) {
+        if (expr) {
+          TraverseStmt(expr);
+        }
+      }
+    }
   }
 
   bool VisitExpr(clang::Expr *expr) {

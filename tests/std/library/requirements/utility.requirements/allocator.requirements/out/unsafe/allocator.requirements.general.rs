@@ -39,12 +39,33 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
+comparisons_unsafe!(
+    p16_rebind_member_Alloc_std_pair_const_int__int__,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+);
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         unsafe { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }
     }
 }
-pub unsafe fn test_0() {
+pub unsafe fn operator_eq_0(
+    a: *const p16_rebind_member_Alloc_std_pair_const_int__int__,
+    b: *const p16_rebind_member_Alloc_std_pair_const_int__int__,
+) -> bool {
+    return (((*a).id) == ((*b).id));
+}
+pub unsafe fn test_1() {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     let mut n: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     {
@@ -81,7 +102,7 @@ pub unsafe fn test_0() {
 )]
 #[conversions(copy, move)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
-pub unsafe fn test_1() {
+pub unsafe fn test_2() {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     {
         let mut __tmp_2: i32;
@@ -108,8 +129,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
     (unsafe { test_1() });
+    (unsafe { test_2() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

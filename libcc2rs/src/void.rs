@@ -148,9 +148,43 @@ impl PartialEq for AnyPtr {
     }
 }
 
+impl crate::Cpp17EqualityComparable for AnyPtr {
+    type EqualResult = bool;
+
+    fn equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(Self::is_equal(a, b));
+    }
+
+    fn is_equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| *a.ptr == *b.ptr))
+    }
+}
+
 impl crate::WeaklyEqualityComparableWith for AnyPtr {
-    fn equal(this: crate::Ptr<Self>, rhs: crate::Ptr<Self>) -> bool {
-        this.with(|a| rhs.with(|b| *a.ptr == *b.ptr))
+    type NotEqualResult = bool;
+
+    fn not_equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(Self::is_not_equal(a, b));
+    }
+
+    fn is_not_equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| *a.ptr != *b.ptr))
     }
 }
 

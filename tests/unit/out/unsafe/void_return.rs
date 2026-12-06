@@ -15,11 +15,11 @@ pub unsafe fn f1_0(
         let __n = (last).clone().iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const _;
-            let __b = __tmp_0.iter_at(__y) as *const _;
-            if LessThanComparableUnsafe::less(__a, __b) {
+            let __a = __tmp_0.iter_at(__x) as *const i32;
+            let __b = __tmp_0.iter_at(__y) as *const i32;
+            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if LessThanComparableUnsafe::less(__b, __a) {
+            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -40,11 +40,11 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         let __n = last.iter_distance(&first);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = first.iter_at(__x) as *const _;
-            let __b = first.iter_at(__y) as *const _;
-            if LessThanComparableUnsafe::less(__a, __b) {
+            let __a = first.iter_at(__x) as *const i32;
+            let __b = first.iter_at(__y) as *const i32;
+            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if LessThanComparableUnsafe::less(__b, __a) {
+            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

@@ -161,14 +161,8 @@ where
         LvalueRef::<Const<T4>>::bind(a1.1.as_pointer()),
         __this
     ));
-    MoveAssignable::move_assign(
-        a0.0.as_pointer(),
-        RvalueRef::<T1>::bind(__first.as_pointer()),
-    );
-    MoveAssignable::move_assign(
-        a0.1.as_pointer(),
-        RvalueRef::<T2>::bind(__second.as_pointer()),
-    );
+    MoveAssignable::move_assign(a0.0.as_pointer(), __first.as_pointer().bind());
+    MoveAssignable::move_assign(a0.1.as_pointer(), __second.as_pointer().bind());
     a0
 }
 
@@ -194,14 +188,8 @@ where
         RvalueRef::<T4>::bind(a1.1.as_pointer()),
         __this
     ));
-    MoveAssignable::move_assign(
-        a0.0.as_pointer(),
-        RvalueRef::<T1>::bind(__first.as_pointer()),
-    );
-    MoveAssignable::move_assign(
-        a0.1.as_pointer(),
-        RvalueRef::<T2>::bind(__second.as_pointer()),
-    );
+    MoveAssignable::move_assign(a0.0.as_pointer(), __first.as_pointer().bind());
+    MoveAssignable::move_assign(a0.1.as_pointer(), __second.as_pointer().bind());
     a0
 }
 
@@ -214,12 +202,15 @@ where
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f28<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(
+fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (Value<T1>, Value<T2>),
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
-    !(WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer())
-        && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer()))
+    !(<T1 as Cpp17EqualityComparable>::is_equal(a0.0.as_pointer().bind(), a1.0.as_pointer().bind())
+        && <T2 as Cpp17EqualityComparable>::is_equal(
+            a0.1.as_pointer().bind(),
+            a1.1.as_pointer().bind(),
+        ))
 }
 
 fn f34<
@@ -245,37 +236,40 @@ fn f34<
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    LessThanComparable::less(a0, a1)
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a0, a1)
 }
 
 fn f30<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    !LessThanComparable::less(a1, a0)
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a1, a0)
 }
 
 fn f31<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    LessThanComparable::less(a1, a0)
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a1, a0)
 }
 
 fn f32<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    !LessThanComparable::less(a0, a1)
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a0, a1)
 }
 
-fn f33<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(
+fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (Value<T1>, Value<T2>),
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
-    WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer())
-        && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer())
+    <T1 as Cpp17EqualityComparable>::is_equal(a0.0.as_pointer().bind(), a1.0.as_pointer().bind())
+        && <T2 as Cpp17EqualityComparable>::is_equal(
+            a0.1.as_pointer().bind(),
+            a1.1.as_pointer().bind(),
+        )
 }

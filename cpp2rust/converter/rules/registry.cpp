@@ -640,18 +640,17 @@ static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
          bindings[n - 1].getAsType()->isReferenceType();
 }
 
-clang::QualType GetReferenceBoundToParam(clang::ASTContext &ctx,
-                                         const clang::Expr *expr,
-                                         unsigned index) {
+bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
+                         unsigned index) {
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   if (index >= rule->params.size()) {
-    return {};
+    return false;
   }
   auto &param = rule->params[index];
-  return BindsGenericToReference(param, bindings)
-             ? bindings[param.generic - 1].getAsType()
-             : clang::QualType();
+  return param.is_reference_marker ||
+         (BindsGenericToReference(param, bindings) &&
+          IsReferenceToObject(bindings[param.generic - 1].getAsType()));
 }
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -659,7 +658,8 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
-  return param.is_pointer() || BindsGenericToReference(param, bindings);
+  return param.is_pointer() || param.is_reference_marker ||
+         BindsGenericToReference(param, bindings);
 }
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {

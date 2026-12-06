@@ -407,9 +407,15 @@ struct UnsafeMapKey<K>(*const K);
 impl<K: LessThanComparableUnsafe> Ord for UnsafeMapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
         unsafe {
-            if K::less(self.0, other.0) {
+            if K::is_less(
+                LvalueRefUnsafe::<Const<K>>::bind(self.0),
+                LvalueRefUnsafe::<Const<K>>::bind(other.0),
+            ) {
                 Ordering::Less
-            } else if K::less(other.0, self.0) {
+            } else if K::is_less(
+                LvalueRefUnsafe::<Const<K>>::bind(other.0),
+                LvalueRefUnsafe::<Const<K>>::bind(self.0),
+            ) {
                 Ordering::Greater
             } else {
                 Ordering::Equal

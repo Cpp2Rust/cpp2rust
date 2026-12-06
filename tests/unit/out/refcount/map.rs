@@ -223,13 +223,14 @@ fn main_0() -> i32 {
             }),
         ),
     ));
-    let mut x1: u32 = if WeaklyEqualityComparableWith::equal(it.as_pointer(), end.as_pointer()) {
-        0_u32
-    } else {
-        (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
-    };
+    let mut x1: u32 =
+        if Cpp17EqualityComparable::is_equal((it.as_pointer()).bind(), (end.as_pointer()).bind()) {
+            0_u32
+        } else {
+            (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
+                .1
+                .borrow())
+        };
     assert!((x1 == 4_u32));
     let mut x2: u32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
         Value<i16>,
@@ -237,9 +238,10 @@ fn main_0() -> i32 {
     )>>::from(({ (*end.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_20,) => {
-            WeaklyEqualityComparableWith::equal(const_it.as_pointer(), (__tmp_20).clone())
-        }
+        (__tmp_20,) => Cpp17EqualityComparable::is_equal(
+            (const_it.as_pointer()).bind(),
+            ((__tmp_20).clone()).bind(),
+        ),
     } {
         0_u32
     } else {
@@ -254,7 +256,9 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_21,) => WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_21).clone()),
+        (__tmp_21,) => {
+            Cpp17EqualityComparable::is_equal((it.as_pointer()).bind(), ((__tmp_21).clone()).bind())
+        }
     } {
         0_u32
     } else {
@@ -272,9 +276,10 @@ fn main_0() -> i32 {
     )))
     .as_pointer(),)
     {
-        (__tmp_22,) => {
-            WeaklyEqualityComparableWith::equal(const_it.as_pointer(), (__tmp_22).clone())
-        }
+        (__tmp_22,) => Cpp17EqualityComparable::is_equal(
+            (const_it.as_pointer()).bind(),
+            ((__tmp_22).clone()).bind(),
+        ),
     } {
         0_u32
     } else {
@@ -380,7 +385,10 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_28, __tmp_30) => {
-            WeaklyEqualityComparableWith::not_equal((__tmp_28).clone(), (__tmp_30).clone())
+            WeaklyEqualityComparableWith::is_not_equal(
+                ((__tmp_28).clone()).bind(),
+                ((__tmp_30).clone()).bind(),
+            )
         }
     });
     Map::erase((r).clone(), &({ (*it4.borrow()).clone() }));
@@ -403,7 +411,10 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_31, __tmp_33) => {
-            WeaklyEqualityComparableWith::equal((__tmp_31).clone(), (__tmp_33).clone())
+            Cpp17EqualityComparable::is_equal(
+                ((__tmp_31).clone()).bind(),
+                ((__tmp_33).clone()).bind(),
+            )
         }
     });
     match (Rc::new(RefCell::new(7_i16)).as_pointer(),) {
@@ -463,7 +474,10 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_40,) => {
-            WeaklyEqualityComparableWith::equal(next.as_pointer(), (__tmp_40).clone())
+            Cpp17EqualityComparable::is_equal(
+                (next.as_pointer()).bind(),
+                ((__tmp_40).clone()).bind(),
+            )
         }
     });
     {
@@ -476,7 +490,10 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_42,) => {
-            WeaklyEqualityComparableWith::equal(next.as_pointer(), (__tmp_42).clone())
+            Cpp17EqualityComparable::is_equal(
+                (next.as_pointer()).bind(),
+                ((__tmp_42).clone()).bind(),
+            )
         }
     });
     assert!(({ ((*r.upgrade().deref()).len() == 3_usize) }));
@@ -498,7 +515,10 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_43, __tmp_45) => {
-            WeaklyEqualityComparableWith::equal((__tmp_43).clone(), (__tmp_45).clone())
+            Cpp17EqualityComparable::is_equal(
+                ((__tmp_43).clone()).bind(),
+                ((__tmp_45).clone()).bind(),
+            )
         }
     });
     let other_map: Value<

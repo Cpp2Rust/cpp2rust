@@ -6,6 +6,59 @@
 #include <utility>
 #include <vector>
 
+// N4950 [utility.arg.requirements] Table 28 (Cpp17EqualityComparable): a == b
+// is the only operation the library uses to compare values for equality.
+namespace table28_equal_operator {
+struct Ticket {
+  int number;
+  bool operator==(const Ticket &other) const { return number == other.number; }
+};
+
+void test() {
+  std::vector<Ticket> tickets{{4}, {4}, {7}, {9}, {9}};
+  assert(std::find(tickets.begin(), tickets.end(), Ticket{7})->number == 7);
+  assert(std::find(tickets.begin(), tickets.end(), Ticket{5}) == tickets.end());
+  auto last = std::unique(tickets.begin(), tickets.end());
+  assert(tickets[0].number == 4 && tickets[1].number == 7 &&
+         tickets[2].number == 9);
+  ++last;
+  assert(last != tickets.end());
+  ++last;
+  assert(last == tickets.end());
+}
+} // namespace table28_equal_operator
+
+// N4950 [utility.arg.requirements] Table 28: the result of a == b need only be
+// convertible to bool, and then a != b does not exist ([over.match.oper]/9).
+namespace table28_result_convertible_to_bool {
+struct Truth {
+  bool value;
+  operator bool() const { return value; }
+};
+
+struct Ticket {
+  int number;
+  Truth operator==(const Ticket &other) const {
+    return Truth{number == other.number};
+  }
+};
+
+struct Badge {
+  int id;
+  Truth operator==(const int &other) const { return Truth{id == other}; }
+};
+
+void test() {
+  std::vector<Ticket> tickets{{4}, {7}, {9}};
+  assert(std::find(tickets.begin(), tickets.end(), Ticket{9})->number == 9);
+  assert(std::find(tickets.begin(), tickets.end(), Ticket{5}) == tickets.end());
+
+  std::vector<Badge> badges{{1}, {2}, {3}};
+  assert(std::find(badges.begin(), badges.end(), 2)->id == 2);
+  assert(std::find(badges.begin(), badges.end(), 8) == badges.end());
+}
+} // namespace table28_result_convertible_to_bool
+
 // N4950 [utility.arg.requirements] Table 29 (Cpp17LessThanComparable): a < b
 // is a strict weak ordering, and is the only operation the library uses to
 // order values.
@@ -68,12 +121,45 @@ struct Depth {
   }
 };
 
+struct Length {
+  int meters;
+  auto operator<=>(const Length &) const = default;
+};
+
 void test() {
   assert(std::max(Weight{3}, Weight{5}).grams == 5);
   assert(std::min(Height{30}, Height{50}).millimeters == 30);
   assert(std::max(Depth{7}, Depth{4}).millimeters == 7);
+  assert(std::min(Length{2}, Length{9}).meters == 2);
 }
 } // namespace table29_other_operator_shapes
+
+// N4950 [utility.arg.requirements] Table 29: the result of a < b need only be
+// convertible to bool.
+namespace table29_result_convertible_to_bool {
+struct Truth {
+  bool value;
+  operator bool() const { return value; }
+};
+
+struct Priority {
+  int level;
+  Truth operator<(const Priority &other) const {
+    return Truth{level < other.level};
+  }
+};
+
+void test() {
+  assert(std::max(Priority{2}, Priority{6}).level == 6);
+  assert(std::min(Priority{2}, Priority{6}).level == 2);
+  std::vector<Priority> priorities{{5}, {1}, {3}};
+  std::sort(priorities.begin(), priorities.end());
+  assert(priorities[0].level == 1);
+  assert(priorities[1].level == 3);
+  assert(priorities[2].level == 5);
+  assert(std::max_element(priorities.begin(), priorities.end())->level == 5);
+}
+} // namespace table29_result_convertible_to_bool
 
 // N4950 [pairs.spec]/3: pairs are ordered by their first members, and by
 // their second members if the first ones are equivalent, using operator< of
@@ -99,8 +185,11 @@ void test() {
 } // namespace pairs_spec_p3_members_order_pairs
 
 int main() {
+  table28_equal_operator::test();
+  table28_result_convertible_to_bool::test();
   table29_member_operator::test();
   table29_other_operator_shapes::test();
+  table29_result_convertible_to_bool::test();
   pairs_spec_p3_members_order_pairs::test();
   return 0;
 }

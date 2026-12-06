@@ -24,11 +24,15 @@ pub struct Lt {
     #[offset(0)]
     pub v: i32,
 }
-impl LessThanComparable for Lt {
-    fn less(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+impl Lt {
+    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
+comparisons!(
+    Lt,
+    is_less = |__lhs, __rhs| { ({ Lt::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -47,6 +51,16 @@ pub struct Eq {
     #[offset(0)]
     pub v: i32,
 }
+impl Eq {
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
+comparisons!(
+    Eq,
+    is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -57,30 +71,45 @@ pub struct Eq {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(ThreeWayComparable::three_way)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
     pub v: i32,
 }
-impl ThreeWayComparable for Cmp {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+impl Cmp {
+    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
         ));
     }
-}
-impl LessThanComparable for Cmp {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
+comparisons!(
+    Cmp,
+    is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -99,10 +128,23 @@ pub struct Free {
     #[offset(0)]
     pub v: i32,
 }
-impl LessThanComparable for Free {
-    fn less(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
-    }
+comparisons!(
+    Free,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
+);
+pub fn operator_lt_1(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+}
+pub fn operator_eq_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+}
+pub fn operator_eq_2(a: Ptr<Wrapped_int_>, b: Ptr<Wrapped_int_>) -> bool {
+    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+}
+pub fn operator_lt_3(a: Ptr<Wrapped_int_>, b: Ptr<Wrapped_int_>) -> bool {
+    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(
     Copy,
@@ -122,6 +164,12 @@ pub struct Wrapped_int_ {
     #[offset(0)]
     pub v: i32,
 }
+comparisons!(
+    Wrapped_int_,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -156,12 +204,13 @@ fn main_0() -> i32 {
         ({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    two.as_pointer().clone(),
-                )
-            {
+            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
+            ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
+                __it.borrow().iter_deref().bind(),
+                two.as_pointer().clone().bind(),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
@@ -174,12 +223,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    nine.as_pointer().clone(),
-                )
-            {
+            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
+            ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
+                __it.borrow().iter_deref().bind(),
+                nine.as_pointer().clone().bind(),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
@@ -188,7 +238,10 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(eqs.decay().end())).as_pointer(),
     ) {
         (__tmp_1, __tmp_2) => {
-            WeaklyEqualityComparableWith::equal((__tmp_1).clone(), (__tmp_2).clone())
+            Cpp17EqualityComparable::is_equal(
+                ((__tmp_1).clone()).bind(),
+                ((__tmp_2).clone()).bind(),
+            )
         }
     });
     let cmps: Value<Vec<Cmp>> = Rc::new(RefCell::new(Vec::from([
@@ -213,12 +266,13 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(cmps.decay().begin()));
             let __last: Value<RandomAccessIterator<Cmp>> =
                 Rc::new(RefCell::new(cmps.decay().end()));
-            while <RandomAccessIterator<Cmp>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    three.as_pointer().clone(),
-                )
-            {
+            while <RandomAccessIterator<Cmp> as WeaklyEqualityComparableWith>::is_not_equal(
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
+            ) && !<Cmp as Cpp17EqualityComparable<Cmp>>::is_equal(
+                __it.borrow().iter_deref().bind(),
+                three.as_pointer().clone().bind(),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
@@ -243,12 +297,13 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(frees.decay().begin()));
             let __last: Value<RandomAccessIterator<Free>> =
                 Rc::new(RefCell::new(frees.decay().end()));
-            while <RandomAccessIterator<Free>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    ftwo.as_pointer().clone(),
-                )
-            {
+            while <RandomAccessIterator<Free> as WeaklyEqualityComparableWith>::is_not_equal(
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
+            ) && !<Free as Cpp17EqualityComparable<Free>>::is_equal(
+                __it.borrow().iter_deref().bind(),
+                ftwo.as_pointer().clone().bind(),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
@@ -291,20 +346,5 @@ fn main_0() -> i32 {
             == 20)
     );
     return 0;
-}
-impl WeaklyEqualityComparableWith for Cmp {
-    fn equal(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
-impl WeaklyEqualityComparableWith for Eq {
-    fn equal(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
-impl WeaklyEqualityComparableWith for Free {
-    fn equal(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-        return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}
