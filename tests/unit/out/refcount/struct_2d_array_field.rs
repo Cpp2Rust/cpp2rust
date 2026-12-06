@@ -25,18 +25,6 @@ pub struct table {
     #[offset(32)]
     pub count: usize,
 }
-impl Default for table {
-    fn default() -> Self {
-        {
-            table {
-                rows: (0..3)
-                    .map(|_| (0..10).map(|_| 0_i8).collect::<Box<[i8]>>())
-                    .collect::<Box<[Box<[i8]>]>>(),
-                count: 0_usize,
-            }
-        }
-    }
-}
 thread_local!(
     pub static T1_0: Value<table> = Rc::new(RefCell::new(table {
         rows: Box::new([

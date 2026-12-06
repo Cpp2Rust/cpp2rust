@@ -28,7 +28,6 @@ pub fn scaled_3(v: Ptr<V>, mut k: f64) -> f64 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,16 +36,10 @@ pub struct V {
     #[offset(0)]
     pub x: i32,
 }
-impl Cpp17EqualityComparable for V {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        V,
-        |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    V,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn get_4(w: Ptr<W_int_>) -> i32 {
     return w.with(|__s| __s.x);
 }
@@ -60,7 +53,6 @@ pub fn get_4(w: Ptr<W_int_>) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -82,7 +74,6 @@ pub fn get_5(w: Ptr<W_long_>) -> i64 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -101,7 +92,6 @@ pub struct W_long_ {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

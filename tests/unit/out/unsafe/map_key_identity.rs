@@ -17,7 +17,6 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -25,36 +24,21 @@ pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-impl Cpp17EqualityComparableUnsafe for Key {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Key,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const Key = __lhs;
-                operator_eq_1(_a, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for Key {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Key,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const Key = __lhs;
-                operator_lt_2(_a, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    Key,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Key = __lhs;
+            operator_eq_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Key = __lhs;
+            operator_lt_2(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
@@ -82,17 +66,6 @@ impl Mapped {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
-impl Default for Mapped {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Mapped = ZeroInitializationUnsafe::zero_init();
-                Mapped::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -116,7 +89,8 @@ unsafe fn main_0() -> i32 {
         }) as i32))
         != 0;
     let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
-    let a: *mut Mapped = &mut (*distinct.subscript(&distinct_a, || <Mapped>::default()));
+    let a: *mut Mapped =
+        &mut (*distinct.subscript(&distinct_a, || <Mapped>::default_constructed()));
     (*a).value = 11;
     let mut a_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_a);
     let mut a_value: *mut Mapped = (&mut (*a_it.iter_deref()).1 as *mut Mapped);
@@ -124,7 +98,8 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (1))
             as i32))
         != 0;
-    let b: *mut Mapped = &mut (*distinct.subscript(&distinct_b, || <Mapped>::default()));
+    let b: *mut Mapped =
+        &mut (*distinct.subscript(&distinct_b, || <Mapped>::default_constructed()));
     (*b).value = 22;
     let mut b_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_b);
     ok = ((ok as i32)
@@ -135,28 +110,29 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
     ok = ((ok as i32)
-        & ((Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&a_it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &distinct.find(&distinct_a),
-            ),
-        )) as i32))
+        & ((match (
+            (&mut distinct.find(&distinct_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
+        ) {
+            (__tmp_0,) => {
+                Cpp17EqualityComparableUnsafe::is_equal((&mut a_it).bind(), (__tmp_0).bind())
+            }
+        }) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&b_it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &distinct.find(&distinct_b),
-            ),
-        )) as i32))
+        & ((match (
+            (&mut distinct.find(&distinct_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
+        ) {
+            (__tmp_1,) => {
+                Cpp17EqualityComparableUnsafe::is_equal((&mut b_it).bind(), (__tmp_1).bind())
+            }
+        }) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((NotEqualComparableUnsafe::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&b_it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &distinct.end(),
-            ),
-        )) as i32))
+        & ((match ((&mut distinct.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),) {
+            (__tmp_2,) => {
+                NotEqualComparableUnsafe::is_not_equal((&mut b_it).bind(), (__tmp_2).bind())
+            }
+        }) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
     ok = ((ok as i32) & ((((*a_it.iter_deref()).1.value) == (11)) as i32)) != 0;
@@ -198,7 +174,8 @@ unsafe fn main_0() -> i32 {
     let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
-    let first: *mut Mapped = &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default()));
+    let first: *mut Mapped =
+        &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default_constructed()));
     (*first).value = 31;
     let mut first_it: UnsafeBidirectionalIterator<(Key, Mapped)> = equivalent.find(&equivalent_a);
     let mut first_value: *mut Mapped = (&mut (*first_it.iter_deref()).1 as *mut Mapped);
@@ -206,42 +183,41 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_equivalent) + (1))) as i32))
         != 0;
-    let second: *mut Mapped = &mut (*equivalent.subscript(&equivalent_b, || <Mapped>::default()));
+    let second: *mut Mapped =
+        &mut (*equivalent.subscript(&equivalent_b, || <Mapped>::default_constructed()));
     let reused: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
         == ((before_equivalent) + (1)));
     ok = ((ok as i32) & (reused as i32)) != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
         ok = ((ok as i32)
-            & ((NotEqualComparableUnsafe::is_not_equal(
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &first_it,
-                ),
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &equivalent.end(),
-                ),
-            )) as i32))
+            & ((match ((&mut equivalent.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
+            {
+                (__tmp_3,) => {
+                    NotEqualComparableUnsafe::is_not_equal((&mut first_it).bind(), (__tmp_3).bind())
+                }
+            }) as i32))
             != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
         ok = ((ok as i32)
-            & ((Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &first_it,
+            & ((match ((&mut equivalent.find(&equivalent_a)
+                as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
+            {
+                (__tmp_4,) => Cpp17EqualityComparableUnsafe::is_equal(
+                    (&mut first_it).bind(),
+                    (__tmp_4).bind(),
                 ),
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &equivalent.find(&equivalent_a),
-                ),
-            )) as i32))
+            }) as i32))
             != 0;
         ok = ((ok as i32)
-            & ((Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &first_it,
+            & ((match ((&mut equivalent.find(&equivalent_b)
+                as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
+            {
+                (__tmp_5,) => Cpp17EqualityComparableUnsafe::is_equal(
+                    (&mut first_it).bind(),
+                    (__tmp_5).bind(),
                 ),
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &equivalent.find(&equivalent_b),
-                ),
-            )) as i32))
+            }) as i32))
             != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
@@ -270,7 +246,8 @@ unsafe fn main_0() -> i32 {
         order: 4,
         identity: 10,
     };
-    let later: *mut Mapped = &mut (*equivalent.subscript(&later_key, || <Mapped>::default()));
+    let later: *mut Mapped =
+        &mut (*equivalent.subscript(&later_key, || <Mapped>::default_constructed()));
     (*later).value = 41;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -279,14 +256,14 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((equivalent.len()) == (2_usize)) as i32)) != 0;
     if reused {
         ok = ((ok as i32)
-            & ((Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &first_it,
+            & ((match ((&mut equivalent.find(&equivalent_a)
+                as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
+            {
+                (__tmp_6,) => Cpp17EqualityComparableUnsafe::is_equal(
+                    (&mut first_it).bind(),
+                    (__tmp_6).bind(),
                 ),
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &equivalent.find(&equivalent_a),
-                ),
-            )) as i32))
+            }) as i32))
             != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
@@ -308,7 +285,8 @@ unsafe fn main_0() -> i32 {
     let before_matching: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
     let mut matching: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
-    let matched: *mut Mapped = &mut (*matching.subscript(&matching_a, || <Mapped>::default()));
+    let matched: *mut Mapped =
+        &mut (*matching.subscript(&matching_a, || <Mapped>::default_constructed()));
     (*matched).value = 51;
     let mut matched_it: UnsafeBidirectionalIterator<(Key, Mapped)> = matching.find(&matching_a);
     let mut matched_value: *mut Mapped = (&mut (*matched_it.iter_deref()).1 as *mut Mapped);
@@ -317,7 +295,7 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (1))) as i32))
         != 0;
     let matched_again: *mut Mapped =
-        &mut (*matching.subscript(&matching_b, || <Mapped>::default()));
+        &mut (*matching.subscript(&matching_b, || <Mapped>::default_constructed()));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_matching) + (1))) as i32))
@@ -325,18 +303,20 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matching.len()) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
     ok = ((ok as i32)
-        & ((Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&matched_it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &matching.find(&matching_b),
-            ),
-        )) as i32))
+        & ((match (
+            (&mut matching.find(&matching_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
+        ) {
+            (__tmp_7,) => {
+                Cpp17EqualityComparableUnsafe::is_equal((&mut matched_it).bind(), (__tmp_7).bind())
+            }
+        }) as i32))
         != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;
     ok = ((ok as i32) & ((((*matched_it.iter_deref()).1.value) == (51)) as i32)) != 0;
-    let other: *mut Mapped = &mut (*matching.subscript(&matching_c, || <Mapped>::default()));
+    let other: *mut Mapped =
+        &mut (*matching.subscript(&matching_c, || <Mapped>::default_constructed()));
     (*other).value = 61;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -344,12 +324,13 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32)
-        & ((Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&matched_it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &matching.find(&matching_a),
-            ),
-        )) as i32))
+        & ((match (
+            (&mut matching.find(&matching_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
+        ) {
+            (__tmp_8,) => {
+                Cpp17EqualityComparableUnsafe::is_equal((&mut matched_it).bind(), (__tmp_8).bind())
+            }
+        }) as i32))
         != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))

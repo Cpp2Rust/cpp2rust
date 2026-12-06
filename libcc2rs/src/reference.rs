@@ -204,6 +204,39 @@ macro_rules! reference {
 reference!(LvalueRef);
 reference!(RvalueRef);
 
+pub trait Bind<S> {
+    fn bind(ptr: Ptr<S>) -> Self;
+}
+
+macro_rules! impl_bind {
+    ($($marker:ident<$object:ty>),* $(,)?) => {$(
+        impl<S: ByteRepr> Bind<S> for $marker<$object> {
+            #[inline]
+            fn bind(ptr: Ptr<S>) -> Self {
+                Self(ptr)
+            }
+        }
+    )*};
+}
+
+impl_bind!(
+    LvalueRef<S>,
+    LvalueRef<Const<S>>,
+    RvalueRef<S>,
+    RvalueRef<Const<S>>
+);
+
+pub trait BindTo<S> {
+    fn bind<R: Bind<S>>(self) -> R;
+}
+
+impl<S> BindTo<S> for Ptr<S> {
+    #[inline]
+    fn bind<R: Bind<S>>(self) -> R {
+        R::bind(self)
+    }
+}
+
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         T::copy_assign(
@@ -514,6 +547,45 @@ macro_rules! reference_unsafe {
 
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
+
+pub trait BindUnsafe<S> {
+    fn bind(ptr: *const S) -> Self;
+}
+
+macro_rules! impl_bind_unsafe {
+    ($($marker:ident<$object:ty>),* $(,)?) => {$(
+        impl<S> BindUnsafe<S> for $marker<$object> {
+            #[inline]
+            fn bind(ptr: *const S) -> Self {
+                Self(ptr.cast_mut().cast(), PhantomData)
+            }
+        }
+    )*};
+}
+
+impl_bind_unsafe!(
+    LvalueRefUnsafe<S>,
+    LvalueRefUnsafe<Const<S>>,
+    RvalueRefUnsafe<S>,
+    RvalueRefUnsafe<Const<S>>,
+);
+
+pub trait BindToUnsafe<S> {
+    fn bind<R: BindUnsafe<S>>(self) -> R;
+}
+
+macro_rules! impl_bind_to_unsafe {
+    ($($pointer:ty),* $(,)?) => {$(
+        impl<S> BindToUnsafe<S> for $pointer {
+            #[inline]
+            fn bind<R: BindUnsafe<S>>(self) -> R {
+                R::bind(self)
+            }
+        }
+    )*};
+}
+
+impl_bind_to_unsafe!(*const S, *mut S, &S, &mut S);
 
 pub struct Pointer<T: Cv>(Ptr<T::Object>);
 

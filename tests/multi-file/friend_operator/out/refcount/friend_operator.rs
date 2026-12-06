@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -27,36 +26,12 @@ pub struct S {
     #[offset(4)]
     pub b: i32,
 }
-impl Cpp17EqualityComparable for S {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for S {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for S {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    S,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

@@ -13,14 +13,7 @@ thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]

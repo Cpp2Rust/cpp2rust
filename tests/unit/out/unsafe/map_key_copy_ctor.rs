@@ -10,9 +10,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<Key >>)]
@@ -38,16 +36,10 @@ impl Key {
         return (((*this).k) < ((*o).k));
     }
 }
-impl LessThanComparableUnsafe for Key {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Key,
-        |__lhs, __rhs| { (unsafe { Key::operator_lt(&raw const (*__lhs), __rhs,) }) }
-    );
-}
+comparisons_unsafe!(
+    Key,
+    is_less = |__lhs, __rhs| { (unsafe { Key::operator_lt(&raw const (*__lhs), __rhs,) }) },
+);
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::constructor_1(__return, k);

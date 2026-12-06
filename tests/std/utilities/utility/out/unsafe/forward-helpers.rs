@@ -15,9 +15,7 @@ pub unsafe fn test_0() {
     assert!(((value) == (2)));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<p6_forward_like_Movable >>)]
@@ -56,19 +54,6 @@ impl p6_forward_like_Holder {
         p6_forward_like_Movable::constructor_1(&raw mut (*this).member, 1);
     }
 }
-impl Default for p6_forward_like_Holder {
-    fn default() -> Self {
-        unsafe {
-            p6_forward_like_Holder {
-                member: {
-                    let mut __v: p6_forward_like_Movable = ZeroInitializationUnsafe::zero_init();
-                    p6_forward_like_Movable::constructor_1(&raw mut __v, 1);
-                    __v
-                },
-            }
-        }
-    }
-}
 pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
     p6_forward_like_Movable::constructor_2(__return, LvalueRefUnsafe::bind(&(*self_).member));
     return;
@@ -89,9 +74,7 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRefUnsafe<p9_move_Movable >)]
@@ -178,11 +161,6 @@ impl p10_forward_in_template_A {
         (*other).value = 0;
     }
 }
-impl Default for p10_forward_in_template_A {
-    fn default() -> Self {
-        unsafe { <p10_forward_in_template_A>::zero_init() }
-    }
-}
 pub unsafe fn make_5(
     __return: *mut p10_forward_in_template_A,
     source: *mut p10_forward_in_template_A,
@@ -211,9 +189,7 @@ pub unsafe fn test_7() {
     assert!(((a.value) == (0)));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<p11_move_if_noexcept_NoexceptMove >>)]
@@ -242,9 +218,7 @@ impl p11_move_if_noexcept_NoexceptMove {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<p11_move_if_noexcept_ThrowingMove >>)]

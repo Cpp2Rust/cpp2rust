@@ -13,9 +13,7 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]
@@ -28,36 +26,21 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-impl Cpp17EqualityComparableUnsafe for S {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const S = __lhs;
-                operator_eq_0(_x, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const S = __lhs;
-                operator_lt_1(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_eq_0(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_lt_1(_x, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

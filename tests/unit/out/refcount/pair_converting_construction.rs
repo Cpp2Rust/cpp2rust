@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ impl Celsius {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -56,78 +54,27 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-impl Cpp17EqualityComparable for Meters {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl NotEqualComparable for Meters {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } != { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl LessThanComparable for Meters {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl GreaterThanComparable for Meters {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl LessEqualComparable for Meters {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl GreaterEqualComparable for Meters {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
+comparisons!(
+    Meters,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } != { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } > { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } <= { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -138,7 +85,6 @@ impl GreaterEqualComparable for Meters {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -164,7 +110,6 @@ impl Label {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -199,7 +144,6 @@ impl Owner {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -244,17 +188,6 @@ impl Constructor<()> for Fallback {
         }
     }
 }
-impl Default for Fallback {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Fallback> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Fallback::constructor_1(__v.as_pointer(), -1_i32);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -265,7 +198,6 @@ impl Default for Fallback {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -284,7 +216,6 @@ pub struct Counter {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -317,7 +248,6 @@ impl Tag {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -337,7 +267,6 @@ pub struct Tag {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

@@ -26,18 +26,6 @@ pub struct Dirent {
     pub d_name: Box<[i8]>,
 }
 
-impl Default for Dirent {
-    fn default() -> Self {
-        Self {
-            d_ino: 0,
-            d_off: 0,
-            d_reclen: 0,
-            d_type: 0,
-            d_name: vec![0i8; size_of_field!(::libc::dirent, d_name)].into_boxed_slice(),
-        }
-    }
-}
-
 impl Dirent {
     pub fn from_entry(ino: u64, name: &[u8], d_type: u8) -> Self {
         let mut de = Dirent {

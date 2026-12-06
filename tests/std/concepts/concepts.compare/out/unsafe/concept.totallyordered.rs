@@ -21,7 +21,6 @@ pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -63,90 +62,27 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) >= ((*other).points));
     }
 }
-impl Cpp17EqualityComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            !(unsafe {
-                p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_gt(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_le(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for p1_each_relation_is_an_operator_Score {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_ge(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_each_relation_is_an_operator_Score,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe { p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs) })
+    },
+    is_greater = |__lhs, __rhs| {
+        (unsafe { p1_each_relation_is_an_operator_Score::operator_gt(&raw const (*__lhs), __rhs) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe { p1_each_relation_is_an_operator_Score::operator_le(&raw const (*__lhs), __rhs) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (unsafe { p1_each_relation_is_an_operator_Score::operator_ge(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_3() {
     let mut low: p1_each_relation_is_an_operator_Score =
         p1_each_relation_is_an_operator_Score { points: 10 };
@@ -186,7 +122,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -210,104 +145,46 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-impl Cpp17EqualityComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            (unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            !(unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for p1_relations_from_three_way_Level {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_relations_from_three_way_Level,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_4() {
     let mut shallow: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 1 };
@@ -350,7 +227,6 @@ pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -375,77 +251,35 @@ impl p1_operator_preferred_over_three_way_Level {
         return (((*this).depth) > ((*other).depth));
     }
 }
-impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
+comparisons_unsafe!(
+    p1_operator_preferred_over_three_way_Level,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             (unsafe {
-                p1_operator_preferred_over_three_way_Level::operator_gt(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p1_operator_preferred_over_three_way_Level {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for p1_operator_preferred_over_three_way_Level {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            p1_operator_preferred_over_three_way_Level::operator_gt(&raw const (*__lhs), __rhs)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+);
 pub unsafe fn test_6() {
     let mut shallow: p1_operator_preferred_over_three_way_Level =
         p1_operator_preferred_over_three_way_Level { depth: 1 };
@@ -478,7 +312,6 @@ pub unsafe fn test_6() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -493,30 +326,15 @@ impl p1_some_relations_Deadline {
         return (((*this).day) <= ((*other).day));
     }
 }
-impl GreaterThanComparableUnsafe for p1_some_relations_Deadline {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_some_relations_Deadline,
-        |__lhs, __rhs| {
-            (unsafe { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p1_some_relations_Deadline {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_some_relations_Deadline,
-        |__lhs, __rhs| {
-            (unsafe { p1_some_relations_Deadline::operator_le(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_some_relations_Deadline,
+    is_greater = |__lhs, __rhs| {
+        (unsafe { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe { p1_some_relations_Deadline::operator_le(&raw const (*__lhs), __rhs) })
+    },
+);
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub unsafe fn test_7() {
     let mut early: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 3 };
@@ -540,7 +358,6 @@ pub unsafe fn test_7() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -555,40 +372,20 @@ impl p1_one_direction_with_other_type_Temperature {
         return (((*this).degrees) >= (*other));
     }
 }
-impl LessThanComparableUnsafe<i32> for p1_one_direction_with_other_type_Temperature {
-    comparison_unsafe!(
-        LessThanComparableUnsafe<i32>,
-        less,
-        is_less,
-        Result = bool,
-        i32,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_one_direction_with_other_type_Temperature::operator_lt(
-                    &raw const (*__lhs),
-                    __rhs,
-                )
-            })
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe<i32> for p1_one_direction_with_other_type_Temperature {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe<i32>,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_one_direction_with_other_type_Temperature::operator_ge(
-                    &raw const (*__lhs),
-                    __rhs,
-                )
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_one_direction_with_other_type_Temperature,
+    i32,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const (*__lhs), __rhs)
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (unsafe {
+            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const (*__lhs), __rhs)
+        })
+    },
+);
 const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub unsafe fn test_8() {
     let mut cold: p1_one_direction_with_other_type_Temperature =

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -62,7 +61,6 @@ impl DestructibleUnsafe for Explicit {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -82,7 +80,6 @@ pub struct Implicit {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -120,7 +117,6 @@ impl MoveAssignableUnsafe for DefaultCopyUserMove {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -156,7 +152,6 @@ impl CopyAssignableUnsafe for UserCopyDefaultMove {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -181,12 +176,7 @@ impl Buffer {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -200,10 +190,19 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write(Vec::new());
-        (&raw mut (*this).n).write(0_i32);
-        (&raw mut (*this).arr).write([0_i32; 2]);
-        (&raw mut (*this).p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        unsafe {
+            Owner {
+                data: Vec::new(),
+                n: 0_i32,
+                arr: [0_i32; 2],
+                p: None,
+            }
+        }
     }
 }
 #[repr(C)]
@@ -216,7 +215,6 @@ impl Owner {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -227,7 +225,12 @@ pub struct Copyable {
 }
 impl Copyable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Copyable {
+    fn default() -> Self {
+        unsafe { Copyable { data: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -268,7 +271,7 @@ pub struct SeesThis {
 }
 impl SeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).self_).write(std::ptr::null_mut());
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignableUnsafe for SeesThis {
@@ -295,7 +298,7 @@ impl Default for SeesThis {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
 #[constructor(constructor_1)]
@@ -305,8 +308,17 @@ pub struct HasSeesThis {
 }
 impl HasSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
-        SeesThis::constructor_1(&raw mut (*this).s);
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HasSeesThis {
+    fn default() -> Self {
+        unsafe {
+            HasSeesThis {
+                s: <SeesThis>::default(),
+                v: Vec::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -322,8 +334,7 @@ pub struct Counted_int_ {
 }
 impl Counted_int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(0_i32);
-        (&raw mut (*this).moves).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: RvalueRefUnsafe<Counted_int_>) {
         let o = (o.as_ptr() as *mut Counted_int_);
@@ -346,12 +357,7 @@ impl Default for Counted_int_ {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -363,8 +369,17 @@ pub struct HasCounted {
 }
 impl HasCounted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        Counted_int_::constructor_1(&raw mut (*this).c);
-        (&raw mut (*this).w).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HasCounted {
+    fn default() -> Self {
+        unsafe {
+            HasCounted {
+                c: <Counted_int_>::default(),
+                w: Vec::new(),
+            }
+        }
     }
 }
 #[repr(C)]
@@ -418,25 +433,9 @@ impl MoveAssignableUnsafe for CtorSeesThis {
         return &mut (*this);
     }
 }
-impl Default for CtorSeesThis {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: CtorSeesThis = ZeroInitializationUnsafe::zero_init();
-                CtorSeesThis::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -468,17 +467,6 @@ impl InitsCtorSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         CtorSeesThis::constructor_2(&raw mut (*this).x, 1);
         CtorSeesThis::constructor_2(&raw mut (*this).y, 2);
-    }
-}
-impl Default for InitsCtorSeesThis {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: InitsCtorSeesThis = ZeroInitializationUnsafe::zero_init();
-                InitsCtorSeesThis::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 #[repr(C)]
@@ -517,17 +505,6 @@ impl ConstructorUnsafe<()> for OutOfLineDefaulted {
         }
     }
 }
-impl Default for OutOfLineDefaulted {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: OutOfLineDefaulted = ZeroInitializationUnsafe::zero_init();
-                OutOfLineDefaulted::construct(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
 #[repr(C)]
@@ -540,9 +517,7 @@ pub struct OutOfLineAssign {
 }
 impl OutOfLineAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
-        SeesThis::constructor_1(&raw mut (*this).s);
-        (&raw mut (*this).v).write(1);
-        (&raw mut (*this).w).write(Vec::new());
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for OutOfLineAssign {
@@ -551,7 +526,7 @@ impl Default for OutOfLineAssign {
             OutOfLineAssign {
                 s: <SeesThis>::default(),
                 v: 1,
-                w: Default::default(),
+                w: Vec::new(),
             }
         }
     }
@@ -568,7 +543,7 @@ impl CopyAssignableUnsafe for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         {
-            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, LvalueRefUnsafe::bind(&(*_a0).w));
+            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, (&(*_a0).w).bind());
         };
         return &mut (*this);
     }
@@ -640,13 +615,15 @@ unsafe fn main_0() -> i32 {
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
     let mut vec_: Vec<Explicit> = Vec::new();
     vec_.push_copied(&mut b);
-    match ((&mut {
-        let mut __v: Explicit = ZeroInitializationUnsafe::zero_init();
-        Explicit::constructor_1(&raw mut __v, 9);
-        __v
-    } as *mut Explicit),)
     {
-        (__tmp_0,) => vec_.push_moved(__tmp_0),
+        let mut __tmp_1: Explicit = ZeroInitializationUnsafe::zero_init();
+        match (({
+            Explicit::constructor_1(&raw mut __tmp_1, 9);
+            &mut __tmp_1
+        } as *mut Explicit),)
+        {
+            (__tmp_0,) => vec_.push_moved(__tmp_0),
+        }
     };
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
     object_unsafe!(m, DefaultCopyUserMove::constructor_1(7));
@@ -699,7 +676,7 @@ unsafe fn main_0() -> i32 {
     let mut bufs: Vec<Buffer> = Vec::new();
     bufs.push_moved(&mut r);
     {
-        let mut __tmp_1 = {
+        let mut __tmp_2 = {
             {
                 let mut __v: Buffer = ZeroInitializationUnsafe::zero_init();
                 <Buffer as MoveConstructibleUnsafe>::move_constructor(
@@ -709,26 +686,26 @@ unsafe fn main_0() -> i32 {
                 __v
             }
         };
-        bufs.push_mut(__tmp_1)
+        bufs.push_mut(__tmp_2)
     };
     assert!(
         (((bufs[(1_usize)].n) == (3)) && ((bufs[(1_usize)].data.len()) == (3_usize)))
             && (bufs[(0_usize)].data.is_empty())
     );
-    object_unsafe!(o1, Owner::constructor_1());
+    let mut o1: Owner = <Owner>::default();
     {
-        let mut __tmp_2: i32 = 5;
-        o1.data.push_moved(&mut __tmp_2)
+        let mut __tmp_3: i32 = 5;
+        o1.data.push_moved(&mut __tmp_3)
     };
     o1.n = 5;
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
     {
-        let mut __tmp_3 = { (Box::leak(Box::new(7)) as *mut i32) };
-        o1.p = if __tmp_3.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new(7)) as *mut i32) };
+        o1.p = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_3))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     object_unsafe!(o2, Owner, |o2| {
@@ -750,7 +727,7 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null())
     );
-    object_unsafe!(o3, Owner::constructor_1());
+    let mut o3: Owner = <Owner>::default();
     assign_unsafe!(o3 = RvalueRefUnsafe(o2));
     assert!(
         ((((o3.n) == (5)) && ((o3.data[(0_usize)]) == (5))) && ((o3.arr[(0) as usize]) == (5)))
@@ -777,16 +754,16 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((c2.data.len()) == (2_usize)) && ((c3.data.len()) == (2_usize)));
     assert!(c1.data.is_empty());
-    object_unsafe!(c4, Copyable::constructor_1());
+    let mut c4: Copyable = <Copyable>::default();
     assign_unsafe!(c4 = RvalueRefUnsafe(c3));
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     object_unsafe!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_4.is_null() {
+        let mut __tmp_5 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_5.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_4))
+            Some(Box::from_raw(__tmp_5))
         }
     };
     object_unsafe!(h2, Holder, |h2| {
@@ -820,14 +797,14 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null())
     );
-    object_unsafe!(t1, HasSeesThis::constructor_1());
-    object_unsafe!(t2, HasSeesThis::constructor_1());
-    object_unsafe!(t3, HasSeesThis::constructor_1());
+    let mut t1: HasSeesThis = <HasSeesThis>::default();
+    let mut t2: HasSeesThis = <HasSeesThis>::default();
+    let mut t3: HasSeesThis = <HasSeesThis>::default();
     assign_unsafe!(t2 = RvalueRefUnsafe(t1));
     assert!(((t2.s.self_) == (&mut t2.s as *mut SeesThis)));
     assign_unsafe!(t3 = t2);
     assert!(((t3.s.self_) == (&mut t3.s as *mut SeesThis)));
-    object_unsafe!(k1, HasCounted::constructor_1());
+    let mut k1: HasCounted = <HasCounted>::default();
     object_unsafe!(k2, HasCounted, |k2| {
         <HasCounted as MoveConstructibleUnsafe>::move_constructor(
             k2,
@@ -835,7 +812,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     assert!(((k2.c.moves) == (1)));
-    object_unsafe!(k3, HasCounted::constructor_1());
+    let mut k3: HasCounted = <HasCounted>::default();
     assign_unsafe!(k3 = RvalueRefUnsafe(k2));
     assert!(((k3.c.moves) == (2)));
     {
@@ -888,13 +865,13 @@ unsafe fn main_0() -> i32 {
             OutOfLineDefaulted::constructor_2(LvalueRefUnsafe::bind(&o1))
         );
         assert!(((o2.v) == (2)) && ((o2.x.self_) == (&mut o2.x as *mut CtorSeesThis)));
-        object_unsafe!(a1, OutOfLineAssign::constructor_1());
-        object_unsafe!(a2, OutOfLineAssign::constructor_1());
-        object_unsafe!(a3, OutOfLineAssign::constructor_1());
+        let mut a1: OutOfLineAssign = <OutOfLineAssign>::default();
+        let mut a2: OutOfLineAssign = <OutOfLineAssign>::default();
+        let mut a3: OutOfLineAssign = <OutOfLineAssign>::default();
         a1.v = 3;
         {
-            let mut __tmp_5: i32 = 4;
-            a1.w.push_moved(&mut __tmp_5)
+            let mut __tmp_6: i32 = 4;
+            a1.w.push_moved(&mut __tmp_6)
         };
         assign_unsafe!(a2 = a1);
         assert!((((a2.v) == (3)) && ((a2.w.len()) == (1_usize))) && ((a1.w.len()) == (1_usize)));

@@ -25,7 +25,6 @@ impl p1_template_constructor_from_own_type_Probe {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -64,7 +63,6 @@ pub fn test_0() {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -80,13 +78,11 @@ impl p1_implicit_conversion_by_constructor_Meters {
     }
 }
 pub fn test_1() {
-    let mut m: p1_implicit_conversion_by_constructor_Meters = {
-        let __v: Value<p1_implicit_conversion_by_constructor_Meters> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p1_implicit_conversion_by_constructor_Meters::constructor_1(__v.as_pointer(), 5);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((m.value == 5));
+    object!(
+        m,
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
+    );
+    assert!(({ (*m.borrow()).value } == 5));
     let source: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(3)),
         Rc::new(RefCell::new(4)),
@@ -173,7 +169,6 @@ pub fn test_1() {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -191,13 +186,8 @@ impl p2_explicit_constructor_Celsius {
 pub fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
     assert!(({ (*direct.borrow()).degrees } == 3));
-    let mut cast: p2_explicit_constructor_Celsius = {
-        let __v: Value<p2_explicit_constructor_Celsius> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_explicit_constructor_Celsius::constructor_1(__v.as_pointer(), 4);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((cast.degrees == 4));
+    object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
+    assert!(({ (*cast.borrow()).degrees } == 4));
     let converted: Value<(Value<p2_explicit_constructor_Celsius>, Value<i32>)> =
         Rc::new(RefCell::new(
             match (Rc::new(RefCell::new((
@@ -245,7 +235,6 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -264,7 +253,6 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

@@ -17,7 +17,6 @@ pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -33,30 +32,15 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) != ((*other).value));
     }
 }
-impl Cpp17EqualityComparableUnsafe for p1_3_not_equal_Meters {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_3_not_equal_Meters,
-        |__lhs, __rhs| {
-            (unsafe { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p1_3_not_equal_Meters {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_3_not_equal_Meters,
-        |__lhs, __rhs| {
-            (unsafe { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_3_not_equal_Meters,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
@@ -75,7 +59,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -87,54 +70,26 @@ impl p1_2_reversed_operands_Meters {
         return (((*this).value) == (*other));
     }
 }
-impl Cpp17EqualityComparableUnsafe<i32> for p1_2_reversed_operands_Meters {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe<i32>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl Cpp17EqualityComparableUnsafe<p1_2_reversed_operands_Meters> for i32 {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe<p1_2_reversed_operands_Meters>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_2_reversed_operands_Meters,
-        |__lhs, __rhs| {
-            (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe<i32> for p1_2_reversed_operands_Meters {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe<i32>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            !(unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe<p1_2_reversed_operands_Meters> for i32 {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe<p1_2_reversed_operands_Meters>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_2_reversed_operands_Meters,
-        |__lhs, __rhs| {
-            !(unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_2_reversed_operands_Meters,
+    i32,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+);
+comparisons_unsafe!(
+    i32,
+    p1_2_reversed_operands_Meters,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs) })
+    },
+);
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     assert!(
@@ -171,7 +126,6 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -183,54 +137,26 @@ impl p1_different_types_Meters {
         return (((*this).value) == (*other));
     }
 }
-impl Cpp17EqualityComparableUnsafe<i32> for p1_different_types_Meters {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe<i32>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl Cpp17EqualityComparableUnsafe<p1_different_types_Meters> for i32 {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe<p1_different_types_Meters>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_different_types_Meters,
-        |__lhs, __rhs| {
-            (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe<i32> for p1_different_types_Meters {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe<i32>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe<p1_different_types_Meters> for i32 {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe<p1_different_types_Meters>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_different_types_Meters,
-        |__lhs, __rhs| {
-            !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_different_types_Meters,
+    i32,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+);
+comparisons_unsafe!(
+    i32,
+    p1_different_types_Meters,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) })
+    },
+);
 pub unsafe fn test_3() {
     let mut lengths: Vec<p1_different_types_Meters> = Vec::from([
         p1_different_types_Meters { value: 1 },
@@ -241,30 +167,28 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_1 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); }
+        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
         __it
     };
     assert!(NotEqualComparableUnsafe::is_not_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &found
-        ),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &lengths.end()
-        ),
+        (&mut found).bind(),
+        (&mut lengths.end()).bind()
     ));
     assert!((((*found.iter_deref()).value) == (2)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(&{
-            let mut __tmp_2 = { lengths.begin() };
-            let mut __tmp_3 = { lengths.end() };
-            let mut __it = (__tmp_2).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_3 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ) { __it.iter_inc(); }
+    assert!(match (
+        (&mut {
+            let mut __tmp_3 = { lengths.begin() };
+            let mut __tmp_4 = { lengths.end() };
+            let mut __it = (__tmp_3).clone();
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
             __it
-        }),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &lengths.end()
-        ),
-    ));
+        } as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
+        (&mut lengths.end() as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
+    ) {
+        (__tmp_2, __tmp_5) => {
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_2).bind(), (__tmp_5).bind())
+        }
+    });
 }
 #[repr(C)]
 #[derive(
@@ -275,7 +199,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -287,18 +210,12 @@ impl p1_not_equal_only_Code {
         return (((*this).value) != ((*other).value));
     }
 }
-impl NotEqualComparableUnsafe for p1_not_equal_only_Code {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_not_equal_only_Code,
-        |__lhs, __rhs| {
-            (unsafe { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    p1_not_equal_only_Code,
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs) })
+    },
+);
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };

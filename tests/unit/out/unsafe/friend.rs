@@ -27,28 +27,21 @@ pub unsafe fn scaled_3(v: *const V, mut k: f64) -> f64 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct V {
     pub x: i32,
 }
-impl Cpp17EqualityComparableUnsafe for V {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        V,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const V = __lhs;
-                operator_eq_1(_a, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    V,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const V = __lhs;
+            operator_eq_1(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn get_4(w: *const W_int_) -> i32 {
     return (*w).x;
 }
@@ -61,7 +54,6 @@ pub unsafe fn get_4(w: *const W_int_) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -80,7 +72,6 @@ pub unsafe fn get_5(w: *const W_long_) -> i64 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -96,7 +87,6 @@ pub struct W_long_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

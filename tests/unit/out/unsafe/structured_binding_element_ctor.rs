@@ -9,9 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<Elem >>)]
@@ -36,9 +34,7 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
@@ -83,11 +79,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    let mut __decomp_3: Two = {
-        let mut __v: Two = ZeroInitializationUnsafe::zero_init();
-        <Two as CopyConstructibleUnsafe>::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(&t));
-        __v
-    };
+    object_unsafe!(__decomp_3, Two, |__decomp_3| {
+        <Two as CopyConstructibleUnsafe>::copy_constructor(__decomp_3, LvalueRefUnsafe::bind(&t))
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (base_moves)));
     assert!(((__decomp_3.a.v) == (101)));
@@ -97,46 +91,42 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_4).a.v) == (1)));
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
-    let mut __decomp_5: Two = {
-        let mut __v: Two = ZeroInitializationUnsafe::zero_init();
+    object_unsafe!(__decomp_5, Two, |__decomp_5| {
         <Two as MoveConstructibleUnsafe>::move_constructor(
-            &raw mut __v,
+            __decomp_5,
             RvalueRefUnsafe::bind(&mut t),
-        );
-        __v
-    };
+        )
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
     assert!(((__decomp_5.a.v) == (1050)));
     assert!(((__decomp_5.b.v) == (1002)));
     assert!(((t.a.v) == (-1_i32)));
     let mut before_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut before_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    let mut __decomp_6: Two = {
-        let mut __v: Two = ZeroInitializationUnsafe::zero_init();
-        (unsafe { make_two_2(&raw mut __v) });
-        __v
-    };
+    object_unsafe!(__decomp_6, Two, |__decomp_6| (unsafe {
+        make_two_2(__decomp_6)
+    }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
     let mut p: (Elem, Elem) = (
         {
-            let mut __tmp_0: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __tmp_0, 7);
+            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
             {
-                let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-                Elem::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut __tmp_0));
-                __v
-            }
+                let mut __tmp_0: Elem = ZeroInitializationUnsafe::zero_init();
+                Elem::constructor_1(&raw mut __tmp_0, 7);
+                Elem::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut __tmp_0))
+            };
+            __v
         },
         {
-            let mut __tmp_1: Elem = ZeroInitializationUnsafe::zero_init();
-            Elem::constructor_1(&raw mut __tmp_1, 8);
+            let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
             {
-                let mut __v: Elem = ZeroInitializationUnsafe::zero_init();
-                Elem::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut __tmp_1));
-                __v
-            }
+                let mut __tmp_1: Elem = ZeroInitializationUnsafe::zero_init();
+                Elem::constructor_1(&raw mut __tmp_1, 8);
+                Elem::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut __tmp_1))
+            };
+            __v
         },
     );
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));

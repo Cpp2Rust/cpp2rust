@@ -29,11 +29,6 @@ pub union anon_0 {
     pub unsigned_n: u64,
     pub f: f64,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -43,7 +38,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Slot {
     pub tag: Tag_enum,

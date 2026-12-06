@@ -34,10 +34,7 @@ pub struct UserDefined {
 }
 impl UserDefined {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
-            0_i32
-        })));
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for UserDefined {
@@ -45,7 +42,7 @@ impl Default for UserDefined {
         {
             UserDefined {
                 a: Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| 0_i32)),
-                v: Default::default(),
+                v: Vec::new(),
             }
         }
     }
@@ -67,15 +64,6 @@ pub struct FieldIsLibcType {
     #[offset(0)]
     #[byte_size(16)]
     pub addr: libcc2rs::Sockaddr,
-}
-impl Default for FieldIsLibcType {
-    fn default() -> Self {
-        {
-            FieldIsLibcType {
-                addr: Default::default(),
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -102,7 +90,7 @@ fn main_0() -> i32 {
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     (*st.borrow_mut()).st_size = (1024 as ::libc::off_t);
     assert!(({ (*st.borrow()).st_size } == (1024 as ::libc::off_t)));
-    object!(ud, UserDefined::constructor_1());
+    let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::default()));
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
     assert!(({ ((*ud.borrow()).v.len() == 0_usize) }));

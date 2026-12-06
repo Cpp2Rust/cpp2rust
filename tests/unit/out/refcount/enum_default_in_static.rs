@@ -20,7 +20,6 @@ pub const Mode_MODE_TWO: Mode = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct Config {

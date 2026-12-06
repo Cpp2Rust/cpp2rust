@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -42,29 +41,14 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 }
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(0);
+        this.write(<Self as Default>::default());
     }
 }
-impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    p16_rebind_member_Alloc_std_pair_const_int__int__,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+);
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }
@@ -109,7 +93,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

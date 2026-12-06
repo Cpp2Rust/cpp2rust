@@ -93,17 +93,6 @@ impl Point {
         };
     }
 }
-impl Default for Point {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Point::constructor_3(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

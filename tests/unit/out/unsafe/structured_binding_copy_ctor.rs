@@ -16,7 +16,6 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -51,11 +50,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(s, Counted::constructor_1(1, 2));
-    let mut __decomp_2: Counted = {
-        let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-        Counted::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(&s));
-        __v
-    };
+    object_unsafe!(
+        __decomp_2,
+        Counted::constructor_2(LvalueRefUnsafe::bind(&s))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_2.x) == (2)));
     assert!(((__decomp_2.y) == (4)));
@@ -66,11 +64,9 @@ unsafe fn main_0() -> i32 {
     let __decomp_4: *const Counted = &s;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!((((*__decomp_4).x) == (1)));
-    let mut __decomp_5: Counted = {
-        let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-        (unsafe { make_counted_1(&raw mut __v) });
-        __v
-    };
+    object_unsafe!(__decomp_5, Counted, |__decomp_5| (unsafe {
+        make_counted_1(__decomp_5)
+    }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_5.x) == (5)));
     assert!(((__decomp_5.y) == (6)));

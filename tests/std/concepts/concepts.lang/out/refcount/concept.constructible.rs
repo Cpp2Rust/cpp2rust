@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ impl p1_constructible_from_Meters {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -98,14 +96,7 @@ pub fn test_0() {
     );
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    MoveAssignable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, MoveAssignable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -45,76 +44,20 @@ impl S {
         return (((*this).v) < (o));
     }
 }
-impl Cpp17EqualityComparableUnsafe for S {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl NotEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl LessThanComparableUnsafe for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl GreaterThanComparableUnsafe for S {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl LessEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl GreaterEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        S,
-        |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), __rhs,) }) }
-    );
-}
-impl LessThanComparableUnsafe<i32> for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe<i32>,
-        less,
-        is_less,
-        Result = bool,
-        i32,
-        |__lhs, __rhs| { (unsafe { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) }) }
-    );
-}
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_not_equal = |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), __rhs,) }) },
+    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs,) }) },
+    is_greater = |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), __rhs,) }) },
+    is_less_equal = |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), __rhs,) }) },
+    is_greater_equal = |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), __rhs,) }) },
+);
+comparisons_unsafe!(
+    S,
+    i32,
+    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) }) },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

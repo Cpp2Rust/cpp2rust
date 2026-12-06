@@ -9,9 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<Movable >>)]
@@ -50,7 +48,6 @@ impl Movable {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -69,8 +66,17 @@ impl Holder {
         return;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).xs).write(Vec::new());
-        (&raw mut (*this).ys).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        unsafe {
+            Holder {
+                xs: Vec::new(),
+                ys: Vec::new(),
+            }
+        }
     }
 }
 pub fn main() {
@@ -81,11 +87,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(m, Movable::constructor_1(3, 4));
-    let mut __decomp_2: Movable = {
-        let mut __v: Movable = ZeroInitializationUnsafe::zero_init();
-        Movable::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut m));
-        __v
-    };
+    object_unsafe!(
+        __decomp_2,
+        Movable::constructor_3(RvalueRefUnsafe::bind(&mut m))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));
@@ -96,11 +101,9 @@ unsafe fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     };
-    let mut __decomp_3: Holder = {
-        let mut __v: Holder = ZeroInitializationUnsafe::zero_init();
-        (unsafe { Holder::extract(&raw mut h, &raw mut __v) });
-        __v
-    };
+    object_unsafe!(__decomp_3, Holder, |__decomp_3| (unsafe {
+        Holder::extract(&raw mut h, __decomp_3)
+    }));
     assert!(((__decomp_3.xs.len()) == (3_usize)));
     assert!(((__decomp_3.ys.len()) == (2_usize)));
     assert!(((__decomp_3.xs[(2_usize)]) == (3)));

@@ -20,7 +20,6 @@ pub fn operator_eq_0(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -31,26 +30,11 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-impl Cpp17EqualityComparable for Defaulted {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Defaulted,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Defaulted {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Defaulted,
-        |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Defaulted,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
@@ -76,7 +60,6 @@ pub fn operator_eq_2(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -85,78 +68,24 @@ pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
 }
-impl Cpp17EqualityComparable for DefaultedOrd {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for DefaultedOrd {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for DefaultedOrd {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| { libcc2rs::is_lt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) }
-    );
-}
-impl GreaterThanComparable for DefaultedOrd {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| { libcc2rs::is_gt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) }
-    );
-}
-impl LessEqualComparable for DefaultedOrd {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for DefaultedOrd {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for DefaultedOrd {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    DefaultedOrd,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less =
+        |__lhs, __rhs| { libcc2rs::is_lt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) },
+    is_greater =
+        |__lhs, __rhs| { libcc2rs::is_gt(({ operator_cmp_1((__lhs).clone(), (__rhs).clone(),) })) },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn operator_eq_3(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -178,7 +107,6 @@ pub fn operator_add_5(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -187,36 +115,12 @@ pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
-impl Cpp17EqualityComparable for Inline {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Inline,
-        |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Inline {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Inline,
-        |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Inline {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Inline,
-        |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Inline,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -227,7 +131,6 @@ impl LessThanComparable for Inline {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -236,26 +139,11 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-impl Cpp17EqualityComparable for OutOfLine {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        OutOfLine,
-        |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for OutOfLine {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        OutOfLine,
-        |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    OutOfLine,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -281,7 +169,6 @@ pub fn operator_eq_10(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -290,36 +177,12 @@ pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
 }
-impl Cpp17EqualityComparable for Tmpl_int_ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| { ({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Tmpl_int_ {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| { !({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Tmpl_int_ {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| { ({ operator_lt_9((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Tmpl_int_,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_9((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_eq_11(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
     return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
 }
@@ -336,7 +199,6 @@ pub fn operator_lt_12(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -345,36 +207,12 @@ pub struct Tmpl_long_ {
     #[offset(0)]
     pub v: i64,
 }
-impl Cpp17EqualityComparable for Tmpl_long_ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| { ({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Tmpl_long_ {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| { !({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Tmpl_long_ {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| { ({ operator_lt_12((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Tmpl_long_,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_12((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
     return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
@@ -388,7 +226,6 @@ pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -397,26 +234,11 @@ pub struct TmplDefaulted_int_ {
     #[offset(0)]
     pub v: i32,
 }
-impl Cpp17EqualityComparable for TmplDefaulted_int_ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        TmplDefaulted_int_,
-        |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for TmplDefaulted_int_ {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        TmplDefaulted_int_,
-        |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    TmplDefaulted_int_,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

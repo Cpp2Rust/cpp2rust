@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -31,7 +30,12 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        { Holder { v: Vec::new() } }
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
@@ -54,7 +58,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<Vec<i32>> = (v.as_pointer());
     let mut a: i32 = (index!(p, 0_usize).read());
     index!(p, 1_usize).write(30);
-    object!(h, Holder::constructor_1());
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(40));
         MoveConstructible::push_moved(

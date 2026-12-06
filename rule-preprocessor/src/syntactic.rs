@@ -43,6 +43,21 @@ fn pointer_flags(ty: &ast::Type) -> (bool, bool) {
     flags
 }
 
+fn is_reference_marker(ty: &ast::Type) -> bool {
+    let ast::Type::PathType(path) = ty else {
+        return false;
+    };
+    path.path()
+        .and_then(|p| p.segment())
+        .and_then(|s| s.name_ref())
+        .is_some_and(|name| {
+            matches!(
+                name.text().as_str(),
+                "LvalueRef" | "LvalueRefUnsafe" | "RvalueRef" | "RvalueRefUnsafe"
+            )
+        })
+}
+
 /// The text of a type without its lifetimes, which only matter to rustc when
 /// it checks the rule.
 fn type_text(ty: &ast::Type) -> String {
@@ -466,6 +481,7 @@ struct ParamInfo {
     is_refcount_pointer: bool,
     is_unsafe_pointer: bool,
     is_mut_ref: bool,
+    is_reference_marker: bool,
     is_va_args: bool,
     is_init: bool,
     cpp_type: Option<String>,
@@ -515,6 +531,7 @@ impl<'a> FnIrBuilder<'a> {
                 is_refcount_pointer,
                 is_unsafe_pointer,
                 is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
+                is_reference_marker: is_reference_marker(&ty),
                 is_va_args,
                 is_init,
                 cpp_type,
@@ -547,6 +564,7 @@ impl<'a> FnIrBuilder<'a> {
                 cpp_type: None,
                 elems: None,
                 generic: None,
+                is_reference_marker: false,
             })
         }
     }
@@ -895,6 +913,7 @@ impl<'a> FnIrBuilder<'a> {
                         generic: generic_names
                             .contains(&p.ty)
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
+                        is_reference_marker: p.is_reference_marker,
                     },
                 )
             })
@@ -1007,6 +1026,7 @@ impl<'a> TypeIrBuilder<'a> {
                 cpp_type: None,
                 elems: elems(&ty),
                 generic: None,
+                is_reference_marker: false,
             },
         }
     }

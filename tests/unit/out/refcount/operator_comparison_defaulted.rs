@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -33,26 +32,11 @@ impl Eq {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-impl Cpp17EqualityComparable for Eq {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Eq,
-        |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Eq {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Eq,
-        |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Eq,
+    is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -63,7 +47,6 @@ impl NotEqualComparable for Eq {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -101,82 +84,26 @@ impl Cmp {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-impl Cpp17EqualityComparable for Cmp {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Cmp {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Cmp {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for Cmp {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Cmp {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Cmp {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for Cmp {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Cmp,
+    is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -187,7 +114,6 @@ impl ThreeWayComparable for Cmp {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -213,82 +139,26 @@ impl Both {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl Cpp17EqualityComparable for Both {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Both,
-        |__lhs, __rhs| { ({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Both {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Both,
-        |__lhs, __rhs| { !({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Both {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for Both {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Both {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Both {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for Both {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Both,
+    is_equal = |__lhs, __rhs| { ({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -299,7 +169,6 @@ impl ThreeWayComparable for Both {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -322,54 +191,21 @@ impl OrdOnly {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl LessThanComparable for OrdOnly {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for OrdOnly {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for OrdOnly {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for OrdOnly {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
+comparisons!(
+    OrdOnly,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -380,7 +216,6 @@ impl GreaterEqualComparable for OrdOnly {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -406,82 +241,26 @@ impl Inner {
         return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
     }
 }
-impl Cpp17EqualityComparable for Inner {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Inner,
-        |__lhs, __rhs| { ({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Inner {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Inner,
-        |__lhs, __rhs| { !({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Inner {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for Inner {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Inner {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Inner {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for Inner {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Inner,
+    is_equal = |__lhs, __rhs| { ({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -492,7 +271,6 @@ impl ThreeWayComparable for Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -530,82 +308,26 @@ impl Outer {
             && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
     }
 }
-impl Cpp17EqualityComparable for Outer {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Outer,
-        |__lhs, __rhs| { ({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Outer {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Outer,
-        |__lhs, __rhs| { !({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Outer {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for Outer {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Outer {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Outer {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for Outer {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Outer,
+    is_equal = |__lhs, __rhs| { ({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -616,7 +338,6 @@ impl ThreeWayComparable for Outer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -651,78 +372,24 @@ impl Secondary {
         return libcc2rs::is_gteq(({ Secondary::operator_cmp((this).clone(), (_a0).clone()) }));
     }
 }
-impl Cpp17EqualityComparable for Secondary {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Secondary,
-        |__lhs, __rhs| { ({ Secondary::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Secondary {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Secondary,
-        |__lhs, __rhs| { ({ Secondary::operator_ne((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Secondary {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Secondary,
-        |__lhs, __rhs| { ({ Secondary::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl GreaterThanComparable for Secondary {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Secondary,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Secondary {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Secondary,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Secondary {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Secondary,
-        |__lhs, __rhs| { ({ Secondary::operator_ge((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl ThreeWayComparable for Secondary {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Secondary,
+    is_equal = |__lhs, __rhs| { ({ Secondary::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ Secondary::operator_ne((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ Secondary::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal =
+        |__lhs, __rhs| { ({ Secondary::operator_ge((__lhs).clone(), (__rhs).clone(),) }) },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Clone,
     Record,
@@ -732,7 +399,6 @@ impl ThreeWayComparable for Secondary {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -761,82 +427,27 @@ impl PtrMember {
         return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
     }
 }
-impl Cpp17EqualityComparable for PtrMember {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        PtrMember,
-        |__lhs, __rhs| { ({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for PtrMember {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        PtrMember,
-        |__lhs, __rhs| { !({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for PtrMember {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for PtrMember {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for PtrMember {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for PtrMember {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for PtrMember {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    PtrMember,
+    is_equal = |__lhs, __rhs| { ({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { !({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

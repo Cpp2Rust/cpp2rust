@@ -59,10 +59,29 @@ pub fn expand_unsafe(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let value = match &input.data {
+        Data::Struct(data) => {
+            let value = quote!(::libcc2rs::ZeroInitializationUnsafe::zero_init());
+            let values = std::iter::repeat_n(value, data.fields.len());
+            let fields = match &data.fields {
+                Fields::Named(fields) => {
+                    let idents = fields.named.iter().map(|field| &field.ident);
+                    quote!({ #(#idents: #values,)* })
+                }
+                Fields::Unnamed(fields) => {
+                    let indices = (0..fields.unnamed.len()).map(Index::from);
+                    quote!({ #(#indices: #values,)* })
+                }
+                Fields::Unit => quote!({}),
+            };
+            quote!(Self #fields)
+        }
+        _ => quote!(::std::mem::MaybeUninit::zeroed().assume_init()),
+    };
     quote! {
         impl #impl_generics ::libcc2rs::ZeroInitializationUnsafe for #name #ty_generics #where_clause {
             unsafe fn zero_init() -> Self {
-                unsafe { ::std::mem::MaybeUninit::zeroed().assume_init() }
+                unsafe { #value }
             }
         }
     }

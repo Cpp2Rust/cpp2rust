@@ -15,9 +15,7 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Key >>)]
@@ -45,16 +43,10 @@ impl Key {
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
-impl LessThanComparable for Key {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Key,
-        |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Key,
+    is_less = |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     Key::constructor_1(__return.clone(), k);

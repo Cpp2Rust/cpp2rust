@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ impl Degrees {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -56,90 +54,27 @@ impl Reading {
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
-impl Cpp17EqualityComparable for Reading {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } == {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl NotEqualComparable for Reading {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } != {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessThanComparable for Reading {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterThanComparable for Reading {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } > {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessEqualComparable for Reading {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } <= {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterEqualComparable for Reading {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } >= {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-}
+comparisons!(
+    Reading,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } == { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } != { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } < { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } > { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } <= { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ Reading::to_i64((__lhs).clone()) }) } >= { ({ Reading::to_i64((__rhs).clone()) }) })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -151,8 +86,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -171,8 +106,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -191,8 +126,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -212,8 +147,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
         while <Ptr<u32> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -239,8 +174,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
         while <Ptr<u8> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -284,12 +219,8 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
         while <BidirectionalIterator<(Value<i32>, Value<i32>)> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                __it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                __last.as_pointer(),
-            ),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -333,12 +264,8 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
         while <BidirectionalIterator<(Value<i32>, Value<i32>)> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                __it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                __last.as_pointer(),
-            ),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -373,8 +300,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
         while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -397,8 +324,8 @@ fn main_0() -> i32 {
         let __last: Value<Ptr<Reading>> =
             Rc::new(RefCell::new(readings.decay().offset((2) as isize)));
         while <Ptr<Reading> as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<Ptr<Reading>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<Reading>>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());

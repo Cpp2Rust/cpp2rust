@@ -9,6 +9,7 @@
 #include <clang/AST/ExprConcepts.h>
 #include <clang/AST/Mangle.h>
 #include <clang/AST/ParentMapContext.h>
+#include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/Version.h>
 #include <clang/Lex/Lexer.h>
@@ -844,10 +845,10 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
 }
 
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
+  auto *parent = ctor->getParent();
   return ctor->isDefaultConstructor() && !ctor->isUserProvided() &&
-         !ctor->isDeleted() &&
-         IsConvertibleImplicitMemberParent(ctor->getParent()) &&
-         !ctor->isTrivial();
+         !ctor->isDeleted() && IsUserDefinedDecl(parent) &&
+         !parent->isAbstract() && !ctor->isTrivial();
 }
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
@@ -1167,23 +1168,6 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
           IsRValueConvertingConstructor(ctor));
 }
 
-static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
-  while (true) {
-    init = init->IgnoreParens();
-    if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(init)) {
-      init = cleanups->getSubExpr();
-    } else if (auto *default_init =
-                   clang::dyn_cast<clang::CXXDefaultInitExpr>(init)) {
-      init = default_init->getExpr();
-    } else if (auto *cast = clang::dyn_cast<clang::CXXFunctionalCastExpr>(init);
-               cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
-      init = cast->getSubExpr();
-    } else {
-      return init;
-    }
-  }
-}
-
 bool UsesReturnSlot(clang::QualType type) {
   auto *record = type->getAsCXXRecordDecl();
   return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
@@ -1199,46 +1183,91 @@ bool IsReturnSlotCall(const clang::Expr *expr) {
   return !callee || IsUserDefinedDecl(callee);
 }
 
-const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
-  auto *call = IgnorePlacementWrappers(init);
-  if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(call)) {
-    call = bind->getSubExpr();
+static bool IsStorageConstruct(const clang::Expr *expr) {
+  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(expr);
+  if (!construct || construct->isElidable() ||
+      construct->getType()->isArrayType()) {
+    return false;
   }
-  if (IsReturnSlotCall(call)) {
-    return call;
+  auto *ctor = construct->getConstructor();
+  auto *parent = ctor->getParent();
+  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
+    return false;
   }
-  return GetInPlaceConstruct(init);
+  if (ctor->isCopyOrMoveConstructor()) {
+    return IsConvertibleCopyOrMoveConstructor(ctor);
+  }
+  return (ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)) &&
+         !ConstructsDefaultValue(ctor);
+}
+
+namespace {
+class StorageTarget : public clang::ConstStmtVisitor<StorageTarget, bool> {
+public:
+  bool VisitStmt(const clang::Stmt *) { return false; }
+
+  bool VisitParenExpr(const clang::ParenExpr *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitExprWithCleanups(const clang::ExprWithCleanups *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitCXXBindTemporaryExpr(const clang::CXXBindTemporaryExpr *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitCXXDefaultInitExpr(const clang::CXXDefaultInitExpr *expr) {
+    return Visit(expr->getExpr());
+  }
+
+  bool VisitImplicitCastExpr(const clang::ImplicitCastExpr *expr) {
+    if (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue()) {
+      return Visit(expr->getSubExpr());
+    }
+    return VisitCastExpr(expr);
+  }
+
+  bool VisitCastExpr(const clang::CastExpr *expr) {
+    return (expr->getCastKind() == clang::CK_ConstructorConversion ||
+            expr->getCastKind() == clang::CK_UserDefinedConversion) &&
+           Visit(expr->getSubExpr());
+  }
+
+  bool VisitBinComma(const clang::BinaryOperator *expr) {
+    return Visit(expr->getRHS());
+  }
+
+  bool VisitConditionalOperator(const clang::ConditionalOperator *expr) {
+    return expr->isPRValue() && expr->getType()->isRecordType() &&
+           (Visit(expr->getTrueExpr()) || Visit(expr->getFalseExpr()));
+  }
+
+  bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
+    return IsStorageConstruct(expr);
+  }
+
+  bool VisitCallExpr(const clang::CallExpr *expr) {
+    return IsReturnSlotCall(expr);
+  }
+};
+} // namespace
+
+bool BuildsInStorage(const clang::Expr *expr) {
+  return StorageTarget().Visit(expr);
 }
 
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
                                  const clang::Expr *temporary,
                                  clang::QualType type) {
-  auto *init = GetPlacementInitializer(temporary->IgnoreImplicit());
-  if (!init || !ctx.hasSameUnqualifiedType(init->getType(), type)) {
+  auto *init = temporary->IgnoreImplicit();
+  if (!BuildsInStorage(init) ||
+      !ctx.hasSameUnqualifiedType(init->getType(), type)) {
     return nullptr;
   }
   return init;
-}
-
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
-  init = IgnorePlacementWrappers(init);
-  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
-  if (!construct || construct->isElidable() ||
-      construct->getType()->isArrayType()) {
-    return nullptr;
-  }
-  auto *ctor = construct->getConstructor();
-  auto *parent = ctor->getParent();
-  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
-    return nullptr;
-  }
-  if (ctor->isCopyOrMoveConstructor()) {
-    return IsConvertibleCopyOrMoveConstructor(ctor) ? construct : nullptr;
-  }
-  return ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)
-             ? construct
-             : nullptr;
 }
 
 bool IsConvertibleCXXRecordDecl(const clang::CXXRecordDecl *decl) {
@@ -2344,7 +2373,7 @@ static clang::Expr *BuildComparison(clang::Sema &sema,
 }
 
 bool Comparisons::Has(const ComparisonTrait &trait) const {
-  return exprs.at(trait.op) && (!trait.test_method || tests.at(trait.op));
+  return exprs.at(trait.op) && (!trait.has_test || tests.at(trait.op));
 }
 
 static Comparisons
@@ -2370,7 +2399,7 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
     auto *result = BuildComparison(sema, trait->op, refer(comparisons.lhs),
                                    refer(comparisons.rhs), false);
     comparisons.exprs.emplace(trait->op, result);
-    if (result && trait->test_method) {
+    if (result && trait->has_test) {
       comparisons.tests.emplace(
           trait->op, BuildComparison(sema, trait->op, refer(comparisons.lhs),
                                      refer(comparisons.rhs), true));
@@ -2599,6 +2628,31 @@ clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,
       clang::SourceRange());
 }
 
+clang::CXXConstructExpr *
+MakeDefaultConstructExpr(clang::ASTContext &ctx,
+                         const clang::CXXRecordDecl *decl,
+                         clang::CXXConstructorDecl *ctor) {
+  std::vector<clang::Expr *> args;
+  for (auto *param : ctor->parameters()) {
+    args.push_back(clang::CXXDefaultArgExpr::Create(ctx, param->getLocation(),
+                                                    param, nullptr, ctor));
+  }
+  return MakeConstructExpr(ctx, ctx.getCanonicalTagType(decl), ctor, args);
+}
+
+clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
+                                                     clang::CXXNewExpr *expr) {
+  auto *record = expr->getAllocatedType()->getAsCXXRecordDecl();
+  auto *construct =
+      clang::dyn_cast_or_null<clang::CXXConstructExpr>(expr->getInitializer());
+  if (!record || !construct || construct->getConstructor()->isTrivial()) {
+    return nullptr;
+  }
+  auto *element =
+      MakeDefaultConstructExpr(ctx, record, construct->getConstructor());
+  return BuildsInStorage(element) ? element : nullptr;
+}
+
 std::optional<clang::ArrayRef<clang::TemplateArgument>>
 GetTemplateArgs(clang::QualType qual_type, clang::Expr *expr) {
   if (auto ty = clang::dyn_cast<clang::TemplateSpecializationType>(qual_type)) {
@@ -2730,6 +2784,90 @@ static bool IsPointerVar(const clang::ValueDecl *var) {
 
 bool RefersToPointer(const clang::Stmt *stmt) {
   return std::ranges::any_of(GetAllVars(stmt), IsPointerVar);
+}
+
+bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return !cxx || cxx->hasTrivialDefaultConstructor();
+}
+
+clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
+                                 const clang::FieldDecl *field) {
+  for (const auto *init : ctor->inits()) {
+    if (init->isMemberInitializer() && init->getMember() == field) {
+      return init->getInit();
+    }
+  }
+  return field->getInClassInitializer();
+}
+
+static bool IsValueDefaultFieldInit(const clang::FieldDecl *field,
+                                    const clang::Expr *init) {
+  if (auto *default_init = clang::dyn_cast_or_null<clang::CXXDefaultInitExpr>(
+          init ? init->IgnoreImplicit() : nullptr)) {
+    init = default_init->getExpr();
+  }
+  if (init && ReferencesThis(init)) {
+    return false;
+  }
+  auto *record =
+      field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
+  if (!record || !IsUserDefinedDecl(record)) {
+    return true;
+  }
+  if (!HasValueDefaultConstructor(record)) {
+    return false;
+  }
+  if (!init) {
+    return true;
+  }
+  init = init->IgnoreImplicit();
+  if (auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init)) {
+    return construct->getConstructor()->isDefaultConstructor() &&
+           construct->getNumArgs() == 0;
+  }
+  if (auto *list = clang::dyn_cast<clang::InitListExpr>(init)) {
+    return list->getNumInits() == 0;
+  }
+  return clang::isa<clang::ImplicitValueInitExpr>(init);
+}
+
+bool ConstructsDefaultValue(const clang::CXXConstructorDecl *ctor) {
+  auto *parent = ctor->getParent();
+  if (!ctor->isDefaultConstructor() || !IsUserDefinedDecl(parent)) {
+    return false;
+  }
+  auto *default_ctor = GetConvertedDefaultConstructor(parent);
+  return default_ctor &&
+         default_ctor->getCanonicalDecl() == ctor->getCanonicalDecl() &&
+         HasValueDefaultConstructor(parent);
+}
+
+bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
+  if (IsTriviallyDefaultConstructible(decl)) {
+    return true;
+  }
+  auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
+  auto *ctor = GetConvertedDefaultConstructor(cxx);
+  if (!ctor || ctor->getNumParams() != 0 || cxx->isPolymorphic() ||
+      cxx->getNumBases() != 0) {
+    return false;
+  }
+  auto *definition =
+      clang::dyn_cast_or_null<clang::CXXConstructorDecl>(ctor->getDefinition());
+  if (!definition) {
+    return false;
+  }
+  if (auto *body = definition->getBody()) {
+    auto *compound = clang::dyn_cast<clang::CompoundStmt>(body);
+    if (!compound || !compound->body_empty()) {
+      return false;
+    }
+  }
+  return llvm::all_of(cxx->fields(), [&](const clang::FieldDecl *field) {
+    return IsValueDefaultFieldInit(field,
+                                   GetFieldInitializer(definition, field));
+  });
 }
 
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,

@@ -27,45 +27,42 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
         while <UnsafeRandomAccessIterator<i32> as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__it),
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
+            (&__it).bind(),
+            (&__tmp_3).bind(),
         ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
-            LvalueRefUnsafe::<Const<i32>>::bind(&7),
+            __it.iter_deref().bind(),
+            (&7).bind(),
         ) {
             __it.iter_inc();
         }
         __it
     };
-    assert!(NotEqualComparableUnsafe::is_not_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&v.end()),
-    ));
-    assert!(((*it.iter_deref()) == (7)));
-    {
-        let mut __tmp_4 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_4);
-        for __i in (1..__n).rev() {
-            let __j = libc::rand() as isize % (__i + 1);
-            SwappableUnsafe::swap(&mut *__tmp_4.iter_at(__i), __tmp_4.iter_at(__j));
+    assert!(
+        match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),) {
+            (__tmp_4,) => {
+                NotEqualComparableUnsafe::is_not_equal((&mut it).bind(), (__tmp_4).bind())
+            }
         }
-    };
+    );
+    assert!(((*it.iter_deref()) == (7)));
     {
         let mut __tmp_5 = { v.begin() };
         let __n = v.end().iter_distance(&__tmp_5);
+        for __i in (1..__n).rev() {
+            let __j = libc::rand() as isize % (__i + 1);
+            SwappableUnsafe::swap(&mut *__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
+        }
+    };
+    {
+        let mut __tmp_6 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_6);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_5.iter_at(__x) as *const i32;
-            let __b = __tmp_5.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            ) {
+            let __a = __tmp_6.iter_at(__x) as *const i32;
+            let __b = __tmp_6.iter_at(__y) as *const i32;
+            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
-            ) {
+            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -73,10 +70,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_6.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_5.iter_at(__i), __v);
+            std::ptr::write(__tmp_6.iter_at(__i), __v);
         }
     };
     assert!(((v[(0_usize)]) == (4)) && ((v[(1_usize)]) == (7)));

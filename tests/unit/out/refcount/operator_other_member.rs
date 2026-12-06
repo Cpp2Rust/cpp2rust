@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ impl Static {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -70,78 +68,27 @@ impl S {
         return (this.with(|__s| __s.v) != 0);
     }
 }
-impl Cpp17EqualityComparable for S {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } == { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl NotEqualComparable for S {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } != { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl LessThanComparable for S {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } < { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl GreaterThanComparable for S {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } > { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl LessEqualComparable for S {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } <= { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
-impl GreaterEqualComparable for S {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            ({ ({ S::to_i32((__lhs).clone()) }) } >= { ({ S::to_i32((__rhs).clone()) }) })
-        }
-    );
-}
+comparisons!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } == { ({ S::to_i32((__rhs).clone()) }) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } != { ({ S::to_i32((__rhs).clone()) }) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } < { ({ S::to_i32((__rhs).clone()) }) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } > { ({ S::to_i32((__rhs).clone()) }) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } <= { ({ S::to_i32((__rhs).clone()) }) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ S::to_i32((__lhs).clone()) }) } >= { ({ S::to_i32((__rhs).clone()) }) })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

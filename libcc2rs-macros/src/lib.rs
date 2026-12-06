@@ -5,6 +5,7 @@ use proc_macro::TokenStream;
 
 mod assign;
 mod byte_repr;
+mod comparisons;
 mod constructor;
 mod conversions;
 mod destructor;
@@ -109,6 +110,35 @@ pub fn assign(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn assign_unsafe(input: TokenStream) -> TokenStream {
     assign::expand(input, true)
+}
+
+//     comparisons!(
+//         S,
+//         is_equal = |a, b| { /* bool(a == b) */ },
+//         not_equal = |__return, a, b| -> T { /* write a != b to __return */ },
+//         is_not_equal = |a, b| { /* bool(a != b) */ },
+//         ...
+//         three_way = |a, b| -> std_strong_ordering { /* a <=> b */ },
+//     );
+//     comparisons!(S, U, ...);
+//
+// Implements the comparison traits of libcc2rs for S against S, or against U,
+// with the methods that it is given: equal is Cpp17EqualityComparable,
+// not_equal NotEqualComparable, less LessThanComparable, greater
+// GreaterThanComparable, less_equal LessEqualComparable, greater_equal
+// GreaterEqualComparable, and three_way ThreeWayComparable. The operands a and b of each body are pointers to the
+// compared objects. A relation whose result is bool is given by its test
+// alone. Each argument is Rust syntax, so that rustfmt formats the call.
+// comparisons_unsafe! is the same in the unsafe model.
+
+#[proc_macro]
+pub fn comparisons(input: TokenStream) -> TokenStream {
+    comparisons::expand(input, false)
+}
+
+#[proc_macro]
+pub fn comparisons_unsafe(input: TokenStream) -> TokenStream {
+    comparisons::expand(input, true)
 }
 
 #[proc_macro]

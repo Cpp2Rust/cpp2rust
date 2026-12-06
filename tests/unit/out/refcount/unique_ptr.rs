@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -28,7 +26,12 @@ impl SafePointer {
             });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for SafePointer {
+    fn default() -> Self {
+        { SafePointer { ptr: None } }
     }
 }
 #[derive(
@@ -41,7 +44,6 @@ impl SafePointer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

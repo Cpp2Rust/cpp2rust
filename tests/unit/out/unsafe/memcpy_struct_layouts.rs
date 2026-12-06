@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct packed {
     pub a: i32,
@@ -32,7 +31,6 @@ pub struct packed {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct reordered {
     pub a: libc::c_char,
@@ -48,7 +46,6 @@ pub struct reordered {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct tail {
     pub a: libc::c_char,
@@ -63,7 +60,6 @@ pub struct tail {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct nested {
     pub t: tail,
@@ -78,7 +74,6 @@ pub struct nested {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct array {
     pub name: [libc::c_char; 3],

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -56,73 +55,48 @@ impl S {
         return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
-impl Cpp17EqualityComparable<i32> for S {
-    comparison!(
-        Cpp17EqualityComparable<i32>,
-        equal,
-        is_equal,
-        EqualResult = i32,
-        i32,
-        |__return, __lhs, __rhs| {
-            __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
-        },
-        |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), (__rhs.read()),) }) != 0) }
-    );
-}
-impl Cpp17EqualityComparable<S> for i32 {
-    comparison!(
-        Cpp17EqualityComparable<S>,
-        equal,
-        is_equal,
-        EqualResult = i32,
-        S,
-        |__return, __lhs, __rhs| {
-            __return.write(({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }));
-        },
-        |__lhs, __rhs| {
-            (({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }) != 0)
-        }
-    );
-}
-impl Cpp17EqualityComparable<i64> for S {
-    comparison!(
-        Cpp17EqualityComparable<i64>,
-        equal,
-        is_equal,
-        EqualResult = i32,
-        i64,
-        |__return, __lhs, __rhs| {
-            __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
-        },
-        |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), (__rhs.read()),) }) != 0) }
-    );
-}
-impl Cpp17EqualityComparable<S> for i64 {
-    comparison!(
-        Cpp17EqualityComparable<S>,
-        equal,
-        is_equal,
-        EqualResult = i32,
-        S,
-        |__return, __lhs, __rhs| {
-            __return.write(({ operator_eq_1((__lhs.read()), (__rhs).clone()) }));
-        },
-        |__lhs, __rhs| { (({ operator_eq_1((__lhs.read()), (__rhs).clone(),) }) != 0) }
-    );
-}
-impl Cpp17EqualityComparable<f64> for S {
-    comparison!(
-        Cpp17EqualityComparable<f64>,
-        equal,
-        is_equal,
-        EqualResult = i32,
-        f64,
-        |__return, __lhs, __rhs| {
-            __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
-        },
-        |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) }
-    );
-}
+comparisons!(
+    S,
+    i32,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
+comparisons!(
+    i32,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }));
+    },
+    is_equal = |__lhs, __rhs| {
+        (({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }) != 0)
+    },
+);
+comparisons!(
+    S,
+    i64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
+comparisons!(
+    i64,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ operator_eq_1((__lhs.read()), (__rhs).clone()) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ operator_eq_1((__lhs.read()), (__rhs).clone(),) }) != 0) },
+);
+comparisons!(
+    S,
+    f64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
 pub fn operator_div_2(a: Ptr<S>, b: Ptr<S>) -> i32 {
     return ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) });
 }

@@ -25,7 +25,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -54,90 +53,27 @@ impl p1_each_relation_is_an_operator_Score {
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
 }
-impl Cpp17EqualityComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl NotEqualComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            !({
-                p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl LessThanComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl GreaterThanComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl LessEqualComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl GreaterEqualComparable for p1_each_relation_is_an_operator_Score {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
+comparisons!(
+    p1_each_relation_is_an_operator_Score,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_3() {
     let low: Value<p1_each_relation_is_an_operator_Score> =
         Rc::new(RefCell::new(p1_each_relation_is_an_operator_Score {
@@ -191,7 +127,6 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -214,116 +149,38 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-impl Cpp17EqualityComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
-impl NotEqualComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
-impl LessThanComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_relations_from_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                ({
-                    p1_relations_from_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                ({
-                    p1_relations_from_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                ({
-                    p1_relations_from_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparable for p1_relations_from_three_way_Level {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
+comparisons!(
+    p1_relations_from_three_way_Level,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_4() {
     let shallow: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
@@ -381,7 +238,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -408,80 +264,47 @@ impl p1_operator_preferred_over_three_way_Level {
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
 }
-impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparable for p1_operator_preferred_over_three_way_Level {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
+comparisons!(
+    p1_operator_preferred_over_three_way_Level,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             ({
-                p1_operator_preferred_over_three_way_Level::operator_gt(
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
                     (__lhs).clone(),
                     (__rhs).clone(),
                 )
-            })
-        }
-    );
-}
-impl LessEqualComparable for p1_operator_preferred_over_three_way_Level {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                ({
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        ({
+            p1_operator_preferred_over_three_way_Level::operator_gt(
+                (__lhs).clone(),
+                (__rhs).clone(),
             )
-        }
-    );
-}
-impl GreaterEqualComparable for p1_operator_preferred_over_three_way_Level {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                ({
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+);
 pub fn test_6() {
     let shallow: Value<p1_operator_preferred_over_three_way_Level> =
         Rc::new(RefCell::new(p1_operator_preferred_over_three_way_Level {
@@ -528,7 +351,6 @@ pub fn test_6() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -545,30 +367,15 @@ impl p1_some_relations_Deadline {
         return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
     }
 }
-impl GreaterThanComparable for p1_some_relations_Deadline {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_some_relations_Deadline,
-        |__lhs, __rhs| {
-            ({ p1_some_relations_Deadline::operator_gt((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
-impl LessEqualComparable for p1_some_relations_Deadline {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_some_relations_Deadline,
-        |__lhs, __rhs| {
-            ({ p1_some_relations_Deadline::operator_le((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
+comparisons!(
+    p1_some_relations_Deadline,
+    is_greater = |__lhs, __rhs| {
+        ({ p1_some_relations_Deadline::operator_gt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ p1_some_relations_Deadline::operator_le((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub fn test_7() {
     let early: Value<p1_some_relations_Deadline> =
@@ -590,7 +397,6 @@ pub fn test_7() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -607,40 +413,26 @@ impl p1_one_direction_with_other_type_Temperature {
         return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
     }
 }
-impl LessThanComparable<i32> for p1_one_direction_with_other_type_Temperature {
-    comparison!(
-        LessThanComparable<i32>,
-        less,
-        is_less,
-        Result = bool,
-        i32,
-        |__lhs, __rhs| {
-            ({
-                p1_one_direction_with_other_type_Temperature::operator_lt(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            })
-        }
-    );
-}
-impl GreaterEqualComparable<i32> for p1_one_direction_with_other_type_Temperature {
-    comparison!(
-        GreaterEqualComparable<i32>,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        i32,
-        |__lhs, __rhs| {
-            ({
-                p1_one_direction_with_other_type_Temperature::operator_ge(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            })
-        }
-    );
-}
+comparisons!(
+    p1_one_direction_with_other_type_Temperature,
+    i32,
+    is_less = |__lhs, __rhs| {
+        ({
+            p1_one_direction_with_other_type_Temperature::operator_lt(
+                (__lhs).clone(),
+                (__rhs).clone(),
+            )
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({
+            p1_one_direction_with_other_type_Temperature::operator_ge(
+                (__lhs).clone(),
+                (__rhs).clone(),
+            )
+        })
+    },
+);
 const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub fn test_8() {
     let cold: Value<p1_one_direction_with_other_type_Temperature> =

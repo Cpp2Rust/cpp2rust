@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -30,30 +29,15 @@ impl table28_equal_operator_Ticket {
         return (((*this).number) == ((*other).number));
     }
 }
-impl Cpp17EqualityComparableUnsafe for table28_equal_operator_Ticket {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table28_equal_operator_Ticket,
-        |__lhs, __rhs| {
-            (unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for table28_equal_operator_Ticket {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table28_equal_operator_Ticket,
-        |__lhs, __rhs| {
-            !(unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    table28_equal_operator_Ticket,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_0() {
     let mut tickets: Vec<table28_equal_operator_Ticket> = Vec::from([
         table28_equal_operator_Ticket { number: 4 },
@@ -62,25 +46,25 @@ pub unsafe fn test_0() {
         table28_equal_operator_Ticket { number: 9 },
         table28_equal_operator_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_1 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 7 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &{
-                let mut __tmp_2 = { tickets.begin() };
-                let mut __tmp_3 = { tickets.end() };
-                let mut __it = (__tmp_2).clone();
-                while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_3 ), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(&(table28_equal_operator_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
-                __it
-            }
-        ),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &tickets.end()
-        ),
-    ));
+    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 7 , } )).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
+    assert!(match (
+        (&mut {
+            let mut __tmp_3 = { tickets.begin() };
+            let mut __tmp_4 = { tickets.end() };
+            let mut __it = (__tmp_3).clone();
+            while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe<table28_equal_operator_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 5 , } )).bind(), ) { __it.iter_inc(); }
+            __it
+        } as *const UnsafeRandomAccessIterator<table28_equal_operator_Ticket>),
+        (&mut tickets.end() as *const UnsafeRandomAccessIterator<table28_equal_operator_Ticket>),
+    ) {
+        (__tmp_2, __tmp_5) => {
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_2).bind(), (__tmp_5).bind())
+        }
+    });
     let mut last: UnsafeRandomAccessIterator<table28_equal_operator_Ticket> = {
-        let mut __tmp_4 = { tickets.begin() };
-        let mut __tmp_5 = { tickets.end() };
-        if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_4 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { (__tmp_5 ).clone() } else { let mut __write = __tmp_4 .clone(); let mut __it = (__tmp_4 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>::bind(&__tmp_5 ), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe>::is_equal( LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__write.iter_deref()), LvalueRefUnsafe::<Const<table28_equal_operator_Ticket >>::bind(__it.iter_deref()), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
+        let mut __tmp_6 = { tickets.begin() };
+        let mut __tmp_7 = { tickets.end() };
+        if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparableUnsafe>::is_equal((&__tmp_6 ).bind(), (&__tmp_7 ).bind()) { (__tmp_7 ).clone() } else { let mut __write = __tmp_6 .clone(); let mut __it = (__tmp_6 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_7 ).bind()) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparableUnsafe>::is_equal( __write.iter_deref().bind(), __it.iter_deref().bind(), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
     };
     assert!(
         (((tickets[(0_usize)].number) == (4)) && ((tickets[(1_usize)].number) == (7)))
@@ -90,24 +74,19 @@ pub unsafe fn test_0() {
         last.iter_inc();
     };
     assert!(NotEqualComparableUnsafe::is_not_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &last
-        ),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &tickets.end()
-        ),
+        (&mut last).bind(),
+        (&mut tickets.end()).bind()
     ));
     {
         last.iter_inc();
     };
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &last
-        ),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>::bind(
-            &tickets.end()
-        ),
-    ));
+    assert!(match (
+        (&mut tickets.end() as *const UnsafeRandomAccessIterator<table28_equal_operator_Ticket>),
+    ) {
+        (__tmp_8,) => {
+            Cpp17EqualityComparableUnsafe::is_equal((&mut last).bind(), (__tmp_8).bind())
+        }
+    });
 }
 #[repr(C)]
 #[derive(
@@ -118,7 +97,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -131,119 +109,53 @@ impl table28_result_convertible_to_bool_Truth {
         return (*this).value;
     }
 }
-impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                == ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl NotEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                != ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl LessThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                < ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                > ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl LessEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                <= ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                >= ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for table28_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs))
-                }) as i32),
-                &((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32),
-            ))
-        }
-    );
-}
+comparisons_unsafe!(
+    table28_result_convertible_to_bool_Truth,
+    is_equal = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            == ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            != ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_less = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            < ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_greater = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            > ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            <= ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            >= ((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+                as i32),
+            &((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32),
+        ))
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -253,7 +165,6 @@ impl ThreeWayComparableUnsafe for table28_result_convertible_to_bool_Truth {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -270,37 +181,28 @@ impl table28_result_convertible_to_bool_Ticket {
         };
     }
 }
-impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Ticket {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = table28_result_convertible_to_bool_Truth,
-        table28_result_convertible_to_bool_Ticket,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                (unsafe {
+comparisons_unsafe!(
+    table28_result_convertible_to_bool_Ticket,
+    equal = |__return, __lhs, __rhs| -> table28_result_convertible_to_bool_Truth {
+        __return.write(
+            (unsafe {
+                table28_result_convertible_to_bool_Ticket::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            table28_result_convertible_to_bool_Truth::to_bool(
+                &(unsafe {
                     table28_result_convertible_to_bool_Ticket::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            );
-        },
-        |__lhs, __rhs| {
-            (unsafe {
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    &(unsafe {
-                        table28_result_convertible_to_bool_Ticket::operator_eq(
-                            &raw const (*__lhs),
-                            __rhs,
-                        )
-                    }),
-                )
-            })
-        }
-    );
-}
+            )
+        })
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -310,7 +212,6 @@ impl Cpp17EqualityComparableUnsafe for table28_result_convertible_to_bool_Ticket
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -327,78 +228,72 @@ impl table28_result_convertible_to_bool_Badge {
         };
     }
 }
-impl Cpp17EqualityComparableUnsafe<i32> for table28_result_convertible_to_bool_Badge {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe<i32>,
-        equal,
-        is_equal,
-        EqualResult = table28_result_convertible_to_bool_Truth,
-        i32,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                (unsafe {
+comparisons_unsafe!(
+    table28_result_convertible_to_bool_Badge,
+    i32,
+    equal = |__return, __lhs, __rhs| -> table28_result_convertible_to_bool_Truth {
+        __return.write(
+            (unsafe {
+                table28_result_convertible_to_bool_Badge::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            table28_result_convertible_to_bool_Truth::to_bool(
+                &(unsafe {
                     table28_result_convertible_to_bool_Badge::operator_eq(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            );
-        },
-        |__lhs, __rhs| {
-            (unsafe {
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    &(unsafe {
-                        table28_result_convertible_to_bool_Badge::operator_eq(
-                            &raw const (*__lhs),
-                            __rhs,
-                        )
-                    }),
-                )
-            })
-        }
-    );
-}
+            )
+        })
+    },
+);
 pub unsafe fn test_1() {
     let mut tickets: Vec<table28_result_convertible_to_bool_Ticket> = Vec::from([
         table28_result_convertible_to_bool_Ticket { number: 4 },
         table28_result_convertible_to_bool_Ticket { number: 7 },
         table28_result_convertible_to_bool_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_6 = { tickets .begin()  };let mut __tmp_7 = { tickets .end()  }; let mut __it = (__tmp_6 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_7 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 9 , } )), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<
-            Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>>,
-        >::bind(&{
-            let mut __tmp_8 = { tickets.begin() };
-            let mut __tmp_9 = { tickets.end() };
-            let mut __it = (__tmp_8).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>::bind(&__tmp_9 ), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Ticket >>::bind(&(table28_result_convertible_to_bool_Ticket { number : 5 , } )), ) { __it.iter_inc(); }
+    assert!(( ( ( * { let mut __tmp_9 = { tickets .begin()  };let mut __tmp_10 = { tickets .end()  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 9 , } )).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
+    assert!(match (
+        (&mut {
+            let mut __tmp_12 = { tickets.begin() };
+            let mut __tmp_13 = { tickets.end() };
+            let mut __it = (__tmp_12).clone();
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_13 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparableUnsafe<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 5 , } )).bind(), ) { __it.iter_inc(); }
             __it
-        }),
-        LvalueRefUnsafe::<
-            Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>>,
-        >::bind(&tickets.end()),
-    ));
+        } as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>),
+        (&mut tickets.end()
+            as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>),
+    ) {
+        (__tmp_11, __tmp_14) => {
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_11).bind(), (__tmp_14).bind())
+        }
+    });
     let mut badges: Vec<table28_result_convertible_to_bool_Badge> = Vec::from([
         table28_result_convertible_to_bool_Badge { id: 1 },
         table28_result_convertible_to_bool_Badge { id: 2 },
         table28_result_convertible_to_bool_Badge { id: 3 },
     ]);
-    assert!(( ( ( * { let mut __tmp_10 = { badges .begin()  };let mut __tmp_11 = { badges .end()  }; let mut __it = (__tmp_10 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_11 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<
-            Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>>,
-        >::bind(&{
-            let mut __tmp_12 = { badges.begin() };
-            let mut __tmp_13 = { badges.end() };
-            let mut __it = (__tmp_12).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>::bind(&__tmp_13 ), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<table28_result_convertible_to_bool_Badge >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&8 ), ) { __it.iter_inc(); }
+    assert!(( ( ( * { let mut __tmp_15 = { badges .begin()  };let mut __tmp_16 = { badges .end()  }; let mut __it = (__tmp_15 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_16 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
+    assert!(match (
+        (&mut {
+            let mut __tmp_18 = { badges.begin() };
+            let mut __tmp_19 = { badges.end() };
+            let mut __it = (__tmp_18).clone();
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_19 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&8 ).bind(), ) { __it.iter_inc(); }
             __it
-        }),
-        LvalueRefUnsafe::<
-            Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>>,
-        >::bind(&badges.end()),
-    ));
+        } as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>),
+        (&mut badges.end()
+            as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>),
+    ) {
+        (__tmp_17, __tmp_20) => {
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_17).bind(), (__tmp_20).bind())
+        }
+    });
 }
 pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -410,7 +305,6 @@ pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -428,18 +322,12 @@ impl table29_member_operator_Version {
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
     }
 }
-impl LessThanComparableUnsafe for table29_member_operator_Version {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_member_operator_Version,
-        |__lhs, __rhs| {
-            (unsafe { table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs) })
-        }
-    );
-}
+comparisons_unsafe!(
+    table29_member_operator_Version,
+    is_less = |__lhs, __rhs| {
+        (unsafe { table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_3() {
     let mut old_version: table29_member_operator_Version =
         table29_member_operator_Version { major: 1, minor: 4 };
@@ -450,8 +338,8 @@ pub unsafe fn test_3() {
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
             if <table29_member_operator_Version as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
+                __a.bind(),
+                __b.bind(),
             ) {
                 __b
             } else {
@@ -466,8 +354,8 @@ pub unsafe fn test_3() {
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
             if <table29_member_operator_Version as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
+                __b.bind(),
+                __a.bind(),
             ) {
                 __b
             } else {
@@ -484,20 +372,20 @@ pub unsafe fn test_3() {
         table29_member_operator_Version { major: 2, minor: 0 },
     ]);
     {
-        let mut __tmp_14 = { versions.begin() };
-        let __n = versions.end().iter_distance(&__tmp_14);
+        let mut __tmp_21 = { versions.begin() };
+        let __n = versions.end().iter_distance(&__tmp_21);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_14.iter_at(__x) as *const table29_member_operator_Version;
-            let __b = __tmp_14.iter_at(__y) as *const table29_member_operator_Version;
+            let __a = __tmp_21.iter_at(__x) as *const table29_member_operator_Version;
+            let __b = __tmp_21.iter_at(__y) as *const table29_member_operator_Version;
             if <table29_member_operator_Version as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
+                __a.bind(),
+                __b.bind(),
             ) {
                 std::cmp::Ordering::Less
             } else if <table29_member_operator_Version as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
+                __b.bind(),
+                __a.bind(),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -506,16 +394,16 @@ pub unsafe fn test_3() {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_14.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_21.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_14.iter_at(__i), __v);
+            std::ptr::write(__tmp_21.iter_at(__i), __v);
         }
     };
     assert!(((versions[(0_usize)].major) == (1)) && ((versions[(0_usize)].minor) == (9)));
     assert!(((versions[(1_usize)].major) == (2)) && ((versions[(1_usize)].minor) == (0)));
     assert!(((versions[(2_usize)].major) == (2)) && ((versions[(2_usize)].minor) == (1)));
-    assert!(( ( ( * { let mut __tmp_15 = { versions .begin()  };let mut __tmp_16 = { versions .end()  }; let mut __best = __tmp_15 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_15 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { let mut __it = (__tmp_15 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_16 ), ) { if <table29_member_operator_Version  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
+    assert!(( ( ( * { let mut __tmp_22 = { versions .begin()  };let mut __tmp_23 = { versions .end()  }; let mut __best = __tmp_22 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal((&__tmp_22 ).bind(), (&__tmp_23 ).bind()) { let mut __it = (__tmp_22 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_23 ).bind()) { if <table29_member_operator_Version  as LessThanComparableUnsafe>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
     let mut downloads: UnsafeMap<
         table29_member_operator_Version,
         (table29_member_operator_Version, i32),
@@ -536,7 +424,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -551,20 +438,14 @@ impl table29_other_operator_shapes_Weight {
         return (((*this).grams) < (other.grams));
     }
 }
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Weight,
-        |__lhs, __rhs| {
-            (unsafe {
-                table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    table29_other_operator_shapes_Weight,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
+        })
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -574,28 +455,21 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Height {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Height,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _lhs: *const table29_other_operator_shapes_Height = __lhs;
-                operator_lt_4(_lhs, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    table29_other_operator_shapes_Height,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _lhs: *const table29_other_operator_shapes_Height = __lhs;
+            operator_lt_4(_lhs, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_4(
     lhs: *const table29_other_operator_shapes_Height,
     rhs: *const table29_other_operator_shapes_Height,
@@ -611,7 +485,6 @@ pub unsafe fn operator_lt_4(
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -629,70 +502,37 @@ impl table29_other_operator_shapes_Depth {
         ));
     }
 }
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for table29_other_operator_shapes_Depth {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for table29_other_operator_shapes_Depth {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for table29_other_operator_shapes_Depth {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
+comparisons_unsafe!(
+    table29_other_operator_shapes_Depth,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -702,7 +542,6 @@ impl GreaterEqualComparableUnsafe for table29_other_operator_shapes_Depth {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -731,123 +570,59 @@ impl table29_other_operator_shapes_Length {
         return (((*this).meters) == ((*_a0).meters));
     }
 }
-impl Cpp17EqualityComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            (unsafe {
-                table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            !(unsafe {
-                table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
+comparisons_unsafe!(
+    table29_other_operator_shapes_Length,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { table29_other_operator_shapes_Length::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             (unsafe {
                 table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe { table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_5() {
     assert!(
         (({
-            let mut __tmp_17: table29_other_operator_shapes_Weight =
+            let mut __tmp_24: table29_other_operator_shapes_Weight =
                 table29_other_operator_shapes_Weight { grams: 3 };
-            let mut __tmp_18: table29_other_operator_shapes_Weight =
+            let mut __tmp_25: table29_other_operator_shapes_Weight =
                 table29_other_operator_shapes_Weight { grams: 5 };
             (*{
-                let __a: *const _ = (&mut __tmp_17);
-                let __b: *const _ = (&mut __tmp_18);
+                let __a: *const _ = (&mut __tmp_24);
+                let __b: *const _ = (&mut __tmp_25);
                 if <table29_other_operator_shapes_Weight as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Weight>>::bind(__a),
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Weight>>::bind(__b),
+                    __a.bind(),
+                    __b.bind(),
                 ) {
                     __b
                 } else {
@@ -859,16 +634,16 @@ pub unsafe fn test_5() {
     );
     assert!(
         (({
-            let mut __tmp_19: table29_other_operator_shapes_Height =
+            let mut __tmp_26: table29_other_operator_shapes_Height =
                 table29_other_operator_shapes_Height { millimeters: 30 };
-            let mut __tmp_20: table29_other_operator_shapes_Height =
+            let mut __tmp_27: table29_other_operator_shapes_Height =
                 table29_other_operator_shapes_Height { millimeters: 50 };
             (*{
-                let __a: *const _ = (&mut __tmp_19);
-                let __b: *const _ = (&mut __tmp_20);
+                let __a: *const _ = (&mut __tmp_26);
+                let __b: *const _ = (&mut __tmp_27);
                 if <table29_other_operator_shapes_Height as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Height>>::bind(__b),
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Height>>::bind(__a),
+                    __b.bind(),
+                    __a.bind(),
                 ) {
                     __b
                 } else {
@@ -880,16 +655,16 @@ pub unsafe fn test_5() {
     );
     assert!(
         (({
-            let mut __tmp_21: table29_other_operator_shapes_Depth =
+            let mut __tmp_28: table29_other_operator_shapes_Depth =
                 table29_other_operator_shapes_Depth { millimeters: 7 };
-            let mut __tmp_22: table29_other_operator_shapes_Depth =
+            let mut __tmp_29: table29_other_operator_shapes_Depth =
                 table29_other_operator_shapes_Depth { millimeters: 4 };
             (*{
-                let __a: *const _ = (&mut __tmp_21);
-                let __b: *const _ = (&mut __tmp_22);
+                let __a: *const _ = (&mut __tmp_28);
+                let __b: *const _ = (&mut __tmp_29);
                 if <table29_other_operator_shapes_Depth as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Depth>>::bind(__a),
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Depth>>::bind(__b),
+                    __a.bind(),
+                    __b.bind(),
                 ) {
                     __b
                 } else {
@@ -901,16 +676,16 @@ pub unsafe fn test_5() {
     );
     assert!(
         (({
-            let mut __tmp_23: table29_other_operator_shapes_Length =
+            let mut __tmp_30: table29_other_operator_shapes_Length =
                 table29_other_operator_shapes_Length { meters: 2 };
-            let mut __tmp_24: table29_other_operator_shapes_Length =
+            let mut __tmp_31: table29_other_operator_shapes_Length =
                 table29_other_operator_shapes_Length { meters: 9 };
             (*{
-                let __a: *const _ = (&mut __tmp_23);
-                let __b: *const _ = (&mut __tmp_24);
+                let __a: *const _ = (&mut __tmp_30);
+                let __b: *const _ = (&mut __tmp_31);
                 if <table29_other_operator_shapes_Length as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Length>>::bind(__b),
-                    LvalueRefUnsafe::<Const<table29_other_operator_shapes_Length>>::bind(__a),
+                    __b.bind(),
+                    __a.bind(),
                 ) {
                     __b
                 } else {
@@ -930,7 +705,6 @@ pub unsafe fn test_5() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -943,119 +717,53 @@ impl table29_result_convertible_to_bool_Truth {
         return (*this).value;
     }
 }
-impl Cpp17EqualityComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                == ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl NotEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                != ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                < ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                > ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl LessEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                <= ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                >= ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs))
-                }) as i32),
-                &((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32),
-            ))
-        }
-    );
-}
+comparisons_unsafe!(
+    table29_result_convertible_to_bool_Truth,
+    is_equal = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            == ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            != ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_less = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            < ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_greater = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            > ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            <= ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+            as i32)
+            >= ((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
+                as i32),
+            &((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs)) })
+                as i32),
+        ))
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -1065,7 +773,6 @@ impl ThreeWayComparableUnsafe for table29_result_convertible_to_bool_Truth {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1082,54 +789,45 @@ impl table29_result_convertible_to_bool_Priority {
         };
     }
 }
-impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Priority {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = table29_result_convertible_to_bool_Truth,
-        table29_result_convertible_to_bool_Priority,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                (unsafe {
+comparisons_unsafe!(
+    table29_result_convertible_to_bool_Priority,
+    less = |__return, __lhs, __rhs| -> table29_result_convertible_to_bool_Truth {
+        __return.write(
+            (unsafe {
+                table29_result_convertible_to_bool_Priority::operator_lt(&raw const (*__lhs), __rhs)
+            }),
+        );
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            table29_result_convertible_to_bool_Truth::to_bool(
+                &(unsafe {
                     table29_result_convertible_to_bool_Priority::operator_lt(
                         &raw const (*__lhs),
                         __rhs,
                     )
                 }),
-            );
-        },
-        |__lhs, __rhs| {
-            (unsafe {
-                table29_result_convertible_to_bool_Truth::to_bool(
-                    &(unsafe {
-                        table29_result_convertible_to_bool_Priority::operator_lt(
-                            &raw const (*__lhs),
-                            __rhs,
-                        )
-                    }),
-                )
-            })
-        }
-    );
-}
+            )
+        })
+    },
+);
 pub unsafe fn test_6() {
     assert!(
         (({
-            let mut __tmp_25: table29_result_convertible_to_bool_Priority =
+            let mut __tmp_32: table29_result_convertible_to_bool_Priority =
                 table29_result_convertible_to_bool_Priority { level: 2 };
-            let mut __tmp_26: table29_result_convertible_to_bool_Priority =
+            let mut __tmp_33: table29_result_convertible_to_bool_Priority =
                 table29_result_convertible_to_bool_Priority { level: 6 };
-            ( * {let __a: *const _ = (& mut __tmp_25); let __b: *const _ = (& mut __tmp_26); if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__a), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__b), ) { __b } else { __a }} ) . level
+            ( * {let __a: *const _ = (& mut __tmp_32); let __b: *const _ = (& mut __tmp_33); if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) { __b } else { __a }} ) . level
         }) == (6))
     );
     assert!(
         (({
-            let mut __tmp_27: table29_result_convertible_to_bool_Priority =
+            let mut __tmp_34: table29_result_convertible_to_bool_Priority =
                 table29_result_convertible_to_bool_Priority { level: 2 };
-            let mut __tmp_28: table29_result_convertible_to_bool_Priority =
+            let mut __tmp_35: table29_result_convertible_to_bool_Priority =
                 table29_result_convertible_to_bool_Priority { level: 6 };
-            ( * {let __a: *const _ = (& mut __tmp_27); let __b: *const _ = (& mut __tmp_28); if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__b), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__a), ) { __b } else { __a }} ) . level
+            ( * {let __a: *const _ = (& mut __tmp_34); let __b: *const _ = (& mut __tmp_35); if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) { __b } else { __a }} ) . level
         }) == (2))
     );
     let mut priorities: Vec<table29_result_convertible_to_bool_Priority> = Vec::from([
@@ -1138,22 +836,22 @@ pub unsafe fn test_6() {
         table29_result_convertible_to_bool_Priority { level: 3 },
     ]);
     {
-        let mut __tmp_29 = { priorities.begin() };
-        let __n = priorities.end().iter_distance(&__tmp_29);
+        let mut __tmp_36 = { priorities.begin() };
+        let __n = priorities.end().iter_distance(&__tmp_36);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| { let __a = __tmp_29 .iter_at(__x) as *const table29_result_convertible_to_bool_Priority ; let __b = __tmp_29 .iter_at(__y) as *const table29_result_convertible_to_bool_Priority ; if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__a), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__b), ) { std::cmp::Ordering::Less } else if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__b), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__a), ) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
+        __order.sort_by(|&__x, &__y| { let __a = __tmp_36 .iter_at(__x) as *const table29_result_convertible_to_bool_Priority ; let __b = __tmp_36 .iter_at(__y) as *const table29_result_convertible_to_bool_Priority ; if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) { std::cmp::Ordering::Less } else if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) { std::cmp::Ordering::Greater } else { std::cmp::Ordering::Equal } });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_29.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_36.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_29.iter_at(__i), __v);
+            std::ptr::write(__tmp_36.iter_at(__i), __v);
         }
     };
     assert!(((priorities[(0_usize)].level) == (1)));
     assert!(((priorities[(1_usize)].level) == (3)));
     assert!(((priorities[(2_usize)].level) == (5)));
-    assert!(( ( ( * { let mut __tmp_30 = { priorities .begin()  };let mut __tmp_31 = { priorities .end()  }; let mut __best = __tmp_30 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_30 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { let mut __it = (__tmp_30 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority > >>::bind(&__tmp_31 ), ) { if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_result_convertible_to_bool_Priority >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
+    assert!(( ( ( * { let mut __tmp_37 = { priorities .begin()  };let mut __tmp_38 = { priorities .end()  }; let mut __best = __tmp_37 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal((&__tmp_37 ).bind(), (&__tmp_38 ).bind()) { let mut __it = (__tmp_37 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_38 ).bind()) { if <table29_result_convertible_to_bool_Priority  as LessThanComparableUnsafe>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
 }
 #[repr(C)]
 #[derive(
@@ -1164,7 +862,6 @@ pub unsafe fn test_6() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1179,20 +876,12 @@ impl pairs_spec_p3_members_order_pairs_Rank {
         return (((*this).value) < ((*other).value));
     }
 }
-impl LessThanComparableUnsafe for pairs_spec_p3_members_order_pairs_Rank {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        pairs_spec_p3_members_order_pairs_Rank,
-        |__lhs, __rhs| {
-            (unsafe {
-                pairs_spec_p3_members_order_pairs_Rank::operator_lt(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    pairs_spec_p3_members_order_pairs_Rank,
+    is_less = |__lhs, __rhs| {
+        (unsafe { pairs_spec_p3_members_order_pairs_Rank::operator_lt(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_7() {
     let mut low: (pairs_spec_p3_members_order_pairs_Rank, i32) =
         ((pairs_spec_p3_members_order_pairs_Rank { value: 1 }), 9);
@@ -1202,44 +891,38 @@ pub unsafe fn test_7() {
         ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5);
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
+            (&mut low).bind(),
+            (&mut high).bind()
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &high_later
-            ),
+            (&mut high).bind(),
+            (&mut high_later).bind()
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &high_later
-            ),
+            (&mut low).bind(),
+            (&mut high_later).bind()
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
+            (&mut high).bind(),
+            (&mut low).bind()
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &high_later
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
+            (&mut high_later).bind(),
+            (&mut high).bind()
         )
     );
     assert!(
         !(<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
+            (&mut high).bind(),
+            (&mut low).bind()
         ))
     );
     assert!(
@@ -1247,8 +930,8 @@ pub unsafe fn test_7() {
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
             if <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(__a),
-                LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(__b),
+                __a.bind(),
+                __b.bind(),
             ) {
                 __b
             } else {

@@ -446,7 +446,8 @@ std::string ConverterRefCount::ConvertPointerReceiver(
 
 bool ConverterRefCount::ParamIsElementPtr(clang::Expr *expr, clang::Expr *arg,
                                           unsigned index) {
-  if (!RuleRegistry::ParamIsPointer(ctx_, expr, index)) {
+  if (!RuleRegistry::ParamIsPointer(ctx_, expr, index) ||
+      RuleRegistry::ParamBindsReference(ctx_, expr, index)) {
     return false;
   }
   auto type = arg->getType().getNonReferenceType();
@@ -705,12 +706,14 @@ void ConverterRefCount::AddDefaultTrait(const clang::RecordDecl *decl) {
   Converter::AddDefaultTrait(decl);
 }
 
-void ConverterRefCount::AddDefaultTraitForUnion(const clang::RecordDecl *decl) {
-  EmitDefaultImpl(decl, [&] {
-    StrCat(std::format("{} {{ __bytes: Box::from([0u8; {}]) }}",
-                       GetRecordName(decl),
-                       ctx_.getASTRecordLayout(decl).getSize().getQuantity()));
-  });
+void ConverterRefCount::ConvertDefaultValue(
+    const clang::CXXRecordDecl *decl, const clang::CXXConstructorDecl *ctor) {
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  Converter::ConvertDefaultValue(decl, ctor);
+}
+
+void ConverterRefCount::EmitNullPointer() {
+  EmitFresh("Ptr::<()>::null().to_any()");
 }
 
 void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
@@ -1984,6 +1987,20 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       PushConversionKind push(*this, ConversionKind::FullRefCount);
       Convert(init);
       StrCat(')');
+    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
+      PushBrace block(*this);
+      auto record_name =
+          GetRecordName(construct->getConstructor()->getParent());
+      StrCat(std::format("let __n = ({0}) as usize; let __p = "
+                         "Ptr::alloc_array((0..__n).map(|_| "
+                         "<{1}>::zero_init()).collect::<Box<[{1}]>>());",
+                         ToString(*expr->getArraySize()), record_name));
+      StrCat("for __i in 0..__n");
+      {
+        PushBrace loop(*this);
+        ConstructInPlace(construct, "__p.offset(__i)");
+      }
+      StrCat("__p");
     } else {
       auto array_size_as_string = ToString(*expr->getArraySize());
       auto alloc_type = expr->getAllocatedType();
@@ -1998,15 +2015,13 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (auto *construct =
-                 expr->getInitializer()
-                     ? GetPlacementInitializer(expr->getInitializer())
-                     : nullptr) {
+  } else if (expr->getInitializer() &&
+             BuildsInStorage(expr->getInitializer())) {
     PushBrace block(*this);
-    StrCat(
-        std::format("let __p = Ptr::alloc(<{}>::zero_init());",
-                    GetRecordName(construct->getType()->getAsCXXRecordDecl())));
-    ConstructInPlace(expr->getInitializer(), construct, "__p.clone()");
+    StrCat(std::format(
+        "let __p = Ptr::alloc(<{}>::zero_init());",
+        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+    ConstructInPlace(expr->getInitializer(), "__p.clone()");
     StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
@@ -2064,7 +2079,7 @@ void ConverterRefCount::ConvertArrayCXXConstructExpr(
   PushParen inner(*this);
   StrCat("|_|");
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  ConvertCXXConstructExprArgs(expr);
+  Convert(GetElementConstruct(expr));
 }
 
 std::string ConverterRefCount::ConvertStream(clang::Expr *expr) {
@@ -2122,9 +2137,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
-  if (ctor->isDefaultConstructor() &&
-      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
-      !IsConvertibleDefaultConstructor(ctor)) {
+  if ((ctor->isDefaultConstructor() &&
+       !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
+       !IsConvertibleDefaultConstructor(ctor)) ||
+      (ConstructsDefaultValue(ctor) && in_place_.expr != expr)) {
     EmitFresh(GetDefaultAsString(expr->getType()));
     return false;
   }
@@ -2140,6 +2156,12 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
 
 bool ConverterRefCount::VisitImplicitValueInitExpr(
     clang::ImplicitValueInitExpr *expr) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(expr->getType());
+      array_type && array_type->getElementType()->isArrayType()) {
+    PushConversionKind push(*this, ConversionKind::Pointee);
+    EmitFresh(GetDefaultAsString(expr->getType()));
+    return false;
+  }
   PushConversionKind push(*this, ConversionKind::Unboxed);
   if (ctx_.getAsConstantArrayType(expr->getType())) {
     StrCat("Box::new(");
@@ -2245,7 +2267,7 @@ std::string ConverterRefCount::GetDefaultAsString(clang::QualType qual_type) {
   }
 
   if (qual_type->isMemberDataPointerType()) {
-    return BoxValue("-1_isize");
+    return BoxValue("DataMemberPointer::null()");
   }
 
   if (!qual_type->isPointerType()) {
@@ -2273,6 +2295,11 @@ std::string
 ConverterRefCount::ConvertVarDefaultInit(const clang::VarDecl *decl) {
   PushConversionKind push(*this, VarConversionKind(decl));
   return GetDefaultAsString(decl->getType());
+}
+
+std::string ConverterRefCount::ConvertVarZeroInit(const clang::VarDecl *decl) {
+  PushConversionKind push(*this, VarConversionKind(decl));
+  return std::format("<{}>::zero_init()", ToString(decl->getType()));
 }
 
 std::vector<const char *>
@@ -2306,20 +2333,12 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
 
   AddSpecialMemberDerives(decl, attrs);
 
-  if (RecordDerivesDefault(decl)) {
-    attrs.emplace_back("Default");
-  }
   return attrs;
 }
 
 const RecordTraitSpelling &
 ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
   return trait.refcount;
-}
-
-bool ConverterRefCount::TypeDerivesDefault(clang::QualType qual_type) {
-  // Arrays are translated to Value<Box<[T]>>, whose Default is empty
-  return !qual_type->isArrayType() && Converter::TypeDerivesDefault(qual_type);
 }
 
 std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
@@ -3584,8 +3603,8 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
 
 const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
 
-const char *ConverterRefCount::GetComparisonMacro() const {
-  return "comparison!";
+const char *ConverterRefCount::GetComparisonsMacro() const {
+  return "comparisons!";
 }
 
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {

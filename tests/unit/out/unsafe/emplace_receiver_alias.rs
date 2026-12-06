@@ -33,8 +33,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = __tmp_0;
         while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_1),
+            (&__it).bind(),
+            (&__tmp_1).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(

@@ -19,7 +19,6 @@ pub const E_C: E = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -36,7 +35,6 @@ pub struct Pair {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -52,7 +50,6 @@ pub struct Wide {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -71,7 +68,6 @@ pub struct Grid {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -83,8 +79,17 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(0_i32);
-        (&raw mut (*this).items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        unsafe {
+            Bag {
+                n: 0_i32,
+                items: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn adjacent_arrays_0() {
@@ -190,15 +195,9 @@ pub unsafe fn order_physical_2() {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const *mut i32;
             let __b = __tmp_0.iter_at(__y) as *const *mut i32;
-            if <*mut i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
-            ) {
+            if <*mut i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <*mut i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
-            ) {
+            } else if <*mut i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -335,7 +334,7 @@ pub unsafe fn nested_5() {
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
-    object_unsafe!(b, Bag::constructor_1());
+    let mut b: Bag = <Bag>::default();
     if 4_usize > b.items.capacity() as usize {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -45,326 +44,78 @@ impl S {
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
-impl Cpp17EqualityComparable<i32> for S {
-    comparison!(
-        Cpp17EqualityComparable<i32>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        i32,
-        |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl Cpp17EqualityComparable<S> for i32 {
-    comparison!(
-        Cpp17EqualityComparable<S>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable<i32> for S {
-    comparison!(
-        NotEqualComparable<i32>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        i32,
-        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl NotEqualComparable<S> for i32 {
-    comparison!(
-        NotEqualComparable<S>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable<i32> for S {
-    comparison!(
-        LessThanComparable<i32>,
-        less,
-        is_less,
-        Result = bool,
-        i32,
-        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl LessThanComparable<S> for i32 {
-    comparison!(
-        LessThanComparable<S>,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
-impl GreaterThanComparable<i32> for S {
-    comparison!(
-        GreaterThanComparable<i32>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        i32,
-        |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) }
-    );
-}
-impl GreaterThanComparable<S> for i32 {
-    comparison!(
-        GreaterThanComparable<S>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) }
-    );
-}
-impl LessEqualComparable<i32> for S {
-    comparison!(
-        LessEqualComparable<i32>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        i32,
-        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) }
-    );
-}
-impl LessEqualComparable<S> for i32 {
-    comparison!(
-        LessEqualComparable<S>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) }
-    );
-}
-impl Cpp17EqualityComparable<f64> for S {
-    comparison!(
-        Cpp17EqualityComparable<f64>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        f64,
-        |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl Cpp17EqualityComparable<S> for f64 {
-    comparison!(
-        Cpp17EqualityComparable<S>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable<f64> for S {
-    comparison!(
-        NotEqualComparable<f64>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        f64,
-        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl NotEqualComparable<S> for f64 {
-    comparison!(
-        NotEqualComparable<S>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable<f64> for S {
-    comparison!(
-        LessThanComparable<f64>,
-        less,
-        is_less,
-        Result = bool,
-        f64,
-        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl LessThanComparable<S> for f64 {
-    comparison!(
-        LessThanComparable<S>,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl GreaterThanComparable<f64> for S {
-    comparison!(
-        GreaterThanComparable<f64>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        f64,
-        |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl GreaterThanComparable<S> for f64 {
-    comparison!(
-        GreaterThanComparable<S>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_gt_3((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
-impl LessEqualComparable<f64> for S {
-    comparison!(
-        LessEqualComparable<f64>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        f64,
-        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) }
-    );
-}
-impl LessEqualComparable<S> for f64 {
-    comparison!(
-        LessEqualComparable<S>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) }
-    );
-}
-impl Cpp17EqualityComparable<i64> for S {
-    comparison!(
-        Cpp17EqualityComparable<i64>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        i64,
-        |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl Cpp17EqualityComparable<S> for i64 {
-    comparison!(
-        Cpp17EqualityComparable<S>,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable<i64> for S {
-    comparison!(
-        NotEqualComparable<i64>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        i64,
-        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl NotEqualComparable<S> for i64 {
-    comparison!(
-        NotEqualComparable<S>,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable<i64> for S {
-    comparison!(
-        LessThanComparable<i64>,
-        less,
-        is_less,
-        Result = bool,
-        i64,
-        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) }
-    );
-}
-impl LessThanComparable<S> for i64 {
-    comparison!(
-        LessThanComparable<S>,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) }
-    );
-}
-impl GreaterThanComparable<i64> for S {
-    comparison!(
-        GreaterThanComparable<i64>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        i64,
-        |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) }
-    );
-}
-impl GreaterThanComparable<S> for i64 {
-    comparison!(
-        GreaterThanComparable<S>,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) }
-    );
-}
-impl LessEqualComparable<i64> for S {
-    comparison!(
-        LessEqualComparable<i64>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        i64,
-        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl LessEqualComparable<S> for i64 {
-    comparison!(
-        LessEqualComparable<S>,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
-impl GreaterEqualComparable<Ptr<i8>> for S {
-    comparison!(
-        GreaterEqualComparable<Ptr<i8>>,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Ptr<i8>,
-        |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs.read()),) }) }
-    );
-}
-impl GreaterEqualComparable<S> for Ptr<i8> {
-    comparison!(
-        GreaterEqualComparable<S>,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    S,
+    i32,
+    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs.read()),) }) },
+    is_not_equal = |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs.read()),) }) },
+    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), (__rhs.read()),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
+);
+comparisons!(
+    i32,
+    S,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
+);
+comparisons!(
+    S,
+    f64,
+    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), (__rhs.read()),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
+);
+comparisons!(
+    f64,
+    S,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3((__lhs.read()), (__rhs).clone(),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
+);
+comparisons!(
+    S,
+    i64,
+    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
+    is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs.read()),) }) },
+);
+comparisons!(
+    i64,
+    S,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) },
+    is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), (__rhs).clone(),) }) },
+);
+comparisons!(
+    S,
+    Ptr<i8>,
+    is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs.read()),) }) },
+);
+comparisons!(
+    Ptr<i8>,
+    S,
+    is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) },
+);
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });
 }

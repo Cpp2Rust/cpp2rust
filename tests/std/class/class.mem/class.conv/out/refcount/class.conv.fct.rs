@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -51,7 +50,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -68,90 +66,39 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-impl Cpp17EqualityComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl NotEqualComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessThanComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterThanComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessEqualComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterEqualComparable for p2_implicit_conversion_function_Ratio {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
+comparisons!(
+    p2_implicit_conversion_function_Ratio,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+);
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {
@@ -216,7 +163,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -246,6 +192,39 @@ pub fn test_2() {
     assert!(cast);
 }
 #[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+)]
+#[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<p2_conversion_function_to_class_Celsius >>)]
+#[byte_size(4)]
+pub struct p2_conversion_function_to_class_Celsius {
+    #[offset(0)]
+    pub degrees: i32,
+}
+impl p2_conversion_function_to_class_Celsius {
+    pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
+        field!(this, degrees).write(d);
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
+    ) {
+        let other = other.as_pointer();
+        field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
+    }
+}
+#[derive(
     Copy,
     Clone,
     Record,
@@ -255,7 +234,54 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[conversion_function(to_p2_conversion_function_to_class_Celsius, LvalueRef<Const<p2_conversion_function_to_class_Kelvin >>, p2_conversion_function_to_class_Celsius , return_slot)]
+#[byte_size(4)]
+pub struct p2_conversion_function_to_class_Kelvin {
+    #[offset(0)]
+    pub degrees: i32,
+}
+impl p2_conversion_function_to_class_Kelvin {
+    pub fn to_p2_conversion_function_to_class_Celsius(
+        this: Ptr<Self>,
+        __return: Ptr<p2_conversion_function_to_class_Celsius>,
+    ) {
+        p2_conversion_function_to_class_Celsius::constructor_1(
+            __return.clone(),
+            (this.with(|__s| __s.degrees) - 273),
+        );
+        return;
+    }
+}
+pub fn test_3() {
+    let kelvin: Value<p2_conversion_function_to_class_Kelvin> =
+        Rc::new(RefCell::new(p2_conversion_function_to_class_Kelvin {
+            degrees: 300,
+        }));
+    object!(
+        celsius,
+        p2_conversion_function_to_class_Celsius,
+        |celsius| ({
+            p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
+                kelvin.as_pointer(),
+                Ptr::clone(&celsius.clone()),
+            )
+        })
+    );
+    assert!(({ (*celsius.borrow()).degrees } == 27));
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -269,7 +295,7 @@ impl p1_conversion_function_to_reference_Holder {
         return field_ptr!(this, value);
     }
 }
-pub fn test_3() {
+pub fn test_4() {
     let holder: Value<p1_conversion_function_to_reference_Holder> =
         Rc::new(RefCell::new(p1_conversion_function_to_reference_Holder {
             value: 1,
@@ -288,6 +314,7 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     ({ test_3() });
+    ({ test_4() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

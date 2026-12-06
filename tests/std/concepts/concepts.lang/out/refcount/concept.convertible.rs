@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ impl p1_convertible_to_Meters {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -66,7 +64,6 @@ impl p1_convertible_to_Celsius {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -83,103 +80,45 @@ impl p1_convertible_to_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-impl Cpp17EqualityComparable for p1_convertible_to_Ratio {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl NotEqualComparable for p1_convertible_to_Ratio {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessThanComparable for p1_convertible_to_Ratio {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterThanComparable for p1_convertible_to_Ratio {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessEqualComparable for p1_convertible_to_Ratio {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterEqualComparable for p1_convertible_to_Ratio {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl ThreeWayComparable for p1_convertible_to_Ratio {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
-                &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
-            ))
-        }
-    );
-}
+comparisons!(
+    p1_convertible_to_Ratio,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
+            &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
+        ))
+    },
+);
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

@@ -25,7 +25,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -42,7 +41,6 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,9 +48,9 @@ pub struct p10_null_converts_to_null_HasChar {
     pub character: libc::c_char,
 }
 pub unsafe fn test_1() {
-    let mut pm: isize = -1_isize;
-    let mut converted: isize = pm;
-    assert!(((converted) == -1_isize));
+    let mut pm: DataMemberPointer = DataMemberPointer::null();
+    let mut converted: DataMemberPointer = pm;
+    assert!((converted).is_null());
 }
 #[repr(C)]
 #[derive(
@@ -63,7 +61,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -80,7 +77,6 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -88,12 +84,17 @@ pub struct p10_2_data_member_round_trip_HasChar {
     pub character: libc::c_char,
 }
 pub unsafe fn test_2() {
-    let mut converted: isize =
-        (::std::mem::offset_of!(p10_2_data_member_round_trip_HasTwoInts, second) as isize);
-    let mut back: isize = converted;
+    let mut converted: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p10_2_data_member_round_trip_HasTwoInts,
+        second
+    ) as isize);
+    let mut back: DataMemberPointer = converted;
     assert!(
         ((back)
-            == (::std::mem::offset_of!(p10_2_data_member_round_trip_HasTwoInts, second) as isize))
+            == (DataMemberPointer::from_offset(::std::mem::offset_of!(
+                p10_2_data_member_round_trip_HasTwoInts,
+                second
+            ) as isize)))
     );
     let mut obj: p10_2_data_member_round_trip_HasTwoInts =
         p10_2_data_member_round_trip_HasTwoInts {
@@ -102,7 +103,7 @@ pub unsafe fn test_2() {
         };
     assert!(
         ((*(&mut obj as *mut p10_2_data_member_round_trip_HasTwoInts)
-            .wrapping_byte_offset(back)
+            .wrapping_byte_offset((back).offset())
             .cast::<i32>())
             == (4))
     );

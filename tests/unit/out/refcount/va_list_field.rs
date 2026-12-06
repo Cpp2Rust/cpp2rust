@@ -84,7 +84,6 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

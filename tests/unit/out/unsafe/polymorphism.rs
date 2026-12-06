@@ -16,13 +16,16 @@ pub unsafe trait Animal {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
+    DestructibleUnsafe,
     CopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Dog {}
+impl Dog {
+    pub unsafe fn constructor_1(this: *mut Self) {}
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -30,17 +33,18 @@ pub struct Dog {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
+    DestructibleUnsafe,
     CopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {
     unsafe fn meow(this: *const Self) -> bool {
         return true;
     }
+    pub unsafe fn constructor_1(this: *mut Self) {}
 }
 pub fn main() {
     unsafe {
@@ -49,10 +53,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut dog: Dog = <Dog>::default();
+    object_unsafe!(dog, Dog::constructor_1());
     let mut animal: *mut dyn Animal = (&mut dog as *mut Dog);
     let mut eat1: bool = (unsafe { (*(animal).cast_const()).bark() });
-    let mut cat: Cat = <Cat>::default();
+    object_unsafe!(cat, Cat::constructor_1());
     animal = (&mut cat as *mut Cat);
     let mut eat2: bool = (unsafe { (*(animal).cast_const()).bark() });
     assert!((eat1) && (!(eat2)));

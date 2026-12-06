@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ impl Celsius {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,84 +48,33 @@ impl Meters {
         return (*this).value;
     }
 }
-impl Cpp17EqualityComparableUnsafe for Meters {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                == (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Meters {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                != (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl LessThanComparableUnsafe for Meters {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                < (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for Meters {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                > (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl LessEqualComparableUnsafe for Meters {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for Meters {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                >= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-}
+comparisons_unsafe!(
+    Meters,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            == (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            != (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            < (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            > (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -137,7 +84,6 @@ impl GreaterEqualComparableUnsafe for Meters {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -160,7 +106,6 @@ impl Label {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -191,7 +136,6 @@ impl Owner {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -231,17 +175,6 @@ impl ConstructorUnsafe<()> for Fallback {
         }
     }
 }
-impl Default for Fallback {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Fallback = ZeroInitializationUnsafe::zero_init();
-                Fallback::constructor_1(&raw mut __v, -1_i32);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -251,7 +184,6 @@ impl Default for Fallback {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -267,7 +199,6 @@ pub struct Counter {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -297,7 +228,6 @@ impl Tag {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -314,7 +244,6 @@ pub struct Tag {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

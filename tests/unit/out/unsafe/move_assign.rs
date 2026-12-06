@@ -12,7 +12,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(move)]
@@ -50,7 +49,7 @@ pub struct ConstMoveAssign {
 }
 impl ConstMoveAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn operator_assign_2(
         this: *mut Self,
@@ -69,13 +68,7 @@ impl ConstMoveAssign {
 }
 impl Default for ConstMoveAssign {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: ConstMoveAssign = ZeroInitializationUnsafe::zero_init();
-                ConstMoveAssign::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { ConstMoveAssign { mark: 0 } }
     }
 }
 pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
@@ -135,10 +128,10 @@ unsafe fn main_0() -> i32 {
     assign_unsafe!(vec_[(0_usize)] = RvalueRefUnsafe(d));
     assert!(((vec_[(0_usize)].v) == (8)));
     assert!(((d.v) == (0)));
-    object_unsafe!(m, ConstMoveAssign::constructor_1());
-    object_unsafe!(m1, ConstMoveAssign::constructor_1());
-    object_unsafe!(m2, ConstMoveAssign::constructor_1());
-    object_unsafe!(cm, ConstMoveAssign::constructor_1());
+    let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
+    let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();
+    let mut m2: ConstMoveAssign = <ConstMoveAssign>::default();
+    let cm: ConstMoveAssign = <ConstMoveAssign>::default();
     (unsafe { ConstMoveAssign::operator_assign_2(&raw mut m1, &mut m) });
     (unsafe { ConstMoveAssign::operator_assign_3(&raw mut m2, &cm) });
     assert!(((m1.mark) == (1)));

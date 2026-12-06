@@ -588,6 +588,13 @@ impl<T: FnSig> crate::ZeroInitialization for FnPtr<T> {
     }
 }
 
+impl<T: FnSig> crate::ZeroInitializationUnsafe for FnPtr<T> {
+    #[inline]
+    unsafe fn zero_init() -> Self {
+        FnPtr::null()
+    }
+}
+
 impl<T: FnSig> FnPtrArg for FnPtr<T> {
     #[inline]
     fn to_repr(self) -> ArgRepr {

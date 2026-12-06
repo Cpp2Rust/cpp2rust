@@ -6,6 +6,12 @@ struct Pair {
   int second;
 };
 
+struct Counted {
+  int value;
+  Counted(int v) : value(v) {}
+  Counted(const Counted &other) : value(other.value + 100) {}
+};
+
 long twice(const long &v) { return v * 2; }
 
 int sum(const Pair &p) { return p.first + p.second; }
@@ -46,6 +52,10 @@ int main() {
   assert(twice(a) == 10);
   assert(sum((a = 7, p1)) == 3);
   assert(a == 7);
+
+  Counted c = (a = 8, Counted(4));
+  assert(a == 8);
+  assert(c.value == 4);
 
   return 0;
 }

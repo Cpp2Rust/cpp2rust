@@ -92,130 +92,75 @@ impl DestructibleUnsafe for p2_condition_variable_lives_for_whole_statement_Conv
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
-impl Cpp17EqualityComparableUnsafe
-    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
-{
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) == (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) != (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
-impl LessThanComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) < (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) > (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) <= (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe
-    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
-{
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ((unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__lhs),
-                )
-            }) >= (unsafe {
-                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    &raw const (*__rhs),
-                )
-            }))
-        }
-    );
-}
+comparisons_unsafe!(
+    p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) == (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) != (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) < (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) > (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) <= (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) >= (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }))
+    },
+);
 pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =

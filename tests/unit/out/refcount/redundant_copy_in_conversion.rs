@@ -17,14 +17,9 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
     )>>::from(({ (*it.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                cit.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                (__tmp_0).clone(),
-            ),
-        ),
+        (__tmp_0,) => {
+            Cpp17EqualityComparable::is_equal((cit.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+        }
     } {
         (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
             .1
@@ -66,12 +61,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_3,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                const_it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                (__tmp_3).clone(),
-            ),
+            (const_it.as_pointer()).bind(),
+            ((__tmp_3).clone()).bind(),
         ),
     } {
         0
@@ -79,10 +70,8 @@ fn main_0() -> i32 {
         1
     };
     r += ({ sink_0({ (*it0.borrow()).clone() }) });
-    r += if Cpp17EqualityComparable::is_equal(
-        LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(end.as_pointer()),
-        LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(end.as_pointer()),
-    ) {
+    r += if Cpp17EqualityComparable::is_equal((end.as_pointer()).bind(), (end.as_pointer()).bind())
+    {
         0
     } else {
         1
@@ -96,8 +85,8 @@ fn main_0() -> i32 {
     ));
     assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
     assert!(Cpp17EqualityComparable::is_equal(
-        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(const_middle.as_pointer()),
-        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(middle.as_pointer()),
+        (const_middle.as_pointer()).bind(),
+        (middle.as_pointer()).bind()
     ));
     return 0;
 }

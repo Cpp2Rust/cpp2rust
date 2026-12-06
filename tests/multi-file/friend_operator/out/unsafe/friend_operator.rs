@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -23,51 +22,27 @@ pub struct S {
     pub a: i32,
     pub b: i32,
 }
-impl Cpp17EqualityComparableUnsafe for S {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const S = __lhs;
-                operator_eq_0(_x, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const S = __lhs;
-                operator_ne_1(_x, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const S = __lhs;
-                operator_lt_2(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_eq_0(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_ne_1(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_lt_2(_x, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

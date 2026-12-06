@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -31,90 +30,39 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
-impl Cpp17EqualityComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl NotEqualComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessThanComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterThanComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl LessEqualComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
-impl GreaterEqualComparable for p38_insert_range_by_conversion_function_Ratio {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p38_insert_range_by_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
-                ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-}
+comparisons!(
+    p38_insert_range_by_conversion_function_Ratio,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+);
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::new([
@@ -132,12 +80,8 @@ pub fn test_0() {
             Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
         while
             <Ptr<p38_insert_range_by_conversion_function_Ratio> as NotEqualComparable>::is_not_equal(
-                LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
-                    __it.as_pointer(),
-                ),
-                LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
-                    __last.as_pointer(),
-                ),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             )
         {
             let __i = temp_vec.borrow().len();
@@ -170,7 +114,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -204,7 +147,7 @@ pub fn test_1() {
             Rc::new(RefCell::new(levels.decay()));
         let __last: Value<Ptr<p38_insert_range_best_conversion_function_Level>> =
             Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
-        while <Ptr< p38_insert_range_best_conversion_function_Level >  as NotEqualComparable>::is_not_equal( LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__it.as_pointer()), LvalueRef::<Const<Ptr< p38_insert_range_best_conversion_function_Level > >>::bind(__last.as_pointer()), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
+        while <Ptr< p38_insert_range_best_conversion_function_Level >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
         ints.as_pointer().with_mut(|v: &mut Vec<i32>| {
             v.splice(
                 start_idx..start_idx,

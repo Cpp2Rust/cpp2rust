@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ impl Degrees {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,84 +48,33 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-impl Cpp17EqualityComparableUnsafe for Reading {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                == (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Reading {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                != (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl LessThanComparableUnsafe for Reading {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for Reading {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                > (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl LessEqualComparableUnsafe for Reading {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for Reading {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-}
+comparisons_unsafe!(
+    Reading,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            == (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            != (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            > (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -141,8 +88,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_0),
+            (&__it).bind(),
+            (&__tmp_0).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -163,8 +110,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_1),
+            (&__it).bind(),
+            (&__tmp_1).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -185,8 +132,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_2),
+            (&__it).bind(),
+            (&__tmp_2).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -205,8 +152,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
         while <*const u32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*const u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*const u32>>::bind(&__tmp_3),
+            (&__it).bind(),
+            (&__tmp_3).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -236,8 +183,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
         while <*const u8 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*const u8>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*const u8>>::bind(&__tmp_5),
+            (&__it).bind(),
+            (&__tmp_5).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -278,8 +225,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<(i32, i32)> = Vec::new();
         let mut __it = (__tmp_9).clone();
         while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&__it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&__tmp_10),
+            (&__it).bind(),
+            (&__tmp_10).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -305,8 +252,8 @@ unsafe fn main_0() -> i32 {
         let mut __tmp: Vec<(i32, i32)> = Vec::new();
         let mut __it = (__tmp_12).clone();
         while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&__it),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&__tmp_13),
+            (&__it).bind(),
+            (&__tmp_13).bind(),
         ) {
             __tmp.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -330,8 +277,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<Degrees> = Vec::new();
         let mut __it = ints.as_mut_ptr();
         while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_14),
+            (&__it).bind(),
+            (&__tmp_14).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -349,8 +296,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<i64> = Vec::new();
         let mut __it = readings.as_mut_ptr();
         while <*mut Reading as NotEqualComparableUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut Reading>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut Reading>>::bind(&__tmp_15),
+            (&__it).bind(),
+            (&__tmp_15).bind(),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(

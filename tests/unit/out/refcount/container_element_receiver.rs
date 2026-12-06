@@ -19,7 +19,6 @@ use std::rc::{Rc, Weak};
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
@@ -42,8 +41,8 @@ pub fn sum_1(v: Ptr<Vec<i32>>) -> i32 {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
         'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
             (__tmp_0,) => NotEqualComparable::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind((__tmp_0).clone()),
+                (it.as_pointer()).bind(),
+                ((__tmp_0).clone()).bind(),
             ),
         } {
             'for_body: {

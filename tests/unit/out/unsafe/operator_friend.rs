@@ -18,7 +18,6 @@ pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> boo
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -26,36 +25,21 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-impl Cpp17EqualityComparableUnsafe for Defaulted {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Defaulted,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _arg0: *const Defaulted = __lhs;
-                operator_eq_0(_arg0, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Defaulted {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Defaulted,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _arg0: *const Defaulted = __lhs;
-                operator_eq_0(_arg0, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    Defaulted,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const Defaulted = __lhs;
+            operator_eq_0(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const Defaulted = __lhs;
+            operator_eq_0(_arg0, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_cmp_1(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -81,124 +65,65 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
-impl Cpp17EqualityComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_eq_2(_arg0, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_eq_2(_arg0, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    let _arg0: *const DefaultedOrd = __lhs;
-                    operator_cmp_1(_arg0, __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    let _arg0: *const DefaultedOrd = __lhs;
-                    operator_cmp_1(_arg0, __rhs)
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    let _arg0: *const DefaultedOrd = __lhs;
-                    operator_cmp_1(_arg0, __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    let _arg0: *const DefaultedOrd = __lhs;
-                    operator_cmp_1(_arg0, __rhs)
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for DefaultedOrd {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
+comparisons_unsafe!(
+    DefaultedOrd,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_eq_2(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_eq_2(_arg0, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             (unsafe {
                 let _arg0: *const DefaultedOrd = __lhs;
                 operator_cmp_1(_arg0, __rhs)
-            })
-        }
-    );
-}
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_cmp_1(_arg0, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -219,58 +144,33 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct Inline {
     pub a: i32,
 }
-impl Cpp17EqualityComparableUnsafe for Inline {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Inline,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Inline = __lhs;
-                operator_eq_3(_x, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Inline {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Inline,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _x: *const Inline = __lhs;
-                operator_eq_3(_x, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for Inline {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Inline,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Inline = __lhs;
-                operator_lt_4(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    Inline,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Inline = __lhs;
+            operator_eq_3(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Inline = __lhs;
+            operator_eq_3(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Inline = __lhs;
+            operator_lt_4(_x, __rhs)
+        })
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -280,43 +180,27 @@ impl LessThanComparableUnsafe for Inline {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct OutOfLine {
     pub a: i32,
 }
-impl Cpp17EqualityComparableUnsafe for OutOfLine {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        OutOfLine,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const OutOfLine = __lhs;
-                operator_eq_6(_x, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for OutOfLine {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        OutOfLine,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const OutOfLine = __lhs;
-                operator_ne_7(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    OutOfLine,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const OutOfLine = __lhs;
+            operator_eq_6(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const OutOfLine = __lhs;
+            operator_ne_7(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -344,58 +228,33 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-impl Cpp17EqualityComparableUnsafe for Tmpl_int_ {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Tmpl_int_ = __lhs;
-                operator_eq_8(_x, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Tmpl_int_ {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _x: *const Tmpl_int_ = __lhs;
-                operator_eq_8(_x, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for Tmpl_int_ {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Tmpl_int_,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Tmpl_int_ = __lhs;
-                operator_lt_9(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    Tmpl_int_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_eq_8(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_eq_8(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_lt_9(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
     return (((*x).v) == ((*y).v));
 }
@@ -411,58 +270,33 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-impl Cpp17EqualityComparableUnsafe for Tmpl_long_ {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Tmpl_long_ = __lhs;
-                operator_eq_11(_x, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for Tmpl_long_ {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _x: *const Tmpl_long_ = __lhs;
-                operator_eq_11(_x, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for Tmpl_long_ {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        Tmpl_long_,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _x: *const Tmpl_long_ = __lhs;
-                operator_lt_12(_x, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    Tmpl_long_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_eq_11(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_eq_11(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_lt_12(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_13(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
@@ -478,43 +312,27 @@ pub unsafe fn operator_eq_13(
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-impl Cpp17EqualityComparableUnsafe for TmplDefaulted_int_ {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        TmplDefaulted_int_,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _arg0: *const TmplDefaulted_int_ = __lhs;
-                operator_eq_13(_arg0, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for TmplDefaulted_int_ {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        TmplDefaulted_int_,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _arg0: *const TmplDefaulted_int_ = __lhs;
-                operator_eq_13(_arg0, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    TmplDefaulted_int_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const TmplDefaulted_int_ = __lhs;
+            operator_eq_13(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const TmplDefaulted_int_ = __lhs;
+            operator_eq_13(_arg0, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

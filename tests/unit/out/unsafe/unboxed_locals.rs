@@ -21,7 +21,6 @@ pub unsafe fn inc_1(r: *mut i32) {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -68,17 +67,18 @@ pub unsafe trait Shape {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
+    DestructibleUnsafe,
     CopyableUnsafe,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Square {
     pub side: i32,
 }
-impl Default for Square {
-    fn default() -> Self {
-        unsafe { Square { side: 2 } }
+impl Square {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).side).write(2);
     }
 }
 pub fn main() {
@@ -170,10 +170,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut __tmp_0;
-            if <i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
-            ) {
+            if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -189,7 +186,7 @@ unsafe fn main_0() -> i32 {
     let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0));
     (unsafe { set_0(data.as_mut_ptr(), 8) });
     assert!(((data[(0_usize)]) == (8)));
-    let mut square: Square = <Square>::default();
+    object_unsafe!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);
     assert!(((unsafe { (*shape).scale(3,) }) == (6)));
     return 0;

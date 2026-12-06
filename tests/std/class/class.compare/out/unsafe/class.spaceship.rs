@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -61,122 +60,52 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-impl Cpp17EqualityComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            !(unsafe {
-                p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
+comparisons_unsafe!(
+    p1_memberwise_in_declaration_order_Date,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             (unsafe {
                 p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe {
+            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+        })
+    },
+);
 pub unsafe fn test_0() {
     let mut earlier: p1_memberwise_in_declaration_order_Date =
         p1_memberwise_in_declaration_order_Date {
@@ -254,7 +183,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -293,110 +221,46 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-impl Cpp17EqualityComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            (unsafe {
-                p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            !(unsafe {
-                p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparableUnsafe for p2_common_comparison_category_Reading {
-    comparison_unsafe!(
-        ThreeWayComparableUnsafe,
-        three_way,
-        Category = libcc2rs::PartialOrdering,
-        |__lhs, __rhs| {
+comparisons_unsafe!(
+    p2_common_comparison_category_Reading,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
             (unsafe {
                 p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-}
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
+        (unsafe { p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 pub unsafe fn test_1() {
     let mut low: p2_common_comparison_category_Reading = p2_common_comparison_category_Reading {
         sensor: 1,
@@ -434,7 +298,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -453,82 +316,37 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for weak_ordering_from_user_operator_Fraction {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for weak_ordering_from_user_operator_Fraction {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
+comparisons_unsafe!(
+    weak_ordering_from_user_operator_Fraction,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+);
 pub unsafe fn test_2() {
     let mut half: weak_ordering_from_user_operator_Fraction =
         weak_ordering_from_user_operator_Fraction {
@@ -580,8 +398,8 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
-                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
+                __a.bind(),
+                __b.bind(),
             ) {
                 __b
             } else {
@@ -596,8 +414,8 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
-                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
+                __b.bind(),
+                __a.bind(),
             ) {
                 __b
             } else {
@@ -617,7 +435,6 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -642,82 +459,49 @@ impl partial_ordering_from_user_operator_Interval {
         return libcc2rs::PARTIAL_ORDERING_UNORDERED;
     }
 }
-impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                (unsafe {
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl LessEqualComparableUnsafe for partial_ordering_from_user_operator_Interval {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                (unsafe {
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for partial_ordering_from_user_operator_Interval {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                (unsafe {
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-}
+comparisons_unsafe!(
+    partial_ordering_from_user_operator_Interval,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        )
+    },
+);
 pub unsafe fn test_3() {
     let mut early: partial_ordering_from_user_operator_Interval =
         partial_ordering_from_user_operator_Interval { low: 1, high: 3 };

@@ -194,55 +194,23 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 struct ComparisonTrait {
-  RecordTrait trait;
   clang::BinaryOperatorKind op;
-  const char *method;
-  const char *test_method;
-  const char *result;
+  const char *name;
+  bool has_test = true;
 };
 
-inline constexpr ComparisonTrait kCpp17EqualityComparable{
-    {nullptr, {"Cpp17EqualityComparable"}, {"Cpp17EqualityComparableUnsafe"}},
-    clang::BO_EQ,
-    "equal",
-    "is_equal",
-    "EqualResult"};
-inline constexpr ComparisonTrait kNotEqualComparable{
-    {nullptr, {"NotEqualComparable"}, {"NotEqualComparableUnsafe"}},
-    clang::BO_NE,
-    "not_equal",
-    "is_not_equal",
-    "NotEqualResult"};
-inline constexpr ComparisonTrait kLessThanComparable{
-    {nullptr, {"LessThanComparable"}, {"LessThanComparableUnsafe"}},
-    clang::BO_LT,
-    "less",
-    "is_less",
-    "Result"};
-inline constexpr ComparisonTrait kGreaterThanComparable{
-    {nullptr, {"GreaterThanComparable"}, {"GreaterThanComparableUnsafe"}},
-    clang::BO_GT,
-    "greater",
-    "is_greater",
-    "GreaterResult"};
-inline constexpr ComparisonTrait kLessEqualComparable{
-    {nullptr, {"LessEqualComparable"}, {"LessEqualComparableUnsafe"}},
-    clang::BO_LE,
-    "less_equal",
-    "is_less_equal",
-    "LessEqualResult"};
-inline constexpr ComparisonTrait kGreaterEqualComparable{
-    {nullptr, {"GreaterEqualComparable"}, {"GreaterEqualComparableUnsafe"}},
-    clang::BO_GE,
-    "greater_equal",
-    "is_greater_equal",
-    "GreaterEqualResult"};
-inline constexpr ComparisonTrait kThreeWayComparable{
-    {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
-    clang::BO_Cmp,
-    "three_way",
-    nullptr,
-    "Category"};
+inline constexpr ComparisonTrait kCpp17EqualityComparable{clang::BO_EQ,
+                                                          "equal"};
+inline constexpr ComparisonTrait kNotEqualComparable{clang::BO_NE, "not_equal"};
+inline constexpr ComparisonTrait kLessThanComparable{clang::BO_LT, "less"};
+inline constexpr ComparisonTrait kGreaterThanComparable{clang::BO_GT,
+                                                        "greater"};
+inline constexpr ComparisonTrait kLessEqualComparable{clang::BO_LE,
+                                                      "less_equal"};
+inline constexpr ComparisonTrait kGreaterEqualComparable{clang::BO_GE,
+                                                         "greater_equal"};
+inline constexpr ComparisonTrait kThreeWayComparable{clang::BO_Cmp, "three_way",
+                                                     false};
 
 inline constexpr const ComparisonTrait *kRelationalComparisonTraits[] = {
     &kCpp17EqualityComparable, &kNotEqualComparable,  &kLessThanComparable,
@@ -355,16 +323,11 @@ bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);
 
 bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
-// The call of a translated constructor that init, the initializer of an
-// object, is. The constructor can construct the object in its storage, as it
-// is translated to a function that receives the storage.
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init);
-
 bool UsesReturnSlot(clang::QualType type);
 
 bool IsReturnSlotCall(const clang::Expr *expr);
 
-const clang::Expr *GetPlacementInitializer(const clang::Expr *init);
+bool BuildsInStorage(const clang::Expr *expr);
 
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
@@ -566,6 +529,14 @@ clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,
                                            clang::CXXConstructorDecl *ctor,
                                            llvm::ArrayRef<clang::Expr *> args);
 
+clang::CXXConstructExpr *
+MakeDefaultConstructExpr(clang::ASTContext &ctx,
+                         const clang::CXXRecordDecl *decl,
+                         clang::CXXConstructorDecl *ctor);
+
+clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
+                                                     clang::CXXNewExpr *expr);
+
 std::optional<clang::ArrayRef<clang::TemplateArgument>>
 GetTemplateArgs(clang::QualType qual_type, clang::Expr *expr = nullptr);
 
@@ -587,6 +558,15 @@ bool RefersToPointer(const clang::Stmt *stmt);
 
 bool DefaultInitHasSideEffects(const clang::ASTContext &ctx,
                                clang::QualType type);
+
+bool IsTriviallyDefaultConstructible(const clang::RecordDecl *decl);
+
+clang::Expr *GetFieldInitializer(const clang::CXXConstructorDecl *ctor,
+                                 const clang::FieldDecl *field);
+
+bool HasValueDefaultConstructor(const clang::RecordDecl *decl);
+
+bool ConstructsDefaultValue(const clang::CXXConstructorDecl *ctor);
 
 bool ReferencesThis(const clang::Stmt *stmt);
 

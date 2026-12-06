@@ -44,8 +44,8 @@ fn main_0() -> i32 {
                                     rows.decay().offset(0_usize).decay().offset((3) as isize),
                                 ));
                                 while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-                                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                                    __it.as_pointer().bind(),
+                                    __last.as_pointer().bind(),
                                 ) {
                                     let __i = __v.borrow().len();
                                     __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -73,8 +73,8 @@ fn main_0() -> i32 {
                                     rows.decay().offset(0_usize).decay().offset((3) as isize),
                                 ));
                                 while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-                                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                                    __it.as_pointer().bind(),
+                                    __last.as_pointer().bind(),
                                 ) {
                                     let __i = __v.borrow().len();
                                     __v.borrow_mut().push(ZeroInitialization::zero_init());

@@ -24,7 +24,6 @@ impl p1_template_constructor_from_own_type_Probe {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -60,7 +59,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -74,12 +72,10 @@ impl p1_implicit_conversion_by_constructor_Meters {
     }
 }
 pub unsafe fn test_1() {
-    let mut m: p1_implicit_conversion_by_constructor_Meters = {
-        let mut __v: p1_implicit_conversion_by_constructor_Meters =
-            ZeroInitializationUnsafe::zero_init();
-        p1_implicit_conversion_by_constructor_Meters::constructor_1(&raw mut __v, 5);
-        __v
-    };
+    object_unsafe!(
+        m,
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
+    );
     assert!(((m.value) == (5)));
     let mut source: (i32, i32) = (3, 4);
     let mut copied: (p1_implicit_conversion_by_constructor_Meters, i64) = {
@@ -133,7 +129,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -149,11 +144,7 @@ impl p2_explicit_constructor_Celsius {
 pub unsafe fn test_2() {
     object_unsafe!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
     assert!(((direct.degrees) == (3)));
-    let mut cast: p2_explicit_constructor_Celsius = {
-        let mut __v: p2_explicit_constructor_Celsius = ZeroInitializationUnsafe::zero_init();
-        p2_explicit_constructor_Celsius::constructor_1(&raw mut __v, 4);
-        __v
-    };
+    object_unsafe!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
     assert!(((cast.degrees) == (4)));
     let mut converted: (p2_explicit_constructor_Celsius, i32) =
         match ((&mut (5, 6) as *mut (i32, i32)),) {
@@ -185,7 +176,6 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -201,7 +191,6 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

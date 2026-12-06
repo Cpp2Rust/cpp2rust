@@ -31,17 +31,14 @@ where
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
     while <T1 as NotEqualComparable>::is_not_equal(
-        LvalueRef::<Const<T1>>::bind(__first.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __first.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) {
         object!(__value, T4, |__this| ConvertibleTo::convert(
             LvalueRef::<T3>::bind(__first.borrow().iter_deref()),
             __this
         ));
-        MoveAssignable::move_assign(
-            __out.iter_deref(),
-            RvalueRef::<T4>::bind(__value.as_pointer()),
-        );
+        MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
         __first.borrow_mut().iter_inc();
         __out.iter_inc();
     }
@@ -56,11 +53,11 @@ fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while <T1 as NotEqualComparable>::is_not_equal(
-        LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) && !<T3 as Cpp17EqualityComparable<T2>>::is_equal(
-        LvalueRef::<Const<T3>>::bind(__it.borrow().iter_deref()),
-        LvalueRef::<Const<T2>>::bind(a2.clone()),
+        __it.borrow().iter_deref().bind(),
+        a2.clone().bind(),
     ) {
         __it.borrow_mut().iter_inc();
     }
@@ -92,17 +89,17 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __best = __it.borrow().clone();
     if <T1 as NotEqualComparable>::is_not_equal(
-        LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) {
         __it.borrow_mut().iter_inc();
         while <T1 as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             if <T2 as LessThanComparable>::is_less(
-                LvalueRef::<Const<T2>>::bind(__best.iter_deref()),
-                LvalueRef::<Const<T2>>::bind(__it.borrow().iter_deref()),
+                __best.iter_deref().bind(),
+                __it.borrow().iter_deref().bind(),
             ) {
                 __best = __it.borrow().clone();
             }
@@ -123,20 +120,20 @@ fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopy
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     if <T1 as Cpp17EqualityComparable>::is_equal(
-        LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) {
         __last.borrow().clone()
     } else {
         let mut __write = __it.borrow().clone();
         __it.borrow_mut().iter_inc();
         while <T1 as NotEqualComparable>::is_not_equal(
-            LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             if !<T2 as Cpp17EqualityComparable>::is_equal(
-                LvalueRef::<Const<T2>>::bind(__write.iter_deref()),
-                LvalueRef::<Const<T2>>::bind(__it.borrow().iter_deref()),
+                __write.iter_deref().bind(),
+                __it.borrow().iter_deref().bind(),
             ) {
                 __write.iter_inc();
                 __write
@@ -154,8 +151,8 @@ fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while <T1 as NotEqualComparable>::is_not_equal(
-        LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) {
         __it.borrow().iter_deref().write(Clone::clone(&a2));
         __it.borrow_mut().iter_inc();
@@ -168,8 +165,8 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
     while <T1 as NotEqualComparable>::is_not_equal(
-        LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
     ) {
         __bytes.push(__it.borrow().iter_deref().read() as u8);
         __it.borrow_mut().iter_inc();
@@ -199,10 +196,7 @@ where
 }
 
 fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if <T1 as LessThanComparable>::is_less(
-        LvalueRef::<Const<T1>>::bind(a1.clone()),
-        LvalueRef::<Const<T1>>::bind(a0.clone()),
-    ) {
+    if <T1 as LessThanComparable>::is_less(a1.clone().bind(), a0.clone().bind()) {
         a1
     } else {
         a0
@@ -210,10 +204,7 @@ fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
 }
 
 fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if <T1 as LessThanComparable>::is_less(
-        LvalueRef::<Const<T1>>::bind(a0.clone()),
-        LvalueRef::<Const<T1>>::bind(a1.clone()),
-    ) {
+    if <T1 as LessThanComparable>::is_less(a0.clone().bind(), a1.clone().bind()) {
         a1
     } else {
         a0

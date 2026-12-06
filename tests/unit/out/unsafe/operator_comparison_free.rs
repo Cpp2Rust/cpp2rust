@@ -15,133 +15,71 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }
-impl Cpp17EqualityComparableUnsafe for S {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_eq_0(_a, __rhs)
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_ne_1(_a, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_lt_2(_a, __rhs)
-            })
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for S {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_gt_3(_a, __rhs)
-            })
-        }
-    );
-}
-impl LessEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        LessEqualComparableUnsafe,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_le_4(_a, __rhs)
-            })
-        }
-    );
-}
-impl GreaterEqualComparableUnsafe for S {
-    comparison_unsafe!(
-        GreaterEqualComparableUnsafe,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_ge_5(_a, __rhs)
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe<i32> for S {
-    comparison_unsafe!(
-        LessThanComparableUnsafe<i32>,
-        less,
-        is_less,
-        Result = bool,
-        i32,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_lt_6(_a, (*__rhs))
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe<S> for i32 {
-    comparison_unsafe!(
-        LessThanComparableUnsafe<S>,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: i32 = (*__lhs);
-                operator_lt_7(_a, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_ne_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_lt_2(_a, __rhs)
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_gt_3(_a, __rhs)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_le_4(_a, __rhs)
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_ge_5(_a, __rhs)
+        })
+    },
+);
+comparisons_unsafe!(
+    S,
+    i32,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const S = __lhs;
+            operator_lt_6(_a, (*__rhs))
+        })
+    },
+);
+comparisons_unsafe!(
+    i32,
+    S,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = (*__lhs);
+            operator_lt_7(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_0(a: *const S, b: *const S) -> bool {
     return (((*a).v) == ((*b).v));
 }
@@ -175,73 +113,39 @@ pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
 pub struct V {
     pub v: i32,
 }
-impl Cpp17EqualityComparableUnsafe for V {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        V,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: V = (*__lhs);
-                operator_eq_8(_a, (*__rhs))
-            })
-        }
-    );
-}
-impl NotEqualComparableUnsafe for V {
-    comparison_unsafe!(
-        NotEqualComparableUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        V,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: V = (*__lhs);
-                operator_ne_9(_a, (*__rhs))
-            })
-        }
-    );
-}
-impl LessThanComparableUnsafe for V {
-    comparison_unsafe!(
-        LessThanComparableUnsafe,
-        less,
-        is_less,
-        Result = bool,
-        V,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: V = (*__lhs);
-                operator_lt_10(_a, (*__rhs))
-            })
-        }
-    );
-}
-impl GreaterThanComparableUnsafe for V {
-    comparison_unsafe!(
-        GreaterThanComparableUnsafe,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        V,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: V = (*__lhs);
-                operator_gt_11(_a, (*__rhs))
-            })
-        }
-    );
-}
+comparisons_unsafe!(
+    V,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: V = (*__lhs);
+            operator_eq_8(_a, (*__rhs))
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: V = (*__lhs);
+            operator_ne_9(_a, (*__rhs))
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: V = (*__lhs);
+            operator_lt_10(_a, (*__rhs))
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: V = (*__lhs);
+            operator_gt_11(_a, (*__rhs))
+        })
+    },
+);
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }

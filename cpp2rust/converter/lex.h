@@ -63,7 +63,6 @@ inline constexpr const char kMut[] = "mut";
 } // namespace keyword
 
 namespace token {
-inline constexpr const char kDefault[] = "Default::default()";
 inline constexpr const char kIgnoreRule[] = "libcc2rs::IgnoreRule";
 } // namespace token
 } // namespace cpp2rust

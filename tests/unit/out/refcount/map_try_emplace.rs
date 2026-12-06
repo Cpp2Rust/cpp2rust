@@ -31,7 +31,7 @@ pub struct Item {
 }
 impl Item {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
@@ -51,13 +51,7 @@ impl Item {
 }
 impl Default for Item {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Item::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Item { value: 0 } }
     }
 }
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
@@ -85,7 +79,7 @@ pub struct RefItem {
 }
 impl RefItem {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = counter.as_pointer();
@@ -100,13 +94,7 @@ impl RefItem {
 }
 impl Default for RefItem {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<RefItem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                RefItem::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { RefItem { value: 0 } }
     }
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
@@ -307,7 +295,7 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(({ (*result.borrow()) .0 .as_pointer()  })), LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind((__tmp_6 ).clone()), ) } } ;
+                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind(), ((__tmp_6 ).clone()).bind()) } } ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)

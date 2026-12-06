@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -30,16 +29,10 @@ impl Lt {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
-impl LessThanComparable for Lt {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Lt,
-        |__lhs, __rhs| { ({ Lt::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Lt,
+    is_less = |__lhs, __rhs| { ({ Lt::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -50,7 +43,6 @@ impl LessThanComparable for Lt {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -64,26 +56,11 @@ impl Eq {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-impl Cpp17EqualityComparable for Eq {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Eq,
-        |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Eq {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Eq,
-        |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Eq,
+    is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -94,7 +71,6 @@ impl NotEqualComparable for Eq {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -114,82 +90,26 @@ impl Cmp {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-impl Cpp17EqualityComparable for Cmp {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Cmp {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Cmp {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterThanComparable for Cmp {
-    comparison!(
-        GreaterThanComparable,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl LessEqualComparable for Cmp {
-    comparison!(
-        LessEqualComparable,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl GreaterEqualComparable for Cmp {
-    comparison!(
-        GreaterEqualComparable,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-}
-impl ThreeWayComparable for Cmp {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| { ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Cmp,
+    is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -200,7 +120,6 @@ impl ThreeWayComparable for Cmp {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -209,36 +128,12 @@ pub struct Free {
     #[offset(0)]
     pub v: i32,
 }
-impl Cpp17EqualityComparable for Free {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Free,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Free {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Free,
-        |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Free {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Free,
-        |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Free,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_lt_1(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
@@ -261,7 +156,6 @@ pub fn operator_lt_3(a: Ptr<Wrapped_int_>, b: Ptr<Wrapped_int_>) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -270,36 +164,12 @@ pub struct Wrapped_int_ {
     #[offset(0)]
     pub v: i32,
 }
-impl Cpp17EqualityComparable for Wrapped_int_ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        Wrapped_int_,
-        |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl NotEqualComparable for Wrapped_int_ {
-    comparison!(
-        NotEqualComparable,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        Wrapped_int_,
-        |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for Wrapped_int_ {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        Wrapped_int_,
-        |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons!(
+    Wrapped_int_,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -335,11 +205,11 @@ fn main_0() -> i32 {
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
             while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
-                LvalueRef::<Const<Eq>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<Eq>>::bind(two.as_pointer().clone()),
+                __it.borrow().iter_deref().bind(),
+                two.as_pointer().clone().bind(),
             ) {
                 __it.borrow_mut().iter_inc();
             }
@@ -354,11 +224,11 @@ fn main_0() -> i32 {
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
             while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
-                LvalueRef::<Const<Eq>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<Eq>>::bind(nine.as_pointer().clone()),
+                __it.borrow().iter_deref().bind(),
+                nine.as_pointer().clone().bind(),
             ) {
                 __it.borrow_mut().iter_inc();
             }
@@ -369,8 +239,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_1, __tmp_2) => {
             Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind((__tmp_1).clone()),
-                LvalueRef::<Const<RandomAccessIterator<Eq>>>::bind((__tmp_2).clone()),
+                ((__tmp_1).clone()).bind(),
+                ((__tmp_2).clone()).bind(),
             )
         }
     });
@@ -397,11 +267,11 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Cmp>> =
                 Rc::new(RefCell::new(cmps.decay().end()));
             while <RandomAccessIterator<Cmp> as NotEqualComparable>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Cmp>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Cmp>>>::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) && !<Cmp as Cpp17EqualityComparable<Cmp>>::is_equal(
-                LvalueRef::<Const<Cmp>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<Cmp>>::bind(three.as_pointer().clone()),
+                __it.borrow().iter_deref().bind(),
+                three.as_pointer().clone().bind(),
             ) {
                 __it.borrow_mut().iter_inc();
             }
@@ -428,11 +298,11 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Free>> =
                 Rc::new(RefCell::new(frees.decay().end()));
             while <RandomAccessIterator<Free> as NotEqualComparable>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Free>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Free>>>::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) && !<Free as Cpp17EqualityComparable<Free>>::is_equal(
-                LvalueRef::<Const<Free>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<Free>>::bind(ftwo.as_pointer().clone()),
+                __it.borrow().iter_deref().bind(),
+                ftwo.as_pointer().clone().bind(),
             ) {
                 __it.borrow_mut().iter_inc();
             }

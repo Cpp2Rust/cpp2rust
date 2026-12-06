@@ -78,17 +78,6 @@ impl Point {
         (*this).x += 100;
     }
 }
-impl Default for Point {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
-                Point::constructor_3(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

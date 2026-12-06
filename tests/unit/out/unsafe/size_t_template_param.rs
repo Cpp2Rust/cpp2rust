@@ -19,7 +19,6 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -42,7 +41,6 @@ impl PtrCtor_unsigned_long_ {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
