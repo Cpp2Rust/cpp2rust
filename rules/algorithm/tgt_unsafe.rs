@@ -7,12 +7,13 @@ use std::io::{Seek, Write};
 unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let mut __order: Vec<isize> = (0..__n).collect();
+    // TODO: C++ sort calls operator< once per comparison; this calls it twice.
     __order.sort_by(|&__x, &__y| {
-        let __a = a0.iter_at(__x) as *const _;
-        let __b = a0.iter_at(__y) as *const _;
-        if LessThanComparableUnsafe::less(__a, __b) {
+        let __a = a0.iter_at(__x) as *const T2;
+        let __b = a0.iter_at(__y) as *const T2;
+        if <T2 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
             std::cmp::Ordering::Less
-        } else if LessThanComparableUnsafe::less(__b, __a) {
+        } else if <T2 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
             std::cmp::Ordering::Greater
         } else {
             std::cmp::Ordering::Equal
@@ -42,33 +43,30 @@ where
 {
     let mut __first = a0;
     let mut __out = a2;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &a1) {
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__first).bind(), (&a1).bind())
+    {
         object_unsafe!(__value, T4, |__this| ConvertibleToUnsafe::convert(
             LvalueRefUnsafe::<T3>::bind(__first.iter_deref()),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            __out.iter_deref(),
-            RvalueRefUnsafe::<T4>::bind(&raw mut __value),
-        );
+        MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
         __first.iter_inc();
         __out.iter_inc();
     }
     __out
 }
 
-unsafe fn f3<
-    T1: UnsafeCppInputIterator<T3>,
-    T2: WeaklyEqualityComparableWithUnsafe<T3>,
-    T3: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparableUnsafe<T2>>(
     a0: T1,
     a1: T1,
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1)
-        && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &a2)
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind())
+        && !<T3 as Cpp17EqualityComparableUnsafe<T2>>::is_equal(
+            __it.iter_deref().bind(),
+            (&a2).bind(),
+        )
     {
         __it.iter_inc();
     }
@@ -103,13 +101,14 @@ where
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
-    if WeaklyEqualityComparableWithUnsafe::not_equal(&a0, &a1) {
+    if <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&a0).bind(), (&a1).bind()) {
         let mut __it = a0;
         __it.iter_inc();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
-            if LessThanComparableUnsafe::less(
-                __best.iter_deref() as *const _,
-                __it.iter_deref() as *const _,
+        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind())
+        {
+            if <T2 as LessThanComparableUnsafe>::is_less(
+                __best.iter_deref().bind(),
+                __it.iter_deref().bind(),
             ) {
                 __best = __it.clone();
             }
@@ -125,22 +124,22 @@ unsafe fn f9<T1: SwappableUnsafe>(a0: *mut T1, a1: *mut T1) {
     SwappableUnsafe::swap(&mut *__a, __b)
 }
 
-unsafe fn f10<
-    T1: UnsafeCppInputIterator<T2>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2> + Clone,
->(
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<T2> + Clone>(
     a0: T1,
     a1: T1,
 ) -> T1 {
-    if WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1) {
+    if <T1 as Cpp17EqualityComparableUnsafe>::is_equal((&a0).bind(), (&a1).bind()) {
         a1
     } else {
         let mut __write = a0.clone();
         let mut __it = a0;
         __it.iter_inc();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
-            if !WeaklyEqualityComparableWithUnsafe::equal(&*__write.iter_deref(), __it.iter_deref())
-            {
+        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind())
+        {
+            if !<T2 as Cpp17EqualityComparableUnsafe>::is_equal(
+                __write.iter_deref().bind(),
+                __it.iter_deref().bind(),
+            ) {
                 __write.iter_inc();
                 *__write.iter_deref() = (*__it.iter_deref()).clone();
             }
@@ -153,7 +152,7 @@ unsafe fn f10<
 
 unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
         *__it.iter_deref() = Clone::clone(&a2);
         __it.iter_inc();
     }
@@ -167,7 +166,7 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
         __bytes.push(*__it.iter_deref() as u8);
         __it.iter_inc();
     }
@@ -194,7 +193,7 @@ where
 unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if LessThanComparableUnsafe::less(__b, __a) {
+    if <T1 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
         __b
     } else {
         __a
@@ -204,7 +203,7 @@ unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *co
 unsafe fn f17<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if LessThanComparableUnsafe::less(__a, __b) {
+    if <T1 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
         __b
     } else {
         __a

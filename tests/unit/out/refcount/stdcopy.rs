@@ -42,15 +42,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            __first.as_pointer().bind(),
+            __last.as_pointer().bind(),
+        ) {
             object!(__value, i32, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(
-                __out.iter_deref(),
-                RvalueRef::<i32>::bind(__value.as_pointer()),
-            );
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -65,15 +65,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = widened.decay().begin();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            __first.as_pointer().bind(),
+            __last.as_pointer().bind(),
+        ) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(
-                __out.iter_deref(),
-                RvalueRef::<i64>::bind(__value.as_pointer()),
-            );
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -98,15 +98,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = constructed.decay().begin();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            __first.as_pointer().bind(),
+            __last.as_pointer().bind(),
+        ) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(
-                __out.iter_deref(),
-                RvalueRef::<Degrees>::bind(__value.as_pointer()),
-            );
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -126,15 +126,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = floating.decay().begin();
-        while <Ptr<i64>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i64> as WeaklyEqualityComparableWith>::is_not_equal(
+            __first.as_pointer().bind(),
+            __last.as_pointer().bind(),
+        ) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i64>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(
-                __out.iter_deref(),
-                RvalueRef::<f64>::bind(__value.as_pointer()),
-            );
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }

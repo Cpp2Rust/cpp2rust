@@ -168,7 +168,7 @@ unsafe fn f92<
 ) -> Vec<T1> {
     let mut __v: Vec<T1> = Vec::new();
     let mut __it = a0;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
+    while <T3 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
         __v.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(
             __v.as_mut_ptr().add(__v.len() - 1),
@@ -218,7 +218,7 @@ unsafe fn f101<
     let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
     let mut __tmp: Vec<T1> = Vec::new();
     let mut __it = a2;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a3) {
+    while <T3 as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&a3).bind()) {
         __tmp.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(
             __tmp.as_mut_ptr().add(__tmp.len() - 1),
@@ -252,9 +252,9 @@ fn f104<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
 
 unsafe fn f105<'a, T1: CopyConstructibleUnsafe>(
     a0: &'a mut Vec<T1>,
-    a1: *const Vec<T1>,
+    a1: LvalueRefUnsafe<Const<Vec<T1>>>,
 ) -> &'a mut Vec<T1> {
-    CopyAssignableUnsafe::copy_assign(&raw mut *a0, LvalueRefUnsafe::bind(a1));
+    CopyAssignableUnsafe::copy_assign(&raw mut *a0, a1);
     a0
 }
 

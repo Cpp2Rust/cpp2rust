@@ -493,15 +493,89 @@ impl<T: FnSig> PartialEq for FnPtr<T> {
 
 impl<T: FnSig> Eq for FnPtr<T> {}
 
+impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {
+    type EqualResult = bool;
+
+    fn equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(a, b));
+    }
+
+    fn is_equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| a.addr == b.addr))
+    }
+}
+
 impl<T: FnSig> crate::WeaklyEqualityComparableWith for FnPtr<T> {
-    fn equal(this: crate::Ptr<Self>, rhs: crate::Ptr<Self>) -> bool {
-        this.with(|a| rhs.with(|b| a.addr == b.addr))
+    type NotEqualResult = bool;
+
+    fn not_equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(
+            a, b,
+        ));
+    }
+
+    fn is_not_equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| a.addr != b.addr))
+    }
+}
+
+impl<T: FnSig> crate::Cpp17EqualityComparableUnsafe for FnPtr<T> {
+    type EqualResult = bool;
+
+    unsafe fn equal(
+        __return: *mut bool,
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) {
+        unsafe {
+            __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(
+                a, b,
+            ))
+        }
+    }
+
+    unsafe fn is_equal(
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) -> bool {
+        unsafe { (*a.as_const_ptr()).addr == (*b.as_const_ptr()).addr }
     }
 }
 
 impl<T: FnSig> crate::WeaklyEqualityComparableWithUnsafe for FnPtr<T> {
-    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
-        unsafe { (*this).addr == (*rhs).addr }
+    type NotEqualResult = bool;
+
+    unsafe fn not_equal(
+        __return: *mut bool,
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) {
+        unsafe {
+            __return.write(<Self as crate::WeaklyEqualityComparableWithUnsafe>::is_not_equal(a, b))
+        }
+    }
+
+    unsafe fn is_not_equal(
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) -> bool {
+        unsafe { (*a.as_const_ptr()).addr != (*b.as_const_ptr()).addr }
     }
 }
 

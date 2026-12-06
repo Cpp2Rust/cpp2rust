@@ -207,11 +207,19 @@ unsafe fn main_0() -> i32 {
                                                         & ((((result.1) as i32) == (!(hit) as i32))
                                                             as i32))
                                                         != 0;
-                                                    let mut found: bool =
-                                                        WeaklyEqualityComparableWithUnsafe::equal(
-                                                            &result.0,
-                                                            &m.find(&key),
-                                                        );
+                                                    let mut found: bool = match ((&mut m.find(&key)
+                                                        as *const UnsafeBidirectionalIterator<(
+                                                            i32,
+                                                            i32,
+                                                        )>),)
+                                                    {
+                                                        (__tmp_6,) => {
+                                                            Cpp17EqualityComparableUnsafe::is_equal(
+                                                                (&mut result.0).bind(),
+                                                                (__tmp_6).bind(),
+                                                            )
+                                                        }
+                                                    };
                                                     ok = ((ok as i32) & (found as i32)) != 0;
                                                     ok = ((ok as i32)
                                                         & ((((*result.0.iter_deref()).0) == (key))
@@ -266,9 +274,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_6,) => items.try_emplace(key, || {
+            (__tmp_7,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_6));
+                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_7));
                 __v
             }),
         };
@@ -282,9 +290,9 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((!(hit.1)) && (((*hit.0.iter_deref()).1.value) == (10))) as i32)) != 0;
     let mut move_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_7,) => items.try_emplace(key, || {
+            (__tmp_8,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_7));
+                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_8));
                 __v
             }),
         };
@@ -299,9 +307,9 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     let mut copied: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_8,) => items.try_emplace(key, || {
+            (__tmp_9,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_8));
+                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_9));
                 __v
             }),
         };
@@ -316,9 +324,9 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     let mut moved: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_9,) => items.try_emplace(key, || {
+            (__tmp_10,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_9));
+                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_10));
                 __v
             }),
         };
@@ -344,9 +352,9 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
     let mut ref_hit: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
-            (__tmp_10,) => refs.try_emplace(key, || {
+            (__tmp_11,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_10), 2);
+                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_11), 2);
                 __v
             }),
         };
@@ -359,9 +367,9 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     let mut ref_new: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
-            (__tmp_11,) => refs.try_emplace(key, || {
+            (__tmp_12,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_11), 2);
+                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_12), 2);
                 __v
             }),
         };
@@ -384,15 +392,15 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
     };
     let mut temporary_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_13: Item = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_14: Item = ZeroInitializationUnsafe::zero_init();
         match (({
-            Item::constructor_2(&raw mut __tmp_13, 30);
-            &mut __tmp_13
+            Item::constructor_2(&raw mut __tmp_14, 30);
+            &mut __tmp_14
         } as *mut Item),)
         {
-            (__tmp_12,) => items.try_emplace(key, || {
+            (__tmp_13,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_12));
+                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_13));
                 __v
             }),
         }
@@ -407,15 +415,15 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     key.prefix_inc();
     let mut temporary_new: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_15: Item = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_16: Item = ZeroInitializationUnsafe::zero_init();
         match (({
-            Item::constructor_2(&raw mut __tmp_15, 40);
-            &mut __tmp_15
+            Item::constructor_2(&raw mut __tmp_16, 40);
+            &mut __tmp_16
         } as *mut Item),)
         {
-            (__tmp_14,) => items.try_emplace(key, || {
+            (__tmp_15,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_14));
+                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_15));
                 __v
             }),
         }

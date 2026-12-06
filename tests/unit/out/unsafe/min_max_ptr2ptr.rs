@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
     let mut r1: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if LessThanComparableUnsafe::less(__a, __b) {
+        if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
             __b
         } else {
             __a
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     let mut r2: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if LessThanComparableUnsafe::less(__b, __a) {
+        if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
             __b
         } else {
             __a
@@ -45,7 +45,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if LessThanComparableUnsafe::less(__b, __a) {
+            if <*mut i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if LessThanComparableUnsafe::less(__b, __a) {
+            if <*mut i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if LessThanComparableUnsafe::less(__a, __b) {
+            if <*mut i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if LessThanComparableUnsafe::less(__a, __b) {
+            if <*mut i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a

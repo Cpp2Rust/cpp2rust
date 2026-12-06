@@ -29,10 +29,16 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-impl LessThanComparable for Key {
-    fn less(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-        return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
-    }
+comparisons!(
+    Key,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
+);
+pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+    return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
+}
+pub fn operator_eq_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+    return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
 #[derive(
     Copy,
@@ -73,11 +79,7 @@ fn main_0() -> i32 {
         identity: 7,
     }));
     ok = {
-        ((ok as i32)
-            & ((WeaklyEqualityComparableWith::equal(
-                distinct_a.as_pointer(),
-                distinct_b.as_pointer(),
-            )) as i32))
+        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
@@ -118,9 +120,10 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_0,) => {
-                    WeaklyEqualityComparableWith::equal(a_it.as_pointer(), (__tmp_0).clone())
-                }
+                (__tmp_0,) => Cpp17EqualityComparable::is_equal(
+                    (a_it.as_pointer()).bind(),
+                    ((__tmp_0).clone()).bind(),
+                ),
             }) as i32))
             != 0
     };
@@ -131,9 +134,10 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_1,) => {
-                    WeaklyEqualityComparableWith::equal(b_it.as_pointer(), (__tmp_1).clone())
-                }
+                (__tmp_1,) => Cpp17EqualityComparable::is_equal(
+                    (b_it.as_pointer()).bind(),
+                    ((__tmp_1).clone()).bind(),
+                ),
             }) as i32))
             != 0
     };
@@ -146,9 +150,10 @@ fn main_0() -> i32 {
             ))
             .as_pointer(),)
             {
-                (__tmp_2,) => {
-                    WeaklyEqualityComparableWith::not_equal(b_it.as_pointer(), (__tmp_2).clone())
-                }
+                (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
+                    (b_it.as_pointer()).bind(),
+                    ((__tmp_2).clone()).bind(),
+                ),
             }) as i32))
             != 0
     };
@@ -168,11 +173,7 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ((ok as i32)
-            & ((WeaklyEqualityComparableWith::equal(
-                distinct_a.as_pointer(),
-                distinct_b.as_pointer(),
-            )) as i32))
+        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;
@@ -215,12 +216,7 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & (!({
-                WeaklyEqualityComparableWith::equal(
-                    equivalent_a.as_pointer(),
-                    equivalent_b.as_pointer(),
-                )
-            }) as i32))
+            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
             != 0
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
@@ -264,9 +260,9 @@ fn main_0() -> i32 {
                 ))
                 .as_pointer(),)
                 {
-                    (__tmp_3,) => WeaklyEqualityComparableWith::not_equal(
-                        first_it.as_pointer(),
-                        (__tmp_3).clone(),
+                    (__tmp_3,) => WeaklyEqualityComparableWith::is_not_equal(
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_3).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -281,9 +277,9 @@ fn main_0() -> i32 {
                 )))
                 .as_pointer(),)
                 {
-                    (__tmp_4,) => WeaklyEqualityComparableWith::equal(
-                        first_it.as_pointer(),
-                        (__tmp_4).clone(),
+                    (__tmp_4,) => Cpp17EqualityComparable::is_equal(
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_4).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -297,9 +293,9 @@ fn main_0() -> i32 {
                 )))
                 .as_pointer(),)
                 {
-                    (__tmp_5,) => WeaklyEqualityComparableWith::equal(
-                        first_it.as_pointer(),
-                        (__tmp_5).clone(),
+                    (__tmp_5,) => Cpp17EqualityComparable::is_equal(
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_5).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -343,12 +339,7 @@ fn main_0() -> i32 {
     }
     ok = {
         ((ok as i32)
-            & (!({
-                WeaklyEqualityComparableWith::equal(
-                    equivalent_a.as_pointer(),
-                    equivalent_b.as_pointer(),
-                )
-            }) as i32))
+            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
             != 0
     };
     let later_key: Value<Key> = Rc::new(RefCell::new(Key {
@@ -376,9 +367,9 @@ fn main_0() -> i32 {
                 )))
                 .as_pointer(),)
                 {
-                    (__tmp_6,) => WeaklyEqualityComparableWith::equal(
-                        first_it.as_pointer(),
-                        (__tmp_6).clone(),
+                    (__tmp_6,) => Cpp17EqualityComparable::is_equal(
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_6).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -449,9 +440,10 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_7,) => {
-                    WeaklyEqualityComparableWith::equal(matched_it.as_pointer(), (__tmp_7).clone())
-                }
+                (__tmp_7,) => Cpp17EqualityComparable::is_equal(
+                    (matched_it.as_pointer()).bind(),
+                    ((__tmp_7).clone()).bind(),
+                ),
             }) as i32))
             != 0
     };
@@ -488,9 +480,10 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_8,) => {
-                    WeaklyEqualityComparableWith::equal(matched_it.as_pointer(), (__tmp_8).clone())
-                }
+                (__tmp_8,) => Cpp17EqualityComparable::is_equal(
+                    (matched_it.as_pointer()).bind(),
+                    ((__tmp_8).clone()).bind(),
+                ),
             }) as i32))
             != 0
     };
@@ -510,11 +503,6 @@ fn main_0() -> i32 {
             != 0
     };
     return if ok { 0 } else { 1 };
-}
-impl WeaklyEqualityComparableWith for Key {
-    fn equal(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-        return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

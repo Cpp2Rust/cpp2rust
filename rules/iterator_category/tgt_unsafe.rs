@@ -58,12 +58,18 @@ fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1) -> *mut T2 {
     a0.iter_deref()
 }
 
-unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
+unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    Cpp17EqualityComparableUnsafe::is_equal(a0, a1)
 }
 
-unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    WeaklyEqualityComparableWithUnsafe::not_equal(&a0, &a1)
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    WeaklyEqualityComparableWithUnsafe::is_not_equal(a0, a1)
 }
 
 fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -105,20 +111,32 @@ fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> *mut T2 
     a0.iter_at(a1)
 }
 
-unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    PartiallyOrderedWithUnsafe::less(&a0, &a1)
+unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    LessThanComparableUnsafe::is_less(a0, a1)
 }
 
-unsafe fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    PartiallyOrderedWithUnsafe::greater(&a0, &a1)
+unsafe fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    PartiallyOrderedWithUnsafe::is_greater(a0, a1)
 }
 
-unsafe fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    PartiallyOrderedWithUnsafe::less_equal(&a0, &a1)
+unsafe fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    PartiallyOrderedWithUnsafe::is_less_equal(a0, a1)
 }
 
-unsafe fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    PartiallyOrderedWithUnsafe::greater_equal(&a0, &a1)
+unsafe fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T1>>,
+) -> bool {
+    PartiallyOrderedWithUnsafe::is_greater_equal(a0, a1)
 }
 
 fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {
@@ -136,12 +154,12 @@ fn f26<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
 }
 
 unsafe fn f27<
-    T1: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T2>,
-    T2: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T1>,
+    T1: UnsafeCppInputIterator<T3> + Cpp17EqualityComparableUnsafe<T2>,
+    T2: UnsafeCppInputIterator<T3>,
     T3,
 >(
-    a0: T1,
-    a1: T2,
+    a0: LvalueRefUnsafe<Const<T1>>,
+    a1: LvalueRefUnsafe<Const<T2>>,
 ) -> bool {
-    WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
+    Cpp17EqualityComparableUnsafe::is_equal(a0, a1)
 }

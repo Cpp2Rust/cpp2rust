@@ -33,7 +33,11 @@ pub unsafe fn sum_1(v: *const Vec<i32>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
-        'loop_: while WeaklyEqualityComparableWithUnsafe::not_equal(&it, &(*v).end()) {
+        'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
+            (__tmp_0,) => {
+                WeaklyEqualityComparableWithUnsafe::is_not_equal((&mut it).bind(), (__tmp_0).bind())
+            }
+        } {
             'for_body: {
                 total += (*it.iter_deref());
             }
@@ -72,27 +76,27 @@ unsafe fn main_0() -> i32 {
     assert!(((h.vec_[(0_usize)]) == (7)));
     let mut m: UnsafeMap<i32, (i32, Vec<i32>)> = UnsafeMap::new();
     {
-        let mut __tmp_0: i32;
+        let mut __tmp_1: i32;
         {
-            let mut __tmp_1: i32 = 8;
+            let mut __tmp_2: i32 = 8;
             (*{
-                __tmp_0 = 1;
+                __tmp_1 = 1;
                 &raw mut (*m.subscript_move(
-                    &mut __tmp_0,
+                    &mut __tmp_1,
                     |__k| cpp_move_unsafe!(__k),
                     || Default::default(),
                 ))
             })
-            .push_moved(&mut __tmp_1)
+            .push_moved(&mut __tmp_2)
         }
     };
     {
-        let mut __tmp_2: i32;
+        let mut __tmp_3: i32;
         assert!(
             ((*(*{
-                __tmp_2 = 1;
+                __tmp_3 = 1;
                 &raw mut (*m.subscript_move(
-                    &mut __tmp_2,
+                    &mut __tmp_3,
                     |__k| cpp_move_unsafe!(__k),
                     || Default::default(),
                 ))

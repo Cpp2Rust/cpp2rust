@@ -9,6 +9,7 @@ use std::rc::Rc;
 fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let mut __order: Vec<isize> = (0..__n).collect();
+    // TODO: C++ sort calls operator< once per comparison; this calls it twice.
     __order.sort_by(|&__x, &__y| cpp_cmp(&a0.iter_at(__x), &a0.iter_at(__y)));
     reorder(__order, |__i| a0.iter_at(__i));
 }
@@ -29,36 +30,35 @@ where
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
-    while <T1 as WeaklyEqualityComparableWith>::not_equal(__first.as_pointer(), __last.as_pointer())
-    {
+    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        __first.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) {
         object!(__value, T4, |__this| ConvertibleTo::convert(
             LvalueRef::<T3>::bind(__first.borrow().iter_deref()),
             __this
         ));
-        MoveAssignable::move_assign(
-            __out.iter_deref(),
-            RvalueRef::<T4>::bind(__value.as_pointer()),
-        );
+        MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
         __first.borrow_mut().iter_inc();
         __out.iter_inc();
     }
     __out
 }
 
-fn f3<
-    T1: CppInputIterator<T3>,
-    T2: WeaklyEqualityComparableWith<T3>,
-    T3: WeaklyEqualityComparableWith<T2>,
->(
+fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
     a0: T1,
     a1: T1,
     a2: Ptr<T2>,
 ) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer())
-        && !WeaklyEqualityComparableWith::equal(__it.borrow().iter_deref(), a2.clone())
-    {
+    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) && !<T3 as Cpp17EqualityComparable<T2>>::is_equal(
+        __it.borrow().iter_deref().bind(),
+        a2.clone().bind(),
+    ) {
         __it.borrow_mut().iter_inc();
     }
     __it.borrow().clone()
@@ -88,13 +88,19 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __best = __it.borrow().clone();
-    if <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+    if <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) {
         __it.borrow_mut().iter_inc();
-        while <T1 as WeaklyEqualityComparableWith>::not_equal(
-            __it.as_pointer(),
-            __last.as_pointer(),
+        while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
-            if LessThanComparable::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+            if <T2 as LessThanComparable>::is_less(
+                __best.iter_deref().bind(),
+                __it.borrow().iter_deref().bind(),
+            ) {
                 __best = __it.borrow().clone();
             }
             __it.borrow_mut().iter_inc();
@@ -107,27 +113,27 @@ fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
     Swappable::swap(a0, a1)
 }
 
-fn f10<
-    T1: CppInputIterator<T2>,
-    T2: WeaklyEqualityComparableWith<T2> + TriviallyCopyable + ByteRepr,
->(
+fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(
     a0: T1,
     a1: T1,
 ) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    if <T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    if <T1 as Cpp17EqualityComparable>::is_equal(
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) {
         __last.borrow().clone()
     } else {
         let mut __write = __it.borrow().clone();
         __it.borrow_mut().iter_inc();
-        while <T1 as WeaklyEqualityComparableWith>::not_equal(
-            __it.as_pointer(),
-            __last.as_pointer(),
+        while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
-            if !WeaklyEqualityComparableWith::equal(
-                __write.iter_deref(),
-                __it.borrow().iter_deref(),
+            if !<T2 as Cpp17EqualityComparable>::is_equal(
+                __write.iter_deref().bind(),
+                __it.borrow().iter_deref().bind(),
             ) {
                 __write.iter_inc();
                 __write
@@ -144,7 +150,10 @@ fn f10<
 fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) {
         __it.borrow().iter_deref().write(Clone::clone(&a2));
         __it.borrow_mut().iter_inc();
     }
@@ -155,7 +164,10 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        __it.as_pointer().bind(),
+        __last.as_pointer().bind(),
+    ) {
         __bytes.push(__it.borrow().iter_deref().read() as u8);
         __it.borrow_mut().iter_inc();
     }
@@ -184,7 +196,7 @@ where
 }
 
 fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if LessThanComparable::less(a1.clone(), a0.clone()) {
+    if <T1 as LessThanComparable>::is_less(a1.clone().bind(), a0.clone().bind()) {
         a1
     } else {
         a0
@@ -192,7 +204,7 @@ fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
 }
 
 fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if LessThanComparable::less(a0.clone(), a1.clone()) {
+    if <T1 as LessThanComparable>::is_less(a0.clone().bind(), a1.clone().bind()) {
         a1
     } else {
         a0

@@ -37,10 +37,7 @@ unsafe fn main_0() -> i32 {
             let mut __it = (__tmp_0).clone();
             let __out = &mut ofs;
             let mut __bytes: Vec<u8> = Vec::new();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
-                __bytes.push(*__it.iter_deref() as u8);
-                __it.iter_inc();
-            }
+            while <UnsafeRandomAccessIterator<libc::c_char >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) { __bytes.push(*__it.iter_deref() as u8); __it.iter_inc(); }
             __out.write_all(&__bytes);
             __out.try_clone().unwrap()
         };

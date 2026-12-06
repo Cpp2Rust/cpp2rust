@@ -66,6 +66,39 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
+comparisons!(
+    p2_implicit_conversion_function_Ratio,
+    is_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        })
+    },
+);
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {

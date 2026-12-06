@@ -10,6 +10,7 @@
 
 #include <format>
 #include <functional>
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <optional>
@@ -317,6 +318,8 @@ public:
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
+  void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
+
   std::string GetReturnSlotParam(clang::QualType type);
 
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
@@ -508,25 +511,17 @@ public:
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  bool EmitComparisonTraitCallee(const CallInfo &info);
+  void EmitComparisonTraits(const clang::CXXRecordDecl *decl);
 
-  void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
-                                  const RecordTrait &trait);
+  void EmitComparisons(std::span<const ComparisonTrait *const> traits,
+                       const Comparisons &comparisons);
 
-  virtual std::string
-  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
-                              std::string_view rhs,
-                              std::string_view rhs_type) const;
+  void EmitComparison(const ComparisonRelation &relation,
+                      const Comparisons &comparisons);
 
-  std::pair<std::string, std::string>
-  GetComparisonOperandNames(const clang::FunctionDecl *op);
+  void EmitComparisonBody(llvm::function_ref<void()> body);
 
-  void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
-                                     const clang::FunctionDecl *op);
-
-  void ConvertPartiallyOrderedWithImpl(const clang::CXXRecordDecl *decl);
-
-  std::string GetComparisonCategory(const clang::FunctionDecl *op);
+  virtual const char *GetComparisonsMacro() const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -997,34 +992,6 @@ protected:
 
   bool ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl);
 
-  void AddOrdTrait(const clang::CXXRecordDecl *decl);
-
-  void ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
-                                      const clang::FunctionDecl *eq,
-                                      const clang::FunctionDecl *lt,
-                                      const clang::FunctionDecl *cmp);
-
-  std::string GetComparisonCall(const clang::FunctionDecl *op,
-                                const clang::CXXRecordDecl *decl,
-                                std::string_view lhs, std::string_view rhs);
-
-  std::string GetComparisonBool(const clang::FunctionDecl *op,
-                                const clang::CXXRecordDecl *decl,
-                                std::string_view lhs, std::string_view rhs);
-
-  // The argument for param of a comparison operator of decl, from an operand
-  // of the comparison.
-  virtual std::string GetComparisonArg(const clang::ParmVarDecl *param,
-                                       const clang::CXXRecordDecl *decl,
-                                       std::string_view value);
-
-  virtual std::string
-  GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
-                              bool returns_ref, std::string_view result);
-
-  virtual std::string GetComparisonReceiver(const clang::CXXMethodDecl *method,
-                                            std::string_view lhs);
-
   virtual bool RecordImplementsClone(const clang::RecordDecl *decl);
 
   bool RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl);
@@ -1404,13 +1371,6 @@ protected:
 
   static DeferredBlock &DeferredImpl(std::string header);
 
-  DeferredBlock &ComparisonTraitImpl(const RecordTrait &trait,
-                                     std::string_view self,
-                                     std::string_view other);
-
-  void AddComparisonTraitMethod(const clang::FunctionDecl *op,
-                                const RecordTrait &trait,
-                                std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;
