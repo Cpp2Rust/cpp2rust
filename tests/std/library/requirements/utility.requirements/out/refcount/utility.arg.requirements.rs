@@ -46,14 +46,14 @@ pub fn test_0() {
         table28_equal_operator_Ticket { number: 9 },
         table28_equal_operator_Ticket { number: 9 },
     ])));
-    assert!(( ({ let __tmp_0 : Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(table28_equal_operator_Ticket { number : 7 , } )); {let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind((__tmp_0.as_pointer()).clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 7 ) );
-    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(table28_equal_operator_Ticket { number : 5 , } )); {let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind((__tmp_2.as_pointer()).clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(tickets .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(Bind::bind((__tmp_1 ).clone()), Bind::bind((__tmp_3 ).clone())) } } );
+    assert!(( ({ let __tmp_0 : Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(table28_equal_operator_Ticket { number : 7 , } )); {let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_0.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 7 ) );
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(table28_equal_operator_Ticket { number : 5 , } )); {let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_2.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(tickets .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(((__tmp_1 ).clone()).bind(), ((__tmp_3 ).clone()).bind()) } } );
     let last: Value<RandomAccessIterator<table28_equal_operator_Ticket>> = Rc::new(RefCell::new({
         let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(tickets.decay().begin()));
         let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket>> =
             Rc::new(RefCell::new(tickets.decay().end()));
-        if <RandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparable>::is_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { __last.borrow().clone() } else { let mut __write = __it.borrow().clone(); __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparable>::is_equal( Bind::bind(__write.iter_deref()), Bind::bind(__it.borrow().iter_deref()), ) { __write.iter_inc(); __write.iter_deref().write(__it.borrow().iter_deref().read()); } __it.borrow_mut().iter_inc(); } __write.iter_inc(); __write }
+        if <RandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparable>::is_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { __last.borrow().clone() } else { let mut __write = __it.borrow().clone(); __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table28_equal_operator_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparable>::is_equal( __write.iter_deref().bind(), __it.borrow().iter_deref().bind(), ) { __write.iter_inc(); __write.iter_deref().write(__it.borrow().iter_deref().read()); } __it.borrow_mut().iter_inc(); } __write.iter_inc(); __write }
     }));
     assert!(
         (({ { (*tickets.borrow())[0_usize] }.number } == 4)
@@ -64,8 +64,8 @@ pub fn test_0() {
         (*last.borrow_mut()).iter_inc();
     };
     assert!(WeaklyEqualityComparableWith::is_not_equal(
-        Bind::bind(last.as_pointer()),
-        Bind::bind(Rc::new(RefCell::new(tickets.decay().end())).as_pointer())
+        (last.as_pointer()).bind(),
+        (Rc::new(RefCell::new(tickets.decay().end())).as_pointer()).bind()
     ));
     {
         (*last.borrow_mut()).iter_inc();
@@ -74,8 +74,8 @@ pub fn test_0() {
         match (Rc::new(RefCell::new(tickets.decay().end())).as_pointer(),) {
             (__tmp_4,) => {
                 Cpp17EqualityComparable::is_equal(
-                    Bind::bind(last.as_pointer()),
-                    Bind::bind((__tmp_4).clone()),
+                    (last.as_pointer()).bind(),
+                    ((__tmp_4).clone()).bind(),
                 )
             }
         }
@@ -264,16 +264,16 @@ pub fn test_1() {
             table28_result_convertible_to_bool_Ticket { number: 7 },
             table28_result_convertible_to_bool_Ticket { number: 9 },
         ])));
-    assert!(( ({ let __tmp_5 : Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket { number : 9 , } )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind((__tmp_5.as_pointer()).clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 9 ) );
-    assert!(match (Rc::new(RefCell::new(({ let __tmp_7 : Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket { number : 5 , } )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind((__tmp_7.as_pointer()).clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(tickets .decay() .end() )).as_pointer(),) { (__tmp_6, __tmp_8,) => { Cpp17EqualityComparable::is_equal(Bind::bind((__tmp_6 ).clone()), Bind::bind((__tmp_8 ).clone())) } } );
+    assert!(( ({ let __tmp_5 : Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket { number : 9 , } )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_5.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 9 ) );
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_7 : Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket { number : 5 , } )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(tickets .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_7.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(tickets .decay() .end() )).as_pointer(),) { (__tmp_6, __tmp_8,) => { Cpp17EqualityComparable::is_equal(((__tmp_6 ).clone()).bind(), ((__tmp_8 ).clone()).bind()) } } );
     let badges: Value<Vec<table28_result_convertible_to_bool_Badge>> =
         Rc::new(RefCell::new(Vec::from([
             table28_result_convertible_to_bool_Badge { id: 1 },
             table28_result_convertible_to_bool_Badge { id: 2 },
             table28_result_convertible_to_bool_Badge { id: 3 },
         ])));
-    assert!(( ({ let __tmp_9 : Value<i32 > = Rc::new(RefCell::new(2 )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind(__tmp_9.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . id ) == 2 ) );
-    assert!(match (Rc::new(RefCell::new(({ let __tmp_11 : Value<i32 > = Rc::new(RefCell::new(8 )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind(__tmp_11.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(badges .decay() .end() )).as_pointer(),) { (__tmp_10, __tmp_12,) => { Cpp17EqualityComparable::is_equal(Bind::bind((__tmp_10 ).clone()), Bind::bind((__tmp_12 ).clone())) } } );
+    assert!(( ({ let __tmp_9 : Value<i32 > = Rc::new(RefCell::new(2 )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_9.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . id ) == 2 ) );
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_11 : Value<i32 > = Rc::new(RefCell::new(8 )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .begin() )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(badges .decay() .end() )); while <RandomAccessIterator<table28_result_convertible_to_bool_Badge >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_11.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(badges .decay() .end() )).as_pointer(),) { (__tmp_10, __tmp_12,) => { Cpp17EqualityComparable::is_equal(((__tmp_10 ).clone()).bind(), ((__tmp_12 ).clone()).bind()) } } );
 }
 thread_local!(
     pub static less_calls_2: Value<i32> = Rc::new(RefCell::new(0));
@@ -325,8 +325,8 @@ pub fn test_3() {
         }));
     assert!(
         (if <table29_member_operator_Version as LessThanComparable>::is_less(
-            Bind::bind(old_version.as_pointer().clone()),
-            Bind::bind(new_version.as_pointer().clone())
+            old_version.as_pointer().clone().bind(),
+            new_version.as_pointer().clone().bind()
         ) {
             new_version.as_pointer()
         } else {
@@ -337,8 +337,8 @@ pub fn test_3() {
     );
     assert!(
         (if <table29_member_operator_Version as LessThanComparable>::is_less(
-            Bind::bind(new_version.as_pointer().clone()),
-            Bind::bind(old_version.as_pointer().clone())
+            new_version.as_pointer().clone().bind(),
+            old_version.as_pointer().clone().bind()
         ) {
             new_version.as_pointer()
         } else {
@@ -372,7 +372,7 @@ pub fn test_3() {
         ({ { (*versions.borrow())[2_usize] }.major } == 2)
             && ({ { (*versions.borrow())[2_usize] }.minor } == 1)
     );
-    assert!(( {let __it: Value<RandomAccessIterator<table29_member_operator_Version > > = Rc::new(RefCell::new(versions .decay() .begin() )); let __last: Value<RandomAccessIterator<table29_member_operator_Version > > = Rc::new(RefCell::new(versions .decay() .end() )); let mut __best = __it.borrow().clone(); if <RandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { if <table29_member_operator_Version  as LessThanComparable>::is_less( Bind::bind(__best.iter_deref()), Bind::bind(__it.borrow().iter_deref()), ) { __best = __it.borrow().clone(); } __it.borrow_mut().iter_inc(); } } __best} .iter_deref() .with(|__s| __s . minor ) == 1 ) );
+    assert!(( {let __it: Value<RandomAccessIterator<table29_member_operator_Version > > = Rc::new(RefCell::new(versions .decay() .begin() )); let __last: Value<RandomAccessIterator<table29_member_operator_Version > > = Rc::new(RefCell::new(versions .decay() .end() )); let mut __best = __it.borrow().clone(); if <RandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { if <table29_member_operator_Version  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.borrow().iter_deref().bind(), ) { __best = __it.borrow().clone(); } __it.borrow_mut().iter_inc(); } } __best} .iter_deref() .with(|__s| __s . minor ) == 1 ) );
     let downloads: Value<
         Map<table29_member_operator_Version, (Value<table29_member_operator_Version>, Value<i32>)>,
     > = Rc::new(RefCell::new(Map::new()));
@@ -630,8 +630,8 @@ pub fn test_5() {
                     grams: 5,
                 }));
             if <table29_other_operator_shapes_Weight as LessThanComparable>::is_less(
-                Bind::bind((__tmp_18.as_pointer()).clone()),
-                Bind::bind((__tmp_19.as_pointer()).clone()),
+                (__tmp_18.as_pointer()).clone().bind(),
+                (__tmp_19.as_pointer()).clone().bind(),
             ) {
                 (__tmp_19.as_pointer())
             } else {
@@ -651,8 +651,8 @@ pub fn test_5() {
                     millimeters: 30,
                 }));
             if <table29_other_operator_shapes_Height as LessThanComparable>::is_less(
-                Bind::bind((__tmp_20.as_pointer()).clone()),
-                Bind::bind((__tmp_21.as_pointer()).clone()),
+                (__tmp_20.as_pointer()).clone().bind(),
+                (__tmp_21.as_pointer()).clone().bind(),
             ) {
                 (__tmp_20.as_pointer())
             } else {
@@ -672,8 +672,8 @@ pub fn test_5() {
                     millimeters: 4,
                 }));
             if <table29_other_operator_shapes_Depth as LessThanComparable>::is_less(
-                Bind::bind((__tmp_22.as_pointer()).clone()),
-                Bind::bind((__tmp_23.as_pointer()).clone()),
+                (__tmp_22.as_pointer()).clone().bind(),
+                (__tmp_23.as_pointer()).clone().bind(),
             ) {
                 (__tmp_23.as_pointer())
             } else {
@@ -693,8 +693,8 @@ pub fn test_5() {
                     meters: 2,
                 }));
             if <table29_other_operator_shapes_Length as LessThanComparable>::is_less(
-                Bind::bind((__tmp_24.as_pointer()).clone()),
-                Bind::bind((__tmp_25.as_pointer()).clone()),
+                (__tmp_24.as_pointer()).clone().bind(),
+                (__tmp_25.as_pointer()).clone().bind(),
             ) {
                 (__tmp_24.as_pointer())
             } else {
@@ -835,8 +835,8 @@ pub fn test_6() {
                     level: 6,
                 }));
             if <table29_result_convertible_to_bool_Priority as LessThanComparable>::is_less(
-                Bind::bind((__tmp_26.as_pointer()).clone()),
-                Bind::bind((__tmp_27.as_pointer()).clone()),
+                (__tmp_26.as_pointer()).clone().bind(),
+                (__tmp_27.as_pointer()).clone().bind(),
             ) {
                 (__tmp_27.as_pointer())
             } else {
@@ -856,8 +856,8 @@ pub fn test_6() {
                     level: 2,
                 }));
             if <table29_result_convertible_to_bool_Priority as LessThanComparable>::is_less(
-                Bind::bind((__tmp_28.as_pointer()).clone()),
-                Bind::bind((__tmp_29.as_pointer()).clone()),
+                (__tmp_28.as_pointer()).clone().bind(),
+                (__tmp_29.as_pointer()).clone().bind(),
             ) {
                 (__tmp_28.as_pointer())
             } else {
@@ -882,7 +882,7 @@ pub fn test_6() {
     assert!(({ { (*priorities.borrow())[0_usize] }.level } == 1));
     assert!(({ { (*priorities.borrow())[1_usize] }.level } == 3));
     assert!(({ { (*priorities.borrow())[2_usize] }.level } == 5));
-    assert!(( {let __it: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(priorities .decay() .begin() )); let __last: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(priorities .decay() .end() )); let mut __best = __it.borrow().clone(); if <RandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) { if <table29_result_convertible_to_bool_Priority  as LessThanComparable>::is_less( Bind::bind(__best.iter_deref()), Bind::bind(__it.borrow().iter_deref()), ) { __best = __it.borrow().clone(); } __it.borrow_mut().iter_inc(); } } __best} .iter_deref() .with(|__s| __s . level ) == 5 ) );
+    assert!(( {let __it: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(priorities .decay() .begin() )); let __last: Value<RandomAccessIterator<table29_result_convertible_to_bool_Priority > > = Rc::new(RefCell::new(priorities .decay() .end() )); let mut __best = __it.borrow().clone(); if <RandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { __it.borrow_mut().iter_inc(); while <RandomAccessIterator<table29_result_convertible_to_bool_Priority >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { if <table29_result_convertible_to_bool_Priority  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.borrow().iter_deref().bind(), ) { __best = __it.borrow().clone(); } __it.borrow_mut().iter_inc(); } } __best} .iter_deref() .with(|__s| __s . level ) == 5 ) );
 }
 #[derive(
     Copy,
@@ -938,15 +938,15 @@ pub fn test_7() {
             )),
             Rc::new(RefCell::new(5)),
         )));
-    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(low .as_pointer() ), Bind::bind(high .as_pointer() )) );
-    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(high .as_pointer() ), Bind::bind(high_later .as_pointer() )) );
-    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(low .as_pointer() ), Bind::bind(high_later .as_pointer() )) );
-    assert!(!<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(high .as_pointer() ), Bind::bind(low .as_pointer() )) );
-    assert!(!<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(high_later .as_pointer() ), Bind::bind(high .as_pointer() )) );
-    assert!(! ( ( <(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less(Bind::bind(high .as_pointer() ), Bind::bind(low .as_pointer() )) ) ) );
+    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((low .as_pointer() ).bind(), (high .as_pointer() ).bind()) );
+    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((high .as_pointer() ).bind(), (high_later .as_pointer() ).bind()) );
+    assert!(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((low .as_pointer() ).bind(), (high_later .as_pointer() ).bind()) );
+    assert!(!<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((high .as_pointer() ).bind(), (low .as_pointer() ).bind()) );
+    assert!(!<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((high_later .as_pointer() ).bind(), (high .as_pointer() ).bind()) );
+    assert!(! ( ( <(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) as LessThanComparable>::is_less((high .as_pointer() ).bind(), (low .as_pointer() ).bind()) ) ) );
     assert!(
         ({
-            ( (*(*if <(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >)  as LessThanComparable>::is_less(Bind::bind(low .as_pointer() .clone()), Bind::bind(high .as_pointer() .clone())) { high .as_pointer()  } else { low .as_pointer()  } .upgrade().deref()) .1.borrow()) == 0 )
+            ( (*(*if <(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >)  as LessThanComparable>::is_less(low .as_pointer() .clone().bind(), high .as_pointer() .clone().bind()) { high .as_pointer()  } else { low .as_pointer()  } .upgrade().deref()) .1.borrow()) == 0 )
         })
     );
 }

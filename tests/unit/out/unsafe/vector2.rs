@@ -34,7 +34,7 @@ pub unsafe fn fn_0(v: *mut Vec<i32>, mut v3: Vec<i32>) {
         (v)
     }))[(0_usize)] = 7;
     {
-        CopyAssignableUnsafe::copy_assign(&raw mut v2, BindUnsafe::bind(v));
+        CopyAssignableUnsafe::copy_assign(&raw mut v2, (v).bind());
     };
     (&mut (*v4))[(1_usize)] = 13;
     assert!(((x) == (6)));

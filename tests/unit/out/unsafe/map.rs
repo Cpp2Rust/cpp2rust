@@ -218,23 +218,20 @@ unsafe fn main_0() -> i32 {
     let mut it: UnsafeBidirectionalIterator<(i16, u32)> = m.find(&1_i16);
     let mut const_it: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&10_i16));
-    let mut x1: u32 = if Cpp17EqualityComparableUnsafe::is_equal(
-        BindUnsafe::bind(&mut it),
-        BindUnsafe::bind(&mut end),
-    ) {
-        0_u32
-    } else {
-        (*it.iter_deref()).1
-    };
+    let mut x1: u32 =
+        if Cpp17EqualityComparableUnsafe::is_equal((&mut it).bind(), (&mut end).bind()) {
+            0_u32
+        } else {
+            (*it.iter_deref()).1
+        };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if match (
         (&mut <UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone())
             as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
-        (__tmp_18,) => Cpp17EqualityComparableUnsafe::is_equal(
-            BindUnsafe::bind(&mut const_it),
-            BindUnsafe::bind(__tmp_18),
-        ),
+        (__tmp_18,) => {
+            Cpp17EqualityComparableUnsafe::is_equal((&mut const_it).bind(), (__tmp_18).bind())
+        }
     } {
         0_u32
     } else {
@@ -242,10 +239,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x2) == (0_u32)));
     let mut x3: u32 = if match ((&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),) {
-        (__tmp_19,) => Cpp17EqualityComparableUnsafe::is_equal(
-            BindUnsafe::bind(&mut it),
-            BindUnsafe::bind(__tmp_19),
-        ),
+        (__tmp_19,) => Cpp17EqualityComparableUnsafe::is_equal((&mut it).bind(), (__tmp_19).bind()),
     } {
         0_u32
     } else {
@@ -256,10 +250,9 @@ unsafe fn main_0() -> i32 {
         (&mut <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end())
             as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
-        (__tmp_20,) => Cpp17EqualityComparableUnsafe::is_equal(
-            BindUnsafe::bind(&mut const_it),
-            BindUnsafe::bind(__tmp_20),
-        ),
+        (__tmp_20,) => {
+            Cpp17EqualityComparableUnsafe::is_equal((&mut const_it).bind(), (__tmp_20).bind())
+        }
     } {
         0_u32
     } else {
@@ -311,10 +304,7 @@ unsafe fn main_0() -> i32 {
         (&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
         (__tmp_24, __tmp_25) => {
-            WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                BindUnsafe::bind(__tmp_24),
-                BindUnsafe::bind(__tmp_25),
-            )
+            WeaklyEqualityComparableWithUnsafe::is_not_equal((__tmp_24).bind(), (__tmp_25).bind())
         }
     });
     (*r).erase(&(it4).clone());
@@ -324,10 +314,7 @@ unsafe fn main_0() -> i32 {
         (&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
         (__tmp_26, __tmp_27) => {
-            Cpp17EqualityComparableUnsafe::is_equal(
-                BindUnsafe::bind(__tmp_26),
-                BindUnsafe::bind(__tmp_27),
-            )
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_26).bind(), (__tmp_27).bind())
         }
     });
     {
@@ -362,10 +349,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         match ((&mut m.find(&8_i16) as *const UnsafeBidirectionalIterator<(i16, u32)>),) {
             (__tmp_31,) => {
-                Cpp17EqualityComparableUnsafe::is_equal(
-                    BindUnsafe::bind(&mut next),
-                    BindUnsafe::bind(__tmp_31),
-                )
+                Cpp17EqualityComparableUnsafe::is_equal((&mut next).bind(), (__tmp_31).bind())
             }
         }
     );
@@ -375,10 +359,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         match ((&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),) {
             (__tmp_32,) => {
-                Cpp17EqualityComparableUnsafe::is_equal(
-                    BindUnsafe::bind(&mut next),
-                    BindUnsafe::bind(__tmp_32),
-                )
+                Cpp17EqualityComparableUnsafe::is_equal((&mut next).bind(), (__tmp_32).bind())
             }
         }
     );
@@ -388,10 +369,7 @@ unsafe fn main_0() -> i32 {
         (&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
         (__tmp_33, __tmp_34) => {
-            Cpp17EqualityComparableUnsafe::is_equal(
-                BindUnsafe::bind(__tmp_33),
-                BindUnsafe::bind(__tmp_34),
-            )
+            Cpp17EqualityComparableUnsafe::is_equal((__tmp_33).bind(), (__tmp_34).bind())
         }
     });
     let mut other_map: UnsafeMap<(i32, i64), ((i32, i64), f64)> = UnsafeMap::new();

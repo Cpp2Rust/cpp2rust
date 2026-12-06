@@ -41,17 +41,14 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
         while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            BindUnsafe::bind(&__first),
-            BindUnsafe::bind(&__tmp_0),
+            (&__first).bind(),
+            (&__tmp_0).bind(),
         ) {
             object_unsafe!(__value, i32, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(
-                __out.iter_deref(),
-                BindUnsafe::bind(&raw mut __value),
-            );
+            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -63,17 +60,14 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
         while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            BindUnsafe::bind(&__first),
-            BindUnsafe::bind(&__tmp_1),
+            (&__first).bind(),
+            (&__tmp_1).bind(),
         ) {
             object_unsafe!(__value, i64, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(
-                __out.iter_deref(),
-                BindUnsafe::bind(&raw mut __value),
-            );
+            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -95,17 +89,14 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
         while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            BindUnsafe::bind(&__first),
-            BindUnsafe::bind(&__tmp_4),
+            (&__first).bind(),
+            (&__tmp_4).bind(),
         ) {
             object_unsafe!(__value, Degrees, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(
-                __out.iter_deref(),
-                BindUnsafe::bind(&raw mut __value),
-            );
+            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -119,17 +110,14 @@ unsafe fn main_0() -> i32 {
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
         while <*mut i64 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            BindUnsafe::bind(&__first),
-            BindUnsafe::bind(&__tmp_5),
+            (&__first).bind(),
+            (&__tmp_5).bind(),
         ) {
             object_unsafe!(__value, f64, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i64>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(
-                __out.iter_deref(),
-                BindUnsafe::bind(&raw mut __value),
-            );
+            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }

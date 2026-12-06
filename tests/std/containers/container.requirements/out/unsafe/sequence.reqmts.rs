@@ -79,7 +79,7 @@ pub unsafe fn test_0() {
             __tmp_0.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i64> = Vec::new();
         let mut __it = ratios.as_mut_ptr();
-        while <*mut p38_insert_range_by_conversion_function_Ratio  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_1 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while <*mut p38_insert_range_by_conversion_function_Ratio  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         longs.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
     };
@@ -123,7 +123,7 @@ pub unsafe fn test_1() {
             __tmp_2.iter_distance(&UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i32> = Vec::new();
         let mut __it = levels.as_mut_ptr();
-        while <*mut p38_insert_range_best_conversion_function_Level  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_3 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while <*mut p38_insert_range_best_conversion_function_Level  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_3 ).bind()) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         ints.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr().add(__off))
     };

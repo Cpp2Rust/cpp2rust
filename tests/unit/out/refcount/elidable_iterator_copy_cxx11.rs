@@ -29,11 +29,11 @@ fn main_0() -> i32 {
                 let __last: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(v.decay().end()));
                 while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                    Bind::bind(__it.as_pointer()),
-                    Bind::bind(__last.as_pointer()),
+                    __it.as_pointer().bind(),
+                    __last.as_pointer().bind(),
                 ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                    Bind::bind(__it.borrow().iter_deref()),
-                    Bind::bind(__tmp_2.as_pointer().clone()),
+                    __it.borrow().iter_deref().bind(),
+                    __tmp_2.as_pointer().clone().bind(),
                 ) {
                     __it.borrow_mut().iter_inc();
                 }
@@ -45,8 +45,8 @@ fn main_0() -> i32 {
         match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
             (__tmp_3,) => {
                 WeaklyEqualityComparableWith::is_not_equal(
-                    Bind::bind(it.as_pointer()),
-                    Bind::bind((__tmp_3).clone()),
+                    (it.as_pointer()).bind(),
+                    ((__tmp_3).clone()).bind(),
                 )
             }
         }

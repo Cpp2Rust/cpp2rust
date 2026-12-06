@@ -543,7 +543,7 @@ impl CopyAssignableUnsafe for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         {
-            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, BindUnsafe::bind(&(*_a0).w));
+            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, (&(*_a0).w).bind());
         };
         return &mut (*this);
     }

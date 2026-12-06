@@ -398,8 +398,8 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
-                BindUnsafe::bind(__a),
-                BindUnsafe::bind(__b),
+                __a.bind(),
+                __b.bind(),
             ) {
                 __b
             } else {
@@ -414,8 +414,8 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
-                BindUnsafe::bind(__b),
-                BindUnsafe::bind(__a),
+                __b.bind(),
+                __a.bind(),
             ) {
                 __b
             } else {

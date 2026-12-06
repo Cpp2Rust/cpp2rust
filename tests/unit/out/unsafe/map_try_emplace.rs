@@ -215,8 +215,8 @@ unsafe fn main_0() -> i32 {
                                                     {
                                                         (__tmp_6,) => {
                                                             Cpp17EqualityComparableUnsafe::is_equal(
-                                                                BindUnsafe::bind(&mut result.0),
-                                                                BindUnsafe::bind(__tmp_6),
+                                                                (&mut result.0).bind(),
+                                                                (__tmp_6).bind(),
                                                             )
                                                         }
                                                     };

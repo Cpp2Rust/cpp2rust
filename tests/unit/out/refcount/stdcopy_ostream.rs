@@ -33,8 +33,8 @@ fn main_0() -> i32 {
             let __out = &mut (*ofs.borrow_mut());
             let mut __bytes: Vec<u8> = Vec::new();
             while <RandomAccessIterator<i8> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 __bytes.push(__it.borrow().iter_deref().read() as u8);
                 __it.borrow_mut().iter_inc();

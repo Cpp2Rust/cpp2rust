@@ -404,8 +404,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -424,8 +424,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -444,8 +444,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -465,8 +465,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
         while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -489,8 +489,8 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
         while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());

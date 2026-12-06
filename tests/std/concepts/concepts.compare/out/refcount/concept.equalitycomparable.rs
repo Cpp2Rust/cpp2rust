@@ -187,17 +187,17 @@ pub fn test_3() {
                     Rc::new(RefCell::new(lengths.decay().begin()));
                 let __last: Value<RandomAccessIterator<p1_different_types_Meters>> =
                     Rc::new(RefCell::new(lengths.decay().end()));
-                while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind(__tmp_0.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); }
+                while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_0.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); }
                 __it.borrow().clone()
             }
         }),
     ));
     assert!(WeaklyEqualityComparableWith::is_not_equal(
-        Bind::bind(found.as_pointer()),
-        Bind::bind(Rc::new(RefCell::new(lengths.decay().end())).as_pointer())
+        (found.as_pointer()).bind(),
+        (Rc::new(RefCell::new(lengths.decay().end())).as_pointer()).bind()
     ));
     assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
-    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .begin() )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .end() )); while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( Bind::bind(__it.as_pointer()), Bind::bind(__last.as_pointer()), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( Bind::bind(__it.borrow().iter_deref()), Bind::bind(__tmp_2.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(lengths .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(Bind::bind((__tmp_1 ).clone()), Bind::bind((__tmp_3 ).clone())) } } );
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .begin() )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .end() )); while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_2.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(lengths .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(((__tmp_1 ).clone()).bind(), ((__tmp_3 ).clone()).bind()) } } );
 }
 pub fn main() {
     __cpp2rust_init_globals();

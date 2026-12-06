@@ -170,10 +170,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut __tmp_0;
-            if <i32 as LessThanComparableUnsafe>::is_less(
-                BindUnsafe::bind(__b),
-                BindUnsafe::bind(__a),
-            ) {
+            if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a

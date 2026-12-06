@@ -227,6 +227,17 @@ impl_bind!(
     RvalueRef<Const<S>>
 );
 
+pub trait BindTo<S> {
+    fn bind<R: Bind<S>>(self) -> R;
+}
+
+impl<S> BindTo<S> for Ptr<S> {
+    #[inline]
+    fn bind<R: Bind<S>>(self) -> R {
+        R::bind(self)
+    }
+}
+
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         T::copy_assign(
@@ -561,6 +572,23 @@ impl_bind_unsafe!(
     RvalueRefUnsafe<S>,
     RvalueRefUnsafe<Const<S>>,
 );
+
+pub trait BindToUnsafe<S> {
+    fn bind<R: BindUnsafe<S>>(self) -> R;
+}
+
+macro_rules! impl_bind_to_unsafe {
+    ($($pointer:ty),* $(,)?) => {$(
+        impl<S> BindToUnsafe<S> for $pointer {
+            #[inline]
+            fn bind<R: BindUnsafe<S>>(self) -> R {
+                R::bind(self)
+            }
+        }
+    )*};
+}
+
+impl_bind_to_unsafe!(*const S, *mut S, &S, &mut S);
 
 pub struct Pointer<T: Cv>(Ptr<T::Object>);
 

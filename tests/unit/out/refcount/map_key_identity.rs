@@ -121,8 +121,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-                    Bind::bind(a_it.as_pointer()),
-                    Bind::bind((__tmp_0).clone()),
+                    (a_it.as_pointer()).bind(),
+                    ((__tmp_0).clone()).bind(),
                 ),
             }) as i32))
             != 0
@@ -135,8 +135,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_1,) => Cpp17EqualityComparable::is_equal(
-                    Bind::bind(b_it.as_pointer()),
-                    Bind::bind((__tmp_1).clone()),
+                    (b_it.as_pointer()).bind(),
+                    ((__tmp_1).clone()).bind(),
                 ),
             }) as i32))
             != 0
@@ -151,8 +151,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
-                    Bind::bind(b_it.as_pointer()),
-                    Bind::bind((__tmp_2).clone()),
+                    (b_it.as_pointer()).bind(),
+                    ((__tmp_2).clone()).bind(),
                 ),
             }) as i32))
             != 0
@@ -261,8 +261,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_3,) => WeaklyEqualityComparableWith::is_not_equal(
-                        Bind::bind(first_it.as_pointer()),
-                        Bind::bind((__tmp_3).clone()),
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_3).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -278,8 +278,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_4,) => Cpp17EqualityComparable::is_equal(
-                        Bind::bind(first_it.as_pointer()),
-                        Bind::bind((__tmp_4).clone()),
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_4).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -294,8 +294,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_5,) => Cpp17EqualityComparable::is_equal(
-                        Bind::bind(first_it.as_pointer()),
-                        Bind::bind((__tmp_5).clone()),
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_5).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -368,8 +368,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_6,) => Cpp17EqualityComparable::is_equal(
-                        Bind::bind(first_it.as_pointer()),
-                        Bind::bind((__tmp_6).clone()),
+                        (first_it.as_pointer()).bind(),
+                        ((__tmp_6).clone()).bind(),
                     ),
                 }) as i32))
                 != 0
@@ -441,8 +441,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_7,) => Cpp17EqualityComparable::is_equal(
-                    Bind::bind(matched_it.as_pointer()),
-                    Bind::bind((__tmp_7).clone()),
+                    (matched_it.as_pointer()).bind(),
+                    ((__tmp_7).clone()).bind(),
                 ),
             }) as i32))
             != 0
@@ -481,8 +481,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_8,) => Cpp17EqualityComparable::is_equal(
-                    Bind::bind(matched_it.as_pointer()),
-                    Bind::bind((__tmp_8).clone()),
+                    (matched_it.as_pointer()).bind(),
+                    ((__tmp_8).clone()).bind(),
                 ),
             }) as i32))
             != 0

@@ -27,11 +27,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
         while <UnsafeRandomAccessIterator<i32> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            BindUnsafe::bind(&__it),
-            BindUnsafe::bind(&__tmp_3),
+            (&__it).bind(),
+            (&__tmp_3).bind(),
         ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
-            BindUnsafe::bind(__it.iter_deref()),
-            BindUnsafe::bind(&7),
+            __it.iter_deref().bind(),
+            (&7).bind(),
         ) {
             __it.iter_inc();
         }
@@ -40,10 +40,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),) {
             (__tmp_4,) => {
-                WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                    BindUnsafe::bind(&mut it),
-                    BindUnsafe::bind(__tmp_4),
-                )
+                WeaklyEqualityComparableWithUnsafe::is_not_equal((&mut it).bind(), (__tmp_4).bind())
             }
         }
     );
@@ -63,15 +60,9 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const i32;
             let __b = __tmp_6.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparableUnsafe>::is_less(
-                BindUnsafe::bind(__a),
-                BindUnsafe::bind(__b),
-            ) {
+            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparableUnsafe>::is_less(
-                BindUnsafe::bind(__b),
-                BindUnsafe::bind(__a),
-            ) {
+            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

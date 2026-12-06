@@ -199,8 +199,8 @@ fn main_0() -> i32 {
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
         while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-            Bind::bind(__it.as_pointer()),
-            Bind::bind(__last.as_pointer()),
+            __it.as_pointer().bind(),
+            __last.as_pointer().bind(),
         ) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -716,8 +716,8 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
             while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -753,8 +753,8 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
             while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -783,8 +783,8 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
             while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -816,8 +816,8 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
             while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
@@ -851,8 +851,8 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
             while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                Bind::bind(__it.as_pointer()),
-                Bind::bind(__last.as_pointer()),
+                __it.as_pointer().bind(),
+                __last.as_pointer().bind(),
             ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());

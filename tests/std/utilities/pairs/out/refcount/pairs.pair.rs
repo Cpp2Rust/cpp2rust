@@ -66,7 +66,7 @@ pub fn test_1() {
     );
     let referent: Value<i32> = Rc::new(RefCell::new(5));
     let bound: Value<(Value<LvalueRef<Const<i32>>>, Value<i8>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(referent.as_pointer()))),
+        Rc::new(RefCell::new((referent.as_pointer()).bind())),
         Rc::new(RefCell::new(('c' as i8))),
     )));
     (*referent.borrow_mut()) = 6;
@@ -130,11 +130,11 @@ pub fn test_3() {
         });
         MoveAssignable::move_assign(
             (*target.borrow()).0.as_pointer(),
-            Bind::bind(__first.as_pointer()),
+            __first.as_pointer().bind(),
         );
         MoveAssignable::move_assign(
             (*target.borrow()).1.as_pointer(),
-            Bind::bind(__second.as_pointer()),
+            __second.as_pointer().bind(),
         );
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
@@ -157,74 +157,74 @@ pub fn test_4() {
     )));
     assert!(
         !(<i32 as Cpp17EqualityComparable>::is_equal(
-            Bind::bind((*a.borrow()).0.as_pointer()),
-            Bind::bind((*b.borrow()).0.as_pointer()),
+            (*a.borrow()).0.as_pointer().bind(),
+            (*b.borrow()).0.as_pointer().bind()
         ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            Bind::bind((*a.borrow()).1.as_pointer()),
-            Bind::bind((*b.borrow()).1.as_pointer()),
+            (*a.borrow()).1.as_pointer().bind(),
+            (*b.borrow()).1.as_pointer().bind(),
         ))
     );
     assert!(
         ({
             !(!(<i32 as Cpp17EqualityComparable>::is_equal(
-                Bind::bind((*a.borrow()).0.as_pointer()),
-                Bind::bind((*a.borrow()).0.as_pointer()),
+                (*a.borrow()).0.as_pointer().bind(),
+                (*a.borrow()).0.as_pointer().bind(),
             ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                Bind::bind((*a.borrow()).1.as_pointer()),
-                Bind::bind((*a.borrow()).1.as_pointer()),
+                (*a.borrow()).1.as_pointer().bind(),
+                (*a.borrow()).1.as_pointer().bind(),
             )))
         })
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(a.as_pointer()),
-        Bind::bind(b.as_pointer())
+        (a.as_pointer()).bind(),
+        (b.as_pointer()).bind()
     ));
     assert!(
         !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            Bind::bind(b.as_pointer()),
-            Bind::bind(a.as_pointer())
+            (b.as_pointer()).bind(),
+            (a.as_pointer()).bind()
         ))
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(b.as_pointer()),
-        Bind::bind(c.as_pointer())
+        (b.as_pointer()).bind(),
+        (c.as_pointer()).bind()
     ));
     assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(a.as_pointer()),
-        Bind::bind(a.as_pointer())
+        (a.as_pointer()).bind(),
+        (a.as_pointer()).bind()
     ));
     assert!(
         !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            Bind::bind(b.as_pointer()),
-            Bind::bind(c.as_pointer())
+            (b.as_pointer()).bind(),
+            (c.as_pointer()).bind()
         ))
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(b.as_pointer()),
-        Bind::bind(c.as_pointer())
+        (b.as_pointer()).bind(),
+        (c.as_pointer()).bind()
     ));
     assert!(
         !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            Bind::bind(a.as_pointer()),
-            Bind::bind(a.as_pointer())
+            (a.as_pointer()).bind(),
+            (a.as_pointer()).bind()
         ))
     );
     assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(c.as_pointer()),
-        Bind::bind(a.as_pointer())
+        (c.as_pointer()).bind(),
+        (a.as_pointer()).bind()
     ));
     assert!(
         !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            Bind::bind(a.as_pointer()),
-            Bind::bind(b.as_pointer())
+            (a.as_pointer()).bind(),
+            (b.as_pointer()).bind()
         ))
     );
     let mut ordered: bool = (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(a.as_pointer()),
-        Bind::bind(b.as_pointer()),
+        (a.as_pointer()).bind(),
+        (b.as_pointer()).bind(),
     )) && (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        Bind::bind(b.as_pointer()),
-        Bind::bind(c.as_pointer()),
+        (b.as_pointer()).bind(),
+        (c.as_pointer()).bind(),
     ));
     assert!(ordered);
 }
@@ -232,11 +232,11 @@ pub fn test_5() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(y.as_pointer()))),
+        Rc::new(RefCell::new((y.as_pointer()).bind())),
         Rc::new(RefCell::new(5)),
     )));
     {
@@ -269,11 +269,11 @@ pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(y.as_pointer()))),
+        Rc::new(RefCell::new((y.as_pointer()).bind())),
         Rc::new(RefCell::new(5)),
     )));
     {
@@ -288,39 +288,39 @@ pub fn test_7() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     let y: Value<i32> = Rc::new(RefCell::new(4));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(y.as_pointer()))),
+        Rc::new(RefCell::new((y.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     assert!(
         ({
             <LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-                Bind::bind((*to_x.borrow()).0.as_pointer()),
-                Bind::bind((*to_y.borrow()).0.as_pointer()),
+                (*to_x.borrow()).0.as_pointer().bind(),
+                (*to_y.borrow()).0.as_pointer().bind(),
             ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                Bind::bind((*to_x.borrow()).1.as_pointer()),
-                Bind::bind((*to_y.borrow()).1.as_pointer()),
+                (*to_x.borrow()).1.as_pointer().bind(),
+                (*to_y.borrow()).1.as_pointer().bind(),
             )
         })
     );
     (*y.borrow_mut()) = 5;
     assert!(
         !(<LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-            Bind::bind((*to_x.borrow()).0.as_pointer()),
-            Bind::bind((*to_y.borrow()).0.as_pointer()),
+            (*to_x.borrow()).0.as_pointer().bind(),
+            (*to_y.borrow()).0.as_pointer().bind()
         ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            Bind::bind((*to_x.borrow()).1.as_pointer()),
-            Bind::bind((*to_y.borrow()).1.as_pointer()),
+            (*to_x.borrow()).1.as_pointer().bind(),
+            (*to_y.borrow()).1.as_pointer().bind(),
         ))
     );
 }
 pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     ({ (*to_x.borrow()).get_value::<0>().as_pointer() })
@@ -333,7 +333,7 @@ pub fn test_8() {
 pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let read_only: Value<(Value<LvalueRef<Const<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     (*x.borrow_mut()) = 5;
@@ -345,7 +345,7 @@ pub fn test_9() {
 pub fn test_10() {
     let x: Value<i32> = Rc::new(RefCell::new(2));
     let owned: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(x.as_pointer()))),
+        Rc::new(RefCell::new((x.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     (*owned.borrow()).0.borrow().as_pointer().write(7);
@@ -356,11 +356,11 @@ pub fn test_10() {
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
     let to_a: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(a.as_pointer()))),
+        Rc::new(RefCell::new((a.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     let to_b: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Bind::bind(b.as_pointer()))),
+        Rc::new(RefCell::new((b.as_pointer()).bind())),
         Rc::new(RefCell::new(0)),
     )));
     {

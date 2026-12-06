@@ -318,8 +318,6 @@ const char *ConverterRefCount::GetReferenceMarker(bool is_rvalue) const {
   return is_rvalue ? "RvalueRef" : "LvalueRef";
 }
 
-const char *ConverterRefCount::GetBindTrait() const { return "Bind"; }
-
 const char *ConverterRefCount::GetParameterObjectMarker() const {
   return "ParameterObject";
 }

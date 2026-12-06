@@ -177,8 +177,8 @@ fn main_0() -> i32 {
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
         (if <i32 as LessThanComparable>::is_less(
-            Bind::bind(__tmp_0.as_pointer().clone()),
-            Bind::bind(high.as_pointer().clone()),
+            __tmp_0.as_pointer().clone().bind(),
+            high.as_pointer().clone().bind(),
         ) {
             __tmp_0.as_pointer()
         } else {

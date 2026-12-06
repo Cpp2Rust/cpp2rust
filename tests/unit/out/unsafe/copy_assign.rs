@@ -212,7 +212,7 @@ impl CopyAssignableUnsafe for ExplicitOperatorCall {
     ) -> *mut ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
-            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, BindUnsafe::bind(&(*o).w));
+            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, (&(*o).w).bind());
         };
         return &mut (*this);
     }
