@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -28,7 +28,7 @@ pub unsafe fn by_value_4() -> i32 {
     return (unsafe { f.call() });
 }
 pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
-    let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut f: FnPtr<fn() -> i32> = lambda!(
         {
             let t_0: i32 = t_0;
             let t_1: i32 = t_1;
@@ -48,7 +48,7 @@ pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     return (unsafe { f.call() });
 }
 pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
-    let mut f: FnPtr<fn()> = lambda_unsafe!(
+    let mut f: FnPtr<fn()> = lambda!(
         {
             let t_0: *mut i32 = &mut t_0;
             let t_1: *mut i32 = &mut t_1;
@@ -68,7 +68,7 @@ pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     return (unsafe { sum_1(t_0, t_1, t_2) });
 }
 pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
-    let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut f: FnPtr<fn() -> i32> = lambda!(
         {
             let xs_0: i32 = ((t_0) + (1));
             let xs_1: i32 = ((t_1) + (1));
@@ -82,7 +82,7 @@ pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
 }
 pub unsafe fn implicit_8(mut t_0: i32, mut t_1: i32) -> i32 {
     return (unsafe {
-        lambda_unsafe!(
+        lambda!(
             {
                 let t_0: i32 = t_0;
                 let t_1: i32 = t_1;

@@ -6,17 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct context {
     #[offset(0)]
@@ -33,15 +23,7 @@ pub fn set_error_0(mut ctx: Ptr<context>, fmt: Ptr<i8>, __args: Box<[VaArg]>) {
         field!(ctx, last_error).write((*ap.borrow_mut()).arg::<i32>());
     }
 }
-#[derive(
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    ByteRepr,
-    Clone,
-    ZeroInitialization,
-)]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct value {
     #[offset(0)]

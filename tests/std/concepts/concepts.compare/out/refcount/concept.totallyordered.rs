@@ -15,18 +15,7 @@ thread_local!(
 thread_local!(
     pub static greater_equal_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_each_relation_is_an_operator_Score {
@@ -117,18 +106,7 @@ pub fn test_3() {
     assert!((less_equal_calls_1.with(|rc| *rc.borrow()) == 2));
     assert!((greater_equal_calls_2.with(|rc| *rc.borrow()) == 2));
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
@@ -228,18 +206,7 @@ pub fn test_4() {
 thread_local!(
     pub static greater_calls_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_operator_preferred_over_three_way_Level {
@@ -341,18 +308,7 @@ pub fn test_6() {
     ));
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_some_relations_Deadline {
@@ -387,18 +343,7 @@ pub fn test_7() {
     assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), late.as_pointer(),) }));
     assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), early.as_pointer(),) }));
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_one_direction_with_other_type_Temperature {

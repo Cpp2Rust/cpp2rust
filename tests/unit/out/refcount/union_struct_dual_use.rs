@@ -6,17 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -27,15 +17,7 @@ pub struct Inner {
 pub fn sum_inner_0(mut i: Ptr<Inner>) -> i32 {
     return ({ i.with(|__s| __s.a) } + { i.with(|__s| __s.b) });
 }
-#[derive(
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    ByteRepr,
-    Clone,
-    ZeroInitialization,
-)]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(16)]
 pub struct anon_1 {
     #[offset(0)]
@@ -51,16 +33,7 @@ impl anon_1 {
         this.reinterpret_cast()
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Outer {
     #[offset(0)]

@@ -1,34 +1,17 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -39,7 +22,7 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p16_rebind_member_Alloc_std_pair_const_int__int__,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -72,7 +55,7 @@ pub unsafe fn test_1() {
         let mut __tmp_0: i32;
         (*{
             __tmp_0 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move!(__k), || 0_i32))
         }) = 2
     };
     {
@@ -83,23 +66,14 @@ pub unsafe fn test_1() {
         assert!(
             ((*{
                 __tmp_1 = 1;
-                &raw mut (*n.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                &raw mut (*n.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
             }) == (2))
         )
     };
     assert!(((n.len()) == (1_usize)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_2() {
@@ -108,7 +82,7 @@ pub unsafe fn test_2() {
         let mut __tmp_2: i32;
         (*{
             __tmp_2 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move!(__k), || 0_i32))
         }) = 2
     };
     {
@@ -116,7 +90,7 @@ pub unsafe fn test_2() {
         assert!(
             ((*{
                 __tmp_3 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move!(__k), || 0_i32))
             }) == (2))
         )
     };

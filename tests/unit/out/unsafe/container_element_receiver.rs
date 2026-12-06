@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -10,17 +10,16 @@ use std::rc::Rc;
 #[derive(
     Clone,
     VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    CopyConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(move_constructor)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Holder {
     pub ref_: *mut Vec<i32>,
@@ -34,9 +33,7 @@ pub unsafe fn sum_1(v: *const Vec<i32>) -> i32 {
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
-            (__tmp_0,) => {
-                NotEqualComparableUnsafe::is_not_equal((&mut it).bind(), (__tmp_0).bind())
-            }
+            (__tmp_0,) => NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_0).bind()),
         } {
             'for_body: {
                 total += (*it.iter_deref());
@@ -83,7 +80,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_1 = 1;
                 &raw mut (*m.subscript_move(
                     &mut __tmp_1,
-                    |__k| cpp_move_unsafe!(__k),
+                    |__k| cpp_move!(__k),
                     || Default::default(),
                 ))
             })
@@ -97,7 +94,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_3 = 1;
                 &raw mut (*m.subscript_move(
                     &mut __tmp_3,
-                    |__k| cpp_move_unsafe!(__k),
+                    |__k| cpp_move!(__k),
                     || Default::default(),
                 ))
             })

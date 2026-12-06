@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -10,16 +10,7 @@ pub type Overload = u32;
 pub const Overload_kMutableOverload: Overload = 1;
 pub const Overload_kConstOverload: Overload = 2;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub v: i32,

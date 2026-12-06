@@ -9,36 +9,14 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static c_0: Value<usize> = Rc::new(RefCell::new(5_usize));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct S {}
 thread_local!(
     pub static table_size_1: Value<usize> = Rc::new(RefCell::new(256_usize));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Table_char_ {}

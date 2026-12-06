@@ -15,35 +15,14 @@ pub fn ptr_1(mut x: Ptr<i32>) -> Ptr<i32> {
 pub fn bar_2(x: Ptr<i32>) -> Ptr<i32> {
     return (x).clone();
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X1 {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X2 {
@@ -56,17 +35,7 @@ impl X2 {
         return (this.with(|__s| __s.v.clone())).clone();
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X3 {
@@ -79,17 +48,7 @@ impl X3 {
         return this.with(|__s| __s.v.clone());
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X4 {

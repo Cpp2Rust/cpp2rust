@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,16 +13,7 @@ pub unsafe fn inc_1(r: *mut i32) {
     (*r).prefix_inc();
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
@@ -61,16 +52,7 @@ pub unsafe trait Shape {
     unsafe fn scale(&mut self, factor: i32) -> i32;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Square {
@@ -103,7 +85,7 @@ unsafe fn main_0() -> i32 {
     (*alias).postfix_inc();
     assert!(((ref_) == (3)));
     let mut captured: i32 = 7;
-    let mut get: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut get: FnPtr<fn() -> i32> = lambda!(
         {
             let captured: *mut i32 = &mut captured;
         },
@@ -156,7 +138,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut vec_: Vec<i32> = Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 1));
+    let mut vec_: Vec<i32> = Vec::from_fn(3_usize, |_| copy_constructed(&mut 1));
     let mut four: i32 = 4;
     vec_.push_copied(&mut four);
     vec_[(0_usize)] = ((vec_[(3_usize)]) + (1));
@@ -170,7 +152,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut __tmp_0;
-            if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -178,15 +160,15 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    let mut by_ref: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 3));
+    let mut by_ref: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 3));
     assert!(((unsafe { total_2(&by_ref,) }) == (6)));
-    let mut elem_ptr: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0));
+    let mut elem_ptr: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
     (unsafe { set_0((&mut elem_ptr[(1_usize)] as *mut i32), 7) });
     assert!(((elem_ptr[(1_usize)]) == (7)));
-    let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0));
+    let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
     (unsafe { set_0(data.as_mut_ptr(), 8) });
     assert!(((data[(0_usize)]) == (8)));
-    object_unsafe!(square, Square::constructor_1());
+    object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);
     assert!(((unsafe { (*shape).scale(3,) }) == (6)));
     return 0;

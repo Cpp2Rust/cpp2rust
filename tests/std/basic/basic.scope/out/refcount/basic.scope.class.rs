@@ -9,17 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static balance_0: Value<i32> = Rc::new(RefCell::new(50));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -68,17 +58,7 @@ pub fn test_1() {
 thread_local!(
     pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(4)]

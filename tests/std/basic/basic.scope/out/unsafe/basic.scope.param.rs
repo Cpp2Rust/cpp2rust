@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
@@ -34,7 +25,7 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     }
 }
 pub unsafe fn test_0() {
-    object_unsafe!(
+    object!(
         object,
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
@@ -65,7 +56,7 @@ pub unsafe fn test_4() {
 pub unsafe fn test_5() {
     let mut amount: i32 = 6;
     let mut total: i32 = 0;
-    let mut add_doubled: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut add_doubled: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let total: *mut i32 = &mut total;
         },

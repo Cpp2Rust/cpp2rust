@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,21 +9,12 @@ use std::rc::Rc;
 pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
@@ -36,7 +27,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         return (((*this).value) != (0));
     }
 }
-impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
+impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
@@ -45,7 +36,7 @@ pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
     'loop_: loop {
-        object_unsafe!(
+        object!(
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
@@ -71,21 +62,12 @@ pub unsafe fn test_2() {
 pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
@@ -98,7 +80,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         return (((*this).value) != (0));
     }
 }
-impl DestructibleUnsafe for p2_continue_destroys_condition_variable_ConvertsToBool {
+impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
@@ -108,7 +90,7 @@ pub unsafe fn test_5() {
     let mut continued: i32 = 0;
     let mut completed: i32 = 0;
     'loop_: loop {
-        object_unsafe!(
+        object!(
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );

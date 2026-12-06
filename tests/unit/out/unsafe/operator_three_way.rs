@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub v: i32,
@@ -35,7 +26,7 @@ impl S {
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     S,
     is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
     is_not_equal = |__lhs, __rhs| { !(unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },

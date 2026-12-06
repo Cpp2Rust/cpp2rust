@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_array_member_HasIntArray {
     pub before: i32,
@@ -50,16 +41,7 @@ pub unsafe fn test_0() {
     assert!(((obj.before) == (1)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_data_member_HasTwoInts {
     pub first: i32,
@@ -104,16 +86,7 @@ pub unsafe fn test_1() {
 pub static mut pm_2: std::cell::LazyCell<DataMemberPointer> =
     std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub first: i32,
@@ -139,32 +112,14 @@ pub unsafe fn test_3() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     pub selector: DataMemberPointer,

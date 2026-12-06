@@ -6,16 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct shape_a {
     #[offset(0)]
@@ -25,16 +16,7 @@ pub struct shape_a {
     #[array_len(14)]
     pub pad: Box<[i8]>,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(28)]
 pub struct shape_b {
     #[offset(0)]
@@ -50,15 +32,7 @@ pub struct shape_b {
     #[offset(24)]
     pub tail: u32,
 }
-#[derive(
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    ByteRepr,
-    Clone,
-    ZeroInitialization,
-)]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(64)]
 pub struct anon_0 {
     #[offset(0)]
@@ -77,16 +51,7 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(68)]
 pub struct Container {
     #[offset(0)]

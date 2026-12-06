@@ -1,27 +1,19 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p4_2_elements_from_initializer_clauses_S >>)]
+#[constructor(constructor_2, LvalueRef<Const<p4_2_elements_from_initializer_clauses_S >>)]
 pub struct p4_2_elements_from_initializer_clauses_S {
     pub value: i32,
 }
@@ -31,14 +23,14 @@ impl p4_2_elements_from_initializer_clauses_S {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<Const<p4_2_elements_from_initializer_clauses_S>>,
+        other: LvalueRef<Const<p4_2_elements_from_initializer_clauses_S>>,
     ) {
         let other = (other.as_ptr() as *const p4_2_elements_from_initializer_clauses_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl ConstructorUnsafe<()> for p4_2_elements_from_initializer_clauses_S {
+impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
             p4_2_elements_from_initializer_clauses_S::constructor_1(this, 0);
@@ -46,11 +38,9 @@ impl ConstructorUnsafe<()> for p4_2_elements_from_initializer_clauses_S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Pair {
@@ -64,11 +54,9 @@ impl p4_2_elements_from_initializer_clauses_Pair {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Mixed {
@@ -82,11 +70,9 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Outer {
@@ -100,15 +86,9 @@ impl p4_2_elements_from_initializer_clauses_Outer {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct p4_2_elements_from_initializer_clauses_Holder {
@@ -158,7 +138,7 @@ pub unsafe fn sum_3(pair: *const p4_2_elements_from_initializer_clauses_Pair) ->
     return (((*pair).first.value) + ((*pair).second.value));
 }
 pub unsafe fn test_4() {
-    object_unsafe!(
+    object!(
         local,
         p4_2_elements_from_initializer_clauses_Pair,
         |local| {
@@ -168,7 +148,7 @@ pub unsafe fn test_4() {
     );
     assert!(((local.first.value) == (1)));
     assert!(((local.second.value) == (2)));
-    object_unsafe!(
+    object!(
         copy_list,
         p4_2_elements_from_initializer_clauses_Pair,
         |copy_list| {
@@ -181,14 +161,14 @@ pub unsafe fn test_4() {
     );
     assert!(((copy_list.first.value) == (3)));
     assert!(((copy_list.second.value) == (4)));
-    object_unsafe!(
+    object!(
         from_explicit,
         p4_2_elements_from_initializer_clauses_Pair,
         |from_explicit| (unsafe { make_explicit_1(from_explicit, 5,) })
     );
     assert!(((from_explicit.first.value) == (5)));
     assert!(((from_explicit.second.value) == (6)));
-    object_unsafe!(
+    object!(
         from_braced,
         p4_2_elements_from_initializer_clauses_Pair,
         |from_braced| (unsafe { make_braced_2(from_braced, 7,) })
@@ -197,7 +177,7 @@ pub unsafe fn test_4() {
     assert!(((from_braced.second.value) == (8)));
     {
         let mut __tmp_0: p4_2_elements_from_initializer_clauses_Pair =
-            ZeroInitializationUnsafe::zero_init();
+            ZeroInitialization::zero_init();
         assert!(
             (((*{
                 {
@@ -220,7 +200,7 @@ pub unsafe fn test_4() {
     assert!(
         ((unsafe {
             let mut _pair: p4_2_elements_from_initializer_clauses_Pair =
-                ZeroInitializationUnsafe::zero_init();
+                ZeroInitialization::zero_init();
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
                     &raw mut (*&raw mut _pair).first,
@@ -234,7 +214,7 @@ pub unsafe fn test_4() {
             sum_3(&mut _pair)
         }) == (23))
     );
-    object_unsafe!(
+    object!(
         mixed,
         p4_2_elements_from_initializer_clauses_Mixed,
         |mixed| {
@@ -244,7 +224,7 @@ pub unsafe fn test_4() {
     );
     assert!(((mixed.number) == (13)));
     assert!(((mixed.object.value) == (14)));
-    object_unsafe!(
+    object!(
         outer,
         p4_2_elements_from_initializer_clauses_Outer,
         |outer| {
@@ -264,7 +244,7 @@ pub unsafe fn test_4() {
     assert!(((outer.pair.first.value) == (15)));
     assert!(((outer.pair.second.value) == (16)));
     assert!(((outer.last.value) == (17)));
-    object_unsafe!(
+    object!(
         elided,
         p4_2_elements_from_initializer_clauses_Outer,
         |elided| {
@@ -283,14 +263,14 @@ pub unsafe fn test_4() {
     );
     assert!(((elided.pair.first.value) == (18)));
     assert!(((elided.last.value) == (20)));
-    object_unsafe!(
+    object!(
         holder,
         p4_2_elements_from_initializer_clauses_Holder::constructor_1(21)
     );
     assert!(((holder.pair.first.value) == (21)));
     assert!(((holder.pair.second.value) == (22)));
     let mut yes: bool = true;
-    object_unsafe!(
+    object!(
         chosen,
         p4_2_elements_from_initializer_clauses_Pair,
         |chosen| if yes {
@@ -339,20 +319,12 @@ pub unsafe fn test_4() {
 }
 pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
+#[constructor(constructor_2, LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
 pub struct p4_2_array_elements_from_initializer_clauses_S {
     pub value: i32,
 }
@@ -362,14 +334,14 @@ impl p4_2_array_elements_from_initializer_clauses_S {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<Const<p4_2_array_elements_from_initializer_clauses_S>>,
+        other: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S>>,
     ) {
         let other = (other.as_ptr() as *const p4_2_array_elements_from_initializer_clauses_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)).prefix_inc();
     }
 }
-impl ConstructorUnsafe<()> for p4_2_array_elements_from_initializer_clauses_S {
+impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
             p4_2_array_elements_from_initializer_clauses_S::constructor_1(this, 0);
@@ -377,11 +349,9 @@ impl ConstructorUnsafe<()> for p4_2_array_elements_from_initializer_clauses_S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_2_array_elements_from_initializer_clauses_Pair {
@@ -395,11 +365,9 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
@@ -422,7 +390,7 @@ pub unsafe fn second_of_6(
 }
 pub unsafe fn test_7() {
     let mut items: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(
             &raw mut (*&raw mut items)[0],
@@ -436,7 +404,7 @@ pub unsafe fn test_7() {
     assert!(((items[(0) as usize].value) == (1)));
     assert!(((items[(1) as usize].value) == (2)));
     let mut converted: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(
             &raw mut (*&raw mut converted)[0],
@@ -450,7 +418,7 @@ pub unsafe fn test_7() {
     assert!(((converted[(0) as usize].value) == (3)));
     assert!(((converted[(1) as usize].value) == (4)));
     let mut pairs: [p4_2_array_elements_from_initializer_clauses_Pair; 2] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         {
             p4_2_array_elements_from_initializer_clauses_S::constructor_1(
@@ -476,7 +444,7 @@ pub unsafe fn test_7() {
     assert!(((pairs[(0) as usize].second.value) == (6)));
     assert!(((pairs[(1) as usize].first.value) == (7)));
     let mut grid: [[p4_2_array_elements_from_initializer_clauses_S; 2]; 2] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         {
             p4_2_array_elements_from_initializer_clauses_S::constructor_1(
@@ -501,7 +469,7 @@ pub unsafe fn test_7() {
     };
     assert!(((grid[(0) as usize][(1) as usize].value) == (10)));
     assert!(((grid[(1) as usize][(0) as usize].value) == (11)));
-    object_unsafe!(
+    object!(
         holder,
         p4_2_array_elements_from_initializer_clauses_WithArray,
         |holder| {
@@ -522,7 +490,7 @@ pub unsafe fn test_7() {
     assert!(
         ((unsafe {
             let mut _items: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-                ZeroInitializationUnsafe::zero_init();
+                ZeroInitialization::zero_init();
             {
                 p4_2_array_elements_from_initializer_clauses_S::constructor_1(
                     &raw mut (*&raw mut _items)[0],
@@ -540,20 +508,12 @@ pub unsafe fn test_7() {
 }
 pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p5_2_remaining_elements_from_empty_list_S >>)]
+#[constructor(constructor_2, LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S >>)]
 pub struct p5_2_remaining_elements_from_empty_list_S {
     pub value: i32,
 }
@@ -563,14 +523,14 @@ impl p5_2_remaining_elements_from_empty_list_S {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<Const<p5_2_remaining_elements_from_empty_list_S>>,
+        other: LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S>>,
     ) {
         let other = (other.as_ptr() as *const p5_2_remaining_elements_from_empty_list_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)).prefix_inc();
     }
 }
-impl ConstructorUnsafe<()> for p5_2_remaining_elements_from_empty_list_S {
+impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(this, 7);
@@ -578,11 +538,9 @@ impl ConstructorUnsafe<()> for p5_2_remaining_elements_from_empty_list_S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p5_2_remaining_elements_from_empty_list_Pair {
@@ -597,7 +555,7 @@ impl p5_2_remaining_elements_from_empty_list_Pair {
 }
 pub unsafe fn test_9() {
     let mut filled: [p5_2_remaining_elements_from_empty_list_S; 4] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*&raw mut filled)[0], 1);
         for __tmp_2 in 1..4 {
@@ -610,8 +568,7 @@ pub unsafe fn test_9() {
     assert!(((filled[(0) as usize].value) == (1)));
     assert!(((filled[(1) as usize].value) == (7)));
     assert!(((filled[(3) as usize].value) == (7)));
-    let mut empty: [p5_2_remaining_elements_from_empty_list_S; 3] =
-        ZeroInitializationUnsafe::zero_init();
+    let mut empty: [p5_2_remaining_elements_from_empty_list_S; 3] = ZeroInitialization::zero_init();
     {
         for __tmp_3 in 0..3 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
@@ -622,7 +579,7 @@ pub unsafe fn test_9() {
     };
     assert!(((empty[(0) as usize].value) == (7)));
     assert!(((empty[(2) as usize].value) == (7)));
-    object_unsafe!(
+    object!(
         partial,
         p5_2_remaining_elements_from_empty_list_Pair,
         |partial| {
@@ -633,7 +590,7 @@ pub unsafe fn test_9() {
     assert!(((partial.first.value) == (2)));
     assert!(((partial.second.value) == (7)));
     let mut pairs: [p5_2_remaining_elements_from_empty_list_Pair; 3] =
-        ZeroInitializationUnsafe::zero_init();
+        ZeroInitialization::zero_init();
     {
         {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(

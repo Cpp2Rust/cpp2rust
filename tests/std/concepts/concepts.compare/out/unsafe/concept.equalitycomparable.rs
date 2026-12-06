@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,16 +9,7 @@ use std::rc::Rc;
 pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
@@ -32,7 +23,7 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) != ((*other).value));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_3_not_equal_Meters,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs) })
@@ -51,16 +42,7 @@ pub unsafe fn test_1() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
@@ -70,7 +52,7 @@ impl p1_2_reversed_operands_Meters {
         return (((*this).value) == (*other));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_2_reversed_operands_Meters,
     i32,
     is_equal = |__lhs, __rhs| {
@@ -80,7 +62,7 @@ comparisons_unsafe!(
         !(unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) })
     },
 );
-comparisons_unsafe!(
+comparisons!(
     i32,
     p1_2_reversed_operands_Meters,
     is_equal = |__lhs, __rhs| {
@@ -118,16 +100,7 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_different_types_Meters {
     pub value: i32,
@@ -137,7 +110,7 @@ impl p1_different_types_Meters {
         return (((*this).value) == (*other));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_different_types_Meters,
     i32,
     is_equal = |__lhs, __rhs| {
@@ -147,7 +120,7 @@ comparisons_unsafe!(
         !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) })
     },
 );
-comparisons_unsafe!(
+comparisons!(
     i32,
     p1_different_types_Meters,
     is_equal = |__lhs, __rhs| {
@@ -167,10 +140,10 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
+        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
         __it
     };
-    assert!(NotEqualComparableUnsafe::is_not_equal(
+    assert!(NotEqualComparable::is_not_equal(
         (&mut found).bind(),
         (&mut lengths.end()).bind()
     ));
@@ -180,27 +153,18 @@ pub unsafe fn test_3() {
             let mut __tmp_3 = { lengths.begin() };
             let mut __tmp_4 = { lengths.end() };
             let mut __it = (__tmp_3).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
         (&mut lengths.end() as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
     ) {
         (__tmp_2, __tmp_5) => {
-            Cpp17EqualityComparableUnsafe::is_equal((__tmp_2).bind(), (__tmp_5).bind())
+            Cpp17EqualityComparable::is_equal((__tmp_2).bind(), (__tmp_5).bind())
         }
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_not_equal_only_Code {
     pub value: i32,
@@ -210,7 +174,7 @@ impl p1_not_equal_only_Code {
         return (((*this).value) != ((*other).value));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_not_equal_only_Code,
     is_not_equal = |__lhs, __rhs| {
         (unsafe { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs) })

@@ -11,7 +11,7 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
@@ -101,7 +101,7 @@ impl Pair {
         Tracked::constructor_3(field_ptr!(this, b), RvalueRef::bind((y).clone()));
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
+#[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]

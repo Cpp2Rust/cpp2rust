@@ -6,17 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
@@ -36,17 +26,7 @@ impl Default for Inner {
         { Inner { x: 3, y: 4 } }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
@@ -70,18 +50,7 @@ impl S {
         field!(this, d).write(<Inner>::default());
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]

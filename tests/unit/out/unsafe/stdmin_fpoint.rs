@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *const _ = &mut a0;
         let __b: *const _ = &mut a1;
-        if <f64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+        if <f64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
             __b
         } else {
             __a

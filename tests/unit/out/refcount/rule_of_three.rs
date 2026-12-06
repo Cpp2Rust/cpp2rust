@@ -13,15 +13,7 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Conversions,
+    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Conversions,
 )]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]

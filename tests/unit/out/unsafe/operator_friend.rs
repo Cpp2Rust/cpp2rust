@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -10,22 +10,13 @@ pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> boo
     return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     Defaulted,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -57,21 +48,12 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
     return (((*_a0).a) == ((*_a1).a));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     DefaultedOrd,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -136,21 +118,12 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
     };
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Inline {
     pub a: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     Inline,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -172,21 +145,12 @@ comparisons_unsafe!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct OutOfLine {
     pub a: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     OutOfLine,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -220,21 +184,12 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
     return (((*x).v as i64) == ((*y).v));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     Tmpl_int_,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -262,21 +217,12 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
     return (((*x).v) < ((*y).v));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-comparisons_unsafe!(
+comparisons!(
     Tmpl_long_,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -304,21 +250,12 @@ pub unsafe fn operator_eq_13(
     return (((*_a0).v) == ((*_a1).v));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     TmplDefaulted_int_,
     is_equal = |__lhs, __rhs| {
         (unsafe {

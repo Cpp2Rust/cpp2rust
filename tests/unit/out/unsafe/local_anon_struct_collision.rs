@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,15 +13,7 @@ pub unsafe fn first_0() -> i32 {
     return ((p.x) + (p.y));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_1 {
     pub x: i32,
     pub y: i32,
@@ -33,15 +25,7 @@ pub unsafe fn second_2() -> i32 {
     return (((q.a) + (q.b)) as i32);
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_3 {
     pub a: i64,
     pub b: i64,

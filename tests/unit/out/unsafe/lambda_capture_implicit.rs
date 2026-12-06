@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -16,7 +16,7 @@ unsafe fn main_0() -> i32 {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     let mut c: i32 = 3;
-    let mut by_value: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut by_value: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let a: i32 = a;
             let b: i32 = b;
@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { by_value.call(10,) }) == (16)));
     a = 100;
     assert!(((unsafe { by_value.call(10,) }) == (16)));
-    let mut by_ref: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut by_ref: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let a: *mut i32 = &mut a;
             let b: *mut i32 = &mut b;
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { by_ref.call(10,) }) == (115)));
     b = 200;
     assert!(((unsafe { by_ref.call(10,) }) == (313)));
-    let mut mixed: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut mixed: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let c: *mut i32 = &mut c;
             let a: i32 = a;

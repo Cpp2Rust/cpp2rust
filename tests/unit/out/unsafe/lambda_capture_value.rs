@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub x: i32,
@@ -33,7 +24,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut factor: i32 = 3;
-    let mut scale: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut scale: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let factor: i32 = factor;
         },
@@ -46,7 +37,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { scale.call(4,) }) == (12)));
     let mut slot: i32 = 7;
     let mut p: *mut i32 = (&mut slot as *mut i32);
-    let mut read_ptr: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut read_ptr: FnPtr<fn() -> i32> = lambda!(
         {
             let p: *mut i32 = p;
         },
@@ -57,7 +48,7 @@ unsafe fn main_0() -> i32 {
     slot = 8;
     assert!(((unsafe { read_ptr.call() }) == (8)));
     let mut s: S = S { x: 1, y: 2 };
-    let mut sum: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut sum: FnPtr<fn() -> i32> = lambda!(
         {
             let s: S = s;
         },
@@ -68,7 +59,7 @@ unsafe fn main_0() -> i32 {
     s.x = 50;
     assert!(((unsafe { sum.call() }) == (3)));
     let mut base: i32 = 10;
-    let mut shifted: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut shifted: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let y: i32 = ((base) + (1));
         },
@@ -78,7 +69,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((unsafe { shifted.call(5,) }) == (16)));
     let k: i32 = 3;
-    let mut by_copy: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut by_copy: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let k: i32 = k;
         },
@@ -87,7 +78,7 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(((unsafe { by_copy.call(1,) }) == (4)));
-    let mut by_copy_used: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut by_copy_used: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let k: i32 = k;
         },
@@ -96,7 +87,7 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(((unsafe { by_copy_used.call(1,) }) == (4)));
-    let mut implicit_used: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut implicit_used: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let k: i32 = k;
         },
@@ -105,7 +96,7 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(((unsafe { implicit_used.call(1,) }) == (4)));
-    let mut by_ref: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut by_ref: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let k: *const i32 = &k;
         },

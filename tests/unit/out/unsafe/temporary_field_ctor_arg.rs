@@ -1,24 +1,15 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
@@ -41,22 +32,13 @@ pub unsafe fn make_0(__return: *mut Outer) {
     return;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRefUnsafe<Const<Vec<i32>>>) {
+    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<Vec<i32>>>) {
         let values = (values.as_ptr() as *const Vec<i32>);
         (&raw mut (*this).last).write((&(*values))[(3_usize)]);
     }
@@ -68,11 +50,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(h, H, |h| {
-        let mut __tmp_0: Outer = ZeroInitializationUnsafe::zero_init();
+    object!(h, H, |h| {
+        let mut __tmp_0: Outer = ZeroInitialization::zero_init();
         H::constructor_1(
             h,
-            LvalueRefUnsafe::bind(
+            LvalueRef::bind(
                 &(*{
                     (unsafe { make_0(&raw mut __tmp_0) });
                     &mut __tmp_0

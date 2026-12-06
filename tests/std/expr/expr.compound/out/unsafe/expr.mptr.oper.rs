@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
@@ -44,16 +35,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
@@ -91,16 +73,7 @@ pub unsafe fn test_7() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
@@ -132,43 +105,31 @@ pub unsafe fn test_8() {
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    DestructibleUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Conversions)]
 #[conversions(copy, move)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
-#[constructor(constructor_3, RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
+#[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
+#[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub unsafe fn constructor_2(
         this: *mut Self,
-        _a0: LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
+        _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
-        _a0: RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+        _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-)]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
@@ -181,27 +142,23 @@ pub unsafe fn test_11() {
     ) as isize);
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
-    object_unsafe!(
+    object!(
         from_lvalue,
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
-            LvalueRefUnsafe::bind(
-                &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset((pm).offset())
-                    .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-            )
-        )
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(LvalueRef::bind(
+            &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                .wrapping_byte_offset((pm).offset())
+                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        ))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
-    object_unsafe!(
+    object!(
         from_xvalue,
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
-            RvalueRefUnsafe::bind(
-                &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset((pm).offset())
-                    .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-            )
-        )
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
+            &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                .wrapping_byte_offset((pm).offset())
+                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        ))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));

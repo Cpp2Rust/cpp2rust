@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -77,15 +77,7 @@ pub unsafe fn from_switch_2(mut n: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct wrapper {
     pub item: *mut i32,
 }

@@ -12,15 +12,7 @@ pub const Tag_enum_T_NUM_U: Tag_enum = 1;
 pub const Tag_enum_T_TEXT: Tag_enum = 2;
 pub const Tag_enum_T_FLOAT: Tag_enum = 3;
 pub const Tag_enum_T_REF: Tag_enum = 4;
-#[derive(
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    ByteRepr,
-    Clone,
-    ZeroInitialization,
-)]
+#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -45,16 +37,7 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Slot {
     #[offset(0)]

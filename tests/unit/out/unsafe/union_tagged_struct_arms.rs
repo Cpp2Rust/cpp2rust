@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -11,30 +11,14 @@ pub const Choice_enum_C_LIST: Choice_enum = 1;
 pub const Choice_enum_C_LETTERS: Choice_enum = 2;
 pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_1 {
     pub items: *mut *mut libc::c_char,
     pub count: i64,
     pub cursor: i64,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_2 {
     pub lo: i32,
     pub hi: i32,
@@ -42,15 +26,7 @@ pub struct anon_2 {
     pub step: u8,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_3 {
     pub lo: i64,
     pub hi: i64,
@@ -59,30 +35,14 @@ pub struct anon_3 {
     pub width: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    FnPtrArg,
-    VaArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union anon_0 {
     pub list: anon_1,
     pub letters: anon_2,
     pub integers: anon_3,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Branch {
     pub choice: Choice_enum,
     pub index: i32,

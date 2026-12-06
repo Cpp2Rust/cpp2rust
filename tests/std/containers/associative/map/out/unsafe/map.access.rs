@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -22,7 +22,7 @@ pub unsafe fn test_1() {
         assert!(
             (((*{
                 __tmp_0 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || vec![0]))
+                &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move!(__k), || vec![0]))
             })
             .len()
                 - 1)
@@ -34,7 +34,7 @@ pub unsafe fn test_1() {
         assert!(
             (((*(*{
                 __tmp_1 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || vec![0]))
+                &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || vec![0]))
             })
             .as_ptr()) as i32)
                 == (('\0' as libc::c_char) as i32))

@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -31,7 +31,7 @@ pub unsafe fn apply_twice_6(mut fn_: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     });
 }
 pub unsafe fn none_match_7(mut pred: FnPtr<fn(i32) -> bool>, mut a: i32, mut b: i32) -> bool {
-    let mut neg_pred: FnPtr<fn(i32) -> bool> = lambda_unsafe!(
+    let mut neg_pred: FnPtr<fn(i32) -> bool> = lambda!(
         {
             let pred: *mut FnPtr<fn(i32) -> bool> = &mut pred;
         },
@@ -49,7 +49,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut factor: i32 = 3;
-    let mut scale: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut scale: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let factor: i32 = factor;
         },
@@ -70,7 +70,7 @@ unsafe fn main_0() -> i32 {
             )
         }) == (-9_i32))
     );
-    let mut generic_scale: FnPtr<Generic> = lambda_unsafe!(
+    let mut generic_scale: FnPtr<Generic> = lambda!(
         Generic,
         {
             let factor: i32 = factor;
@@ -87,14 +87,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             apply_int_2(
-                lambda_unsafe!(Generic, {}, |mut x: i32| -> i32 {
+                lambda!(Generic, {}, |mut x: i32| -> i32 {
                     return -x;
                 }),
                 9,
             )
         }) == (-9_i32))
     );
-    let mut offset: FnPtr<Generic> = lambda_unsafe!(
+    let mut offset: FnPtr<Generic> = lambda!(
         Generic,
         {
             let factor: i32 = factor;

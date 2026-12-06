@@ -6,18 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
@@ -30,18 +19,7 @@ impl p1_constructible_from_Meters {
         field!(this, value).write(v);
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[conversion_function(to_i32, LvalueRef<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
 #[byte_size(8)]
@@ -95,9 +73,7 @@ pub fn test_0() {
         })
     );
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, MoveAssignable,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[constructor(constructor_1, i32)]

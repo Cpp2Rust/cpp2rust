@@ -1,26 +1,17 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, i32 , PointerUnsafe<S >)]
-#[constructor(constructor_3, i32 , PointerUnsafe<Const<S >>)]
+#[constructor(constructor_2, i32 , Pointer<S >)]
+#[constructor(constructor_3, i32 , Pointer<Const<S >>)]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
@@ -30,7 +21,7 @@ impl S {
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, other: PointerUnsafe<S>) {
+    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, other: Pointer<S>) {
         let mut other = (other.as_ptr() as *mut S);
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
@@ -40,7 +31,7 @@ impl S {
             (*this).self__ = other;
         }
     }
-    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, other: PointerUnsafe<Const<S>>) {
+    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, other: Pointer<Const<S>>) {
         let mut other = (other.as_ptr() as *const S);
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
@@ -89,7 +80,7 @@ impl S {
     }
     pub unsafe fn reset(this: *mut Self) {
         (*this) = {
-            let mut __v: S = ZeroInitializationUnsafe::zero_init();
+            let mut __v: S = ZeroInitialization::zero_init();
             S::constructor_1(&raw mut __v, 0);
             __v
         };
@@ -115,16 +106,7 @@ pub unsafe fn bump_0(mut p: *mut S) {
     (*p).a_.postfix_inc();
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct D {
@@ -143,7 +125,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S::constructor_1(1));
+    object!(s, S::constructor_1(1));
     let ref_: *mut S = (unsafe { S::returns_this_reference(&raw mut s) });
     (*ref_).a_.postfix_inc();
     assert!(((s.a_) == (2)));
@@ -163,11 +145,11 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (8)));
     (unsafe { S::bump_me(&raw mut s) });
     assert!(((s.a_) == (9)));
-    object_unsafe!(d, D::constructor_1(3));
+    object!(d, D::constructor_1(3));
     assert!(((d.a_) == (6)));
     let cr: *const S = (unsafe { S::cref(&raw const s) });
     assert!((((*cr).a_) == (9)));
-    object_unsafe!(t, S::constructor_1(0));
+    object!(t, S::constructor_1(0));
     assert!(
         (unsafe {
             let _o: *const S = (&mut s as *mut S).cast_const();
@@ -212,22 +194,19 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (false as i32))
     );
-    object_unsafe!(other, S::constructor_1(22));
+    object!(other, S::constructor_1(22));
     assert!(
         (((unsafe { S::copy_if_different(&raw mut s, (&mut other as *mut S),) }) as i32)
             == (true as i32))
     );
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    object_unsafe!(
-        u,
-        S::constructor_2(1, PointerUnsafe::bind((&mut s as *mut S)))
-    );
+    object!(u, S::constructor_2(1, Pointer::bind((&mut s as *mut S))));
     assert!(((u.self__) == (&mut s as *mut S)));
-    object_unsafe!(s_const, S::constructor_1(100));
-    object_unsafe!(
+    object!(s_const, S::constructor_1(100));
+    object!(
         u1,
-        S::constructor_3(1, PointerUnsafe::bind((&s_const as *const S)))
+        S::constructor_3(1, Pointer::bind((&s_const as *const S)))
     );
     assert!((u1.self__).is_null());
     return 0;

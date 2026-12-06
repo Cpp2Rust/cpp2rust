@@ -1,37 +1,19 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Bar {
     pub w: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Foo {
     pub x: i32,
@@ -41,16 +23,7 @@ pub struct Foo {
     pub bar: Bar,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Refs {
     pub a: *mut i32,
@@ -135,7 +108,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v2: Vec<i32> = copy_constructed_unsafe(&mut v1);
+    let mut v2: Vec<i32> = copy_constructed(&mut v1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -176,7 +149,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut m2: Vec<Vec<i32>> = copy_constructed_unsafe(&mut m1);
+    let mut m2: Vec<Vec<i32>> = copy_constructed(&mut m1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -244,7 +217,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut map2: UnsafeMap<i32, (i32, i32)> = copy_constructed_unsafe(&mut map1);
+    let mut map2: UnsafeMap<i32, (i32, i32)> = copy_constructed(&mut map1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -267,8 +240,8 @@ unsafe fn main_0() -> i32 {
     }
     let mut pair1: (i32, i32) = (1, 2);
     let mut pair2: (i32, i32) = (
-        copy_constructed_unsafe(&raw const (*&mut pair1).0),
-        copy_constructed_unsafe(&raw const (*&mut pair1).1),
+        copy_constructed(&raw const (*&mut pair1).0),
+        copy_constructed(&raw const (*&mut pair1).1),
     );
     pair2.0 = ((pair2.0) * (10));
     pair2.1 = ((pair2.1) * (10));
@@ -278,8 +251,8 @@ unsafe fn main_0() -> i32 {
     assert!(((pair1.1) == (2)));
     let mut pair3: (Vec<i32>, i32) = (Vec::from_fn(0_usize, |_| 0_i32), 0);
     let mut pair4: (Vec<i32>, i32) = (
-        copy_constructed_unsafe(&raw const (*&mut pair3).0),
-        copy_constructed_unsafe(&raw const (*&mut pair3).1),
+        copy_constructed(&raw const (*&mut pair3).0),
+        copy_constructed(&raw const (*&mut pair3).1),
     );
     {
         let mut __tmp_1: i32 = 1;
@@ -313,7 +286,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b2.w) == (2)));
     let mut v4: Vec<i32> = Vec::new();
     {
-        CopyAssignableUnsafe::copy_assign(&raw mut v4, (&mut v2).bind());
+        CopyAssignable::copy_assign(&raw mut v4, (&mut v2).bind());
     };
     {
         let mut i: i32 = 0;

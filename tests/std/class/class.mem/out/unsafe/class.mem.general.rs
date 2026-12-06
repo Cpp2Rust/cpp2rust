@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,15 +13,7 @@ pub unsafe fn minimum_1() -> i32 {
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
@@ -62,15 +54,7 @@ pub unsafe fn test_3() {
 pub static mut step_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -116,15 +100,7 @@ pub unsafe fn scaled_9(mut amount: i32) -> i32 {
 }
 pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
@@ -143,7 +119,7 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     }
 }
 pub unsafe fn test_11() {
-    object_unsafe!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
+    object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
     assert!(((object.first) == (5)));
     assert!(((object.second) == (50)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)) == (1)));

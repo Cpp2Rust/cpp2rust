@@ -18,16 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy)]

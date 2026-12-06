@@ -1,21 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct context {
     pub verbose: i32,
     pub last_error: i32,
@@ -32,15 +24,7 @@ pub unsafe fn set_error_0(
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    FnPtrArg,
-    VaArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union value {
     pub i: i32,
     pub l: i64,

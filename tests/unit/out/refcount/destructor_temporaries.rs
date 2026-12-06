@@ -13,16 +13,7 @@ thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -45,11 +36,8 @@ impl Destructible for S {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,

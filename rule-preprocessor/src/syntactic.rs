@@ -335,7 +335,7 @@ impl<'a> FragmentCtx<'a> {
                 let take = if param.is_refcount_pointer {
                     "move_constructed(&"
                 } else {
-                    "move_constructed_unsafe(&mut "
+                    "move_constructed(&mut "
                 };
                 if (param.is_refcount_pointer || param.is_mut_ref) && self.text_buf.ends_with(take)
                 {

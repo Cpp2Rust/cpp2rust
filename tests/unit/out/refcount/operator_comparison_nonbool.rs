@@ -6,18 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X {
@@ -141,36 +130,14 @@ pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
 pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
     pub r: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Custom {
@@ -184,18 +151,7 @@ impl Custom {
         };
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Mixed {
@@ -235,18 +191,7 @@ comparisons!(
     },
     is_less = |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) },
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, bool)]
 #[conversion_function(to_bool, LvalueRef<Const<MyBool >>, bool )]
@@ -302,18 +247,7 @@ comparisons!(
         ))
     },
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Boolish {
@@ -383,9 +317,7 @@ pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, MoveAssignable,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[constructor(constructor_1, explicit, bool)]
@@ -449,18 +381,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct RefInt {

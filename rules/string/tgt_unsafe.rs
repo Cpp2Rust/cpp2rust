@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
 fn t1() -> Vec<libc::c_char> {
     vec![0]
@@ -184,7 +184,7 @@ fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
 }
 
 unsafe fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    move_constructed_unsafe(&mut *a0)
+    move_constructed(&mut *a0)
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {
@@ -196,7 +196,7 @@ unsafe fn f30<'a>(
     a0: &'a mut Vec<libc::c_char>,
     a1: &mut Vec<libc::c_char>,
 ) -> &'a mut Vec<libc::c_char> {
-    *a0 = move_constructed_unsafe(&mut *a1);
+    *a0 = move_constructed(&mut *a1);
     a0
 }
 

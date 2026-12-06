@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
@@ -28,18 +19,9 @@ impl Degrees {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i64, LvalueRefUnsafe<Const<Reading >>, i64 )]
+#[conversion_function(to_i64, LvalueRef<Const<Reading >>, i64 )]
 pub struct Reading {
     pub raw_: i32,
 }
@@ -48,7 +30,7 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     Reading,
     is_equal = |__lhs, __rhs| {
         ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
@@ -87,14 +69,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_0).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_0).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -109,14 +88,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_1).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -131,14 +107,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_2).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_2).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -151,14 +124,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { src1.as_ptr().add(src1.len()) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
-        while <*const u32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_3).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*const u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -182,14 +152,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { start.offset((len) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
-        while <*const u8 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_5).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*const u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_5).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -202,21 +169,21 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_6: i32;
         (*{
             __tmp_6 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move!(__k), || 0_i32))
         }) = 10
     };
     {
         let mut __tmp_7: i32;
         (*{
             __tmp_7 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_7, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_7, |__k| cpp_move!(__k), || 0_i32))
         }) = 20
     };
     {
         let mut __tmp_8: i32;
         (*{
             __tmp_8 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_8, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_8, |__k| cpp_move!(__k), || 0_i32))
         }) = 30
     };
     let mut v6: Vec<(i32, i32)> = {
@@ -224,16 +191,14 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_10 = { m.end() };
         let mut __v: Vec<(i32, i32)> = Vec::new();
         let mut __it = (__tmp_9).clone();
-        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparableUnsafe>::is_not_equal(
+        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
             (&__tmp_10).bind(),
         ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<(i32, i32)>>::bind(
-                    __it.iter_deref(),
-                ),),
+                (LvalueRef::<Const<(i32, i32)>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -251,16 +216,14 @@ unsafe fn main_0() -> i32 {
             __tmp_11.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
         let mut __tmp: Vec<(i32, i32)> = Vec::new();
         let mut __it = (__tmp_12).clone();
-        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparableUnsafe>::is_not_equal(
+        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
             (&__tmp_13).bind(),
         ) {
-            __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+            __tmp.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                (LvalueRefUnsafe::<Const<(i32, i32)>>::bind(
-                    __it.iter_deref(),
-                ),),
+                (LvalueRef::<Const<(i32, i32)>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -276,14 +239,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_14 = { ints.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<Degrees> = Vec::new();
         let mut __it = ints.as_mut_ptr();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_14).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_14).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<i32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -295,14 +255,12 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_15 = { readings.as_mut_ptr().offset((2) as isize) };
         let mut __v: Vec<i64> = Vec::new();
         let mut __it = readings.as_mut_ptr();
-        while <*mut Reading as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_15).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut Reading as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_15).bind())
+        {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<Reading>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<Reading>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }

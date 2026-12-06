@@ -314,16 +314,6 @@ bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
   return false;
 }
 
-const char *ConverterRefCount::GetReferenceMarker(bool is_rvalue) const {
-  return is_rvalue ? "RvalueRef" : "LvalueRef";
-}
-
-const char *ConverterRefCount::GetParameterObjectMarker() const {
-  return "ParameterObject";
-}
-
-const char *ConverterRefCount::GetPointerMarker() const { return "Pointer"; }
-
 std::string ConverterRefCount::CollapseReference(std::string_view result,
                                                  clang::QualType, bool) {
   return std::format("{}.with(|__r| __r.as_pointer())", result);
@@ -825,10 +815,6 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
   }
   PushConversionKind push(*this, ConversionKind::Pointee);
   return Converter::VisitFieldDecl(decl);
-}
-
-const char *ConverterRefCount::GetConversionsTrait() const {
-  return "Conversions";
 }
 
 std::string
@@ -2324,16 +2310,13 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     attrs.emplace_back("Clone");
   }
 
-  // Gives access to the fields through pointers to them.
-  attrs.emplace_back("Record");
-  // Gives access to the bytes of the struct, at the offsets of its fields.
-  attrs.emplace_back("ByteRepr");
-  attrs.emplace_back("ZeroInitialization");
+  // Gives access to the fields through pointers to them, and to the bytes of
+  // the struct, at the offsets of its fields.
+  attrs.emplace_back("CppRecord");
 
   if (RecordImplementsClone(decl) && !HasUserCopyConstructor(decl)) {
     attrs.emplace_back("VaArg");
   }
-  attrs.emplace_back("FnPtrArg");
 
   AddSpecialMemberDerives(decl, attrs);
 
@@ -3605,17 +3588,9 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   return out;
 }
 
-const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
-
-const char *ConverterRefCount::GetComparisonsMacro() const {
-  return "comparisons!";
-}
-
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {
   return std::format("{}.clone()", name);
 }
-
-const char *ConverterRefCount::GetAssignMacro() const { return "assign!"; }
 
 std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
                                                     bool is_arrow) {

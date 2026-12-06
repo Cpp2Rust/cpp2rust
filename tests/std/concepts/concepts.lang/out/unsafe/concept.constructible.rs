@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, i32)]
 pub struct p1_constructible_from_Meters {
@@ -28,18 +19,9 @@ impl p1_constructible_from_Meters {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRefUnsafe<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
+#[conversion_function(to_i32, LvalueRef<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -61,37 +43,28 @@ pub unsafe fn test_0() {
         }),
     );
     let mut converted: (p1_constructible_from_Meters, i32) = {
-        object_unsafe!(__first, p1_constructible_from_Meters, |__this| {
-            ConstructibleFromUnsafe::construct(
-                __this,
-                (LvalueRefUnsafe::<i32>::bind(&raw mut source.0),),
-            )
+        object!(__first, p1_constructible_from_Meters, |__this| {
+            ConstructibleFrom::construct(__this, (LvalueRef::<i32>::bind(&raw mut source.0),))
         });
-        object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
+        object!(__second, i32, |__this| ConstructibleFrom::construct(
             __this,
-            (LvalueRefUnsafe::<p1_constructible_from_Ratio>::bind(
+            (LvalueRef::<p1_constructible_from_Ratio>::bind(
                 &raw mut source.1
             ),)
         ));
         (
-            move_constructed_unsafe(&raw mut __first),
-            move_constructed_unsafe(&raw mut __second),
+            move_constructed(&raw mut __first),
+            move_constructed(&raw mut __second),
         )
     };
     assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveAssignableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<p1_copy_constructible_NonConstCopy >)]
+#[constructor(constructor_2, LvalueRef<p1_copy_constructible_NonConstCopy >)]
 pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }
@@ -101,7 +74,7 @@ impl p1_copy_constructible_NonConstCopy {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>,
+        other: LvalueRef<p1_copy_constructible_NonConstCopy>,
     ) {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
         (&raw mut (*this).value).write((((*other).value) + (1)));
@@ -117,13 +90,13 @@ const _: () = assert!(
 );
 const _: () = assert!(!(false), "!std::copy_constructible<NonConstCopy>");
 pub unsafe fn test_1() {
-    object_unsafe!(
+    object!(
         original,
         p1_copy_constructible_NonConstCopy::constructor_1(1)
     );
-    object_unsafe!(
+    object!(
         copy,
-        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRefUnsafe::bind(&mut original))
+        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(&mut original))
     );
     assert!(((copy.value) == (2)));
 }

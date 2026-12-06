@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
@@ -58,9 +56,7 @@ impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         }
     }
 }
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(24)]

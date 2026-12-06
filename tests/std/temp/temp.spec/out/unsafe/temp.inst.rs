@@ -1,24 +1,16 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, LvalueRefUnsafe<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
+#[constructor(constructor_2, explicit, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
 pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
@@ -28,7 +20,7 @@ impl p2_reference_does_not_instantiate_Member {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        _a0: LvalueRefUnsafe<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
+        _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p2_reference_does_not_instantiate_Wrapper_int_);
         (&raw mut (*this).value).write(2);
@@ -40,9 +32,9 @@ impl Default for p2_reference_does_not_instantiate_Member {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe)]
+#[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1)]
 pub struct p2_reference_does_not_instantiate_Holder {
@@ -79,15 +71,6 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_0() });
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
 pub unsafe fn __cpp2rust_init_globals() {}

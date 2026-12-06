@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
 fn t1<T1>() -> Option<Box<T1>> {
     None
@@ -19,7 +19,7 @@ fn t4<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
 
-fn f1<T1: CppArray<T2>, T2: DefaultConstructibleUnsafe>(a0: usize) -> Option<Box<[T2]>> {
+fn f1<T1: CppArray<T2>, T2: DefaultConstructible>(a0: usize) -> Option<Box<[T2]>> {
     Some(
         (0..a0)
             .map(|_| <T2>::default_constructed())

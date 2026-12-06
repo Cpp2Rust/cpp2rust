@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,15 +13,7 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     return ((a) == (b));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Bar {
@@ -32,7 +24,7 @@ impl Bar {
         (&raw mut (*this).v).write(v);
     }
 }
-impl ConstructorUnsafe<()> for Bar {
+impl Constructor<()> for Bar {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
             Bar::constructor_1(this, 1);
@@ -51,7 +43,7 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Bar = ZeroInitialization::zero_init();
         Bar::constructor_1(&raw mut __v, 9);
         __v
     }
@@ -66,16 +58,7 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     return (*r)[(0) as usize];
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, i32)]
 pub struct Holder_int_ {
@@ -108,10 +91,10 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (true as i32))
     );
-    object_unsafe!(b, Bar::constructor_1(1));
+    object!(b, Bar::constructor_1(1));
     assert!(((b.v) == (1)));
     {
-        let mut __tmp_0: Bar = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_0: Bar = ZeroInitialization::zero_init();
         assert!(
             (((*{
                 Bar::constructor_1(&raw mut __tmp_0, 2);
@@ -120,7 +103,7 @@ unsafe fn main_0() -> i32 {
             .v) == (2))
         )
     };
-    let mut arr: [Bar; 3] = ZeroInitializationUnsafe::zero_init();
+    let mut arr: [Bar; 3] = ZeroInitialization::zero_init();
     {
         for __tmp_1 in 0..3 {
             Bar::constructor_1(&raw mut (*&raw mut arr)[__tmp_1], 1);
@@ -134,14 +117,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
     assert!(
         ((unsafe {
-            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            let mut _b: Bar = ZeroInitialization::zero_init();
             Bar::constructor_1(&raw mut _b, 7);
             by_ref_5(&mut _b)
         }) == (7))
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            let mut _b: Bar = ZeroInitialization::zero_init();
             Bar::constructor_1(&raw mut _b, 3);
             by_ref_5(&mut _b)
         }) == (3))
@@ -153,12 +136,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            let mut _b: Bar = ZeroInitialization::zero_init();
             Bar::constructor_1(&raw mut _b, 4);
             by_global_ref_7(&mut _b)
         }) == (4))
     );
-    object_unsafe!(h, Holder_int_::constructor_1(4));
+    object!(h, Holder_int_::constructor_1(4));
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));
     assert!(((unsafe { shifted_8(3, 4,) }) == (7)));

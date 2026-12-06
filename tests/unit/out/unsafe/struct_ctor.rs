@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 pub struct StructWithCtor {
@@ -41,16 +32,7 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     return x;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Value_ {
@@ -62,15 +44,7 @@ impl Value_ {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Ptr_ {
@@ -90,14 +64,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
+    object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
         (((*(unsafe { foo_0(&mut x,) })) == (3))
             && ((*(unsafe { StructWithCtor::x1(&raw const struct_with_ctor,) })) == (2)))
             && ((*(unsafe { StructWithCtor::x2(&raw const struct_with_ctor,) })) == (1))
     );
-    object_unsafe!(p, Ptr_::constructor_1());
+    object!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));
     assert!(((p.v2.v) == (22)));
     return 0;

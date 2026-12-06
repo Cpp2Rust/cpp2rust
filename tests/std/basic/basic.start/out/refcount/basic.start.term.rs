@@ -6,18 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-)]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy)]
@@ -43,11 +32,8 @@ impl Destructible for Tracker {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     DefaultInitializable,
     Memberwise,
     CopyConstructible,
@@ -64,18 +50,7 @@ pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
@@ -165,18 +140,7 @@ thread_local!(
     pub static trivial_9: Value<TriviallyDestructible> =
         Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}

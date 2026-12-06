@@ -1,15 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
@@ -52,9 +50,7 @@ impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {

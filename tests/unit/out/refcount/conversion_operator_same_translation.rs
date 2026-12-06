@@ -6,18 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[conversion_function(to_i8, LvalueRef<Const<S >>, i8 )]
 #[conversion_function(to_u8, LvalueRef<Const<S >>, u8 )]
@@ -34,18 +23,7 @@ impl S {
         return ((this.with(|__s| __s.v) + 1) as u8);
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[conversion_function(to_i64_1, LvalueRef<Const<T >>, i64 )]
 #[conversion_function(to_i64_2, LvalueRef<Const<T >>, i64 )]

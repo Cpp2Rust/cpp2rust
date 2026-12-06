@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
+#[derive(CppRecord, Destructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
@@ -58,17 +58,7 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]

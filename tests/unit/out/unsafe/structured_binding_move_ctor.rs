@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,11 +9,11 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Movable >>)]
-#[constructor(constructor_3, RvalueRefUnsafe<Movable >)]
+#[constructor(constructor_2, LvalueRef<Const<Movable >>)]
+#[constructor(constructor_3, RvalueRef<Movable >)]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
@@ -23,13 +23,13 @@ impl Movable {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRefUnsafe<Const<Movable>>) {
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Movable>>) {
         let other = (other.as_ptr() as *const Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRefUnsafe<Movable>) {
+    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable>) {
         let other = (other.as_ptr() as *mut Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
@@ -39,18 +39,9 @@ impl Movable {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
@@ -86,11 +77,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(m, Movable::constructor_1(3, 4));
-    object_unsafe!(
-        __decomp_2,
-        Movable::constructor_3(RvalueRefUnsafe::bind(&mut m))
-    );
+    object!(m, Movable::constructor_1(3, 4));
+    object!(__decomp_2, Movable::constructor_3(RvalueRef::bind(&mut m)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));
@@ -101,7 +89,7 @@ unsafe fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     };
-    object_unsafe!(__decomp_3, Holder, |__decomp_3| (unsafe {
+    object!(__decomp_3, Holder, |__decomp_3| (unsafe {
         Holder::extract(&raw mut h, __decomp_3)
     }));
     assert!(((__decomp_3.xs.len()) == (3_usize)));

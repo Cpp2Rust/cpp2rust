@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub n: i32,
@@ -30,7 +21,7 @@ impl S {
         return (((*this).n) * ((*this).step));
     }
     pub unsafe fn bump(this: *mut Self, mut by: i32) {
-        let mut inc: FnPtr<fn(i32)> = lambda_unsafe!(
+        let mut inc: FnPtr<fn(i32)> = lambda!(
             {
                 let this_: *mut S = this;
             },
@@ -42,7 +33,7 @@ impl S {
         (unsafe { inc.call(by) });
     }
     pub unsafe fn bump_via_method(this: *mut Self, mut by: i32) {
-        let mut inc: FnPtr<fn(i32)> = lambda_unsafe!(
+        let mut inc: FnPtr<fn(i32)> = lambda!(
             {
                 let this_: *mut S = this;
             },
@@ -53,7 +44,7 @@ impl S {
         (unsafe { inc.call(by) });
     }
     pub unsafe fn read_scaled(this: *const Self) -> i32 {
-        let mut get: FnPtr<fn() -> i32> = lambda_unsafe!(
+        let mut get: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: *const S = this;
             },

@@ -9,18 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static not_equal_calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_3_not_equal_Meters {
@@ -59,18 +48,7 @@ pub fn test_1() {
     assert!(({ p1_3_not_equal_Meters::operator_ne(three.as_pointer(), four.as_pointer(),) }));
     assert!((not_equal_calls_0.with(|rc| *rc.borrow()) == 2));
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_2_reversed_operands_Meters {
@@ -130,18 +108,7 @@ pub fn test_2() {
         })
     );
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_different_types_Meters {
@@ -199,18 +166,7 @@ pub fn test_3() {
     assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
     assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .begin() )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .end() )); while <RandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_2.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(lengths .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(((__tmp_1 ).clone()).bind(), ((__tmp_3 ).clone()).bind()) } } );
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_not_equal_only_Code {

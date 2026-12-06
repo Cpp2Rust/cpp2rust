@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -11,47 +11,20 @@ pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
 }
 #[repr(C, align(64))]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Wide {
     pub c: libc::c_char,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Grid {
     pub h: i32,
@@ -59,18 +32,9 @@ pub struct Grid {
     pub cells: [[i32; 3]; 2],
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Bag {
@@ -195,9 +159,9 @@ pub unsafe fn order_physical_2() {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const *mut i32;
             let __b = __tmp_0.iter_at(__y) as *const *mut i32;
-            if <*mut i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <*mut i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <*mut i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            } else if <*mut i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -366,12 +330,10 @@ pub unsafe fn nested_5() {
     assert!(((b.items[(1_usize)]) == (20)));
     assert!(((ib as *mut i32) == (&mut b.items[(0_usize)] as *mut i32)));
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
-    let mut vv: Vec<Vec<i32>> = match ((&mut Vec::from_fn(3_usize, |_| {
-        copy_constructed_unsafe(&mut 5)
-    }) as *const Vec<i32>),)
-    {
-        (__tmp_7,) => Vec::from_fn(2_usize, |_| copy_constructed_unsafe(__tmp_7)),
-    };
+    let mut vv: Vec<Vec<i32>> =
+        match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 5)) as *const Vec<i32>),) {
+            (__tmp_7,) => Vec::from_fn(2_usize, |_| copy_constructed(__tmp_7)),
+        };
     let mut iv: usize = ((&mut vv[(1_usize)][(0_usize)] as *mut i32) as *mut i32 as usize);
     assert!(
         (((&mut vv[(1_usize)][(2_usize)] as *mut i32) as *mut i32 as usize)

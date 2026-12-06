@@ -12,17 +12,7 @@ thread_local!(
 thread_local!(
     pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]
@@ -64,9 +54,7 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
 thread_local!(
     pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
@@ -85,9 +73,7 @@ impl Temporary {
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
@@ -115,7 +101,7 @@ pub fn make_nested_6() -> Nested {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -148,7 +134,7 @@ impl Default for Owner {
         }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
+#[derive(CppRecord, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Noncopy {
@@ -165,9 +151,7 @@ impl Default for Noncopy {
         { Noncopy { n: 5 } }
     }
 }
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<i32 >>)]

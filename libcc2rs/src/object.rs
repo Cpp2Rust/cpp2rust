@@ -202,7 +202,7 @@ macro_rules! object_unsafe {
         }
         $crate::object_unsafe!(@guard $name);
     };
-    ($name:ident, $ty:ty, LvalueRefUnsafe::bind($src:expr)) => {
+    ($name:ident, $ty:ty, LvalueRef::bind($src:expr)) => {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
@@ -213,7 +213,7 @@ macro_rules! object_unsafe {
         };
         $crate::object_unsafe!(@guard $name);
     };
-    ($name:ident, $ty:ty, RvalueRefUnsafe::bind($src:expr)) => {
+    ($name:ident, $ty:ty, RvalueRef::bind($src:expr)) => {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {

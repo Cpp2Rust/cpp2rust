@@ -1,62 +1,39 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
+    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
-impl DestructibleUnsafe for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { (*this).f.call() });
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    CopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable, Conversions)]
 #[conversions(copy)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
-impl DestructibleUnsafe for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { (*this).f.call() });
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
@@ -69,15 +46,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
@@ -90,9 +59,9 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(move)]
-#[constructor(constructor_2, RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
+#[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub moves: i32,
@@ -104,7 +73,7 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        o: RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
+        o: RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
     ) {
         let o = (o.as_ptr() as *mut Moving__lambda_at_lambda_as_field_cpp_64_12__);
         (&raw mut (*this).f).write((*o).f.move_from());
@@ -112,7 +81,7 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     }
 }
 pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    return lambda_unsafe!(
+    return lambda!(
         {
             let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
         },
@@ -122,7 +91,7 @@ pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     );
 }
 pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    return lambda_unsafe!(
+    return lambda!(
         {
             let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
         },
@@ -146,9 +115,8 @@ unsafe fn main_0() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
                 }),
             };
-        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
-        });
+        let _dtor_g =
+            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1)));
@@ -169,7 +137,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut g: Guard__lambda_at_lambda_as_field_cpp_45_13__ =
             Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-                f: lambda_unsafe!(
+                f: lambda!(
                     {
                         let cleaned: *mut i32 = &mut cleaned;
                     },
@@ -178,16 +146,15 @@ unsafe fn main_0() -> i32 {
                     }
                 ),
             };
-        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
-        });
+        let _dtor_g =
+            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
         assert!(((cleaned) == (0)));
     }
     assert!(((cleaned) == (1)));
     let mut factor: i32 = 3;
     let mut h: Holder__lambda_at_lambda_as_field_cpp_51_12__ =
         Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-            f: lambda_unsafe!(
+            f: lambda!(
                 {
                     let factor: i32 = factor;
                 },
@@ -206,7 +173,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((h.calls) == (2)));
     let mut w: FnPtr<fn(i32) -> i32> = (unsafe {
-        wrap_0(lambda_unsafe!(
+        wrap_0(lambda!(
             {
                 let factor: i32 = factor;
             },
@@ -219,7 +186,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { w.call(2,) }) == (201)));
     let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_1(w.copy_from()) });
     assert!(((unsafe { ww.call(2,) }) == (202)));
-    object_unsafe!(
+    object!(
         m,
         Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_1(FnPtr::<fn(i32) -> i32>::new(
             |mut x: i32| -> i32 {
@@ -229,9 +196,9 @@ unsafe fn main_0() -> i32 {
             }
         ))
     );
-    object_unsafe!(
+    object!(
         m2,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRefUnsafe::bind(&mut m))
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRef::bind(&mut m))
     );
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));

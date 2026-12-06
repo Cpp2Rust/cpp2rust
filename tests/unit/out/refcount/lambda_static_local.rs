@@ -78,18 +78,7 @@ thread_local!(
 thread_local!(
     static calls_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct P_4 {

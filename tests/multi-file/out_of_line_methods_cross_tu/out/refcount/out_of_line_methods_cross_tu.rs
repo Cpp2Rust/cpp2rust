@@ -6,18 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-)]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy)]
@@ -31,7 +20,7 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct M {
@@ -42,18 +31,7 @@ impl M {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultInitializable,
-    Copyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Derived {
@@ -61,18 +39,7 @@ pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {

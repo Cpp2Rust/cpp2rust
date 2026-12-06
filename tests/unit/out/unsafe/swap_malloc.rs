@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = buf.offset((0) as isize);
         let __b: *mut _ = buf.offset((2) as isize);
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(
         (((*buf.offset((0) as isize)) == (3)) && ((*buf.offset((1) as isize)) == (2)))
@@ -31,14 +31,14 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = buf.offset((1) as isize);
         let __b: *mut _ = buf.offset((1) as isize);
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((*buf.offset((1) as isize)) == (2)));
     let mut local: i32 = 4;
     {
         let __a: *mut _ = buf.offset((1) as isize);
         let __b: *mut _ = &mut local;
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((*buf.offset((1) as isize)) == (4)) && ((local) == (2)));
     let mut other: *mut i32 = ((libcc2rs::malloc_unsafe(::std::mem::size_of::<i32>())) as *mut i32);
@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = buf;
         let __b: *mut _ = other;
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((*buf.offset((0) as isize)) == (5)) && ((*other) == (3)));
     let mut bytes: *mut u8 = (buf as *mut u8);
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = bytes.offset((0) as isize);
         let __b: *mut _ = bytes.offset((4) as isize);
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(
         (((*bytes.offset((0) as isize)) as i32) == (187))
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = halves.offset((0) as isize);
         let __b: *mut _ = halves.offset((3) as isize);
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((words[(0) as usize]) == (16909574_u32)) && ((words[(1) as usize]) == (50595592_u32)));
     let mut s1: i32 = 1;
@@ -76,7 +76,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = &mut sp;
         let __b: *mut _ = &mut sq;
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((sp) == (&mut s2 as *mut i32)) && ((sq) == (&mut s1 as *mut i32)));
     assert!(((s1) == (1)) && ((s2) == (2)));
@@ -84,7 +84,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a: *mut _ = &mut null_ptr;
         let __b: *mut _ = &mut sp;
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((null_ptr) == (&mut s2 as *mut i32)) && ((sp).is_null()));
     libcc2rs::free_unsafe((other as *mut ::libc::c_void));

@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,22 +9,13 @@ use std::rc::Rc;
 pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-comparisons_unsafe!(
+comparisons!(
     Key,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -46,15 +37,7 @@ pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Mapped {
@@ -113,25 +96,19 @@ unsafe fn main_0() -> i32 {
         & ((match (
             (&mut distinct.find(&distinct_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
-            (__tmp_0,) => {
-                Cpp17EqualityComparableUnsafe::is_equal((&mut a_it).bind(), (__tmp_0).bind())
-            }
+            (__tmp_0,) => Cpp17EqualityComparable::is_equal((&mut a_it).bind(), (__tmp_0).bind()),
         }) as i32))
         != 0;
     ok = ((ok as i32)
         & ((match (
             (&mut distinct.find(&distinct_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
-            (__tmp_1,) => {
-                Cpp17EqualityComparableUnsafe::is_equal((&mut b_it).bind(), (__tmp_1).bind())
-            }
+            (__tmp_1,) => Cpp17EqualityComparable::is_equal((&mut b_it).bind(), (__tmp_1).bind()),
         }) as i32))
         != 0;
     ok = ((ok as i32)
         & ((match ((&mut distinct.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),) {
-            (__tmp_2,) => {
-                NotEqualComparableUnsafe::is_not_equal((&mut b_it).bind(), (__tmp_2).bind())
-            }
+            (__tmp_2,) => NotEqualComparable::is_not_equal((&mut b_it).bind(), (__tmp_2).bind()),
         }) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
@@ -194,7 +171,7 @@ unsafe fn main_0() -> i32 {
             & ((match ((&mut equivalent.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
                 (__tmp_3,) => {
-                    NotEqualComparableUnsafe::is_not_equal((&mut first_it).bind(), (__tmp_3).bind())
+                    NotEqualComparable::is_not_equal((&mut first_it).bind(), (__tmp_3).bind())
                 }
             }) as i32))
             != 0;
@@ -203,20 +180,18 @@ unsafe fn main_0() -> i32 {
             & ((match ((&mut equivalent.find(&equivalent_a)
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
-                (__tmp_4,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    (&mut first_it).bind(),
-                    (__tmp_4).bind(),
-                ),
+                (__tmp_4,) => {
+                    Cpp17EqualityComparable::is_equal((&mut first_it).bind(), (__tmp_4).bind())
+                }
             }) as i32))
             != 0;
         ok = ((ok as i32)
             & ((match ((&mut equivalent.find(&equivalent_b)
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
-                (__tmp_5,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    (&mut first_it).bind(),
-                    (__tmp_5).bind(),
-                ),
+                (__tmp_5,) => {
+                    Cpp17EqualityComparable::is_equal((&mut first_it).bind(), (__tmp_5).bind())
+                }
             }) as i32))
             != 0;
         ok = ((ok as i32)
@@ -259,10 +234,9 @@ unsafe fn main_0() -> i32 {
             & ((match ((&mut equivalent.find(&equivalent_a)
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
-                (__tmp_6,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    (&mut first_it).bind(),
-                    (__tmp_6).bind(),
-                ),
+                (__tmp_6,) => {
+                    Cpp17EqualityComparable::is_equal((&mut first_it).bind(), (__tmp_6).bind())
+                }
             }) as i32))
             != 0;
         ok = ((ok as i32)
@@ -307,7 +281,7 @@ unsafe fn main_0() -> i32 {
             (&mut matching.find(&matching_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_7,) => {
-                Cpp17EqualityComparableUnsafe::is_equal((&mut matched_it).bind(), (__tmp_7).bind())
+                Cpp17EqualityComparable::is_equal((&mut matched_it).bind(), (__tmp_7).bind())
             }
         }) as i32))
         != 0;
@@ -328,7 +302,7 @@ unsafe fn main_0() -> i32 {
             (&mut matching.find(&matching_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_8,) => {
-                Cpp17EqualityComparableUnsafe::is_equal((&mut matched_it).bind(), (__tmp_8).bind())
+                Cpp17EqualityComparable::is_equal((&mut matched_it).bind(), (__tmp_8).bind())
             }
         }) as i32))
         != 0;

@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
 // TODO: it should be VecDeque, but we don't have the neccessary infrastructure in Ptr<> to
 // make this work.
@@ -38,8 +38,8 @@ fn f3<T1>(a0: Vec<T1>) -> bool {
     a0.is_empty()
 }
 
-unsafe fn f4<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
-    a0.push(move_constructed_unsafe(&mut *a1))
+unsafe fn f4<T1: MoveConstructible>(a0: &mut Vec<T1>, a1: &mut T1) {
+    a0.push(move_constructed(&mut *a1))
 }
 
 fn f5<T1>(a0: &mut Vec<T1>) -> T1 {
@@ -50,24 +50,24 @@ fn f7<T1>(a0: &mut Vec<T1>, a1: T1) {
     a0.push(a1)
 }
 
-unsafe fn f8<T1: CopyConstructibleUnsafe>(a0: *const Vec<T1>) -> Vec<T1> {
-    copy_constructed_unsafe(a0)
+unsafe fn f8<T1: CopyConstructible>(a0: *const Vec<T1>) -> Vec<T1> {
+    copy_constructed(a0)
 }
 
 unsafe fn f9<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
-    move_constructed_unsafe(&mut *a0)
+    move_constructed(&mut *a0)
 }
 
-unsafe fn f10<'a, T1: CopyConstructibleUnsafe>(
+unsafe fn f10<'a, T1: CopyConstructible>(
     a0: &'a mut Vec<T1>,
-    a1: LvalueRefUnsafe<Const<Vec<T1>>>,
+    a1: LvalueRef<Const<Vec<T1>>>,
 ) -> &'a mut Vec<T1> {
-    CopyAssignableUnsafe::copy_assign(&raw mut *a0, a1);
+    CopyAssignable::copy_assign(&raw mut *a0, a1);
     a0
 }
 
 unsafe fn f11<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = move_constructed_unsafe(&mut *a1);
+    *a0 = move_constructed(&mut *a1);
     a0
 }
 

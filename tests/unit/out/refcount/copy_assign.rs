@@ -10,15 +10,7 @@ thread_local!(
     pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Conversions,
+    CppRecord, DefaultInitializable, MoveConstructible, MoveAssignable, Swappable, Conversions,
 )]
 #[conversions(copy)]
 #[constructor(constructor_1, i32, i32)]
@@ -52,18 +44,7 @@ impl CopyAssignable for Partial {
         return (this).clone();
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -89,19 +70,7 @@ impl Default for NonConstAssign {
         { NonConstAssign { mark: 0 } }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    Movable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -126,9 +95,7 @@ impl Default for RefQualified {
         { RefQualified { mark: 0 } }
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -147,15 +114,7 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -177,9 +136,7 @@ impl CopyCounted {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -194,18 +151,7 @@ pub struct HasCopyCounted {
     pub arr: Box<[CopyCounted]>,
 }
 impl HasCopyCounted {}
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    Movable,
-    Conversions,
-)]
+#[derive(Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
@@ -241,16 +187,7 @@ impl Default for ExplicitOperatorCall {
 thread_local!(
     pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    MoveConstructible,
-    Swappable,
-    Conversions,
-)]
+#[derive(CppRecord, DefaultInitializable, MoveConstructible, Swappable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
@@ -296,9 +233,7 @@ impl MoveAssignable for Swapped {
         Ptr::clone(&this.clone())
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -312,11 +247,8 @@ impl HoldsSwapped {}
 #[derive(
     Copy,
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     Destructible,
     CopyConstructible,
     MoveConstructible,
@@ -355,19 +287,7 @@ impl Default for VoidAssign {
         { VoidAssign { x: 0 } }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]

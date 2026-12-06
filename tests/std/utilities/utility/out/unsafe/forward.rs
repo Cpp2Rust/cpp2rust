@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,16 +13,7 @@ pub unsafe fn test_0() {
     assert!(((source) == (1)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
@@ -49,10 +40,10 @@ pub unsafe fn test_1() {
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, RvalueRefUnsafe<p10_move_constructor_A >)]
+#[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
 pub struct p10_move_constructor_A {
     pub value: i32,
 }
@@ -60,22 +51,22 @@ impl p10_move_constructor_A {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
+    pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<p10_move_constructor_A>) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
 }
 pub unsafe fn test_2() {
-    object_unsafe!(source, p10_move_constructor_A::constructor_1(1));
-    object_unsafe!(
+    object!(source, p10_move_constructor_A::constructor_1(1));
+    object!(
         target,
-        p10_move_constructor_A::constructor_2(RvalueRefUnsafe::bind(&mut source))
+        p10_move_constructor_A::constructor_2(RvalueRef::bind(&mut source))
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    object_unsafe!(element, p10_move_constructor_A::constructor_1(2));
+    object!(element, p10_move_constructor_A::constructor_1(2));
     values.push_moved(&mut element);
     assert!(((values[(0_usize)].value) == (2)));
     assert!(((element.value) == (0)));

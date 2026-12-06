@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub v: i32,
@@ -44,7 +35,7 @@ impl S {
         return ((((*this).v) * (o)) + (1));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
@@ -53,7 +44,7 @@ comparisons_unsafe!(
     is_equal =
         |__lhs, __rhs| { ((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs),) }) != 0) },
 );
-comparisons_unsafe!(
+comparisons!(
     i32,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
@@ -71,7 +62,7 @@ comparisons_unsafe!(
         }) != 0)
     },
 );
-comparisons_unsafe!(
+comparisons!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
@@ -80,7 +71,7 @@ comparisons_unsafe!(
     is_equal =
         |__lhs, __rhs| { ((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs),) }) != 0) },
 );
-comparisons_unsafe!(
+comparisons!(
     i64,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
@@ -98,7 +89,7 @@ comparisons_unsafe!(
         }) != 0)
     },
 );
-comparisons_unsafe!(
+comparisons!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {

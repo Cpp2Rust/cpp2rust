@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -17,9 +17,9 @@ pub unsafe fn f1_0(
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const i32;
             let __b = __tmp_0.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -42,9 +42,9 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         __order.sort_by(|&__x, &__y| {
             let __a = first.iter_at(__x) as *const i32;
             let __b = first.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

@@ -1,25 +1,16 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
 pub struct S {
@@ -39,7 +30,7 @@ impl S {
             (unsafe { S::const_method((this).cast_const()) });
     }
 }
-impl DestructibleUnsafe for S {
+impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { S::mut_method(this) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
@@ -47,15 +38,7 @@ impl DestructibleUnsafe for S {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, i32)]
@@ -86,15 +69,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object_unsafe!(s, S::constructor_1(3));
+        object!(s, S::constructor_1(3));
         assert!(((s.v) == (4)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
-    object_unsafe!(p, Point::constructor_3());
+    object!(p, Point::constructor_3());
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
-    object_unsafe!(q, Point::constructor_2(7));
+    object!(q, Point::constructor_2(7));
     assert!(((q.x) == (7)));
     assert!(((q.y) == (80)));
     return 0;

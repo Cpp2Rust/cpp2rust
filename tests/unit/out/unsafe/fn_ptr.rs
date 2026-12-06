@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -32,16 +32,7 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
@@ -49,7 +40,7 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
 impl HashHolder_unsigned_long__ptr__bool__ {
     pub unsafe fn constructor_1(
         this: *mut Self,
-        h: LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,
+        h: LvalueRef<Const<Option<unsafe fn(bool) -> u64>>>,
     ) {
         let h = (h.as_ptr() as *const Option<unsafe fn(bool) -> u64>);
         (&raw mut (*this).h).write((*h));
@@ -97,15 +88,12 @@ unsafe fn main_0() -> i32 {
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
     assert!(((unsafe { call_fn_5(Some(ret_size_4), 3,) }) == (8_usize)));
-    object_unsafe!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
+    object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
         let mut __tmp_0: Option<unsafe fn(bool) -> u64> = std::mem::transmute::<
             Option<unsafe fn(bool) -> usize>,
             Option<unsafe fn(bool) -> u64>,
         >(Some(identity_hash_6));
-        HashHolder_unsigned_long__ptr__bool__::constructor_1(
-            hh,
-            LvalueRefUnsafe::bind(&mut __tmp_0),
-        )
+        HashHolder_unsigned_long__ptr__bool__::constructor_1(hh, LvalueRef::bind(&mut __tmp_0))
     });
     assert!(((unsafe { (hh.h).unwrap()(true,) }) == (1_u64)));
     let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8);

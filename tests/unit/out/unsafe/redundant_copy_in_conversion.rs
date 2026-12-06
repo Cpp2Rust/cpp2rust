@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,7 +13,7 @@ pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
         (&mut <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone())
             as *const UnsafeBidirectionalIterator<(i32, i32)>),
     ) {
-        (__tmp_0,) => Cpp17EqualityComparableUnsafe::is_equal((&mut cit).bind(), (__tmp_0).bind()),
+        (__tmp_0,) => Cpp17EqualityComparable::is_equal((&mut cit).bind(), (__tmp_0).bind()),
     } {
         (*it.iter_deref()).1
     } else {
@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1: i32;
         (*{
             __tmp_1 = 0;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
         }) = 1
     };
     let mut end: UnsafeBidirectionalIterator<(i32, i32)> = m.end();
@@ -43,16 +43,14 @@ unsafe fn main_0() -> i32 {
         (&mut <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone())
             as *const UnsafeBidirectionalIterator<(i32, i32)>),
     ) {
-        (__tmp_2,) => {
-            Cpp17EqualityComparableUnsafe::is_equal((&mut const_it).bind(), (__tmp_2).bind())
-        }
+        (__tmp_2,) => Cpp17EqualityComparable::is_equal((&mut const_it).bind(), (__tmp_2).bind()),
     } {
         0
     } else {
         1
     };
     r += (unsafe { sink_0((it0).clone()) });
-    r += if Cpp17EqualityComparableUnsafe::is_equal((&mut end).bind(), (&mut end).bind()) {
+    r += if Cpp17EqualityComparable::is_equal((&mut end).bind(), (&mut end).bind()) {
         0
     } else {
         1
@@ -63,7 +61,7 @@ unsafe fn main_0() -> i32 {
     let mut const_middle: UnsafeRandomAccessIterator<u32> =
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(((*const_middle.iter_deref()) == (8_u32)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut const_middle).bind(),
         (&mut middle).bind()
     ));

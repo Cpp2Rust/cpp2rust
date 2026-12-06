@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Static {}
 impl Static {
@@ -25,19 +16,10 @@ impl Static {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRefUnsafe<Const<S >>, i32 )]
-#[conversion_function(to_bool, LvalueRefUnsafe<Const<S >>, bool , explicit)]
+#[conversion_function(to_i32, LvalueRef<Const<S >>, i32 )]
+#[conversion_function(to_bool, LvalueRef<Const<S >>, bool , explicit)]
 pub struct S {
     pub v: i32,
 }
@@ -63,7 +45,7 @@ impl S {
         return (((*this).v) != (0));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     S,
     is_equal = |__lhs, __rhs| {
         ((unsafe { S::to_i32(&raw const (*__lhs)) }) == (unsafe { S::to_i32(&raw const (*__rhs)) }))

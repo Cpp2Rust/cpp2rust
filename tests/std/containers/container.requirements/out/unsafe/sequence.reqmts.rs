@@ -1,24 +1,15 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio >>, i32 )]
+#[conversion_function(to_i32, LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio >>, i32 )]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
@@ -27,7 +18,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
@@ -79,26 +70,31 @@ pub unsafe fn test_0() {
             __tmp_0.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i64> = Vec::new();
         let mut __it = ratios.as_mut_ptr();
-        while <*mut p38_insert_range_by_conversion_function_Ratio  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while
+            <*mut p38_insert_range_by_conversion_function_Ratio as NotEqualComparable>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_1).bind(),
+            )
+        {
+            __tmp.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                (LvalueRef::<
+                    Const<p38_insert_range_by_conversion_function_Ratio>,
+                >::bind(__it.iter_deref()),),
+            );
+            __it.iter_inc();
+        }
         longs.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
     };
     assert!(((longs[(0_usize)]) == (1_i64)) && ((longs[(1_usize)]) == (2_i64)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i16, LvalueRefUnsafe<Const<p38_insert_range_best_conversion_function_Level >>, i16 )]
-#[conversion_function(to_i64, LvalueRefUnsafe<Const<p38_insert_range_best_conversion_function_Level >>, i64 )]
+#[conversion_function(to_i16, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i16 )]
+#[conversion_function(to_i64, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i64 )]
 pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
@@ -123,7 +119,7 @@ pub unsafe fn test_1() {
             __tmp_2.iter_distance(&UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i32> = Vec::new();
         let mut __it = levels.as_mut_ptr();
-        while <*mut p38_insert_range_best_conversion_function_Level  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_3 ).bind()) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while <*mut p38_insert_range_best_conversion_function_Level  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3 ).bind()) { __tmp.push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         ints.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr().add(__off))
     };

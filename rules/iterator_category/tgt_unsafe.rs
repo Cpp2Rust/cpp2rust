@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
 fn t1<T1>() -> UnsafeInputIterator<T1> {
     UnsafeInputIterator::uninitialized()
@@ -59,17 +59,17 @@ fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1) -> *mut T2 {
 }
 
 unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    Cpp17EqualityComparableUnsafe::is_equal(a0, a1)
+    Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    NotEqualComparableUnsafe::is_not_equal(a0, a1)
+    NotEqualComparable::is_not_equal(a0, a1)
 }
 
 fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -112,31 +112,31 @@ fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> *mut T2 
 }
 
 unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    LessThanComparableUnsafe::is_less(a0, a1)
+    LessThanComparable::is_less(a0, a1)
 }
 
 unsafe fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    GreaterThanComparableUnsafe::is_greater(a0, a1)
+    GreaterThanComparable::is_greater(a0, a1)
 }
 
 unsafe fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    LessEqualComparableUnsafe::is_less_equal(a0, a1)
+    LessEqualComparable::is_less_equal(a0, a1)
 }
 
 unsafe fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T1>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T1>>,
 ) -> bool {
-    GreaterEqualComparableUnsafe::is_greater_equal(a0, a1)
+    GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
 fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {
@@ -154,12 +154,12 @@ fn f26<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
 }
 
 unsafe fn f27<
-    T1: UnsafeCppInputIterator<T3> + Cpp17EqualityComparableUnsafe<T2>,
+    T1: UnsafeCppInputIterator<T3> + Cpp17EqualityComparable<T2>,
     T2: UnsafeCppInputIterator<T3>,
     T3,
 >(
-    a0: LvalueRefUnsafe<Const<T1>>,
-    a1: LvalueRefUnsafe<Const<T2>>,
+    a0: LvalueRef<Const<T1>>,
+    a1: LvalueRef<Const<T2>>,
 ) -> bool {
-    Cpp17EqualityComparableUnsafe::is_equal(a0, a1)
+    Cpp17EqualityComparable::is_equal(a0, a1)
 }

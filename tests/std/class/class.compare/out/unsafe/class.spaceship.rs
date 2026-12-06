@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_memberwise_in_declaration_order_Date {
     pub year: i32,
@@ -60,7 +51,7 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_memberwise_in_declaration_order_Date,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -175,16 +166,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p2_common_comparison_category_Reading {
     pub sensor: i32,
@@ -221,7 +203,7 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p2_common_comparison_category_Reading,
     is_equal = |__lhs, __rhs| {
         (unsafe { p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs) })
@@ -290,16 +272,7 @@ pub unsafe fn test_1() {
     ));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct weak_ordering_from_user_operator_Fraction {
     pub numerator: i32,
@@ -316,7 +289,7 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     weak_ordering_from_user_operator_Fraction,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
@@ -397,7 +370,7 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
+            if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
                 __a.bind(),
                 __b.bind(),
             ) {
@@ -413,7 +386,7 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
+            if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
                 __b.bind(),
                 __a.bind(),
             ) {
@@ -427,16 +400,7 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct partial_ordering_from_user_operator_Interval {
     pub low: i32,
@@ -459,7 +423,7 @@ impl partial_ordering_from_user_operator_Interval {
         return libcc2rs::PARTIAL_ORDERING_UNORDERED;
     }
 }
-comparisons_unsafe!(
+comparisons!(
     partial_ordering_from_user_operator_Interval,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(

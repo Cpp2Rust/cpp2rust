@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    object_unsafe!(guard, Guard_1::constructor_1(&mut ap));
+    object!(guard, Guard_1::constructor_1(&mut ap));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -23,15 +23,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    CopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable, Conversions)]
 #[conversions(copy)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
@@ -43,7 +35,7 @@ impl Guard_1 {
         (&raw mut (*this).active).write(true);
     }
 }
-impl DestructibleUnsafe for Guard_1 {
+impl Destructible for Guard_1 {
     unsafe fn destroy(this: *mut Self) {
         if (*this).active {}
     }
@@ -67,16 +59,7 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Cursor_3 {
     pub ap: *mut *const VaArg,

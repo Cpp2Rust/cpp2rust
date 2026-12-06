@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -14,9 +14,7 @@ pub unsafe fn test_0() {
         let pos = <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(pairs.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(pairs.as_mut_ptr()))
             as usize;
-        UnsafeRandomAccessIterator::Vec(
-            pairs.insert_mut(pos, move_constructed_unsafe(&mut *&mut source)),
-        )
+        UnsafeRandomAccessIterator::Vec(pairs.insert_mut(pos, move_constructed(&mut *&mut source)))
     };
     assert!(
         ((*pairs[(0_usize)]

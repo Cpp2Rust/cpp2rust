@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,17 +9,11 @@ use std::rc::Rc;
 pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    ConversionsUnsafe,
+    CppRecord, DefaultInitializable, MoveConstructible, MoveAssignable, Swappable, Conversions,
 )]
 #[conversions(copy)]
 #[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Partial >>)]
+#[constructor(constructor_2, LvalueRef<Const<Partial >>)]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -29,14 +23,14 @@ impl Partial {
         (&raw mut (*this).v).write(v);
         (&raw mut (*this).keep).write(keep);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Partial>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Partial>>) {
         let o = (o.as_ptr() as *const Partial);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).keep).write((*o).keep);
     }
 }
-impl CopyAssignableUnsafe for Partial {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRefUnsafe<Const<Partial>>) -> *mut Partial {
+impl CopyAssignable for Partial {
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Partial>>) -> *mut Partial {
         let o = (o.as_ptr() as *const Partial);
         if (((this).cast_const()) == (o)) {
             return &mut (*this);
@@ -47,16 +41,7 @@ impl CopyAssignableUnsafe for Partial {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct NonConstAssign {
@@ -87,17 +72,7 @@ impl Default for NonConstAssign {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct RefQualified {
@@ -108,11 +83,8 @@ impl RefQualified {
         this.write(<Self as Default>::default());
     }
 }
-impl CopyAssignableUnsafe for RefQualified {
-    unsafe fn copy_assign(
-        this: *mut Self,
-        o: LvalueRefUnsafe<Const<RefQualified>>,
-    ) -> *mut RefQualified {
+impl CopyAssignable for RefQualified {
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<RefQualified>>) -> *mut RefQualified {
         let o = (o.as_ptr() as *const RefQualified);
         (*this).mark = (((*o).mark) + (1));
         return &mut (*this);
@@ -124,15 +96,9 @@ impl Default for RefQualified {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Holder {
     pub p: Partial,
@@ -142,19 +108,13 @@ impl Holder {}
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<CopyCounted >>)]
+#[constructor(constructor_2, LvalueRef<Const<CopyCounted >>)]
 pub struct CopyCounted {
     pub v: i32,
 }
@@ -162,22 +122,16 @@ impl CopyCounted {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<CopyCounted>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<CopyCounted>>) {
         let o = (o.as_ptr() as *const CopyCounted);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
@@ -185,16 +139,7 @@ pub struct HasCopyCounted {
 }
 impl HasCopyCounted {}
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct ExplicitOperatorCall {
@@ -205,14 +150,14 @@ impl ExplicitOperatorCall {
         this.write(<Self as Default>::default());
     }
 }
-impl CopyAssignableUnsafe for ExplicitOperatorCall {
+impl CopyAssignable for ExplicitOperatorCall {
     unsafe fn copy_assign(
         this: *mut Self,
-        o: LvalueRefUnsafe<Const<ExplicitOperatorCall>>,
+        o: LvalueRef<Const<ExplicitOperatorCall>>,
     ) -> *mut ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
-            CopyAssignableUnsafe::copy_assign(&raw mut (*this).w, (&(*o).w).bind());
+            CopyAssignable::copy_assign(&raw mut (*this).w, (&(*o).w).bind());
         };
         return &mut (*this);
     }
@@ -224,17 +169,10 @@ impl Default for ExplicitOperatorCall {
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MoveConstructibleUnsafe,
-    SwappableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, MoveConstructible, Swappable, Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Swapped >>)]
+#[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
 pub struct Swapped {
     pub v: i32,
 }
@@ -242,12 +180,12 @@ impl Swapped {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Swapped>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Swapped>>) {
         let o = (o.as_ptr() as *const Swapped);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)).prefix_inc();
     }
-    pub unsafe fn copy_assign(this: *mut Self, o: ParameterObjectUnsafe<Swapped>) -> *mut Swapped {
+    pub unsafe fn copy_assign(this: *mut Self, o: ParameterObject<Swapped>) -> *mut Swapped {
         let o = (o.as_ptr() as *mut Swapped);
         let mut t: i32 = (*this).v;
         (*this).v = (*o).v;
@@ -255,38 +193,32 @@ impl Swapped {
         return &mut (*this);
     }
 }
-impl CopyAssignableUnsafe for Swapped {
-    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
-        object_unsafe!(
+impl CopyAssignable for Swapped {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRef<Const<Self>>) -> *mut Self {
+        object!(
             __o,
             Swapped,
-            LvalueRefUnsafe::bind((src.as_ptr() as *const Swapped))
+            LvalueRef::bind((src.as_ptr() as *const Swapped))
         );
-        Swapped::copy_assign(this, ParameterObjectUnsafe::bind(&raw mut __o));
+        Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
         this
     }
 }
-impl MoveAssignableUnsafe for Swapped {
-    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
-        object_unsafe!(
+impl MoveAssignable for Swapped {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRef<Self>) -> *mut Self {
+        object!(
             __o,
             Swapped,
-            RvalueRefUnsafe::bind((src.as_ptr() as *mut Swapped))
+            RvalueRef::bind((src.as_ptr() as *mut Swapped))
         );
-        Swapped::copy_assign(this, ParameterObjectUnsafe::bind(&raw mut __o));
+        Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
         this
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct HoldsSwapped {
     pub s: Swapped,
@@ -297,13 +229,12 @@ impl HoldsSwapped {}
     Copy,
     Clone,
     VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    SwappableUnsafe,
-    ConversionsUnsafe,
+    CppRecord,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    Conversions,
 )]
 #[conversions(copy)]
 #[constructor(constructor_1)]
@@ -318,14 +249,14 @@ impl VoidAssign {
         (*this).x = (((*o).x) + (5));
     }
 }
-impl CopyAssignableUnsafe for VoidAssign {
-    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+impl CopyAssignable for VoidAssign {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRef<Const<Self>>) -> *mut Self {
         VoidAssign::copy_assign(this, (src.as_ptr() as *const VoidAssign));
         this
     }
 }
-impl MoveAssignableUnsafe for VoidAssign {
-    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+impl MoveAssignable for VoidAssign {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRef<Self>) -> *mut Self {
         VoidAssign::copy_assign(this, (src.as_ptr() as *mut VoidAssign));
         this
     }
@@ -336,19 +267,9 @@ impl Default for VoidAssign {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct HoldsVoidAssign {
@@ -375,43 +296,43 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, Partial::constructor_1(1, 100));
-    object_unsafe!(b, Partial::constructor_1(2, 200));
-    object_unsafe!(c, Partial::constructor_1(3, 300));
-    assign_unsafe!(a = b);
+    object!(a, Partial::constructor_1(1, 100));
+    object!(b, Partial::constructor_1(2, 200));
+    object!(c, Partial::constructor_1(3, 300));
+    assign!(a = b);
     assert!(((a.v) == (2)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (1)));
-    assign_unsafe!(c = (*assign_unsafe!(a = b)));
+    assign!(c = (*assign!(a = b)));
     assert!(((c.v) == (2)) && ((c.keep) == (300)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     (unsafe {
         let _o: *const Partial = &a;
-        assign_unsafe!(a = *_o)
+        assign!(a = *_o)
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     (unsafe {
-        let mut _o: Partial = ZeroInitializationUnsafe::zero_init();
+        let mut _o: Partial = ZeroInitialization::zero_init();
         Partial::constructor_1(&raw mut _o, 9, 900);
-        assign_unsafe!(a = _o)
+        assign!(a = _o)
     });
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
     let ra: *mut Partial = &mut a;
-    assign_unsafe!((*ra) = c);
+    assign!((*ra) = c);
     assert!(((a.v) == (2)));
     let mut pa: *mut Partial = (&mut a as *mut Partial);
-    assign_unsafe!((*pa) = b);
+    assign!((*pa) = b);
     assert!(((a.v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
-    object_unsafe!(h, Holder, |h| {
+    object!(h, Holder, |h| {
         Partial::constructor_1(&raw mut (*h).p, 4, 40);
         {
             Partial::constructor_1(&raw mut (*&raw mut (*h).arr)[0], 5, 50);
             Partial::constructor_1(&raw mut (*&raw mut (*h).arr)[1], 6, 60);
         };
     });
-    assign_unsafe!(h.p = b);
-    assign_unsafe!(h.arr[(1) as usize] = c);
+    assign!(h.p = b);
+    assign!(h.arr[(1) as usize] = c);
     assert!(((h.p.v) == (2)) && ((h.p.keep) == (40)));
     assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
@@ -425,38 +346,38 @@ unsafe fn main_0() -> i32 {
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = <RefQualified>::default();
     let mut r1: RefQualified = <RefQualified>::default();
-    assign_unsafe!(r1 = r);
+    assign!(r1 = r);
     assert!(((r1.mark) == (1)));
-    object_unsafe!(h2, Holder, |h2| {
+    object!(h2, Holder, |h2| {
         Partial::constructor_1(&raw mut (*h2).p, 7, 70);
         {
             Partial::constructor_1(&raw mut (*&raw mut (*h2).arr)[0], 8, 80);
             Partial::constructor_1(&raw mut (*&raw mut (*h2).arr)[1], 9, 90);
         };
     });
-    assign_unsafe!(h2 = h);
+    assign!(h2 = h);
     assert!(((h2.p.v) == (2)) && ((h2.p.keep) == (70)));
     assert!(((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (11)));
-    object_unsafe!(cc1, CopyCounted::constructor_1(1));
-    object_unsafe!(cc2, CopyCounted::constructor_1(2));
-    assign_unsafe!(cc1 = cc2);
+    object!(cc1, CopyCounted::constructor_1(1));
+    object!(cc2, CopyCounted::constructor_1(2));
+    assign!(cc1 = cc2);
     assert!(((cc1.v) == (2)));
-    object_unsafe!(hc1, HasCopyCounted, |hc1| {
+    object!(hc1, HasCopyCounted, |hc1| {
         CopyCounted::constructor_1(&raw mut (*hc1).c, 1);
         {
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[0], 2);
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc1).arr)[1], 3);
         };
     });
-    object_unsafe!(hc2, HasCopyCounted, |hc2| {
+    object!(hc2, HasCopyCounted, |hc2| {
         CopyCounted::constructor_1(&raw mut (*hc2).c, 4);
         {
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc2).arr)[0], 5);
             CopyCounted::constructor_1(&raw mut (*&raw mut (*hc2).arr)[1], 6);
         };
     });
-    assign_unsafe!(hc1 = hc2);
+    assign!(hc1 = hc2);
     assert!(
         (((hc1.c.v) == (4)) && ((hc1.arr[(0) as usize].v) == (5)))
             && ((hc1.arr[(1) as usize].v) == (6))
@@ -468,35 +389,35 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0: i32 = 5;
         e1.w.push_moved(&mut __tmp_0)
     };
-    assign_unsafe!(e2 = e1);
+    assign!(e2 = e1);
     assert!(
         (((e2.w.len()) == (1_usize)) && ((e2.w[(0_usize)]) == (5))) && ((e1.w.len()) == (1_usize))
     );
-    object_unsafe!(sw1, Swapped::constructor_1(1));
-    object_unsafe!(sw2, Swapped::constructor_1(2));
+    object!(sw1, Swapped::constructor_1(1));
+    object!(sw2, Swapped::constructor_1(2));
     (unsafe {
-        let mut _o: Swapped = ZeroInitializationUnsafe::zero_init();
-        Swapped::constructor_2(&raw mut _o, LvalueRefUnsafe::bind(&sw2));
-        Swapped::copy_assign(&raw mut sw1, ParameterObjectUnsafe::bind(&mut _o))
+        let mut _o: Swapped = ZeroInitialization::zero_init();
+        Swapped::constructor_2(&raw mut _o, LvalueRef::bind(&sw2));
+        Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut _o))
     });
     assert!(
         ((sw1.v) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))
     );
-    object_unsafe!(hs1, HoldsSwapped, |hs1| {
+    object!(hs1, HoldsSwapped, |hs1| {
         Swapped::constructor_1(&raw mut (*hs1).s, 3);
     });
-    object_unsafe!(hs2, HoldsSwapped, |hs2| {
+    object!(hs2, HoldsSwapped, |hs2| {
         Swapped::constructor_1(&raw mut (*hs2).s, 4);
     });
-    assign_unsafe!(hs1 = hs2);
+    assign!(hs1 = hs2);
     assert!(
         ((hs1.s.v) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (2))
     );
     let mut hv1: HoldsVoidAssign = <HoldsVoidAssign>::default();
     let mut hv2: HoldsVoidAssign = <HoldsVoidAssign>::default();
-    assign_unsafe!(hv1 = hv2);
+    assign!(hv1 = hv2);
     assert!(((hv1.v.x) == (5)));
     return 0;
 }

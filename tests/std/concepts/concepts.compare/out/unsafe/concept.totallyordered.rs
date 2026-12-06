@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,16 +13,7 @@ pub static mut less_equal_calls_1: std::cell::LazyCell<i32> =
 pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_each_relation_is_an_operator_Score {
     pub points: i32,
@@ -62,7 +53,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) >= ((*other).points));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs) })
@@ -114,16 +105,7 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)) == (2)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
@@ -145,7 +127,7 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
@@ -219,16 +201,7 @@ pub unsafe fn test_4() {
 pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_operator_preferred_over_three_way_Level {
     pub depth: i32,
@@ -251,7 +224,7 @@ impl p1_operator_preferred_over_three_way_Level {
         return (((*this).depth) > ((*other).depth));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
@@ -304,16 +277,7 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_some_relations_Deadline {
     pub day: i32,
@@ -326,7 +290,7 @@ impl p1_some_relations_Deadline {
         return (((*this).day) <= ((*other).day));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_some_relations_Deadline,
     is_greater = |__lhs, __rhs| {
         (unsafe { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs) })
@@ -350,16 +314,7 @@ pub unsafe fn test_7() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_one_direction_with_other_type_Temperature {
     pub degrees: i32,
@@ -372,7 +327,7 @@ impl p1_one_direction_with_other_type_Temperature {
         return (((*this).degrees) >= (*other));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_one_direction_with_other_type_Temperature,
     i32,
     is_less = |__lhs, __rhs| {

@@ -108,82 +108,75 @@ bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
                           const std::string &name);
 
 struct RecordTraitSpelling {
-  const char *name;
   const char *signature = nullptr;
   const char *receiver = nullptr;
   const char *constructor = nullptr;
 };
 
+// A trait of libcc2rs that C++ classes implement, which has the same name in
+// both models.
 struct RecordTrait {
   const char *method;
+  const char *name;
   RecordTraitSpelling refcount;
   RecordTraitSpelling unsafe;
 };
 
 inline constexpr RecordTrait kDefaultConstructible{
     "default_constructor",
-    {"DefaultConstructible", "fn constructor(this: Ptr<Self>, _: ())",
-     "this.clone()", "Constructor<()>"},
-    {"DefaultConstructibleUnsafe",
-     "unsafe fn constructor(this: *mut Self, _: ())", "this",
-     "ConstructorUnsafe<()>"}};
+    "DefaultConstructible",
+    {"fn constructor(this: Ptr<Self>, _: ())", "this.clone()",
+     "Constructor<()>"},
+    {"unsafe fn constructor(this: *mut Self, _: ())", "this",
+     "Constructor<()>"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
-    {"CopyConstructible",
-     "fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,))",
+    "CopyConstructible",
+    {"fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,))",
      "this.clone()", "Constructor<(LvalueRef<Const<Self>>,)>"},
-    {"CopyConstructibleUnsafe",
-     "unsafe fn constructor(this: *mut Self, _: "
-     "(LvalueRefUnsafe<Const<Self>>,))",
-     "this", "ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>"}};
+    {"unsafe fn constructor(this: *mut Self, _: (LvalueRef<Const<Self>>,))",
+     "this", "Constructor<(LvalueRef<Const<Self>>,)>"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
-    {"MoveConstructible",
-     "fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,))", "this.clone()",
+    "MoveConstructible",
+    {"fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,))", "this.clone()",
      "Constructor<(RvalueRef<Self>,)>"},
-    {"MoveConstructibleUnsafe",
-     "unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,))",
-     "this", "ConstructorUnsafe<(RvalueRefUnsafe<Self>,)>"}};
+    {"unsafe fn constructor(this: *mut Self, _: (RvalueRef<Self>,))", "this",
+     "Constructor<(RvalueRef<Self>,)>"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
-    {"CopyAssignable",
-     "fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
+    "CopyAssignable",
+    {"fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
      "this.clone()"},
-    {"CopyAssignableUnsafe",
-     "unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) "
-     "-> *mut Self",
+    {"unsafe fn copy_assign(this: *mut Self, _: LvalueRef<Const<Self>>) -> "
+     "*mut Self",
      "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
-    {"MoveAssignable",
-     "fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
+    "MoveAssignable",
+    {"fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
      "this.clone()"},
-    {"MoveAssignableUnsafe",
-     "unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> "
-     "*mut Self",
+    {"unsafe fn move_assign(this: *mut Self, _: RvalueRef<Self>) -> *mut Self",
      "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
-    {"Swappable", "fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
-    {"SwappableUnsafe", "unsafe fn swap(this: *mut Self, _: *mut Self)",
-     "this"}};
+    "Swappable",
+    {"fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
+    {"unsafe fn swap(this: *mut Self, _: *mut Self)", "this"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
-    {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
-    {"DestructibleUnsafe", "unsafe fn destroy(this: *mut Self)", "this"}};
+    "Destructible",
+    {"fn destroy(this: Ptr<Self>)", "this.clone()"},
+    {"unsafe fn destroy(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
-    nullptr,
-    {"TriviallyDefaultConstructible"},
-    {"TriviallyDefaultConstructibleUnsafe"}};
-inline constexpr RecordTrait kDefaultInitializable{
-    nullptr, {"DefaultInitializable"}, {"DefaultInitializableUnsafe"}};
-inline constexpr RecordTrait kMovable{nullptr, {"Movable"}, {"MovableUnsafe"}};
-inline constexpr RecordTrait kCopyable{
-    nullptr, {"Copyable"}, {"CopyableUnsafe"}};
-inline constexpr RecordTrait kTriviallyCopyable{
-    nullptr, {"TriviallyCopyable"}, {"TriviallyCopyableUnsafe"}};
-inline constexpr RecordTrait kMemberwise{
-    nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
+    nullptr, "TriviallyDefaultConstructible"};
+inline constexpr RecordTrait kDefaultInitializable{nullptr,
+                                                   "DefaultInitializable"};
+inline constexpr RecordTrait kMovable{nullptr, "Movable"};
+inline constexpr RecordTrait kCopyable{nullptr, "Copyable"};
+inline constexpr RecordTrait kTriviallyCopyable{nullptr, "TriviallyCopyable"};
+inline constexpr RecordTrait kTrivial{nullptr, "Trivial"};
+inline constexpr RecordTrait kMemberwise{nullptr, "Memberwise"};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 

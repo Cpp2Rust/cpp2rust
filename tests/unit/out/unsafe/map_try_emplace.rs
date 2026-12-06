@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -11,12 +11,12 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
+#[derive(CppRecord, Destructible, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
-#[constructor(constructor_3, LvalueRefUnsafe<Const<Item >>)]
-#[constructor(constructor_4, RvalueRefUnsafe<Item >)]
+#[constructor(constructor_3, LvalueRef<Const<Item >>)]
+#[constructor(constructor_4, RvalueRef<Item >)]
 pub struct Item {
     pub value: i32,
 }
@@ -28,12 +28,12 @@ impl Item {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: LvalueRefUnsafe<Const<Item>>) {
+    pub unsafe fn constructor_3(this: *mut Self, other: LvalueRef<Const<Item>>) {
         let other = (other.as_ptr() as *const Item);
         (&raw mut (*this).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
-    pub unsafe fn constructor_4(this: *mut Self, other: RvalueRefUnsafe<Item>) {
+    pub unsafe fn constructor_4(this: *mut Self, other: RvalueRef<Item>) {
         let other = (other.as_ptr() as *mut Item);
         (&raw mut (*this).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
@@ -50,18 +50,10 @@ pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     return item;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRefUnsafe<i32 >, i32 )]
+#[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 pub struct RefItem {
     pub value: i32,
 }
@@ -69,7 +61,7 @@ impl RefItem {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRefUnsafe<i32>, mut amount: i32) {
+    pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = (counter.as_ptr() as *mut i32);
         (&raw mut (*this).value).write({
             (*counter) += amount;
@@ -214,7 +206,7 @@ unsafe fn main_0() -> i32 {
                                                         )>),)
                                                     {
                                                         (__tmp_6,) => {
-                                                            Cpp17EqualityComparableUnsafe::is_equal(
+                                                            Cpp17EqualityComparable::is_equal(
                                                                 (&mut result.0).bind(),
                                                                 (__tmp_6).bind(),
                                                             )
@@ -260,11 +252,11 @@ unsafe fn main_0() -> i32 {
     let mut items: UnsafeMap<i32, (i32, Item)> = UnsafeMap::new();
     let mut key: i32 = 0;
     items.try_emplace(key, || {
-        let mut __v: Item = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Item = ZeroInitialization::zero_init();
         Item::constructor_2(&raw mut __v, 10);
         __v
     });
-    object_unsafe!(source, Item::constructor_2(20));
+    object!(source, Item::constructor_2(20));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) = 0;
@@ -275,8 +267,8 @@ unsafe fn main_0() -> i32 {
     let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_7,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_7));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_7));
                 __v
             }),
         };
@@ -291,8 +283,8 @@ unsafe fn main_0() -> i32 {
     let mut move_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_8,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_8));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_8));
                 __v
             }),
         };
@@ -308,8 +300,8 @@ unsafe fn main_0() -> i32 {
     let mut copied: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_9,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_3(&raw mut __v, LvalueRefUnsafe::bind(__tmp_9));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_9));
                 __v
             }),
         };
@@ -325,8 +317,8 @@ unsafe fn main_0() -> i32 {
     let mut moved: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_10,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_10));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_10));
                 __v
             }),
         };
@@ -345,16 +337,16 @@ unsafe fn main_0() -> i32 {
     key = 0;
     let mut counter: i32 = 0;
     refs.try_emplace(key, || {
-        let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-        RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(&mut counter), 5);
+        let mut __v: RefItem = ZeroInitialization::zero_init();
+        RefItem::constructor_2(&raw mut __v, LvalueRef::bind(&mut counter), 5);
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
     let mut ref_hit: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_11,) => refs.try_emplace(key, || {
-                let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_11), 2);
+                let mut __v: RefItem = ZeroInitialization::zero_init();
+                RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_11), 2);
                 __v
             }),
         };
@@ -368,8 +360,8 @@ unsafe fn main_0() -> i32 {
     let mut ref_new: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_12,) => refs.try_emplace(key, || {
-                let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-                RefItem::constructor_2(&raw mut __v, LvalueRefUnsafe::bind(__tmp_12), 2);
+                let mut __v: RefItem = ZeroInitialization::zero_init();
+                RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_12), 2);
                 __v
             }),
         };
@@ -392,15 +384,15 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
     };
     let mut temporary_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_14: Item = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_14: Item = ZeroInitialization::zero_init();
         match (({
             Item::constructor_2(&raw mut __tmp_14, 30);
             &mut __tmp_14
         } as *mut Item),)
         {
             (__tmp_13,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_13));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_13));
                 __v
             }),
         }
@@ -415,15 +407,15 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     key.prefix_inc();
     let mut temporary_new: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_16: Item = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_16: Item = ZeroInitialization::zero_init();
         match (({
             Item::constructor_2(&raw mut __tmp_16, 40);
             &mut __tmp_16
         } as *mut Item),)
         {
             (__tmp_15,) => items.try_emplace(key, || {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_4(&raw mut __v, RvalueRefUnsafe::bind(__tmp_15));
+                let mut __v: Item = ZeroInitialization::zero_init();
+                Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_15));
                 __v
             }),
         }

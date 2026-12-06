@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
@@ -40,34 +31,28 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__first).bind(),
-            (&__tmp_0).bind(),
-        ) {
-            object_unsafe!(__value, i32, |__this| ConvertibleToUnsafe::convert(
-                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_0).bind()) {
+            object!(__value, i32, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
         __out
     };
-    let mut widened: Vec<i64> = Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0_i64));
+    let mut widened: Vec<i64> = Vec::from_fn(3_usize, |_| copy_constructed(&mut 0_i64));
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__first).bind(),
-            (&__tmp_1).bind(),
-        ) {
-            object_unsafe!(__value, i64, |__this| ConvertibleToUnsafe::convert(
-                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_1).bind()) {
+            object!(__value, i64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -75,28 +60,25 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((widened[(0_usize)]) == (1_i64)) && ((widened[(2_usize)]) == (3_i64)));
     let mut constructed: Vec<Degrees> = {
-        let mut __tmp_3: Degrees = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_3: Degrees = ZeroInitialization::zero_init();
         match (({
             Degrees::constructor_1(&raw mut __tmp_3, 0);
             &mut __tmp_3
         } as *const Degrees),)
         {
-            (__tmp_2,) => Vec::from_fn(3_usize, |_| copy_constructed_unsafe(__tmp_2)),
+            (__tmp_2,) => Vec::from_fn(3_usize, |_| copy_constructed(__tmp_2)),
         }
     };
     {
         let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__first).bind(),
-            (&__tmp_4).bind(),
-        ) {
-            object_unsafe!(__value, Degrees, |__this| ConvertibleToUnsafe::convert(
-                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_4).bind()) {
+            object!(__value, Degrees, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -104,20 +86,17 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((constructed[(0_usize)].value) == (1)) && ((constructed[(2_usize)].value) == (3)));
     let mut wide: [i64; 2] = [7_i64, 8_i64];
-    let mut floating: Vec<f64> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0_f64));
+    let mut floating: Vec<f64> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0_f64));
     {
         let mut __tmp_5 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
-        while <*mut i64 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__first).bind(),
-            (&__tmp_5).bind(),
-        ) {
-            object_unsafe!(__value, f64, |__this| ConvertibleToUnsafe::convert(
-                LvalueRefUnsafe::<i64>::bind(__first.iter_deref()),
+        while <*mut i64 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_5).bind()) {
+            object!(__value, f64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i64>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }

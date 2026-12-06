@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,8 +13,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut fact: FnPtr<Generic> = lambda_unsafe!(Generic, {}, |mut self_: FnPtr<Generic>,
-                                                                mut n: i32|
+    let mut fact: FnPtr<Generic> = lambda!(Generic, {}, |mut self_: FnPtr<Generic>,
+                                                         mut n: i32|
      -> i32 {
         if ((n) <= (1)) {
             return 1;
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
         }) == (120))
     );
     let mut calls: i32 = 0;
-    let mut fib: FnPtr<Generic> = lambda_unsafe!(
+    let mut fib: FnPtr<Generic> = lambda!(
         Generic,
         {
             let calls: *mut i32 = &mut calls;
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((calls) == (15)));
     let mut depth: i32 = 0;
-    let mut count_down: FnPtr<Generic> = lambda_unsafe!(
+    let mut count_down: FnPtr<Generic> = lambda!(
         Generic,
         {
             let depth: *mut i32 = &mut depth;

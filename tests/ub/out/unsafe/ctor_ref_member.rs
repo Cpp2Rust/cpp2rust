@@ -1,29 +1,20 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
-#[constructor(constructor_1, LvalueRefUnsafe<Const<i32 >>)]
+#[constructor(constructor_1, LvalueRef<Const<i32 >>)]
 pub struct S {
     pub r: *const i32,
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self, x: LvalueRefUnsafe<Const<i32>>) {
+    pub unsafe fn constructor_1(this: *mut Self, x: LvalueRef<Const<i32>>) {
         let x = (x.as_ptr() as *const i32);
         (&raw mut (*this).r).write(x);
     }
@@ -35,9 +26,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S, |s| {
+    object!(s, S, |s| {
         let mut __tmp_0: i32 = 5;
-        S::constructor_1(s, LvalueRefUnsafe::bind(&mut __tmp_0))
+        S::constructor_1(s, LvalueRef::bind(&mut __tmp_0))
     });
     assert!(((*s.r) == (5)));
     return 0;

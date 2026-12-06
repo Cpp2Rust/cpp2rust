@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -20,14 +20,14 @@ pub unsafe fn size_t_in_rules_3() {
     {
         let __a: *mut _ = (&mut s[(0) as usize] as *mut usize).cast::<u64>();
         let __b: *mut _ = (&mut s[(1) as usize] as *mut usize).cast::<u64>();
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     let mut a: usize = 1_usize;
     let mut b: usize = 2_usize;
     {
         let __a: *mut _ = (&mut a as *mut usize).cast::<u64>();
         let __b: *mut _ = (&mut b as *mut usize).cast::<u64>();
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     assert!(((s[(0) as usize]) == (2_usize)) && ((a) == (2_usize)));
     let mut src: [i32; 3] = [1, 2, 3];
@@ -36,15 +36,12 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __first = src.as_mut_ptr();
         let mut __out = (dst.as_mut_ptr() as *mut usize).cast::<u64>();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__first).bind(),
-            (&__tmp_0).bind(),
-        ) {
-            object_unsafe!(__value, u64, |__this| ConvertibleToUnsafe::convert(
-                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_0).bind()) {
+            object!(__value, u64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -52,16 +49,16 @@ pub unsafe fn size_t_in_rules_3() {
     };
     assert!(((dst[(2) as usize]) == (3_usize)));
     let mut ar: [u64; 3] = [1_u64, 2_u64, 3_u64];
-    let mut ar2: [u64; 3] = copy_constructed_unsafe(&mut ar);
+    let mut ar2: [u64; 3] = copy_constructed(&mut ar);
     {
         for __i in 0..3 {
-            assign_unsafe!(ar2[__i] = ar[__i]);
+            assign!(ar2[__i] = ar[__i]);
         }
     };
     let mut ar3: [u64; 3] = ar2.clone();
     {
         for __i in 0..3 {
-            assign_unsafe!(ar3[__i] = RvalueRefUnsafe(ar[__i]));
+            assign!(ar3[__i] = RvalueRef(ar[__i]));
         }
     };
     assert!(((ar3[1]) == (2_u64)));
@@ -73,13 +70,13 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_1: u64;
         (*{
             __tmp_1 = 1_u64;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || 0_u64))
+            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_u64))
         }) = 2_u64
     };
     let mut key: usize = 3_usize;
     (*m.subscript_move(
         (&mut key as *mut usize).cast::<u64>(),
-        |__k| cpp_move_unsafe!(__k),
+        |__k| cpp_move!(__k),
         || 0_u64,
     )) = 4_u64;
     assert!(match (
@@ -87,7 +84,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut m.end() as *const UnsafeBidirectionalIterator<(u64, u64)>),
     ) {
         (__tmp_2, __tmp_3) => {
-            NotEqualComparableUnsafe::is_not_equal((__tmp_2).bind(), (__tmp_3).bind())
+            NotEqualComparable::is_not_equal((__tmp_2).bind(), (__tmp_3).bind())
         }
     });
     assert!((((*m.begin().iter_deref()).0) == (1_u64)));
@@ -97,59 +94,59 @@ pub unsafe fn size_t_in_rules_3() {
     assert!(((*p.get_mut::<0>()) == (1_u64)));
     let mut p2: (u64, u64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
         (__tmp_4,) => {
-            object_unsafe!(__first, u64, |__this| ConstructibleFromUnsafe::construct(
+            object!(__first, u64, |__this| ConstructibleFrom::construct(
                 __this,
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_4).0),)
+                (RvalueRef::<i32>::bind(&raw mut (*__tmp_4).0),)
             ));
-            object_unsafe!(__second, u64, |__this| ConstructibleFromUnsafe::construct(
+            object!(__second, u64, |__this| ConstructibleFrom::construct(
                 __this,
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_4).1),)
+                (RvalueRef::<i32>::bind(&raw mut (*__tmp_4).1),)
             ));
             (
-                move_constructed_unsafe(&raw mut __first),
-                move_constructed_unsafe(&raw mut __second),
+                move_constructed(&raw mut __first),
+                move_constructed(&raw mut __second),
             )
         }
     };
     let mut pi: (i32, i32) = (5, 6);
     let mut p3: (u64, u64) = {
-        object_unsafe!(__first, u64, |__this| ConstructibleFromUnsafe::construct(
+        object!(__first, u64, |__this| ConstructibleFrom::construct(
             __this,
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.0),)
+            (LvalueRef::<Const<i32>>::bind(&raw const pi.0),)
         ));
-        object_unsafe!(__second, u64, |__this| ConstructibleFromUnsafe::construct(
+        object!(__second, u64, |__this| ConstructibleFrom::construct(
             __this,
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.1),)
+            (LvalueRef::<Const<i32>>::bind(&raw const pi.1),)
         ));
         (
-            move_constructed_unsafe(&raw mut __first),
-            move_constructed_unsafe(&raw mut __second),
+            move_constructed(&raw mut __first),
+            move_constructed(&raw mut __second),
         )
     };
     {
-        object_unsafe!(__first, u64, |__this| ConvertibleToUnsafe::convert(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.0),
+        object!(__first, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind(&raw const pi.0),
             __this
         ));
-        object_unsafe!(__second, u64, |__this| ConvertibleToUnsafe::convert(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.1),
+        object!(__second, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind(&raw const pi.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(&raw mut p.0, (&raw mut __first).bind());
-        MoveAssignableUnsafe::move_assign(&raw mut p.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind());
+        MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind());
     };
     match ((&mut (7, 8) as *mut (i32, i32)),) {
         (__tmp_5,) => {
-            object_unsafe!(__first, u64, |__this| ConvertibleToUnsafe::convert(
-                RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_5).0),
+            object!(__first, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).0),
                 __this
             ));
-            object_unsafe!(__second, u64, |__this| ConvertibleToUnsafe::convert(
-                RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_5).1),
+            object!(__second, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind(&raw mut (*__tmp_5).1),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(&raw mut p.0, (&raw mut __first).bind());
-            MoveAssignableUnsafe::move_assign(&raw mut p.1, (&raw mut __second).bind());
+            MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind());
+            MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind());
         }
     };
     assert!((((p.0) == (7_u64)) && ((p2.1) == (4_u64))) && ((p3.0) == (5_u64)));
@@ -196,14 +193,11 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_8 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_8).bind(),
-        ) {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut i32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_8).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<i32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -220,7 +214,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_10 = { v.begin() };
         let mut __tmp_11 = { v.end() };
         let mut __it = (__tmp_10).clone();
-        while <UnsafeRandomAccessIterator<u64> as NotEqualComparableUnsafe>::is_not_equal(
+        while <UnsafeRandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
             (&__tmp_11).bind(),
         ) {
@@ -231,14 +225,14 @@ pub unsafe fn size_t_in_rules_3() {
     {
         let __a: *mut _ = &mut v[(0_usize)];
         let __b: *mut _ = (&mut k as *mut usize).cast::<u64>();
-        SwappableUnsafe::swap(&mut *__a, __b)
+        Swappable::swap(&mut *__a, __b)
     };
     let mut big: usize = (({
         let mut __tmp_12: u64 = (k as u64);
         (*{
             let __a: *const _ = &mut v[(1_usize)];
             let __b: *const _ = &mut __tmp_12;
-            if <u64 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <u64 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -272,9 +266,7 @@ pub unsafe fn size_t_in_rules_3() {
             let pos = <UnsafeRandomAccessIterator<u64>>::from(v3.begin())
                 .iter_distance(&UnsafeRandomAccessIterator::Vec(v3.as_mut_ptr()))
                 as usize;
-            UnsafeRandomAccessIterator::Vec(
-                v3.insert_mut(pos, copy_constructed_unsafe(&mut __tmp_13)),
-            )
+            UnsafeRandomAccessIterator::Vec(v3.insert_mut(pos, copy_constructed(&mut __tmp_13)))
         }
     };
     {
@@ -284,8 +276,8 @@ pub unsafe fn size_t_in_rules_3() {
                 v3.truncate(5_usize);
                 return;
             }
-            let __a2: u64 = copy_constructed_unsafe(&mut __tmp_14);
-            v3.resize_with(5_usize - 1, || copy_constructed_unsafe(&__a2));
+            let __a2: u64 = copy_constructed(&mut __tmp_14);
+            v3.resize_with(5_usize - 1, || copy_constructed(&__a2));
             v3.push(__a2)
         }
     };
@@ -294,10 +286,10 @@ pub unsafe fn size_t_in_rules_3() {
             let mut __tmp_16 = { v3.begin() };
             let mut __tmp_17 = { v3.end() };
             let mut __it = (__tmp_16).clone();
-            while <UnsafeRandomAccessIterator<u64> as NotEqualComparableUnsafe>::is_not_equal(
+            while <UnsafeRandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
                 (&__it).bind(),
                 (&__tmp_17).bind(),
-            ) && !<u64 as Cpp17EqualityComparableUnsafe<u64>>::is_equal(
+            ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
                 __it.iter_deref().bind(),
                 (&(k as u64)).bind(),
             ) {
@@ -308,7 +300,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v3.end() as *const UnsafeRandomAccessIterator<u64>),
     ) {
         (__tmp_15, __tmp_18) => {
-            NotEqualComparableUnsafe::is_not_equal((__tmp_15).bind(), (__tmp_18).bind())
+            NotEqualComparable::is_not_equal((__tmp_15).bind(), (__tmp_18).bind())
         }
     });
     assert!((((v3.len()) == (5_usize)) && ((big) >= (k))) && (((pk.1) as usize) == (k)));
@@ -370,7 +362,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_19;
             let __b: *const _ = &mut __tmp_20;
-            if <u64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            if <u64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -382,7 +374,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_21;
             let __b: *const _ = &mut ul;
-            if <u64 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <u64 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -397,7 +389,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_22;
             let __b: *const _ = &mut __tmp_23;
-            if <u64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            if <u64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -456,7 +448,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_24;
             let __b: *const _ = &mut __tmp_25;
-            if <i64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            if <i64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -469,7 +461,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_26;
             let __b: *const _ = &mut __tmp_27;
-            if <i64 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i64 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -499,7 +491,7 @@ unsafe fn main_0() -> i32 {
             (*{
                 let __a: *const _ = &mut __tmp_28;
                 let __b: *const _ = &mut __tmp_29;
-                if <u64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+                if <u64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                     __b
                 } else {
                     __a
@@ -512,7 +504,7 @@ unsafe fn main_0() -> i32 {
             (*{
                 let __a: *const _ = &mut __tmp_30;
                 let __b: *const _ = &mut __tmp_31;
-                if <u64 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+                if <u64 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                     __b
                 } else {
                     __a

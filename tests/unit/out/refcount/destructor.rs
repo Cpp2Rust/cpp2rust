@@ -10,16 +10,7 @@ thread_local!(
     pub static global_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -33,11 +24,8 @@ impl Destructible for S {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
@@ -56,11 +44,8 @@ pub struct Defaulted {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
@@ -80,11 +65,8 @@ pub struct Middle {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
@@ -104,11 +86,8 @@ pub struct Outer {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
@@ -128,16 +107,7 @@ pub struct ArrayMember {
     pub items: Box<[S]>,
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -154,16 +124,7 @@ impl Destructible for EmptyBody {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -184,16 +145,7 @@ impl Destructible for Templated_char_ {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -214,16 +166,7 @@ impl Destructible for Templated_int_ {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -246,16 +189,7 @@ thread_local!(
     pub static order_count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -274,11 +208,8 @@ impl Destructible for Tagged {
 }
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,

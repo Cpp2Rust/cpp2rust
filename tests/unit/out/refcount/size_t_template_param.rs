@@ -10,18 +10,7 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     elem!(a, 0).write({ (elem!(a, 0).read()).wrapping_add(1_u64) });
     return (elem!(a, (3_u64 as u64).wrapping_sub(1_u64)).read());
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, Pointer<Const<u64 >>)]
 #[byte_size(8)]
@@ -35,18 +24,7 @@ impl PtrCtor_unsigned_long_ {
         field!(this, v).write((elem!(p, 1).read()));
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, LvalueRef<Const<u64 >>)]
 #[byte_size(8)]

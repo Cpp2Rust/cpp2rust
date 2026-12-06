@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -14,9 +14,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::from([1, 2]);
-    let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let v: Vec<i32> = copy_constructed_unsafe(&mut v);
+            let v: Vec<i32> = copy_constructed(&mut v);
         },
         || -> i32 {
             return ((v.len()) as i32);
@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { g.call() }) == (2)));
     assert!(((unsafe { h.call() }) == (2)));
     assert!(((unsafe { f.call() }) == (0)));
-    let mut p: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut p: FnPtr<fn() -> i32> = lambda!(
         {
             let u: Option<Box<i32>> = Some(Box::new(5));
         },
@@ -48,7 +48,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { q.call() }) == (5)));
     assert!(((unsafe { p.call() }) == (0)));
     let mut n: i32 = 0;
-    let mut inner: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut inner: FnPtr<fn() -> i32> = lambda!(
         {
             let n: i32 = n;
         },
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
             return (*n.prefix_inc());
         }
     );
-    let mut outer: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut outer: FnPtr<fn() -> i32> = lambda!(
         {
             let inner: FnPtr<fn() -> i32> = inner.copy_from();
         },

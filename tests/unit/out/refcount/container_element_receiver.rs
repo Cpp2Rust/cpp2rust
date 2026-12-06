@@ -8,11 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
     Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
+    CppRecord,
     VaArg,
-    FnPtrArg,
     DefaultInitializable,
     Memberwise,
     CopyConstructible,

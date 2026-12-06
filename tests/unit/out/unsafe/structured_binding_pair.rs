@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -23,8 +23,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*positive) as bool));
     let mut p: (i32, i32) = (1, 2);
     let mut __decomp_2: (i32, i32) = (
-        copy_constructed_unsafe(&raw const (*&mut p).0),
-        copy_constructed_unsafe(&raw const (*&mut p).1),
+        copy_constructed(&raw const (*&mut p).0),
+        copy_constructed(&raw const (*&mut p).1),
     );
     let a: *mut i32 = &mut *__decomp_2.get_mut::<0>();
     let b: *mut i32 = &mut *__decomp_2.get_mut::<1>();

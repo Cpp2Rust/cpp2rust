@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -55,15 +55,13 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     let mut __tmp_0 = { items.begin() };
                     let mut __tmp_1 = { items.end() };
                     let mut __it = (__tmp_0).clone();
-                    while
-                        <UnsafeRandomAccessIterator<u32> as NotEqualComparableUnsafe>::is_not_equal(
-                            (&__it).bind(),
-                            (&__tmp_1).bind(),
-                        ) && !<u32 as Cpp17EqualityComparableUnsafe<u32>>::is_equal(
-                            __it.iter_deref().bind(),
-                            (&(*sigma.offset((i) as isize))).bind(),
-                        )
-                    {
+                    while <UnsafeRandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
+                        (&__it).bind(),
+                        (&__tmp_1).bind(),
+                    ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
+                        __it.iter_deref().bind(),
+                        (&(*sigma.offset((i) as isize))).bind(),
+                    ) {
                         __it.iter_inc();
                     }
                     __it
@@ -71,10 +69,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 assert!(
                     match ((&mut items.end() as *const UnsafeRandomAccessIterator<u32>),) {
                         (__tmp_2,) => {
-                            NotEqualComparableUnsafe::is_not_equal(
-                                (&mut it).bind(),
-                                (__tmp_2).bind(),
-                            )
+                            NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_2).bind())
                         }
                     }
                 );
@@ -97,9 +92,7 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
-            (__tmp_4,) => {
-                NotEqualComparableUnsafe::is_not_equal((&mut it).bind(), (__tmp_4).bind())
-            }
+            (__tmp_4,) => NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_4).bind()),
         } {
             'for_body: {
                 s += (*it.iter_deref());

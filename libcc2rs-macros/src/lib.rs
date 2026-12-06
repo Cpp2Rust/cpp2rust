@@ -198,6 +198,32 @@ pub fn derive_record(input: TokenStream) -> TokenStream {
     record::expand(input)
 }
 
+//     #[derive(CppRecord)]
+//     #[byte_size(8)]
+//     pub struct S { ... }
+//
+// The derives of every translated C++ class: Record, ByteRepr,
+// ZeroInitialization and FnPtrArg, with their attributes.
+
+#[proc_macro_derive(CppRecord, attributes(offset, byte_size, byte_align, array_len))]
+pub fn derive_cpp_record(input: TokenStream) -> TokenStream {
+    let mut impls = record::expand(input.clone());
+    impls.extend(byte_repr::expand(input.clone()));
+    impls.extend(initialization::expand(input.clone()));
+    impls.extend(fn_ptr_arg::expand(input));
+    impls
+}
+
+// The derives of every translated C++ class or union in the unsafe model:
+// ZeroInitializationUnsafe and FnPtrArg.
+
+#[proc_macro_derive(CppRecordUnsafe)]
+pub fn derive_cpp_record_unsafe(input: TokenStream) -> TokenStream {
+    let mut impls = initialization::expand_unsafe(input.clone());
+    impls.extend(fn_ptr_arg::expand(input));
+    impls
+}
+
 //     #[derive(ZeroInitialization)]
 //     pub struct S {
 //         pub a: i32,
@@ -351,6 +377,22 @@ pub fn derive_trivially_default_constructible(input: TokenStream) -> TokenStream
 #[proc_macro_derive(TriviallyDefaultConstructibleUnsafe)]
 pub fn derive_trivially_default_constructible_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand_trivially_default_constructible(input, true)
+}
+
+// A C++ trivial class: TriviallyDefaultConstructible and TriviallyCopyable.
+
+#[proc_macro_derive(Trivial)]
+pub fn derive_trivial(input: TokenStream) -> TokenStream {
+    let mut impls = constructor::expand_trivially_default_constructible(input.clone(), false);
+    impls.extend(constructor::expand_trivially_copyable(input, false));
+    impls
+}
+
+#[proc_macro_derive(TrivialUnsafe)]
+pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
+    let mut impls = constructor::expand_trivially_default_constructible(input.clone(), true);
+    impls.extend(constructor::expand_trivially_copyable(input, true));
+    impls
 }
 
 #[proc_macro_derive(DefaultInitializable, attributes(destroy))]

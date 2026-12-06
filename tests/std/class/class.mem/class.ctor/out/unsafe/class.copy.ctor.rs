@@ -1,15 +1,15 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -25,8 +25,11 @@ pub unsafe fn pass_0(
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     return {
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-            ZeroInitializationUnsafe::zero_init();
-        <p11_defaulted_move_constructor_is_trivial_MoveOnly as MoveConstructibleUnsafe>::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(& mut object )) ;
+            ZeroInitialization::zero_init();
+        <p11_defaulted_move_constructor_is_trivial_MoveOnly as MoveConstructible>::move_constructor(
+            &raw mut __v,
+            RvalueRef::bind(&mut object),
+        );
         __v
     };
 }
@@ -34,7 +37,7 @@ pub unsafe fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
         pass_0({
             let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-                ZeroInitializationUnsafe::zero_init();
+                ZeroInitialization::zero_init();
             p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
             __v
         })
@@ -60,19 +63,13 @@ pub unsafe fn test_3() {
 pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p14_array_member_copied_elementwise_S >>)]
+#[constructor(constructor_2, LvalueRef<Const<p14_array_member_copied_elementwise_S >>)]
 pub struct p14_array_member_copied_elementwise_S {
     pub value: i32,
 }
@@ -82,7 +79,7 @@ impl p14_array_member_copied_elementwise_S {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<Const<p14_array_member_copied_elementwise_S>>,
+        other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
         let other = (other.as_ptr() as *const p14_array_member_copied_elementwise_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
@@ -90,30 +87,18 @@ impl p14_array_member_copied_elementwise_S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: [p14_array_member_copied_elementwise_S; 2],
 }
 impl p14_array_member_copied_elementwise_WithArray {}
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: [[p14_array_member_copied_elementwise_S; 2]; 2],
@@ -121,17 +106,17 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
 impl p14_array_member_copied_elementwise_WithGrid {}
 pub unsafe fn pass_through_5(
     __return: *mut p14_array_member_copied_elementwise_WithArray,
-    holder: ParameterObjectUnsafe<p14_array_member_copied_elementwise_WithArray>,
+    holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,
 ) {
     let holder = (holder.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray);
-    <p14_array_member_copied_elementwise_WithArray as MoveConstructibleUnsafe>::move_constructor(
+    <p14_array_member_copied_elementwise_WithArray as MoveConstructible>::move_constructor(
         __return,
-        RvalueRefUnsafe::bind(holder),
+        RvalueRef::bind(holder),
     );
     return;
 }
 pub unsafe fn test_6() {
-    object_unsafe!(
+    object!(
         source,
         p14_array_member_copied_elementwise_WithArray,
         |source| {
@@ -147,17 +132,20 @@ pub unsafe fn test_6() {
             };
         }
     );
-    object_unsafe!(
+    object!(
         copy,
         p14_array_member_copied_elementwise_WithArray,
         |copy| {
-            <p14_array_member_copied_elementwise_WithArray as CopyConstructibleUnsafe>::copy_constructor(copy, LvalueRefUnsafe::bind(& source ))
+            <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(
+                copy,
+                LvalueRef::bind(&source),
+            )
         }
     );
     assert!(((copy.items[(0) as usize].value) == (101)));
     assert!(((copy.items[(1) as usize].value) == (102)));
     assert!(((source.items[(0) as usize].value) == (1)));
-    object_unsafe!(
+    object!(
         grid_source,
         p14_array_member_copied_elementwise_WithGrid,
         |grid_source| {
@@ -185,19 +173,22 @@ pub unsafe fn test_6() {
             };
         }
     );
-    object_unsafe!(
+    object!(
         grid_copy,
         p14_array_member_copied_elementwise_WithGrid,
         |grid_copy| {
-            <p14_array_member_copied_elementwise_WithGrid as CopyConstructibleUnsafe>::copy_constructor(grid_copy, LvalueRefUnsafe::bind(& grid_source ))
+            <p14_array_member_copied_elementwise_WithGrid as CopyConstructible>::copy_constructor(
+                grid_copy,
+                LvalueRef::bind(&grid_source),
+            )
         }
     );
     assert!(((grid_copy.grid[(0) as usize][(1) as usize].value) == (104)));
     assert!(((grid_copy.grid[(1) as usize][(0) as usize].value) == (105)));
     {
         let mut __tmp_0: p14_array_member_copied_elementwise_WithArray =
-            ZeroInitializationUnsafe::zero_init();
-        assert!(( ( (*{ <p14_array_member_copied_elementwise_WithArray as CopyConstructibleUnsafe>::copy_constructor(&raw mut __tmp_0, LvalueRefUnsafe::bind(& source )) ; & mut __tmp_0 } ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
+            ZeroInitialization::zero_init();
+        assert!(( ( (*{ <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_0, LvalueRef::bind(& source )) ; & mut __tmp_0 } ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8)));
 }

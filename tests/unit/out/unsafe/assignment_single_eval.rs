@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -836,46 +836,19 @@ pub unsafe fn test_reference_members_9() {
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Slot_6 {
     pub value: *mut u32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Slot_8 {
     pub value: *mut i16,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Slot_10 {
     pub value: *mut i32,
@@ -925,16 +898,7 @@ pub unsafe fn test_pointer_elements_11() {
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Holder_12 {
     pub p: *mut i32,
@@ -961,16 +925,7 @@ pub unsafe fn test_reference_pointer_13() {
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Node_14 {
     pub link: *mut *mut Node_14,
@@ -1044,61 +999,25 @@ pub unsafe fn test_reference_subfields_18() {
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Index_16 {
     pub value: u32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Slot_17 {
     pub ref_: *mut Index_16,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Index_19 {
     pub value: i16,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Slot_20 {
     pub ref_: *mut Index_19,
@@ -1106,7 +1025,7 @@ pub struct Slot_20 {
 pub unsafe fn test_captured_alias_21() {
     let mut x: i16 = 10_i16;
     let mut p: *mut i16 = (&mut x as *mut i16);
-    let mut f: FnPtr<fn() -> i16> = lambda_unsafe!(
+    let mut f: FnPtr<fn() -> i16> = lambda!(
         {
             let x: *mut i16 = &mut x;
             let p: *mut *mut i16 = &mut p;
@@ -1139,31 +1058,13 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
     return ((assigned) + (*stored));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
@@ -1399,7 +1300,7 @@ pub unsafe fn test_borrows_29() {
             (((first.next) == (&mut second as *mut Link_33)) as i32),
         )
     });
-    let mut values: Vec<i32> = Vec::from_fn(1_usize, |_| copy_constructed_unsafe(&mut 10));
+    let mut values: Vec<i32> = Vec::from_fn(1_usize, |_| copy_constructed(&mut 10));
     (unsafe {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
@@ -1430,31 +1331,13 @@ pub unsafe fn test_borrows_29() {
 static mut promoted_30: std::cell::LazyCell<i16> = std::cell::LazyCell::new(|| unsafe { 10_i16 });
 static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Record_32 {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Link_33 {
     pub next: *mut Link_33,
@@ -1462,16 +1345,7 @@ pub struct Link_33 {
 pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
@@ -1536,7 +1410,7 @@ pub unsafe fn test_alias_scopes_40(mut parameter: i16) {
         )
     });
     let mut local: i16 = 10_i16;
-    let mut mutate: FnPtr<fn() -> f64> = lambda_unsafe!(
+    let mut mutate: FnPtr<fn() -> f64> = lambda!(
         {
             let local: *mut i16 = &mut local;
         },
@@ -1691,16 +1565,7 @@ pub static mut global_array_45: std::cell::LazyCell<[u32; 3]> =
 pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct IndexedMember {
     pub key: i32,
@@ -1960,16 +1825,7 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
         [(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_52)).as_mut_ptr()]
     });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
@@ -2034,7 +1890,7 @@ static mut saved_record_57: std::cell::LazyCell<PointerSelector> =
 pub unsafe fn test_stable_containers_58() {
     let mut k: i32 = 1;
     let mut key: u8 = 3_u8;
-    let mut buf: Vec<u8> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 10_u8));
+    let mut buf: Vec<u8> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 10_u8));
     buf[(k as usize)] = ((buf[(k as usize)] as i32) ^ (key as i32)) as u8;
     let mut a: [u32; 2] = [10_u32, 20_u32];
     a[(k as usize)] = (a[(k as usize)]).wrapping_add((1_u32 as u32));
@@ -2048,13 +1904,12 @@ pub unsafe fn test_stable_containers_58() {
         counts: Vec::from([10_u32, 20_u32]),
     };
     owner.counts[(k as usize)] = (owner.counts[(k as usize)]).wrapping_add((1_u32 as u32));
-    let mut v: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 10));
-    let mut vector_values: Vec<u32> =
-        Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 10_u32));
+    let mut v: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 10));
+    let mut vector_values: Vec<u32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 10_u32));
     let vr: *mut Vec<u32> = &mut vector_values;
     (&mut (*vr))[(k as usize)] = ((&mut (*vr))[(k as usize)]).wrapping_add((1_u32 as u32));
     let mut ps: Vec<Pair_60> = Vec::from_fn(2_usize, |_| {
-        copy_constructed_unsafe((&mut Pair_60 { u: 10_u32, f: 20 }))
+        copy_constructed((&mut Pair_60 { u: 10_u32, f: 20 }))
     });
     ps[(k as usize)].u = (ps[(k as usize)].u).wrapping_add((1_u32 as u32));
     let mut compound: i32 = ({
@@ -2070,10 +1925,8 @@ pub unsafe fn test_stable_containers_58() {
         ps[(k as usize)].f
     });
     let mut g: Vec<Vec<i32>> =
-        match (
-            (&mut Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 10)) as *const Vec<i32>),
-        ) {
-            (__tmp_132,) => Vec::from_fn(2_usize, |_| copy_constructed_unsafe(__tmp_132)),
+        match ((&mut Vec::from_fn(2_usize, |_| copy_constructed(&mut 10)) as *const Vec<i32>),) {
+            (__tmp_132,) => Vec::from_fn(2_usize, |_| copy_constructed(__tmp_132)),
         };
     let mut nested: i32 = ({
         (*{
@@ -2134,18 +1987,9 @@ pub unsafe fn test_stable_containers_58() {
     });
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Counts_59 {
@@ -2162,16 +2006,7 @@ impl Default for Counts_59 {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Pair_60 {
     pub u: u32,
@@ -2360,7 +2195,7 @@ unsafe fn main_0() -> i32 {
     });
     let mut captured_index: i32 = 0;
     let mut captured_pointer: *mut i32 = (&mut captured_index as *mut i32);
-    let mut assign_captured: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut assign_captured: FnPtr<fn() -> i32> = lambda!(
         {
             let captured_pointer: *mut *mut i32 = &mut captured_pointer;
             let captured_index: *mut i32 = &mut captured_index;
@@ -2474,31 +2309,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Index_62 {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Owner_63 {
     pub values: [i32; 2],

@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -26,10 +26,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { v.begin() };
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
-        while <UnsafeRandomAccessIterator<i32> as NotEqualComparableUnsafe>::is_not_equal(
+        while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
             (&__tmp_3).bind(),
-        ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
+        ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
             __it.iter_deref().bind(),
             (&7).bind(),
         ) {
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),) {
             (__tmp_4,) => {
-                NotEqualComparableUnsafe::is_not_equal((&mut it).bind(), (__tmp_4).bind())
+                NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_4).bind())
             }
         }
     );
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
         let __n = v.end().iter_distance(&__tmp_5);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
-            SwappableUnsafe::swap(&mut *__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
+            Swappable::swap(&mut *__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
         }
     };
     {
@@ -60,9 +60,9 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const i32;
             let __b = __tmp_6.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

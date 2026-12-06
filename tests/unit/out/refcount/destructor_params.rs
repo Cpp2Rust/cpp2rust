@@ -13,16 +13,7 @@ thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -47,18 +38,7 @@ pub fn with_default_3(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     return s.with(|__s| __s.v);
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Conversions,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, ParameterObject<S >)]
 #[byte_size(4)]

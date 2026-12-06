@@ -1,25 +1,16 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_libcc_char, LvalueRefUnsafe<Const<S >>, libc::c_char )]
-#[conversion_function(to_u8, LvalueRefUnsafe<Const<S >>, u8 )]
+#[conversion_function(to_libcc_char, LvalueRef<Const<S >>, libc::c_char )]
+#[conversion_function(to_u8, LvalueRef<Const<S >>, u8 )]
 pub struct S {
     pub v: i32,
 }
@@ -32,19 +23,10 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
-#[conversion_function(to_i64_1, LvalueRefUnsafe<Const<T >>, i64 )]
-#[conversion_function(to_i64_2, LvalueRefUnsafe<Const<T >>, i64 )]
+#[conversion_function(to_i64_1, LvalueRef<Const<T >>, i64 )]
+#[conversion_function(to_i64_2, LvalueRef<Const<T >>, i64 )]
 pub struct T {
     pub v: i32,
 }

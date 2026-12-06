@@ -104,11 +104,11 @@ public:
 
   std::string GetReferenceMarkerAsString(clang::QualType type);
 
-  virtual const char *GetReferenceMarker(bool is_rvalue) const;
+  const char *GetReferenceMarker(bool is_rvalue) const;
 
-  virtual const char *GetParameterObjectMarker() const;
+  const char *GetParameterObjectMarker() const;
 
-  virtual const char *GetPointerMarker() const;
+  const char *GetPointerMarker() const;
 
   std::string GetPointerMarkerAsString(clang::QualType type);
 
@@ -118,7 +118,7 @@ public:
 
   void EmitConversionsAttrs(const clang::CXXRecordDecl *decl);
 
-  virtual const char *GetConversionsTrait() const;
+  const char *GetConversionsTrait() const;
 
   std::string GetConstructorArgType(const clang::ParmVarDecl *param);
 
@@ -420,14 +420,12 @@ public:
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
 
-  const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
-
-  virtual const char *GetObjectMacro() const;
+  const char *GetObjectMacro() const;
 
   virtual std::string GetStorageReceiver(std::string_view name) const;
 
   // The macro that calls the copy or the move operator= of a class.
-  virtual const char *GetAssignMacro() const;
+  const char *GetAssignMacro() const;
 
   // The object expr, or *expr if is_arrow, as an operand of the assign macro.
   virtual std::string ConvertObjectOperand(clang::Expr *expr,
@@ -524,7 +522,7 @@ public:
 
   void EmitComparisonBody(llvm::function_ref<void()> body);
 
-  virtual const char *GetComparisonsMacro() const;
+  const char *GetComparisonsMacro() const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -802,7 +800,7 @@ public:
 
   virtual void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl);
 
-  virtual const char *LambdaMacro() const { return "lambda_unsafe!"; }
+  const char *LambdaMacro() const { return "lambda!"; }
 
   virtual void ConvertLambdaCapture(const clang::FieldDecl *field,
                                     clang::Expr *init);

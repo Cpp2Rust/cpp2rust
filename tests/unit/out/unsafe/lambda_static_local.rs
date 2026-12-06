@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((unsafe { fresh.call() }) == (5)));
     assert!(((unsafe { next.call() }) == (6)));
-    let mut per_type: FnPtr<Generic> = lambda_unsafe!(
+    let mut per_type: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32| -> i32 {
@@ -68,16 +68,7 @@ static mut n_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 static mut calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut calls_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct P_4 {
     pub x: i32,

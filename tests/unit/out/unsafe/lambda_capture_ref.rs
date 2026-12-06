@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub x: i32,
@@ -30,7 +21,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut base: i32 = 10;
-    let mut add_base: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut add_base: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let base: *mut i32 = &mut base;
         },
@@ -42,7 +33,7 @@ unsafe fn main_0() -> i32 {
     base = 100;
     assert!(((unsafe { add_base.call(5,) }) == (105)));
     let mut s: S = S { x: 1, y: 2 };
-    let mut sum: FnPtr<fn() -> i32> = lambda_unsafe!(
+    let mut sum: FnPtr<fn() -> i32> = lambda!(
         {
             let s: *mut S = &mut s;
         },
@@ -54,7 +45,7 @@ unsafe fn main_0() -> i32 {
     s.x = 50;
     assert!(((unsafe { sum.call() }) == (52)));
     let mut counter: i32 = 0;
-    let mut bump: FnPtr<fn()> = lambda_unsafe!(
+    let mut bump: FnPtr<fn()> = lambda!(
         {
             let counter: *mut i32 = &mut counter;
         },
@@ -66,7 +57,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { bump.call() });
     assert!(((counter) == (2)));
     let mut arr: [u16; 4] = [3_u16, 1_u16, 2_u16, 0_u16];
-    let mut swap: FnPtr<fn(usize, usize)> = lambda_unsafe!(
+    let mut swap: FnPtr<fn(usize, usize)> = lambda!(
         {
             let arr: *mut [u16; 4] = &mut arr;
         },
@@ -80,7 +71,7 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(0) as usize] as i32) == (0)));
     assert!(((arr[(3) as usize] as i32) == (3)));
     let mut total: i32 = 0;
-    let mut add: FnPtr<fn(i32)> = lambda_unsafe!(
+    let mut add: FnPtr<fn(i32)> = lambda!(
         {
             let t: *mut i32 = &mut total;
         },
@@ -91,7 +82,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { add.call(2) });
     (unsafe { add.call(3) });
     assert!(((total) == (5)));
-    let mut set_y: FnPtr<fn(i32)> = lambda_unsafe!(
+    let mut set_y: FnPtr<fn(i32)> = lambda!(
         {
             let y: *mut i32 = &mut s.y;
         },

@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
@@ -24,19 +15,13 @@ pub struct Pair {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Counted >>)]
+#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
     pub value: i32,
 }
@@ -44,7 +29,7 @@ impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRefUnsafe<Const<Counted>>) {
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Counted>>) {
         let other = (other.as_ptr() as *const Counted);
         (&raw mut (*this).value).write((((*other).value) + (100)));
     }
@@ -100,7 +85,7 @@ unsafe fn main_0() -> i32 {
         assert!(((b) == (2)));
     }
     let mut v1: Vec<i32> = Vec::from([1, 2]);
-    let mut v2: Vec<i32> = copy_constructed_unsafe({
+    let mut v2: Vec<i32> = copy_constructed({
         a = 5;
         &mut v1
     });
@@ -137,7 +122,7 @@ unsafe fn main_0() -> i32 {
         }) == (3))
     );
     assert!(((a) == (7)));
-    object_unsafe!(c, Counted, |c| {
+    object!(c, Counted, |c| {
         a = 8;
         Counted::constructor_1(c, 4)
     });

@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Val {
     pub x: i32,
@@ -32,7 +23,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut total: i32 = 0;
-    let mut tally: FnPtr<Generic> = lambda_unsafe!(
+    let mut tally: FnPtr<Generic> = lambda!(
         Generic,
         {
             let total: *mut i32 = &mut total;
@@ -57,7 +48,7 @@ unsafe fn main_0() -> i32 {
     assert!(((total) == (7)));
     let mut v: Val = Val { x: 5 };
     let mut acc: i32 = 0;
-    let mut pick: FnPtr<Generic> = lambda_unsafe!(
+    let mut pick: FnPtr<Generic> = lambda!(
         Generic,
         {
             let v: *mut Val = &mut v;
@@ -89,7 +80,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { pick.spec::<fn()>(1).call() });
     (unsafe { pick.spec::<fn()>(2).call() });
     assert!(((acc) == (30)));
-    let mut cast_to: FnPtr<Generic> = lambda_unsafe!(
+    let mut cast_to: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32| -> i32 {

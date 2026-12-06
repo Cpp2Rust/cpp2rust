@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 pub struct Point {
@@ -37,7 +28,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
-        let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Point = ZeroInitialization::zero_init();
         Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
@@ -66,7 +57,7 @@ unsafe fn main_0() -> i32 {
     );
     let q: *mut Point = {
         a = Some(Box::new({
-            let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+            let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));

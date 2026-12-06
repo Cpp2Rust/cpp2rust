@@ -1,19 +1,19 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::io::{Seek, Write};
 
-unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) {
+unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let mut __order: Vec<isize> = (0..__n).collect();
     // TODO: C++ sort calls operator< once per comparison; this calls it twice.
     __order.sort_by(|&__x, &__y| {
         let __a = a0.iter_at(__x) as *const T2;
         let __b = a0.iter_at(__y) as *const T2;
-        if <T2 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+        if <T2 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
             std::cmp::Ordering::Less
-        } else if <T2 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+        } else if <T2 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
             std::cmp::Ordering::Greater
         } else {
             std::cmp::Ordering::Equal
@@ -32,40 +32,37 @@ unsafe fn f2<
     T1: UnsafeCppInputIterator<T3>,
     T2: UnsafeCppIterator<T4>,
     T3,
-    T4: ZeroInitializationUnsafe + MoveAssignableUnsafe,
+    T4: ZeroInitialization + MoveAssignable,
 >(
     a0: T1,
     a1: T1,
     a2: T2,
 ) -> T2
 where
-    LvalueRefUnsafe<T3>: ConvertibleToUnsafe<T4>,
+    LvalueRef<T3>: ConvertibleTo<T4>,
 {
     let mut __first = a0;
     let mut __out = a2;
-    while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__first).bind(), (&a1).bind()) {
-        object_unsafe!(__value, T4, |__this| ConvertibleToUnsafe::convert(
-            LvalueRefUnsafe::<T3>::bind(__first.iter_deref()),
+    while <T1 as NotEqualComparable>::is_not_equal((&__first).bind(), (&a1).bind()) {
+        object!(__value, T4, |__this| ConvertibleTo::convert(
+            LvalueRef::<T3>::bind(__first.iter_deref()),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+        MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
         __first.iter_inc();
         __out.iter_inc();
     }
     __out
 }
 
-unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparableUnsafe<T2>>(
+unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>>(
     a0: T1,
     a1: T1,
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
-    while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&a1).bind())
-        && !<T3 as Cpp17EqualityComparableUnsafe<T2>>::is_equal(
-            __it.iter_deref().bind(),
-            (&a2).bind(),
-        )
+    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind())
+        && !<T3 as Cpp17EqualityComparable<T2>>::is_equal(__it.iter_deref().bind(), (&a2).bind())
     {
         __it.iter_inc();
     }
@@ -98,13 +95,13 @@ where
     }
 }
 
-unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) -> T1 {
+unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
-    if <T1 as NotEqualComparableUnsafe>::is_not_equal((&a0).bind(), (&a1).bind()) {
+    if <T1 as NotEqualComparable>::is_not_equal((&a0).bind(), (&a1).bind()) {
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
-            if <T2 as LessThanComparableUnsafe>::is_less(
+        while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
+            if <T2 as LessThanComparable>::is_less(
                 __best.iter_deref().bind(),
                 __it.iter_deref().bind(),
             ) {
@@ -116,24 +113,24 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T
     __best
 }
 
-unsafe fn f9<T1: SwappableUnsafe>(a0: *mut T1, a1: *mut T1) {
+unsafe fn f9<T1: Swappable>(a0: *mut T1, a1: *mut T1) {
     let __a: *mut _ = a0;
     let __b: *mut _ = a1;
-    SwappableUnsafe::swap(&mut *__a, __b)
+    Swappable::swap(&mut *__a, __b)
 }
 
-unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<T2> + Clone>(
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
     a0: T1,
     a1: T1,
 ) -> T1 {
-    if <T1 as Cpp17EqualityComparableUnsafe>::is_equal((&a0).bind(), (&a1).bind()) {
+    if <T1 as Cpp17EqualityComparable>::is_equal((&a0).bind(), (&a1).bind()) {
         a1
     } else {
         let mut __write = a0.clone();
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
-            if !<T2 as Cpp17EqualityComparableUnsafe>::is_equal(
+        while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
+            if !<T2 as Cpp17EqualityComparable>::is_equal(
                 __write.iter_deref().bind(),
                 __it.iter_deref().bind(),
             ) {
@@ -149,7 +146,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<
 
 unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
-    while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
+    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
         *__it.iter_deref() = Clone::clone(&a2);
         __it.iter_inc();
     }
@@ -163,7 +160,7 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while <T1 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&a1).bind()) {
+    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
         __bytes.push(*__it.iter_deref() as u8);
         __it.iter_inc();
     }
@@ -187,30 +184,30 @@ where
     })
 }
 
-unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if <T1 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+    if <T1 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
         __b
     } else {
         __a
     }
 }
 
-unsafe fn f17<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if <T1 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+    if <T1 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
         __b
     } else {
         __a
     }
 }
 
-unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: SwappableUnsafe>(a0: T1, a1: T1) {
+unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     for __i in (1..__n).rev() {
         let __j = libc::rand() as isize % (__i + 1);
-        SwappableUnsafe::swap(&mut *a0.iter_at(__i), a0.iter_at(__j));
+        Swappable::swap(&mut *a0.iter_at(__i), a0.iter_at(__j));
     }
 }

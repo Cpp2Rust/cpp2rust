@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -28,15 +28,7 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1))
 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, explicit, i32)]
@@ -64,7 +56,7 @@ pub static mut default_ctor_7: std::cell::LazyCell<Ctor> =
     std::cell::LazyCell::new(|| unsafe { <Ctor>::default() });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Ctor = ZeroInitialization::zero_init();
         Ctor::constructor_2(&raw mut __v, 7);
         __v
     }
@@ -79,22 +71,13 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     });
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Ctor = ZeroInitialization::zero_init();
         Ctor::constructor_2(&raw mut __v, 5);
         __v
     }
 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> =
@@ -107,21 +90,13 @@ static mut once_13: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { (unsafe { next_0() }) });
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: Ctor = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Ctor = ZeroInitialization::zero_init();
         Ctor::constructor_2(&raw mut __v, 3);
         __v
     }
 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Singleton {

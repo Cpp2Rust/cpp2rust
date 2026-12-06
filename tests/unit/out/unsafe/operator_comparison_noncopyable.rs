@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,9 +13,9 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct S {
@@ -26,7 +26,7 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-comparisons_unsafe!(
+comparisons!(
     S,
     is_equal = |__lhs, __rhs| {
         (unsafe {
@@ -48,9 +48,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, S::constructor_1(1));
-    object_unsafe!(b, S::constructor_1(2));
-    object_unsafe!(c, S::constructor_1(1));
+    object!(a, S::constructor_1(1));
+    object!(b, S::constructor_1(2));
+    object!(c, S::constructor_1(1));
     assert!(
         (unsafe {
             let _x: *const S = &a;

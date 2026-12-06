@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
                     .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
                     as usize;
                 UnsafeRandomAccessIterator::Vec(
-                    v.insert_mut(pos, move_constructed_unsafe(&mut *&mut __tmp_1)),
+                    v.insert_mut(pos, move_constructed(&mut *&mut __tmp_1)),
                 )
             }
         };

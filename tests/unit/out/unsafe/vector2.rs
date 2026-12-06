@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -34,7 +34,7 @@ pub unsafe fn fn_0(v: *mut Vec<i32>, mut v3: Vec<i32>) {
         (v)
     }))[(0_usize)] = 7;
     {
-        CopyAssignableUnsafe::copy_assign(&raw mut v2, (v).bind());
+        CopyAssignable::copy_assign(&raw mut v2, (v).bind());
     };
     (&mut (*v4))[(1_usize)] = 13;
     assert!(((x) == (6)));
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_9: i32 = 9;
         v2.push_moved(&mut __tmp_9)
     };
-    (unsafe { fn_0(&mut v, copy_constructed_unsafe(&mut v2)) });
+    (unsafe { fn_0(&mut v, copy_constructed(&mut v2)) });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

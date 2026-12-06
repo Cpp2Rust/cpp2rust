@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
                 .to_vec()
             }
     );
-    let mut copy: Vec<Vec<Vec<Vec<libc::c_char>>>> = copy_constructed_unsafe(&mut v);
+    let mut copy: Vec<Vec<Vec<Vec<libc::c_char>>>> = copy_constructed(&mut v);
     match (
         (&mut copy[(0_usize)][0][(0_usize)] as *mut Vec<libc::c_char>),
         (&mut std::slice::from_raw_parts(

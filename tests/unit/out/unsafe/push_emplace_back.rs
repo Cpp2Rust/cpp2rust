@@ -1,55 +1,28 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Chunk {
     pub data: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
     pub chunk: Chunk,
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct JPEGData {
@@ -88,12 +61,11 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         let mut __tmp_2 = { head.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = head.as_mut_ptr();
-        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_2).bind())
-        {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_2).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -121,12 +93,11 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
         let mut __tmp_3 = { head.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = head.as_mut_ptr();
-        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_3).bind())
-        {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -140,15 +111,7 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
     (*comps).push_copied(&raw mut (&mut (*comps))[0]);
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
@@ -183,19 +146,19 @@ impl Default for Pair {
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     (*pairs).push_mut(<Pair>::default());
     (*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_2(&raw mut __v, 3);
         __v
     });
     (*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_3(&raw mut __v, 4, 5);
         __v
     });
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     (*queue).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_3(&raw mut __v, 6, 7);
         __v
     });
@@ -207,13 +170,13 @@ pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
 }
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut Vec<Pair>) {
     let p: *mut Pair = (*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_3(&raw mut __v, 1, 2);
         __v
     });
     (*p).second = 3;
     (*(*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_2(&raw mut __v, 4);
         __v
     }))
@@ -226,7 +189,7 @@ pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut V
     (*values).push_mut((((*(values).cast_const()).len()) as i64));
     (*pairs).push_mut((&mut (*pairs))[(0_usize)]);
     (*pairs).push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_3(
             &raw mut __v,
             (*{
@@ -243,18 +206,9 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     return (*values).push_mut((&mut (*values))[0]);
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Bytes {
@@ -282,12 +236,11 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
         let mut __tmp_4 = { p.offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = p;
-        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4).bind())
-        {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -295,16 +248,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     });
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Plain {
     pub a: i32,
@@ -320,16 +264,7 @@ pub unsafe fn emplace_plain_15(mut v: *mut Vec<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, explicit, i32)]
 pub struct Counted {
@@ -345,7 +280,7 @@ impl Counted {
 impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut Vec<Counted>) {
     (*v).push_mut({
-        let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Counted = ZeroInitialization::zero_init();
         Counted::constructor_1(&raw mut __v, 1);
         __v
     });
@@ -357,12 +292,11 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
         let mut __tmp_5 = { p.offset((3) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = p;
-        while <*mut u8 as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_5).bind())
-        {
-            __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::construct(
+        while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_5).bind()) {
+            __v.push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -458,7 +392,7 @@ unsafe fn main_0() -> i32 {
     let mut self_values: Vec<i64> = Vec::from([7_i64]);
     let mut self_pairs: Vec<Pair> = Vec::new();
     self_pairs.push_mut({
-        let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
+        let mut __v: Pair = ZeroInitialization::zero_init();
         Pair::constructor_3(&raw mut __v, 1, 2);
         __v
     });

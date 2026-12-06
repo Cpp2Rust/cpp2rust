@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct S {
     pub v: i32,
@@ -41,7 +32,7 @@ impl S {
         return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     S,
     i32,
     is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), (*__rhs),) }) },
@@ -52,7 +43,7 @@ comparisons_unsafe!(
     is_less_equal =
         |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) },
 );
-comparisons_unsafe!(
+comparisons!(
     i32,
     S,
     is_equal = |__lhs, __rhs| {
@@ -86,7 +77,7 @@ comparisons_unsafe!(
         })
     },
 );
-comparisons_unsafe!(
+comparisons!(
     S,
     f64,
     is_equal =
@@ -99,7 +90,7 @@ comparisons_unsafe!(
     is_less_equal =
         |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) },
 );
-comparisons_unsafe!(
+comparisons!(
     f64,
     S,
     is_equal = |__lhs, __rhs| {
@@ -133,7 +124,7 @@ comparisons_unsafe!(
         })
     },
 );
-comparisons_unsafe!(
+comparisons!(
     S,
     i64,
     is_equal =
@@ -146,7 +137,7 @@ comparisons_unsafe!(
         |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) }) },
     is_less_equal = |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), (*__rhs),) }) },
 );
-comparisons_unsafe!(
+comparisons!(
     i64,
     S,
     is_equal = |__lhs, __rhs| {
@@ -180,13 +171,13 @@ comparisons_unsafe!(
         })
     },
 );
-comparisons_unsafe!(
+comparisons!(
     S,
     *const libc::c_char,
     is_greater_equal =
         |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), (*__rhs),) }) },
 );
-comparisons_unsafe!(
+comparisons!(
     *const libc::c_char,
     S,
     is_greater_equal = |__lhs, __rhs| {

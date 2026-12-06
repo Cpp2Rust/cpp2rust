@@ -1,9 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
-fn t1<T1: DefaultConstructibleUnsafe, const T2: usize>() -> [T1; T2] {
+fn t1<T1: DefaultConstructible, const T2: usize>() -> [T1; T2] {
     std::array::from_fn::<_, T2, _>(|_| <T1>::default_constructed())
 }
 
@@ -39,30 +39,30 @@ fn f3<T1, const T2: usize>(a0: &mut [T1; T2]) -> *mut T1 {
     a0.as_mut_ptr()
 }
 
-unsafe fn f4<T1: MoveConstructibleUnsafe, const T2: usize>(a0: &mut [T1; T2]) -> [T1; T2] {
-    std::array::from_fn(|__i| move_constructed_unsafe(&raw mut a0[__i]))
+unsafe fn f4<T1: MoveConstructible, const T2: usize>(a0: &mut [T1; T2]) -> [T1; T2] {
+    std::array::from_fn(|__i| move_constructed(&raw mut a0[__i]))
 }
 
-unsafe fn f5<'a, T1: MoveAssignableUnsafe, const T2: usize>(
+unsafe fn f5<'a, T1: MoveAssignable, const T2: usize>(
     a0: &'a mut [T1; T2],
     a1: &mut [T1; T2],
 ) -> &'a mut [T1; T2] {
     for __i in 0..T2 {
-        assign_unsafe!(a0[__i] = RvalueRefUnsafe(a1[__i]));
+        assign!(a0[__i] = RvalueRef(a1[__i]));
     }
     a0
 }
 
-unsafe fn f6<T1: CopyConstructibleUnsafe, const T2: usize>(a0: *const [T1; T2]) -> [T1; T2] {
-    copy_constructed_unsafe(a0)
+unsafe fn f6<T1: CopyConstructible, const T2: usize>(a0: *const [T1; T2]) -> [T1; T2] {
+    copy_constructed(a0)
 }
 
-unsafe fn f7<'a, T1: CopyAssignableUnsafe, const T2: usize>(
+unsafe fn f7<'a, T1: CopyAssignable, const T2: usize>(
     a0: &'a mut [T1; T2],
     a1: &[T1; T2],
 ) -> &'a mut [T1; T2] {
     for __i in 0..T2 {
-        assign_unsafe!(a0[__i] = a1[__i]);
+        assign!(a0[__i] = a1[__i]);
     }
     a0
 }

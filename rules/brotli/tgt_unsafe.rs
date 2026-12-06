@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 
 fn t1() -> BrotliDecoderResult {
     BROTLI_DECODER_RESULT_ERROR
@@ -43,7 +43,7 @@ unsafe fn f2(
     a5: *mut usize,
     a6: *mut u8,
 ) -> libc::c_int {
-    BrotliEncoderCompress_unsafe(a0, a1, a2, a3, a4, a5, a6)
+    BrotliEncoderCompress(a0, a1, a2, a3, a4, a5, a6)
 }
 fn f3() -> BrotliEncoderMode {
     BROTLI_MODE_TEXT
@@ -52,15 +52,15 @@ fn f4() -> BrotliDecoderResult {
     BROTLI_DECODER_RESULT_SUCCESS
 }
 unsafe fn f5(a0: usize, a1: *mut u8, a2: *mut usize, a3: *mut u8) -> BrotliDecoderResult {
-    BrotliDecoderDecompress_unsafe(a0, a1, a2, a3)
+    BrotliDecoderDecompress(a0, a1, a2, a3)
 }
 
 fn f6() -> *mut BrotliDecoderState {
-    BrotliDecoderCreateInstance_unsafe()
+    BrotliDecoderCreateInstance()
 }
 
 unsafe fn f7(a0: *mut BrotliDecoderState) {
-    BrotliDecoderDestroyInstance_unsafe(a0)
+    BrotliDecoderDestroyInstance(a0)
 }
 
 unsafe fn f8(
@@ -71,11 +71,11 @@ unsafe fn f8(
     a4: *mut *mut u8,
     a5: *mut usize,
 ) -> BrotliDecoderResult {
-    BrotliDecoderDecompressStream_unsafe(a0, a1, a2, a3, a4, a5)
+    BrotliDecoderDecompressStream(a0, a1, a2, a3, a4, a5)
 }
 
 unsafe fn f9(a0: *mut BrotliDecoderState, a1: *mut usize) -> *const u8 {
-    BrotliDecoderTakeOutput_unsafe(a0, a1)
+    BrotliDecoderTakeOutput(a0, a1)
 }
 
 fn f10() -> BrotliDecoderResult {
@@ -159,7 +159,7 @@ fn f34() -> BrotliDecoderErrorCode {
 }
 
 unsafe fn f35(a0: *const BrotliDecoderState) -> BrotliDecoderErrorCode {
-    BrotliDecoderGetErrorCode_unsafe(a0)
+    BrotliDecoderGetErrorCode(a0)
 }
 
 fn f36() -> u32 {

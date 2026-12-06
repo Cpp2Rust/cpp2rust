@@ -29,12 +29,6 @@ public:
 
   bool VisitReferenceType(clang::ReferenceType *type) override;
 
-  const char *GetReferenceMarker(bool is_rvalue) const override;
-
-  const char *GetParameterObjectMarker() const override;
-
-  const char *GetPointerMarker() const override;
-
   std::string CollapseReference(std::string_view result,
                                 clang::QualType referred,
                                 bool is_place) override;
@@ -76,13 +70,7 @@ public:
 
   const char *GetConstructorSelf() const override;
 
-  const char *GetObjectMacro() const override;
-
-  const char *GetComparisonsMacro() const override;
-
   std::string GetStorageReceiver(std::string_view name) const override;
-
-  const char *GetAssignMacro() const override;
 
   std::string ConvertObjectOperand(clang::Expr *expr, bool is_arrow) override;
 
@@ -119,8 +107,6 @@ public:
   const char *TakePlacementValue() const override;
 
   std::string GetReturnSlotReceiver(std::string_view slot) const override;
-
-  const char *GetConversionsTrait() const override;
 
   std::string GetParamTypeAsString(const clang::ParmVarDecl *param) override;
 
@@ -171,8 +157,6 @@ public:
   bool VisitLambdaExpr(clang::LambdaExpr *expr) override;
 
   void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) override;
-
-  const char *LambdaMacro() const override { return "lambda!"; }
 
   void ConvertLambdaCapture(const clang::FieldDecl *field,
                             clang::Expr *init) override;

@@ -1,21 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
@@ -36,15 +28,7 @@ impl Default for A {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct B {
@@ -61,16 +45,7 @@ impl Default for B {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct NoDefault {
@@ -94,16 +69,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 pub struct S_NoDefault_ {
@@ -128,7 +94,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             used_0({
-                let mut __v: A = ZeroInitializationUnsafe::zero_init();
+                let mut __v: A = ZeroInitialization::zero_init();
                 A::constructor_2(&raw mut __v, 5);
                 __v
             })
@@ -139,7 +105,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             scaled_2(
                 {
-                    let mut __v: A = ZeroInitializationUnsafe::zero_init();
+                    let mut __v: A = ZeroInitialization::zero_init();
                     A::constructor_2(&raw mut __v, 3);
                     __v
                 },
@@ -151,7 +117,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             scaled_2(
                 {
-                    let mut __v: A = ZeroInitializationUnsafe::zero_init();
+                    let mut __v: A = ZeroInitialization::zero_init();
                     A::constructor_2(&raw mut __v, 3);
                     __v
                 },
@@ -162,17 +128,17 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             always_given_3({
-                let mut __v: NoDefault = ZeroInitializationUnsafe::zero_init();
+                let mut __v: NoDefault = ZeroInitialization::zero_init();
                 NoDefault::constructor_1(&raw mut __v, 3);
                 __v
             })
         }) == (3))
     );
-    object_unsafe!(s, S_NoDefault_::constructor_1(1));
+    object!(s, S_NoDefault_::constructor_1(1));
     assert!(
         ((unsafe {
             S_NoDefault_::get(&raw const s, {
-                let mut __v: NoDefault = ZeroInitializationUnsafe::zero_init();
+                let mut __v: NoDefault = ZeroInitialization::zero_init();
                 NoDefault::constructor_1(&raw mut __v, 4);
                 __v
             })

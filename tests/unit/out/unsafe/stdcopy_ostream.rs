@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -37,12 +37,10 @@ unsafe fn main_0() -> i32 {
             let mut __it = (__tmp_0).clone();
             let __out = &mut ofs;
             let mut __bytes: Vec<u8> = Vec::new();
-            while
-                <UnsafeRandomAccessIterator<libc::c_char> as NotEqualComparableUnsafe>::is_not_equal(
-                    (&__it).bind(),
-                    (&__tmp_1).bind(),
-                )
-            {
+            while <UnsafeRandomAccessIterator<libc::c_char> as NotEqualComparable>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_1).bind(),
+            ) {
                 __bytes.push(*__it.iter_deref() as u8);
                 __it.iter_inc();
             }

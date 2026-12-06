@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -10,11 +10,11 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
+#[derive(CppRecord, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Tracked >>)]
-#[constructor(constructor_3, RvalueRefUnsafe<Tracked >)]
+#[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
+#[constructor(constructor_3, RvalueRef<Tracked >)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
@@ -26,13 +26,13 @@ impl Tracked {
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((((*o).copies) + (1)));
         (&raw mut (*this).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Tracked>) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
@@ -69,36 +69,36 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, Tracked::constructor_1(3));
+    object!(a, Tracked::constructor_1(3));
     assert!(
         (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((a.v) == (3)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = ZeroInitializationUnsafe::zero_init();
+            let mut _x: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_1(&raw mut _x, 4);
             forward_by_decltype_3(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    object_unsafe!(b, Tracked::constructor_1(5));
+    object!(b, Tracked::constructor_1(5));
     assert!(
         (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((b.v) == (5)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = ZeroInitializationUnsafe::zero_init();
+            let mut _x: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_1(&raw mut _x, 6);
             forward_abbreviated_5(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    object_unsafe!(c, Tracked::constructor_1(7));
+    object!(c, Tracked::constructor_1(7));
     assert!(
         ((unsafe {
-            let mut _args_1: Tracked = ZeroInitializationUnsafe::zero_init();
+            let mut _args_1: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_1(&raw mut _args_1, 8);
             forward_abbreviated_pack_6(&mut c, &mut _args_1)
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))

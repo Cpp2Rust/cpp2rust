@@ -452,6 +452,12 @@ impl<K, T> Default for UnsafeMap<K, T> {
     }
 }
 
+impl<K, T> crate::ZeroInitializationUnsafe for UnsafeMap<K, T> {
+    unsafe fn zero_init() -> Self {
+        Self::default()
+    }
+}
+
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     UnsafeMap<K, (K, V)>
 {

@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -13,7 +13,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut twice: FnPtr<Generic> = lambda_unsafe!(
+    let mut twice: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32| -> i32 {
@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { twice.spec::<fn(i32) -> i32>(0).call(4,) }) == (8)));
     assert!(((unsafe { twice.spec::<fn(f64) -> f64>(1).call(1.5_f64,) }) == (3_f64)));
     let mut base: i32 = 10;
-    let mut add_base: FnPtr<Generic> = lambda_unsafe!(
+    let mut add_base: FnPtr<Generic> = lambda!(
         Generic,
         {
             let base: i32 = base;
@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { add_base.spec::<fn(i32) -> i32>(0).call(5,) }) == (15)));
     assert!(((unsafe { add_base.spec::<fn(f64) -> f64>(1).call(2.5_f64,) }) == (12.5_f64)));
     let mut total: i32 = 0;
-    let mut accumulate: FnPtr<Generic> = lambda_unsafe!(
+    let mut accumulate: FnPtr<Generic> = lambda!(
         Generic,
         {
             let total: *mut i32 = &mut total;
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { accumulate.spec::<fn(i32, i32)>(0).call(2, 3) });
     (unsafe { accumulate.spec::<fn(u32, u32)>(1).call(4_u32, 5_u32) });
     assert!(((total) == (26)));
-    let mut sub: FnPtr<Generic> = lambda_unsafe!(
+    let mut sub: FnPtr<Generic> = lambda!(
         Generic,
         {},
         |mut x: i32, mut y: i32| -> i32 {
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((unsafe { sub.spec::<fn(i32, i32) -> i32>(0).call(9, 4,) }) == (5)));
     assert!(((unsafe { sub.spec::<fn(f64, f64) -> f64>(1).call(2.5_f64, 1_f64,) }) == (1.5_f64)));
-    let mut mixed: FnPtr<Generic> = lambda_unsafe!(
+    let mut mixed: FnPtr<Generic> = lambda!(
         Generic,
         {
             let base: i32 = base;
@@ -82,13 +82,13 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((unsafe { mixed.spec::<fn(i32, i32) -> i32>(0).call(2, 3,) }) == (16)));
     assert!(((unsafe { mixed.spec::<fn(i32, f64) -> f64>(1).call(2, 0.5_f64,) }) == (11_f64)));
-    let mut unused: FnPtr<Generic> = lambda_unsafe!(Generic, {});
-    let mut outer: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
+    let mut unused: FnPtr<Generic> = lambda!(Generic, {});
+    let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let base: i32 = base;
         },
         |mut y: i32| -> i32 {
-            let mut inner: FnPtr<Generic> = lambda_unsafe!(Generic, {}, |mut z: i32| -> i32 {
+            let mut inner: FnPtr<Generic> = lambda!(Generic, {}, |mut z: i32| -> i32 {
                 return ((z) + (1));
             });
             return ((unsafe { inner.spec::<fn(i32) -> i32>(0).call(y) }) + (base));

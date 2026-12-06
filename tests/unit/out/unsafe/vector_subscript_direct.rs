@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Point {
     pub x: i32,
@@ -28,18 +19,9 @@ impl Point {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
@@ -139,10 +121,10 @@ unsafe fn main_0() -> i32 {
     q.x = 0;
     assert!(((h.points[(0_usize)].x) == (7)));
     let mut grid: Vec<Vec<i32>> = Vec::new();
-    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0)) as *mut Vec<i32>),) {
+    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) as *mut Vec<i32>),) {
         (__tmp_2,) => grid.push_moved(__tmp_2),
     };
-    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0)) as *mut Vec<i32>),) {
+    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) as *mut Vec<i32>),) {
         (__tmp_3,) => grid.push_moved(__tmp_3),
     };
     grid[(1_usize)][(2_usize)] = 8;

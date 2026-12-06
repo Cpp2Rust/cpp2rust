@@ -1,24 +1,15 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Inner {
@@ -35,18 +26,9 @@ impl Default for Inner {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
@@ -98,7 +80,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut member: i32 = {
-        let mut __tmp_0: Outer = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_0: Outer = ZeroInitialization::zero_init();
         (unsafe {
             sum_1(
                 &(*{
@@ -110,7 +92,7 @@ unsafe fn main_0() -> i32 {
         })
     };
     let mut nested: i32 = {
-        let mut __tmp_1: Outer = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_1: Outer = ZeroInitialization::zero_init();
         (unsafe {
             sum_1(
                 &(*{
@@ -123,7 +105,7 @@ unsafe fn main_0() -> i32 {
         })
     };
     let mut element: i32 = {
-        let mut __tmp_2: Outer = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_2: Outer = ZeroInitialization::zero_init();
         (*{
             (unsafe { make_0(&raw mut __tmp_2, &mut calls) });
             &mut __tmp_2
@@ -131,7 +113,7 @@ unsafe fn main_0() -> i32 {
         .values[(((calls) - (2)) as usize)]
     };
     let mut length: usize = {
-        let mut __tmp_3: Outer = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_3: Outer = ZeroInitialization::zero_init();
         libc::strlen(
             ((*{
                 (unsafe { make_0(&raw mut __tmp_3, &mut calls) });

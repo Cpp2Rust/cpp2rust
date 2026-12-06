@@ -1,22 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_defaulted_three_way_Version {
     pub major: i32,
@@ -52,7 +43,7 @@ impl p1_defaulted_three_way_Version {
         return (((*this).major) == ((*_a0).major)) && (((*this).minor) == ((*_a0).minor));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_defaulted_three_way_Version,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs) })
@@ -129,16 +120,7 @@ pub unsafe fn test_0() {
 pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_user_written_three_way_Money {
     pub cents: i32,
@@ -161,7 +143,7 @@ impl p1_user_written_three_way_Money {
         ));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_user_written_three_way_Money,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs) })
@@ -225,16 +207,7 @@ pub unsafe fn test_2() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)) == (5)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_weaker_category_Temperature {
     pub degrees: f64,
@@ -256,7 +229,7 @@ impl p1_weaker_category_Temperature {
         ));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_weaker_category_Temperature,
     is_equal = |__lhs, __rhs| {
         (unsafe { p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs) })
@@ -309,16 +282,7 @@ pub unsafe fn test_3() {
     ));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p1_three_way_without_equality_Rank {
     pub value: i32,
@@ -334,7 +298,7 @@ impl p1_three_way_without_equality_Rank {
         ));
     }
 }
-comparisons_unsafe!(
+comparisons!(
     p1_three_way_without_equality_Rank,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(

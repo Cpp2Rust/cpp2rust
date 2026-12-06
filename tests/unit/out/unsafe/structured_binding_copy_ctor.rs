@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -9,19 +9,13 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Counted >>)]
+#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
     pub x: i32,
     pub y: i32,
@@ -31,7 +25,7 @@ impl Counted {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRefUnsafe<Const<Counted>>) {
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Counted>>) {
         let other = (other.as_ptr() as *const Counted);
         (&raw mut (*this).x).write((((*other).x) * (2)));
         (&raw mut (*this).y).write((((*other).y) * (2)));
@@ -49,11 +43,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, Counted::constructor_1(1, 2));
-    object_unsafe!(
-        __decomp_2,
-        Counted::constructor_2(LvalueRefUnsafe::bind(&s))
-    );
+    object!(s, Counted::constructor_1(1, 2));
+    object!(__decomp_2, Counted::constructor_2(LvalueRef::bind(&s)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_2.x) == (2)));
     assert!(((__decomp_2.y) == (4)));
@@ -64,7 +55,7 @@ unsafe fn main_0() -> i32 {
     let __decomp_4: *const Counted = &s;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!((((*__decomp_4).x) == (1)));
-    object_unsafe!(__decomp_5, Counted, |__decomp_5| (unsafe {
+    object!(__decomp_5, Counted, |__decomp_5| (unsafe {
         make_counted_1(__decomp_5)
     }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));

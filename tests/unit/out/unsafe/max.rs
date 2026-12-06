@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -18,19 +18,13 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<Bag >>)]
+#[constructor(constructor_2, LvalueRef<Const<Bag >>)]
 pub struct Bag {
     pub n: i32,
 }
@@ -38,13 +32,13 @@ impl Bag {
     pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
         (&raw mut (*this).n).write(n);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Bag>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-comparisons_unsafe!(
+comparisons!(
     Bag,
     is_less = |__lhs, __rhs| {
         (unsafe {
@@ -76,7 +70,7 @@ unsafe fn main_0() -> i32 {
     let mut r1: i32 = (*{
         let __a: *const _ = &mut x1;
         let __b: *const _ = &mut x2;
-        if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+        if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
             __b
         } else {
             __a
@@ -85,7 +79,7 @@ unsafe fn main_0() -> i32 {
     let mut r2: i32 = (*{
         let __a: *const _ = &mut x3;
         let __b: *const _ = &mut x4;
-        if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+        if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
             __b
         } else {
             __a
@@ -94,7 +88,7 @@ unsafe fn main_0() -> i32 {
     let mut r3: i32 = (*{
         let __a: *const _ = p1;
         let __b: *const _ = &mut x2;
-        if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+        if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
             __b
         } else {
             __a
@@ -103,7 +97,7 @@ unsafe fn main_0() -> i32 {
     let mut r4: i32 = (*{
         let __a: *const _ = p2;
         let __b: *const _ = &mut x3;
-        if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+        if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
             __b
         } else {
             __a
@@ -115,7 +109,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_0;
             let __b: *const _ = &mut __tmp_1;
-            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -128,17 +122,12 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-            (&__tmp_2).bind(),
-            (&__tmp_3).bind(),
-        ) {
+        if <*mut i32 as NotEqualComparable>::is_not_equal((&__tmp_2).bind(), (&__tmp_3).bind()) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_3).bind(),
-            ) {
-                if <i32 as LessThanComparableUnsafe>::is_less(
+            while <*mut i32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3).bind())
+            {
+                if <i32 as LessThanComparable>::is_less(
                     __best.iter_deref().bind(),
                     __it.iter_deref().bind(),
                 ) {
@@ -154,7 +143,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = (unsafe { pick_3(0) });
             let __b: *const _ = (unsafe { pick_3(1) });
-            if <i32 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
                 __a
@@ -166,7 +155,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = (unsafe { pick_3(1) });
             let __b: *const _ = (unsafe { pick_3(0) });
-            if <i32 as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+            if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
                 __a
@@ -177,8 +166,8 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     assert!(
         ({
-            let mut __tmp_5: Bag = ZeroInitializationUnsafe::zero_init();
-            let mut __tmp_7: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_5: Bag = ZeroInitialization::zero_init();
+            let mut __tmp_7: Bag = ZeroInitialization::zero_init();
             (((*match (
                 ({
                     (unsafe { make_5(&raw mut __tmp_5, 1) });
@@ -192,7 +181,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_4, __tmp_6) => {
                     let __a: *const _ = __tmp_4;
                     let __b: *const _ = __tmp_6;
-                    if <Bag as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+                    if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                         __b
                     } else {
                         __a
@@ -201,8 +190,8 @@ unsafe fn main_0() -> i32 {
             })
             .n) == (2))
         }) && ({
-            let mut __tmp_9: Bag = ZeroInitializationUnsafe::zero_init();
-            let mut __tmp_11: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_9: Bag = ZeroInitialization::zero_init();
+            let mut __tmp_11: Bag = ZeroInitialization::zero_init();
             (((*match (
                 ({
                     (unsafe { make_5(&raw mut __tmp_9, 1) });
@@ -216,7 +205,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_8, __tmp_10) => {
                     let __a: *const _ = __tmp_8;
                     let __b: *const _ = __tmp_10;
-                    if <Bag as LessThanComparableUnsafe>::is_less(__b.bind(), __a.bind()) {
+                    if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                         __b
                     } else {
                         __a
@@ -238,7 +227,7 @@ unsafe fn main_0() -> i32 {
                         (__tmp_12,) => {
                             let __a: *const _ = &mut __tmp_13;
                             let __b: *const _ = __tmp_12;
-                            if <u64 as LessThanComparableUnsafe>::is_less(__a.bind(), __b.bind()) {
+                            if <u64 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                                 __b
                             } else {
                                 __a

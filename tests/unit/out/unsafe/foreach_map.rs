@@ -1,7 +1,7 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -35,8 +35,8 @@ unsafe fn main_0() -> i32 {
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
         let mut i: (i32, f64) = match ((i.iter_deref() as *const (i32, f64)),) {
             (__tmp_0,) => (
-                copy_constructed_unsafe(&raw const (*__tmp_0).0),
-                copy_constructed_unsafe(&raw const (*__tmp_0).1),
+                copy_constructed(&raw const (*__tmp_0).0),
+                copy_constructed(&raw const (*__tmp_0).1),
             ),
         };
         sum += ((i.0) as f64);
@@ -45,8 +45,8 @@ unsafe fn main_0() -> i32 {
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
         let mut i: (i32, f64) = match ((i.iter_deref() as *const (i32, f64)),) {
             (__tmp_1,) => (
-                copy_constructed_unsafe(&raw const (*__tmp_1).0),
-                copy_constructed_unsafe(&raw const (*__tmp_1).1),
+                copy_constructed(&raw const (*__tmp_1).0),
+                copy_constructed(&raw const (*__tmp_1).1),
             ),
         };
         i.1 = (-1_i32 as f64);

@@ -1,30 +1,23 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
+    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 pub struct Element {
     pub id: i64,
     pub value: i64,
 }
-impl DestructibleUnsafe for Element {
+impl Destructible for Element {
     unsafe fn destroy(this: *mut Self) {
         (unsafe {
             libc::printf(
@@ -64,7 +57,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Element>())
                 .rev()
             {
-                DestructibleUnsafe::destroy(__p.add(__i));
+                Destructible::destroy(__p.add(__i));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

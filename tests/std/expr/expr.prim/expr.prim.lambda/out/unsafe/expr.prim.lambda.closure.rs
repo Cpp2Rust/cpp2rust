@@ -1,13 +1,13 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let mut twice: FnPtr<Generic> = lambda_unsafe!(Generic, {}, |mut x: i32| -> i32 {
+    let mut twice: FnPtr<Generic> = lambda!(Generic, {}, |mut x: i32| -> i32 {
         return ((x) * (2));
     });
     let mut n: i32 = 4;

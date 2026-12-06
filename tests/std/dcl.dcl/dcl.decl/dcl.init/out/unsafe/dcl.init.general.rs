@@ -1,38 +1,20 @@
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: DataMemberPointer,
@@ -128,16 +110,7 @@ pub unsafe fn test_12() {
 }
 static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_2_zero_initialized_class_Inner {
     pub number: i32,
@@ -145,16 +118,7 @@ pub struct p6_2_zero_initialized_class_Inner {
     pub pointer: *mut i32,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_2_zero_initialized_class_Outer {
     pub letter: libc::c_char,
@@ -207,15 +171,7 @@ pub unsafe fn test_15() {
     };
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    FnPtrArg,
-    VaArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union p6_3_zero_initialized_union_Number {
     pub integer: i32,
     pub bytes: [libc::c_char; 8],
@@ -229,16 +185,7 @@ pub unsafe fn test_17() {
     assert!(((value_number.integer) == (0)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
@@ -330,20 +277,12 @@ pub unsafe fn test_21() {
 }
 pub static mut constructed_22: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRefUnsafe<Const<p7_2_default_initialized_array_S >>)]
+#[constructor(constructor_2, LvalueRef<Const<p7_2_default_initialized_array_S >>)]
 pub struct p7_2_default_initialized_array_S {
     pub value: i32,
 }
@@ -354,7 +293,7 @@ impl p7_2_default_initialized_array_S {
     }
     pub unsafe fn constructor_2(
         this: *mut Self,
-        other: LvalueRefUnsafe<Const<p7_2_default_initialized_array_S>>,
+        other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
     ) {
         let other = (other.as_ptr() as *const p7_2_default_initialized_array_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
@@ -362,11 +301,9 @@ impl p7_2_default_initialized_array_S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
-)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(ConversionsUnsafe)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p7_2_default_initialized_array_WithArray {
@@ -382,14 +319,13 @@ impl p7_2_default_initialized_array_WithArray {
     }
 }
 pub unsafe fn test_23() {
-    let mut items: [p7_2_default_initialized_array_S; 3] = ZeroInitializationUnsafe::zero_init();
+    let mut items: [p7_2_default_initialized_array_S; 3] = ZeroInitialization::zero_init();
     for __tmp_1 in 0..3 {
         p7_2_default_initialized_array_S::constructor_1(&raw mut (*&raw mut items)[__tmp_1]);
     }
     assert!(((items[(0) as usize].value) == (7)));
     assert!(((items[(2) as usize].value) == (7)));
-    let mut grid: [[p7_2_default_initialized_array_S; 3]; 2] =
-        ZeroInitializationUnsafe::zero_init();
+    let mut grid: [[p7_2_default_initialized_array_S; 3]; 2] = ZeroInitialization::zero_init();
     for __tmp_2 in 0..2 {
         for __tmp_3 in 0..3 {
             p7_2_default_initialized_array_S::constructor_1(
@@ -399,7 +335,7 @@ pub unsafe fn test_23() {
     }
     assert!(((grid[(0) as usize][(0) as usize].value) == (7)));
     assert!(((grid[(1) as usize][(2) as usize].value) == (7)));
-    object_unsafe!(
+    object!(
         holder,
         p7_2_default_initialized_array_WithArray::constructor_1()
     );
@@ -431,15 +367,7 @@ pub unsafe fn test_23() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)) == (13)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
@@ -462,15 +390,7 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
@@ -487,15 +407,7 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyCopyableUnsafe,
-    ConversionsUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
