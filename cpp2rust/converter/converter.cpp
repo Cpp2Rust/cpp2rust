@@ -5078,7 +5078,7 @@ void Converter::ConvertInitListIntoStorage(const clang::InitListExpr *list,
   }
   auto *record = list->getType()->getAsRecordDecl();
   if (auto *cxx_record = clang::dyn_cast<clang::CXXRecordDecl>(record)) {
-    assert(cxx_record->getNumBases() == 0);
+    ENSURE(cxx_record->getNumBases() == 0);
   }
   unsigned index = 0;
   for (const auto *field : record->fields()) {
