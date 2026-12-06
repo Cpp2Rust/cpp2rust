@@ -54,7 +54,6 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -98,7 +97,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -141,13 +139,6 @@ impl anon_8 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_8 {
-    fn default() -> Self {
-        anon_8 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 thread_local!(
     pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
@@ -175,13 +166,6 @@ impl anon_9 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_9 {
-    fn default() -> Self {
-        anon_9 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -191,7 +175,6 @@ impl Default for anon_9 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -259,13 +242,6 @@ impl anon_11 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_11 {
-    fn default() -> Self {
-        anon_11 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -300,8 +276,7 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, plain_calls).write(0);
-        field!(this, const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -315,9 +290,8 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 pub fn test_12() {
-    object!(
-        object,
-        p3_2_const_qualified_member_is_distinct_HasConstOverload::constructor_1()
+    let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
+        RefCell::new(<p3_2_const_qualified_member_is_distinct_HasConstOverload>::default()),
     );
     let view: Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload> = object.as_pointer();
     assert!(
@@ -371,7 +345,7 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         return ((this.with(|__s| __s.base) + amount) + 100);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, base).write(10);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -384,7 +358,11 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
     }
 }
 pub fn test_15() {
-    object!(object, p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1());
+    let object: Value<
+        p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+    > = Rc::new(RefCell::new(
+        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default(),
+    ));
     assert!(
         (({
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
@@ -395,16 +373,11 @@ pub fn test_15() {
     );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
-    {
-        let __tmp_0: Value<
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
-        > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        assert!(
-            (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1(__tmp_0.as_pointer()) ; __tmp_0.as_pointer() } , 2 , )
-            }) == 112)
-        )
-    };
+    assert!(
+        (({
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() )).as_pointer() , 2 , )
+        }) == 112)
+    );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 1));
 }
@@ -424,7 +397,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -497,8 +469,7 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
 }
 impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, plain_calls).write(0);
-        field!(this, const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
         field!(this, plain_calls).with_mut(|__v| {
@@ -524,11 +495,11 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
     }
 }
 pub fn test_19() {
-    object!(
-        object,
-        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::constructor_1(
-        )
-    );
+    let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
+        Rc::new(RefCell::new(
+            <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default(
+            ),
+        ));
     let view: Ptr<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         object.as_pointer();
     assert!(
@@ -568,7 +539,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -621,7 +591,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -641,7 +610,6 @@ pub fn shared_friend_24() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -686,7 +654,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -717,7 +684,6 @@ pub fn test_33() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

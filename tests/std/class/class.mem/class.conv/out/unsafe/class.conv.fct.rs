@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -45,7 +44,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -109,7 +107,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -141,7 +138,6 @@ pub unsafe fn test_2() {
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -172,7 +168,6 @@ impl p2_conversion_function_to_class_Celsius {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -216,7 +211,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

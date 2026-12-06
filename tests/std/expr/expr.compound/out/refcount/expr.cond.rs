@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -27,11 +26,14 @@ pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-pub fn second_or_null_0(mut choose_second: bool) -> isize {
+pub fn second_or_null_0(mut choose_second: bool) -> DataMemberPointer {
     return if choose_second {
-        (offset_of_field!(p7_4_pointer_to_member_and_null_HasTwoInts, second) as isize)
+        DataMemberPointer::from_offset(offset_of_field!(
+            p7_4_pointer_to_member_and_null_HasTwoInts,
+            second
+        ) as isize)
     } else {
-        -1_isize
+        DataMemberPointer::null()
     };
 }
 pub fn test_1() {
@@ -40,10 +42,13 @@ pub fn test_1() {
             first: 3,
             second: 4,
         }));
-    assert!((({ second_or_null_0(false,) }) == -1_isize));
+    assert!(({ second_or_null_0(false,) }).is_null());
     assert!(
         (({ second_or_null_0(true,) })
-            == (offset_of_field!(p7_4_pointer_to_member_and_null_HasTwoInts, second) as isize))
+            == DataMemberPointer::from_offset(offset_of_field!(
+                p7_4_pointer_to_member_and_null_HasTwoInts,
+                second
+            ) as isize))
     );
     assert!(
         (((obj.as_pointer())
@@ -65,7 +70,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -104,14 +108,7 @@ pub fn read_5(s: Ptr<p7_1_class_prvalue_operands_S>) -> i32 {
     return s.with(|__s| __s.value);
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]

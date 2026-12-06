@@ -50,7 +50,6 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -89,7 +88,6 @@ pub static mut count_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -121,11 +119,6 @@ pub union anon_8 {
     pub namespace_count: i32,
     pub namespace_ratio: f64,
 }
-impl Default for anon_8 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub static mut anon_8: std::cell::LazyCell<anon_8> =
     std::cell::LazyCell::new(|| unsafe { <anon_8>::default() });
 #[repr(C)]
@@ -142,11 +135,6 @@ pub union anon_9 {
     pub member_count: i32,
     pub member_ratio: f64,
 }
-impl Default for anon_9 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -156,7 +144,6 @@ impl Default for anon_9 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -211,11 +198,6 @@ pub union anon_11 {
     pub block_count: i32,
     pub block_ratio: f64,
 }
-impl Default for anon_11 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -242,8 +224,7 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
         return 2;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).plain_calls).write(0);
-        (&raw mut (*this).const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -257,10 +238,8 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 pub unsafe fn test_12() {
-    object_unsafe!(
-        object,
-        p3_2_const_qualified_member_is_distinct_HasConstOverload::constructor_1()
-    );
+    let mut object: p3_2_const_qualified_member_is_distinct_HasConstOverload =
+        <p3_2_const_qualified_member_is_distinct_HasConstOverload>::default();
     let view: *const p3_2_const_qualified_member_is_distinct_HasConstOverload = &object;
     assert!(
         ((unsafe {
@@ -309,7 +288,7 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         return ((((*this).base) + (amount)) + (100));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).base).write(10);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -322,7 +301,8 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
     }
 }
 pub unsafe fn test_15() {
-    object_unsafe!(object, p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1());
+    let mut object: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload =
+        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
     assert!(
         ((unsafe {
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
@@ -333,14 +313,11 @@ pub unsafe fn test_15() {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (0)));
-    {
-        let mut __tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload = ZeroInitializationUnsafe::zero_init();
-        assert!(
-            ((unsafe {
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1(&raw mut __tmp_0) ; & mut __tmp_0 } ) , 2 , )
-            }) == (112))
-        )
-    };
+    assert!(
+        ((unsafe {
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() , 2 , )
+        }) == (112))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)) == (1)));
 }
@@ -357,7 +334,6 @@ pub static mut rvalue_calls_17: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -417,8 +393,7 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
 }
 impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).plain_calls).write(0);
-        (&raw mut (*this).const_calls).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn get_1_int(this: *mut Self, mut value: i32) -> i32 {
         (*this).plain_calls.prefix_inc();
@@ -440,11 +415,8 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
     }
 }
 pub unsafe fn test_19() {
-    object_unsafe!(
-        object,
-        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload::constructor_1(
-        )
-    );
+    let mut object: p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
+        <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default();
     let view: *const p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
         &object;
     assert!(
@@ -481,7 +453,6 @@ pub static mut rvalue_calls_21: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -531,7 +502,6 @@ pub static mut friend_calls_23: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -549,7 +519,6 @@ pub unsafe fn shared_friend_24() -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -589,7 +558,6 @@ pub static mut function_calls_31: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -617,7 +585,6 @@ pub unsafe fn test_33() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

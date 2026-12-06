@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -112,9 +111,7 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     ({ quicksort_1((arr).clone(), start, (p - 1)) });
     ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -233,14 +230,21 @@ impl DisjointSet {
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, rank).write(None);
-        field!(this, parent).write(None);
-        field!(this, n).write(0_i32);
+        this.write(<Self as Default>::default());
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+impl Default for DisjointSet {
+    fn default() -> Self {
+        {
+            DisjointSet {
+                rank: None,
+                parent: None,
+                n: 0_i32,
+            }
+        }
+    }
+}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -257,9 +261,18 @@ pub struct Graph {
 }
 impl Graph {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, edges).write(None);
-        field!(this, V).write(0_i32);
-        field!(this, E).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Graph {
+    fn default() -> Self {
+        {
+            Graph {
+                edges: None,
+                V: 0_i32,
+                E: 0_i32,
+            }
+        }
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -127,7 +126,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -217,7 +215,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
@@ -342,7 +339,6 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]

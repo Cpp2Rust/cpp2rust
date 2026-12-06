@@ -68,20 +68,6 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         return (unsafe { (*this).f.call(x) });
     }
 }
-impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    fn default() -> Self {
-        unsafe {
-            Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-                f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                    unsafe {
-                        return ((x) + (1));
-                    }
-                }),
-                calls: 0_i32,
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -90,7 +76,6 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -124,11 +109,6 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         let o = (o.as_ptr() as *mut Moving__lambda_at_lambda_as_field_cpp_64_12__);
         (&raw mut (*this).f).write((*o).f.move_from());
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
-    }
-}
-impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn default() -> Self {
-        unsafe { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
 pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {

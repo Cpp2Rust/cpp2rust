@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -23,11 +22,14 @@ pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn second_or_null_0(mut choose_second: bool) -> isize {
+pub unsafe fn second_or_null_0(mut choose_second: bool) -> DataMemberPointer {
     return if choose_second {
-        (::std::mem::offset_of!(p7_4_pointer_to_member_and_null_HasTwoInts, second) as isize)
+        DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p7_4_pointer_to_member_and_null_HasTwoInts,
+            second
+        ) as isize)
     } else {
-        -1_isize
+        DataMemberPointer::null()
     };
 }
 pub unsafe fn test_1() {
@@ -36,15 +38,17 @@ pub unsafe fn test_1() {
             first: 3,
             second: 4,
         };
-    assert!(((unsafe { second_or_null_0(false,) }) == -1_isize));
+    assert!((unsafe { second_or_null_0(false,) }).is_null());
     assert!(
         ((unsafe { second_or_null_0(true,) })
-            == (::std::mem::offset_of!(p7_4_pointer_to_member_and_null_HasTwoInts, second)
-                as isize))
+            == (DataMemberPointer::from_offset(::std::mem::offset_of!(
+                p7_4_pointer_to_member_and_null_HasTwoInts,
+                second
+            ) as isize)))
     );
     assert!(
         ((*(&mut obj as *mut p7_4_pointer_to_member_and_null_HasTwoInts)
-            .wrapping_byte_offset((unsafe { second_or_null_0(true,) }))
+            .wrapping_byte_offset((unsafe { second_or_null_0(true,) }).offset())
             .cast::<i32>())
             == (4))
     );
@@ -59,7 +63,6 @@ pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -105,7 +108,6 @@ pub unsafe fn read_5(s: *const p7_1_class_prvalue_operands_S) -> i32 {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]

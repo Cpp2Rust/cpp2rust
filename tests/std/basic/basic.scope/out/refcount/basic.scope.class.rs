@@ -39,7 +39,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         return balance_0.with(|rc| *rc.borrow());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, balance).write(7);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p1_member_hides_namespace_variable_HasBalance {
@@ -48,10 +48,9 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub fn test_1() {
-    object!(
-        object,
-        p1_member_hides_namespace_variable_HasBalance::constructor_1()
-    );
+    let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
+        <p1_member_hides_namespace_variable_HasBalance>::default(),
+    ));
     assert!(
         (({ p1_member_hides_namespace_variable_HasBalance::deposit(object.as_pointer(), 3,) })
             == 10)
@@ -89,7 +88,7 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 }
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, held).write(1);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
@@ -114,9 +113,8 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 }
 pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
-    object!(
-        object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
+    let object: Value<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal> = Rc::new(
+        RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default()),
     );
     assert!(
         (({

@@ -19,7 +19,6 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct widget {
     pub id: i32,
@@ -34,7 +33,6 @@ pub struct widget {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct point_struct {
     pub x: i32,
@@ -54,11 +52,6 @@ pub union point {
     pub whole: i32,
     pub half: i16,
 }
-impl Default for point {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -73,11 +66,6 @@ pub union slot_union {
     pub i: i32,
     pub u: u32,
 }
-impl Default for slot_union {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub type slot = u32;
 pub const slot_SLOT_A: slot = 0;
 pub const slot_SLOT_B: slot = 1;
@@ -90,7 +78,6 @@ pub const slot_SLOT_B: slot = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner {
     pub tag_field: i32,
@@ -104,7 +91,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Outer {
     pub field: Inner,
@@ -118,7 +104,6 @@ pub struct Outer {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner_struct {
     pub typedef_field: i32,

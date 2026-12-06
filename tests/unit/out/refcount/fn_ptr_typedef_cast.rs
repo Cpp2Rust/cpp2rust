@@ -28,7 +28,6 @@ pub fn via_size_t_return_3(mut b: u64) -> usize {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct pair {

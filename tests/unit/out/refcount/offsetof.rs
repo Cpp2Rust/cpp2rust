@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -49,16 +48,6 @@ pub struct Frame {
     #[byte_size(64)]
     #[array_len(64)]
     pub body: Box<[i8]>,
-}
-impl Default for Frame {
-    fn default() -> Self {
-        {
-            Frame {
-                tag: 0_u16,
-                body: (0..64).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

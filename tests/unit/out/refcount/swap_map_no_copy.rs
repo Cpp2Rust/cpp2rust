@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -54,18 +54,10 @@ impl MoveAssignable for Tracked {
 }
 impl Default for Tracked {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Tracked { v: 0 } }
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -81,8 +73,17 @@ pub struct Pair {
 }
 impl Pair {
     pub fn constructor_1(this: Ptr<Self>) {
-        Tracked::constructor_1(field_ptr!(this, x));
-        Tracked::constructor_1(field_ptr!(this, y));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Pair {
+    fn default() -> Self {
+        {
+            Pair {
+                x: <Tracked>::default(),
+                y: <Tracked>::default(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
@@ -103,12 +104,7 @@ pub struct Arrays {
 }
 impl Arrays {
     pub fn constructor_1(this: Ptr<Self>) {
-        for __tmp_0 in 0..2 {
-            Tracked::constructor_1(field_ptr!(this, a).decay().offset(__tmp_0));
-        }
-        for __tmp_1 in 0..2 {
-            Tracked::constructor_1(field_ptr!(this, b).decay().offset(__tmp_1));
-        }
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Arrays {
@@ -285,9 +281,7 @@ pub fn swapped_once_6() -> bool {
     });
     return ok;
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -300,7 +294,12 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        { Owner { p: None } }
     }
 }
 pub fn main() {
@@ -319,12 +318,12 @@ fn main_0() -> i32 {
         Tracked::constructor_2(_o.as_pointer(), 10);
         assign!(
             *match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_2,) => {
+                (__tmp_0,) => {
                     ({
                         (*m1.borrow_mut()).subscript_move(
-                            __tmp_2,
+                            __tmp_0,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -336,12 +335,12 @@ fn main_0() -> i32 {
         Tracked::constructor_2(_o.as_pointer(), 20);
         assign!(
             *match (Rc::new(RefCell::new(2)).as_pointer(),) {
-                (__tmp_3,) => {
+                (__tmp_1,) => {
                     ({
                         (*m1.borrow_mut()).subscript_move(
-                            __tmp_3,
+                            __tmp_1,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -354,12 +353,12 @@ fn main_0() -> i32 {
         Tracked::constructor_2(_o.as_pointer(), 30);
         assign!(
             *match (Rc::new(RefCell::new(3)).as_pointer(),) {
-                (__tmp_4,) => {
+                (__tmp_2,) => {
                     ({
                         (*m2.borrow_mut()).subscript_move(
-                            __tmp_4,
+                            __tmp_2,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -369,23 +368,23 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     Swappable::swap(
         match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_5,) => {
+            (__tmp_3,) => {
                 ({
                     (*m1.borrow_mut()).subscript_move(
-                        __tmp_5,
+                        __tmp_3,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
         },
         match (Rc::new(RefCell::new(2)).as_pointer(),) {
-            (__tmp_6,) => {
+            (__tmp_4,) => {
                 ({
                     (*m1.borrow_mut()).subscript_move(
-                        __tmp_6,
+                        __tmp_4,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
@@ -393,12 +392,12 @@ fn main_0() -> i32 {
     );
     assert!(
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_7,) => {
+            (__tmp_5,) => {
                 ({
                     (*m1.borrow_mut()).subscript_move(
-                        __tmp_7,
+                        __tmp_5,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
@@ -406,12 +405,12 @@ fn main_0() -> i32 {
         .with(|__s| __s.v)
             == 20)
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
-                (__tmp_8,) => {
+                (__tmp_6,) => {
                     ({
                         (*m1.borrow_mut()).subscript_move(
-                            __tmp_8,
+                            __tmp_6,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -424,12 +423,12 @@ fn main_0() -> i32 {
     assert!(
         ((*m1.borrow()).len() == 1_usize)
             && (match (Rc::new(RefCell::new(3)).as_pointer(),) {
-                (__tmp_9,) => {
+                (__tmp_7,) => {
                     ({
                         (*m1.borrow_mut()).subscript_move(
-                            __tmp_9,
+                            __tmp_7,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -440,12 +439,12 @@ fn main_0() -> i32 {
     assert!(
         (((*m2.borrow()).len() == 2_usize)
             && (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_10,) => {
+                (__tmp_8,) => {
                     ({
                         (*m2.borrow_mut()).subscript_move(
-                            __tmp_10,
+                            __tmp_8,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -453,12 +452,12 @@ fn main_0() -> i32 {
             .with(|__s| __s.v)
                 == 20))
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
-                (__tmp_11,) => {
+                (__tmp_9,) => {
                     ({
                         (*m2.borrow_mut()).subscript_move(
-                            __tmp_11,
+                            __tmp_9,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -484,24 +483,24 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let vec_: Value<Vec<Tracked>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_12 = {
+        let mut __tmp_10 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*vec_.borrow_mut()).push(__tmp_12);
+        (*vec_.borrow_mut()).push(__tmp_10);
     };
     {
-        let mut __tmp_13 = {
+        let mut __tmp_11 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*vec_.borrow_mut()).push(__tmp_13);
+        (*vec_.borrow_mut()).push(__tmp_11);
     };
     Swappable::swap(vec_.decay().offset(0_usize), vec_.decay().offset(1_usize));
     assert!(({ (*vec_.borrow())[0_usize].v } == 5) && ({ (*vec_.borrow())[1_usize].v } == 4));
@@ -545,7 +544,7 @@ fn main_0() -> i32 {
             && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(arrays, Arrays::constructor_1());
+    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(
@@ -574,8 +573,8 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }) {
-        (__tmp_14, mut __tmp_15) => {
-            __tmp_14.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_15));
+        (__tmp_12, mut __tmp_13) => {
+            __tmp_12.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_13));
         }
     };
     match (grid.decay().offset(0_usize), {
@@ -585,8 +584,8 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }) {
-        (__tmp_16, mut __tmp_17) => {
-            __tmp_16.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_17));
+        (__tmp_14, mut __tmp_15) => {
+            __tmp_14.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_15));
         }
     };
     match (grid.decay().offset(1_usize), {
@@ -596,8 +595,8 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }) {
-        (__tmp_18, mut __tmp_19) => {
-            __tmp_18.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_19));
+        (__tmp_16, mut __tmp_17) => {
+            __tmp_16.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_17));
         }
     };
     Swappable::swap(
@@ -626,12 +625,12 @@ fn main_0() -> i32 {
         Tracked::constructor_2(_o.as_pointer(), 1);
         assign!(
             *match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_20,) => {
+                (__tmp_18,) => {
                     ({
                         (*maps.borrow_mut())[(0) as usize].subscript_move(
-                            __tmp_20,
+                            __tmp_18,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -643,12 +642,12 @@ fn main_0() -> i32 {
         Tracked::constructor_2(_o.as_pointer(), 2);
         assign!(
             *match (Rc::new(RefCell::new(2)).as_pointer(),) {
-                (__tmp_21,) => {
+                (__tmp_19,) => {
                     ({
                         (*maps.borrow_mut())[(1) as usize].subscript_move(
-                            __tmp_21,
+                            __tmp_19,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -659,12 +658,12 @@ fn main_0() -> i32 {
     assert!(
         ((*maps.borrow())[(0) as usize].len() == 1_usize)
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
-                (__tmp_22,) => {
+                (__tmp_20,) => {
                     ({
                         (*maps.borrow_mut())[(0) as usize].subscript_move(
-                            __tmp_22,
+                            __tmp_20,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -675,12 +674,12 @@ fn main_0() -> i32 {
     assert!(
         ((*maps.borrow())[(1) as usize].len() == 1_usize)
             && (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_23,) => {
+                (__tmp_21,) => {
                     ({
                         (*maps.borrow_mut())[(1) as usize].subscript_move(
-                            __tmp_23,
+                            __tmp_21,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }

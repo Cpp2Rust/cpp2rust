@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,7 +49,6 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -83,17 +81,6 @@ impl Ptr_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         Value_::constructor_1(&raw mut (*this).v1, 11);
         Value_::constructor_1(&raw mut (*this).v2, 22);
-    }
-}
-impl Default for Ptr_ {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Ptr_ = ZeroInitializationUnsafe::zero_init();
-                Ptr_::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 pub fn main() {

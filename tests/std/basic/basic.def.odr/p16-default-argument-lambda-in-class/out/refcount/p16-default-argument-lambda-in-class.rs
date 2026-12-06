@@ -113,7 +113,6 @@ impl Destructible for AssertsDtorCountAtExit {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

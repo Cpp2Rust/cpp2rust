@@ -27,17 +27,6 @@ pub struct S {
     #[offset(8)]
     pub after: i32,
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                before: 0_i32,
-                mask: (0..4).map(|_| 0_u8).collect::<Box<[u8]>>(),
-                after: 0_i32,
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

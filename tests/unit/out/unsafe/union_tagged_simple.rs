@@ -23,11 +23,6 @@ pub union anon_0 {
     pub obj: *mut ::libc::c_void,
     pub code: i32,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -37,7 +32,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Event {
     pub kind: Kind_enum,

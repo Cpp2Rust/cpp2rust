@@ -39,17 +39,6 @@ impl ConstructorUnsafe<()> for Bar {
         }
     }
 }
-impl Default for Bar {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
-                Bar::constructor_1(&raw mut __v, 1);
-                __v
-            }
-        }
-    }
-}
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_3() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)).prefix_inc());
@@ -85,7 +74,6 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]

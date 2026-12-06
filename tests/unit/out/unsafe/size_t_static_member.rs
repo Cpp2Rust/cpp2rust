@@ -16,7 +16,6 @@ pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| uns
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub static mut table_size_1: std::cell::LazyCell<usize> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

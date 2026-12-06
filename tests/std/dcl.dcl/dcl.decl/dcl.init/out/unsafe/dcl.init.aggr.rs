@@ -45,26 +45,9 @@ impl ConstructorUnsafe<()> for p4_2_elements_from_initializer_clauses_S {
         }
     }
 }
-impl Default for p4_2_elements_from_initializer_clauses_S {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p4_2_elements_from_initializer_clauses_S =
-                    ZeroInitializationUnsafe::zero_init();
-                p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut __v, 0);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -82,12 +65,7 @@ impl p4_2_elements_from_initializer_clauses_Pair {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -105,12 +83,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -133,7 +106,6 @@ impl p4_2_elements_from_initializer_clauses_Outer {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -404,26 +376,9 @@ impl ConstructorUnsafe<()> for p4_2_array_elements_from_initializer_clauses_S {
         }
     }
 }
-impl Default for p4_2_array_elements_from_initializer_clauses_S {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p4_2_array_elements_from_initializer_clauses_S =
-                    ZeroInitializationUnsafe::zero_init();
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(&raw mut __v, 0);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -441,12 +396,7 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -627,26 +577,9 @@ impl ConstructorUnsafe<()> for p5_2_remaining_elements_from_empty_list_S {
         }
     }
 }
-impl Default for p5_2_remaining_elements_from_empty_list_S {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p5_2_remaining_elements_from_empty_list_S =
-                    ZeroInitializationUnsafe::zero_init();
-                p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut __v, 7);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]

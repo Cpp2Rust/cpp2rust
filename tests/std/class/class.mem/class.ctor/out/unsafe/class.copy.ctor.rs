@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]
@@ -69,7 +67,6 @@ pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -99,7 +96,6 @@ impl p14_array_member_copied_elementwise_S {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -115,7 +111,6 @@ impl p14_array_member_copied_elementwise_WithArray {}
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]

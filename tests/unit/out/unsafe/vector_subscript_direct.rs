@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ impl Point {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -50,8 +48,17 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
-        (&raw mut (*this).points).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        unsafe {
+            Holder {
+                values: Vec::new(),
+                points: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
@@ -114,7 +121,7 @@ unsafe fn main_0() -> i32 {
     (*p) = 9;
     assert!(((v[(2_usize)]) == (9)));
     assert!(((unsafe { sum_ref_1(&v,) }) == (((((3) + (0)) + (9)) + (42)) + (5))));
-    object_unsafe!(h, Holder::constructor_1());
+    let mut h: Holder = <Holder>::default();
     h.values.resize_with(2_usize, || 0_i32);
     h.values[(1_usize)] = 6;
     {

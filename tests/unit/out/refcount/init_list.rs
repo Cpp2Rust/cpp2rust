@@ -19,7 +19,6 @@ pub fn f_0(list: Vec<i32>) {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -58,15 +57,6 @@ impl Holder {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                p: Pair { a: 0, b: 0 },
-            }
-        }
-    }
-}
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
@@ -90,7 +80,7 @@ pub struct Seven {
 }
 impl Seven {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(7);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Seven {
@@ -115,7 +105,7 @@ fn main_0() -> i32 {
     Holder::operator_assign_1(h.as_pointer(), p.as_pointer());
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
-    let mut sevens: [Seven; 4] = [<Seven>::default(); 4];
+    let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
         'loop_: while (i < 4) {

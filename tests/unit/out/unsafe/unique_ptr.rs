@@ -8,12 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -31,7 +26,12 @@ impl SafePointer {
         .prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for SafePointer {
+    fn default() -> Self {
+        unsafe { SafePointer { ptr: None } }
     }
 }
 #[repr(C)]
@@ -43,7 +43,6 @@ impl SafePointer {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

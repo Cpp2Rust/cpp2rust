@@ -22,7 +22,6 @@ pub fn first_0() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_1 {
@@ -47,7 +46,6 @@ pub fn second_2() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct anon_3 {

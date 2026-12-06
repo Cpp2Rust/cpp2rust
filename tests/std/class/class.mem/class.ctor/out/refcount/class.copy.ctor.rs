@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -79,7 +77,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -118,17 +115,6 @@ pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: Box<[p14_array_member_copied_elementwise_S]>,
 }
 impl p14_array_member_copied_elementwise_WithArray {}
-impl Default for p14_array_member_copied_elementwise_WithArray {
-    fn default() -> Self {
-        {
-            p14_array_member_copied_elementwise_WithArray {
-                items: (0..2)
-                    .map(|_| <p14_array_member_copied_elementwise_S>::default())
-                    .collect::<Box<[p14_array_member_copied_elementwise_S]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
@@ -143,21 +129,6 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: Box<[Box<[p14_array_member_copied_elementwise_S]>]>,
 }
 impl p14_array_member_copied_elementwise_WithGrid {}
-impl Default for p14_array_member_copied_elementwise_WithGrid {
-    fn default() -> Self {
-        {
-            p14_array_member_copied_elementwise_WithGrid {
-                grid: (0..2)
-                    .map(|_| {
-                        (0..2)
-                            .map(|_| <p14_array_member_copied_elementwise_S>::default())
-                            .collect::<Box<[p14_array_member_copied_elementwise_S]>>()
-                    })
-                    .collect::<Box<[Box<[p14_array_member_copied_elementwise_S]>]>>(),
-            }
-        }
-    }
-}
 pub fn pass_through_5(
     __return: Ptr<p14_array_member_copied_elementwise_WithArray>,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,

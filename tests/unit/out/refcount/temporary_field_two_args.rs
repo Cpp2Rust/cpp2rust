@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -31,7 +30,12 @@ pub struct Inner {
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, values).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Inner {
+    fn default() -> Self {
+        { Inner { values: Vec::new() } }
     }
 }
 #[derive(
@@ -45,7 +49,6 @@ impl Inner {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -62,8 +65,17 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, values).write(Vec::new());
-        Inner::constructor_1(field_ptr!(this, inner));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        {
+            Outer {
+                values: Vec::new(),
+                inner: <Inner>::default(),
+            }
+        }
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {

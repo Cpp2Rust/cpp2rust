@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -44,37 +43,39 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
-    pub selector: isize,
-}
-impl Default for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    fn default() -> Self {
-        { p6_1_zero_initialized_pointer_to_member_HoldsSelector { selector: -1_isize } }
-    }
+    pub selector: DataMemberPointer,
 }
 thread_local!(
-    pub static static_pm_0: Value<isize> = Rc::new(RefCell::new(-1_isize));
+    pub static static_pm_0: Value<DataMemberPointer> =
+        Rc::new(RefCell::new(DataMemberPointer::null()));
 );
 pub fn test_1() {
-    assert!(((static_pm_0.with(|rc| *rc.borrow())) == -1_isize));
+    assert!((static_pm_0.with(|rc| *rc.borrow())).is_null());
     assert!(
         (static_pm_0.with(|rc| *rc.borrow())
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
-    let mut value_initialized: isize = -1_isize;
-    assert!(((value_initialized) == -1_isize));
+    let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
+    assert!((value_initialized).is_null());
     assert!(
         (value_initialized
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
-    assert!(((holder.selector) == -1_isize));
+    assert!((holder.selector).is_null());
     assert!(
         (holder.selector
-            != (offset_of_field!(p6_1_zero_initialized_pointer_to_member_HasTwoInts, first)
-                as isize))
+            != DataMemberPointer::from_offset(offset_of_field!(
+                p6_1_zero_initialized_pointer_to_member_HasTwoInts,
+                first
+            ) as isize))
     );
 }
 pub type p6_1_zero_initialized_scalars_Color = i32;
@@ -145,7 +146,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -186,20 +186,6 @@ pub struct p6_2_zero_initialized_class_Outer {
     #[byte_size(48)]
     #[array_len(2)]
     pub inners: Box<[p6_2_zero_initialized_class_Inner]>,
-}
-impl Default for p6_2_zero_initialized_class_Outer {
-    fn default() -> Self {
-        {
-            p6_2_zero_initialized_class_Outer {
-                letter: 0_i8,
-                inner: <p6_2_zero_initialized_class_Inner>::default(),
-                numbers: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                inners: (0..2)
-                    .map(|_| <p6_2_zero_initialized_class_Inner>::default())
-                    .collect::<Box<[p6_2_zero_initialized_class_Inner]>>(),
-            }
-        }
-    }
 }
 thread_local!(
     pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
@@ -265,13 +251,6 @@ impl p6_3_zero_initialized_union_Number {
         this.reinterpret_cast()
     }
 }
-impl Default for p6_3_zero_initialized_union_Number {
-    fn default() -> Self {
-        p6_3_zero_initialized_union_Number {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 thread_local!(
     pub static static_number_16: Value<p6_3_zero_initialized_union_Number> =
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
@@ -296,7 +275,6 @@ pub fn test_17() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -441,18 +419,6 @@ impl p7_2_default_initialized_array_S {
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for p7_2_default_initialized_array_S {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p7_2_default_initialized_array_S> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p7_2_default_initialized_array_S::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
@@ -471,17 +437,6 @@ impl p7_2_default_initialized_array_WithArray {
             p7_2_default_initialized_array_S::constructor_1(
                 field_ptr!(this, items).decay().offset(__tmp_0),
             );
-        }
-    }
-}
-impl Default for p7_2_default_initialized_array_WithArray {
-    fn default() -> Self {
-        {
-            p7_2_default_initialized_array_WithArray {
-                items: (0..2)
-                    .map(|_| <p7_2_default_initialized_array_S>::default())
-                    .collect::<Box<[p7_2_default_initialized_array_S]>>(),
-            }
         }
     }
 }
@@ -517,11 +472,18 @@ pub fn test_23() {
         p7_2_default_initialized_array_WithArray::constructor_1()
     );
     assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 7));
-    let mut allocated: Ptr<p7_2_default_initialized_array_S> = Ptr::alloc_array(
-        (0..2_usize)
-            .map(|_| <p7_2_default_initialized_array_S>::default())
-            .collect::<Box<[p7_2_default_initialized_array_S]>>(),
-    );
+    let mut allocated: Ptr<p7_2_default_initialized_array_S> = {
+        let __n = (2_usize) as usize;
+        let __p = Ptr::alloc_array(
+            (0..__n)
+                .map(|_| <p7_2_default_initialized_array_S>::zero_init())
+                .collect::<Box<[p7_2_default_initialized_array_S]>>(),
+        );
+        for __i in 0..__n {
+            p7_2_default_initialized_array_S::constructor_1(__p.offset(__i));
+        }
+        __p
+    };
     assert!((elem!(allocated, 1).with(|__s| __s.value) == 7));
     allocated.delete();
     assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
@@ -548,8 +510,7 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
 }
 impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, zeroed).write(0_i32);
-        field!(this, five).write(5);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
@@ -582,21 +543,12 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, untouched).write(0_i32);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_1_2_zero_then_default_initialized_LeavesMemberAlone> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(
-                    __v.as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
 }
 #[derive(
@@ -608,7 +560,6 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     VaArg,
     FnPtrArg,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -623,39 +574,35 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, number).write(0_i32);
-        p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(field_ptr!(
-            this, member
-        ));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    fn default() -> Self {
+        {
+            p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+                number: 0_i32,
+                member: <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::default(),
+            }
+        }
     }
 }
 pub fn test_24() {
-    object!(
-        value,
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1()
-    );
-    assert!(({ (*value.borrow()).zeroed } == 0));
-    assert!(({ (*value.borrow()).five } == 5));
-    let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> = {
-        let __p = Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init());
-        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1(__p.clone());
-        __p
-    };
+    let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
+        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
+    assert!((value.zeroed == 0));
+    assert!((value.five == 5));
+    let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> =
+        Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default());
     assert!((heap.with(|__s| __s.zeroed) == 0));
     assert!((heap.with(|__s| __s.five) == 5));
     heap.delete();
-    object!(
-        holder,
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1()
-    );
-    assert!(({ (*holder.borrow()).number } == 0));
-    assert!(({ (*holder.borrow()).member.untouched } == 0));
-    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = {
-        let __p =
-            Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init());
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1(__p.clone());
-        __p
-    };
+    let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
+        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
+    assert!((holder.number == 0));
+    assert!((holder.member.untouched == 0));
+    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> =
+        Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default());
     assert!((heap_holder.with(|__s| __s.number) == 0));
     assert!((heap_holder.with(|__s| __s.member.untouched) == 0));
     heap_holder.delete();

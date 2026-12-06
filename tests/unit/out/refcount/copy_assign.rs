@@ -18,7 +18,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -74,7 +73,7 @@ pub struct NonConstAssign {
 }
 impl NonConstAssign {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn operator_assign_2(this: Ptr<Self>, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
@@ -87,14 +86,7 @@ impl NonConstAssign {
 }
 impl Default for NonConstAssign {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<NonConstAssign> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                NonConstAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { NonConstAssign { mark: 0 } }
     }
 }
 #[derive(
@@ -119,7 +111,7 @@ pub struct RefQualified {
 }
 impl RefQualified {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignable for RefQualified {
@@ -131,14 +123,7 @@ impl CopyAssignable for RefQualified {
 }
 impl Default for RefQualified {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<RefQualified> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                RefQualified::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { RefQualified { mark: 0 } }
     }
 }
 #[derive(
@@ -158,18 +143,6 @@ pub struct Holder {
     pub arr: Box<[Partial]>,
 }
 impl Holder {}
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                p: <Partial>::default(),
-                arr: (0..2)
-                    .map(|_| <Partial>::default())
-                    .collect::<Box<[Partial]>>(),
-            }
-        }
-    }
-}
 thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -183,7 +156,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -222,18 +194,6 @@ pub struct HasCopyCounted {
     pub arr: Box<[CopyCounted]>,
 }
 impl HasCopyCounted {}
-impl Default for HasCopyCounted {
-    fn default() -> Self {
-        {
-            HasCopyCounted {
-                c: <CopyCounted>::default(),
-                arr: (0..2)
-                    .map(|_| <CopyCounted>::default())
-                    .collect::<Box<[CopyCounted]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -244,7 +204,6 @@ impl Default for HasCopyCounted {
     Destructible,
     CopyConstructible,
     Movable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -257,7 +216,7 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, w).write(Vec::new());
+        this.write(<Self as Default>::default());
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {
@@ -274,6 +233,11 @@ impl CopyAssignable for ExplicitOperatorCall {
         return (this).clone();
     }
 }
+impl Default for ExplicitOperatorCall {
+    fn default() -> Self {
+        { ExplicitOperatorCall { w: Vec::new() } }
+    }
+}
 thread_local!(
     pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -285,7 +249,6 @@ thread_local!(
     DefaultInitializable,
     MoveConstructible,
     Swappable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -334,14 +297,7 @@ impl MoveAssignable for Swapped {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -376,7 +332,7 @@ pub struct VoidAssign {
 }
 impl VoidAssign {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn copy_assign(this: Ptr<Self>, o: Ptr<VoidAssign>) {
         field!(this, x).write((o.with(|__s| __s.x) + 5));
@@ -396,13 +352,7 @@ impl MoveAssignable for VoidAssign {
 }
 impl Default for VoidAssign {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<VoidAssign> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                VoidAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { VoidAssign { x: 0 } }
     }
 }
 #[derive(
@@ -417,7 +367,6 @@ impl Default for VoidAssign {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -431,7 +380,16 @@ pub struct HoldsVoidAssign {
 }
 impl HoldsVoidAssign {
     pub fn constructor_1(this: Ptr<Self>) {
-        VoidAssign::constructor_1(field_ptr!(this, v));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for HoldsVoidAssign {
+    fn default() -> Self {
+        {
+            HoldsVoidAssign {
+                v: <VoidAssign>::default(),
+            }
+        }
     }
 }
 pub fn main() {
@@ -479,16 +437,16 @@ fn main_0() -> i32 {
             && (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.keep) == 60)
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 8));
-    object!(n, NonConstAssign::constructor_1());
-    object!(n1, NonConstAssign::constructor_1());
-    object!(n2, NonConstAssign::constructor_1());
-    object!(cn, NonConstAssign::constructor_1());
+    let n: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
+    let n1: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
+    let n2: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
+    let cn: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::default()));
     NonConstAssign::operator_assign_2(n1.as_pointer(), n.as_pointer());
     NonConstAssign::operator_assign_3(n2.as_pointer(), cn.as_pointer());
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
-    object!(r, RefQualified::constructor_1());
-    object!(r1, RefQualified::constructor_1());
+    let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
+    let r1: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
     assign!(r1 = r);
     assert!(({ (*r1.borrow()).mark } == 1));
     object!(h2, Holder, |h2| {
@@ -530,8 +488,8 @@ fn main_0() -> i32 {
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
-    object!(e1, ExplicitOperatorCall::constructor_1());
-    object!(e2, ExplicitOperatorCall::constructor_1());
+    let e1: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    let e2: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(5));
         MoveConstructible::push_moved(
@@ -563,8 +521,8 @@ fn main_0() -> i32 {
     });
     assign!(hs1 = hs2);
     assert!(({ (*hs1.borrow()).s.v } == 4) && (swap_copies_2.with(|rc| *rc.borrow()) == 2));
-    object!(hv1, HoldsVoidAssign::constructor_1());
-    object!(hv2, HoldsVoidAssign::constructor_1());
+    let hv1: Value<HoldsVoidAssign> = Rc::new(RefCell::new(<HoldsVoidAssign>::default()));
+    let hv2: Value<HoldsVoidAssign> = Rc::new(RefCell::new(<HoldsVoidAssign>::default()));
     assign!(hv1 = hv2);
     assert!(({ (*hv1.borrow()).v.x } == 5));
     return 0;

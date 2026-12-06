@@ -50,21 +50,7 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
         }
     }
 }
-impl Default for p4_2_elements_from_initializer_clauses_S {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p4_2_elements_from_initializer_clauses_S> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p4_2_elements_from_initializer_clauses_S::constructor_1(__v.as_pointer(), 0);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -84,9 +70,7 @@ impl p4_2_elements_from_initializer_clauses_Pair {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, second), 0);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -105,9 +89,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, object), 0);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -128,14 +110,7 @@ impl p4_2_elements_from_initializer_clauses_Outer {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -430,21 +405,7 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
         }
     }
 }
-impl Default for p4_2_array_elements_from_initializer_clauses_S {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p4_2_array_elements_from_initializer_clauses_S> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(__v.as_pointer(), 0);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -483,17 +444,6 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
                 field_ptr!(this, items).decay().offset(__tmp_1),
                 0,
             );
-        }
-    }
-}
-impl Default for p4_2_array_elements_from_initializer_clauses_WithArray {
-    fn default() -> Self {
-        {
-            p4_2_array_elements_from_initializer_clauses_WithArray {
-                items: (0..2)
-                    .map(|_| <p4_2_array_elements_from_initializer_clauses_S>::default())
-                    .collect::<Box<[p4_2_array_elements_from_initializer_clauses_S]>>(),
-            }
         }
     }
 }
@@ -670,21 +620,7 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
         }
     }
 }
-impl Default for p5_2_remaining_elements_from_empty_list_S {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p5_2_remaining_elements_from_empty_list_S> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p5_2_remaining_elements_from_empty_list_S::constructor_1(__v.as_pointer(), 7);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]

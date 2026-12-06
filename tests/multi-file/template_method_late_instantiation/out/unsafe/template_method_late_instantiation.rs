@@ -26,7 +26,7 @@ impl S_int_ {
         (*this).x = v;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for S_int_ {
@@ -41,7 +41,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(p, S_int_::constructor_1());
+    let mut p: S_int_ = <S_int_>::default();
     (unsafe { S_int_::set(&raw mut p, 3) });
     assert!(((unsafe { f_0((&mut p as *mut S_int_),) }) == (3)));
     return 0;

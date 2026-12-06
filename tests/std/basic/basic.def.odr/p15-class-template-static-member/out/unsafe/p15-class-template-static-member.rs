@@ -82,7 +82,6 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -110,7 +109,6 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

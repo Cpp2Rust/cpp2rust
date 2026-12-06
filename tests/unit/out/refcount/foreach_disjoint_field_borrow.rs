@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -33,8 +32,17 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(Vec::new());
-        field!(this, a).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        {
+            S {
+                v: Vec::new(),
+                a: 0_i32,
+            }
+        }
     }
 }
 pub fn main() {
@@ -42,7 +50,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S::constructor_1());
+    let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         MoveConstructible::push_moved(

@@ -7,14 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Swappable,
-    Default,
-    Conversions,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Conversions,
 )]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
@@ -53,7 +46,7 @@ pub struct PrivateCopy {
 }
 impl PrivateCopy {
     pub fn constructor_2(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) {
         let o = o.as_pointer();
@@ -71,14 +64,7 @@ impl MoveAssignable for PrivateCopy {
 }
 impl Default for PrivateCopy {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<PrivateCopy> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PrivateCopy::constructor_2(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { PrivateCopy { v: 0 } }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
@@ -90,29 +76,16 @@ pub struct Immovable {
 }
 impl Immovable {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Immovable {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Immovable> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Immovable::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Immovable { v: 0 } }
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -126,9 +99,7 @@ pub struct Container {
     pub tag: i32,
 }
 impl Container {}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -141,7 +112,12 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for VecHolder {
+    fn default() -> Self {
+        { VecHolder { items: Vec::new() } }
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -162,7 +138,7 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
-    object!(p, PrivateCopy::constructor_2());
+    let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::default()));
     (*p.borrow_mut()).v = 3;
     object!(
         q,
@@ -171,7 +147,7 @@ fn main_0() -> i32 {
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
     assign!(p = RvalueRef(q));
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
-    object!(im, Immovable::constructor_1());
+    let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
@@ -190,7 +166,7 @@ fn main_0() -> i32 {
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
-    object!(h, VecHolder::constructor_1());
+    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
     object!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructible>::move_constructor(
             h2.clone(),

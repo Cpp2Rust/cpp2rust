@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -54,13 +54,7 @@ impl MoveAssignable for Tracked {
 }
 impl Default for Tracked {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Tracked { v: 0 } }
     }
 }
 impl LessThanComparable for Tracked {
@@ -72,14 +66,7 @@ pub fn greater_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -100,9 +87,7 @@ impl LessThanComparable for MoveOnly {
         return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -115,7 +100,12 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Bag {
+    fn default() -> Self {
+        { Bag { items: Vec::new() } }
     }
 }
 impl LessThanComparable for Bag {
@@ -290,16 +280,23 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
     ));
-    for __tmp_9 in 0..3 {
-        Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_9));
-    }
+    {
+        let mut __tmp_9 = {
+            {
+                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Tracked::constructor_2(__v.as_pointer(), 1);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*bags.borrow_mut())[(0) as usize].items.push(__tmp_9);
+    };
     {
         let mut __tmp_10 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), 1);
+                Tracked::constructor_2(__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -309,28 +306,18 @@ fn main_0() -> i32 {
         let mut __tmp_11 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_2(__v.as_pointer(), 2);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*bags.borrow_mut())[(0) as usize].items.push(__tmp_11);
-    };
-    {
-        let mut __tmp_12 = {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Tracked::constructor_2(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bags.borrow_mut())[(2) as usize].items.push(__tmp_12);
+        (*bags.borrow_mut())[(2) as usize].items.push(__tmp_11);
     };
     {
-        let mut __tmp_13 = { bags.decay() };
-        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_13);
+        let mut __tmp_12 = { bags.decay() };
+        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_12);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_13.iter_at(__x), &__tmp_13.iter_at(__y)));
-        reorder(__order, |__i| __tmp_13.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_12.iter_at(__x), &__tmp_12.iter_at(__y)));
+        reorder(__order, |__i| __tmp_12.iter_at(__i));
     };
     assert!(
         ({
@@ -340,8 +327,9 @@ fn main_0() -> i32 {
         })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<Vec<Bag>> =
-        Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| <Bag>::default())));
+    let bag_vec: Value<Vec<Bag>> = Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| {
+        <Bag>::default_constructed()
+    })));
     match (
         field_ref!(bag_vec.decay().offset(1_usize), items).as_pointer(),
         {
@@ -352,8 +340,8 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_14, mut __tmp_15) => {
-            __tmp_14.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_15));
+        (__tmp_13, mut __tmp_14) => {
+            __tmp_13.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_14));
         }
     };
     match (
@@ -366,8 +354,8 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_16, mut __tmp_17) => {
-            __tmp_16.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_17));
+        (__tmp_15, mut __tmp_16) => {
+            __tmp_15.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_16));
         }
     };
     match (
@@ -380,16 +368,16 @@ fn main_0() -> i32 {
             }
         },
     ) {
-        (__tmp_18, mut __tmp_19) => {
-            __tmp_18.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_19));
+        (__tmp_17, mut __tmp_18) => {
+            __tmp_17.with_mut(|__v: &mut Vec<Tracked>| __v.push(__tmp_18));
         }
     };
     {
-        let mut __tmp_20 = { bag_vec.decay().begin() };
-        let __n = bag_vec.decay().end().iter_distance(&__tmp_20);
+        let mut __tmp_19 = { bag_vec.decay().begin() };
+        let __n = bag_vec.decay().end().iter_distance(&__tmp_19);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_20.iter_at(__x), &__tmp_20.iter_at(__y)));
-        reorder(__order, |__i| __tmp_20.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_19.iter_at(__x), &__tmp_19.iter_at(__y)));
+        reorder(__order, |__i| __tmp_19.iter_at(__i));
     };
     assert!(
         ({
@@ -419,8 +407,8 @@ fn main_0() -> i32 {
         .as_pointer(),
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(1_isize))).as_pointer(),
     ) {
-        (__tmp_21, __tmp_22) => {
-            WeaklyEqualityComparableWith::equal((__tmp_21).clone(), (__tmp_22).clone())
+        (__tmp_20, __tmp_21) => {
+            WeaklyEqualityComparableWith::equal((__tmp_20).clone(), (__tmp_21).clone())
         }
     });
     assert!(match (
@@ -445,8 +433,8 @@ fn main_0() -> i32 {
         .as_pointer(),
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(2_isize))).as_pointer(),
     ) {
-        (__tmp_23, __tmp_24) => {
-            WeaklyEqualityComparableWith::equal((__tmp_23).clone(), (__tmp_24).clone())
+        (__tmp_22, __tmp_23) => {
+            WeaklyEqualityComparableWith::equal((__tmp_22).clone(), (__tmp_23).clone())
         }
     });
     assert!(
@@ -472,14 +460,14 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (bag_vec.decay().offset(2_usize),) {
-        (__tmp_25,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_25, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_24,) => {
+            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_24, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(2);
     match (bag_vec.decay().offset(0_usize),) {
-        (__tmp_26,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_26, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_25,) => {
+            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_25, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(0);
@@ -506,17 +494,27 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_27, __tmp_28) => {
-            WeaklyEqualityComparableWith::equal((__tmp_27).clone(), (__tmp_28).clone())
+        (__tmp_26, __tmp_27) => {
+            WeaklyEqualityComparableWith::equal((__tmp_26).clone(), (__tmp_27).clone())
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let moves: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_29 = {
+        let mut __tmp_28 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 MoveOnly::constructor_1(__v.as_pointer(), 3);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*moves.borrow_mut()).push(__tmp_28);
+    };
+    {
+        let mut __tmp_29 = {
+            {
+                let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                MoveOnly::constructor_1(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -526,40 +524,30 @@ fn main_0() -> i32 {
         let mut __tmp_30 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveOnly::constructor_1(__v.as_pointer(), 1);
+                MoveOnly::constructor_1(__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         (*moves.borrow_mut()).push(__tmp_30);
     };
     {
-        let mut __tmp_31 = {
-            {
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                MoveOnly::constructor_1(__v.as_pointer(), 2);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*moves.borrow_mut()).push(__tmp_31);
-    };
-    {
-        let mut __tmp_32 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_32);
+        let mut __tmp_31 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_31);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_32.iter_at(__x), &__tmp_32.iter_at(__y)));
-        reorder(__order, |__i| __tmp_32.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_31.iter_at(__x), &__tmp_31.iter_at(__y)));
+        reorder(__order, |__i| __tmp_31.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
             && ({ (*moves.borrow())[2_usize].v } == 3)
     );
     {
-        let mut __tmp_33 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_33);
+        let mut __tmp_32 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_32);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_33.iter_at(__x);
-            let __b = __tmp_33.iter_at(__y);
+            let __a = __tmp_32.iter_at(__x);
+            let __b = __tmp_32.iter_at(__y);
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
@@ -584,7 +572,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_33.iter_at(__i));
+        reorder(__order, |__i| __tmp_32.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))

@@ -19,7 +19,6 @@ pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_1 {
     pub items: *mut *mut libc::c_char,
@@ -35,7 +34,6 @@ pub struct anon_1 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_2 {
     pub lo: i32,
@@ -52,7 +50,6 @@ pub struct anon_2 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_3 {
     pub lo: i64,
@@ -76,11 +73,6 @@ pub union anon_0 {
     pub letters: anon_2,
     pub integers: anon_3,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -90,7 +82,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Branch {
     pub choice: Choice_enum,

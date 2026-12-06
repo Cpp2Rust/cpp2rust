@@ -18,7 +18,6 @@ use std::rc::Rc;
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]

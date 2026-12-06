@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -63,7 +61,7 @@ impl Counter {
         (*this).n.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Counter {
@@ -133,7 +131,7 @@ unsafe fn main_0() -> i32 {
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
-    object_unsafe!(counter, Counter::constructor_1());
+    let mut counter: Counter = <Counter>::default();
     (unsafe { Counter::inc(&raw mut counter) });
     assert!(((counter.n) == (1)));
     return 0;

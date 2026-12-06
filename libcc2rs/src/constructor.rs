@@ -7,6 +7,7 @@ use crate::capture::{
 use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
+use crate::member_ptr::DataMemberPointer;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
@@ -574,6 +575,13 @@ macro_rules! impl_default_by_zeroed {
 
 
         impl $crate::TriviallyDefaultConstructibleUnsafe for $ty {}
+
+        impl $crate::ZeroInitializationUnsafe for $ty {
+            #[inline]
+            unsafe fn zero_init() -> Self {
+                unsafe { std::mem::zeroed() }
+            }
+        }
     )*};
 }
 pub(crate) use impl_default_by_zeroed;
@@ -654,6 +662,22 @@ impl<T: FnSig> ConstructorUnsafe<()> for FnPtr<T> {
     }
 }
 
+impl TriviallyDefaultConstructible for DataMemberPointer {}
+
+impl TriviallyDefaultConstructibleUnsafe for DataMemberPointer {}
+
+impl Constructor<()> for DataMemberPointer {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        this.write(DataMemberPointer::null());
+    }
+}
+
+impl ConstructorUnsafe<()> for DataMemberPointer {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe { std::ptr::write(this, DataMemberPointer::null()) }
+    }
+}
+
 impl<T: DefaultConstructible + ByteRepr> Constructor<()> for Box<[T]> {
     fn constructor(this: Ptr<Self>, _: ()) {
         let len = this.with(|elems| elems.len());
@@ -702,6 +726,7 @@ impl_trivial_copy_move!(
     f32,
     f64,
     AnyPtr,
+    DataMemberPointer,
     crate::VaArg,
     std::rc::Rc<dyn std::any::Any>,
 );

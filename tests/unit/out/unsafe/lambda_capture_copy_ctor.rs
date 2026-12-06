@@ -18,8 +18,7 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Counted>>) {
         let o = (o.as_ptr() as *const Counted);
@@ -35,10 +34,9 @@ impl Counted {
 impl Default for Counted {
     fn default() -> Self {
         unsafe {
-            {
-                let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-                Counted::constructor_1(&raw mut __v);
-                __v
+            Counted {
+                copies: 0,
+                moves: 0,
             }
         }
     }
@@ -52,7 +50,9 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[constructor(constructor_3, RvalueRefUnsafe<Dropped >)]
 pub struct Dropped {}
 impl Dropped {
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRefUnsafe<Const<Dropped>>) {
         let _a0 = (_a0.as_ptr() as *const Dropped);
     }
@@ -65,6 +65,11 @@ impl DestructibleUnsafe for Dropped {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }
+impl Default for Dropped {
+    fn default() -> Self {
+        unsafe { Dropped {} }
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -72,7 +77,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(c, Counted::constructor_1());
+    let mut c: Counted = <Counted>::default();
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let c: Counted = {
@@ -115,18 +120,15 @@ unsafe fn main_0() -> i32 {
         .copies
     };
     assert!(((returned) == (2)));
-    let mut arr: [Counted; 2] = ZeroInitializationUnsafe::zero_init();
-    for __tmp_1 in 0..2 {
-        Counted::constructor_1(&raw mut (*&raw mut arr)[__tmp_1]);
-    }
+    let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| <Counted>::default());
     let mut a: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let arr: [Counted; 2] = {
                 let mut __v: [Counted; 2] = ZeroInitializationUnsafe::zero_init();
-                for __tmp_2 in 0..2 {
+                for __tmp_1 in 0..2 {
                     Counted::constructor_2(
-                        &raw mut (*&raw mut __v)[__tmp_2],
-                        LvalueRefUnsafe::bind(&arr[(__tmp_2)]),
+                        &raw mut (*&raw mut __v)[__tmp_1],
+                        LvalueRefUnsafe::bind(&arr[(__tmp_1)]),
                     );
                 }
                 __v
@@ -144,11 +146,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut m: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = {
-                    let mut __v: Dropped = ZeroInitializationUnsafe::zero_init();
-                    Dropped::constructor_1(&raw mut __v);
-                    __v
-                };
+                let d: Dropped = <Dropped>::default();
             },
             || {}
         );
@@ -164,11 +162,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut k: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = {
-                    let mut __v: Dropped = ZeroInitializationUnsafe::zero_init();
-                    Dropped::constructor_1(&raw mut __v);
-                    __v
-                };
+                let d: Dropped = <Dropped>::default();
             },
             || {}
         );
@@ -184,11 +178,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut inner: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = {
-                    let mut __v: Dropped = ZeroInitializationUnsafe::zero_init();
-                    Dropped::constructor_1(&raw mut __v);
-                    __v
-                };
+                let d: Dropped = <Dropped>::default();
             },
             || {}
         );

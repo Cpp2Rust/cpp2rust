@@ -32,15 +32,14 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(Vec::new());
-        field!(this, tag).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for NonCopy {
     fn default() -> Self {
         {
             NonCopy {
-                data: Default::default(),
+                data: Vec::new(),
                 tag: 0,
             }
         }
@@ -52,17 +51,16 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+        (0..3)
+            .map(|_| <NonCopy>::default())
+            .collect::<Box<[NonCopy]>>(),
     ));
-    for __tmp_0 in 0..3 {
-        NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
-    }
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(42));
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
         MoveConstructible::push_moved(
             &field_ref!(arr.decay().offset(1), data).as_pointer(),
-            __tmp_1.as_pointer(),
+            __tmp_0.as_pointer(),
         )
     });
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));

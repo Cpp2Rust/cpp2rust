@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ pub struct HasTwoInts {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -53,7 +51,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut converted: isize = (offset_of_field!(HasTwoInts, second) as isize);
-    return ((converted == (offset_of_field!(AlsoHasTwoInts, second) as isize)) as i32);
+    let mut converted: DataMemberPointer =
+        DataMemberPointer::from_offset(offset_of_field!(HasTwoInts, second) as isize);
+    return ((converted
+        == DataMemberPointer::from_offset(offset_of_field!(AlsoHasTwoInts, second) as isize))
+        as i32);
 }
 pub fn __cpp2rust_init_globals() {}

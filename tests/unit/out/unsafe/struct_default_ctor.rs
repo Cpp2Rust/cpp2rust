@@ -24,19 +24,12 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(11);
-        (&raw mut (*this).b).write(true);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for S {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: S = ZeroInitializationUnsafe::zero_init();
-                S::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { S { a: 11, b: true } }
     }
 }
 #[repr(C)]
@@ -47,7 +40,6 @@ impl Default for S {
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -63,7 +55,6 @@ impl Declared {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -73,8 +64,15 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        for __tmp_0 in 0..2 {
-            S::constructor_1(&raw mut (*&raw mut (*this).items)[__tmp_0]);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        unsafe {
+            Holder {
+                items: [<S>::default(); 2],
+            }
         }
     }
 }
@@ -96,7 +94,7 @@ pub struct FromStatic {
 }
 impl FromStatic {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for FromStatic {
@@ -117,7 +115,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    object_unsafe!(s, S::constructor_1());
+    let mut s: S = <S>::default();
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(
