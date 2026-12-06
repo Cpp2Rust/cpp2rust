@@ -2037,7 +2037,7 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat("for __i in 0..__n");
       {
         PushBrace loop(*this);
-        ConstructInPlace(construct, construct, "__p.offset(__i)");
+        ConstructInPlace(construct, "__p.offset(__i)");
       }
       StrCat("__p");
     } else {
@@ -2054,15 +2054,13 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (auto *construct =
-                 expr->getInitializer()
-                     ? GetPlacementInitializer(expr->getInitializer())
-                     : nullptr) {
+  } else if (expr->getInitializer() &&
+             BuildsInStorage(expr->getInitializer())) {
     PushBrace block(*this);
-    StrCat(
-        std::format("let __p = Ptr::alloc(<{}>::zero_init());",
-                    GetRecordName(construct->getType()->getAsCXXRecordDecl())));
-    ConstructInPlace(expr->getInitializer(), construct, "__p.clone()");
+    StrCat(std::format(
+        "let __p = Ptr::alloc(<{}>::zero_init());",
+        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+    ConstructInPlace(expr->getInitializer(), "__p.clone()");
     StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
@@ -2120,7 +2118,7 @@ void ConverterRefCount::ConvertArrayCXXConstructExpr(
   PushParen inner(*this);
   StrCat("|_|");
   PushConversionKind push(*this, ConversionKind::Unboxed);
-  ConvertCXXConstructExprArgs(expr);
+  Convert(GetElementConstruct(expr));
 }
 
 std::string ConverterRefCount::ConvertStream(clang::Expr *expr) {

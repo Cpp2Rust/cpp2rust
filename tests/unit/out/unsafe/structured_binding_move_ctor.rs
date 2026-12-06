@@ -87,11 +87,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(m, Movable::constructor_1(3, 4));
-    let mut __decomp_2: Movable = {
-        let mut __v: Movable = ZeroInitializationUnsafe::zero_init();
-        Movable::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut m));
-        __v
-    };
+    object_unsafe!(
+        __decomp_2,
+        Movable::constructor_3(RvalueRefUnsafe::bind(&mut m))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));
@@ -102,11 +101,9 @@ unsafe fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     };
-    let mut __decomp_3: Holder = {
-        let mut __v: Holder = ZeroInitializationUnsafe::zero_init();
-        (unsafe { Holder::extract(&raw mut h, &raw mut __v) });
-        __v
-    };
+    object_unsafe!(__decomp_3, Holder, |__decomp_3| (unsafe {
+        Holder::extract(&raw mut h, __decomp_3)
+    }));
     assert!(((__decomp_3.xs.len()) == (3_usize)));
     assert!(((__decomp_3.ys.len()) == (2_usize)));
     assert!(((__decomp_3.xs[(2_usize)]) == (3)));
