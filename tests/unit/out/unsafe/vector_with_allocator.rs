@@ -320,8 +320,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_16),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_16),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -342,8 +342,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_17),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_17),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -364,8 +364,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_18),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_18),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -384,8 +384,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
         while <*const u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*const u32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*const u32>>::bind(&__tmp_19),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_19),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -409,8 +409,8 @@ unsafe fn main_0() -> i32 {
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
         while <*const u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*const u8>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*const u8>>::bind(&__tmp_20),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_20),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(

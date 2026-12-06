@@ -196,13 +196,13 @@ pub unsafe fn order_physical_2() {
             let __a = __tmp_0.iter_at(__x) as *const *mut i32;
             let __b = __tmp_0.iter_at(__y) as *const *mut i32;
             if <*mut i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 std::cmp::Ordering::Less
             } else if <*mut i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {

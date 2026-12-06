@@ -111,8 +111,8 @@ fn f92<
     let __it: Value<T3> = Rc::new(RefCell::new(a0));
     let __last: Value<T3> = Rc::new(RefCell::new(a1));
     while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
-        LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
+        Bind::bind(__it.as_pointer()),
+        Bind::bind(__last.as_pointer()),
     ) {
         let __i = __v.borrow().len();
         __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -169,8 +169,8 @@ fn f101<
     let __it: Value<T3> = Rc::new(RefCell::new(a2));
     let __last: Value<T3> = Rc::new(RefCell::new(a3));
     while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
-        LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
-        LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
+        Bind::bind(__it.as_pointer()),
+        Bind::bind(__last.as_pointer()),
     ) {
         let __i = temp_vec.borrow().len();
         temp_vec.borrow_mut().push(ZeroInitialization::zero_init());

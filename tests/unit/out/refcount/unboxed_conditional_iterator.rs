@@ -60,11 +60,11 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     let __last: Value<RandomAccessIterator<u32>> =
                         Rc::new(RefCell::new(items.decay().end()));
                     while <RandomAccessIterator<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-                        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__it.as_pointer()),
-                        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__last.as_pointer()),
+                        Bind::bind(__it.as_pointer()),
+                        Bind::bind(__last.as_pointer()),
                     ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
-                        LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),
-                        LvalueRef::<Const<u32>>::bind(sigma.offset((i) as isize).clone()),
+                        Bind::bind(__it.borrow().iter_deref()),
+                        Bind::bind(sigma.offset((i) as isize).clone()),
                     ) {
                         __it.borrow_mut().iter_inc();
                     }

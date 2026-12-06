@@ -161,14 +161,8 @@ where
         LvalueRef::<Const<T4>>::bind(a1.1.as_pointer()),
         __this
     ));
-    MoveAssignable::move_assign(
-        a0.0.as_pointer(),
-        RvalueRef::<T1>::bind(__first.as_pointer()),
-    );
-    MoveAssignable::move_assign(
-        a0.1.as_pointer(),
-        RvalueRef::<T2>::bind(__second.as_pointer()),
-    );
+    MoveAssignable::move_assign(a0.0.as_pointer(), Bind::bind(__first.as_pointer()));
+    MoveAssignable::move_assign(a0.1.as_pointer(), Bind::bind(__second.as_pointer()));
     a0
 }
 
@@ -194,14 +188,8 @@ where
         RvalueRef::<T4>::bind(a1.1.as_pointer()),
         __this
     ));
-    MoveAssignable::move_assign(
-        a0.0.as_pointer(),
-        RvalueRef::<T1>::bind(__first.as_pointer()),
-    );
-    MoveAssignable::move_assign(
-        a0.1.as_pointer(),
-        RvalueRef::<T2>::bind(__second.as_pointer()),
-    );
+    MoveAssignable::move_assign(a0.0.as_pointer(), Bind::bind(__first.as_pointer()));
+    MoveAssignable::move_assign(a0.1.as_pointer(), Bind::bind(__second.as_pointer()));
     a0
 }
 
@@ -219,11 +207,11 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
     !(<T1 as Cpp17EqualityComparable>::is_equal(
-        LvalueRef::<Const<T1>>::bind(a0.0.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(a1.0.as_pointer()),
+        Bind::bind(a0.0.as_pointer()),
+        Bind::bind(a1.0.as_pointer()),
     ) && <T2 as Cpp17EqualityComparable>::is_equal(
-        LvalueRef::<Const<T2>>::bind(a0.1.as_pointer()),
-        LvalueRef::<Const<T2>>::bind(a1.1.as_pointer()),
+        Bind::bind(a0.1.as_pointer()),
+        Bind::bind(a1.1.as_pointer()),
     ))
 }
 
@@ -282,10 +270,10 @@ fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
     <T1 as Cpp17EqualityComparable>::is_equal(
-        LvalueRef::<Const<T1>>::bind(a0.0.as_pointer()),
-        LvalueRef::<Const<T1>>::bind(a1.0.as_pointer()),
+        Bind::bind(a0.0.as_pointer()),
+        Bind::bind(a1.0.as_pointer()),
     ) && <T2 as Cpp17EqualityComparable>::is_equal(
-        LvalueRef::<Const<T2>>::bind(a0.1.as_pointer()),
-        LvalueRef::<Const<T2>>::bind(a1.1.as_pointer()),
+        Bind::bind(a0.1.as_pointer()),
+        Bind::bind(a1.1.as_pointer()),
     )
 }

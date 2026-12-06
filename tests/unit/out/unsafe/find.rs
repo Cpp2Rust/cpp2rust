@@ -56,11 +56,11 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
         while <UnsafeRandomAccessIterator<i32> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__it),
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_3),
         ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
-            LvalueRefUnsafe::<Const<i32>>::bind(&2),
+            BindUnsafe::bind(__it.iter_deref()),
+            BindUnsafe::bind(&2),
         ) {
             __it.iter_inc();
         }
@@ -108,7 +108,7 @@ unsafe fn main_0() -> i32 {
                     let mut __tmp_9 = { v.begin() };
                     let mut __tmp_10 = { v.begin() };
                     let mut __it = (__tmp_9).clone();
-                    while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__tmp_10 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<i32 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&2 ), ) { __it.iter_inc(); }
+                    while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_10 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( BindUnsafe::bind(__it.iter_deref()), BindUnsafe::bind(&2 ), ) { __it.iter_inc(); }
                     __it
                 } as *const UnsafeRandomAccessIterator<i32>),
                 (&mut v.begin() as *const UnsafeRandomAccessIterator<i32>),
@@ -127,7 +127,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_13 = { w.begin().iter_add(2_isize) };
             let mut __tmp_14 = { w.end() };
             let mut __it = (__tmp_13).clone();
-            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__tmp_14 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<i32 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&4 ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_14 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( BindUnsafe::bind(__it.iter_deref()), BindUnsafe::bind(&4 ), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<i32>),
         (&mut w.begin().iter_add(3_isize) as *const UnsafeRandomAccessIterator<i32>),
@@ -144,7 +144,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_17 = { w.begin().iter_add(2_isize) };
             let mut __tmp_18 = { w.end() };
             let mut __it = (__tmp_17).clone();
-            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__tmp_18 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<i32 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&1 ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_18 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( BindUnsafe::bind(__it.iter_deref()), BindUnsafe::bind(&1 ), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<i32>),
         (&mut w.end() as *const UnsafeRandomAccessIterator<i32>),
@@ -161,7 +161,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_21 = { w.begin().iter_add(2_isize) };
             let mut __tmp_22 = { w.begin().iter_add(4_isize) };
             let mut __it = (__tmp_21).clone();
-            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32 > >>::bind(&__tmp_22 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<i32 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&5 ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<i32 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_22 ), ) && !<i32  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( BindUnsafe::bind(__it.iter_deref()), BindUnsafe::bind(&5 ), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<i32>),
         (&mut w.begin().iter_add(4_isize) as *const UnsafeRandomAccessIterator<i32>),
@@ -181,11 +181,11 @@ unsafe fn main_0() -> i32 {
             let mut __it = (__tmp_25).clone();
             while
                 <UnsafeRandomAccessIterator<P> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<P>>>::bind(&__it),
-                    LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<P>>>::bind(&__tmp_26),
+                    BindUnsafe::bind(&__it),
+                    BindUnsafe::bind(&__tmp_26),
                 ) && !<P as Cpp17EqualityComparableUnsafe<P>>::is_equal(
-                    LvalueRefUnsafe::<Const<P>>::bind(__it.iter_deref()),
-                    LvalueRefUnsafe::<Const<P>>::bind(&(P { x: 1 })),
+                    BindUnsafe::bind(__it.iter_deref()),
+                    BindUnsafe::bind(&(P { x: 1 })),
                 )
             {
                 __it.iter_inc();

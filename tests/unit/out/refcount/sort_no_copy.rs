@@ -422,11 +422,11 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
             while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
+                Bind::bind(__it.as_pointer()),
+                Bind::bind(__last.as_pointer()),
             ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
-                LvalueRef::<Const<Bag>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<Bag>>::bind(bags.decay().offset(1).clone()),
+                Bind::bind(__it.borrow().iter_deref()),
+                Bind::bind(bags.decay().offset(1).clone()),
             ) {
                 __it.borrow_mut().iter_inc();
             }
@@ -450,17 +450,17 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(bag_vec.decay().end()));
             let mut __best = __it.borrow().clone();
             if <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
+                Bind::bind(__it.as_pointer()),
+                Bind::bind(__last.as_pointer()),
             ) {
                 __it.borrow_mut().iter_inc();
                 while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
+                    Bind::bind(__it.as_pointer()),
+                    Bind::bind(__last.as_pointer()),
                 ) {
                     if <Bag as LessThanComparable>::is_less(
-                        LvalueRef::<Const<Bag>>::bind(__best.iter_deref()),
-                        LvalueRef::<Const<Bag>>::bind(__it.borrow().iter_deref()),
+                        Bind::bind(__best.iter_deref()),
+                        Bind::bind(__it.borrow().iter_deref()),
                     ) {
                         __best = __it.borrow().clone();
                     }
@@ -481,8 +481,8 @@ fn main_0() -> i32 {
     });
     assert!(
         ((if <Bag as LessThanComparable>::is_less(
-            LvalueRef::<Const<Bag>>::bind(bags.decay().offset(2).clone()),
-            LvalueRef::<Const<Bag>>::bind(bags.decay().offset(0).clone()),
+            Bind::bind(bags.decay().offset(2).clone()),
+            Bind::bind(bags.decay().offset(0).clone())
         ) {
             bags.decay().offset(2)
         } else {
@@ -491,8 +491,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ((if <Bag as LessThanComparable>::is_less(
-            LvalueRef::<Const<Bag>>::bind(bags.decay().offset(0).clone()),
-            LvalueRef::<Const<Bag>>::bind(bags.decay().offset(2).clone()),
+            Bind::bind(bags.decay().offset(0).clone()),
+            Bind::bind(bags.decay().offset(2).clone())
         ) {
             bags.decay().offset(2)
         } else {

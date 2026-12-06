@@ -489,13 +489,13 @@ unsafe fn main_0() -> i32 {
             let __a = __tmp_0.iter_at(__x) as *const X;
             let __b = __tmp_0.iter_at(__y) as *const X;
             if <X as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<X>>::bind(__a),
-                LvalueRefUnsafe::<Const<X>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 std::cmp::Ordering::Less
             } else if <X as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<X>>::bind(__b),
-                LvalueRefUnsafe::<Const<X>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -531,13 +531,13 @@ unsafe fn main_0() -> i32 {
             let __a = __tmp_1.iter_at(__x) as *const Mixed;
             let __b = __tmp_1.iter_at(__y) as *const Mixed;
             if <Mixed as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 std::cmp::Ordering::Less
             } else if <Mixed as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -598,13 +598,13 @@ unsafe fn main_0() -> i32 {
             let __a = __tmp_2.iter_at(__x) as *const Boolish;
             let __b = __tmp_2.iter_at(__y) as *const Boolish;
             if <Boolish as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 std::cmp::Ordering::Less
             } else if <Boolish as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -636,11 +636,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
             while <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__it),
-                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
+                BindUnsafe::bind(&__it),
+                BindUnsafe::bind(&__tmp_3),
             ) && !<RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::is_equal(
-                LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
-                LvalueRefUnsafe::<Const<RefInt>>::bind(&ri2),
+                BindUnsafe::bind(__it.iter_deref()),
+                BindUnsafe::bind(&ri2),
             ) {
                 __it.iter_inc();
             }

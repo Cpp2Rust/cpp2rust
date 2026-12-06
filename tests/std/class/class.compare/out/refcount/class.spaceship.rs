@@ -503,12 +503,8 @@ pub fn test_2() {
     ));
     assert!(
         (if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                third.as_pointer().clone()
-            ),
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                half.as_pointer().clone()
-            ),
+            Bind::bind(third.as_pointer().clone()),
+            Bind::bind(half.as_pointer().clone())
         ) {
             half.as_pointer()
         } else {
@@ -519,12 +515,8 @@ pub fn test_2() {
     );
     assert!(
         (if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                half.as_pointer().clone()
-            ),
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                third.as_pointer().clone()
-            ),
+            Bind::bind(half.as_pointer().clone()),
+            Bind::bind(third.as_pointer().clone())
         ) {
             half.as_pointer()
         } else {

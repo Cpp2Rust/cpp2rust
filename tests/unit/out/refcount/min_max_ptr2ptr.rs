@@ -18,8 +18,8 @@ fn main_0() -> i32 {
     let mut ppa: Ptr<Ptr<i32>> = (pa.as_pointer());
     let mut ppb: Ptr<Ptr<i32>> = (pb.as_pointer());
     let mut r1: i32 = (if <i32 as LessThanComparable>::is_less(
-        LvalueRef::<Const<i32>>::bind((ppa.read()).clone()),
-        LvalueRef::<Const<i32>>::bind((ppb.read()).clone()),
+        Bind::bind((ppa.read()).clone()),
+        Bind::bind((ppb.read()).clone()),
     ) {
         (ppb.read())
     } else {
@@ -27,8 +27,8 @@ fn main_0() -> i32 {
     }
     .read());
     let mut r2: i32 = (if <i32 as LessThanComparable>::is_less(
-        LvalueRef::<Const<i32>>::bind((ppb.read()).clone()),
-        LvalueRef::<Const<i32>>::bind((ppa.read()).clone()),
+        Bind::bind((ppb.read()).clone()),
+        Bind::bind((ppa.read()).clone()),
     ) {
         (ppb.read())
     } else {
@@ -43,8 +43,8 @@ fn main_0() -> i32 {
         ({
             ({
                 (if <Ptr<i32> as LessThanComparable>::is_less(
-                    LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
-                    LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
+                    Bind::bind(high.as_pointer().clone()),
+                    Bind::bind(low.as_pointer().clone()),
                 ) {
                     high.as_pointer()
                 } else {
@@ -58,8 +58,8 @@ fn main_0() -> i32 {
         ({
             ({
                 (if <Ptr<i32> as LessThanComparable>::is_less(
-                    LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
-                    LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
+                    Bind::bind(low.as_pointer().clone()),
+                    Bind::bind(high.as_pointer().clone()),
                 ) {
                     low.as_pointer()
                 } else {
@@ -73,8 +73,8 @@ fn main_0() -> i32 {
         ({
             ({
                 (if <Ptr<i32> as LessThanComparable>::is_less(
-                    LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
-                    LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
+                    Bind::bind(low.as_pointer().clone()),
+                    Bind::bind(high.as_pointer().clone()),
                 ) {
                     high.as_pointer()
                 } else {
@@ -88,8 +88,8 @@ fn main_0() -> i32 {
         ({
             ({
                 (if <Ptr<i32> as LessThanComparable>::is_less(
-                    LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
-                    LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
+                    Bind::bind(high.as_pointer().clone()),
+                    Bind::bind(low.as_pointer().clone()),
                 ) {
                     low.as_pointer()
                 } else {

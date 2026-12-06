@@ -62,13 +62,13 @@ unsafe fn main_0() -> i32 {
             let __a = __tmp_10.iter_at(__x) as *const i32;
             let __b = __tmp_10.iter_at(__y) as *const i32;
             if <i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 std::cmp::Ordering::Less
             } else if <i32 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {

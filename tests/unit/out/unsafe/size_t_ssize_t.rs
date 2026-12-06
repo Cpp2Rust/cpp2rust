@@ -37,8 +37,8 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __first = src.as_mut_ptr();
         let mut __out = (dst.as_mut_ptr() as *mut usize).cast::<u64>();
         while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__first),
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_0),
+            BindUnsafe::bind(&__first),
+            BindUnsafe::bind(&__tmp_0),
         ) {
             object_unsafe!(__value, u64, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
@@ -46,7 +46,7 @@ pub unsafe fn size_t_in_rules_3() {
             ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),
-                RvalueRefUnsafe::<u64>::bind(&raw mut __value),
+                BindUnsafe::bind(&raw mut __value),
             );
             __first.iter_inc();
             __out.iter_inc();
@@ -141,14 +141,8 @@ pub unsafe fn size_t_in_rules_3() {
             LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            &raw mut p.0,
-            RvalueRefUnsafe::<u64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut p.1,
-            RvalueRefUnsafe::<u64>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut p.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut p.1, BindUnsafe::bind(&raw mut __second));
     };
     match ((&mut (7, 8) as *mut (i32, i32)),) {
         (__tmp_5,) => {
@@ -160,14 +154,8 @@ pub unsafe fn size_t_in_rules_3() {
                 RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_5).1),
                 __this
             ));
-            MoveAssignableUnsafe::move_assign(
-                &raw mut p.0,
-                RvalueRefUnsafe::<u64>::bind(&raw mut __first),
-            );
-            MoveAssignableUnsafe::move_assign(
-                &raw mut p.1,
-                RvalueRefUnsafe::<u64>::bind(&raw mut __second),
-            );
+            MoveAssignableUnsafe::move_assign(&raw mut p.0, BindUnsafe::bind(&raw mut __first));
+            MoveAssignableUnsafe::move_assign(&raw mut p.1, BindUnsafe::bind(&raw mut __second));
         }
     };
     assert!((((p.0) == (7_u64)) && ((p2.1) == (4_u64))) && ((p3.0) == (5_u64)));
@@ -215,8 +203,8 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
-            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_8),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_8),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
@@ -239,8 +227,8 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_11 = { v.end() };
         let mut __it = (__tmp_10).clone();
         while <UnsafeRandomAccessIterator<u64> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__it),
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64>>>::bind(&__tmp_11),
+            BindUnsafe::bind(&__it),
+            BindUnsafe::bind(&__tmp_11),
         ) {
             *__it.iter_deref() = Clone::clone(&(k as u64));
             __it.iter_inc();
@@ -257,8 +245,8 @@ pub unsafe fn size_t_in_rules_3() {
             let __a: *const _ = &mut v[(1_usize)];
             let __b: *const _ = &mut __tmp_12;
             if <u64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<u64>>::bind(__a),
-                LvalueRefUnsafe::<Const<u64>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 __b
             } else {
@@ -315,7 +303,7 @@ pub unsafe fn size_t_in_rules_3() {
             let mut __tmp_16 = { v3.begin() };
             let mut __tmp_17 = { v3.end() };
             let mut __it = (__tmp_16).clone();
-            while <UnsafeRandomAccessIterator<u64 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u64 > >>::bind(&__tmp_17 ), ) && !<u64  as Cpp17EqualityComparableUnsafe<u64 >>::is_equal( LvalueRefUnsafe::<Const<u64 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<u64 >>::bind(&( k as u64 ) ), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<u64 >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( BindUnsafe::bind(&__it), BindUnsafe::bind(&__tmp_17 ), ) && !<u64  as Cpp17EqualityComparableUnsafe<u64 >>::is_equal( BindUnsafe::bind(__it.iter_deref()), BindUnsafe::bind(&( k as u64 ) ), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<u64>),
         (&mut v3.end() as *const UnsafeRandomAccessIterator<u64>),
@@ -387,8 +375,8 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut __tmp_19;
             let __b: *const _ = &mut __tmp_20;
             if <u64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<u64>>::bind(__b),
-                LvalueRefUnsafe::<Const<u64>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 __b
             } else {
@@ -402,8 +390,8 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut __tmp_21;
             let __b: *const _ = &mut ul;
             if <u64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<u64>>::bind(__a),
-                LvalueRefUnsafe::<Const<u64>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 __b
             } else {
@@ -420,8 +408,8 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut __tmp_22;
             let __b: *const _ = &mut __tmp_23;
             if <u64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<u64>>::bind(__b),
-                LvalueRefUnsafe::<Const<u64>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 __b
             } else {
@@ -482,8 +470,8 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut __tmp_24;
             let __b: *const _ = &mut __tmp_25;
             if <i64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i64>>::bind(__b),
-                LvalueRefUnsafe::<Const<i64>>::bind(__a),
+                BindUnsafe::bind(__b),
+                BindUnsafe::bind(__a),
             ) {
                 __b
             } else {
@@ -498,8 +486,8 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut __tmp_26;
             let __b: *const _ = &mut __tmp_27;
             if <i64 as LessThanComparableUnsafe>::is_less(
-                LvalueRefUnsafe::<Const<i64>>::bind(__a),
-                LvalueRefUnsafe::<Const<i64>>::bind(__b),
+                BindUnsafe::bind(__a),
+                BindUnsafe::bind(__b),
             ) {
                 __b
             } else {
@@ -531,8 +519,8 @@ unsafe fn main_0() -> i32 {
                 let __a: *const _ = &mut __tmp_28;
                 let __b: *const _ = &mut __tmp_29;
                 if <u64 as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<u64>>::bind(__b),
-                    LvalueRefUnsafe::<Const<u64>>::bind(__a),
+                    BindUnsafe::bind(__b),
+                    BindUnsafe::bind(__a),
                 ) {
                     __b
                 } else {
@@ -547,8 +535,8 @@ unsafe fn main_0() -> i32 {
                 let __a: *const _ = &mut __tmp_30;
                 let __b: *const _ = &mut __tmp_31;
                 if <u64 as LessThanComparableUnsafe>::is_less(
-                    LvalueRefUnsafe::<Const<u64>>::bind(__b),
-                    LvalueRefUnsafe::<Const<u64>>::bind(__a),
+                    BindUnsafe::bind(__b),
+                    BindUnsafe::bind(__a),
                 ) {
                     __b
                 } else {

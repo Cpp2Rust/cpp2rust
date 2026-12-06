@@ -130,11 +130,11 @@ pub fn test_3() {
         });
         MoveAssignable::move_assign(
             (*target.borrow()).0.as_pointer(),
-            RvalueRef::<i64>::bind(__first.as_pointer()),
+            Bind::bind(__first.as_pointer()),
         );
         MoveAssignable::move_assign(
             (*target.borrow()).1.as_pointer(),
-            RvalueRef::<Option<Value<i32>>>::bind(__second.as_pointer()),
+            Bind::bind(__second.as_pointer()),
         );
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
@@ -157,21 +157,21 @@ pub fn test_4() {
     )));
     assert!(
         !(<i32 as Cpp17EqualityComparable>::is_equal(
-            LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*b.borrow()).0.as_pointer()),
+            Bind::bind((*a.borrow()).0.as_pointer()),
+            Bind::bind((*b.borrow()).0.as_pointer()),
         ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*b.borrow()).1.as_pointer()),
+            Bind::bind((*a.borrow()).1.as_pointer()),
+            Bind::bind((*b.borrow()).1.as_pointer()),
         ))
     );
     assert!(
         ({
             !(!(<i32 as Cpp17EqualityComparable>::is_equal(
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+                Bind::bind((*a.borrow()).0.as_pointer()),
+                Bind::bind((*a.borrow()).0.as_pointer()),
             ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+                Bind::bind((*a.borrow()).1.as_pointer()),
+                Bind::bind((*a.borrow()).1.as_pointer()),
             )))
         })
     );
@@ -298,22 +298,22 @@ pub fn test_7() {
     assert!(
         ({
             <LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
-                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+                Bind::bind((*to_x.borrow()).0.as_pointer()),
+                Bind::bind((*to_y.borrow()).0.as_pointer()),
             ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
-                LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
+                Bind::bind((*to_x.borrow()).1.as_pointer()),
+                Bind::bind((*to_y.borrow()).1.as_pointer()),
             )
         })
     );
     (*y.borrow_mut()) = 5;
     assert!(
         !(<LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
-            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+            Bind::bind((*to_x.borrow()).0.as_pointer()),
+            Bind::bind((*to_y.borrow()).0.as_pointer()),
         ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
+            Bind::bind((*to_x.borrow()).1.as_pointer()),
+            Bind::bind((*to_y.borrow()).1.as_pointer()),
         ))
     );
 }

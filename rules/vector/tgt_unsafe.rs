@@ -169,8 +169,8 @@ unsafe fn f92<
     let mut __v: Vec<T1> = Vec::new();
     let mut __it = a0;
     while <T3 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-        LvalueRefUnsafe::<Const<T3>>::bind(&__it),
-        LvalueRefUnsafe::<Const<T3>>::bind(&a1),
+        BindUnsafe::bind(&__it),
+        BindUnsafe::bind(&a1),
     ) {
         __v.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(
@@ -222,8 +222,8 @@ unsafe fn f101<
     let mut __tmp: Vec<T1> = Vec::new();
     let mut __it = a2;
     while <T3 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-        LvalueRefUnsafe::<Const<T3>>::bind(&__it),
-        LvalueRefUnsafe::<Const<T3>>::bind(&a3),
+        BindUnsafe::bind(&__it),
+        BindUnsafe::bind(&a3),
     ) {
         __tmp.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(

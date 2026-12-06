@@ -135,14 +135,8 @@ pub unsafe fn test_3() {
                 __this,
             )
         });
-        MoveAssignableUnsafe::move_assign(
-            &raw mut target.0,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut target.1,
-            RvalueRefUnsafe::<Option<Box<i32>>>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut target.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut target.1, BindUnsafe::bind(&raw mut __second));
     };
     assert!(((target.0) == (4_i64)));
     assert!(
@@ -173,20 +167,20 @@ pub unsafe fn test_4() {
     let mut c: (i32, i32) = (2, 0);
     assert!(
         !(<i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
-            LvalueRefUnsafe::<Const<i32>>::bind(&b.0),
+            BindUnsafe::bind(&a.0),
+            BindUnsafe::bind(&b.0),
         ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&b.1),
+            BindUnsafe::bind(&a.1),
+            BindUnsafe::bind(&b.1),
         ))
     );
     assert!(
         !(!(<i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+            BindUnsafe::bind(&a.0),
+            BindUnsafe::bind(&a.0),
         ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+            BindUnsafe::bind(&a.1),
+            BindUnsafe::bind(&a.1),
         )))
     );
     assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
@@ -287,21 +281,21 @@ pub unsafe fn test_7() {
     let mut to_y: (LvalueRefUnsafe<i32>, i32) = (BindUnsafe::bind(&mut y), 0);
     assert!(
         <LvalueRefUnsafe<i32> as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+            BindUnsafe::bind(&to_x.0),
+            BindUnsafe::bind(&to_y.0),
         ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+            BindUnsafe::bind(&to_x.1),
+            BindUnsafe::bind(&to_y.1),
         )
     );
     y = 5;
     assert!(
         !(<LvalueRefUnsafe<i32> as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+            BindUnsafe::bind(&to_x.0),
+            BindUnsafe::bind(&to_y.0),
         ) && <i32 as Cpp17EqualityComparableUnsafe>::is_equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+            BindUnsafe::bind(&to_x.1),
+            BindUnsafe::bind(&to_y.1),
         ))
     );
 }

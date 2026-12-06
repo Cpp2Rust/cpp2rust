@@ -56,11 +56,11 @@ unsafe fn main_0() -> i32 {
             ));
             MoveAssignableUnsafe::move_assign(
                 &raw mut (*__tmp_1).0,
-                RvalueRefUnsafe::<*const i32>::bind(&raw mut __first),
+                BindUnsafe::bind(&raw mut __first),
             );
             MoveAssignableUnsafe::move_assign(
                 &raw mut (*__tmp_1).1,
-                RvalueRefUnsafe::<u64>::bind(&raw mut __second),
+                BindUnsafe::bind(&raw mut __second),
             );
         }
     };
@@ -111,14 +111,8 @@ unsafe fn main_0() -> i32 {
             LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.0,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.1,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut w.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut w.1, BindUnsafe::bind(&raw mut __second));
     };
     assert!(((*pw) == (3_i64)));
     let mut m: (i32, i32) = (5, 6);
@@ -131,14 +125,8 @@ unsafe fn main_0() -> i32 {
             RvalueRefUnsafe::<i32>::bind(&raw mut m.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.0,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.1,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut w.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut w.1, BindUnsafe::bind(&raw mut __second));
     };
     assert!(((*pw) == (5_i64)));
     (*{
@@ -164,14 +152,8 @@ unsafe fn main_0() -> i32 {
             LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.0,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.1,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut w.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut w.1, BindUnsafe::bind(&raw mut __second));
         &mut w
     })
     .1 = 9_i64;
@@ -185,14 +167,8 @@ unsafe fn main_0() -> i32 {
             RvalueRefUnsafe::<i32>::bind(&raw mut narrow.1),
             __this
         ));
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.0,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __first),
-        );
-        MoveAssignableUnsafe::move_assign(
-            &raw mut w.1,
-            RvalueRefUnsafe::<i64>::bind(&raw mut __second),
-        );
+        MoveAssignableUnsafe::move_assign(&raw mut w.0, BindUnsafe::bind(&raw mut __first));
+        MoveAssignableUnsafe::move_assign(&raw mut w.1, BindUnsafe::bind(&raw mut __second));
         &mut w
     })
     .0 = 10_i64;

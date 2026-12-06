@@ -578,11 +578,11 @@ fn main_0() -> i32 {
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
             while <Ptr<RefInt> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
+                Bind::bind(__it.as_pointer()),
+                Bind::bind(__last.as_pointer()),
             ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(
-                LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
+                Bind::bind(__it.borrow().iter_deref()),
+                Bind::bind(ri2.as_pointer().clone()),
             ) {
                 __it.borrow_mut().iter_inc();
             }
