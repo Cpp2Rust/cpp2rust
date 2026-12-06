@@ -2,6 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 #include "converter/rules/registry.h"
+#include "converter/converter_lib.h"
 
 #include <clang/AST/Attr.h>
 #include <clang/AST/DeclCXX.h>
@@ -640,18 +641,28 @@ static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
          bindings[n - 1].getAsType()->isReferenceType();
 }
 
-clang::QualType GetReferenceBoundToParam(clang::ASTContext &ctx,
-                                         const clang::Expr *expr,
-                                         unsigned index) {
+std::optional<TranslationRule::ReferenceMarker>
+GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
+                        unsigned index) {
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   if (index >= rule->params.size()) {
-    return {};
+    return std::nullopt;
   }
   auto &param = rule->params[index];
-  return BindsGenericToReference(param, bindings)
-             ? bindings[param.generic - 1].getAsType()
-             : clang::QualType();
+  if (param.reference_marker) {
+    return param.reference_marker;
+  }
+  if (!BindsGenericToReference(param, bindings)) {
+    return std::nullopt;
+  }
+  auto bound = bindings[param.generic - 1].getAsType();
+  if (!IsReferenceToObject(bound)) {
+    return std::nullopt;
+  }
+  return bound->isRValueReferenceType()
+             ? TranslationRule::ReferenceMarker::kRvalue
+             : TranslationRule::ReferenceMarker::kLvalue;
 }
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -659,7 +670,8 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
-  return param.is_pointer() || BindsGenericToReference(param, bindings);
+  return param.is_pointer() || param.reference_marker ||
+         BindsGenericToReference(param, bindings);
 }
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {

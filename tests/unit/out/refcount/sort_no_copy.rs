@@ -437,8 +437,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_20, __tmp_21) => {
             Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_20).clone()),
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_21).clone()),
+                LvalueRef::bind((__tmp_20).clone()),
+                LvalueRef::bind((__tmp_21).clone()),
             )
         }
     });
@@ -474,8 +474,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_22, __tmp_23) => {
             Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_22).clone()),
-                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_23).clone()),
+                LvalueRef::bind((__tmp_22).clone()),
+                LvalueRef::bind((__tmp_23).clone()),
             )
         }
     });
@@ -538,12 +538,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_26, __tmp_27) => {
             Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>::bind(
-                    (__tmp_26).clone(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>::bind(
-                    (__tmp_27).clone(),
-                ),
+                LvalueRef::bind((__tmp_26).clone()),
+                LvalueRef::bind((__tmp_27).clone()),
             )
         }
     });

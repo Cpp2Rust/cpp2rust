@@ -171,26 +171,27 @@ pub unsafe fn test_3() {
         __it
     };
     assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &found
-        ),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &lengths.end()
-        ),
+        LvalueRefUnsafe::bind(&mut found),
+        LvalueRefUnsafe::bind(&mut lengths.end())
     ));
     assert!((((*found.iter_deref()).value) == (2)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(&{
-            let mut __tmp_2 = { lengths.begin() };
-            let mut __tmp_3 = { lengths.end() };
-            let mut __it = (__tmp_2).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_3 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ) { __it.iter_inc(); }
+    assert!(match (
+        (&mut {
+            let mut __tmp_3 = { lengths.begin() };
+            let mut __tmp_4 = { lengths.end() };
+            let mut __it = (__tmp_3).clone();
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_4 ), ) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ) { __it.iter_inc(); }
             __it
-        }),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-            &lengths.end()
-        ),
-    ));
+        } as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
+        (&mut lengths.end() as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
+    ) {
+        (__tmp_2, __tmp_5) => {
+            Cpp17EqualityComparableUnsafe::is_equal(
+                LvalueRefUnsafe::bind(__tmp_2),
+                LvalueRefUnsafe::bind(__tmp_5),
+            )
+        }
+    });
 }
 pub fn main() {
     unsafe {

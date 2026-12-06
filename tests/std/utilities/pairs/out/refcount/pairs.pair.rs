@@ -176,55 +176,55 @@ pub fn test_4() {
         })
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        LvalueRef::bind(a.as_pointer()),
+        LvalueRef::bind(b.as_pointer())
     ));
     assert!(
         !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+            LvalueRef::bind(a.as_pointer())
         ))
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+        LvalueRef::bind(b.as_pointer()),
+        LvalueRef::bind(c.as_pointer())
     ));
     assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        LvalueRef::bind(a.as_pointer()),
+        LvalueRef::bind(a.as_pointer())
     ));
     assert!(
         !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+            LvalueRef::bind(b.as_pointer()),
+            LvalueRef::bind(c.as_pointer())
         ))
     );
     assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+        LvalueRef::bind(b.as_pointer()),
+        LvalueRef::bind(c.as_pointer())
     ));
     assert!(
         !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(a.as_pointer())
         ))
     );
     assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
+        LvalueRef::bind(c.as_pointer()),
+        LvalueRef::bind(a.as_pointer())
     ));
     assert!(
         !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
-            LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+            LvalueRef::bind(a.as_pointer()),
+            LvalueRef::bind(b.as_pointer())
         ))
     );
     let mut ordered: bool = (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(a.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
+        LvalueRef::bind(a.as_pointer()),
+        LvalueRef::bind(b.as_pointer()),
     )) && (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(b.as_pointer()),
-        LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(c.as_pointer()),
+        LvalueRef::bind(b.as_pointer()),
+        LvalueRef::bind(c.as_pointer()),
     ));
     assert!(ordered);
 }

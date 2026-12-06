@@ -479,37 +479,47 @@ unsafe fn main_0() -> i32 {
             && ((bag_vec[(2_usize)].items[(1_usize)].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
-            let mut __tmp_7 = { bag_vec.begin() };
-            let mut __tmp_8 = { bag_vec.end() };
-            let mut __it = (__tmp_7).clone();
-            while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_8 ), ) && !<Bag  as Cpp17EqualityComparableUnsafe<Bag >>::is_equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ) { __it.iter_inc(); }
+    assert!(match (
+        (&mut {
+            let mut __tmp_8 = { bag_vec.begin() };
+            let mut __tmp_9 = { bag_vec.end() };
+            let mut __it = (__tmp_8).clone();
+            while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_9 ), ) && !<Bag  as Cpp17EqualityComparableUnsafe<Bag >>::is_equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ) { __it.iter_inc(); }
             __it
-        }),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-            &bag_vec.begin().iter_add(1_isize)
-        ),
-    ));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
-            let mut __tmp_9 = { bag_vec.begin() };
-            let mut __tmp_10 = { bag_vec.end() };
-            let mut __best = __tmp_9.clone();
+        } as *const UnsafeRandomAccessIterator<Bag>),
+        (&mut bag_vec.begin().iter_add(1_isize) as *const UnsafeRandomAccessIterator<Bag>),
+    ) {
+        (__tmp_7, __tmp_10) => {
+            Cpp17EqualityComparableUnsafe::is_equal(
+                LvalueRefUnsafe::bind(__tmp_7),
+                LvalueRefUnsafe::bind(__tmp_10),
+            )
+        }
+    });
+    assert!(match (
+        (&mut {
+            let mut __tmp_12 = { bag_vec.begin() };
+            let mut __tmp_13 = { bag_vec.end() };
+            let mut __best = __tmp_12.clone();
             if <UnsafeRandomAccessIterator<Bag> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_9),
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_10),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_12),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&__tmp_13),
             ) {
-                let mut __it = (__tmp_9).clone();
+                let mut __it = (__tmp_12).clone();
                 __it.iter_inc();
-                while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_10 ), ) { if <Bag  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<Bag >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); }
+                while <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_13 ), ) { if <Bag  as LessThanComparableUnsafe>::is_less( LvalueRefUnsafe::<Const<Bag >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), ) { __best = __it.clone(); } __it.iter_inc(); }
             }
             __best
-        }),
-        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-            &bag_vec.begin().iter_add(2_isize)
-        ),
-    ));
+        } as *const UnsafeRandomAccessIterator<Bag>),
+        (&mut bag_vec.begin().iter_add(2_isize) as *const UnsafeRandomAccessIterator<Bag>),
+    ) {
+        (__tmp_11, __tmp_14) => {
+            Cpp17EqualityComparableUnsafe::is_equal(
+                LvalueRefUnsafe::bind(__tmp_11),
+                LvalueRefUnsafe::bind(__tmp_14),
+            )
+        }
+    });
     assert!(
         (({
             let __a: *const _ = &mut bags[(0) as usize];
@@ -551,12 +561,17 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(
-            &bag_map.find(&bags[(1) as usize])
-        ),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(&bag_map.end()),
-    ));
+    assert!(match (
+        (&mut bag_map.find(&bags[(1) as usize]) as *const UnsafeBidirectionalIterator<(Bag, i32)>),
+        (&mut bag_map.end() as *const UnsafeBidirectionalIterator<(Bag, i32)>),
+    ) {
+        (__tmp_15, __tmp_16) => {
+            Cpp17EqualityComparableUnsafe::is_equal(
+                LvalueRefUnsafe::bind(__tmp_15),
+                LvalueRefUnsafe::bind(__tmp_16),
+            )
+        }
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({
@@ -575,12 +590,12 @@ unsafe fn main_0() -> i32 {
         __v
     });
     {
-        let mut __tmp_11 = { moves.begin() };
-        let __n = moves.end().iter_distance(&__tmp_11);
+        let mut __tmp_17 = { moves.begin() };
+        let __n = moves.end().iter_distance(&__tmp_17);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_11.iter_at(__x) as *const MoveOnly;
-            let __b = __tmp_11.iter_at(__y) as *const MoveOnly;
+            let __a = __tmp_17.iter_at(__x) as *const MoveOnly;
+            let __b = __tmp_17.iter_at(__y) as *const MoveOnly;
             if <MoveOnly as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<MoveOnly>>::bind(__a),
                 LvalueRefUnsafe::<Const<MoveOnly>>::bind(__b),
@@ -597,10 +612,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_11.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_17.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_11.iter_at(__i), __v);
+            std::ptr::write(__tmp_17.iter_at(__i), __v);
         }
     };
     assert!(
@@ -608,12 +623,12 @@ unsafe fn main_0() -> i32 {
             && ((moves[(2_usize)].v) == (3))
     );
     {
-        let mut __tmp_12 = { moves.begin() };
-        let __n = moves.end().iter_distance(&__tmp_12);
+        let mut __tmp_18 = { moves.begin() };
+        let __n = moves.end().iter_distance(&__tmp_18);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_12.iter_at(__x) as *const _;
-            let __b = __tmp_12.iter_at(__y) as *const _;
+            let __a = __tmp_18.iter_at(__x) as *const _;
+            let __b = __tmp_18.iter_at(__y) as *const _;
             if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
                 |a: *const MoveOnly, b: *const MoveOnly| -> bool {
                     unsafe {
@@ -640,10 +655,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_12.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_18.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_12.iter_at(__i), __v);
+            std::ptr::write(__tmp_18.iter_at(__i), __v);
         }
     };
     assert!(

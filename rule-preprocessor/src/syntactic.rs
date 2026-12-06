@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 
 use crate::ir::{
     Access, BodyFragment, Bound, Elems, ElemsKind, FileIr, FnIr, GenericCallInner, MethodCallInner,
-    Model, PlaceholderInner, RefExprInner, RuleIr, RulesIR, TypeInfo, TypeIr,
+    Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR, TypeInfo, TypeIr,
 };
 
 /// Classify a type AST node as refcount pointer (`Ptr<T>`), unsafe pointer
@@ -41,6 +41,18 @@ fn pointer_flags(ty: &ast::Type) -> (bool, bool) {
         "type cannot be both refcount and unsafe pointer"
     );
     flags
+}
+
+fn reference_marker(ty: &ast::Type) -> Option<ReferenceMarker> {
+    let ast::Type::PathType(path) = ty else {
+        return None;
+    };
+    let segment = path.path()?.segment()?;
+    match segment.name_ref()?.text().as_str() {
+        "LvalueRef" | "LvalueRefUnsafe" => Some(ReferenceMarker::Lvalue),
+        "RvalueRef" | "RvalueRefUnsafe" => Some(ReferenceMarker::Rvalue),
+        _ => None,
+    }
 }
 
 /// The text of a type without its lifetimes, which only matter to rustc when
@@ -466,6 +478,7 @@ struct ParamInfo {
     is_refcount_pointer: bool,
     is_unsafe_pointer: bool,
     is_mut_ref: bool,
+    reference_marker: Option<ReferenceMarker>,
     is_va_args: bool,
     is_init: bool,
     cpp_type: Option<String>,
@@ -515,6 +528,7 @@ impl<'a> FnIrBuilder<'a> {
                 is_refcount_pointer,
                 is_unsafe_pointer,
                 is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
+                reference_marker: reference_marker(&ty),
                 is_va_args,
                 is_init,
                 cpp_type,
@@ -547,6 +561,7 @@ impl<'a> FnIrBuilder<'a> {
                 cpp_type: None,
                 elems: None,
                 generic: None,
+                reference_marker: None,
             })
         }
     }
@@ -895,6 +910,7 @@ impl<'a> FnIrBuilder<'a> {
                         generic: generic_names
                             .contains(&p.ty)
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
+                        reference_marker: p.reference_marker,
                     },
                 )
             })
@@ -1007,6 +1023,7 @@ impl<'a> TypeIrBuilder<'a> {
                 cpp_type: None,
                 elems: elems(&ty),
                 generic: None,
+                reference_marker: None,
             },
         }
     }

@@ -7177,12 +7177,13 @@ std::string Converter::ConvertIRFragment(
         value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
-      if (auto bound =
-              RuleRegistry::GetReferenceBoundToParam(ctx_, expr, arg_idx);
-          !bound.isNull() && IsReferenceToObject(bound)) {
-        value = std::format("{}::bind({})",
-                            GetReferenceMarker(bound->isRValueReferenceType()),
-                            value);
+      if (auto marker =
+              RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx)) {
+        value = std::format(
+            "{}::bind({})",
+            GetReferenceMarker(*marker ==
+                               TranslationRule::ReferenceMarker::kRvalue),
+            value);
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

@@ -45,8 +45,8 @@ fn main_0() -> i32 {
         match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
             (__tmp_3,) => {
                 WeaklyEqualityComparableWith::is_not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(it.as_pointer()),
-                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind((__tmp_3).clone()),
+                    LvalueRef::bind(it.as_pointer()),
+                    LvalueRef::bind((__tmp_3).clone()),
                 )
             }
         }

@@ -250,43 +250,31 @@ fn f34<
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-    )
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a0, a1)
 }
 
 fn f30<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-    )
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a1, a0)
 }
 
 fn f31<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-    )
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a1, a0)
 }
 
 fn f32<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: Ptr<(Value<T1>, Value<T2>)>,
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-        LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-    )
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(a0, a1)
 }
 
 fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(

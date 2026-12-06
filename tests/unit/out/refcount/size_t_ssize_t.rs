@@ -122,12 +122,8 @@ pub fn size_t_in_rules_3() {
     ) {
         (__tmp_2, __tmp_4) => {
             WeaklyEqualityComparableWith::is_not_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<u64>, Value<u64>)>>>::bind(
-                    (__tmp_2).clone(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<u64>, Value<u64>)>>>::bind(
-                    (__tmp_4).clone(),
-                ),
+                LvalueRef::bind((__tmp_2).clone()),
+                LvalueRef::bind((__tmp_4).clone()),
             )
         }
     });
@@ -424,8 +420,8 @@ pub fn size_t_in_rules_3() {
     ) {
         (__tmp_18, __tmp_20) => {
             WeaklyEqualityComparableWith::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<u64>>>::bind((__tmp_18).clone()),
-                LvalueRef::<Const<RandomAccessIterator<u64>>>::bind((__tmp_20).clone()),
+                LvalueRef::bind((__tmp_18).clone()),
+                LvalueRef::bind((__tmp_20).clone()),
             )
         }
     });

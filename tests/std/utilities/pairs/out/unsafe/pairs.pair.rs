@@ -190,55 +190,55 @@ pub unsafe fn test_4() {
         )))
     );
     assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        LvalueRefUnsafe::bind(&mut a),
+        LvalueRefUnsafe::bind(&mut b)
     ));
     assert!(
         !(<(i32, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::bind(&mut b),
+            LvalueRefUnsafe::bind(&mut a)
         ))
     );
     assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+        LvalueRefUnsafe::bind(&mut b),
+        LvalueRefUnsafe::bind(&mut c)
     ));
     assert!(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        LvalueRefUnsafe::bind(&mut a),
+        LvalueRefUnsafe::bind(&mut a)
     ));
     assert!(
         !(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+            LvalueRefUnsafe::bind(&mut b),
+            LvalueRefUnsafe::bind(&mut c)
         ))
     );
     assert!(<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+        LvalueRefUnsafe::bind(&mut b),
+        LvalueRefUnsafe::bind(&mut c)
     ));
     assert!(
         !(<(i32, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::bind(&mut a),
+            LvalueRefUnsafe::bind(&mut a)
         ))
     );
     assert!(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+        LvalueRefUnsafe::bind(&mut c),
+        LvalueRefUnsafe::bind(&mut a)
     ));
     assert!(
         !(!<(i32, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::bind(&mut a),
+            LvalueRefUnsafe::bind(&mut b)
         ))
     );
     let mut ordered: bool = (<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+        LvalueRefUnsafe::bind(&mut a),
+        LvalueRefUnsafe::bind(&mut b),
     )) && (<(i32, i32) as LessThanComparableUnsafe>::is_less(
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
-        LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+        LvalueRefUnsafe::bind(&mut b),
+        LvalueRefUnsafe::bind(&mut c),
     ));
     assert!(ordered);
 }

@@ -446,7 +446,8 @@ std::string ConverterRefCount::ConvertPointerReceiver(
 
 bool ConverterRefCount::ParamIsElementPtr(clang::Expr *expr, clang::Expr *arg,
                                           unsigned index) {
-  if (!RuleRegistry::ParamIsPointer(ctx_, expr, index)) {
+  if (!RuleRegistry::ParamIsPointer(ctx_, expr, index) ||
+      RuleRegistry::GetParamReferenceMarker(ctx_, expr, index)) {
     return false;
   }
   auto type = arg->getType().getNonReferenceType();
