@@ -341,6 +341,141 @@ pub fn test_6() {
     ));
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
 }
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[byte_size(4)]
+pub struct p1_some_relations_Deadline {
+    #[offset(0)]
+    pub day: i32,
+}
+impl p1_some_relations_Deadline {
+    pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
+        return ({ this.with(|__s| __s.day) } > { other.with(|__s| __s.day) });
+    }
+    pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_some_relations_Deadline>) -> bool {
+        return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
+    }
+}
+comparisons!(
+    p1_some_relations_Deadline,
+    is_greater = |__lhs, __rhs| {
+        ({ p1_some_relations_Deadline::operator_gt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ p1_some_relations_Deadline::operator_le((__lhs).clone(), (__rhs).clone()) })
+    },
+);
+const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
+pub fn test_7() {
+    let early: Value<p1_some_relations_Deadline> =
+        Rc::new(RefCell::new(p1_some_relations_Deadline { day: 3 }));
+    let late: Value<p1_some_relations_Deadline> =
+        Rc::new(RefCell::new(p1_some_relations_Deadline { day: 9 }));
+    assert!(({ p1_some_relations_Deadline::operator_gt(late.as_pointer(), early.as_pointer(),) }));
+    assert!(!({ p1_some_relations_Deadline::operator_gt(early.as_pointer(), late.as_pointer(),) }));
+    assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), late.as_pointer(),) }));
+    assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), early.as_pointer(),) }));
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[byte_size(4)]
+pub struct p1_one_direction_with_other_type_Temperature {
+    #[offset(0)]
+    pub degrees: i32,
+}
+impl p1_one_direction_with_other_type_Temperature {
+    pub fn operator_lt(this: Ptr<Self>, other: Ptr<i32>) -> bool {
+        return ({ this.with(|__s| __s.degrees) } < { (other.read()) });
+    }
+    pub fn operator_ge(this: Ptr<Self>, other: Ptr<i32>) -> bool {
+        return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
+    }
+}
+comparisons!(
+    p1_one_direction_with_other_type_Temperature,
+    i32,
+    is_less = |__lhs, __rhs| {
+        ({
+            p1_one_direction_with_other_type_Temperature::operator_lt(
+                (__lhs).clone(),
+                (__rhs).clone(),
+            )
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({
+            p1_one_direction_with_other_type_Temperature::operator_ge(
+                (__lhs).clone(),
+                (__rhs).clone(),
+            )
+        })
+    },
+);
+const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
+pub fn test_8() {
+    let cold: Value<p1_one_direction_with_other_type_Temperature> =
+        Rc::new(RefCell::new(p1_one_direction_with_other_type_Temperature {
+            degrees: -5_i32,
+        }));
+    assert!(
+        ({
+            let _other: Value<i32> = Rc::new(RefCell::new(0));
+            p1_one_direction_with_other_type_Temperature::operator_lt(
+                cold.as_pointer(),
+                _other.as_pointer(),
+            )
+        })
+    );
+    assert!(
+        !({
+            let _other: Value<i32> = Rc::new(RefCell::new(-10_i32));
+            p1_one_direction_with_other_type_Temperature::operator_lt(
+                cold.as_pointer(),
+                _other.as_pointer(),
+            )
+        })
+    );
+    assert!(
+        ({
+            let _other: Value<i32> = Rc::new(RefCell::new(-5_i32));
+            p1_one_direction_with_other_type_Temperature::operator_ge(
+                cold.as_pointer(),
+                _other.as_pointer(),
+            )
+        })
+    );
+    assert!(
+        !({
+            let _other: Value<i32> = Rc::new(RefCell::new(0));
+            p1_one_direction_with_other_type_Temperature::operator_ge(
+                cold.as_pointer(),
+                _other.as_pointer(),
+            )
+        })
+    );
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -349,6 +484,8 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_4() });
     ({ test_6() });
+    ({ test_7() });
+    ({ test_8() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

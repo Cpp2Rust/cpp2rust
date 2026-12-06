@@ -617,7 +617,7 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            while <*mut RefInt as NotEqualComparableUnsafe>::is_not_equal(
                 (&__it).bind(),
                 (&__tmp_3).bind(),
             ) && !<RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::is_equal(

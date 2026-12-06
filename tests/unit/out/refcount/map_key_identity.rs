@@ -150,7 +150,7 @@ fn main_0() -> i32 {
             ))
             .as_pointer(),)
             {
-                (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
+                (__tmp_2,) => NotEqualComparable::is_not_equal(
                     (b_it.as_pointer()).bind(),
                     ((__tmp_2).clone()).bind(),
                 ),
@@ -260,7 +260,7 @@ fn main_0() -> i32 {
                 ))
                 .as_pointer(),)
                 {
-                    (__tmp_3,) => WeaklyEqualityComparableWith::is_not_equal(
+                    (__tmp_3,) => NotEqualComparable::is_not_equal(
                         (first_it.as_pointer()).bind(),
                         ((__tmp_3).clone()).bind(),
                     ),

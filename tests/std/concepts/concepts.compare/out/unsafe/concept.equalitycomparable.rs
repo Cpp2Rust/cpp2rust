@@ -167,10 +167,10 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
+        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
         __it
     };
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+    assert!(NotEqualComparableUnsafe::is_not_equal(
         (&mut found).bind(),
         (&mut lengths.end()).bind()
     ));
@@ -180,7 +180,7 @@ pub unsafe fn test_3() {
             let mut __tmp_3 = { lengths.begin() };
             let mut __tmp_4 = { lengths.end() };
             let mut __it = (__tmp_3).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparableUnsafe>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparableUnsafe<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
         (&mut lengths.end() as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
@@ -189,6 +189,44 @@ pub unsafe fn test_3() {
             Cpp17EqualityComparableUnsafe::is_equal((__tmp_2).bind(), (__tmp_5).bind())
         }
     });
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+pub struct p1_not_equal_only_Code {
+    pub value: i32,
+}
+impl p1_not_equal_only_Code {
+    pub unsafe fn operator_ne(this: *const Self, other: *const p1_not_equal_only_Code) -> bool {
+        return (((*this).value) != ((*other).value));
+    }
+}
+comparisons_unsafe!(
+    p1_not_equal_only_Code,
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs) })
+    },
+);
+const _: () = assert!(!(false), "!std::equality_comparable<Code>");
+pub unsafe fn test_4() {
+    let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
+    let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
+    assert!((unsafe { p1_not_equal_only_Code::operator_ne(&raw const a, &b,) }));
+    assert!(
+        !(unsafe {
+            let _other: *const p1_not_equal_only_Code = &a;
+            p1_not_equal_only_Code::operator_ne(&raw const a, _other)
+        })
+    );
 }
 pub fn main() {
     unsafe {
@@ -200,6 +238,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_1() });
     (unsafe { test_2() });
     (unsafe { test_3() });
+    (unsafe { test_4() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

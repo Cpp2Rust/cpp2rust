@@ -168,7 +168,7 @@ impl crate::Cpp17EqualityComparable for AnyPtr {
     }
 }
 
-impl crate::WeaklyEqualityComparableWith for AnyPtr {
+impl crate::NotEqualComparable for AnyPtr {
     type NotEqualResult = bool;
 
     fn not_equal(

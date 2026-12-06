@@ -319,7 +319,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_16).bind(),
         ) {
@@ -341,7 +341,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_17 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_17).bind(),
         ) {
@@ -363,7 +363,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_18 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut u32 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_18).bind(),
         ) {
@@ -383,7 +383,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_19 = { src1.as_ptr().add(src1.len()) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
-        while <*const u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*const u32 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_19).bind(),
         ) {
@@ -408,7 +408,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_20 = { start.offset((len) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
-        while <*const u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*const u8 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_20).bind(),
         ) {

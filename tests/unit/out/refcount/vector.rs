@@ -198,7 +198,7 @@ fn main_0() -> i32 {
         let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
-        while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <RandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -715,7 +715,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {
@@ -752,7 +752,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {
@@ -782,7 +782,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<f64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {
@@ -815,7 +815,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<Wrapped>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {
@@ -850,7 +850,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {

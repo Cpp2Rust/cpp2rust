@@ -147,19 +147,18 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        impl<T: Cv + 'static> crate::NotEqualComparable for $name<T>
         where
-            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+            T::Object: crate::NotEqualComparable + ByteRepr,
         {
-            type NotEqualResult =
-                <T::Object as crate::WeaklyEqualityComparableWith>::NotEqualResult;
+            type NotEqualResult = <T::Object as crate::NotEqualComparable>::NotEqualResult;
 
             fn not_equal(
                 __return: Ptr<Self::NotEqualResult>,
                 a: LvalueRef<Const<Self>>,
                 b: LvalueRef<Const<Self>>,
             ) {
-                <T::Object as crate::WeaklyEqualityComparableWith>::not_equal(
+                <T::Object as crate::NotEqualComparable>::not_equal(
                     __return,
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
@@ -167,7 +166,7 @@ macro_rules! reference {
             }
 
             fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-                <T::Object as crate::WeaklyEqualityComparableWith>::is_not_equal(
+                <T::Object as crate::NotEqualComparable>::is_not_equal(
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
                 )
@@ -388,9 +387,7 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
-            for $name<T>
-        {
+        impl<T: crate::NotEqualComparableUnsafe> crate::NotEqualComparableUnsafe for $name<T> {
             type NotEqualResult = T::NotEqualResult;
 
             unsafe fn not_equal(
@@ -452,7 +449,7 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+        impl<T: crate::NotEqualComparableUnsafe> crate::NotEqualComparableUnsafe
             for $name<Const<T>>
         {
             type NotEqualResult = T::NotEqualResult;

@@ -1,6 +1,7 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <algorithm>
 #include <cassert>
+#include <concepts>
 #include <vector>
 
 // N4950 [concept.equalitycomparable]/1.3: t != u is the opposite of t == u,
@@ -62,9 +63,29 @@ void test() {
 }
 } // namespace p1_different_types
 
+// N4950 [concept.equalitycomparable]/1, [over.match.oper]/3.4: a != b is
+// rewritten from a == b, but a == b is never rewritten from a != b, so a type
+// with only operator!= does not model equality_comparable.
+namespace p1_not_equal_only {
+struct Code {
+  int value;
+  bool operator!=(const Code &other) const { return value != other.value; }
+};
+
+static_assert(!std::equality_comparable<Code>);
+
+void test() {
+  Code a{1};
+  Code b{2};
+  assert(a != b);
+  assert(!(a != a));
+}
+} // namespace p1_not_equal_only
+
 int main() {
   p1_3_not_equal::test();
   p1_2_reversed_operands::test();
   p1_different_types::test();
+  p1_not_equal_only::test();
   return 0;
 }

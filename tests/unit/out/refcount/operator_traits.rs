@@ -204,7 +204,7 @@ fn main_0() -> i32 {
         ({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
@@ -223,7 +223,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while <RandomAccessIterator<Eq> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
@@ -266,7 +266,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(cmps.decay().begin()));
             let __last: Value<RandomAccessIterator<Cmp>> =
                 Rc::new(RefCell::new(cmps.decay().end()));
-            while <RandomAccessIterator<Cmp> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Cmp> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) && !<Cmp as Cpp17EqualityComparable<Cmp>>::is_equal(
@@ -297,7 +297,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(frees.decay().begin()));
             let __last: Value<RandomAccessIterator<Free>> =
                 Rc::new(RefCell::new(frees.decay().end()));
-            while <RandomAccessIterator<Free> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<Free> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) && !<Free as Cpp17EqualityComparable<Free>>::is_equal(

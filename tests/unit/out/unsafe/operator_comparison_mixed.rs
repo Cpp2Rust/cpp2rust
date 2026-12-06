@@ -47,6 +47,10 @@ comparisons_unsafe!(
     is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), (*__rhs),) }) },
     is_not_equal = |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), (*__rhs),) }) },
     is_less = |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), (*__rhs),) }) },
+    is_greater =
+        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) },
 );
 comparisons_unsafe!(
     i32,
@@ -69,6 +73,18 @@ comparisons_unsafe!(
             operator_lt_2(_a, __rhs)
         })
     },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: f64 = ((*__lhs) as f64);
+            operator_gt_3(_a, __rhs)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i64 = ((*__lhs) as i64);
+            operator_le_4(_a, __rhs)
+        })
+    },
 );
 comparisons_unsafe!(
     S,
@@ -79,6 +95,9 @@ comparisons_unsafe!(
         |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) },
     is_less =
         |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_greater = |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), (*__rhs),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) }) },
 );
 comparisons_unsafe!(
     f64,
@@ -101,6 +120,18 @@ comparisons_unsafe!(
             operator_lt_2(_a, __rhs)
         })
     },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: f64 = (*__lhs);
+            operator_gt_3(_a, __rhs)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i64 = ((*__lhs) as i64);
+            operator_le_4(_a, __rhs)
+        })
+    },
 );
 comparisons_unsafe!(
     S,
@@ -111,6 +142,9 @@ comparisons_unsafe!(
         |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) },
     is_less =
         |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_greater =
+        |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) }) },
+    is_less_equal = |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), (*__rhs),) }) },
 );
 comparisons_unsafe!(
     i64,
@@ -131,6 +165,34 @@ comparisons_unsafe!(
         (unsafe {
             let _a: i32 = ((*__lhs) as i32);
             operator_lt_2(_a, __rhs)
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: f64 = ((*__lhs) as f64);
+            operator_gt_3(_a, __rhs)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i64 = (*__lhs);
+            operator_le_4(_a, __rhs)
+        })
+    },
+);
+comparisons_unsafe!(
+    S,
+    *const libc::c_char,
+    is_greater_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), (*__rhs),) }) },
+);
+comparisons_unsafe!(
+    *const libc::c_char,
+    S,
+    is_greater_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const libc::c_char = (*__lhs);
+            operator_ge_5(_a, __rhs)
         })
     },
 );

@@ -8,10 +8,11 @@ use std::marker::PhantomData;
 use std::rc::Rc;
 
 use crate::{
-    ByteRepr, Const, EqualityComparable, EqualityComparableUnsafe, LessThanComparable,
-    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MapNode, PartiallyOrderedWith,
-    PartiallyOrderedWithUnsafe, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, TotallyOrdered,
-    TotallyOrderedUnsafe, UnsafeMapNode, Value,
+    ByteRepr, Const, EqualityComparable, EqualityComparableUnsafe, GreaterEqualComparable,
+    GreaterEqualComparableUnsafe, GreaterThanComparable, GreaterThanComparableUnsafe,
+    LessEqualComparable, LessEqualComparableUnsafe, LessThanComparable, LessThanComparableUnsafe,
+    LvalueRef, LvalueRefUnsafe, MapNode, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr,
+    TotallyOrdered, TotallyOrderedUnsafe, UnsafeMapNode, Value,
 };
 
 pub trait CppIterator<T>: Clone {
@@ -190,16 +191,14 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T: 'static> crate::WeaklyEqualityComparableWith for $name<T> {
+        impl<T: 'static> crate::NotEqualComparable for $name<T> {
             type NotEqualResult = bool;
             fn not_equal(
                 __return: Ptr<bool>,
                 this: LvalueRef<Const<Self>>,
                 rhs: LvalueRef<Const<Self>>,
             ) {
-                __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(
-                    this, rhs,
-                ));
+                __return.write(<Self as crate::NotEqualComparable>::is_not_equal(this, rhs));
             }
             fn is_not_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
                 this.as_pointer().with(|it| it.never())
@@ -227,7 +226,7 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T> crate::WeaklyEqualityComparableWithUnsafe for $name<T> {
+        impl<T> crate::NotEqualComparableUnsafe for $name<T> {
             type NotEqualResult = bool;
             unsafe fn not_equal(
                 __return: *mut bool,
@@ -235,11 +234,9 @@ macro_rules! uninhabited_iterator {
                 rhs: LvalueRefUnsafe<Const<Self>>,
             ) {
                 unsafe {
-                    __return.write(
-                        <Self as crate::WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                            this, rhs,
-                        ),
-                    )
+                    __return.write(<Self as crate::NotEqualComparableUnsafe>::is_not_equal(
+                        this, rhs,
+                    ))
                 }
             }
             unsafe fn is_not_equal(
@@ -359,7 +356,7 @@ impl<T: 'static> crate::Cpp17EqualityComparable for BidirectionalIterator<T> {
     }
 }
 
-impl<T: 'static> crate::WeaklyEqualityComparableWith for BidirectionalIterator<T> {
+impl<T: 'static> crate::NotEqualComparable for BidirectionalIterator<T> {
     type NotEqualResult = bool;
     fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_not_equal(this, rhs));
@@ -447,7 +444,7 @@ impl<T> crate::Cpp17EqualityComparableUnsafe for UnsafeBidirectionalIterator<T> 
     }
 }
 
-impl<T> crate::WeaklyEqualityComparableWithUnsafe for UnsafeBidirectionalIterator<T> {
+impl<T> crate::NotEqualComparableUnsafe for UnsafeBidirectionalIterator<T> {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __return: *mut bool,
@@ -659,7 +656,7 @@ impl<T: ByteRepr> crate::Cpp17EqualityComparable for RandomAccessIterator<T> {
     }
 }
 
-impl<T: ByteRepr> crate::WeaklyEqualityComparableWith for RandomAccessIterator<T> {
+impl<T: ByteRepr> crate::NotEqualComparable for RandomAccessIterator<T> {
     type NotEqualResult = bool;
     fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_not_equal(this, rhs));
@@ -687,10 +684,8 @@ impl<T: ByteRepr> LessThanComparable for RandomAccessIterator<T> {
     }
 }
 
-impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
+impl<T: ByteRepr> GreaterThanComparable for RandomAccessIterator<T> {
     type GreaterResult = bool;
-    type LessEqualResult = bool;
-    type GreaterEqualResult = bool;
     fn greater(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_greater(this, rhs));
     }
@@ -701,6 +696,10 @@ impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
             })
         })
     }
+}
+
+impl<T: ByteRepr> LessEqualComparable for RandomAccessIterator<T> {
+    type LessEqualResult = bool;
     fn less_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_less_equal(this, rhs));
     }
@@ -711,6 +710,10 @@ impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
             })
         })
     }
+}
+
+impl<T: ByteRepr> GreaterEqualComparable for RandomAccessIterator<T> {
+    type GreaterEqualResult = bool;
     fn greater_equal(
         __return: Ptr<bool>,
         this: LvalueRef<Const<Self>>,
@@ -748,7 +751,7 @@ impl<T> crate::Cpp17EqualityComparableUnsafe for UnsafeRandomAccessIterator<T> {
     }
 }
 
-impl<T> crate::WeaklyEqualityComparableWithUnsafe for UnsafeRandomAccessIterator<T> {
+impl<T> crate::NotEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __return: *mut bool,
@@ -790,10 +793,8 @@ impl<T> LessThanComparableUnsafe for UnsafeRandomAccessIterator<T> {
     }
 }
 
-impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
+impl<T> GreaterThanComparableUnsafe for UnsafeRandomAccessIterator<T> {
     type GreaterResult = bool;
-    type LessEqualResult = bool;
-    type GreaterEqualResult = bool;
     unsafe fn greater(
         __return: *mut bool,
         this: LvalueRefUnsafe<Const<Self>>,
@@ -811,6 +812,10 @@ impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
             }
         }
     }
+}
+
+impl<T> LessEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
+    type LessEqualResult = bool;
     unsafe fn less_equal(
         __return: *mut bool,
         this: LvalueRefUnsafe<Const<Self>>,
@@ -828,6 +833,10 @@ impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
             }
         }
     }
+}
+
+impl<T> GreaterEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
+    type GreaterEqualResult = bool;
     unsafe fn greater_equal(
         __return: *mut bool,
         this: LvalueRefUnsafe<Const<Self>>,
@@ -865,7 +874,7 @@ macro_rules! iter_step {
                 Rc::new(RefCell::new(self))
             }
             fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
-                <Self as crate::WeaklyEqualityComparableWith>::is_not_equal(
+                <Self as crate::NotEqualComparable>::is_not_equal(
                     LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(cur)),
                     LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(end)),
                 )
@@ -889,7 +898,7 @@ macro_rules! iter_step_unsafe {
             }
             fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
                 unsafe {
-                    <Self as crate::WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+                    <Self as crate::NotEqualComparableUnsafe>::is_not_equal(
                         LvalueRefUnsafe::<Const<Self>>::bind(&raw const *cur),
                         LvalueRefUnsafe::<Const<Self>>::bind(&raw const *end),
                     )

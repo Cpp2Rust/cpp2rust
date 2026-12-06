@@ -30,7 +30,7 @@ where
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
-    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T1 as NotEqualComparable>::is_not_equal(
         __first.as_pointer().bind(),
         __last.as_pointer().bind(),
     ) {
@@ -52,7 +52,7 @@ fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
 ) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T1 as NotEqualComparable>::is_not_equal(
         __it.as_pointer().bind(),
         __last.as_pointer().bind(),
     ) && !<T3 as Cpp17EqualityComparable<T2>>::is_equal(
@@ -88,12 +88,12 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __best = __it.borrow().clone();
-    if <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+    if <T1 as NotEqualComparable>::is_not_equal(
         __it.as_pointer().bind(),
         __last.as_pointer().bind(),
     ) {
         __it.borrow_mut().iter_inc();
-        while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        while <T1 as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -127,7 +127,7 @@ fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopy
     } else {
         let mut __write = __it.borrow().clone();
         __it.borrow_mut().iter_inc();
-        while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+        while <T1 as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -150,7 +150,7 @@ fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopy
 fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T1 as NotEqualComparable>::is_not_equal(
         __it.as_pointer().bind(),
         __last.as_pointer().bind(),
     ) {
@@ -164,7 +164,7 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while <T1 as WeaklyEqualityComparableWith>::is_not_equal(
+    while <T1 as NotEqualComparable>::is_not_equal(
         __it.as_pointer().bind(),
         __last.as_pointer().bind(),
     ) {

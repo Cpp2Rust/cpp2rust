@@ -129,10 +129,9 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32)
         & ((match ((&mut distinct.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),) {
-            (__tmp_2,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                (&mut b_it).bind(),
-                (__tmp_2).bind(),
-            ),
+            (__tmp_2,) => {
+                NotEqualComparableUnsafe::is_not_equal((&mut b_it).bind(), (__tmp_2).bind())
+            }
         }) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
@@ -194,10 +193,9 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((match ((&mut equivalent.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
-                (__tmp_3,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                    (&mut first_it).bind(),
-                    (__tmp_3).bind(),
-                ),
+                (__tmp_3,) => {
+                    NotEqualComparableUnsafe::is_not_equal((&mut first_it).bind(), (__tmp_3).bind())
+                }
             }) as i32))
             != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;

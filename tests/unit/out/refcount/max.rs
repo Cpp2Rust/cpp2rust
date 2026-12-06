@@ -128,12 +128,12 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
         let mut __best = __it.borrow().clone();
-        if <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        if <Ptr<i32> as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
             __it.borrow_mut().iter_inc();
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<i32> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {

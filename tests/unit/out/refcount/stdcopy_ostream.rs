@@ -32,7 +32,7 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(__tmp_1));
             let __out = &mut (*ofs.borrow_mut());
             let mut __bytes: Vec<u8> = Vec::new();
-            while <RandomAccessIterator<i8> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <RandomAccessIterator<i8> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) {

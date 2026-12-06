@@ -50,6 +50,9 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs.read()),) }) },
     is_not_equal = |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs.read()),) }) },
     is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), (__rhs.read()),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
 );
 comparisons!(
     i32,
@@ -57,6 +60,9 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
 );
 comparisons!(
     S,
@@ -65,6 +71,9 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
     is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), (__rhs.read()),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
 );
 comparisons!(
     f64,
@@ -73,6 +82,9 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3((__lhs.read()), (__rhs).clone(),) }) },
+    is_less_equal =
+        |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
 );
 comparisons!(
     S,
@@ -81,6 +93,8 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
     is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
+    is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs.read()),) }) },
 );
 comparisons!(
     i64,
@@ -89,6 +103,18 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) },
+    is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), (__rhs).clone(),) }) },
+);
+comparisons!(
+    S,
+    Ptr<i8>,
+    is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs.read()),) }) },
+);
+comparisons!(
+    Ptr<i8>,
+    S,
+    is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) },
 );
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });

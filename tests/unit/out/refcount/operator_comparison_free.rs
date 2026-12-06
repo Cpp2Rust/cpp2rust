@@ -108,6 +108,13 @@ comparisons!(
             })
         })
     },
+    is_greater = |__lhs, __rhs| {
+        ({
+            operator_gt_11({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        })
+    },
 );
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);

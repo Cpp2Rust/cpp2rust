@@ -139,6 +139,12 @@ comparisons_unsafe!(
             operator_lt_10(_a, (*__rhs))
         })
     },
+    is_greater = |__lhs, __rhs| {
+        (unsafe {
+            let _a: V = (*__lhs);
+            operator_gt_11(_a, (*__rhs))
+        })
+    },
 );
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));

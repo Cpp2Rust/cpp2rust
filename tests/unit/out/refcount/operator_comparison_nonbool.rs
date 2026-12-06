@@ -577,7 +577,7 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while <Ptr<RefInt> as WeaklyEqualityComparableWith>::is_not_equal(
+            while <Ptr<RefInt> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
                 __last.as_pointer().bind(),
             ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(

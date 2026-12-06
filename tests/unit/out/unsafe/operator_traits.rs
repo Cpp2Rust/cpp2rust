@@ -221,21 +221,37 @@ unsafe fn main_0() -> i32 {
     let mut eqs: Vec<Eq> = Vec::from([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]);
     let mut two: Eq = Eq { v: 2 };
     let mut nine: Eq = Eq { v: 9 };
-    assert!(( ( ( * { let mut __tmp_1 = { eqs .begin()  };let mut __tmp_2 = { eqs .end()  }; let mut __it = (__tmp_1 ).clone(); while <UnsafeRandomAccessIterator<Eq >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_2 ).bind()) && !<Eq  as Cpp17EqualityComparableUnsafe<Eq >>::is_equal( __it.iter_deref().bind(), (&two ).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . v ) == ( 2 ) ) );
+    assert!(
+        (((*{
+            let mut __tmp_1 = { eqs.begin() };
+            let mut __tmp_2 = { eqs.end() };
+            let mut __it = (__tmp_1).clone();
+            while <UnsafeRandomAccessIterator<Eq> as NotEqualComparableUnsafe>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_2).bind(),
+            ) && !<Eq as Cpp17EqualityComparableUnsafe<Eq>>::is_equal(
+                __it.iter_deref().bind(),
+                (&two).bind(),
+            ) {
+                __it.iter_inc();
+            }
+            __it
+        }
+        .iter_deref())
+        .v) == (2))
+    );
     assert!(match (
         (&mut {
             let mut __tmp_4 = { eqs.begin() };
             let mut __tmp_5 = { eqs.end() };
             let mut __it = (__tmp_4).clone();
-            while
-                <UnsafeRandomAccessIterator<Eq> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                    (&__it).bind(),
-                    (&__tmp_5).bind(),
-                ) && !<Eq as Cpp17EqualityComparableUnsafe<Eq>>::is_equal(
-                    __it.iter_deref().bind(),
-                    (&nine).bind(),
-                )
-            {
+            while <UnsafeRandomAccessIterator<Eq> as NotEqualComparableUnsafe>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_5).bind(),
+            ) && !<Eq as Cpp17EqualityComparableUnsafe<Eq>>::is_equal(
+                __it.iter_deref().bind(),
+                (&nine).bind(),
+            ) {
                 __it.iter_inc();
             }
             __it
@@ -272,7 +288,25 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((cmps[(0_usize)].v) == (1)) && ((cmps[(2_usize)].v) == (3)));
     let mut three: Cmp = Cmp { v: 3 };
-    assert!(( ( ( * { let mut __tmp_8 = { cmps .begin()  };let mut __tmp_9 = { cmps .end()  }; let mut __it = (__tmp_8 ).clone(); while <UnsafeRandomAccessIterator<Cmp >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_9 ).bind()) && !<Cmp  as Cpp17EqualityComparableUnsafe<Cmp >>::is_equal( __it.iter_deref().bind(), (&three ).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . v ) == ( 3 ) ) );
+    assert!(
+        (((*{
+            let mut __tmp_8 = { cmps.begin() };
+            let mut __tmp_9 = { cmps.end() };
+            let mut __it = (__tmp_8).clone();
+            while <UnsafeRandomAccessIterator<Cmp> as NotEqualComparableUnsafe>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_9).bind(),
+            ) && !<Cmp as Cpp17EqualityComparableUnsafe<Cmp>>::is_equal(
+                __it.iter_deref().bind(),
+                (&three).bind(),
+            ) {
+                __it.iter_inc();
+            }
+            __it
+        }
+        .iter_deref())
+        .v) == (3))
+    );
     let mut frees: Vec<Free> = Vec::from([Free { v: 2 }, Free { v: 1 }]);
     {
         let mut __tmp_10 = { frees.begin() };
@@ -299,7 +333,25 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((frees[(0_usize)].v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
-    assert!(( ( ( * { let mut __tmp_11 = { frees .begin()  };let mut __tmp_12 = { frees .end()  }; let mut __it = (__tmp_11 ).clone(); while <UnsafeRandomAccessIterator<Free >  as WeaklyEqualityComparableWithUnsafe>::is_not_equal((&__it).bind(), (&__tmp_12 ).bind()) && !<Free  as Cpp17EqualityComparableUnsafe<Free >>::is_equal( __it.iter_deref().bind(), (&ftwo ).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . v ) == ( 2 ) ) );
+    assert!(
+        (((*{
+            let mut __tmp_11 = { frees.begin() };
+            let mut __tmp_12 = { frees.end() };
+            let mut __it = (__tmp_11).clone();
+            while <UnsafeRandomAccessIterator<Free> as NotEqualComparableUnsafe>::is_not_equal(
+                (&__it).bind(),
+                (&__tmp_12).bind(),
+            ) && !<Free as Cpp17EqualityComparableUnsafe<Free>>::is_equal(
+                __it.iter_deref().bind(),
+                (&ftwo).bind(),
+            ) {
+                __it.iter_inc();
+            }
+            __it
+        }
+        .iter_deref())
+        .v) == (2))
+    );
     let mut m: UnsafeMap<Lt, (Lt, i32)> = UnsafeMap::new();
     {
         let mut __tmp_13: Lt;

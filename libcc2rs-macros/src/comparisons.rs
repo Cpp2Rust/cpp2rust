@@ -24,7 +24,7 @@ const RELATIONS: &[Relation] = &[
     },
     Relation {
         method: "not_equal",
-        trait_name: "WeaklyEqualityComparableWith",
+        trait_name: "NotEqualComparable",
         test: Some("is_not_equal"),
         result: "NotEqualResult",
     },
@@ -36,19 +36,19 @@ const RELATIONS: &[Relation] = &[
     },
     Relation {
         method: "greater",
-        trait_name: "PartiallyOrderedWith",
+        trait_name: "GreaterThanComparable",
         test: Some("is_greater"),
         result: "GreaterResult",
     },
     Relation {
         method: "less_equal",
-        trait_name: "PartiallyOrderedWith",
+        trait_name: "LessEqualComparable",
         test: Some("is_less_equal"),
         result: "LessEqualResult",
     },
     Relation {
         method: "greater_equal",
-        trait_name: "PartiallyOrderedWith",
+        trait_name: "GreaterEqualComparable",
         test: Some("is_greater_equal"),
         result: "GreaterEqualResult",
     },

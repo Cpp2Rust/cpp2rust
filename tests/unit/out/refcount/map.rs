@@ -385,7 +385,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_28, __tmp_30) => {
-            WeaklyEqualityComparableWith::is_not_equal(
+            NotEqualComparable::is_not_equal(
                 ((__tmp_28).clone()).bind(),
                 ((__tmp_30).clone()).bind(),
             )

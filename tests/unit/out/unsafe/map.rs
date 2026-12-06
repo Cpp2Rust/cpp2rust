@@ -304,7 +304,7 @@ unsafe fn main_0() -> i32 {
         (&mut m.end() as *const UnsafeBidirectionalIterator<(i16, u32)>),
     ) {
         (__tmp_24, __tmp_25) => {
-            WeaklyEqualityComparableWithUnsafe::is_not_equal((__tmp_24).bind(), (__tmp_25).bind())
+            NotEqualComparableUnsafe::is_not_equal((__tmp_24).bind(), (__tmp_25).bind())
         }
     });
     (*r).erase(&(it4).clone());

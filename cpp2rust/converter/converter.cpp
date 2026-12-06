@@ -6044,18 +6044,15 @@ void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
   ScopedValue no_function(curr_function_, nullptr);
   const auto &comparisons = GetRecordComparisons(GetSema(), decl);
   std::vector<const ComparisonTrait *> traits;
-  for (const auto *trait :
-       {&kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
-        &kLessThanComparable, &kPartiallyOrderedWith}) {
-    if (SatisfiesComparisonTrait(*trait, comparisons.self, comparisons.self)) {
+  for (const auto *trait : kRelationalComparisonTraits) {
+    if (comparisons.self.Has(*trait)) {
       traits.push_back(trait);
     }
   }
   if (auto *three_way = comparisons.self.exprs.at(clang::BO_Cmp);
       three_way && three_way->isPRValue() &&
       ctx_.CompCategories.lookupInfoForType(three_way->getType()) &&
-      comparisons.self.Has(kWeaklyEqualityComparableWith) &&
-      comparisons.self.Has(kPartiallyOrderedWith)) {
+      traits.size() == std::size(kRelationalComparisonTraits)) {
     traits.push_back(&kThreeWayComparable);
   }
   EmitComparisons(traits, comparisons.self);
@@ -6067,12 +6064,11 @@ void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
         llvm::is_contained(GetComparisonOperandTypes(other_record), self);
     std::vector<const ComparisonTrait *> forward_traits;
     std::vector<const ComparisonTrait *> reverse_traits;
-    for (const auto *trait : kHeterogeneousComparisonTraits) {
-      if (SatisfiesComparisonTrait(*trait, forward, reverse)) {
+    for (const auto *trait : kRelationalComparisonTraits) {
+      if (forward.Has(*trait)) {
         forward_traits.push_back(trait);
       }
-      if (!other_emits_reverse &&
-          SatisfiesComparisonTrait(*trait, reverse, forward)) {
+      if (!other_emits_reverse && reverse.Has(*trait)) {
         reverse_traits.push_back(trait);
       }
     }
@@ -6092,22 +6088,20 @@ void Converter::EmitComparisons(std::span<const ComparisonTrait *const> traits,
     StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
   }
   for (const auto *trait : traits) {
-    for (const auto &relation : trait->relations) {
-      EmitComparison(relation, comparisons);
-    }
+    EmitComparison(*trait, comparisons);
   }
   StrCat(token::kCloseParen, token::kSemiColon);
 }
 
-void Converter::EmitComparison(const ComparisonRelation &relation,
+void Converter::EmitComparison(const ComparisonTrait &trait,
                                const Comparisons &comparisons) {
-  auto *expr = comparisons.exprs.at(relation.op);
+  auto *expr = comparisons.exprs.at(trait.op);
   auto type = ctx_.getReferenceQualifiedType(expr);
   auto lhs = GetNamedDeclAsString(comparisons.lhs);
   auto rhs = GetNamedDeclAsString(comparisons.rhs);
-  if (!relation.has_test) {
+  if (!trait.has_test) {
     assert(!type->isReferenceType() && !UsesReturnSlot(type));
-    StrCat(relation.name, "=", std::format("|{}, {}|", lhs, rhs), token::kArrow,
+    StrCat(trait.name, "=", std::format("|{}, {}|", lhs, rhs), token::kArrow,
            GetUnboxedTypeAsString(type.getUnqualifiedType()));
     EmitComparisonBody([&] {
       HoistMaterializedTempBindings hoist_temps(*this);
@@ -6117,7 +6111,7 @@ void Converter::EmitComparison(const ComparisonRelation &relation,
     return;
   }
   if (!type->isBooleanType()) {
-    StrCat(relation.name, "=", std::format("|__return, {}, {}|", lhs, rhs),
+    StrCat(trait.name, "=", std::format("|__return, {}, {}|", lhs, rhs),
            token::kArrow,
            type->isReferenceType()
                ? GetReferenceMarkerAsString(type)
@@ -6125,11 +6119,11 @@ void Converter::EmitComparison(const ComparisonRelation &relation,
     EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
     StrCat(token::kComma);
   }
-  StrCat(std::format("is_{}", relation.name), "=",
+  StrCat(std::format("is_{}", trait.name), "=",
          std::format("|{}, {}|", lhs, rhs));
   EmitComparisonBody([&] {
     HoistMaterializedTempBindings hoist_temps(*this);
-    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
+    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(trait.op));
   });
   StrCat(token::kComma);
 }

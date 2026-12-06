@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { (&mut (*alias))[(0_usize)].as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = __tmp_0;
-        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        while <*mut i32 as NotEqualComparableUnsafe>::is_not_equal(
             (&__it).bind(),
             (&__tmp_1).bind(),
         ) {

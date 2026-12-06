@@ -36,7 +36,7 @@ pub fn size_t_in_rules_3() {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         let mut __out = (dst.decay()).reinterpret_cast::<u64>();
-        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             __first.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -118,10 +118,7 @@ pub fn size_t_in_rules_3() {
         .as_pointer(),
     ) {
         (__tmp_2, __tmp_4) => {
-            WeaklyEqualityComparableWith::is_not_equal(
-                ((__tmp_2).clone()).bind(),
-                ((__tmp_4).clone()).bind(),
-            )
+            NotEqualComparable::is_not_equal(((__tmp_2).clone()).bind(), ((__tmp_4).clone()).bind())
         }
     });
     assert!(
@@ -249,7 +246,7 @@ pub fn size_t_in_rules_3() {
         let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -275,7 +272,7 @@ pub fn size_t_in_rules_3() {
     {
         let __it: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(v.decay().begin()));
         let __last: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(v.decay().end()));
-        while <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <RandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {
@@ -387,7 +384,7 @@ pub fn size_t_in_rules_3() {
                         Rc::new(RefCell::new(v3.decay().begin()));
                     let __last: Value<RandomAccessIterator<u64>> =
                         Rc::new(RefCell::new(v3.decay().end()));
-                    while <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::is_not_equal(
+                    while <RandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
                         __it.as_pointer().bind(),
                         __last.as_pointer().bind(),
                     ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
@@ -404,7 +401,7 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(v3.decay().end())).as_pointer(),
     ) {
         (__tmp_18, __tmp_20) => {
-            WeaklyEqualityComparableWith::is_not_equal(
+            NotEqualComparable::is_not_equal(
                 ((__tmp_18).clone()).bind(),
                 ((__tmp_20).clone()).bind(),
             )

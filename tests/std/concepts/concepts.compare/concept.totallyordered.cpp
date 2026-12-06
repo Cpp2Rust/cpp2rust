@@ -1,6 +1,7 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 #include <compare>
+#include <concepts>
 
 // N4950 [concept.totallyordered]/1: t < u, t > u, t <= u and t >= u are each
 // their own expression, and a type may define each of them.
@@ -93,9 +94,54 @@ void test() {
 }
 } // namespace p1_operator_preferred_over_three_way
 
+// N4950 [concept.totallyordered]/1: a type with only some of the four
+// relations does not model totally_ordered, but each relation it has is still
+// an expression of its own.
+namespace p1_some_relations {
+struct Deadline {
+  int day;
+  bool operator>(const Deadline &other) const { return day > other.day; }
+  bool operator<=(const Deadline &other) const { return day <= other.day; }
+};
+
+static_assert(!std::totally_ordered<Deadline>);
+
+void test() {
+  Deadline early{3};
+  Deadline late{9};
+  assert(late > early);
+  assert(!(early > late));
+  assert(early <= late);
+  assert(early <= early);
+}
+} // namespace p1_some_relations
+
+// N4950 [concept.totallyordered]/1, [over.match.oper]/3.4: a relation with a
+// second operand of another type is used in the direction it is declared, and
+// without the reverse direction the types do not model totally_ordered_with.
+namespace p1_one_direction_with_other_type {
+struct Temperature {
+  int degrees;
+  bool operator<(const int &other) const { return degrees < other; }
+  bool operator>=(const int &other) const { return degrees >= other; }
+};
+
+static_assert(!std::totally_ordered_with<Temperature, int>);
+
+void test() {
+  Temperature cold{-5};
+  assert(cold < 0);
+  assert(!(cold < -10));
+  assert(cold >= -5);
+  assert(!(cold >= 0));
+}
+} // namespace p1_one_direction_with_other_type
+
 int main() {
   p1_each_relation_is_an_operator::test();
   p1_relations_from_three_way::test();
   p1_operator_preferred_over_three_way::test();
+  p1_some_relations::test();
+  p1_one_direction_with_other_type::test();
   return 0;
 }

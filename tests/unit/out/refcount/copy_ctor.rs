@@ -409,7 +409,7 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(vec_.decay().begin()));
         let __last: Value<RandomAccessIterator<Counted>> =
             Rc::new(RefCell::new(vec_.decay().end()));
-        while <RandomAccessIterator<Counted> as WeaklyEqualityComparableWith>::is_not_equal(
+        while <RandomAccessIterator<Counted> as NotEqualComparable>::is_not_equal(
             __it.as_pointer().bind(),
             __last.as_pointer().bind(),
         ) {

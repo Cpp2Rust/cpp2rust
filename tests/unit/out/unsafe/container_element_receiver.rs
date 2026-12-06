@@ -35,7 +35,7 @@ pub unsafe fn sum_1(v: *const Vec<i32>) -> i32 {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
             (__tmp_0,) => {
-                WeaklyEqualityComparableWithUnsafe::is_not_equal((&mut it).bind(), (__tmp_0).bind())
+                NotEqualComparableUnsafe::is_not_equal((&mut it).bind(), (__tmp_0).bind())
             }
         } {
             'for_body: {

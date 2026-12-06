@@ -36,7 +36,7 @@ fn main_0() -> i32 {
                 let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
                     (alias).decay().offset(0_usize).decay().offset((3) as isize),
                 ));
-                while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+                while <Ptr<i32> as NotEqualComparable>::is_not_equal(
                     __it.as_pointer().bind(),
                     __last.as_pointer().bind(),
                 ) {

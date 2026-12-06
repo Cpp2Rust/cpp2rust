@@ -124,9 +124,9 @@ pub fn assign_unsafe(input: TokenStream) -> TokenStream {
 //
 // Implements the comparison traits of libcc2rs for S against S, or against U,
 // with the methods that it is given: equal is Cpp17EqualityComparable,
-// not_equal WeaklyEqualityComparableWith, less LessThanComparable, greater,
-// less_equal and greater_equal PartiallyOrderedWith, and three_way
-// ThreeWayComparable. The operands a and b of each body are pointers to the
+// not_equal NotEqualComparable, less LessThanComparable, greater
+// GreaterThanComparable, less_equal LessEqualComparable, greater_equal
+// GreaterEqualComparable, and three_way ThreeWayComparable. The operands a and b of each body are pointers to the
 // compared objects. A relation whose result is bool is given by its test
 // alone. Each argument is Rust syntax, so that rustfmt formats the call.
 // comparisons_unsafe! is the same in the unsafe model.

@@ -519,7 +519,7 @@ public:
   void EmitComparisons(std::span<const ComparisonTrait *const> traits,
                        const Comparisons &comparisons);
 
-  void EmitComparison(const ComparisonRelation &relation,
+  void EmitComparison(const ComparisonTrait &trait,
                       const Comparisons &comparisons);
 
   void EmitComparisonBody(llvm::function_ref<void()> body);

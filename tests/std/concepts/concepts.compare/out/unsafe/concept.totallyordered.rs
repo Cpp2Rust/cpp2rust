@@ -303,6 +303,118 @@ pub unsafe fn test_6() {
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+pub struct p1_some_relations_Deadline {
+    pub day: i32,
+}
+impl p1_some_relations_Deadline {
+    pub unsafe fn operator_gt(this: *const Self, other: *const p1_some_relations_Deadline) -> bool {
+        return (((*this).day) > ((*other).day));
+    }
+    pub unsafe fn operator_le(this: *const Self, other: *const p1_some_relations_Deadline) -> bool {
+        return (((*this).day) <= ((*other).day));
+    }
+}
+comparisons_unsafe!(
+    p1_some_relations_Deadline,
+    is_greater = |__lhs, __rhs| {
+        (unsafe { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (unsafe { p1_some_relations_Deadline::operator_le(&raw const (*__lhs), __rhs) })
+    },
+);
+const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
+pub unsafe fn test_7() {
+    let mut early: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 3 };
+    let mut late: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 9 };
+    assert!((unsafe { p1_some_relations_Deadline::operator_gt(&raw const late, &early,) }));
+    assert!(!(unsafe { p1_some_relations_Deadline::operator_gt(&raw const early, &late,) }));
+    assert!((unsafe { p1_some_relations_Deadline::operator_le(&raw const early, &late,) }));
+    assert!(
+        (unsafe {
+            let _other: *const p1_some_relations_Deadline = &early;
+            p1_some_relations_Deadline::operator_le(&raw const early, _other)
+        })
+    );
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+pub struct p1_one_direction_with_other_type_Temperature {
+    pub degrees: i32,
+}
+impl p1_one_direction_with_other_type_Temperature {
+    pub unsafe fn operator_lt(this: *const Self, other: *const i32) -> bool {
+        return (((*this).degrees) < (*other));
+    }
+    pub unsafe fn operator_ge(this: *const Self, other: *const i32) -> bool {
+        return (((*this).degrees) >= (*other));
+    }
+}
+comparisons_unsafe!(
+    p1_one_direction_with_other_type_Temperature,
+    i32,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const (*__lhs), __rhs)
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (unsafe {
+            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const (*__lhs), __rhs)
+        })
+    },
+);
+const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
+pub unsafe fn test_8() {
+    let mut cold: p1_one_direction_with_other_type_Temperature =
+        p1_one_direction_with_other_type_Temperature { degrees: -5_i32 };
+    assert!(
+        (unsafe {
+            let mut _other: i32 = 0;
+            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut _other)
+        })
+    );
+    assert!(
+        !(unsafe {
+            let mut _other: i32 = -10_i32;
+            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut _other)
+        })
+    );
+    assert!(
+        (unsafe {
+            let mut _other: i32 = -5_i32;
+            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut _other)
+        })
+    );
+    assert!(
+        !(unsafe {
+            let mut _other: i32 = 0;
+            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut _other)
+        })
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -313,6 +425,8 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_3() });
     (unsafe { test_4() });
     (unsafe { test_6() });
+    (unsafe { test_7() });
+    (unsafe { test_8() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
