@@ -54,11 +54,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, Counted::constructor_1(1, 2));
-    let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Counted::constructor_2(__v.as_pointer(), LvalueRef::bind(s.as_pointer()));
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    object!(
+        __decomp_2,
+        Counted::constructor_2(LvalueRef::bind(s.as_pointer()))
+    );
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!(({ (*__decomp_2.borrow()).x } == 2));
     assert!(({ (*__decomp_2.borrow()).y } == 4));
@@ -69,10 +68,8 @@ fn main_0() -> i32 {
     let __decomp_4: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!((__decomp_4.with(|__s| __s.x) == 1));
-    let __decomp_5: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ make_counted_1(Ptr::clone(&__v.as_pointer())) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    object!(__decomp_5, Counted, |__decomp_5| ({
+        make_counted_1(Ptr::clone(&__decomp_5.clone()))
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!(({ (*__decomp_5.borrow()).x } == 5));

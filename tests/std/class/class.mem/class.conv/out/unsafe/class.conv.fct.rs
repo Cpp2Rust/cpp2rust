@@ -158,6 +158,79 @@ pub unsafe fn test_2() {
 }
 #[repr(C)]
 #[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
+#[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<p2_conversion_function_to_class_Celsius >>)]
+pub struct p2_conversion_function_to_class_Celsius {
+    pub degrees: i32,
+}
+impl p2_conversion_function_to_class_Celsius {
+    pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
+        (&raw mut (*this).degrees).write(d);
+    }
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p2_conversion_function_to_class_Celsius>>,
+    ) {
+        let other = (other.as_ptr() as *const p2_conversion_function_to_class_Celsius);
+        (&raw mut (*this).degrees).write((((*other).degrees) + (100)));
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[conversion_function(to_p2_conversion_function_to_class_Celsius, LvalueRefUnsafe<Const<p2_conversion_function_to_class_Kelvin >>, p2_conversion_function_to_class_Celsius , return_slot)]
+pub struct p2_conversion_function_to_class_Kelvin {
+    pub degrees: i32,
+}
+impl p2_conversion_function_to_class_Kelvin {
+    pub unsafe fn to_p2_conversion_function_to_class_Celsius(
+        this: *const Self,
+        __return: *mut p2_conversion_function_to_class_Celsius,
+    ) {
+        p2_conversion_function_to_class_Celsius::constructor_1(
+            __return,
+            (((*this).degrees) - (273)),
+        );
+        return;
+    }
+}
+pub unsafe fn test_3() {
+    let mut kelvin: p2_conversion_function_to_class_Kelvin =
+        p2_conversion_function_to_class_Kelvin { degrees: 300 };
+    object_unsafe!(
+        celsius,
+        p2_conversion_function_to_class_Celsius,
+        |celsius| (unsafe {
+            p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
+                &raw const kelvin,
+                celsius,
+            )
+        })
+    );
+    assert!(((celsius.degrees) == (27)));
+}
+#[repr(C)]
+#[derive(
     Copy,
     Clone,
     VaArg,
@@ -176,7 +249,7 @@ impl p1_conversion_function_to_reference_Holder {
         return &mut (*this).value;
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =
         p1_conversion_function_to_reference_Holder { value: 1 };
     let ref_: *mut i32 =
@@ -195,6 +268,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_1() });
     (unsafe { test_2() });
     (unsafe { test_3() });
+    (unsafe { test_4() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

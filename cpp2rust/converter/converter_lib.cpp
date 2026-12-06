@@ -9,6 +9,7 @@
 #include <clang/AST/ExprConcepts.h>
 #include <clang/AST/Mangle.h>
 #include <clang/AST/ParentMapContext.h>
+#include <clang/AST/StmtVisitor.h>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/Version.h>
 #include <clang/Lex/Lexer.h>
@@ -1167,23 +1168,6 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
           IsRValueConvertingConstructor(ctor));
 }
 
-static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
-  while (true) {
-    init = init->IgnoreParens();
-    if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(init)) {
-      init = cleanups->getSubExpr();
-    } else if (auto *default_init =
-                   clang::dyn_cast<clang::CXXDefaultInitExpr>(init)) {
-      init = default_init->getExpr();
-    } else if (auto *cast = clang::dyn_cast<clang::CXXFunctionalCastExpr>(init);
-               cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
-      init = cast->getSubExpr();
-    } else {
-      return init;
-    }
-  }
-}
-
 bool UsesReturnSlot(clang::QualType type) {
   auto *record = type->getAsCXXRecordDecl();
   return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
@@ -1199,47 +1183,91 @@ bool IsReturnSlotCall(const clang::Expr *expr) {
   return !callee || IsUserDefinedDecl(callee);
 }
 
-const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
-  auto *call = IgnorePlacementWrappers(init);
-  if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(call)) {
-    call = bind->getSubExpr();
+static bool IsStorageConstruct(const clang::Expr *expr) {
+  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(expr);
+  if (!construct || construct->isElidable() ||
+      construct->getType()->isArrayType()) {
+    return false;
   }
-  if (IsReturnSlotCall(call)) {
-    return call;
+  auto *ctor = construct->getConstructor();
+  auto *parent = ctor->getParent();
+  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
+    return false;
   }
-  return GetInPlaceConstruct(init);
+  if (ctor->isCopyOrMoveConstructor()) {
+    return IsConvertibleCopyOrMoveConstructor(ctor);
+  }
+  return (ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)) &&
+         !ConstructsDefaultValue(ctor);
+}
+
+namespace {
+class StorageTarget : public clang::ConstStmtVisitor<StorageTarget, bool> {
+public:
+  bool VisitStmt(const clang::Stmt *) { return false; }
+
+  bool VisitParenExpr(const clang::ParenExpr *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitExprWithCleanups(const clang::ExprWithCleanups *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitCXXBindTemporaryExpr(const clang::CXXBindTemporaryExpr *expr) {
+    return Visit(expr->getSubExpr());
+  }
+
+  bool VisitCXXDefaultInitExpr(const clang::CXXDefaultInitExpr *expr) {
+    return Visit(expr->getExpr());
+  }
+
+  bool VisitImplicitCastExpr(const clang::ImplicitCastExpr *expr) {
+    if (expr->getCastKind() == clang::CK_NoOp && expr->isPRValue()) {
+      return Visit(expr->getSubExpr());
+    }
+    return VisitCastExpr(expr);
+  }
+
+  bool VisitCastExpr(const clang::CastExpr *expr) {
+    return (expr->getCastKind() == clang::CK_ConstructorConversion ||
+            expr->getCastKind() == clang::CK_UserDefinedConversion) &&
+           Visit(expr->getSubExpr());
+  }
+
+  bool VisitBinComma(const clang::BinaryOperator *expr) {
+    return Visit(expr->getRHS());
+  }
+
+  bool VisitConditionalOperator(const clang::ConditionalOperator *expr) {
+    return expr->isPRValue() && expr->getType()->isRecordType() &&
+           (Visit(expr->getTrueExpr()) || Visit(expr->getFalseExpr()));
+  }
+
+  bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
+    return IsStorageConstruct(expr);
+  }
+
+  bool VisitCallExpr(const clang::CallExpr *expr) {
+    return IsReturnSlotCall(expr);
+  }
+};
+} // namespace
+
+bool BuildsInStorage(const clang::Expr *expr) {
+  return StorageTarget().Visit(expr);
 }
 
 const clang::Expr *
 GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
                                  const clang::Expr *temporary,
                                  clang::QualType type) {
-  auto *init = GetPlacementInitializer(temporary->IgnoreImplicit());
-  if (!init || !ctx.hasSameUnqualifiedType(init->getType(), type)) {
+  auto *init = temporary->IgnoreImplicit();
+  if (!BuildsInStorage(init) ||
+      !ctx.hasSameUnqualifiedType(init->getType(), type)) {
     return nullptr;
   }
   return init;
-}
-
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
-  init = IgnorePlacementWrappers(init);
-  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
-  if (!construct || construct->isElidable() ||
-      construct->getType()->isArrayType()) {
-    return nullptr;
-  }
-  auto *ctor = construct->getConstructor();
-  auto *parent = ctor->getParent();
-  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
-    return nullptr;
-  }
-  if (ctor->isCopyOrMoveConstructor()) {
-    return IsConvertibleCopyOrMoveConstructor(ctor) ? construct : nullptr;
-  }
-  return (ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)) &&
-                 !ConstructsDefaultValue(ctor)
-             ? construct
-             : nullptr;
 }
 
 bool IsConvertibleCXXRecordDecl(const clang::CXXRecordDecl *decl) {
@@ -2634,7 +2662,7 @@ clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
   }
   auto *element =
       MakeDefaultConstructExpr(ctx, record, construct->getConstructor());
-  return GetInPlaceConstruct(element) ? element : nullptr;
+  return BuildsInStorage(element) ? element : nullptr;
 }
 
 std::optional<clang::ArrayRef<clang::TemplateArgument>>
