@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct Outer_Named {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -49,7 +47,6 @@ pub struct anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -66,7 +63,6 @@ pub struct anon_1 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -83,7 +79,6 @@ pub struct anon_2 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -99,7 +94,6 @@ pub struct anon_4 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -115,7 +109,6 @@ pub struct anon_5 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -133,7 +126,6 @@ pub struct anon_3 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -200,7 +192,6 @@ unsafe fn main_0() -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

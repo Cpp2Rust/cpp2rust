@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -40,7 +39,6 @@ impl TestAllocator_int_ {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -405,10 +403,7 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        ) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -425,10 +420,7 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        ) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -445,10 +437,7 @@ fn main_0() -> i32 {
         let __v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        ) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -466,10 +455,7 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
-        while <Ptr<u32> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        ) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -490,10 +476,7 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
-        while <Ptr<u8> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
-        ) {
+        while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(

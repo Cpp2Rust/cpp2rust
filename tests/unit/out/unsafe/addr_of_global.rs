@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -31,7 +30,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

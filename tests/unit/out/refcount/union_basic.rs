@@ -30,13 +30,6 @@ impl basic {
         this.reinterpret_cast()
     }
 }
-impl Default for basic {
-    fn default() -> Self {
-        basic {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 #[derive(
     VaArg,
     FnPtrArg,
@@ -54,13 +47,6 @@ pub struct empty {
     __bytes: Box<[u8]>,
 }
 impl empty {}
-impl Default for empty {
-    fn default() -> Self {
-        empty {
-            __bytes: Box::from([0u8; 1]),
-        }
-    }
-}
 #[derive(
     VaArg,
     FnPtrArg,
@@ -83,13 +69,6 @@ impl underscores {
     }
     pub fn ___(this: Ptr<Self>) -> Ptr<f64> {
         this.reinterpret_cast()
-    }
-}
-impl Default for underscores {
-    fn default() -> Self {
-        underscores {
-            __bytes: Box::from([0u8; 8]),
-        }
     }
 }
 pub fn main() {
@@ -169,13 +148,6 @@ impl anon_0 {
     }
     pub fn af(this: Ptr<Self>) -> Ptr<f32> {
         this.reinterpret_cast()
-    }
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 4]),
-        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

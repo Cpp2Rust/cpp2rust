@@ -406,7 +406,6 @@ pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -532,7 +531,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -570,7 +568,6 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -607,8 +604,12 @@ pub unsafe fn operator_lt_4(
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct table29_other_operator_shapes_Depth {
@@ -1148,7 +1149,6 @@ pub unsafe fn test_6() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -32,6 +31,11 @@ impl Pair {
         return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })
             || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
+    }
+}
+impl LessThanComparable for Pair {
+    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
+        Pair::operator_lt(this.clone(), other.clone())
     }
 }
 pub fn main() {

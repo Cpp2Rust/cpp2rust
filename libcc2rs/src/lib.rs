@@ -23,6 +23,7 @@ pub mod __field {
 }
 
 mod member_ptr;
+pub use member_ptr::DataMemberPointer;
 
 mod cstr;
 pub use cstr::CChar;

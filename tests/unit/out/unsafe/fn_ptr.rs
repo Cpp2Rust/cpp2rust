@@ -40,7 +40,6 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

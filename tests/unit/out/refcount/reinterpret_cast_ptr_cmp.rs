@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -48,16 +47,6 @@ pub struct W {
     #[array_len(3)]
     pub arr: Box<[S]>,
 }
-impl Default for W {
-    fn default() -> Self {
-        {
-            W {
-                h: 0_i32,
-                arr: (0..3).map(|_| <S>::default()).collect::<Box<[S]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -79,18 +68,6 @@ pub struct P {
     #[byte_size(24)]
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
-}
-impl Default for P {
-    fn default() -> Self {
-        {
-            P {
-                a: Ptr::<i32>::null(),
-                arr: (0..3)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-            }
-        }
-    }
 }
 pub fn typed_0() {
     let w: Value<W> = Rc::new(RefCell::new(<W>::default()));

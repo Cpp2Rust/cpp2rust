@@ -65,7 +65,10 @@ public:
 
   void AddDefaultTrait(const clang::RecordDecl *decl) override;
 
-  void AddDefaultTraitForUnion(const clang::RecordDecl *decl) override;
+  void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
+                           const clang::CXXConstructorDecl *ctor) override;
+
+  void EmitNullPointer() override;
 
   std::string GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) override;
 
@@ -308,10 +311,10 @@ public:
 
   std::string ConvertVarDefaultInit(const clang::VarDecl *decl) override;
 
+  std::string ConvertVarZeroInit(const clang::VarDecl *decl) override;
+
   std::vector<const char *>
   GetStructAttributes(const clang::RecordDecl *decl) override;
-
-  bool TypeDerivesDefault(clang::QualType qual_type) override;
 
   bool Convert(clang::QualType qual_type) override;
   bool

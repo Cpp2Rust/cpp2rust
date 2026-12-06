@@ -21,7 +21,6 @@ pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -182,8 +181,12 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_relations_from_three_way_Level {
@@ -342,7 +345,6 @@ pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

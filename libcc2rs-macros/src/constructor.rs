@@ -42,8 +42,21 @@ pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: boo
     } else {
         quote!(::libcc2rs::TriviallyDefaultConstructible)
     };
-    let marker: TokenStream =
-        quote!(impl #impl_generics #tr for #name #ty_generics #where_clause {}).into();
+    let zero_init = if is_unsafe {
+        quote!(unsafe { <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init() })
+    } else {
+        quote!(<Self as ::libcc2rs::ZeroInitialization>::zero_init())
+    };
+    let marker: TokenStream = quote! {
+        impl #impl_generics #tr for #name #ty_generics #where_clause {}
+
+        impl #impl_generics ::std::default::Default for #name #ty_generics #where_clause {
+            fn default() -> Self {
+                #zero_init
+            }
+        }
+    }
+    .into();
     impls.extend(marker);
     impls
 }

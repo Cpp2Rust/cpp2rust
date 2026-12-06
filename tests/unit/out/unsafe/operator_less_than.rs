@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -27,6 +26,11 @@ impl Pair {
     pub unsafe fn operator_lt(this: *mut Self, other: *const Pair) -> bool {
         return (((*this).x) < ((*other).x))
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
+    }
+}
+impl LessThanComparableUnsafe for Pair {
+    unsafe fn less(this: *const Self, other: *const Self) -> bool {
+        Pair::operator_lt(this.cast_mut(), other)
     }
 }
 pub fn main() {

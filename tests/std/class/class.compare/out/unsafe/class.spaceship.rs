@@ -15,8 +15,12 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_memberwise_in_declaration_order_Date {
@@ -250,8 +254,12 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p2_common_comparison_category_Reading {
@@ -426,8 +434,12 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct weak_ordering_from_user_operator_Fraction {
@@ -605,8 +617,12 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct partial_ordering_from_user_operator_Interval {

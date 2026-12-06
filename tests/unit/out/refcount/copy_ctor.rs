@@ -19,7 +19,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -65,7 +64,7 @@ pub struct NonConst {
 }
 impl NonConst {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<NonConst>) {
         let o = o.as_pointer();
@@ -78,13 +77,7 @@ impl NonConst {
 }
 impl Default for NonConst {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<NonConst> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                NonConst::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { NonConst { mark: 0 } }
     }
 }
 #[derive(
@@ -97,7 +90,6 @@ impl Default for NonConst {
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -136,21 +128,7 @@ pub struct Holder {
     pub arr: Box<[Counted]>,
 }
 impl Holder {}
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                c: <Counted>::default(),
-                arr: (0..2)
-                    .map(|_| <Counted>::default())
-                    .collect::<Box<[Counted]>>(),
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -170,9 +148,7 @@ impl Box_int_ {
         field!(this, val).write(o.with(|__s| __s.val));
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -193,7 +169,6 @@ impl Owner {}
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -237,7 +212,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, copied_from).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
@@ -299,17 +274,6 @@ impl SelfPtr {
         field!(this, self_).write((this).clone());
     }
 }
-impl Default for SelfPtr {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<SelfPtr> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                SelfPtr::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -320,7 +284,6 @@ impl Default for SelfPtr {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -340,17 +303,6 @@ pub struct Derived {
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>) {
         Counted::constructor_1(field_ptr!(this, c), 20);
-    }
-}
-impl Default for Derived {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Derived> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Derived::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn main() {
@@ -441,20 +393,20 @@ fn main_0() -> i32 {
     );
     assert!(({ (*ol2.borrow()).v } == 105));
     assert!((copies_0.with(|rc| *rc.borrow()) == 12));
-    object!(n, NonConst::constructor_1());
+    let n: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
     object!(n1, NonConst::constructor_2(LvalueRef::bind(n.as_pointer())));
-    object!(cn, NonConst::constructor_1());
+    let cn: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::default()));
     object!(
         n2,
         NonConst::constructor_3(LvalueRef::bind(cn.as_pointer()))
     );
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
-    object!(t1, Tracked::constructor_1());
+    let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t2, Tracked::constructor_2(LvalueRef::bind(t1.as_pointer())));
     assign!(t2 = t1);
     assert!(({ (*t1.borrow()).copied_from } == 2));
-    object!(ct, Tracked::constructor_1());
+    let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     object!(t3, Tracked::constructor_2(LvalueRef::bind(ct.as_pointer())));
     ({ touch_1((ct.as_pointer())) });
     assert!(({ (*ct.borrow()).copied_from } == 2));
@@ -473,10 +425,7 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(vec_.decay().begin()));
         let __last: Value<RandomAccessIterator<Counted>> =
             Rc::new(RefCell::new(vec_.decay().end()));
-        while <RandomAccessIterator<Counted> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__last.as_pointer()),
-        ) {
+        while <RandomAccessIterator<Counted>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(

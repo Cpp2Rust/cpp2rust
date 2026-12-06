@@ -29,17 +29,6 @@ pub struct S {
     #[array_len(4)]
     pub buf: Box<[i8]>,
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                head: 0_i32,
-                tail: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                buf: (0..4).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
-}
 thread_local!(
     pub static s_0: Value<S> = Rc::new(RefCell::new(S {
         head: 5,
@@ -57,7 +46,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct P {

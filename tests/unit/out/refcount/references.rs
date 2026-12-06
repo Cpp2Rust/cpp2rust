@@ -29,17 +29,6 @@ pub struct Pair {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
-impl Default for Pair {
-    fn default() -> Self {
-        {
-            Pair {
-                x: 0_i32,
-                y: 0_i32,
-                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -49,7 +38,6 @@ impl Default for Pair {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

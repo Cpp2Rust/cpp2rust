@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -54,8 +52,17 @@ pub struct Foo {
 }
 impl Foo {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Vec::new());
-        field!(this, b).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Foo {
+    fn default() -> Self {
+        {
+            Foo {
+                a: Vec::new(),
+                b: Vec::new(),
+            }
+        }
     }
 }
 #[derive(
@@ -68,7 +75,6 @@ impl Foo {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -192,10 +198,7 @@ fn main_0() -> i32 {
         let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
-        while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-            LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-        ) {
+        while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -561,7 +564,7 @@ fn main_0() -> i32 {
                 && ({ (*v11.borrow())[2_usize] } == 3)
         })
     );
-    object!(foo, Foo::constructor_1());
+    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     ({
         let __tmp_22: Value<i32> = Rc::new(RefCell::new(5));
         MoveConstructible::push_moved(
@@ -709,10 +712,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -746,10 +746,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-            ) {
+            while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -776,10 +773,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<f64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -809,10 +803,7 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<Wrapped>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -844,10 +835,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::is_not_equal(
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-            ) {
+            while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(

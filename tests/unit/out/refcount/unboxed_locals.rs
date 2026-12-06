@@ -24,7 +24,6 @@ pub fn inc_1(r: Ptr<i32>) {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -75,19 +74,20 @@ pub trait Shape {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultInitializable,
+    Destructible,
     Copyable,
     Conversions,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Square {
     #[offset(8)]
     pub side: i32,
 }
-impl Default for Square {
-    fn default() -> Self {
-        { Square { side: 2 } }
+impl Square {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, side).write(2);
     }
 }
 pub fn main() {
@@ -176,10 +176,7 @@ fn main_0() -> i32 {
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        (if <i32 as LessThanComparable>::is_less(
-            LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
-            LvalueRef::<Const<i32>>::bind(high.as_pointer().clone()),
-        ) {
+        (if LessThanComparable::less(__tmp_0.as_pointer().clone(), high.as_pointer().clone()) {
             __tmp_0.as_pointer()
         } else {
             high.as_pointer()
@@ -207,7 +204,7 @@ fn main_0() -> i32 {
     ));
     ({ set_0(data.decay(), 8) });
     assert!(({ (*data.borrow())[0_usize] } == 8));
-    let square: Value<Square> = Rc::new(RefCell::new(<Square>::default()));
+    object!(square, Square::constructor_1());
     let mut shape: PtrDyn<dyn Shape> = (square.as_pointer()).to_dyn::<dyn Shape>(|w| w);
     assert!((({ (*shape.upgrade().deref_mut()).scale(3,) }) == 6));
     return 0;

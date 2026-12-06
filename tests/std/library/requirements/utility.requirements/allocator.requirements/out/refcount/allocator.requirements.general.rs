@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -42,7 +41,7 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 }
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, id).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -109,7 +108,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

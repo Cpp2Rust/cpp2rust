@@ -87,6 +87,13 @@ impl<A: ZeroInitializationUnsafe, B: ZeroInitializationUnsafe> ZeroInitializatio
     }
 }
 
+impl<T: ZeroInitializationUnsafe, const N: usize> ZeroInitializationUnsafe for [T; N] {
+    #[inline]
+    unsafe fn zero_init() -> Self {
+        std::array::from_fn(|_| unsafe { T::zero_init() })
+    }
+}
+
 impl<T> ZeroInitializationUnsafe for *mut T {
     #[inline]
     unsafe fn zero_init() -> Self {

@@ -12,9 +12,7 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
@@ -57,7 +55,6 @@ impl Movable {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -81,8 +78,17 @@ impl Holder {
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, xs).write(Vec::new());
-        field!(this, ys).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        {
+            Holder {
+                xs: Vec::new(),
+                ys: Vec::new(),
+            }
+        }
     }
 }
 pub fn main() {

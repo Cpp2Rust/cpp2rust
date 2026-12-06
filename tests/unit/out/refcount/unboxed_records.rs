@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -57,19 +56,6 @@ pub struct Cookie {
     #[array_len(4)]
     pub arr: Box<[i32]>,
 }
-impl Default for Cookie {
-    fn default() -> Self {
-        {
-            Cookie {
-                x: 0_i32,
-                data: Ptr::<i32>::null(),
-                in_: Ptr::<i32>::null(),
-                inner: <Inner>::default(),
-                arr: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -95,7 +81,7 @@ impl Counter {
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Counter {
@@ -162,7 +148,7 @@ fn main_0() -> i32 {
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
-    object!(counter, Counter::constructor_1());
+    let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
     ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;

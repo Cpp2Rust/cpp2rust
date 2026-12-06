@@ -16,8 +16,12 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(8)]
@@ -230,8 +234,12 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(4)]
@@ -395,8 +403,12 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(8)]
@@ -547,8 +559,12 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(4)]

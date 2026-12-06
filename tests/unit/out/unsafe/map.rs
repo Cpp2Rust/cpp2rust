@@ -34,8 +34,7 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0);
-        (&raw mut (*this).y).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
@@ -44,13 +43,7 @@ impl Point {
 }
 impl Default for Point {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
-                Point::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { Point { x: 0, y: 0 } }
     }
 }
 pub fn main() {
@@ -225,40 +218,30 @@ unsafe fn main_0() -> i32 {
     let mut it: UnsafeBidirectionalIterator<(i16, u32)> = m.find(&1_i16);
     let mut const_it: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&10_i16));
-    let mut x1: u32 = if Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&it),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&end),
-    ) {
+    let mut x1: u32 = if WeaklyEqualityComparableWithUnsafe::equal(&it, &end) {
         0_u32
     } else {
         (*it.iter_deref()).1
     };
     assert!(((x1) == (4_u32)));
-    let mut x2: u32 = if Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&const_it),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(
-            &<UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone()),
-        ),
+    let mut x2: u32 = if WeaklyEqualityComparableWithUnsafe::equal(
+        &const_it,
+        &<UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone()),
     ) {
         0_u32
     } else {
         (*const_it.iter_deref()).1
     };
     assert!(((x2) == (0_u32)));
-    let mut x3: u32 = if Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&it),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
-    ) {
+    let mut x3: u32 = if WeaklyEqualityComparableWithUnsafe::equal(&it, &m.end()) {
         0_u32
     } else {
         (*it.iter_deref()).1
     };
     assert!(((x3) == (4_u32)));
-    let mut x4: u32 = if Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&const_it),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(
-            &<UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()),
-        ),
+    let mut x4: u32 = if WeaklyEqualityComparableWithUnsafe::equal(
+        &const_it,
+        &<UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()),
     ) {
         0_u32
     } else {
@@ -305,15 +288,15 @@ unsafe fn main_0() -> i32 {
     assert!((((*const_it4.iter_deref()).1) == (6_u32)));
     let r: *mut UnsafeMap<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
-    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.find(&4_i16)),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
+    assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
+        &m.find(&4_i16),
+        &m.end()
     ));
     (*r).erase(&(it4).clone());
     assert!((((*r).len()) == (3_usize)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.find(&4_i16)),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &m.find(&4_i16),
+        &m.end()
     ));
     {
         let mut __tmp_21: i16;
@@ -344,21 +327,18 @@ unsafe fn main_0() -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&7_i16));
     let mut next: UnsafeBidirectionalIterator<(i16, u32)> = m.erase(&(cit).clone());
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&next),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.find(&8_i16)),
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &next,
+        &m.find(&8_i16)
     ));
     {
         next = m.erase(&(next).clone());
     };
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&next),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
-    ));
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(&next, &m.end()));
     assert!((((*r).len()) == (3_usize)));
-    assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.find(&8_i16)),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i16, u32)>>>::bind(&m.end()),
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &m.find(&8_i16),
+        &m.end()
     ));
     let mut other_map: UnsafeMap<(i32, i64), ((i32, i64), f64)> = UnsafeMap::new();
     assert!(((other_map.len()) == (0_usize)));
@@ -511,7 +491,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_31,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (3))
@@ -525,7 +505,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_32,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (4))
@@ -544,7 +524,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_33,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (5))
@@ -558,7 +538,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_34,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (6))

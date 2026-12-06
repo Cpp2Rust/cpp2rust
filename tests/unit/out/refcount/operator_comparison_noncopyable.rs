@@ -6,15 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+impl LessThanComparable for S {
+    fn less(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
+    }
 }
-pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -29,26 +26,6 @@ impl S {
         field!(this, data_).write(data);
     }
 }
-impl Cpp17EqualityComparable for S {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for S {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -57,9 +34,14 @@ fn main_0() -> i32 {
     object!(a, S::constructor_1(1));
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
-    assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
-    assert!(!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ LessThanComparable::less(a.as_pointer(), b.as_pointer(),) }));
+    assert!(!({ LessThanComparable::less(b.as_pointer(), a.as_pointer(),) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

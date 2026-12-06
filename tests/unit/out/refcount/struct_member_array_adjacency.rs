@@ -27,16 +27,6 @@ pub struct pair {
     #[array_len(4)]
     pub b: Box<[i32]>,
 }
-impl Default for pair {
-    fn default() -> Self {
-        {
-            pair {
-                a: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                b: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

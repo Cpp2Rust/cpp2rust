@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -53,18 +52,6 @@ pub struct Shape {
     pub points: Box<[Point]>,
     #[offset(44)]
     pub tail: i32,
-}
-impl Default for Shape {
-    fn default() -> Self {
-        {
-            Shape {
-                id: 0_i32,
-                coords: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                points: (0..3).map(|_| <Point>::default()).collect::<Box<[Point]>>(),
-                tail: 0_i32,
-            }
-        }
-    }
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;

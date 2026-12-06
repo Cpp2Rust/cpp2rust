@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -43,7 +42,6 @@ impl Point {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -60,8 +58,17 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, values).write(Vec::new());
-        field!(this, points).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        {
+            Holder {
+                values: Vec::new(),
+                points: Vec::new(),
+            }
+        }
     }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
@@ -120,7 +127,7 @@ fn main_0() -> i32 {
     p.write(9);
     assert!(({ (*v.borrow())[2_usize] } == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
-    object!(h, Holder::constructor_1());
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
     vec_elem!(h.as_pointer(), values, 1_usize).write(6);
     ({

@@ -38,8 +38,7 @@ pub struct Point {
 }
 impl Point {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0);
-        field!(this, y).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
@@ -48,13 +47,7 @@ impl Point {
 }
 impl Default for Point {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Point::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Point { x: 0, y: 0 } }
     }
 }
 pub fn main() {
@@ -230,10 +223,7 @@ fn main_0() -> i32 {
             }),
         ),
     ));
-    let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
-        LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(it.as_pointer()),
-        LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(end.as_pointer()),
-    ) {
+    let mut x1: u32 = if WeaklyEqualityComparableWith::equal(it.as_pointer(), end.as_pointer()) {
         0_u32
     } else {
         (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
@@ -247,14 +237,9 @@ fn main_0() -> i32 {
     )>>::from(({ (*end.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_20,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                const_it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                (__tmp_20).clone(),
-            ),
-        ),
+        (__tmp_20,) => {
+            WeaklyEqualityComparableWith::equal(const_it.as_pointer(), (__tmp_20).clone())
+        }
     } {
         0_u32
     } else {
@@ -269,14 +254,7 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_21,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                (__tmp_21).clone(),
-            ),
-        ),
+        (__tmp_21,) => WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_21).clone()),
     } {
         0_u32
     } else {
@@ -294,14 +272,9 @@ fn main_0() -> i32 {
     )))
     .as_pointer(),)
     {
-        (__tmp_22,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                const_it.as_pointer(),
-            ),
-            LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                (__tmp_22).clone(),
-            ),
-        ),
+        (__tmp_22,) => {
+            WeaklyEqualityComparableWith::equal(const_it.as_pointer(), (__tmp_22).clone())
+        }
     } {
         0_u32
     } else {
@@ -407,14 +380,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_28, __tmp_30) => {
-            WeaklyEqualityComparableWith::is_not_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_28).clone(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_30).clone(),
-                ),
-            )
+            WeaklyEqualityComparableWith::not_equal((__tmp_28).clone(), (__tmp_30).clone())
         }
     });
     Map::erase((r).clone(), &({ (*it4.borrow()).clone() }));
@@ -437,14 +403,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_31, __tmp_33) => {
-            Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_31).clone(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_33).clone(),
-                ),
-            )
+            WeaklyEqualityComparableWith::equal((__tmp_31).clone(), (__tmp_33).clone())
         }
     });
     match (Rc::new(RefCell::new(7_i16)).as_pointer(),) {
@@ -504,14 +463,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_40,) => {
-            Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    next.as_pointer(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_40).clone(),
-                ),
-            )
+            WeaklyEqualityComparableWith::equal(next.as_pointer(), (__tmp_40).clone())
         }
     });
     {
@@ -524,14 +476,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_42,) => {
-            Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    next.as_pointer(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_42).clone(),
-                ),
-            )
+            WeaklyEqualityComparableWith::equal(next.as_pointer(), (__tmp_42).clone())
         }
     });
     assert!(({ ((*r.upgrade().deref()).len() == 3_usize) }));
@@ -553,14 +498,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_43, __tmp_45) => {
-            Cpp17EqualityComparable::is_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_43).clone(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>::bind(
-                    (__tmp_45).clone(),
-                ),
-            )
+            WeaklyEqualityComparableWith::equal((__tmp_43).clone(), (__tmp_45).clone())
         }
     });
     let other_map: Value<
@@ -902,7 +840,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_65,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -917,7 +855,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_66,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -950,7 +888,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_68,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }
@@ -965,7 +903,7 @@ fn main_0() -> i32 {
                     (*points.borrow_mut()).subscript_move(
                         __tmp_69,
                         |__k| cpp_move!(__k),
-                        || <Point>::default(),
+                        || <Point>::default_constructed(),
                     )
                 })
             }

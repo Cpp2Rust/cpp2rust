@@ -499,7 +499,7 @@ impl_cpp17_equality_comparable!(
 impl_weakly_equality_comparable_with!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>, <T> Option<T>,
+    <T> Ptr<T>, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
@@ -627,7 +627,7 @@ impl_cpp17_equality_comparable_unsafe!(
 impl_weakly_equality_comparable_with_unsafe!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> *mut T, <T> *const T, <T> Option<T>,
+    <T> *mut T, <T> *const T, <T> Option<T>, <> crate::DataMemberPointer,
 );
 
 impl<T: Cpp17EqualityComparableUnsafe> Cpp17EqualityComparableUnsafe for Vec<T> {

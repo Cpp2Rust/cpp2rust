@@ -392,7 +392,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -546,7 +545,6 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -586,7 +584,6 @@ impl LessThanComparable for table29_other_operator_shapes_Weight {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -621,8 +618,12 @@ pub fn operator_lt_4(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(4)]
@@ -1240,7 +1241,6 @@ pub fn test_6() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

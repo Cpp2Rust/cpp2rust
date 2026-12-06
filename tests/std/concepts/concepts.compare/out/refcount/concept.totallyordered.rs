@@ -25,7 +25,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -187,8 +186,12 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+<<<<<<< HEAD
     Default,
     Conversions,
+=======
+    PartiallyOrderedWith,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(4)]
@@ -373,7 +376,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

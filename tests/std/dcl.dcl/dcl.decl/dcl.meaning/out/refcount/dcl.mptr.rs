@@ -27,19 +27,11 @@ pub struct p2_pointer_to_array_member_HasIntArray {
     #[array_len(3)]
     pub elements: Box<[i32]>,
 }
-impl Default for p2_pointer_to_array_member_HasIntArray {
-    fn default() -> Self {
-        {
-            p2_pointer_to_array_member_HasIntArray {
-                before: 0_i32,
-                elements: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn test_0() {
-    let mut pm: isize =
-        (offset_of_field!(p2_pointer_to_array_member_HasIntArray, elements) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p2_pointer_to_array_member_HasIntArray,
+        elements
+    ) as isize);
     let obj: Value<p2_pointer_to_array_member_HasIntArray> =
         Rc::new(RefCell::new(p2_pointer_to_array_member_HasIntArray {
             before: 1,
@@ -61,7 +53,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -73,7 +64,10 @@ pub struct p2_pointer_to_data_member_HasTwoInts {
     pub second: i32,
 }
 pub fn test_1() {
-    let mut pm: isize = (offset_of_field!(p2_pointer_to_data_member_HasTwoInts, first) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p2_pointer_to_data_member_HasTwoInts,
+        first
+    ) as isize);
     let obj: Value<p2_pointer_to_data_member_HasTwoInts> =
         Rc::new(RefCell::new(p2_pointer_to_data_member_HasTwoInts {
             first: 3,
@@ -83,14 +77,17 @@ pub fn test_1() {
     (obj.as_pointer()).member::<i32>(pm).write(5);
     assert!(({ (*obj.borrow()).first } == 5));
     assert!(({ (*obj.borrow()).second } == 4));
-    pm = (offset_of_field!(p2_pointer_to_data_member_HasTwoInts, second) as isize);
+    pm = DataMemberPointer::from_offset(offset_of_field!(
+        p2_pointer_to_data_member_HasTwoInts,
+        second
+    ) as isize);
     assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 4));
     (obj.as_pointer()).member::<i32>(pm).write(6);
     assert!(({ (*obj.borrow()).first } == 5));
     assert!(({ (*obj.borrow()).second } == 6));
 }
 thread_local!(
-    pub static pm_2: Value<isize> = Rc::new(RefCell::new(-1_isize));
+    pub static pm_2: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
 );
 #[derive(
     Copy,
@@ -102,7 +99,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -114,9 +110,9 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub second: i32,
 }
 pub fn test_3() {
-    assert!(((pm_2.with(|rc| *rc.borrow())) == -1_isize));
+    assert!((pm_2.with(|rc| *rc.borrow())).is_null());
     pm_2.with(|rc| {
-        *rc.borrow_mut() = (offset_of_field!(
+        *rc.borrow_mut() = DataMemberPointer::from_offset(offset_of_field!(
             p2_pointer_to_member_of_incomplete_class_CompletedLater,
             second
         ) as isize)
@@ -144,7 +140,6 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -172,22 +167,17 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
-    pub selector: isize,
-}
-impl Default for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    fn default() -> Self {
-        { p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector { selector: -1_isize } }
-    }
+    pub selector: DataMemberPointer,
 }
 pub fn test_4() {
-    let mut pm: isize = (offset_of_field!(
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector,
         selector
     ) as isize);
     let holder: Value<p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector> =
         Rc::new(RefCell::new(
             p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-                selector: (offset_of_field!(
+                selector: DataMemberPointer::from_offset(offset_of_field!(
                     p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts,
                     second
                 ) as isize),
@@ -201,16 +191,16 @@ pub fn test_4() {
     );
     assert!(
         (((obj.as_pointer())
-            .member::<i32>(((holder.as_pointer()).member::<isize>(pm).read()))
+            .member::<i32>(((holder.as_pointer()).member::<DataMemberPointer>(pm).read()))
             .read())
             == 4)
     );
-    (holder.as_pointer()).member::<isize>(pm).write(
-        (offset_of_field!(
+    (holder.as_pointer())
+        .member::<DataMemberPointer>(pm)
+        .write(DataMemberPointer::from_offset(offset_of_field!(
             p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts,
             first
-        ) as isize),
-    );
+        ) as isize));
     assert!(
         (((obj.as_pointer())
             .member::<i32>(({ (*holder.borrow()).selector }))

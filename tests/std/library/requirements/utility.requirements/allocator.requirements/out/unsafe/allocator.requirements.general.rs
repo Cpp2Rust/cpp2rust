@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,7 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 }
 impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).id).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -114,7 +113,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -15,8 +15,12 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_defaulted_three_way_Version {
@@ -200,8 +204,12 @@ pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_user_written_three_way_Money {
@@ -359,8 +367,12 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_weaker_category_Temperature {
@@ -506,8 +518,12 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+<<<<<<< HEAD
     Default,
     ConversionsUnsafe,
+=======
+    PartiallyOrderedWithUnsafe,
+>>>>>>> master
 )]
 #[conversions(copy, move)]
 pub struct p1_three_way_without_equality_Rank {

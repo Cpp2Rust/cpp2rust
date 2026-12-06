@@ -69,7 +69,6 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
