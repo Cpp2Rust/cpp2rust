@@ -33,7 +33,6 @@ pub fn test_double_cast_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

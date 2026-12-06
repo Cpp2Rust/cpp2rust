@@ -26,7 +26,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -47,7 +46,6 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -57,9 +55,9 @@ pub struct p10_null_converts_to_null_HasChar {
     pub character: i8,
 }
 pub fn test_1() {
-    let mut pm: isize = -1_isize;
-    let mut converted: isize = pm;
-    assert!(((converted) == -1_isize));
+    let mut pm: DataMemberPointer = DataMemberPointer::null();
+    let mut converted: DataMemberPointer = pm;
+    assert!((converted).is_null());
 }
 #[derive(
     Copy,
@@ -71,7 +69,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -92,7 +89,6 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -102,10 +98,18 @@ pub struct p10_2_data_member_round_trip_HasChar {
     pub character: i8,
 }
 pub fn test_2() {
-    let mut converted: isize =
-        (offset_of_field!(p10_2_data_member_round_trip_HasTwoInts, second) as isize);
-    let mut back: isize = converted;
-    assert!((back == (offset_of_field!(p10_2_data_member_round_trip_HasTwoInts, second) as isize)));
+    let mut converted: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p10_2_data_member_round_trip_HasTwoInts,
+        second
+    ) as isize);
+    let mut back: DataMemberPointer = converted;
+    assert!(
+        (back
+            == DataMemberPointer::from_offset(offset_of_field!(
+                p10_2_data_member_round_trip_HasTwoInts,
+                second
+            ) as isize))
+    );
     let obj: Value<p10_2_data_member_round_trip_HasTwoInts> =
         Rc::new(RefCell::new(p10_2_data_member_round_trip_HasTwoInts {
             first: 3,

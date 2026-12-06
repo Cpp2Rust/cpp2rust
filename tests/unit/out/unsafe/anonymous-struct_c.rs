@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Named {
     pub a: i32,
@@ -30,7 +29,6 @@ pub struct Named {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_0 {
     pub c: i32,
@@ -45,7 +43,6 @@ pub struct anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_1 {
     pub g: i32,
@@ -60,7 +57,6 @@ pub struct anon_1 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_2 {
     pub e: i32,
@@ -75,7 +71,6 @@ pub struct anon_2 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_4 {
     pub j: i32,
@@ -89,7 +84,6 @@ pub struct anon_4 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_5 {
     pub k: i32,
@@ -103,7 +97,6 @@ pub struct anon_5 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_3 {
     pub i: i32,
@@ -119,7 +112,6 @@ pub struct anon_3 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Outer {
     pub named: Named,
@@ -190,7 +182,6 @@ unsafe fn main_0() -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct anon_6 {
     pub x: i32,

@@ -27,7 +27,6 @@ pub unsafe fn via_size_t_return_3(mut b: u64) -> usize {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct pair {
     pub a: i32,

@@ -81,20 +81,6 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    fn default() -> Self {
-        {
-            Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-                f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                    {
-                        return (x + 1);
-                    }
-                }),
-                calls: 0_i32,
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -104,7 +90,6 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -146,11 +131,6 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         let o = o.as_pointer();
         field!(this, f).write((*o.upgrade().deref()).f.move_from());
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
-    }
-}
-impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn default() -> Self {
-        { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
 pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {

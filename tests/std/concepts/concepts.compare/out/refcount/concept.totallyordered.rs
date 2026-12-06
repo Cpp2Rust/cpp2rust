@@ -25,7 +25,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -68,7 +67,6 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -135,7 +133,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

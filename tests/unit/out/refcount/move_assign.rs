@@ -7,14 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Swappable,
-    Default,
-    Conversions,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Conversions,
 )]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
@@ -54,7 +47,7 @@ pub struct ConstMoveAssign {
 }
 impl ConstMoveAssign {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn operator_assign_2(this: Ptr<Self>, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
@@ -67,14 +60,7 @@ impl ConstMoveAssign {
 }
 impl Default for ConstMoveAssign {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<ConstMoveAssign> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ConstMoveAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { ConstMoveAssign { mark: 0 } }
     }
 }
 pub fn make_0(__return: Ptr<MoveOnly>, mut v: i32) {
@@ -131,10 +117,10 @@ fn main_0() -> i32 {
     assign!(*vec_.decay().offset(0_usize) = RvalueRef(d));
     assert!(({ (*vec_.borrow())[0_usize].v } == 8));
     assert!(({ (*d.borrow()).v } == 0));
-    object!(m, ConstMoveAssign::constructor_1());
-    object!(m1, ConstMoveAssign::constructor_1());
-    object!(m2, ConstMoveAssign::constructor_1());
-    object!(cm, ConstMoveAssign::constructor_1());
+    let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
+    let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
+    let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
+    let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     ConstMoveAssign::operator_assign_2(m1.as_pointer(), m.as_pointer());
     ConstMoveAssign::operator_assign_3(m2.as_pointer(), cm.as_pointer());
     assert!(({ (*m1.borrow()).mark } == 1));

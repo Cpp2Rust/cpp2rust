@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct node_a {
@@ -32,7 +31,6 @@ pub struct node_a {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct node_b {
@@ -77,13 +75,6 @@ impl anon_0 {
     }
     pub fn to_b(this: Ptr<Self>) -> Ptr<Ptr<node_b>> {
         this.reinterpret_cast()
-    }
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 8]),
-        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

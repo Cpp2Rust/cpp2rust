@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -46,16 +45,6 @@ pub struct S {
     #[offset(12)]
     #[byte_size(4)]
     pub inner: Inner,
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                data: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                inner: <Inner>::default(),
-            }
-        }
-    }
 }
 pub fn operator_deref_0(s: Ptr<S>) -> Ptr<Inner> {
     return field_ptr!(s, inner);

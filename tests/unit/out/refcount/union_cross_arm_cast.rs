@@ -25,16 +25,6 @@ pub struct shape_a {
     #[array_len(14)]
     pub pad: Box<[i8]>,
 }
-impl Default for shape_a {
-    fn default() -> Self {
-        {
-            shape_a {
-                code: 0_u16,
-                pad: (0..14).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -59,19 +49,6 @@ pub struct shape_b {
     pub fill: Box<[u8]>,
     #[offset(24)]
     pub tail: u32,
-}
-impl Default for shape_b {
-    fn default() -> Self {
-        {
-            shape_b {
-                code: 0_u16,
-                lo: 0_u16,
-                mid: 0_u32,
-                fill: (0..16).map(|_| 0_u8).collect::<Box<[u8]>>(),
-                tail: 0_u32,
-            }
-        }
-    }
 }
 #[derive(
     VaArg,
@@ -100,13 +77,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 64]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -116,7 +86,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(68)]
 pub struct Container {

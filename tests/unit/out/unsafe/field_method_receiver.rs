@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -47,7 +46,6 @@ impl Counter {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -67,10 +65,19 @@ impl S {
         });
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).tag).write(0_i32);
-        (&raw mut (*this).c).write(<Counter>::default());
-        (&raw mut (*this).arr).write([<Counter>::default(); 2]);
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for S {
+    fn default() -> Self {
+        unsafe {
+            S {
+                tag: 0_i32,
+                c: <Counter>::default(),
+                arr: [<Counter>::default(); 2],
+                v: Vec::new(),
+            }
+        }
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
@@ -109,10 +116,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = <S>::default();
+    let mut local: S = S {
+        tag: 0_i32,
+        c: <Counter>::default(),
+        arr: [<Counter>::default(); 2],
+        v: Vec::new(),
+    };
     local.tag = 1;
     (unsafe { run_0((&mut local as *mut S)) });
-    let mut heap: *mut S = (Box::leak(Box::new(<S>::default())) as *mut S);
+    let mut heap: *mut S = (Box::leak(Box::new(S {
+        tag: 0_i32,
+        c: <Counter>::default(),
+        arr: [<Counter>::default(); 2],
+        v: Vec::new(),
+    })) as *mut S);
     (*heap).tag = 1;
     (unsafe { run_0(heap) });
     {

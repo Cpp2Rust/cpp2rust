@@ -19,7 +19,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]

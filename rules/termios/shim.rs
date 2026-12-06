@@ -31,21 +31,6 @@ pub struct Termios {
     pub c_ospeed: u32,
 }
 
-impl Default for Termios {
-    fn default() -> Self {
-        Self {
-            c_iflag: 0,
-            c_oflag: 0,
-            c_cflag: 0,
-            c_lflag: 0,
-            c_line: 0,
-            c_cc: vec![0u8; 32].into_boxed_slice(),
-            c_ispeed: 0,
-            c_ospeed: 0,
-        }
-    }
-}
-
 impl Termios {
     #[allow(clippy::unnecessary_cast)]
     pub fn from_libc(t: &::libc::termios) -> Self {
@@ -109,13 +94,7 @@ impl Termios {
 }
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::winsize>())]
 pub struct Winsize {

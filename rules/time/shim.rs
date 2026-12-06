@@ -6,13 +6,7 @@ use crate::{ByteRepr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::tm>())]
 pub struct Tm {
@@ -75,13 +69,7 @@ impl Tm {
 }
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::timeval>())]
 pub struct Timeval {
@@ -92,13 +80,7 @@ pub struct Timeval {
 }
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::timespec>())]
 pub struct Timespec {

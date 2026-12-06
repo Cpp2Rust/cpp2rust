@@ -80,7 +80,7 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         return this.with(|__s| __s.total);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, total).write(1);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -89,9 +89,8 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     }
 }
 pub fn test_11() {
-    object!(
-        object,
-        p9_static_member_hides_namespace_variable_HasStaticStep::constructor_1()
+    let object: Value<p9_static_member_hides_namespace_variable_HasStaticStep> = Rc::new(
+        RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::default()),
     );
     assert!(
         (({
@@ -159,21 +158,6 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
         }
     }
 }
-impl Default for p9_evaluated_each_time_called_Widget {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_evaluated_each_time_called_Widget> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_evaluated_each_time_called_Widget::constructor_1(
-                    __v.as_pointer(),
-                    ({ count_default_13() }),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     static base_15: Value<i32> = Rc::new(RefCell::new(10));
 );
@@ -211,7 +195,7 @@ impl p9_evaluated_each_time_called_Account {
         base_15.with(|rc| *rc.borrow_mut() = value);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, balance).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -242,10 +226,9 @@ pub fn test_17() {
     assert!(({ (*b.borrow()).id } == 40));
     assert!(({ (*c.borrow()).id } == 5));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
-    object!(
-        account,
-        p9_evaluated_each_time_called_Account::constructor_1()
-    );
+    let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
+        <p9_evaluated_each_time_called_Account>::default(),
+    ));
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(
@@ -282,7 +265,6 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

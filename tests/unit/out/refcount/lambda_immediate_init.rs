@@ -31,17 +31,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, j).write(10);
-        field!(this, k).write(
-            (({
-                FnPtr::<fn() -> i32>::new(|| -> i32 {
-                    {
-                        return 3;
-                    }
-                })
-                .call()
-            }) + 1),
-        );
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for S {
@@ -103,8 +93,8 @@ fn main_0() -> i32 {
         }) == 237)
     );
     assert!((({ pick_0(1,) }) == 1));
-    object!(s, S::constructor_1());
-    assert!(({ (*s.borrow()).k } == 4));
+    let mut s: S = <S>::default();
+    assert!((s.k == 4));
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));
     let mut c: i32 = ({

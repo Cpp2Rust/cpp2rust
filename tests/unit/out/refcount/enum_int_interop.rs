@@ -28,7 +28,6 @@ pub const Tag_TAG_TWO: Tag = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

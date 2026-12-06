@@ -19,7 +19,6 @@ pub const Overload_kConstOverload: Overload = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

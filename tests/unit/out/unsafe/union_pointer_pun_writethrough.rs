@@ -34,9 +34,4 @@ pub union anon_0 {
     pub as_unsigned: *mut u64,
     pub as_signed: *mut i64,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -25,16 +25,6 @@ pub struct S {
     #[array_len(1)]
     pub name: Box<[i8]>,
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                n: 0_i32,
-                name: (0..1).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -45,7 +35,6 @@ impl Default for S {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct E {
@@ -74,17 +63,6 @@ pub struct T {
     #[byte_size(8)]
     #[array_len(1)]
     pub a: Box<[E]>,
-}
-impl Default for T {
-    fn default() -> Self {
-        {
-            T {
-                n: 0_i32,
-                cap: 0_i32,
-                a: (0..1).map(|_| <E>::default()).collect::<Box<[E]>>(),
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

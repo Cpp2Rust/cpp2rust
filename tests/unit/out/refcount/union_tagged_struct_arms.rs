@@ -19,7 +19,6 @@ pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(24)]
 pub struct anon_1 {
@@ -41,7 +40,6 @@ pub struct anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct anon_2 {
@@ -64,7 +62,6 @@ pub struct anon_2 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(40)]
 pub struct anon_3 {
@@ -106,13 +103,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 40]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -122,7 +112,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(48)]
 pub struct Branch {

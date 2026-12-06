@@ -76,7 +76,6 @@ static mut calls_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

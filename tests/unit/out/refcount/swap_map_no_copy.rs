@@ -22,7 +22,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
@@ -54,18 +54,10 @@ impl MoveAssignable for Tracked {
 }
 impl Default for Tracked {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Tracked::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { Tracked { v: 0 } }
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -81,8 +73,17 @@ pub struct Pair {
 }
 impl Pair {
     pub fn constructor_1(this: Ptr<Self>) {
-        Tracked::constructor_1(field_ptr!(this, x));
-        Tracked::constructor_1(field_ptr!(this, y));
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Pair {
+    fn default() -> Self {
+        {
+            Pair {
+                x: <Tracked>::default(),
+                y: <Tracked>::default(),
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
@@ -103,16 +104,7 @@ pub struct Arrays {
 }
 impl Arrays {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })));
-        field!(this, b).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })));
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Arrays {
@@ -289,9 +281,7 @@ pub fn swapped_once_6() -> bool {
     });
     return ok;
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -304,7 +294,12 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Owner {
+    fn default() -> Self {
+        { Owner { p: None } }
     }
 }
 pub fn main() {
@@ -328,7 +323,7 @@ fn main_0() -> i32 {
                         (*m1.borrow_mut()).subscript_move(
                             __tmp_0,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -345,7 +340,7 @@ fn main_0() -> i32 {
                         (*m1.borrow_mut()).subscript_move(
                             __tmp_1,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -363,7 +358,7 @@ fn main_0() -> i32 {
                         (*m2.borrow_mut()).subscript_move(
                             __tmp_2,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -378,7 +373,7 @@ fn main_0() -> i32 {
                     (*m1.borrow_mut()).subscript_move(
                         __tmp_3,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
@@ -389,7 +384,7 @@ fn main_0() -> i32 {
                     (*m1.borrow_mut()).subscript_move(
                         __tmp_4,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
@@ -402,7 +397,7 @@ fn main_0() -> i32 {
                     (*m1.borrow_mut()).subscript_move(
                         __tmp_5,
                         |__k| cpp_move!(__k),
-                        || <Tracked>::default(),
+                        || <Tracked>::default_constructed(),
                     )
                 })
             }
@@ -415,7 +410,7 @@ fn main_0() -> i32 {
                         (*m1.borrow_mut()).subscript_move(
                             __tmp_6,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -433,7 +428,7 @@ fn main_0() -> i32 {
                         (*m1.borrow_mut()).subscript_move(
                             __tmp_7,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -449,7 +444,7 @@ fn main_0() -> i32 {
                         (*m2.borrow_mut()).subscript_move(
                             __tmp_8,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -462,7 +457,7 @@ fn main_0() -> i32 {
                         (*m2.borrow_mut()).subscript_move(
                             __tmp_9,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -579,7 +574,7 @@ fn main_0() -> i32 {
             && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(arrays, Arrays::constructor_1());
+    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(
@@ -665,7 +660,7 @@ fn main_0() -> i32 {
                         (*maps.borrow_mut())[(0) as usize].subscript_move(
                             __tmp_18,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -682,7 +677,7 @@ fn main_0() -> i32 {
                         (*maps.borrow_mut())[(1) as usize].subscript_move(
                             __tmp_19,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -698,7 +693,7 @@ fn main_0() -> i32 {
                         (*maps.borrow_mut())[(0) as usize].subscript_move(
                             __tmp_20,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }
@@ -714,7 +709,7 @@ fn main_0() -> i32 {
                         (*maps.borrow_mut())[(1) as usize].subscript_move(
                             __tmp_21,
                             |__k| cpp_move!(__k),
-                            || <Tracked>::default(),
+                            || <Tracked>::default_constructed(),
                         )
                     })
                 }

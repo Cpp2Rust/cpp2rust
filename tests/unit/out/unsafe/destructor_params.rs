@@ -49,7 +49,6 @@ pub unsafe fn with_default_3(s: ParameterObjectUnsafe<S>) -> i32 {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

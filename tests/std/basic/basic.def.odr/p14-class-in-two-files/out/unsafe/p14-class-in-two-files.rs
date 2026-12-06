@@ -116,7 +116,6 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

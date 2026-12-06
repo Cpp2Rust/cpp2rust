@@ -12,7 +12,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(move)]
@@ -51,7 +50,7 @@ pub struct PrivateCopy {
 }
 impl PrivateCopy {
     pub unsafe fn constructor_2(this: *mut Self) {
-        (&raw mut (*this).v).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<PrivateCopy>) {
         let o = (o.as_ptr() as *mut PrivateCopy);
@@ -69,13 +68,7 @@ impl MoveAssignableUnsafe for PrivateCopy {
 }
 impl Default for PrivateCopy {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: PrivateCopy = ZeroInitializationUnsafe::zero_init();
-                PrivateCopy::constructor_2(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { PrivateCopy { v: 0 } }
     }
 }
 #[repr(C)]
@@ -86,18 +79,12 @@ pub struct Immovable {
 }
 impl Immovable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(0);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Immovable {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Immovable = ZeroInitializationUnsafe::zero_init();
-                Immovable::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { Immovable { v: 0 } }
     }
 }
 #[repr(C)]
@@ -107,7 +94,6 @@ impl Default for Immovable {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -119,12 +105,7 @@ pub struct Container {
 impl Container {}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -135,7 +116,12 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for VecHolder {
+    fn default() -> Self {
+        unsafe { VecHolder { items: Vec::new() } }
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
@@ -158,13 +144,13 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (1)) && ((b.v) == (0)));
     (unsafe { bump_0((&mut a as *mut NoCopy)) });
     assert!(((a.v) == (2)));
-    object_unsafe!(p, PrivateCopy::constructor_2());
+    let mut p: PrivateCopy = <PrivateCopy>::default();
     p.v = 3;
     object_unsafe!(q, PrivateCopy::constructor_3(RvalueRefUnsafe::bind(&mut p)));
     assert!(((q.v) == (3)) && ((p.v) == (0)));
     assign_unsafe!(p = RvalueRefUnsafe(q));
     assert!(((p.v) == (3)) && ((q.v) == (0)));
-    object_unsafe!(im, Immovable::constructor_1());
+    let mut im: Immovable = <Immovable>::default();
     im.v = 4;
     (unsafe { bump_ref_1(&mut im) });
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
@@ -181,7 +167,7 @@ unsafe fn main_0() -> i32 {
         <Container as MoveConstructibleUnsafe>::move_constructor(d, RvalueRefUnsafe::bind(&mut c))
     });
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
-    object_unsafe!(h, VecHolder::constructor_1());
+    let mut h: VecHolder = <VecHolder>::default();
     object_unsafe!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructibleUnsafe>::move_constructor(h2, RvalueRefUnsafe::bind(&mut h))
     });

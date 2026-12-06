@@ -21,7 +21,6 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct S {
     pub a: i32,
@@ -41,7 +40,6 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct WithAnonField {
     pub a: i32,

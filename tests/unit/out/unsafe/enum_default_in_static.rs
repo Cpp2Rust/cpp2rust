@@ -19,7 +19,6 @@ pub const Mode_MODE_TWO: Mode = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Config {
     pub count: i32,

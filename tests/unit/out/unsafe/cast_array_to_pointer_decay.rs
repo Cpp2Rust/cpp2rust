@@ -25,7 +25,6 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

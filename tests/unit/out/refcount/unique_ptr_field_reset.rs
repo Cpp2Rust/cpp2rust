@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -25,9 +24,7 @@ pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -45,8 +42,17 @@ impl Holder {
         field_ptr!(this, data).write(p.to_owned_opt());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(None);
-        field!(this, n).write(0_i32);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        {
+            Holder {
+                data: None,
+                n: 0_i32,
+            }
+        }
     }
 }
 thread_local!(
@@ -65,7 +71,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(h, Holder::constructor_1());
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
     field_ptr!(hp, data).write(Ptr::alloc(Data { v: 3 }).to_owned_opt());

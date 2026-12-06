@@ -31,7 +31,6 @@ pub fn half_3(mut x: f64) -> f64 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -73,7 +72,6 @@ pub fn imm_7(mut b: bool) -> bool {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

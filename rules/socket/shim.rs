@@ -36,13 +36,7 @@ pub struct SockaddrIn {
 }
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(28)]
 pub struct SockaddrIn6 {
@@ -193,44 +187,6 @@ impl SockaddrIn6 {
             sin6_flowinfo: self.sin6_flowinfo,
             sin6_addr: ::libc::in6_addr { s6_addr },
             sin6_scope_id: self.sin6_scope_id,
-        }
-    }
-}
-
-impl Default for Sockaddr {
-    fn default() -> Self {
-        Self {
-            sa_family: 0,
-            sa_data: vec![0i8; 14].into_boxed_slice(),
-        }
-    }
-}
-
-impl Default for SockaddrIn {
-    fn default() -> Self {
-        Self {
-            sin_family: 0,
-            sin_port: 0,
-            sin_addr: InAddr::default(),
-            sin_zero: vec![0u8; 8].into_boxed_slice(),
-        }
-    }
-}
-
-impl Default for SockaddrUn {
-    fn default() -> Self {
-        Self {
-            sun_family: 0,
-            sun_path: vec![0i8; 108].into_boxed_slice(),
-        }
-    }
-}
-
-impl Default for SockaddrStorage {
-    fn default() -> Self {
-        Self {
-            ss_family: 0,
-            __pad: vec![0u8; 126].into_boxed_slice(),
         }
     }
 }

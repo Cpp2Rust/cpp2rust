@@ -5,13 +5,7 @@ use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 
 #[derive(
-    Clone,
-    Default,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
 )]
 #[byte_size(4)]
 pub struct InAddr {
@@ -33,14 +27,6 @@ pub struct In6Addr {
 impl In6Addr {
     pub fn s6_addr(this: Ptr<Self>) -> Ptr<u8> {
         this.reinterpret_cast()
-    }
-}
-
-impl Default for In6Addr {
-    fn default() -> Self {
-        Self {
-            s6_addr: vec![0u8; 16].into_boxed_slice(),
-        }
     }
 }
 

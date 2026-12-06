@@ -35,15 +35,6 @@ pub struct Row {
     #[array_len(3)]
     pub a: Box<[i32]>,
 }
-impl Default for Row {
-    fn default() -> Self {
-        {
-            Row {
-                a: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

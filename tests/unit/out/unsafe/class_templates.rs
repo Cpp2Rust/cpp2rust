@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -46,7 +45,12 @@ impl MyContainer_int_ {
         (*this).vec_.push_copied(item);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_int_ {
+    fn default() -> Self {
+        unsafe { MyContainer_int_ { vec_: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -59,7 +63,6 @@ impl MyContainer_int_ {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -89,7 +92,12 @@ impl MyContainer_char_ {
         (*this).vec_.push_copied(item);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_char_ {
+    fn default() -> Self {
+        unsafe { MyContainer_char_ { vec_: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -102,7 +110,6 @@ impl MyContainer_char_ {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -132,7 +139,12 @@ impl MyContainer_float_ {
         (*this).vec_.push_copied(item);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for MyContainer_float_ {
+    fn default() -> Self {
+        unsafe { MyContainer_float_ { vec_: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -144,7 +156,6 @@ impl MyContainer_float_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -168,7 +179,6 @@ impl Boxed_short_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -192,7 +202,6 @@ impl Boxed_int_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -216,7 +225,6 @@ impl Boxed_long_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -238,7 +246,6 @@ impl Outer_int__Inner_int_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -259,7 +266,6 @@ impl Outer_int_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -281,7 +287,6 @@ impl Outer_long__Inner_int_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -303,7 +308,6 @@ impl Outer_long__Inner_char_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -324,7 +328,6 @@ impl Outer_long_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -371,7 +374,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Boxed_long_::twice(10_i64,) }) == (20_i64)));
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
     assert!(((unsafe { Boxed_long_::plus(&raw const bl, 1_i64,) }) == (8_i64)));
-    object_unsafe!(imc, MyContainer_int_::constructor_1());
+    let mut imc: MyContainer_int_ = <MyContainer_int_>::default();
     assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
     (unsafe {
         let mut _item: i32 = 1;
@@ -383,7 +386,7 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_int_::pop_back(&raw mut imc) });
     assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
-    object_unsafe!(cmc, MyContainer_char_::constructor_1());
+    let mut cmc: MyContainer_char_ = <MyContainer_char_>::default();
     assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
     (unsafe {
         let mut _item: libc::c_char = ('a' as libc::c_char);
@@ -396,7 +399,7 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_char_::pop_back(&raw mut cmc) });
     assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
-    object_unsafe!(fmc, MyContainer_float_::constructor_1());
+    let mut fmc: MyContainer_float_ = <MyContainer_float_>::default();
     assert!((unsafe { MyContainer_float_::empty(&raw const fmc,) }));
     (unsafe {
         let mut _item: f32 = (1_f64 as f32);

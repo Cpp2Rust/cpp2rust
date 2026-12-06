@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct node_a {
     pub n: i32,
@@ -29,7 +28,6 @@ pub struct node_a {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct node_b {
     pub data: *mut ::libc::c_void,
@@ -62,10 +60,5 @@ unsafe fn main_0() -> i32 {
 pub union anon_0 {
     pub to_a: *mut node_a,
     pub to_b: *mut node_b,
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}
