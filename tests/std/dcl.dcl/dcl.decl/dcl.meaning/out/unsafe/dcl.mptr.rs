@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -24,26 +23,28 @@ pub struct p2_pointer_to_array_member_HasIntArray {
     pub elements: [i32; 3],
 }
 pub unsafe fn test_0() {
-    let mut pm: isize =
-        (::std::mem::offset_of!(p2_pointer_to_array_member_HasIntArray, elements) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p2_pointer_to_array_member_HasIntArray,
+        elements
+    ) as isize);
     let mut obj: p2_pointer_to_array_member_HasIntArray = p2_pointer_to_array_member_HasIntArray {
         before: 1,
         elements: [2, 3, 4],
     };
     assert!(
         (((*(&mut obj as *mut p2_pointer_to_array_member_HasIntArray)
-            .wrapping_byte_offset(pm)
+            .wrapping_byte_offset((pm).offset())
             .cast::<[i32; 3]>())[(0) as usize])
             == (2))
     );
     assert!(
         (((*(&mut obj as *mut p2_pointer_to_array_member_HasIntArray)
-            .wrapping_byte_offset(pm)
+            .wrapping_byte_offset((pm).offset())
             .cast::<[i32; 3]>())[(2) as usize])
             == (4))
     );
     (*(&mut obj as *mut p2_pointer_to_array_member_HasIntArray)
-        .wrapping_byte_offset(pm)
+        .wrapping_byte_offset((pm).offset())
         .cast::<[i32; 3]>())[(1) as usize] = 7;
     assert!(((obj.elements[(1) as usize]) == (7)));
     assert!(((obj.before) == (1)));
@@ -57,7 +58,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -66,37 +66,43 @@ pub struct p2_pointer_to_data_member_HasTwoInts {
     pub second: i32,
 }
 pub unsafe fn test_1() {
-    let mut pm: isize =
-        (::std::mem::offset_of!(p2_pointer_to_data_member_HasTwoInts, first) as isize);
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p2_pointer_to_data_member_HasTwoInts,
+        first
+    ) as isize);
     let mut obj: p2_pointer_to_data_member_HasTwoInts = p2_pointer_to_data_member_HasTwoInts {
         first: 3,
         second: 4,
     };
     assert!(
         ((*(&mut obj as *mut p2_pointer_to_data_member_HasTwoInts)
-            .wrapping_byte_offset(pm)
+            .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
             == (3))
     );
     (*(&mut obj as *mut p2_pointer_to_data_member_HasTwoInts)
-        .wrapping_byte_offset(pm)
+        .wrapping_byte_offset((pm).offset())
         .cast::<i32>()) = 5;
     assert!(((obj.first) == (5)));
     assert!(((obj.second) == (4)));
-    pm = (::std::mem::offset_of!(p2_pointer_to_data_member_HasTwoInts, second) as isize);
+    pm = DataMemberPointer::from_offset(::std::mem::offset_of!(
+        p2_pointer_to_data_member_HasTwoInts,
+        second
+    ) as isize);
     assert!(
         ((*(&mut obj as *mut p2_pointer_to_data_member_HasTwoInts)
-            .wrapping_byte_offset(pm)
+            .wrapping_byte_offset((pm).offset())
             .cast::<i32>())
             == (4))
     );
     (*(&mut obj as *mut p2_pointer_to_data_member_HasTwoInts)
-        .wrapping_byte_offset(pm)
+        .wrapping_byte_offset((pm).offset())
         .cast::<i32>()) = 6;
     assert!(((obj.first) == (5)));
     assert!(((obj.second) == (6)));
 }
-pub static mut pm_2: std::cell::LazyCell<isize> = std::cell::LazyCell::new(|| unsafe { -1_isize });
+pub static mut pm_2: std::cell::LazyCell<DataMemberPointer> =
+    std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
 #[repr(C)]
 #[derive(
     Copy,
@@ -106,7 +112,6 @@ pub static mut pm_2: std::cell::LazyCell<isize> = std::cell::LazyCell::new(|| un
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -115,11 +120,12 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub second: i32,
 }
 pub unsafe fn test_3() {
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)) == -1_isize));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)) = (::std::mem::offset_of!(
-        p2_pointer_to_member_of_incomplete_class_CompletedLater,
-        second
-    ) as isize);
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)).is_null());
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)) =
+        DataMemberPointer::from_offset(::std::mem::offset_of!(
+            p2_pointer_to_member_of_incomplete_class_CompletedLater,
+            second
+        ) as isize);
     let mut obj: p2_pointer_to_member_of_incomplete_class_CompletedLater =
         p2_pointer_to_member_of_incomplete_class_CompletedLater {
             first: 3,
@@ -127,7 +133,7 @@ pub unsafe fn test_3() {
         };
     assert!(
         ((*(&mut obj as *mut p2_pointer_to_member_of_incomplete_class_CompletedLater)
-            .wrapping_byte_offset((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)))
+            .wrapping_byte_offset((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)).offset())
             .cast::<i32>())
             == (4))
     );
@@ -141,7 +147,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -162,23 +167,16 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
 )]
 #[conversions(copy, move)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    pub selector: isize,
-}
-impl Default for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    fn default() -> Self {
-        unsafe {
-            p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector { selector: -1_isize }
-        }
-    }
+    pub selector: DataMemberPointer,
 }
 pub unsafe fn test_4() {
-    let mut pm: isize = (::std::mem::offset_of!(
+    let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector,
         selector
     ) as isize);
     let mut holder: p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector =
         p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-            selector: (::std::mem::offset_of!(
+            selector: DataMemberPointer::from_offset(::std::mem::offset_of!(
                 p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts,
                 second
             ) as isize),
@@ -193,21 +191,22 @@ pub unsafe fn test_4() {
             .wrapping_byte_offset(
                 (*(&mut holder
                     as *mut p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector)
-                    .wrapping_byte_offset(pm)
-                    .cast::<isize>())
+                    .wrapping_byte_offset((pm).offset())
+                    .cast::<DataMemberPointer>())
+                .offset()
             )
             .cast::<i32>())
             == (4))
     );
     (*(&mut holder as *mut p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector)
-        .wrapping_byte_offset(pm)
-        .cast::<isize>()) = (::std::mem::offset_of!(
+        .wrapping_byte_offset((pm).offset())
+        .cast::<DataMemberPointer>()) = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts,
         first
     ) as isize);
     assert!(
         ((*(&mut obj as *mut p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts)
-            .wrapping_byte_offset((holder.selector))
+            .wrapping_byte_offset((holder.selector).offset())
             .cast::<i32>())
             == (3))
     );

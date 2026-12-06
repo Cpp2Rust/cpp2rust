@@ -20,11 +20,6 @@ pub struct F {
     pub n: i32,
     pub tail: [libc::c_char; 0],
 }
-impl Default for F {
-    fn default() -> Self {
-        unsafe { F { n: 0_i32, tail: [] } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

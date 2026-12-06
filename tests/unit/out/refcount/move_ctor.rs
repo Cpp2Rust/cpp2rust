@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
@@ -39,7 +37,7 @@ pub struct ConstMove {
 }
 impl ConstMove {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, mark).write(0);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<ConstMove>) {
         let o = o.as_pointer();
@@ -52,18 +50,10 @@ impl ConstMove {
 }
 impl Default for ConstMove {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<ConstMove> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ConstMove::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { ConstMove { mark: 0 } }
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
@@ -97,9 +87,7 @@ impl ThrowingMove {
         field!(o, v).write(0);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
@@ -189,12 +177,12 @@ fn main_0() -> i32 {
     MoveConstructible::push_moved(&vec_.as_pointer(), f.as_pointer());
     assert!(({ (*vec_.borrow())[0_usize].v } == 7) && ({ (*vec_.borrow())[1_usize].v } == 8));
     assert!(({ (*f.borrow()).v } == 0));
-    object!(m, ConstMove::constructor_1());
+    let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
     object!(
         m1,
         ConstMove::constructor_2(RvalueRef::bind(m.as_pointer()))
     );
-    object!(cm, ConstMove::constructor_1());
+    let cm: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
     object!(
         m2,
         ConstMove::constructor_3(RvalueRef::bind(cm.as_pointer()))

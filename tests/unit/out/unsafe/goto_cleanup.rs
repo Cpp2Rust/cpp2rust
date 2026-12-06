@@ -85,7 +85,6 @@ pub unsafe fn from_switch_2(mut n: i32) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct wrapper {
     pub item: *mut i32,

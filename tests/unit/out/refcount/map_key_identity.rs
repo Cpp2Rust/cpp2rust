@@ -19,7 +19,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -59,17 +58,6 @@ impl Mapped {
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for Mapped {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Mapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Mapped::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -93,8 +81,10 @@ fn main_0() -> i32 {
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
-    let a: Ptr<Mapped> =
-        ({ (*distinct.borrow_mut()).subscript(distinct_a.as_pointer(), || <Mapped>::default()) });
+    let a: Ptr<Mapped> = ({
+        (*distinct.borrow_mut())
+            .subscript(distinct_a.as_pointer(), || <Mapped>::default_constructed())
+    });
     field!(a, value).write(11);
     let a_it: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(distinct.as_pointer().with(
@@ -104,8 +94,10 @@ fn main_0() -> i32 {
         .1
         .as_pointer());
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
-    let b: Ptr<Mapped> =
-        ({ (*distinct.borrow_mut()).subscript(distinct_b.as_pointer(), || <Mapped>::default()) });
+    let b: Ptr<Mapped> = ({
+        (*distinct.borrow_mut())
+            .subscript(distinct_b.as_pointer(), || <Mapped>::default_constructed())
+    });
     field!(b, value).write(22);
     let b_it: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(distinct.as_pointer().with(
@@ -235,7 +227,9 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Map::new()));
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut()).subscript(equivalent_a.as_pointer(), || <Mapped>::default())
+        (*equivalent.borrow_mut()).subscript(equivalent_a.as_pointer(), || {
+            <Mapped>::default_constructed()
+        })
     });
     field!(first, value).write(31);
     let first_it: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
@@ -252,7 +246,9 @@ fn main_0() -> i32 {
             != 0
     };
     let second: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut()).subscript(equivalent_b.as_pointer(), || <Mapped>::default())
+        (*equivalent.borrow_mut()).subscript(equivalent_b.as_pointer(), || {
+            <Mapped>::default_constructed()
+        })
     });
     let mut reused: bool =
         (default_constructions_0.with(|rc| *rc.borrow()) == (before_equivalent + 1));
@@ -359,8 +355,10 @@ fn main_0() -> i32 {
         order: 4,
         identity: 10,
     }));
-    let later: Ptr<Mapped> =
-        ({ (*equivalent.borrow_mut()).subscript(later_key.as_pointer(), || <Mapped>::default()) });
+    let later: Ptr<Mapped> = ({
+        (*equivalent.borrow_mut())
+            .subscript(later_key.as_pointer(), || <Mapped>::default_constructed())
+    });
     field!(later, value).write(41);
     ok = {
         ((ok as i32)
@@ -415,8 +413,10 @@ fn main_0() -> i32 {
     }));
     let mut before_matching: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let matching: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
-    let matched: Ptr<Mapped> =
-        ({ (*matching.borrow_mut()).subscript(matching_a.as_pointer(), || <Mapped>::default()) });
+    let matched: Ptr<Mapped> = ({
+        (*matching.borrow_mut())
+            .subscript(matching_a.as_pointer(), || <Mapped>::default_constructed())
+    });
     field!(matched, value).write(51);
     let matched_it: Value<BidirectionalIterator<(Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(matching.as_pointer().with(
@@ -431,8 +431,10 @@ fn main_0() -> i32 {
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 1)) as i32))
             != 0
     };
-    let matched_again: Ptr<Mapped> =
-        ({ (*matching.borrow_mut()).subscript(matching_b.as_pointer(), || <Mapped>::default()) });
+    let matched_again: Ptr<Mapped> = ({
+        (*matching.borrow_mut())
+            .subscript(matching_b.as_pointer(), || <Mapped>::default_constructed())
+    });
     ok = {
         ((ok as i32)
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 1)) as i32))
@@ -468,8 +470,10 @@ fn main_0() -> i32 {
                 as i32))
             != 0
     };
-    let other: Ptr<Mapped> =
-        ({ (*matching.borrow_mut()).subscript(matching_c.as_pointer(), || <Mapped>::default()) });
+    let other: Ptr<Mapped> = ({
+        (*matching.borrow_mut())
+            .subscript(matching_c.as_pointer(), || <Mapped>::default_constructed())
+    });
     field!(other, value).write(61);
     ok = {
         ((ok as i32)

@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -66,24 +65,6 @@ pub struct Outer {
     #[byte_size(8)]
     pub fn_: FnPtr<fn(i32) -> i32>,
 }
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                p1: Ptr::<i32>::null(),
-                p2: Ptr::<i32>::null(),
-                arr: (0..3)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-                cp: Ptr::<i8>::null(),
-                pp: Ptr::<Ptr<i32>>::null(),
-                inner: <Inner>::default(),
-                x: 0_i32,
-                fn_: FnPtr::<fn(i32) -> i32>::null(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -93,7 +74,6 @@ impl Default for Outer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

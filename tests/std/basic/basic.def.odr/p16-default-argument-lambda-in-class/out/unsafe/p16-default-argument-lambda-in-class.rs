@@ -92,7 +92,6 @@ impl DestructibleUnsafe for AssertsDtorCountAtExit {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -97,7 +97,6 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

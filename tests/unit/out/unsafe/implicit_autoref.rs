@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -27,7 +26,12 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Holder {
+    fn default() -> Self {
+        unsafe { Holder { v: Vec::new() } }
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -52,7 +56,7 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
     let mut a: i32 = (&mut (*p))[(0_usize)];
     (&mut (*p))[(1_usize)] = 30;
-    object_unsafe!(h, Holder::constructor_1());
+    let mut h: Holder = <Holder>::default();
     {
         let mut __tmp_2: i32 = 40;
         h.v.push_moved(&mut __tmp_2)

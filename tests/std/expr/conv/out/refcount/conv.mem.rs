@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -28,11 +27,15 @@ pub struct p1_null_distinct_from_first_member_HasTwoInts {
     pub second: i32,
 }
 pub fn test_0() {
-    let mut null_pm: isize = -1_isize;
-    let mut first_pm: isize =
-        (offset_of_field!(p1_null_distinct_from_first_member_HasTwoInts, first) as isize);
-    let mut second_pm: isize =
-        (offset_of_field!(p1_null_distinct_from_first_member_HasTwoInts, second) as isize);
+    let mut null_pm: DataMemberPointer = DataMemberPointer::null();
+    let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p1_null_distinct_from_first_member_HasTwoInts,
+        first
+    ) as isize);
+    let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
+        p1_null_distinct_from_first_member_HasTwoInts,
+        second
+    ) as isize);
     assert!((first_pm != null_pm));
     assert!((second_pm != null_pm));
 }

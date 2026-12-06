@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -127,7 +126,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -205,7 +203,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
@@ -315,7 +312,6 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]

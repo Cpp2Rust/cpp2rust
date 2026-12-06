@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -55,19 +54,6 @@ pub struct Foo {
     #[byte_size(4)]
     pub bar: Bar,
 }
-impl Default for Foo {
-    fn default() -> Self {
-        {
-            Foo {
-                x: 0_i32,
-                y: <Ptr<i32>>::default(),
-                z: Ptr::<i32>::null(),
-                a: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                bar: <Bar>::default(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -77,7 +63,6 @@ impl Default for Foo {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -27,7 +26,12 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Inner {
+    fn default() -> Self {
+        unsafe { Inner { values: Vec::new() } }
     }
 }
 #[repr(C)]
@@ -40,7 +44,6 @@ impl Inner {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -52,8 +55,17 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write(Vec::new());
-        Inner::constructor_1(&raw mut (*this).inner);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        unsafe {
+            Outer {
+                values: Vec::new(),
+                inner: <Inner>::default(),
+            }
+        }
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {

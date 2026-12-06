@@ -20,7 +20,6 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct widget {
@@ -39,7 +38,6 @@ pub struct widget {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct point_struct {
@@ -72,13 +70,6 @@ impl point {
         this.reinterpret_cast()
     }
 }
-impl Default for point {
-    fn default() -> Self {
-        point {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 #[derive(
     VaArg,
     FnPtrArg,
@@ -103,13 +94,6 @@ impl slot_union {
         this.reinterpret_cast()
     }
 }
-impl Default for slot_union {
-    fn default() -> Self {
-        slot_union {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 pub type slot = u32;
 pub const slot_SLOT_A: slot = 0;
 pub const slot_SLOT_B: slot = 1;
@@ -123,7 +107,6 @@ pub const slot_SLOT_B: slot = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Inner {
@@ -140,7 +123,6 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Outer {
@@ -158,7 +140,6 @@ pub struct Outer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Inner_struct {

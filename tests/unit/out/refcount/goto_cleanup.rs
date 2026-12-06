@@ -85,7 +85,6 @@ pub fn from_switch_2(mut n: i32) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct wrapper {

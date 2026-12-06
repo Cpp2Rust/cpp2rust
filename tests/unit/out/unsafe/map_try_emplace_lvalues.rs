@@ -26,7 +26,7 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRefUnsafe<i32>, mut amount: i32) {
         let counter = (counter.as_ptr() as *mut i32);
@@ -39,13 +39,7 @@ impl Item {
 }
 impl Default for Item {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { Item { value: 0 } }
     }
 }
 pub unsafe fn receiver_2(m: *mut UnsafeMap<i32, (i32, Item)>) -> *mut UnsafeMap<i32, (i32, Item)> {
@@ -81,17 +75,6 @@ impl Temporary {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
-impl Default for Temporary {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Temporary = ZeroInitializationUnsafe::zero_init();
-                Temporary::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -100,7 +83,6 @@ impl Default for Temporary {
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -140,11 +122,7 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(Some(Box::new({
-            let mut __v: Temporary = ZeroInitializationUnsafe::zero_init();
-            Temporary::constructor_1(&raw mut __v);
-            __v
-        })));
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn value(this: *mut Self) -> *const i32 {
         return &(*(*this).ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -156,10 +134,12 @@ impl Owner {
 impl Default for Owner {
     fn default() -> Self {
         unsafe {
-            {
-                let mut __v: Owner = ZeroInitializationUnsafe::zero_init();
-                Owner::constructor_1(&raw mut __v);
-                __v
+            Owner {
+                ptr: Some(Box::new({
+                    let mut __v: Temporary = ZeroInitializationUnsafe::zero_init();
+                    Temporary::constructor_1(&raw mut __v);
+                    __v
+                })),
             }
         }
     }
@@ -172,7 +152,7 @@ pub struct Noncopy {
 }
 impl Noncopy {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(5);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Noncopy {
@@ -198,7 +178,7 @@ pub struct Held {
 }
 impl Held {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(std::ptr::null());
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, n: LvalueRefUnsafe<Const<i32>>) {
         let n = (n.as_ptr() as *const i32);
@@ -211,10 +191,8 @@ impl Held {
 impl Default for Held {
     fn default() -> Self {
         unsafe {
-            {
-                let mut __v: Held = ZeroInitializationUnsafe::zero_init();
-                Held::constructor_1(&raw mut __v);
-                __v
+            Held {
+                ptr: std::ptr::null(),
             }
         }
     }
@@ -739,7 +717,8 @@ unsafe fn main_0() -> i32 {
                                     keys.as_ptr().offset((3_i64) as isize),
                                 ) {
                                     let mut k: i32 = (*k);
-                                    (*selected.subscript(&k, || <Item>::default())).value = 42;
+                                    (*selected.subscript(&k, || <Item>::default_constructed()))
+                                        .value = 42;
                                 }
                             }
                             let mut a: i32 = 0;
@@ -1005,8 +984,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value =
-                                        (*(*references.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*references
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(
@@ -1062,9 +1042,10 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value = (*(*arrays.subscript(&key, || <Held>::default()))
-                                        .ptr
-                                        .offset((1) as isize))
+                                    value = (*(*arrays
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr
+                                    .offset((1) as isize))
                                 }
                             };
                             assert!(
@@ -1309,8 +1290,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value =
-                                        (*(*references.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*references
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(
@@ -1329,12 +1311,12 @@ unsafe fn main_0() -> i32 {
                             );
                             let mut owners: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             {
-                                let mut __tmp_101: Owner = ZeroInitializationUnsafe::zero_init();
+                                let mut __tmp_101: Owner;
                                 {
                                     match (((unsafe {
                                         Owner::value(
                                             &mut (*{
-                                                Owner::constructor_1(&raw mut __tmp_101);
+                                                __tmp_101 = <Owner>::default();
                                                 &mut __tmp_101
                                             }),
                                         )
@@ -1350,7 +1332,9 @@ unsafe fn main_0() -> i32 {
                                             __v
                                         }),
                                     };
-                                    value = (*(*owners.subscript(&key, || <Held>::default())).ptr)
+                                    value = (*(*owners
+                                        .subscript(&key, || <Held>::default_constructed()))
+                                    .ptr)
                                 }
                             };
                             assert!(((value) == (5)));
@@ -1369,11 +1353,7 @@ unsafe fn main_0() -> i32 {
     ) = {
         let mut __tmp_103: Option<Box<Noncopy>>;
         match (({
-            __tmp_103 = Some(Box::new({
-                let mut __v: Noncopy = ZeroInitializationUnsafe::zero_init();
-                Noncopy::constructor_1(&raw mut __v);
-                __v
-            }));
+            __tmp_103 = Some(Box::new(<Noncopy>::default()));
             &mut __tmp_103
         } as *mut Option<Box<Noncopy>>),)
         {
@@ -1386,11 +1366,7 @@ unsafe fn main_0() -> i32 {
     ) = {
         let mut __tmp_105: Option<Box<Noncopy>>;
         match (({
-            __tmp_105 = Some(Box::new({
-                let mut __v: Noncopy = ZeroInitializationUnsafe::zero_init();
-                Noncopy::constructor_1(&raw mut __v);
-                __v
-            }));
+            __tmp_105 = Some(Box::new(<Noncopy>::default()));
             &mut __tmp_105
         } as *mut Option<Box<Noncopy>>),)
         {

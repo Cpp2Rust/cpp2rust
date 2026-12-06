@@ -25,16 +25,6 @@ pub struct F {
     #[array_len(0)]
     pub tail: Box<[i8]>,
 }
-impl Default for F {
-    fn default() -> Self {
-        {
-            F {
-                n: 0_i32,
-                tail: Box::<[i8]>::default(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

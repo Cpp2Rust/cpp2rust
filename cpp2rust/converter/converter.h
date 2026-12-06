@@ -631,7 +631,7 @@ public:
   // The value of expr, an integer constant expression.
   void EmitEvaluatedInt(clang::Expr *expr);
 
-  void EmitNullPointer();
+  virtual void EmitNullPointer();
 
   bool VisitCXXNoexceptExpr(clang::CXXNoexceptExpr *expr);
 
@@ -925,6 +925,8 @@ protected:
 
   virtual std::string ConvertVarDefaultInit(const clang::VarDecl *decl);
 
+  virtual std::string ConvertVarZeroInit(const clang::VarDecl *decl);
+
   virtual std::string
   GetOverloadedFunctionName(const clang::CXXMethodDecl *decl);
 
@@ -1023,6 +1025,9 @@ protected:
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
+  virtual void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
+                                   const clang::CXXConstructorDecl *ctor);
+
   // The CopyAssignable and MoveAssignable impls that call a copy assignment
   // operator that isn't their method (GetWrappedCopyAssignment).
   void AddAssignmentTraits(const clang::CXXRecordDecl *decl);
@@ -1033,20 +1038,8 @@ protected:
   std::string GetCopyOrMoveSourceType(const RecordTrait &trait,
                                       std::string_view self = "Self") const;
 
-  virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
-
-  clang::CXXConstructExpr *
-  MakeDefaultConstructExpr(const clang::CXXRecordDecl *decl,
-                           clang::CXXConstructorDecl *ctor);
-
   void AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
                                     clang::CXXConstructorDecl *ctor);
-
-  void EmitDefaultStructLiteral(const clang::RecordDecl *decl);
-
-  // Emits `impl Default for decl`, whose default() returns what body emits.
-  void EmitDefaultImpl(const clang::RecordDecl *decl,
-                       llvm::function_ref<void()> body);
 
   virtual void EmitByteSizeAttr(const clang::RecordDecl *decl);
 
@@ -1212,10 +1205,6 @@ protected:
   virtual bool IsReferenceType(const clang::Expr *expr) const;
 
   bool ExprMapsValueToPointer(const clang::CallExpr *expr) const;
-
-  virtual bool RecordDerivesDefault(const clang::RecordDecl *decl);
-
-  virtual bool TypeDerivesDefault(clang::QualType qual_type);
 
   bool RecordDerivesCopy(clang::QualType type);
 

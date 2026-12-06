@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -34,7 +33,6 @@ pub struct Chunk {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -58,7 +56,6 @@ pub struct Writer {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -75,8 +72,17 @@ pub struct JPEGData {
 }
 impl JPEGData {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, com_data).write(Vec::new());
-        field!(this, app_data).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for JPEGData {
+    fn default() -> Self {
+        {
+            JPEGData {
+                com_data: Vec::new(),
+                app_data: Vec::new(),
+            }
+        }
     }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
@@ -181,8 +187,7 @@ pub struct Pair {
 }
 impl Pair {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, first).write(-1_i32);
-        field!(this, second).write(-1_i32);
+        this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, mut a: i32) {
         field!(this, first).write(a);
@@ -196,23 +201,16 @@ impl Pair {
 impl Default for Pair {
     fn default() -> Self {
         {
-            {
-                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Pair::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            Pair {
+                first: -1_i32,
+                second: -1_i32,
             }
         }
     }
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
     {
-        pairs.with_mut(|__v: &mut Vec<Pair>| {
-            __v.push({
-                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Pair::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        });
+        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(<Pair>::default()));
     };
     {
         let mut __tmp_4 = {
@@ -247,13 +245,7 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
         queue.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_6));
     };
     {
-        queue.with_mut(|__v: &mut Vec<Pair>| {
-            __v.push({
-                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Pair::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        });
+        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(<Pair>::default()));
     };
 }
 pub fn emplace_scalar_9(mut values: Ptr<Vec<i64>>, x: i32) {
@@ -382,15 +374,14 @@ pub struct Bytes {
 }
 impl Bytes {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(Vec::new());
-        field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for Bytes {
     fn default() -> Self {
         {
             Bytes {
-                v: Default::default(),
+                v: Vec::new(),
                 b: (0..3).map(|_| 0_u8).collect::<Box<[u8]>>(),
             }
         }
@@ -441,16 +432,6 @@ pub struct Plain {
     #[array_len(2)]
     pub b: Box<[f64]>,
 }
-impl Default for Plain {
-    fn default() -> Self {
-        {
-            Plain {
-                a: 0_i32,
-                b: (0..2).map(|_| 0_f64).collect::<Box<[f64]>>(),
-            }
-        }
-    }
-}
 pub fn emplace_plain_15(mut v: Ptr<Vec<Plain>>) {
     let p: Value<Plain> = Rc::new(RefCell::new(Plain {
         a: 1,
@@ -474,7 +455,6 @@ thread_local!(
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -541,7 +521,7 @@ fn main_0() -> i32 {
     ({ push_param_0((vecs.as_pointer())) });
     assert!(({ ((*vecs.borrow()).len() == 1_usize) }));
     assert!(({ (*vecs.decay().offset(0_usize).upgrade().deref()).is_empty() }));
-    object!(jpg, JPEGData::constructor_1());
+    let jpg: Value<JPEGData> = Rc::new(RefCell::new(<JPEGData>::default()));
     ({ push_local_from_field_1((jpg.as_pointer()), true) });
     assert!(({ ((*jpg.borrow()).com_data.len() == 1_usize) }));
     assert!(

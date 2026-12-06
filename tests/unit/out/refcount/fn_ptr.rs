@@ -37,7 +37,6 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

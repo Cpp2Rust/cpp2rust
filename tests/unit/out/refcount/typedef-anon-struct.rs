@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ pub struct Outer_RunInfo {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -52,7 +50,12 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, runs).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Outer {
+    fn default() -> Self {
+        { Outer { runs: Vec::new() } }
     }
 }
 pub fn main() {
@@ -60,7 +63,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(o, Outer::constructor_1());
+    let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
     let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;

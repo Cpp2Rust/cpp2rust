@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct In {
@@ -52,19 +51,6 @@ pub struct S {
     pub arr: Box<[i32]>,
     #[offset(32)]
     pub tail: i64,
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                x: 0_i32,
-                in_: <In>::default(),
-                bytes: (0..4).map(|_| 0_u8).collect::<Box<[u8]>>(),
-                arr: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                tail: 0_i64,
-            }
-        }
-    }
 }
 pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
     {

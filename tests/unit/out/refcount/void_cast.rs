@@ -18,7 +18,6 @@ pub fn unused_param_0(mut x: i32) {}
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -32,7 +31,12 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for NonTrivial {
+    fn default() -> Self {
+        { NonTrivial { data: Vec::new() } }
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
@@ -54,7 +58,6 @@ pub fn bump_and_return_4() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -63,9 +66,7 @@ pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -78,7 +79,12 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for NonCopyable {
+    fn default() -> Self {
+        { NonCopyable { value: None } }
     }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
@@ -129,7 +135,7 @@ fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    object!(nt, NonTrivial::constructor_1());
+    let nt: Value<NonTrivial> = Rc::new(RefCell::new(<NonTrivial>::default()));
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {

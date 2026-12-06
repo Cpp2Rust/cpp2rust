@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -54,8 +52,17 @@ pub struct Foo {
 }
 impl Foo {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Vec::new());
-        field!(this, b).write(Vec::new());
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for Foo {
+    fn default() -> Self {
+        {
+            Foo {
+                a: Vec::new(),
+                b: Vec::new(),
+            }
+        }
     }
 }
 #[derive(
@@ -68,7 +75,6 @@ impl Foo {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -558,7 +564,7 @@ fn main_0() -> i32 {
                 && ({ (*v11.borrow())[2_usize] } == 3)
         })
     );
-    object!(foo, Foo::constructor_1());
+    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     ({
         let __tmp_22: Value<i32> = Rc::new(RefCell::new(5));
         MoveConstructible::push_moved(

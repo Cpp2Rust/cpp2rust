@@ -31,11 +31,6 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!((((*(*this).self_).value) == (value)));
     }
 }
-impl Default for p1_default_member_initializer_names_object_Holder {
-    fn default() -> Self {
-        unsafe { <p1_default_member_initializer_names_object_Holder>::zero_init() }
-    }
-}
 pub unsafe fn test_0() {
     object_unsafe!(
         holder,
@@ -52,7 +47,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -86,7 +80,6 @@ pub unsafe fn test_1() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct context {
     pub verbose: i32,
@@ -45,11 +44,6 @@ pub unsafe fn set_error_0(
 pub union value {
     pub i: i32,
     pub l: i64,
-}
-impl Default for value {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub unsafe fn pick_1(mut use_long: i32, __args: Box<[VaArg]>) -> i64 {
     let mut ap: *const VaArg = ::std::ptr::null();

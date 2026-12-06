@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct context {
@@ -56,13 +55,6 @@ impl value {
     }
     pub fn l(this: Ptr<Self>) -> Ptr<i64> {
         this.reinterpret_cast()
-    }
-}
-impl Default for value {
-    fn default() -> Self {
-        value {
-            __bytes: Box::from([0u8; 8]),
-        }
     }
 }
 pub fn pick_1(use_long: i32, __args: Box<[VaArg]>) -> i64 {

@@ -35,11 +35,6 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
-impl Default for p1_default_member_initializer_names_object_Holder {
-    fn default() -> Self {
-        { <p1_default_member_initializer_names_object_Holder>::zero_init() }
-    }
-}
 pub fn test_0() {
     object!(
         holder,
@@ -56,7 +51,6 @@ pub fn test_0() {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -96,7 +90,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

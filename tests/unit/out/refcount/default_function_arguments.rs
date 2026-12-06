@@ -42,17 +42,6 @@ impl Constructor<()> for Bar {
         }
     }
 }
-impl Default for Bar {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Bar> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Bar::constructor_1(__v.as_pointer(), 1);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -91,7 +80,6 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

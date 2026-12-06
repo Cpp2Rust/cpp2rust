@@ -25,16 +25,6 @@ pub struct record {
     #[array_len(14)]
     pub pad: Box<[i8]>,
 }
-impl Default for record {
-    fn default() -> Self {
-        {
-            record {
-                code: 0_u16,
-                pad: (0..14).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
-    }
-}
 #[derive(
     VaArg,
     FnPtrArg,
@@ -59,13 +49,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 128]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -75,7 +58,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(128)]
 pub struct inner {
@@ -107,13 +89,6 @@ impl anon_1 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_1 {
-    fn default() -> Self {
-        anon_1 {
-            __bytes: Box::from([0u8; 128]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -123,7 +98,6 @@ impl Default for anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(144)]
 pub struct Outer {

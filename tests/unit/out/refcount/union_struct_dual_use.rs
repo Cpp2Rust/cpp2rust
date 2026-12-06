@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct Inner {
@@ -52,13 +51,6 @@ impl anon_1 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_1 {
-    fn default() -> Self {
-        anon_1 {
-            __bytes: Box::from([0u8; 16]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -68,7 +60,6 @@ impl Default for anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct Outer {

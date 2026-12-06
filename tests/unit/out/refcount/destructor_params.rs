@@ -57,7 +57,6 @@ pub fn with_default_3(s: ParameterObject<S>) -> i32 {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

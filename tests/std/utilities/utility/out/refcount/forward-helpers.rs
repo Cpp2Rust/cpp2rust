@@ -14,9 +14,7 @@ pub fn test_0() {
     lvalue.write(2);
     assert!(({ ((*value.borrow()) == 2) }));
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
@@ -56,20 +54,6 @@ impl p6_forward_like_Holder {
         p6_forward_like_Movable::constructor_1(field_ptr!(this, member), 1);
     }
 }
-impl Default for p6_forward_like_Holder {
-    fn default() -> Self {
-        {
-            p6_forward_like_Holder {
-                member: {
-                    let __v: Value<p6_forward_like_Movable> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    p6_forward_like_Movable::constructor_1(__v.as_pointer(), 1);
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                },
-            }
-        }
-    }
-}
 pub fn take_1(__return: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
     p6_forward_like_Movable::constructor_2(
         __return.clone(),
@@ -95,9 +79,7 @@ pub fn test_3() {
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
@@ -186,11 +168,6 @@ impl p10_forward_in_template_A {
         field!(other, value).write(0);
     }
 }
-impl Default for p10_forward_in_template_A {
-    fn default() -> Self {
-        { <p10_forward_in_template_A>::zero_init() }
-    }
-}
 pub fn make_5(__return: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
     p10_forward_in_template_A::constructor_2(__return.clone(), LvalueRef::bind((source).clone()));
     return;
@@ -218,9 +195,7 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 0));
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
@@ -247,9 +222,7 @@ impl p11_move_if_noexcept_NoexceptMove {
         field!(other, value).write(0);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]

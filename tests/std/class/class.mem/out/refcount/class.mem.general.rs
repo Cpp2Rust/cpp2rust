@@ -45,7 +45,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, stock).write(9);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
@@ -54,9 +54,8 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     }
 }
 pub fn test_3() {
-    object!(
-        object,
-        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
+    let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
+        RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
     );
     assert!(
         (({
@@ -98,7 +97,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         return this.with(|__s| __s.total);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, total).write(1);
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -107,9 +106,8 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     }
 }
 pub fn test_6() {
-    object!(
-        object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
+    let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
+        RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::default()),
     );
     assert!(
         (({
@@ -129,6 +127,55 @@ pub fn test_6() {
     );
     assert!((step_4.with(|rc| *rc.borrow()) == 100));
 }
+thread_local!(
+    pub static member_calls_7: Value<i32> = Rc::new(RefCell::new(0_i32));
+);
+thread_local!(
+    pub static base_8: Value<i32> = Rc::new(RefCell::new(100));
+);
+pub fn scaled_9(mut amount: i32) -> i32 {
+    return (amount * 1000);
+}
+thread_local!(
+    pub static base_10: Value<i32> = Rc::new(RefCell::new(4));
+);
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[byte_size(8)]
+pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
+    #[offset(0)]
+    pub first: i32,
+    #[offset(4)]
+    pub second: i32,
+}
+impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
+    pub fn scaled(this: Ptr<Self>, mut amount: i32) -> i32 {
+        (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
+        return (amount * 10);
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
+        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( this.clone() , this .with(|__s| __s . first ) , ) } ) );
+    }
+}
+pub fn test_11() {
+    object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());
+    assert!(({ (*object.borrow()).first } == 5));
+    assert!(({ (*object.borrow()).second } == 50));
+    assert!((member_calls_7.with(|rc| *rc.borrow()) == 1));
+    assert!((base_8.with(|rc| *rc.borrow()) == 100));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -136,10 +183,14 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_3() });
     ({ test_6() });
+    ({ test_11() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
     let _ = stock_0.with(|_| ());
     let _ = step_4.with(|_| ());
     let _ = step_5.with(|_| ());
+    let _ = member_calls_7.with(|_| ());
+    let _ = base_8.with(|_| ());
+    let _ = base_10.with(|_| ());
 }

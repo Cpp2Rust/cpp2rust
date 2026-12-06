@@ -19,7 +19,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -253,17 +252,21 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultInitializable,
+    Destructible,
     Copyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
+impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
+    pub fn constructor_1(this: Ptr<Self>) {}
+}
 pub fn test_11() {
-    let d: Value<p4_1_pure_virtual_without_definition_OverridesPureVirtual> = Rc::new(
-        RefCell::new(<p4_1_pure_virtual_without_definition_OverridesPureVirtual>::default()),
+    object!(
+        d,
+        p4_1_pure_virtual_without_definition_OverridesPureVirtual::constructor_1()
     );
     let mut p: PtrDyn<dyn p4_1_pure_virtual_without_definition_HasPureVirtual> =
         (d.as_pointer()).to_dyn::<dyn p4_1_pure_virtual_without_definition_HasPureVirtual>(|w| w);
@@ -381,7 +384,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -660,18 +662,6 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
     return object.with(|__s| __s.value);
 }
@@ -708,20 +698,6 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_unused_implicit_assignment_HasUndefinedCopyAssignment> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::constructor_1(
-                    __v.as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -732,7 +708,6 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     FnPtrArg,
     Destructible,
     Copyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

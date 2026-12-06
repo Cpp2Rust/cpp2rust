@@ -20,11 +20,6 @@ pub union anon_0 {
     pub bytes: [u8; 1],
     pub aligner: *mut ::libc::c_void,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -34,7 +29,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct node {
     pub next: *mut node,

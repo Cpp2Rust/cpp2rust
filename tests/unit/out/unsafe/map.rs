@@ -34,8 +34,7 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0);
-        (&raw mut (*this).y).write(0);
+        this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
@@ -44,13 +43,7 @@ impl Point {
 }
 impl Default for Point {
     fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
-                Point::constructor_1(&raw mut __v);
-                __v
-            }
-        }
+        unsafe { Point { x: 0, y: 0 } }
     }
 }
 pub fn main() {
@@ -498,7 +491,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_31,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (3))
@@ -512,7 +505,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_32,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (4))
@@ -531,7 +524,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_33,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .x
             }) == (5))
@@ -545,7 +538,7 @@ unsafe fn main_0() -> i32 {
                 (*points.subscript_move(
                     &mut __tmp_34,
                     |__k| cpp_move_unsafe!(__k),
-                    || <Point>::default(),
+                    || <Point>::default_constructed(),
                 ))
                 .y
             }) == (6))

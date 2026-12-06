@@ -27,7 +27,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -103,20 +102,6 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
             (this.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
-    }
-}
-impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_func_declared_before_function_body_RecordsConstructorName::constructor_1(
-                    __v.as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn plain_function_5() -> Ptr<i8> {
