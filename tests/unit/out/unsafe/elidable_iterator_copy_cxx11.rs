@@ -41,8 +41,8 @@ unsafe fn main_0() -> i32 {
         match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),) {
             (__tmp_4,) => {
                 WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                    LvalueRefUnsafe::bind(&mut it),
-                    LvalueRefUnsafe::bind(__tmp_4),
+                    BindUnsafe::bind(&mut it),
+                    BindUnsafe::bind(__tmp_4),
                 )
             }
         }

@@ -62,8 +62,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     match ((&mut items.end() as *const UnsafeRandomAccessIterator<u32>),) {
                         (__tmp_2,) => {
                             WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                                LvalueRefUnsafe::bind(&mut it),
-                                LvalueRefUnsafe::bind(__tmp_2),
+                                BindUnsafe::bind(&mut it),
+                                BindUnsafe::bind(__tmp_2),
                             )
                         }
                     }
@@ -88,8 +88,8 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
             (__tmp_4,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                LvalueRefUnsafe::bind(&mut it),
-                LvalueRefUnsafe::bind(__tmp_4),
+                BindUnsafe::bind(&mut it),
+                BindUnsafe::bind(__tmp_4),
             ),
         } {
             'for_body: {

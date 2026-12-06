@@ -114,8 +114,8 @@ unsafe fn main_0() -> i32 {
             (&mut distinct.find(&distinct_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_0,) => Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(&mut a_it),
-                LvalueRefUnsafe::bind(__tmp_0),
+                BindUnsafe::bind(&mut a_it),
+                BindUnsafe::bind(__tmp_0),
             ),
         }) as i32))
         != 0;
@@ -124,16 +124,16 @@ unsafe fn main_0() -> i32 {
             (&mut distinct.find(&distinct_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_1,) => Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(&mut b_it),
-                LvalueRefUnsafe::bind(__tmp_1),
+                BindUnsafe::bind(&mut b_it),
+                BindUnsafe::bind(__tmp_1),
             ),
         }) as i32))
         != 0;
     ok = ((ok as i32)
         & ((match ((&mut distinct.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),) {
             (__tmp_2,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                LvalueRefUnsafe::bind(&mut b_it),
-                LvalueRefUnsafe::bind(__tmp_2),
+                BindUnsafe::bind(&mut b_it),
+                BindUnsafe::bind(__tmp_2),
             ),
         }) as i32))
         != 0;
@@ -197,8 +197,8 @@ unsafe fn main_0() -> i32 {
             & ((match ((&mut equivalent.end() as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
                 (__tmp_3,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                    LvalueRefUnsafe::bind(&mut first_it),
-                    LvalueRefUnsafe::bind(__tmp_3),
+                    BindUnsafe::bind(&mut first_it),
+                    BindUnsafe::bind(__tmp_3),
                 ),
             }) as i32))
             != 0;
@@ -208,8 +208,8 @@ unsafe fn main_0() -> i32 {
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
                 (__tmp_4,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    LvalueRefUnsafe::bind(&mut first_it),
-                    LvalueRefUnsafe::bind(__tmp_4),
+                    BindUnsafe::bind(&mut first_it),
+                    BindUnsafe::bind(__tmp_4),
                 ),
             }) as i32))
             != 0;
@@ -218,8 +218,8 @@ unsafe fn main_0() -> i32 {
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
                 (__tmp_5,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    LvalueRefUnsafe::bind(&mut first_it),
-                    LvalueRefUnsafe::bind(__tmp_5),
+                    BindUnsafe::bind(&mut first_it),
+                    BindUnsafe::bind(__tmp_5),
                 ),
             }) as i32))
             != 0;
@@ -264,8 +264,8 @@ unsafe fn main_0() -> i32 {
                 as *const UnsafeBidirectionalIterator<(Key, Mapped)>),)
             {
                 (__tmp_6,) => Cpp17EqualityComparableUnsafe::is_equal(
-                    LvalueRefUnsafe::bind(&mut first_it),
-                    LvalueRefUnsafe::bind(__tmp_6),
+                    BindUnsafe::bind(&mut first_it),
+                    BindUnsafe::bind(__tmp_6),
                 ),
             }) as i32))
             != 0;
@@ -311,8 +311,8 @@ unsafe fn main_0() -> i32 {
             (&mut matching.find(&matching_b) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_7,) => Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(&mut matched_it),
-                LvalueRefUnsafe::bind(__tmp_7),
+                BindUnsafe::bind(&mut matched_it),
+                BindUnsafe::bind(__tmp_7),
             ),
         }) as i32))
         != 0;
@@ -333,8 +333,8 @@ unsafe fn main_0() -> i32 {
             (&mut matching.find(&matching_a) as *const UnsafeBidirectionalIterator<(Key, Mapped)>),
         ) {
             (__tmp_8,) => Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(&mut matched_it),
-                LvalueRefUnsafe::bind(__tmp_8),
+                BindUnsafe::bind(&mut matched_it),
+                BindUnsafe::bind(__tmp_8),
             ),
         }) as i32))
         != 0;

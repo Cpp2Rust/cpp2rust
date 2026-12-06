@@ -32,11 +32,8 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.is_reference = *v;
   if (auto v = obj.getInteger("generic"))
     info.generic = *v;
-  if (auto marker = obj.getString("reference_marker")) {
-    assert(*marker == "lvalue" || *marker == "rvalue");
-    info.reference_marker = *marker == "lvalue" ? ReferenceMarker::kLvalue
-                                                : ReferenceMarker::kRvalue;
-  }
+  if (auto v = obj.getBoolean("is_reference_marker"))
+    info.is_reference_marker = *v;
   assert(!(info.is_refcount_pointer && info.is_unsafe_pointer));
   if (auto *arr = obj.getArray("derives")) {
     for (const auto &elem : *arr) {
@@ -487,9 +484,8 @@ void TypeInfo::dump() const {
     log() << " [unsafe_ptr]";
   if (elems)
     log() << " [elems " << elems->type << ']';
-  if (reference_marker)
-    log() << (*reference_marker == ReferenceMarker::kLvalue ? " [lvalue_ref]"
-                                                            : " [rvalue_ref]");
+  if (is_reference_marker)
+    log() << " [reference_marker]";
   for (const auto &d : derives)
     log() << " +" << d;
 }

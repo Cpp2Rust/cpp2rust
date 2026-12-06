@@ -91,8 +91,8 @@ pub unsafe fn size_t_in_rules_3() {
     ) {
         (__tmp_2, __tmp_3) => {
             WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                LvalueRefUnsafe::bind(__tmp_2),
-                LvalueRefUnsafe::bind(__tmp_3),
+                BindUnsafe::bind(__tmp_2),
+                BindUnsafe::bind(__tmp_3),
             )
         }
     });
@@ -322,8 +322,8 @@ pub unsafe fn size_t_in_rules_3() {
     ) {
         (__tmp_15, __tmp_18) => {
             WeaklyEqualityComparableWithUnsafe::is_not_equal(
-                LvalueRefUnsafe::bind(__tmp_15),
-                LvalueRefUnsafe::bind(__tmp_18),
+                BindUnsafe::bind(__tmp_15),
+                BindUnsafe::bind(__tmp_18),
             )
         }
     });

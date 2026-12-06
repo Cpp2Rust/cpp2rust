@@ -171,8 +171,8 @@ pub unsafe fn test_3() {
         __it
     };
     assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
-        LvalueRefUnsafe::bind(&mut found),
-        LvalueRefUnsafe::bind(&mut lengths.end())
+        BindUnsafe::bind(&mut found),
+        BindUnsafe::bind(&mut lengths.end())
     ));
     assert!((((*found.iter_deref()).value) == (2)));
     assert!(match (
@@ -187,8 +187,8 @@ pub unsafe fn test_3() {
     ) {
         (__tmp_2, __tmp_5) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_2),
-                LvalueRefUnsafe::bind(__tmp_5),
+                BindUnsafe::bind(__tmp_2),
+                BindUnsafe::bind(__tmp_5),
             )
         }
     });

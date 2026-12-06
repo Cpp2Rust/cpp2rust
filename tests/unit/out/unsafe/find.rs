@@ -69,8 +69,8 @@ unsafe fn main_0() -> i32 {
     let mut v_result_true: bool = match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),)
     {
         (__tmp_4,) => WeaklyEqualityComparableWithUnsafe::is_not_equal(
-            LvalueRefUnsafe::bind(&mut it),
-            LvalueRefUnsafe::bind(__tmp_4),
+            BindUnsafe::bind(&mut it),
+            BindUnsafe::bind(__tmp_4),
         ),
     };
     let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
@@ -98,8 +98,8 @@ unsafe fn main_0() -> i32 {
     let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();
     let mut m_end: UnsafeBidirectionalIterator<(i32, f64)> = m.end();
     let mut m_result_true: bool = WeaklyEqualityComparableWithUnsafe::is_not_equal(
-        LvalueRefUnsafe::bind(&mut m_begin),
-        LvalueRefUnsafe::bind(&mut m_end),
+        BindUnsafe::bind(&mut m_begin),
+        BindUnsafe::bind(&mut m_end),
     );
     assert!(
         ((v_result_true) && (m_result_true))
@@ -115,8 +115,8 @@ unsafe fn main_0() -> i32 {
             ) {
                 (__tmp_8, __tmp_11) => {
                     Cpp17EqualityComparableUnsafe::is_equal(
-                        LvalueRefUnsafe::bind(__tmp_8),
-                        LvalueRefUnsafe::bind(__tmp_11),
+                        BindUnsafe::bind(__tmp_8),
+                        BindUnsafe::bind(__tmp_11),
                     )
                 }
             })
@@ -134,8 +134,8 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_12, __tmp_15) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_12),
-                LvalueRefUnsafe::bind(__tmp_15),
+                BindUnsafe::bind(__tmp_12),
+                BindUnsafe::bind(__tmp_15),
             )
         }
     });
@@ -151,8 +151,8 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_16, __tmp_19) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_16),
-                LvalueRefUnsafe::bind(__tmp_19),
+                BindUnsafe::bind(__tmp_16),
+                BindUnsafe::bind(__tmp_19),
             )
         }
     });
@@ -168,8 +168,8 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_20, __tmp_23) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_20),
-                LvalueRefUnsafe::bind(__tmp_23),
+                BindUnsafe::bind(__tmp_20),
+                BindUnsafe::bind(__tmp_23),
             )
         }
     });
@@ -196,8 +196,8 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_24, __tmp_27) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_24),
-                LvalueRefUnsafe::bind(__tmp_27),
+                BindUnsafe::bind(__tmp_24),
+                BindUnsafe::bind(__tmp_27),
             )
         }
     });

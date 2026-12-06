@@ -121,8 +121,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-                    LvalueRef::bind(a_it.as_pointer()),
-                    LvalueRef::bind((__tmp_0).clone()),
+                    Bind::bind(a_it.as_pointer()),
+                    Bind::bind((__tmp_0).clone()),
                 ),
             }) as i32))
             != 0
@@ -135,8 +135,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_1,) => Cpp17EqualityComparable::is_equal(
-                    LvalueRef::bind(b_it.as_pointer()),
-                    LvalueRef::bind((__tmp_1).clone()),
+                    Bind::bind(b_it.as_pointer()),
+                    Bind::bind((__tmp_1).clone()),
                 ),
             }) as i32))
             != 0
@@ -151,8 +151,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
-                    LvalueRef::bind(b_it.as_pointer()),
-                    LvalueRef::bind((__tmp_2).clone()),
+                    Bind::bind(b_it.as_pointer()),
+                    Bind::bind((__tmp_2).clone()),
                 ),
             }) as i32))
             != 0
@@ -261,8 +261,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_3,) => WeaklyEqualityComparableWith::is_not_equal(
-                        LvalueRef::bind(first_it.as_pointer()),
-                        LvalueRef::bind((__tmp_3).clone()),
+                        Bind::bind(first_it.as_pointer()),
+                        Bind::bind((__tmp_3).clone()),
                     ),
                 }) as i32))
                 != 0
@@ -278,8 +278,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_4,) => Cpp17EqualityComparable::is_equal(
-                        LvalueRef::bind(first_it.as_pointer()),
-                        LvalueRef::bind((__tmp_4).clone()),
+                        Bind::bind(first_it.as_pointer()),
+                        Bind::bind((__tmp_4).clone()),
                     ),
                 }) as i32))
                 != 0
@@ -294,8 +294,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_5,) => Cpp17EqualityComparable::is_equal(
-                        LvalueRef::bind(first_it.as_pointer()),
-                        LvalueRef::bind((__tmp_5).clone()),
+                        Bind::bind(first_it.as_pointer()),
+                        Bind::bind((__tmp_5).clone()),
                     ),
                 }) as i32))
                 != 0
@@ -368,8 +368,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_6,) => Cpp17EqualityComparable::is_equal(
-                        LvalueRef::bind(first_it.as_pointer()),
-                        LvalueRef::bind((__tmp_6).clone()),
+                        Bind::bind(first_it.as_pointer()),
+                        Bind::bind((__tmp_6).clone()),
                     ),
                 }) as i32))
                 != 0
@@ -441,8 +441,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_7,) => Cpp17EqualityComparable::is_equal(
-                    LvalueRef::bind(matched_it.as_pointer()),
-                    LvalueRef::bind((__tmp_7).clone()),
+                    Bind::bind(matched_it.as_pointer()),
+                    Bind::bind((__tmp_7).clone()),
                 ),
             }) as i32))
             != 0
@@ -481,8 +481,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_8,) => Cpp17EqualityComparable::is_equal(
-                    LvalueRef::bind(matched_it.as_pointer()),
-                    LvalueRef::bind((__tmp_8).clone()),
+                    Bind::bind(matched_it.as_pointer()),
+                    Bind::bind((__tmp_8).clone()),
                 ),
             }) as i32))
             != 0

@@ -105,8 +105,6 @@ struct Elems {
   std::string type;
 };
 
-enum class ReferenceMarker { kLvalue, kRvalue };
-
 struct TypeInfo {
   std::vector<std::string> derives;
   std::string type;
@@ -116,7 +114,7 @@ struct TypeInfo {
   bool is_reference = false;
   std::optional<Elems> elems;
   unsigned generic = 0;
-  std::optional<ReferenceMarker> reference_marker;
+  bool is_reference_marker = false;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 

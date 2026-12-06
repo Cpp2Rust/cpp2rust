@@ -6999,6 +6999,8 @@ const char *Converter::GetReferenceMarker(bool is_rvalue) const {
   return is_rvalue ? "RvalueRefUnsafe" : "LvalueRefUnsafe";
 }
 
+const char *Converter::GetBindTrait() const { return "BindUnsafe"; }
+
 const char *Converter::GetParameterObjectMarker() const {
   return "ParameterObjectUnsafe";
 }
@@ -7177,13 +7179,8 @@ std::string Converter::ConvertIRFragment(
         value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
-      if (auto marker =
-              RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx)) {
-        value = std::format(
-            "{}::bind({})",
-            GetReferenceMarker(*marker ==
-                               TranslationRule::ReferenceMarker::kRvalue),
-            value);
+      if (RuleRegistry::ParamBindsReference(ctx_, expr, arg_idx)) {
+        value = std::format("{}::bind({})", GetBindTrait(), value);
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

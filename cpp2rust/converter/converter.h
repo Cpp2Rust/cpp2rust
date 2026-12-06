@@ -106,6 +106,8 @@ public:
 
   virtual const char *GetReferenceMarker(bool is_rvalue) const;
 
+  virtual const char *GetBindTrait() const;
+
   virtual const char *GetParameterObjectMarker() const;
 
   virtual const char *GetPointerMarker() const;

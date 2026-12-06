@@ -45,8 +45,8 @@ fn main_0() -> i32 {
         match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
             (__tmp_3,) => {
                 WeaklyEqualityComparableWith::is_not_equal(
-                    LvalueRef::bind(it.as_pointer()),
-                    LvalueRef::bind((__tmp_3).clone()),
+                    Bind::bind(it.as_pointer()),
+                    Bind::bind((__tmp_3).clone()),
                 )
             }
         }

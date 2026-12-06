@@ -318,6 +318,8 @@ const char *ConverterRefCount::GetReferenceMarker(bool is_rvalue) const {
   return is_rvalue ? "RvalueRef" : "LvalueRef";
 }
 
+const char *ConverterRefCount::GetBindTrait() const { return "Bind"; }
+
 const char *ConverterRefCount::GetParameterObjectMarker() const {
   return "ParameterObject";
 }
@@ -447,7 +449,7 @@ std::string ConverterRefCount::ConvertPointerReceiver(
 bool ConverterRefCount::ParamIsElementPtr(clang::Expr *expr, clang::Expr *arg,
                                           unsigned index) {
   if (!RuleRegistry::ParamIsPointer(ctx_, expr, index) ||
-      RuleRegistry::GetParamReferenceMarker(ctx_, expr, index)) {
+      RuleRegistry::ParamBindsReference(ctx_, expr, index)) {
     return false;
   }
   auto type = arg->getType().getNonReferenceType();

@@ -31,6 +31,8 @@ public:
 
   const char *GetReferenceMarker(bool is_rvalue) const override;
 
+  const char *GetBindTrait() const override;
+
   const char *GetParameterObjectMarker() const override;
 
   const char *GetPointerMarker() const override;

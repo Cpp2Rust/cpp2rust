@@ -59,8 +59,8 @@ pub unsafe fn test_0() {
     ) {
         (__tmp_2, __tmp_5) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_2),
-                LvalueRefUnsafe::bind(__tmp_5),
+                BindUnsafe::bind(__tmp_2),
+                BindUnsafe::bind(__tmp_5),
             )
         }
     });
@@ -77,8 +77,8 @@ pub unsafe fn test_0() {
         last.iter_inc();
     };
     assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
-        LvalueRefUnsafe::bind(&mut last),
-        LvalueRefUnsafe::bind(&mut tickets.end())
+        BindUnsafe::bind(&mut last),
+        BindUnsafe::bind(&mut tickets.end())
     ));
     {
         last.iter_inc();
@@ -88,8 +88,8 @@ pub unsafe fn test_0() {
     ) {
         (__tmp_8,) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(&mut last),
-                LvalueRefUnsafe::bind(__tmp_8),
+                BindUnsafe::bind(&mut last),
+                BindUnsafe::bind(__tmp_8),
             )
         }
     });
@@ -277,8 +277,8 @@ pub unsafe fn test_1() {
     ) {
         (__tmp_11, __tmp_14) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_11),
-                LvalueRefUnsafe::bind(__tmp_14),
+                BindUnsafe::bind(__tmp_11),
+                BindUnsafe::bind(__tmp_14),
             )
         }
     });
@@ -301,8 +301,8 @@ pub unsafe fn test_1() {
     ) {
         (__tmp_17, __tmp_20) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_17),
-                LvalueRefUnsafe::bind(__tmp_20),
+                BindUnsafe::bind(__tmp_17),
+                BindUnsafe::bind(__tmp_20),
             )
         }
     });
@@ -903,38 +903,38 @@ pub unsafe fn test_7() {
         ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5);
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut low),
-            LvalueRefUnsafe::bind(&mut high)
+            BindUnsafe::bind(&mut low),
+            BindUnsafe::bind(&mut high)
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut high),
-            LvalueRefUnsafe::bind(&mut high_later)
+            BindUnsafe::bind(&mut high),
+            BindUnsafe::bind(&mut high_later)
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut low),
-            LvalueRefUnsafe::bind(&mut high_later)
+            BindUnsafe::bind(&mut low),
+            BindUnsafe::bind(&mut high_later)
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut high),
-            LvalueRefUnsafe::bind(&mut low)
+            BindUnsafe::bind(&mut high),
+            BindUnsafe::bind(&mut low)
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut high_later),
-            LvalueRefUnsafe::bind(&mut high)
+            BindUnsafe::bind(&mut high_later),
+            BindUnsafe::bind(&mut high)
         )
     );
     assert!(
         !(<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::is_less(
-            LvalueRefUnsafe::bind(&mut high),
-            LvalueRefUnsafe::bind(&mut low)
+            BindUnsafe::bind(&mut high),
+            BindUnsafe::bind(&mut low)
         ))
     );
     assert!(

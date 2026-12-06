@@ -239,8 +239,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_1, __tmp_2) => {
             Cpp17EqualityComparable::is_equal(
-                LvalueRef::bind((__tmp_1).clone()),
-                LvalueRef::bind((__tmp_2).clone()),
+                Bind::bind((__tmp_1).clone()),
+                Bind::bind((__tmp_2).clone()),
             )
         }
     });

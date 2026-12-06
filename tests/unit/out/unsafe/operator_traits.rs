@@ -250,8 +250,8 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_3, __tmp_6) => {
             Cpp17EqualityComparableUnsafe::is_equal(
-                LvalueRefUnsafe::bind(__tmp_3),
-                LvalueRefUnsafe::bind(__tmp_6),
+                BindUnsafe::bind(__tmp_3),
+                BindUnsafe::bind(__tmp_6),
             )
         }
     });

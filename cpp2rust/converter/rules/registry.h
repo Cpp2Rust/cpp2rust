@@ -60,9 +60,8 @@ clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
 // The argument of expr, a call, that its rule returns a reference to, after
 // computing something else, e.g., the receiver of std::string::append.
 clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr);
-std::optional<TranslationRule::ReferenceMarker>
-GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
-                        unsigned index);
+bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
+                         unsigned index);
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
                     unsigned index);

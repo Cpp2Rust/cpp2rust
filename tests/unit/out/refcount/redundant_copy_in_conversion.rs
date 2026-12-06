@@ -18,8 +18,8 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
     .as_pointer(),)
     {
         (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::bind(cit.as_pointer()),
-            LvalueRef::bind((__tmp_0).clone()),
+            Bind::bind(cit.as_pointer()),
+            Bind::bind((__tmp_0).clone()),
         ),
     } {
         (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
@@ -62,8 +62,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_3,) => Cpp17EqualityComparable::is_equal(
-            LvalueRef::bind(const_it.as_pointer()),
-            LvalueRef::bind((__tmp_3).clone()),
+            Bind::bind(const_it.as_pointer()),
+            Bind::bind((__tmp_3).clone()),
         ),
     } {
         0
@@ -72,8 +72,8 @@ fn main_0() -> i32 {
     };
     r += ({ sink_0({ (*it0.borrow()).clone() }) });
     r += if Cpp17EqualityComparable::is_equal(
-        LvalueRef::bind(end.as_pointer()),
-        LvalueRef::bind(end.as_pointer()),
+        Bind::bind(end.as_pointer()),
+        Bind::bind(end.as_pointer()),
     ) {
         0
     } else {
@@ -88,8 +88,8 @@ fn main_0() -> i32 {
     ));
     assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
     assert!(Cpp17EqualityComparable::is_equal(
-        LvalueRef::bind(const_middle.as_pointer()),
-        LvalueRef::bind(middle.as_pointer())
+        Bind::bind(const_middle.as_pointer()),
+        Bind::bind(middle.as_pointer())
     ));
     return 0;
 }

@@ -14,8 +14,8 @@ pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
             as *const UnsafeBidirectionalIterator<(i32, i32)>),
     ) {
         (__tmp_0,) => Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::bind(&mut cit),
-            LvalueRefUnsafe::bind(__tmp_0),
+            BindUnsafe::bind(&mut cit),
+            BindUnsafe::bind(__tmp_0),
         ),
     } {
         (*it.iter_deref()).1
@@ -47,8 +47,8 @@ unsafe fn main_0() -> i32 {
             as *const UnsafeBidirectionalIterator<(i32, i32)>),
     ) {
         (__tmp_2,) => Cpp17EqualityComparableUnsafe::is_equal(
-            LvalueRefUnsafe::bind(&mut const_it),
-            LvalueRefUnsafe::bind(__tmp_2),
+            BindUnsafe::bind(&mut const_it),
+            BindUnsafe::bind(__tmp_2),
         ),
     } {
         0
@@ -57,8 +57,8 @@ unsafe fn main_0() -> i32 {
     };
     r += (unsafe { sink_0((it0).clone()) });
     r += if Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::bind(&mut end),
-        LvalueRefUnsafe::bind(&mut end),
+        BindUnsafe::bind(&mut end),
+        BindUnsafe::bind(&mut end),
     ) {
         0
     } else {
@@ -71,8 +71,8 @@ unsafe fn main_0() -> i32 {
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(((*const_middle.iter_deref()) == (8_u32)));
     assert!(Cpp17EqualityComparableUnsafe::is_equal(
-        LvalueRefUnsafe::bind(&mut const_middle),
-        LvalueRefUnsafe::bind(&mut middle)
+        BindUnsafe::bind(&mut const_middle),
+        BindUnsafe::bind(&mut middle)
     ));
     return 0;
 }
