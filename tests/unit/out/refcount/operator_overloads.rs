@@ -55,16 +55,48 @@ impl S {
         return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
-comparisons! ( S , i32 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { S :: operator_eq_1 ( (__lhs ).clone() , (__rhs.read()) , ) } ) ) ;
-} { ( ( { S :: operator_eq_1 ( (__lhs ).clone() , (__rhs.read()) , ) } ) != 0 ) } , } );
-comparisons! ( i32 , S , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { operator_eq_0 ( (__lhs.read()) , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_eq_0 ( (__lhs.read()) , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , } );
-comparisons! ( S , i64 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { S :: operator_eq_2 ( (__lhs ).clone() , (__rhs.read()) , ) } ) ) ;
-} { ( ( { S :: operator_eq_2 ( (__lhs ).clone() , (__rhs.read()) , ) } ) != 0 ) } , } );
-comparisons! ( i64 , S , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { operator_eq_1 ( (__lhs.read()) , (__rhs ).clone() , ) } ) ) ;
-} { ( ( { operator_eq_1 ( (__lhs.read()) , (__rhs ).clone() , ) } ) != 0 ) } , } );
-comparisons! ( S , f64 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { S :: operator_eq_3 ( (__lhs ).clone() , (__rhs.read()) , ) } ) ) ;
-} { ( ( { S :: operator_eq_3 ( (__lhs ).clone() , (__rhs.read()) , ) } ) != 0 ) } , } );
+comparisons!(
+    S,
+    i32,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_1((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
+comparisons!(
+    i32,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }));
+    },
+    is_equal = |__lhs, __rhs| {
+        (({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }) != 0)
+    },
+);
+comparisons!(
+    S,
+    i64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_2((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
+comparisons!(
+    i64,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ operator_eq_1((__lhs.read()), (__rhs).clone()) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ operator_eq_1((__lhs.read()), (__rhs).clone(),) }) != 0) },
+);
+comparisons!(
+    S,
+    f64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
+    },
+    is_equal = |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) },
+);
 pub fn operator_div_2(a: Ptr<S>, b: Ptr<S>) -> i32 {
     return ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) });
 }

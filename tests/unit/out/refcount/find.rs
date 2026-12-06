@@ -29,7 +29,10 @@ impl P {
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
-comparisons! ( P , |__lhs, __rhs| { equal : { ( { P :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    P,
+    is_equal = |__lhs, __rhs| { ({ P::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

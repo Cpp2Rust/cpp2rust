@@ -48,7 +48,33 @@ impl Meters {
         return (*this).value;
     }
 }
-comparisons_unsafe! ( Meters , |__lhs, __rhs| { equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) == ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , not_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) != ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) < ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) > ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) <= ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) >= ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , } );
+comparisons_unsafe!(
+    Meters,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            == (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            != (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            < (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            > (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,

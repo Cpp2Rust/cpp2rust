@@ -63,7 +63,27 @@ impl S {
         return (((*this).v) != (0));
     }
 }
-comparisons_unsafe! ( S , |__lhs, __rhs| { equal : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) == ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , not_equal : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) != ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) < ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) > ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less_equal : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) <= ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater_equal : { ( ( ( unsafe { S :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) >= ( ( unsafe { S :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , } );
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) == (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) != (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) < (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) > (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) <= (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { S::to_i32(&raw const (*__lhs)) }) >= (unsafe { S::to_i32(&raw const (*__rhs)) }))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

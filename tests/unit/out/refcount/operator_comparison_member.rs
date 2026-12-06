@@ -47,8 +47,20 @@ impl S {
         return (this.with(|__s| __s.v) < o);
     }
 }
-comparisons! ( S , |__lhs, __rhs| { equal : { ( { S :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ( { S :: operator_ne ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less : { ( { S :: operator_lt_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , greater : { ( { S :: operator_gt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less_equal : { ( { S :: operator_le ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , greater_equal : { ( { S :: operator_ge ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
-comparisons! ( S , i32 , |__lhs, __rhs| { less : { ( { S :: operator_lt_7 ( (__lhs ).clone() , (__rhs.read()) , ) } ) } , } );
+comparisons!(
+    S,
+    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ S::operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs).clone(),) }) },
+    is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs).clone(),) }) },
+);
+comparisons!(
+    S,
+    i32,
+    is_less = |__lhs, __rhs| { ({ S::operator_lt_7((__lhs).clone(), (__rhs.read()),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

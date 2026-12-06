@@ -52,7 +52,38 @@ impl p1_defaulted_three_way_Version {
         return (((*this).major) == ((*_a0).major)) && (((*this).minor) == ((*_a0).minor));
     }
 }
-comparisons_unsafe! ( p1_defaulted_three_way_Version , |__lhs, __rhs| { equal : { ( unsafe { p1_defaulted_three_way_Version :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { p1_defaulted_three_way_Version :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less : { libcc2rs::is_lt(( unsafe { p1_defaulted_three_way_Version :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { p1_defaulted_three_way_Version :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { p1_defaulted_three_way_Version :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { p1_defaulted_three_way_Version :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( unsafe { p1_defaulted_three_way_Version :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    p1_defaulted_three_way_Version,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 const _: () = assert!(true, "std::three_way_comparable<Version>");
 const _: () = assert!(
     true,
@@ -130,7 +161,38 @@ impl p1_user_written_three_way_Money {
         ));
     }
 }
-comparisons_unsafe! ( p1_user_written_three_way_Money , |__lhs, __rhs| { equal : { ( unsafe { p1_user_written_three_way_Money :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { p1_user_written_three_way_Money :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less : { libcc2rs::is_lt(( unsafe { p1_user_written_three_way_Money :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { p1_user_written_three_way_Money :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { p1_user_written_three_way_Money :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { p1_user_written_three_way_Money :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( unsafe { p1_user_written_three_way_Money :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    p1_user_written_three_way_Money,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 const _: () = assert!(true, "std::three_way_comparable<Money>");
 pub unsafe fn test_2() {
     let mut small: p1_user_written_three_way_Money = p1_user_written_three_way_Money { cents: 150 };
@@ -194,7 +256,38 @@ impl p1_weaker_category_Temperature {
         ));
     }
 }
-comparisons_unsafe! ( p1_weaker_category_Temperature , |__lhs, __rhs| { equal : { ( unsafe { p1_weaker_category_Temperature :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { p1_weaker_category_Temperature :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less : { libcc2rs::is_lt(( unsafe { p1_weaker_category_Temperature :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { p1_weaker_category_Temperature :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { p1_weaker_category_Temperature :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { p1_weaker_category_Temperature :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , three_way -> libcc2rs::PartialOrdering : { ( unsafe { p1_weaker_category_Temperature :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    p1_weaker_category_Temperature,
+    is_equal = |__lhs, __rhs| {
+        (unsafe { p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe { p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
+        (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
 const _: () = assert!(
     !(false),
@@ -241,7 +334,37 @@ impl p1_three_way_without_equality_Rank {
         ));
     }
 }
-comparisons_unsafe! ( p1_three_way_without_equality_Rank , |__lhs, __rhs| { less : { libcc2rs::is_lt(( unsafe { p1_three_way_without_equality_Rank :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { p1_three_way_without_equality_Rank :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { p1_three_way_without_equality_Rank :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { p1_three_way_without_equality_Rank :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , } );
+comparisons_unsafe!(
+    p1_three_way_without_equality_Rank,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        )
+    },
+);
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");
 pub unsafe fn test_4() {
     let mut low: p1_three_way_without_equality_Rank =

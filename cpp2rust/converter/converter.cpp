@@ -5901,14 +5901,9 @@ void Converter::EmitComparisons(std::span<const ComparisonTrait *const> traits,
   if (comparisons.rhs_type != comparisons.lhs_type) {
     StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
   }
-  StrCat(std::format("|{}, {}|", GetNamedDeclAsString(comparisons.lhs),
-                     GetNamedDeclAsString(comparisons.rhs)));
-  {
-    PushBrace brace(*this);
-    for (const auto *trait : traits) {
-      for (const auto &relation : trait->relations) {
-        EmitComparison(relation, comparisons);
-      }
+  for (const auto *trait : traits) {
+    for (const auto &relation : trait->relations) {
+      EmitComparison(relation, comparisons);
     }
   }
   StrCat(token::kCloseParen, token::kSemiColon);
@@ -5918,31 +5913,34 @@ void Converter::EmitComparison(const ComparisonRelation &relation,
                                const Comparisons &comparisons) {
   auto *expr = comparisons.exprs.at(relation.op);
   auto type = ctx_.getReferenceQualifiedType(expr);
-  StrCat(relation.name);
+  auto lhs = GetNamedDeclAsString(comparisons.lhs);
+  auto rhs = GetNamedDeclAsString(comparisons.rhs);
   if (!relation.has_test) {
     assert(!type->isReferenceType() && !UsesReturnSlot(type));
-    StrCat(token::kArrow, GetUnboxedTypeAsString(type.getUnqualifiedType()),
-           token::kColon);
+    StrCat(relation.name, "=", std::format("|{}, {}|", lhs, rhs), token::kArrow,
+           GetUnboxedTypeAsString(type.getUnqualifiedType()));
     EmitComparisonBody([&] {
       HoistMaterializedTempBindings hoist_temps(*this);
       ConvertVarInit(type, expr);
     });
-  } else {
-    if (type->isBooleanType()) {
-      StrCat(token::kColon);
-    } else {
-      StrCat(token::kArrow,
-             type->isReferenceType()
-                 ? GetReferenceMarkerAsString(type)
-                 : GetUnboxedTypeAsString(type.getUnqualifiedType()),
-             token::kColon);
-      EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
-    }
-    EmitComparisonBody([&] {
-      HoistMaterializedTempBindings hoist_temps(*this);
-      ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
-    });
+    StrCat(token::kComma);
+    return;
   }
+  if (!type->isBooleanType()) {
+    StrCat(relation.name, "=", std::format("|__return, {}, {}|", lhs, rhs),
+           token::kArrow,
+           type->isReferenceType()
+               ? GetReferenceMarkerAsString(type)
+               : GetUnboxedTypeAsString(type.getUnqualifiedType()));
+    EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
+    StrCat(token::kComma);
+  }
+  StrCat(std::format("is_{}", relation.name), "=",
+         std::format("|{}, {}|", lhs, rhs));
+  EmitComparisonBody([&] {
+    HoistMaterializedTempBindings hoist_temps(*this);
+    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
+  });
   StrCat(token::kComma);
 }
 

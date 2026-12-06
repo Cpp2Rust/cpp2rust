@@ -32,7 +32,11 @@ impl Eq {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-comparisons! ( Eq , |__lhs, __rhs| { equal : { ( { Eq :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { Eq :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    Eq,
+    is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,
@@ -80,7 +84,26 @@ impl Cmp {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-comparisons! ( Cmp , |__lhs, __rhs| { equal : { ( { Cmp :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { Cmp :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { Cmp :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { Cmp :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { Cmp :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { Cmp :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { Cmp :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Cmp,
+    is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -116,7 +139,26 @@ impl Both {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-comparisons! ( Both , |__lhs, __rhs| { equal : { ( { Both :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { Both :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { Both :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { Both :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { Both :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { Both :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { Both :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Both,
+    is_equal = |__lhs, __rhs| { ({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -149,7 +191,21 @@ impl OrdOnly {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-comparisons! ( OrdOnly , |__lhs, __rhs| { less : { libcc2rs::is_lt(( { OrdOnly :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { OrdOnly :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { OrdOnly :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { OrdOnly :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    OrdOnly,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -185,7 +241,26 @@ impl Inner {
         return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
     }
 }
-comparisons! ( Inner , |__lhs, __rhs| { equal : { ( { Inner :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { Inner :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { Inner :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { Inner :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { Inner :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { Inner :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { Inner :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Inner,
+    is_equal = |__lhs, __rhs| { ({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -233,7 +308,26 @@ impl Outer {
             && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
     }
 }
-comparisons! ( Outer , |__lhs, __rhs| { equal : { ( { Outer :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { Outer :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { Outer :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { Outer :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { Outer :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { Outer :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { Outer :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Outer,
+    is_equal = |__lhs, __rhs| { ({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal = |__lhs, __rhs| { !({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -278,7 +372,24 @@ impl Secondary {
         return libcc2rs::is_gteq(({ Secondary::operator_cmp((this).clone(), (_a0).clone()) }));
     }
 }
-comparisons! ( Secondary , |__lhs, __rhs| { equal : { ( { Secondary :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ( { Secondary :: operator_ne ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less : { ( { Secondary :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , greater : { libcc2rs::is_gt(( { Secondary :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { Secondary :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { ( { Secondary :: operator_ge ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , three_way -> libcc2rs::StrongOrdering : { ( { Secondary :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Secondary,
+    is_equal = |__lhs, __rhs| { ({ Secondary::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ Secondary::operator_ne((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ Secondary::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal =
+        |__lhs, __rhs| { ({ Secondary::operator_ge((__lhs).clone(), (__rhs).clone(),) }) },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 #[derive(
     Clone,
     Record,
@@ -316,7 +427,27 @@ impl PtrMember {
         return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
     }
 }
-comparisons! ( PtrMember , |__lhs, __rhs| { equal : { ( { PtrMember :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { PtrMember :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { PtrMember :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { PtrMember :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { PtrMember :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { PtrMember :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { PtrMember :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    PtrMember,
+    is_equal = |__lhs, __rhs| { ({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { !({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

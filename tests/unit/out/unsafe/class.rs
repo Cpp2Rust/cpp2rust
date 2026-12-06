@@ -100,7 +100,10 @@ impl Counter {
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons_unsafe! ( Counter , |__lhs, __rhs| { equal : { ( unsafe { Counter :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Counter,
+    is_equal = |__lhs, __rhs| { (unsafe { Counter::operator_eq(&raw const (*__lhs), __rhs,) }) },
+);
 #[repr(C)]
 #[derive(
     Copy,

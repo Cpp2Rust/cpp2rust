@@ -68,7 +68,62 @@ impl p1_memberwise_in_declaration_order_Date {
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
     }
 }
-comparisons! ( p1_memberwise_in_declaration_order_Date , |__lhs, __rhs| { equal : { ( { p1_memberwise_in_declaration_order_Date :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_memberwise_in_declaration_order_Date :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { p1_memberwise_in_declaration_order_Date :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { p1_memberwise_in_declaration_order_Date :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { p1_memberwise_in_declaration_order_Date :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { p1_memberwise_in_declaration_order_Date :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { p1_memberwise_in_declaration_order_Date :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    p1_memberwise_in_declaration_order_Date,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone())
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                p1_memberwise_in_declaration_order_Date::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_cmp((__lhs).clone(), (__rhs).clone())
+        })
+    },
+);
 pub fn test_0() {
     let earlier: Value<p1_memberwise_in_declaration_order_Date> =
         Rc::new(RefCell::new(p1_memberwise_in_declaration_order_Date {
@@ -218,7 +273,58 @@ impl p2_common_comparison_category_Reading {
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
 }
-comparisons! ( p2_common_comparison_category_Reading , |__lhs, __rhs| { equal : { ( { p2_common_comparison_category_Reading :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p2_common_comparison_category_Reading :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { p2_common_comparison_category_Reading :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { p2_common_comparison_category_Reading :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { p2_common_comparison_category_Reading :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { p2_common_comparison_category_Reading :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::PartialOrdering : { ( { p2_common_comparison_category_Reading :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    p2_common_comparison_category_Reading,
+    is_equal = |__lhs, __rhs| {
+        ({ p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({
+                p2_common_comparison_category_Reading::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({
+                p2_common_comparison_category_Reading::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                p2_common_comparison_category_Reading::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                p2_common_comparison_category_Reading::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
+        ({ p2_common_comparison_category_Reading::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_1() {
     let low: Value<p2_common_comparison_category_Reading> =
         Rc::new(RefCell::new(p2_common_comparison_category_Reading {
@@ -288,7 +394,49 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-comparisons! ( weak_ordering_from_user_operator_Fraction , |__lhs, __rhs| { less : { libcc2rs::is_lt(( { weak_ordering_from_user_operator_Fraction :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { weak_ordering_from_user_operator_Fraction :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { weak_ordering_from_user_operator_Fraction :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { weak_ordering_from_user_operator_Fraction :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    weak_ordering_from_user_operator_Fraction,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({
+                weak_ordering_from_user_operator_Fraction::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({
+                weak_ordering_from_user_operator_Fraction::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                weak_ordering_from_user_operator_Fraction::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                weak_ordering_from_user_operator_Fraction::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+);
 pub fn test_2() {
     let half: Value<weak_ordering_from_user_operator_Fraction> =
         Rc::new(RefCell::new(weak_ordering_from_user_operator_Fraction {
@@ -425,7 +573,49 @@ impl partial_ordering_from_user_operator_Interval {
         return (*libcc2rs::partial_ordering_unordered().upgrade().deref());
     }
 }
-comparisons! ( partial_ordering_from_user_operator_Interval , |__lhs, __rhs| { less : { libcc2rs::is_lt(( { partial_ordering_from_user_operator_Interval :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { partial_ordering_from_user_operator_Interval :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { partial_ordering_from_user_operator_Interval :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { partial_ordering_from_user_operator_Interval :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    partial_ordering_from_user_operator_Interval,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+);
 pub fn test_3() {
     let early: Value<partial_ordering_from_user_operator_Interval> =
         Rc::new(RefCell::new(partial_ordering_from_user_operator_Interval {

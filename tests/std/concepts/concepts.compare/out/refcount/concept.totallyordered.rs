@@ -53,7 +53,27 @@ impl p1_each_relation_is_an_operator_Score {
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
 }
-comparisons! ( p1_each_relation_is_an_operator_Score , |__lhs, __rhs| { equal : { ( { p1_each_relation_is_an_operator_Score :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_each_relation_is_an_operator_Score :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { ( { p1_each_relation_is_an_operator_Score :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , greater : { ( { p1_each_relation_is_an_operator_Score :: operator_gt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less_equal : { ( { p1_each_relation_is_an_operator_Score :: operator_le ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , greater_equal : { ( { p1_each_relation_is_an_operator_Score :: operator_ge ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    p1_each_relation_is_an_operator_Score,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_gt((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_le((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_3() {
     let low: Value<p1_each_relation_is_an_operator_Score> =
         Rc::new(RefCell::new(p1_each_relation_is_an_operator_Score {
@@ -129,7 +149,38 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-comparisons! ( p1_relations_from_three_way_Level , |__lhs, __rhs| { equal : { ( { p1_relations_from_three_way_Level :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_relations_from_three_way_Level :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { p1_relations_from_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { p1_relations_from_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { p1_relations_from_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { p1_relations_from_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { p1_relations_from_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    p1_relations_from_three_way_Level,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_4() {
     let shallow: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
@@ -213,7 +264,47 @@ impl p1_operator_preferred_over_three_way_Level {
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
 }
-comparisons! ( p1_operator_preferred_over_three_way_Level , |__lhs, __rhs| { less : { libcc2rs::is_lt(( { p1_operator_preferred_over_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { ( { p1_operator_preferred_over_three_way_Level :: operator_gt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less_equal : { libcc2rs::is_lteq(( { p1_operator_preferred_over_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { p1_operator_preferred_over_three_way_Level :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    p1_operator_preferred_over_three_way_Level,
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        ({
+            p1_operator_preferred_over_three_way_Level::operator_gt(
+                (__lhs).clone(),
+                (__rhs).clone(),
+            )
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    (__lhs).clone(),
+                    (__rhs).clone(),
+                )
+            }),
+        )
+    },
+);
 pub fn test_6() {
     let shallow: Value<p1_operator_preferred_over_three_way_Level> =
         Rc::new(RefCell::new(p1_operator_preferred_over_three_way_Level {

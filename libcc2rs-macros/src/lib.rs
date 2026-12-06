@@ -112,21 +112,23 @@ pub fn assign_unsafe(input: TokenStream) -> TokenStream {
     assign::expand(input, true)
 }
 
-//     comparisons!(S, |a, b| {
-//         equal: { /* bool: a == b */ },
-//         not_equal -> T: { /* write a != b to __return */ } { /* bool(a != b) */ },
+//     comparisons!(
+//         S,
+//         is_equal = |a, b| { /* bool(a == b) */ },
+//         not_equal = |__return, a, b| -> T { /* write a != b to __return */ },
+//         is_not_equal = |a, b| { /* bool(a != b) */ },
 //         ...
-//         three_way -> std_strong_ordering: { /* a <=> b */ },
-//     });
-//     comparisons!(S, U, |a, b| { ... });
+//         three_way = |a, b| -> std_strong_ordering { /* a <=> b */ },
+//     );
+//     comparisons!(S, U, ...);
 //
-// Implements the comparison traits of libcc2rs for S against S, or against U:
-// equal is Cpp17EqualityComparable, not_equal WeaklyEqualityComparableWith,
-// less LessThanComparable, greater, less_equal and greater_equal
-// PartiallyOrderedWith, and three_way ThreeWayComparable. Each body is a
-// block over the operands a and b, pointers to the compared objects. A
-// relation whose result is bool gives its test only; any other result type
-// gives the block that writes it to its return slot __return, then its test.
+// Implements the comparison traits of libcc2rs for S against S, or against U,
+// with the methods that it is given: equal is Cpp17EqualityComparable,
+// not_equal WeaklyEqualityComparableWith, less LessThanComparable, greater,
+// less_equal and greater_equal PartiallyOrderedWith, and three_way
+// ThreeWayComparable. The operands a and b of each body are pointers to the
+// compared objects. A relation whose result is bool is given by its test
+// alone. Each argument is Rust syntax, so that rustfmt formats the call.
 // comparisons_unsafe! is the same in the unsafe model.
 
 #[proc_macro]

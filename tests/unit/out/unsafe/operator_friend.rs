@@ -25,7 +25,21 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-comparisons_unsafe! ( Defaulted , |__lhs, __rhs| { equal : { ( unsafe { let _arg0: *const Defaulted  = __lhs ; operator_eq_0 ( _arg0 , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _arg0: *const Defaulted  = __lhs ; operator_eq_0 ( _arg0 , __rhs , ) } ) ) } , } );
+comparisons_unsafe!(
+    Defaulted,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const Defaulted = __lhs;
+            operator_eq_0(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const Defaulted = __lhs;
+            operator_eq_0(_arg0, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_cmp_1(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -57,7 +71,59 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
 pub struct DefaultedOrd {
     pub a: i32,
 }
-comparisons_unsafe! ( DefaultedOrd , |__lhs, __rhs| { equal : { ( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_eq_2 ( _arg0 , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_eq_2 ( _arg0 , __rhs , ) } ) ) } , less : { libcc2rs::is_lt(( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_cmp_1 ( _arg0 , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_cmp_1 ( _arg0 , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_cmp_1 ( _arg0 , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_cmp_1 ( _arg0 , __rhs , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( unsafe { let _arg0: *const DefaultedOrd  = __lhs ; operator_cmp_1 ( _arg0 , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    DefaultedOrd,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_eq_2(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_eq_2(_arg0, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = __lhs;
+                operator_cmp_1(_arg0, __rhs)
+            }),
+        )
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe {
+            let _arg0: *const DefaultedOrd = __lhs;
+            operator_cmp_1(_arg0, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -84,7 +150,27 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
 pub struct Inline {
     pub a: i32,
 }
-comparisons_unsafe! ( Inline , |__lhs, __rhs| { equal : { ( unsafe { let _x: *const Inline  = __lhs ; operator_eq_3 ( _x , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _x: *const Inline  = __lhs ; operator_eq_3 ( _x , __rhs , ) } ) ) } , less : { ( unsafe { let _x: *const Inline  = __lhs ; operator_lt_4 ( _x , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Inline,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Inline = __lhs;
+            operator_eq_3(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Inline = __lhs;
+            operator_eq_3(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Inline = __lhs;
+            operator_lt_4(_x, __rhs)
+        })
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -100,7 +186,21 @@ comparisons_unsafe! ( Inline , |__lhs, __rhs| { equal : { ( unsafe { let _x: *co
 pub struct OutOfLine {
     pub a: i32,
 }
-comparisons_unsafe! ( OutOfLine , |__lhs, __rhs| { equal : { ( unsafe { let _x: *const OutOfLine  = __lhs ; operator_eq_6 ( _x , __rhs , ) } ) } , not_equal : { ( unsafe { let _x: *const OutOfLine  = __lhs ; operator_ne_7 ( _x , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    OutOfLine,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const OutOfLine = __lhs;
+            operator_eq_6(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const OutOfLine = __lhs;
+            operator_ne_7(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -134,7 +234,27 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-comparisons_unsafe! ( Tmpl_int_ , |__lhs, __rhs| { equal : { ( unsafe { let _x: *const Tmpl_int_  = __lhs ; operator_eq_8 ( _x , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _x: *const Tmpl_int_  = __lhs ; operator_eq_8 ( _x , __rhs , ) } ) ) } , less : { ( unsafe { let _x: *const Tmpl_int_  = __lhs ; operator_lt_9 ( _x , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Tmpl_int_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_eq_8(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_eq_8(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_int_ = __lhs;
+            operator_lt_9(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
     return (((*x).v) == ((*y).v));
 }
@@ -156,7 +276,27 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-comparisons_unsafe! ( Tmpl_long_ , |__lhs, __rhs| { equal : { ( unsafe { let _x: *const Tmpl_long_  = __lhs ; operator_eq_11 ( _x , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _x: *const Tmpl_long_  = __lhs ; operator_eq_11 ( _x , __rhs , ) } ) ) } , less : { ( unsafe { let _x: *const Tmpl_long_  = __lhs ; operator_lt_12 ( _x , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Tmpl_long_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_eq_11(_x, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_eq_11(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const Tmpl_long_ = __lhs;
+            operator_lt_12(_x, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_13(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
@@ -178,7 +318,21 @@ pub unsafe fn operator_eq_13(
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-comparisons_unsafe! ( TmplDefaulted_int_ , |__lhs, __rhs| { equal : { ( unsafe { let _arg0: *const TmplDefaulted_int_  = __lhs ; operator_eq_13 ( _arg0 , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _arg0: *const TmplDefaulted_int_  = __lhs ; operator_eq_13 ( _arg0 , __rhs , ) } ) ) } , } );
+comparisons_unsafe!(
+    TmplDefaulted_int_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _arg0: *const TmplDefaulted_int_ = __lhs;
+            operator_eq_13(_arg0, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _arg0: *const TmplDefaulted_int_ = __lhs;
+            operator_eq_13(_arg0, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

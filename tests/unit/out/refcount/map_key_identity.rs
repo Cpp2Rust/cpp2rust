@@ -29,7 +29,11 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-comparisons! ( Key , |__lhs, __rhs| { equal : { ( { operator_eq_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less : { ( { operator_lt_2 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Key,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }

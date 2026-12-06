@@ -51,7 +51,10 @@ impl Bag {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-comparisons! ( Bag , |__lhs, __rhs| { less : { ( { operator_lt_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Bag,
+    is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }

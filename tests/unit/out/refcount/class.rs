@@ -111,7 +111,10 @@ impl Counter {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-comparisons! ( Counter , |__lhs, __rhs| { equal : { ( { Counter :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Counter,
+    is_equal = |__lhs, __rhs| { ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+);
 #[derive(
     Copy,
     Clone,

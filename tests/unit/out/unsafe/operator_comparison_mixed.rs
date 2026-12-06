@@ -41,12 +41,99 @@ impl S {
         return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
     }
 }
-comparisons_unsafe! ( S , i32 , |__lhs, __rhs| { equal : { ( unsafe { S :: operator_eq ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) } , not_equal : { ( unsafe { S :: operator_ne ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) } , less : { ( unsafe { S :: operator_lt ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) } , } );
-comparisons_unsafe! ( i32 , S , |__lhs, __rhs| { equal : { ( unsafe { let _a: i32  = ( * __lhs ) ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ( unsafe { let _a: i32  = ( * __lhs ) ; operator_ne_1 ( _a , __rhs , ) } ) } , less : { ( unsafe { let _a: i32  = ( * __lhs ) ; operator_lt_2 ( _a , __rhs , ) } ) } , } );
-comparisons_unsafe! ( S , f64 , |__lhs, __rhs| { equal : { ( unsafe { S :: operator_eq ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , not_equal : { ( unsafe { S :: operator_ne ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , less : { ( unsafe { S :: operator_lt ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , } );
-comparisons_unsafe! ( f64 , S , |__lhs, __rhs| { equal : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_ne_1 ( _a , __rhs , ) } ) } , less : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_lt_2 ( _a , __rhs , ) } ) } , } );
-comparisons_unsafe! ( S , i64 , |__lhs, __rhs| { equal : { ( unsafe { S :: operator_eq ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , not_equal : { ( unsafe { S :: operator_ne ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , less : { ( unsafe { S :: operator_lt ( &raw const ( * __lhs ) , ( ( * __rhs ) as i32 ) , ) } ) } , } );
-comparisons_unsafe! ( i64 , S , |__lhs, __rhs| { equal : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_ne_1 ( _a , __rhs , ) } ) } , less : { ( unsafe { let _a: i32  = ( ( * __lhs ) as i32 ) ; operator_lt_2 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    S,
+    i32,
+    is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), (*__rhs),) }) },
+    is_not_equal = |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), (*__rhs),) }) },
+    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), (*__rhs),) }) },
+);
+comparisons_unsafe!(
+    i32,
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = (*__lhs);
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = (*__lhs);
+            operator_ne_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = (*__lhs);
+            operator_lt_2(_a, __rhs)
+        })
+    },
+);
+comparisons_unsafe!(
+    S,
+    f64,
+    is_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_less =
+        |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+);
+comparisons_unsafe!(
+    f64,
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_ne_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_lt_2(_a, __rhs)
+        })
+    },
+);
+comparisons_unsafe!(
+    S,
+    i64,
+    is_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+    is_less =
+        |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) },
+);
+comparisons_unsafe!(
+    i64,
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_ne_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: i32 = ((*__lhs) as i32);
+            operator_lt_2(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_eq_0(mut a: i32, b: *const S) -> bool {
     return ((a) == ((*b).v));
 }

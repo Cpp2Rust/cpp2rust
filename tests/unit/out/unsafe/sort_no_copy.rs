@@ -51,7 +51,15 @@ impl MoveAssignableUnsafe for Tracked {
         return &mut (*this);
     }
 }
-comparisons_unsafe! ( Tracked , |__lhs, __rhs| { less : { ( unsafe { let _a: *const Tracked  = __lhs ; operator_lt_1 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Tracked,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Tracked = __lhs;
+            operator_lt_1(_a, __rhs)
+        })
+    },
+);
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { v: 0 } }
@@ -83,7 +91,15 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-comparisons_unsafe! ( MoveOnly , |__lhs, __rhs| { less : { ( unsafe { let _a: *const MoveOnly  = __lhs ; operator_lt_3 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    MoveOnly,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const MoveOnly = __lhs;
+            operator_lt_3(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -103,7 +119,21 @@ impl Bag {
         this.write(<Self as Default>::default());
     }
 }
-comparisons_unsafe! ( Bag , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const Bag  = __lhs ; operator_eq_4 ( _a , __rhs , ) } ) } , less : { ( unsafe { let _a: *const Bag  = __lhs ; operator_lt_5 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Bag,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Bag = __lhs;
+            operator_eq_4(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Bag = __lhs;
+            operator_lt_5(_a, __rhs)
+        })
+    },
+);
 impl Default for Bag {
     fn default() -> Self {
         unsafe { Bag { items: Vec::new() } }

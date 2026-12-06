@@ -24,13 +24,105 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-comparisons! ( X , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { operator_eq_0 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_eq_0 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , not_equal -> i32 : { __return .write ( ( { operator_ne_1 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_ne_1 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , less -> i32 : { __return .write ( ( { operator_lt_2 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_lt_2 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , greater -> i32 : { __return .write ( ( { operator_gt_3 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_gt_3 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , less_equal -> i32 : { __return .write ( ( { operator_le_4 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_le_4 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , greater_equal -> i32 : { __return .write ( ( { operator_ge_5 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( ( { operator_ge_5 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) != 0 ) } , } );
+comparisons!(
+    X,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_eq_0({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        (({
+            operator_eq_0({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+    not_equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_ne_1({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_not_equal = |__lhs, __rhs| {
+        (({
+            operator_ne_1({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+    less = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_less = |__lhs, __rhs| {
+        (({
+            operator_lt_2({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+    greater = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_gt_3({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_greater = |__lhs, __rhs| {
+        (({
+            operator_gt_3({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+    less_equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_le_4({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_less_equal = |__lhs, __rhs| {
+        (({
+            operator_le_4({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+    greater_equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            ({
+                operator_ge_5({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        (({
+            operator_ge_5({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        }) != 0)
+    },
+);
 pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
@@ -131,9 +223,18 @@ impl Mixed {
         };
     }
 }
-comparisons! ( Mixed , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( { Mixed :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ;
-} { ( ( { Mixed :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) != 0 ) } , less -> i32 : { __return .write ( ( { Mixed :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ;
-} { ( ( { Mixed :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) != 0 ) } , } );
+comparisons!(
+    Mixed,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+    },
+    is_equal =
+        |__lhs, __rhs| { (({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone(),) }) != 0) },
+    less = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone()) }));
+    },
+    is_less = |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) },
+);
 #[derive(
     Copy,
     Clone,
@@ -162,7 +263,45 @@ impl MyBool {
         return this.with(|__s| __s.value);
     }
 }
-comparisons! ( MyBool , |__lhs, __rhs| { equal : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } == { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , not_equal : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } != { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } < { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } > { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less_equal : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } <= { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater_equal : { ({ ( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } >= { ( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , three_way -> libcc2rs::StrongOrdering : { libcc2rs::StrongOrdering ::from(std::cmp::Ord::cmp(&(( ( { MyBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 ) ), &(( ( { MyBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 ) ))) } , } );
+comparisons!(
+    MyBool,
+    is_equal = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } == {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } != {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } > {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } <= {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } >= {
+            (({ MyBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
+            &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
+        ))
+    },
+);
 #[derive(
     Copy,
     Clone,
@@ -181,9 +320,55 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-comparisons! ( Boolish , |__lhs, __rhs| { equal -> MyBool : { __return .write ( ( { operator_eq_6 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( { MyBool :: to_bool ( Rc::new(RefCell::new(( { operator_eq_6 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) )).as_pointer() , ) } ) } , less -> MyBool : { __return .write ( ( { operator_lt_7 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) ) ;
-} { ( { MyBool :: to_bool ( Rc::new(RefCell::new(( { operator_lt_7 ( { (*__lhs.upgrade().deref())  } , { (*__rhs.upgrade().deref())  } , ) } ) )).as_pointer() , ) } ) } , } );
+comparisons!(
+    Boolish,
+    equal = |__return, __lhs, __rhs| -> MyBool {
+        __return.write(
+            ({
+                operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        ({
+            MyBool::to_bool(
+                Rc::new(RefCell::new(
+                    ({
+                        operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                            (*__rhs.upgrade().deref())
+                        })
+                    }),
+                ))
+                .as_pointer(),
+            )
+        })
+    },
+    less = |__return, __lhs, __rhs| -> MyBool {
+        __return.write(
+            ({
+                operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                    (*__rhs.upgrade().deref())
+                })
+            }),
+        );
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            MyBool::to_bool(
+                Rc::new(RefCell::new(
+                    ({
+                        operator_lt_7({ (*__lhs.upgrade().deref()) }, {
+                            (*__rhs.upgrade().deref())
+                        })
+                    }),
+                ))
+                .as_pointer(),
+            )
+        })
+    },
+);
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -218,7 +403,45 @@ impl RefBool {
         return this.with(|__s| __s.value);
     }
 }
-comparisons! ( RefBool , |__lhs, __rhs| { equal : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } == { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , not_equal : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } != { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } < { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } > { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less_equal : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } <= { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater_equal : { ({ ( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } >= { ( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , three_way -> libcc2rs::StrongOrdering : { libcc2rs::StrongOrdering ::from(std::cmp::Ord::cmp(&(( ( { RefBool :: to_bool ( (__lhs ).clone() , ) } ) as i32 ) ), &(( ( { RefBool :: to_bool ( (__rhs ).clone() , ) } ) as i32 ) ))) } , } );
+comparisons!(
+    RefBool,
+    is_equal = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } == {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } != {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } > {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } <= {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } >= {
+            (({ RefBool::to_bool((__rhs).clone()) }) as i32)
+        })
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
+            &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
+        ))
+    },
+);
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -249,8 +472,17 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
-comparisons! ( RefInt , |__lhs, __rhs| { equal -> LvalueRef<RefBool > : { __return .write ( LvalueRef ::bind ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ) ;
-} { ( { RefBool :: to_bool ( ( { RefInt :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) , ) } ) } , } );
+comparisons!(
+    RefInt,
+    equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
+        __return.write(LvalueRef::bind(
+            ({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) }),
+        ));
+    },
+    is_equal = |__lhs, __rhs| {
+        ({ RefBool::to_bool(({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) })) })
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

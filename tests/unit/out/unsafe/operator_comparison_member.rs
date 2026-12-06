@@ -44,8 +44,20 @@ impl S {
         return (((*this).v) < (o));
     }
 }
-comparisons_unsafe! ( S , |__lhs, __rhs| { equal : { ( unsafe { S :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ( unsafe { S :: operator_ne ( &raw const ( * __lhs ) , __rhs , ) } ) } , less : { ( unsafe { S :: operator_lt_3 ( &raw const ( * __lhs ) , __rhs , ) } ) } , greater : { ( unsafe { S :: operator_gt ( &raw const ( * __lhs ) , __rhs , ) } ) } , less_equal : { ( unsafe { S :: operator_le ( &raw const ( * __lhs ) , __rhs , ) } ) } , greater_equal : { ( unsafe { S :: operator_ge ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
-comparisons_unsafe! ( S , i32 , |__lhs, __rhs| { less : { ( unsafe { S :: operator_lt_7 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) } , } );
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_not_equal = |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), __rhs,) }) },
+    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs,) }) },
+    is_greater = |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), __rhs,) }) },
+    is_less_equal = |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), __rhs,) }) },
+    is_greater_equal = |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), __rhs,) }) },
+);
+comparisons_unsafe!(
+    S,
+    i32,
+    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) }) },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -2,14 +2,14 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use proc_macro::TokenStream;
-use proc_macro2::TokenStream as TokenStream2;
+use proc_macro2::{Span, TokenStream as TokenStream2};
 use quote::{format_ident, quote};
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
-use syn::{Block, Ident, Token, Type, braced, parse_macro_input};
+use syn::{Expr, ExprClosure, Ident, Pat, ReturnType, Token, Type, parse_macro_input};
 
 struct Relation {
-    name: &'static str,
+    method: &'static str,
     trait_name: &'static str,
     test: Option<&'static str>,
     result: &'static str,
@@ -17,117 +17,120 @@ struct Relation {
 
 const RELATIONS: &[Relation] = &[
     Relation {
-        name: "equal",
+        method: "equal",
         trait_name: "Cpp17EqualityComparable",
         test: Some("is_equal"),
         result: "EqualResult",
     },
     Relation {
-        name: "not_equal",
+        method: "not_equal",
         trait_name: "WeaklyEqualityComparableWith",
         test: Some("is_not_equal"),
         result: "NotEqualResult",
     },
     Relation {
-        name: "less",
+        method: "less",
         trait_name: "LessThanComparable",
         test: Some("is_less"),
         result: "Result",
     },
     Relation {
-        name: "greater",
+        method: "greater",
         trait_name: "PartiallyOrderedWith",
         test: Some("is_greater"),
         result: "GreaterResult",
     },
     Relation {
-        name: "less_equal",
+        method: "less_equal",
         trait_name: "PartiallyOrderedWith",
         test: Some("is_less_equal"),
         result: "LessEqualResult",
     },
     Relation {
-        name: "greater_equal",
+        method: "greater_equal",
         trait_name: "PartiallyOrderedWith",
         test: Some("is_greater_equal"),
         result: "GreaterEqualResult",
     },
     Relation {
-        name: "three_way",
+        method: "three_way",
         trait_name: "ThreeWayComparable",
         test: None,
         result: "Category",
     },
 ];
 
-// name: { test }
-// name -> T: { slot_body } { test }
-// three_way -> T: { body }
+// method = |params| [-> T] body
 struct Entry {
-    name: Ident,
+    method: Ident,
+    params: Vec<Ident>,
     result: Option<Type>,
-    slot: Option<Block>,
-    body: Block,
+    body: Expr,
 }
 
-impl Parse for Entry {
-    fn parse(input: ParseStream) -> syn::Result<Self> {
-        let name = input.parse()?;
-        let result = if input.parse::<Option<Token![->]>>()?.is_some() {
-            Some(input.parse()?)
-        } else {
-            None
-        };
-        input.parse::<Token![:]>()?;
-        let first: Block = input.parse()?;
-        let (slot, body) = if input.peek(syn::token::Brace) {
-            (Some(first), input.parse()?)
-        } else {
-            (None, first)
-        };
-        Ok(Entry {
-            name,
-            result,
-            slot,
-            body,
+fn parse_entry(expr: Expr) -> syn::Result<Entry> {
+    let error = |tokens: &dyn quote::ToTokens| {
+        syn::Error::new_spanned(tokens, "expected `method = |params| body`")
+    };
+    let Expr::Assign(assign) = expr else {
+        return Err(error(&expr));
+    };
+    let Expr::Path(path) = &*assign.left else {
+        return Err(error(&assign));
+    };
+    let Some(method) = path.path.get_ident().cloned() else {
+        return Err(error(&assign));
+    };
+    let Expr::Closure(ExprClosure {
+        inputs,
+        output,
+        body,
+        ..
+    }) = *assign.right
+    else {
+        return Err(error(&method));
+    };
+    let params = inputs
+        .iter()
+        .map(|input| match input {
+            Pat::Ident(pat) => Ok(pat.ident.clone()),
+            _ => Err(error(input)),
         })
-    }
+        .collect::<syn::Result<_>>()?;
+    let result = match output {
+        ReturnType::Default => None,
+        ReturnType::Type(_, ty) => Some(*ty),
+    };
+    Ok(Entry {
+        method,
+        params,
+        result,
+        body: *body,
+    })
 }
 
 struct Comparisons {
     lhs: Type,
     rhs: Option<Type>,
-    a: Ident,
-    b: Ident,
-    entries: Punctuated<Entry, Token![,]>,
+    entries: Vec<Entry>,
 }
 
 impl Parse for Comparisons {
     fn parse(input: ParseStream) -> syn::Result<Self> {
         let lhs = input.parse()?;
         input.parse::<Token![,]>()?;
-        let rhs = if input.peek(Token![|]) {
+        let rhs = if input.peek(Ident) && input.peek2(Token![=]) {
             None
         } else {
             let rhs = input.parse()?;
             input.parse::<Token![,]>()?;
             Some(rhs)
         };
-        input.parse::<Token![|]>()?;
-        let a = input.parse()?;
-        input.parse::<Token![,]>()?;
-        let b = input.parse()?;
-        input.parse::<Token![|]>()?;
-        let content;
-        braced!(content in input);
-        let entries = Punctuated::parse_terminated(&content)?;
-        Ok(Comparisons {
-            lhs,
-            rhs,
-            a,
-            b,
-            entries,
-        })
+        let entries = Punctuated::<Expr, Token![,]>::parse_terminated(input)?
+            .into_iter()
+            .map(parse_entry)
+            .collect::<syn::Result<_>>()?;
+        Ok(Comparisons { lhs, rhs, entries })
     }
 }
 
@@ -181,120 +184,180 @@ impl Model {
     }
 }
 
-fn expand_entry(
-    model: &Model,
-    comparisons: &Comparisons,
-    relation: &Relation,
-    trait_path: &TokenStream2,
-    entry: &Entry,
-) -> syn::Result<TokenStream2> {
-    let (a, b) = (&comparisons.a, &comparisons.b);
-    let rhs = match &comparisons.rhs {
-        Some(rhs) => quote!(#rhs),
-        None => quote!(Self),
-    };
-    let fn_keyword = model.fn_keyword();
-    let ref_lhs = model.reference(&quote!(Self));
-    let ref_rhs = model.reference(&rhs);
-    let ptr_a = model.pointer(a, &quote!(Self));
-    let ptr_b = model.pointer(b, &rhs);
-    let method = format_ident!("{}", relation.name);
-    let result = format_ident!("{}", relation.result);
-    let body = &entry.body;
-    let Some(test) = relation.test else {
-        let Some(ty) = &entry.result else {
+struct Expander<'a> {
+    model: Model,
+    comparisons: &'a Comparisons,
+}
+
+impl Expander<'_> {
+    fn rhs(&self) -> TokenStream2 {
+        match &self.comparisons.rhs {
+            Some(rhs) => quote!(#rhs),
+            None => quote!(Self),
+        }
+    }
+
+    fn entry(&self, method: &str) -> Option<&Entry> {
+        self.comparisons
+            .entries
+            .iter()
+            .find(|entry| entry.method == method)
+    }
+
+    // fn method([slot,] a, b) [-> result] { body }, the operands a and b
+    // pointers to the compared objects.
+    fn function(
+        &self,
+        entry: &Entry,
+        slot: Option<&Type>,
+        rhs: &TokenStream2,
+    ) -> syn::Result<TokenStream2> {
+        let operands = if slot.is_some() { 3 } else { 2 };
+        if entry.params.len() != operands {
             return Err(syn::Error::new(
-                entry.name.span(),
-                "three_way needs -> Category",
+                entry.method.span(),
+                format!("expected {operands} parameters"),
             ));
+        }
+        let (a, b) = (&entry.params[operands - 2], &entry.params[operands - 1]);
+        let fn_keyword = self.model.fn_keyword();
+        let ref_lhs = self.model.reference(&quote!(Self));
+        let ref_rhs = self.model.reference(rhs);
+        let ptr_a = self.model.pointer(a, &quote!(Self));
+        let ptr_b = self.model.pointer(b, rhs);
+        let method = &entry.method;
+        let body = &entry.body;
+        let (slot_param, output) = match (slot, &entry.result) {
+            (Some(ty), _) => {
+                let slot = &entry.params[0];
+                let slot_ty = self.model.slot(&quote!(#ty));
+                (quote!(#slot: #slot_ty,), quote!())
+            }
+            (None, Some(ty)) => (quote!(), quote!(-> #ty)),
+            (None, None) => (quote!(), quote!(-> bool)),
         };
-        return Ok(quote! {
-            type #result = #ty;
-            #fn_keyword #method(#a: #ref_lhs, #b: #ref_lhs) -> #ty {
+        Ok(quote! {
+            #fn_keyword #method(#slot_param #a: #ref_lhs, #b: #ref_rhs) #output {
                 #ptr_a
                 #ptr_b
                 #body
             }
-        });
-    };
-    let test = format_ident!("{}", test);
-    let test_fn = quote! {
-        #fn_keyword #test(#a: #ref_lhs, #b: #ref_rhs) -> bool {
-            #ptr_a
-            #ptr_b
-            #body
-        }
-    };
-    match (&entry.result, &entry.slot) {
-        (None, None) => {
-            let slot_ty = model.slot(&quote!(bool));
-            let write = quote!(__return.write(<Self as #trait_path>::#test(#a, #b)));
-            let write = if model.is_unsafe {
+        })
+    }
+
+    fn relation(
+        &self,
+        relation: &Relation,
+        trait_path: &TokenStream2,
+    ) -> syn::Result<Option<TokenStream2>> {
+        let result = format_ident!("{}", relation.result);
+        let method = self.entry(relation.method);
+        let Some(test) = relation.test else {
+            let Some(method) = method else {
+                return Ok(None);
+            };
+            let Some(ty) = &method.result else {
+                return Err(syn::Error::new(
+                    method.method.span(),
+                    "expected -> Category",
+                ));
+            };
+            let function = self.function(method, None, &quote!(Self))?;
+            return Ok(Some(quote! {
+                type #result = #ty;
+                #function
+            }));
+        };
+        let Some(test) = self.entry(test) else {
+            return match method {
+                Some(method) => Err(syn::Error::new(method.method.span(), "missing its test")),
+                None => Ok(None),
+            };
+        };
+        let rhs = self.rhs();
+        let test_fn = self.function(test, None, &rhs)?;
+        let Some(method) = method else {
+            let fn_keyword = self.model.fn_keyword();
+            let method = format_ident!("{}", relation.method);
+            let test = &test.method;
+            let ref_lhs = self.model.reference(&quote!(Self));
+            let ref_rhs = self.model.reference(&rhs);
+            let slot_ty = self.model.slot(&quote!(bool));
+            let (slot, a, b) = (
+                Ident::new("__return", Span::call_site()),
+                Ident::new("__lhs", Span::call_site()),
+                Ident::new("__rhs", Span::call_site()),
+            );
+            let write = quote!(#slot.write(<Self as #trait_path>::#test(#a, #b)));
+            let write = if self.model.is_unsafe {
                 quote!(unsafe { #write })
             } else {
                 write
             };
-            Ok(quote! {
+            return Ok(Some(quote! {
                 type #result = bool;
-                #fn_keyword #method(__return: #slot_ty, #a: #ref_lhs, #b: #ref_rhs) {
+                #fn_keyword #method(#slot: #slot_ty, #a: #ref_lhs, #b: #ref_rhs) {
                     #write
                 }
                 #test_fn
-            })
-        }
-        (Some(ty), Some(slot_body)) => {
-            let slot_ty = model.slot(&quote!(#ty));
-            Ok(quote! {
-                type #result = #ty;
-                #fn_keyword #method(__return: #slot_ty, #a: #ref_lhs, #b: #ref_rhs) {
-                    #ptr_a
-                    #ptr_b
-                    #slot_body
-                }
-                #test_fn
-            })
-        }
-        _ => Err(syn::Error::new(
-            entry.name.span(),
-            "a relation has either no result type, or a result type and a return slot",
-        )),
-    }
-}
-
-fn expand_comparisons(model: &Model, comparisons: &Comparisons) -> syn::Result<TokenStream2> {
-    let mut impls: Vec<(&'static str, Vec<TokenStream2>)> = Vec::new();
-    for entry in &comparisons.entries {
-        let Some(relation) = RELATIONS
-            .iter()
-            .find(|relation| entry.name == relation.name)
-        else {
-            return Err(syn::Error::new(entry.name.span(), "unknown comparison"));
+            }));
         };
-        let trait_path = model.trait_path(relation.trait_name, &comparisons.rhs);
-        let item = expand_entry(model, comparisons, relation, &trait_path, entry)?;
-        match impls
-            .iter_mut()
-            .find(|(name, _)| *name == relation.trait_name)
-        {
-            Some((_, items)) => items.push(item),
-            None => impls.push((relation.trait_name, vec![item])),
-        }
+        let Some(ty) = &method.result else {
+            return Err(syn::Error::new(method.method.span(), "expected -> Result"));
+        };
+        let method_fn = self.function(method, Some(ty), &rhs)?;
+        Ok(Some(quote! {
+            type #result = #ty;
+            #method_fn
+            #test_fn
+        }))
     }
-    let lhs = &comparisons.lhs;
-    let impls = impls.into_iter().map(|(name, items)| {
-        let trait_path = model.trait_path(name, &comparisons.rhs);
-        quote! {
-            impl #trait_path for #lhs {
-                #(#items)*
+
+    fn expand(&self) -> syn::Result<TokenStream2> {
+        for entry in &self.comparisons.entries {
+            if !RELATIONS.iter().any(|relation| {
+                entry.method == relation.method
+                    || relation.test.is_some_and(|test| entry.method == test)
+            }) {
+                return Err(syn::Error::new(entry.method.span(), "unknown comparison"));
             }
         }
-    });
-    Ok(quote!(#(#impls)*))
+        let mut impls: Vec<(&'static str, Vec<TokenStream2>)> = Vec::new();
+        for relation in RELATIONS {
+            let trait_path = self
+                .model
+                .trait_path(relation.trait_name, &self.comparisons.rhs);
+            let Some(item) = self.relation(relation, &trait_path)? else {
+                continue;
+            };
+            match impls
+                .iter_mut()
+                .find(|(name, _)| *name == relation.trait_name)
+            {
+                Some((_, items)) => items.push(item),
+                None => impls.push((relation.trait_name, vec![item])),
+            }
+        }
+        let lhs = &self.comparisons.lhs;
+        let impls = impls.into_iter().map(|(name, items)| {
+            let trait_path = self.model.trait_path(name, &self.comparisons.rhs);
+            quote! {
+                impl #trait_path for #lhs {
+                    #(#items)*
+                }
+            }
+        });
+        Ok(quote!(#(#impls)*))
+    }
 }
 
 pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let comparisons = parse_macro_input!(input as Comparisons);
-    expand_comparisons(&Model { is_unsafe }, &comparisons)
-        .unwrap_or_else(syn::Error::into_compile_error)
-        .into()
+    Expander {
+        model: Model { is_unsafe },
+        comparisons: &comparisons,
+    }
+    .expand()
+    .unwrap_or_else(syn::Error::into_compile_error)
+    .into()
 }

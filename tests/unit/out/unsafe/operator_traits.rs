@@ -26,7 +26,10 @@ impl Lt {
         return (((*this).v) < ((*o).v));
     }
 }
-comparisons_unsafe! ( Lt , |__lhs, __rhs| { less : { ( unsafe { Lt :: operator_lt ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Lt,
+    is_less = |__lhs, __rhs| { (unsafe { Lt::operator_lt(&raw const (*__lhs), __rhs,) }) },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -47,7 +50,11 @@ impl Eq {
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons_unsafe! ( Eq , |__lhs, __rhs| { equal : { ( unsafe { Eq :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { Eq :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , } );
+comparisons_unsafe!(
+    Eq,
+    is_equal = |__lhs, __rhs| { (unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_not_equal = |__lhs, __rhs| { !(unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -71,7 +78,26 @@ impl Cmp {
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons_unsafe! ( Cmp , |__lhs, __rhs| { equal : { ( unsafe { Cmp :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { Cmp :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less : { libcc2rs::is_lt(( unsafe { Cmp :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater : { libcc2rs::is_gt(( unsafe { Cmp :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( unsafe { Cmp :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( unsafe { Cmp :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( unsafe { Cmp :: operator_cmp ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Cmp,
+    is_equal = |__lhs, __rhs| { (unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_not_equal = |__lhs, __rhs| { !(unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_less = |__lhs, __rhs| {
+        libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        libcc2rs::is_gt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        libcc2rs::is_lteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        libcc2rs::is_gteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
+    },
+    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
+        (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) })
+    },
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -87,7 +113,27 @@ comparisons_unsafe! ( Cmp , |__lhs, __rhs| { equal : { ( unsafe { Cmp :: operato
 pub struct Free {
     pub v: i32,
 }
-comparisons_unsafe! ( Free , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const Free  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _a: *const Free  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) ) } , less : { ( unsafe { let _a: *const Free  = __lhs ; operator_lt_1 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Free,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Free = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _a: *const Free = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Free = __lhs;
+            operator_lt_1(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_1(a: *const Free, b: *const Free) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -115,7 +161,27 @@ pub unsafe fn operator_lt_3(a: *const Wrapped_int_, b: *const Wrapped_int_) -> b
 pub struct Wrapped_int_ {
     pub v: i32,
 }
-comparisons_unsafe! ( Wrapped_int_ , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( _a , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _a: *const Wrapped_int_  = __lhs ; operator_eq_2 ( _a , __rhs , ) } ) ) } , less : { ( unsafe { let _a: *const Wrapped_int_  = __lhs ; operator_lt_3 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Wrapped_int_,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_eq_2(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_eq_2(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Wrapped_int_ = __lhs;
+            operator_lt_3(_a, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

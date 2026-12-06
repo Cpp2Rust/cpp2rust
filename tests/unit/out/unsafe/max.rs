@@ -44,7 +44,15 @@ impl Bag {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-comparisons_unsafe! ( Bag , |__lhs, __rhs| { less : { ( unsafe { let _a: *const Bag  = __lhs ; operator_lt_4 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Bag,
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Bag = __lhs;
+            operator_lt_4(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }

@@ -39,7 +39,21 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
-comparisons_unsafe! ( p16_rebind_member_Alloc_std_pair_const_int__int__ , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) ) } , } );
+comparisons_unsafe!(
+    p16_rebind_member_Alloc_std_pair_const_int__int__,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !(unsafe {
+            let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+            operator_eq_0(_a, __rhs)
+        })
+    },
+);
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         unsafe { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }

@@ -44,16 +44,69 @@ impl S {
         return ((((*this).v) * (o)) + (1));
     }
 }
-comparisons_unsafe! ( S , i32 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( unsafe { S :: operator_eq_1 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) ) ;
-} { ( ( unsafe { S :: operator_eq_1 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) != 0 ) } , } );
-comparisons_unsafe! ( i32 , S , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( unsafe { let _a: i32  = ( * __lhs ) ; operator_eq_0 ( _a , ( * __rhs ) , ) } ) ) ;
-} { ( ( unsafe { let _a: i32  = ( * __lhs ) ; operator_eq_0 ( _a , ( * __rhs ) , ) } ) != 0 ) } , } );
-comparisons_unsafe! ( S , i64 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( unsafe { S :: operator_eq_2 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) ) ;
-} { ( ( unsafe { S :: operator_eq_2 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) != 0 ) } , } );
-comparisons_unsafe! ( i64 , S , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( unsafe { let _a: i64  = ( * __lhs ) ; operator_eq_1 ( _a , __rhs , ) } ) ) ;
-} { ( ( unsafe { let _a: i64  = ( * __lhs ) ; operator_eq_1 ( _a , __rhs , ) } ) != 0 ) } , } );
-comparisons_unsafe! ( S , f64 , |__lhs, __rhs| { equal -> i32 : { __return .write ( ( unsafe { S :: operator_eq_3 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) ) ;
-} { ( ( unsafe { S :: operator_eq_3 ( &raw const ( * __lhs ) , ( * __rhs ) , ) } ) != 0 ) } , } );
+comparisons_unsafe!(
+    S,
+    i32,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs)) }));
+    },
+    is_equal =
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs),) }) != 0) },
+);
+comparisons_unsafe!(
+    i32,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            (unsafe {
+                let _a: i32 = (*__lhs);
+                operator_eq_0(_a, (*__rhs))
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        ((unsafe {
+            let _a: i32 = (*__lhs);
+            operator_eq_0(_a, (*__rhs))
+        }) != 0)
+    },
+);
+comparisons_unsafe!(
+    S,
+    i64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs)) }));
+    },
+    is_equal =
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs),) }) != 0) },
+);
+comparisons_unsafe!(
+    i64,
+    S,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write(
+            (unsafe {
+                let _a: i64 = (*__lhs);
+                operator_eq_1(_a, __rhs)
+            }),
+        );
+    },
+    is_equal = |__lhs, __rhs| {
+        ((unsafe {
+            let _a: i64 = (*__lhs);
+            operator_eq_1(_a, __rhs)
+        }) != 0)
+    },
+);
+comparisons_unsafe!(
+    S,
+    f64,
+    equal = |__return, __lhs, __rhs| -> i32 {
+        __return.write((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs)) }));
+    },
+    is_equal =
+        |__lhs, __rhs| { ((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs),) }) != 0) },
+);
 pub unsafe fn operator_div_2(a: *const S, b: *const S) -> i32 {
     return (((*a).v) / ((*b).v));
 }

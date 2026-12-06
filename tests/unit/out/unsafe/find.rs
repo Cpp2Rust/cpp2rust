@@ -26,7 +26,10 @@ impl P {
         return (((*this).x) == ((*o).x));
     }
 }
-comparisons_unsafe! ( P , |__lhs, __rhs| { equal : { ( unsafe { P :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    P,
+    is_equal = |__lhs, __rhs| { (unsafe { P::operator_eq(&raw const (*__lhs), __rhs,) }) },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

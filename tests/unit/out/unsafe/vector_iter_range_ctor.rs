@@ -48,7 +48,33 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-comparisons_unsafe! ( Reading , |__lhs, __rhs| { equal : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) == ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , not_equal : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) != ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , less : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) < ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) > ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , less_equal : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) <= ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater_equal : { ( ( ( unsafe { Reading :: to_i64 ( &raw const ( * __lhs ) , ) } ) ) >= ( ( unsafe { Reading :: to_i64 ( &raw const ( * __rhs ) , ) } ) ) ) } , } );
+comparisons_unsafe!(
+    Reading,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            == (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            != (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            > (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
+            >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

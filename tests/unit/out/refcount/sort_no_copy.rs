@@ -52,7 +52,10 @@ impl MoveAssignable for Tracked {
         return (this).clone();
     }
 }
-comparisons! ( Tracked , |__lhs, __rhs| { less : { ( { operator_lt_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Tracked,
+    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
+);
 impl Default for Tracked {
     fn default() -> Self {
         { Tracked { v: 0 } }
@@ -81,7 +84,10 @@ impl MoveOnly {
         field!(this, v).write(v);
     }
 }
-comparisons! ( MoveOnly , |__lhs, __rhs| { less : { ( { operator_lt_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    MoveOnly,
+    is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
@@ -101,7 +107,11 @@ impl Bag {
         this.write(<Self as Default>::default());
     }
 }
-comparisons! ( Bag , |__lhs, __rhs| { equal : { ( { operator_eq_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less : { ( { operator_lt_5 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    Bag,
+    is_equal = |__lhs, __rhs| { ({ operator_eq_4((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| { ({ operator_lt_5((__lhs).clone(), (__rhs).clone(),) }) },
+);
 impl Default for Bag {
     fn default() -> Self {
         { Bag { items: Vec::new() } }

@@ -24,7 +24,21 @@ pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-comparisons_unsafe! ( Key , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const Key  = __lhs ; operator_eq_1 ( _a , __rhs , ) } ) } , less : { ( unsafe { let _a: *const Key  = __lhs ; operator_lt_2 ( _a , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    Key,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Key = __lhs;
+            operator_eq_1(_a, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _a: *const Key = __lhs;
+            operator_lt_2(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }

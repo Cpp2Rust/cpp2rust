@@ -36,7 +36,15 @@ impl p1_3_not_equal_Meters {
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
-comparisons! ( p1_3_not_equal_Meters , |__lhs, __rhs| { equal : { ( { p1_3_not_equal_Meters :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ( { p1_3_not_equal_Meters :: operator_ne ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+comparisons!(
+    p1_3_not_equal_Meters,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_3_not_equal_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ p1_3_not_equal_Meters::operator_ne((__lhs).clone(), (__rhs).clone()) })
+    },
+);
 pub fn test_1() {
     let three: Value<p1_3_not_equal_Meters> =
         Rc::new(RefCell::new(p1_3_not_equal_Meters { value: 3 }));
@@ -74,8 +82,26 @@ impl p1_2_reversed_operands_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-comparisons! ( p1_2_reversed_operands_Meters , i32 , |__lhs, __rhs| { equal : { ( { p1_2_reversed_operands_Meters :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_2_reversed_operands_Meters :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
-comparisons! ( i32 , p1_2_reversed_operands_Meters , |__lhs, __rhs| { equal : { ( { p1_2_reversed_operands_Meters :: operator_eq ( (__rhs ).clone() , (__lhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_2_reversed_operands_Meters :: operator_eq ( (__rhs ).clone() , (__lhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    p1_2_reversed_operands_Meters,
+    i32,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+);
+comparisons!(
+    i32,
+    p1_2_reversed_operands_Meters,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) })
+    },
+);
 pub fn test_2() {
     let three: Value<p1_2_reversed_operands_Meters> =
         Rc::new(RefCell::new(p1_2_reversed_operands_Meters { value: 3 }));
@@ -127,8 +153,26 @@ impl p1_different_types_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-comparisons! ( p1_different_types_Meters , i32 , |__lhs, __rhs| { equal : { ( { p1_different_types_Meters :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_different_types_Meters :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
-comparisons! ( i32 , p1_different_types_Meters , |__lhs, __rhs| { equal : { ( { p1_different_types_Meters :: operator_eq ( (__rhs ).clone() , (__lhs ).clone() , ) } ) } , not_equal : { ! ( ( { p1_different_types_Meters :: operator_eq ( (__rhs ).clone() , (__lhs ).clone() , ) } ) ) } , } );
+comparisons!(
+    p1_different_types_Meters,
+    i32,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+);
+comparisons!(
+    i32,
+    p1_different_types_Meters,
+    is_equal = |__lhs, __rhs| {
+        ({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) })
+    },
+);
 pub fn test_3() {
     let lengths: Value<Vec<p1_different_types_Meters>> = Rc::new(RefCell::new(Vec::from([
         p1_different_types_Meters { value: 1 },

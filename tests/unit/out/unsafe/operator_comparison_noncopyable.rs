@@ -26,7 +26,21 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-comparisons_unsafe! ( S , |__lhs, __rhs| { equal : { ( unsafe { let _x: *const S  = __lhs ; operator_eq_0 ( _x , __rhs , ) } ) } , less : { ( unsafe { let _x: *const S  = __lhs ; operator_lt_1 ( _x , __rhs , ) } ) } , } );
+comparisons_unsafe!(
+    S,
+    is_equal = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_eq_0(_x, __rhs)
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        (unsafe {
+            let _x: *const S = __lhs;
+            operator_lt_1(_x, __rhs)
+        })
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

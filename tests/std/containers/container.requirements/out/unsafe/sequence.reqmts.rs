@@ -27,7 +27,45 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-comparisons_unsafe! ( p38_insert_range_by_conversion_function_Ratio , |__lhs, __rhs| { equal : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) == ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , not_equal : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) != ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) < ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) > ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less_equal : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) <= ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater_equal : { ( ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) >= ( ( unsafe { p38_insert_range_by_conversion_function_Ratio :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , } );
+comparisons_unsafe!(
+    p38_insert_range_by_conversion_function_Ratio,
+    is_equal = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            == (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            != (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+    is_less = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            < (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+    is_greater = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            > (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            <= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            >= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            }))
+    },
+);
 pub unsafe fn test_0() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
