@@ -195,52 +195,36 @@ const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 struct ComparisonRelation {
   clang::BinaryOperatorKind op;
-  const char *method;
-  const char *test_method;
-  const char *result;
+  const char *name;
+  bool has_test = true;
 };
 
 struct ComparisonTrait {
-  RecordTrait trait;
   std::span<const ComparisonRelation> relations;
   const ComparisonTrait *supertrait = nullptr;
   bool is_symmetric = false;
 };
 
 inline constexpr ComparisonRelation kEqualRelations[] = {
-    {clang::BO_EQ, "equal", "is_equal", "EqualResult"}};
+    {clang::BO_EQ, "equal"}};
 inline constexpr ComparisonRelation kNotEqualRelations[] = {
-    {clang::BO_NE, "not_equal", "is_not_equal", "NotEqualResult"}};
+    {clang::BO_NE, "not_equal"}};
 inline constexpr ComparisonRelation kLessThanRelations[] = {
-    {clang::BO_LT, "less", "is_less", "Result"}};
+    {clang::BO_LT, "less"}};
 inline constexpr ComparisonRelation kOrderingRelations[] = {
-    {clang::BO_GT, "greater", "is_greater", "GreaterResult"},
-    {clang::BO_LE, "less_equal", "is_less_equal", "LessEqualResult"},
-    {clang::BO_GE, "greater_equal", "is_greater_equal", "GreaterEqualResult"}};
+    {clang::BO_GT, "greater"},
+    {clang::BO_LE, "less_equal"},
+    {clang::BO_GE, "greater_equal"}};
 inline constexpr ComparisonRelation kThreeWayRelations[] = {
-    {clang::BO_Cmp, "three_way", nullptr, "Category"}};
+    {clang::BO_Cmp, "three_way", false}};
 
-inline constexpr ComparisonTrait kCpp17EqualityComparable{
-    {nullptr, {"Cpp17EqualityComparable"}, {"Cpp17EqualityComparableUnsafe"}},
-    kEqualRelations};
+inline constexpr ComparisonTrait kCpp17EqualityComparable{kEqualRelations};
 inline constexpr ComparisonTrait kWeaklyEqualityComparableWith{
-    {nullptr,
-     {"WeaklyEqualityComparableWith"},
-     {"WeaklyEqualityComparableWithUnsafe"}},
-    kNotEqualRelations,
-    &kCpp17EqualityComparable,
-    true};
-inline constexpr ComparisonTrait kLessThanComparable{
-    {nullptr, {"LessThanComparable"}, {"LessThanComparableUnsafe"}},
-    kLessThanRelations};
+    kNotEqualRelations, &kCpp17EqualityComparable, true};
+inline constexpr ComparisonTrait kLessThanComparable{kLessThanRelations};
 inline constexpr ComparisonTrait kPartiallyOrderedWith{
-    {nullptr, {"PartiallyOrderedWith"}, {"PartiallyOrderedWithUnsafe"}},
-    kOrderingRelations,
-    &kLessThanComparable,
-    true};
-inline constexpr ComparisonTrait kThreeWayComparable{
-    {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
-    kThreeWayRelations};
+    kOrderingRelations, &kLessThanComparable, true};
+inline constexpr ComparisonTrait kThreeWayComparable{kThreeWayRelations};
 
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 

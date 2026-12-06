@@ -54,6 +54,7 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
+comparisons! ( Meters , |__lhs, __rhs| { equal : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } == { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , not_equal : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } != { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , less : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } < { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , greater : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } > { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , less_equal : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } <= { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , greater_equal : { ({ ( { Meters :: to_i32 ( (__lhs ).clone() , ) } )  } >= { ( { Meters :: to_i32 ( (__rhs ).clone() , ) } )  }) } , } );
 #[derive(
     Copy,
     Clone,

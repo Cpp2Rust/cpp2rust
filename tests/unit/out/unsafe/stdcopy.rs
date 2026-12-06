@@ -40,7 +40,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
+        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__first),
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_0),
+        ) {
             object_unsafe!(__value, i32, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
@@ -59,7 +62,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_1) {
+        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__first),
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_1),
+        ) {
             object_unsafe!(__value, i64, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
@@ -88,7 +94,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_4) {
+        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__first),
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_4),
+        ) {
             object_unsafe!(__value, Degrees, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
                 __this
@@ -109,7 +118,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_5) {
+        while <*mut i64 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i64>>::bind(&__first),
+            LvalueRefUnsafe::<Const<*mut i64>>::bind(&__tmp_5),
+        ) {
             object_unsafe!(__value, f64, |__this| ConvertibleToUnsafe::convert(
                 LvalueRefUnsafe::<i64>::bind(__first.iter_deref()),
                 __this

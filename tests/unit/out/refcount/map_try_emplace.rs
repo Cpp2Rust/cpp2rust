@@ -295,7 +295,7 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { WeaklyEqualityComparableWith::equal(({ (*result.borrow()) .0 .as_pointer()  }), (__tmp_6 ).clone()) } } ;
+                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(({ (*result.borrow()) .0 .as_pointer()  })), LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind((__tmp_6 ).clone()), ) } } ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)

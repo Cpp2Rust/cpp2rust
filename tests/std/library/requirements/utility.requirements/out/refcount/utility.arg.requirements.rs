@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -30,30 +29,7 @@ impl table28_equal_operator_Ticket {
         return ({ this.with(|__s| __s.number) } == { other.with(|__s| __s.number) });
     }
 }
-impl Cpp17EqualityComparable for table28_equal_operator_Ticket {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table28_equal_operator_Ticket,
-        |__lhs, __rhs| {
-            ({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
-impl WeaklyEqualityComparableWith for table28_equal_operator_Ticket {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table28_equal_operator_Ticket,
-        |__lhs, __rhs| {
-            !({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
+comparisons! ( table28_equal_operator_Ticket , |__lhs, __rhs| { equal : { ( { table28_equal_operator_Ticket :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { table28_equal_operator_Ticket :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
 pub fn test_0() {
     let tickets: Value<Vec<table28_equal_operator_Ticket>> = Rc::new(RefCell::new(Vec::from([
         table28_equal_operator_Ticket { number: 4 },
@@ -115,7 +91,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -130,111 +105,7 @@ impl table28_result_convertible_to_bool_Truth {
         return this.with(|__s| __s.value);
     }
 }
-impl Cpp17EqualityComparable for table28_result_convertible_to_bool_Truth {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                == {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl WeaklyEqualityComparableWith for table28_result_convertible_to_bool_Truth {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                != {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl LessThanComparable for table28_result_convertible_to_bool_Truth {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                < {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl PartiallyOrderedWith for table28_result_convertible_to_bool_Truth {
-    comparison!(
-        PartiallyOrderedWith,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                > {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                <= {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                >= {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl ThreeWayComparable for table28_result_convertible_to_bool_Truth {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &(({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
-                &(({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
-            ))
-        }
-    );
-}
+comparisons! ( table28_result_convertible_to_bool_Truth , |__lhs, __rhs| { equal : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } == { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , not_equal : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } != { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } < { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } > { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less_equal : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } <= { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater_equal : { ({ ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } >= { ( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , three_way -> libcc2rs::StrongOrdering : { libcc2rs::StrongOrdering ::from(std::cmp::Ord::cmp(&(( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 ) ), &(( ( { table28_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 ) ))) } , } );
 #[derive(
     Copy,
     Clone,
@@ -245,7 +116,6 @@ impl ThreeWayComparable for table28_result_convertible_to_bool_Truth {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -264,40 +134,8 @@ impl table28_result_convertible_to_bool_Ticket {
         };
     }
 }
-impl Cpp17EqualityComparable for table28_result_convertible_to_bool_Ticket {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = table28_result_convertible_to_bool_Truth,
-        table28_result_convertible_to_bool_Ticket,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                ({
-                    table28_result_convertible_to_bool_Ticket::operator_eq(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            );
-        },
-        |__lhs, __rhs| {
-            ({
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    Rc::new(RefCell::new(
-                        ({
-                            table28_result_convertible_to_bool_Ticket::operator_eq(
-                                (__lhs).clone(),
-                                (__rhs).clone(),
-                            )
-                        }),
-                    ))
-                    .as_pointer(),
-                )
-            })
-        }
-    );
-}
+comparisons! ( table28_result_convertible_to_bool_Ticket , |__lhs, __rhs| { equal -> table28_result_convertible_to_bool_Truth : { __return .write ( ( { table28_result_convertible_to_bool_Ticket :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ;
+} { ( { table28_result_convertible_to_bool_Truth :: to_bool ( Rc::new(RefCell::new(( { table28_result_convertible_to_bool_Ticket :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) )).as_pointer() , ) } ) } , } );
 #[derive(
     Copy,
     Clone,
@@ -308,7 +146,6 @@ impl Cpp17EqualityComparable for table28_result_convertible_to_bool_Ticket {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -327,40 +164,8 @@ impl table28_result_convertible_to_bool_Badge {
         };
     }
 }
-impl Cpp17EqualityComparable<i32> for table28_result_convertible_to_bool_Badge {
-    comparison!(
-        Cpp17EqualityComparable<i32>,
-        equal,
-        is_equal,
-        EqualResult = table28_result_convertible_to_bool_Truth,
-        i32,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                ({
-                    table28_result_convertible_to_bool_Badge::operator_eq(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            );
-        },
-        |__lhs, __rhs| {
-            ({
-                table28_result_convertible_to_bool_Truth::to_bool(
-                    Rc::new(RefCell::new(
-                        ({
-                            table28_result_convertible_to_bool_Badge::operator_eq(
-                                (__lhs).clone(),
-                                (__rhs).clone(),
-                            )
-                        }),
-                    ))
-                    .as_pointer(),
-                )
-            })
-        }
-    );
-}
+comparisons! ( table28_result_convertible_to_bool_Badge , i32 , |__lhs, __rhs| { equal -> table28_result_convertible_to_bool_Truth : { __return .write ( ( { table28_result_convertible_to_bool_Badge :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ;
+} { ( { table28_result_convertible_to_bool_Truth :: to_bool ( Rc::new(RefCell::new(( { table28_result_convertible_to_bool_Badge :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) )).as_pointer() , ) } ) } , } );
 pub fn test_1() {
     let tickets: Value<Vec<table28_result_convertible_to_bool_Ticket>> =
         Rc::new(RefCell::new(Vec::from([
@@ -410,18 +215,7 @@ impl table29_member_operator_Version {
                 && ({ this.with(|__s| __s.minor) } < { other.with(|__s| __s.minor) }));
     }
 }
-impl LessThanComparable for table29_member_operator_Version {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_member_operator_Version,
-        |__lhs, __rhs| {
-            ({ table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone()) })
-        }
-    );
-}
+comparisons! ( table29_member_operator_Version , |__lhs, __rhs| { less : { ( { table29_member_operator_Version :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 pub fn test_3() {
     let old_version: Value<table29_member_operator_Version> =
         Rc::new(RefCell::new(table29_member_operator_Version {
@@ -558,22 +352,7 @@ impl table29_other_operator_shapes_Weight {
         return (this.with(|__s| __s.grams) < other.grams);
     }
 }
-impl LessThanComparable for table29_other_operator_shapes_Weight {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Weight,
-        |__lhs, __rhs| {
-            ({
-                table29_other_operator_shapes_Weight::operator_lt((__lhs).clone(), {
-                    (*__rhs.upgrade().deref())
-                })
-            })
-        }
-    );
-}
+comparisons! ( table29_other_operator_shapes_Weight , |__lhs, __rhs| { less : { ( { table29_other_operator_shapes_Weight :: operator_lt ( (__lhs ).clone() , { (*__rhs.upgrade().deref())  } , ) } ) } , } );
 #[derive(
     Copy,
     Clone,
@@ -592,16 +371,7 @@ pub struct table29_other_operator_shapes_Height {
     #[offset(0)]
     pub millimeters: i32,
 }
-impl LessThanComparable for table29_other_operator_shapes_Height {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Height,
-        |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons! ( table29_other_operator_shapes_Height , |__lhs, __rhs| { less : { ( { operator_lt_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 pub fn operator_lt_4(
     lhs: Ptr<table29_other_operator_shapes_Height>,
     rhs: Ptr<table29_other_operator_shapes_Height>,
@@ -618,12 +388,7 @@ pub fn operator_lt_4(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-<<<<<<< HEAD
-    Default,
     Conversions,
-=======
-    PartiallyOrderedWith,
->>>>>>> master
 )]
 #[conversions(copy, move)]
 #[byte_size(4)]
@@ -642,78 +407,7 @@ impl table29_other_operator_shapes_Depth {
         ));
     }
 }
-impl LessThanComparable for table29_other_operator_shapes_Depth {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    table29_other_operator_shapes_Depth::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
-    comparison!(
-        PartiallyOrderedWith,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                ({
-                    table29_other_operator_shapes_Depth::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                ({
-                    table29_other_operator_shapes_Depth::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                ({
-                    table29_other_operator_shapes_Depth::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
+comparisons! ( table29_other_operator_shapes_Depth , |__lhs, __rhs| { less : { libcc2rs::is_lt(( { table29_other_operator_shapes_Depth :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { table29_other_operator_shapes_Depth :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { table29_other_operator_shapes_Depth :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { table29_other_operator_shapes_Depth :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
 #[derive(
     Copy,
     Clone,
@@ -724,7 +418,6 @@ impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -755,118 +448,7 @@ impl table29_other_operator_shapes_Length {
         return ({ this.with(|__s| __s.meters) } == { _a0.with(|__s| __s.meters) });
     }
 }
-impl Cpp17EqualityComparable for table29_other_operator_shapes_Length {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            ({
-                table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl WeaklyEqualityComparableWith for table29_other_operator_shapes_Length {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            !({
-                table29_other_operator_shapes_Length::operator_eq((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
-impl LessThanComparable for table29_other_operator_shapes_Length {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    table29_other_operator_shapes_Length::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl PartiallyOrderedWith for table29_other_operator_shapes_Length {
-    comparison!(
-        PartiallyOrderedWith,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_gt(
-                ({
-                    table29_other_operator_shapes_Length::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lteq(
-                ({
-                    table29_other_operator_shapes_Length::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_gteq(
-                ({
-                    table29_other_operator_shapes_Length::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-}
-impl ThreeWayComparable for table29_other_operator_shapes_Length {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            ({
-                table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-}
+comparisons! ( table29_other_operator_shapes_Length , |__lhs, __rhs| { equal : { ( { table29_other_operator_shapes_Length :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { table29_other_operator_shapes_Length :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { table29_other_operator_shapes_Length :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { table29_other_operator_shapes_Length :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { table29_other_operator_shapes_Length :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { table29_other_operator_shapes_Length :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { table29_other_operator_shapes_Length :: operator_cmp ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 pub fn test_5() {
     assert!(
         ({
@@ -979,7 +561,6 @@ pub fn test_5() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -994,111 +575,7 @@ impl table29_result_convertible_to_bool_Truth {
         return this.with(|__s| __s.value);
     }
 }
-impl Cpp17EqualityComparable for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                == {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl WeaklyEqualityComparableWith for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                != {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl LessThanComparable for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                < {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl PartiallyOrderedWith for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        PartiallyOrderedWith,
-        greater,
-        is_greater,
-        GreaterResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                > {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        less_equal,
-        is_less_equal,
-        LessEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                <= {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
-        greater_equal,
-        is_greater_equal,
-        GreaterEqualResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                >= {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-}
-impl ThreeWayComparable for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        ThreeWayComparable,
-        three_way,
-        Category = libcc2rs::StrongOrdering,
-        |__lhs, __rhs| {
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                &(({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32),
-                &(({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) }) as i32),
-            ))
-        }
-    );
-}
+comparisons! ( table29_result_convertible_to_bool_Truth , |__lhs, __rhs| { equal : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } == { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , not_equal : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } != { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } < { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } > { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , less_equal : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } <= { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , greater_equal : { ({ ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 )  } >= { ( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 )  }) } , three_way -> libcc2rs::StrongOrdering : { libcc2rs::StrongOrdering ::from(std::cmp::Ord::cmp(&(( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__lhs ).clone() , ) } ) as i32 ) ), &(( ( { table29_result_convertible_to_bool_Truth :: to_bool ( (__rhs ).clone() , ) } ) as i32 ) ))) } , } );
 #[derive(
     Copy,
     Clone,
@@ -1109,7 +586,6 @@ impl ThreeWayComparable for table29_result_convertible_to_bool_Truth {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1128,40 +604,8 @@ impl table29_result_convertible_to_bool_Priority {
         };
     }
 }
-impl LessThanComparable for table29_result_convertible_to_bool_Priority {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = table29_result_convertible_to_bool_Truth,
-        table29_result_convertible_to_bool_Priority,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                ({
-                    table29_result_convertible_to_bool_Priority::operator_lt(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            );
-        },
-        |__lhs, __rhs| {
-            ({
-                table29_result_convertible_to_bool_Truth::to_bool(
-                    Rc::new(RefCell::new(
-                        ({
-                            table29_result_convertible_to_bool_Priority::operator_lt(
-                                (__lhs).clone(),
-                                (__rhs).clone(),
-                            )
-                        }),
-                    ))
-                    .as_pointer(),
-                )
-            })
-        }
-    );
-}
+comparisons! ( table29_result_convertible_to_bool_Priority , |__lhs, __rhs| { less -> table29_result_convertible_to_bool_Truth : { __return .write ( ( { table29_result_convertible_to_bool_Priority :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) ;
+} { ( { table29_result_convertible_to_bool_Truth :: to_bool ( Rc::new(RefCell::new(( { table29_result_convertible_to_bool_Priority :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) )).as_pointer() , ) } ) } , } );
 pub fn test_6() {
     assert!(
         ({
@@ -1257,23 +701,7 @@ impl pairs_spec_p3_members_order_pairs_Rank {
         return ({ this.with(|__s| __s.value) } < { other.with(|__s| __s.value) });
     }
 }
-impl LessThanComparable for pairs_spec_p3_members_order_pairs_Rank {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        pairs_spec_p3_members_order_pairs_Rank,
-        |__lhs, __rhs| {
-            ({
-                pairs_spec_p3_members_order_pairs_Rank::operator_lt(
-                    (__lhs).clone(),
-                    (__rhs).clone(),
-                )
-            })
-        }
-    );
-}
+comparisons! ( pairs_spec_p3_members_order_pairs_Rank , |__lhs, __rhs| { less : { ( { pairs_spec_p3_members_order_pairs_Rank :: operator_lt ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 pub fn test_7() {
     let low: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((

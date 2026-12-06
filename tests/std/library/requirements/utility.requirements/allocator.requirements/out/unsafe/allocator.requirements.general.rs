@@ -39,36 +39,7 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
-impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison_unsafe!(
-        Cpp17EqualityComparableUnsafe,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
-                operator_eq_0(_a, __rhs)
-            })
-        }
-    );
-}
-impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison_unsafe!(
-        WeaklyEqualityComparableWithUnsafe,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| {
-            !(unsafe {
-                let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
-                operator_eq_0(_a, __rhs)
-            })
-        }
-    );
-}
+comparisons_unsafe! ( p16_rebind_member_Alloc_std_pair_const_int__int__ , |__lhs, __rhs| { equal : { ( unsafe { let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) } , not_equal : { ! ( ( unsafe { let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__  = __lhs ; operator_eq_0 ( _a , __rhs , ) } ) ) } , } );
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         unsafe { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }

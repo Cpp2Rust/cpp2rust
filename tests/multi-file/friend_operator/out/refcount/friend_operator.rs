@@ -26,36 +26,7 @@ pub struct S {
     #[offset(4)]
     pub b: i32,
 }
-impl Cpp17EqualityComparable for S {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl WeaklyEqualityComparableWith for S {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl LessThanComparable for S {
-    comparison!(
-        LessThanComparable,
-        less,
-        is_less,
-        Result = bool,
-        S,
-        |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons! ( S , |__lhs, __rhs| { equal : { ( { operator_eq_0 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ( { operator_ne_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , less : { ( { operator_lt_2 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

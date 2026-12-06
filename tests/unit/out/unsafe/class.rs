@@ -95,7 +95,12 @@ impl Counter {
         (*(&raw const (*this).calls).cast_mut()).prefix_inc();
         return (*this).v;
     }
+    pub unsafe fn operator_eq(this: *const Self, o: *const Counter) -> bool {
+        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        return (((*this).v) == ((*o).v));
+    }
 }
+comparisons_unsafe! ( Counter , |__lhs, __rhs| { equal : { ( unsafe { Counter :: operator_eq ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
 #[repr(C)]
 #[derive(
     Copy,
@@ -174,8 +179,8 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Counter::Get(&raw const c1,) }) == (3)));
     assert!(((unsafe { Counter::Get(&raw const c2,) }) == (3)));
     assert!(((unsafe { Counter::Get(&raw const (*pc),) }) == (3)));
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const c1, &c2,) }));
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const c2, &c1,) }));
+    assert!((unsafe { Counter::operator_eq(&raw const c1, &c2,) }));
+    assert!((unsafe { Counter::operator_eq(&raw const c2, &c1,) }));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };
@@ -187,11 +192,5 @@ unsafe fn main_0() -> i32 {
     assert!(((t.calls) == (11)));
     assert!(((ct.calls) == (10)));
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for Counter {
-    unsafe fn equal(this: *const Self, o: *const Counter) -> bool {
-        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
-        return (((*this).v) == ((*o).v));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

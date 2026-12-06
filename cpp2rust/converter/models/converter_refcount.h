@@ -78,7 +78,7 @@ public:
 
   const char *GetObjectMacro() const override;
 
-  const char *GetComparisonMacro() const override;
+  const char *GetComparisonsMacro() const override;
 
   std::string GetStorageReceiver(std::string_view name) const override;
 

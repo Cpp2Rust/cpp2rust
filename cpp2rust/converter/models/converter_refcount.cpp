@@ -3604,8 +3604,8 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
 
 const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
 
-const char *ConverterRefCount::GetComparisonMacro() const {
-  return "comparison!";
+const char *ConverterRefCount::GetComparisonsMacro() const {
+  return "comparisons!";
 }
 
 std::string ConverterRefCount::GetStorageReceiver(std::string_view name) const {

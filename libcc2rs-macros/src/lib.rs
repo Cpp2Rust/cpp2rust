@@ -5,6 +5,7 @@ use proc_macro::TokenStream;
 
 mod assign;
 mod byte_repr;
+mod comparisons;
 mod constructor;
 mod conversions;
 mod destructor;
@@ -109,6 +110,33 @@ pub fn assign(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn assign_unsafe(input: TokenStream) -> TokenStream {
     assign::expand(input, true)
+}
+
+//     comparisons!(S, |a, b| {
+//         equal: { /* bool: a == b */ },
+//         not_equal -> T: { /* write a != b to __return */ } { /* bool(a != b) */ },
+//         ...
+//         three_way -> std_strong_ordering: { /* a <=> b */ },
+//     });
+//     comparisons!(S, U, |a, b| { ... });
+//
+// Implements the comparison traits of libcc2rs for S against S, or against U:
+// equal is Cpp17EqualityComparable, not_equal WeaklyEqualityComparableWith,
+// less LessThanComparable, greater, less_equal and greater_equal
+// PartiallyOrderedWith, and three_way ThreeWayComparable. Each body is a
+// block over the operands a and b, pointers to the compared objects. A
+// relation whose result is bool gives its test only; any other result type
+// gives the block that writes it to its return slot __return, then its test.
+// comparisons_unsafe! is the same in the unsafe model.
+
+#[proc_macro]
+pub fn comparisons(input: TokenStream) -> TokenStream {
+    comparisons::expand(input, false)
+}
+
+#[proc_macro]
+pub fn comparisons_unsafe(input: TokenStream) -> TokenStream {
+    comparisons::expand(input, true)
 }
 
 #[proc_macro]

@@ -44,26 +44,7 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
-impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison!(
-        Cpp17EqualityComparable,
-        equal,
-        is_equal,
-        EqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
-impl WeaklyEqualityComparableWith for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    comparison!(
-        WeaklyEqualityComparableWith,
-        not_equal,
-        is_not_equal,
-        NotEqualResult = bool,
-        p16_rebind_member_Alloc_std_pair_const_int__int__,
-        |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-}
+comparisons! ( p16_rebind_member_Alloc_std_pair_const_int__int__ , |__lhs, __rhs| { equal : { ( { operator_eq_0 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_0 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }

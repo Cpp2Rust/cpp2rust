@@ -6,6 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+pub fn operator_eq_0(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
+    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
+        && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
+}
 #[derive(
     Copy,
     Clone,
@@ -26,20 +30,21 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-impl ThreeWayComparable for DefaultedOrd {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
-        {
-            let cmp: Value<libcc2rs::StrongOrdering> =
-                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                    std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
-                )));
-            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-                return (*cmp.borrow_mut());
-            }
+comparisons! ( Defaulted , |__lhs, __rhs| { equal : { ( { operator_eq_0 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_0 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
+pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
+    {
+        let cmp: Value<libcc2rs::StrongOrdering> =
+            Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
+            )));
+        if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
+            return (*cmp.borrow_mut());
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
+    return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+}
+pub fn operator_eq_2(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
+    return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
 }
 #[derive(
     Copy,
@@ -51,27 +56,22 @@ impl ThreeWayComparable for DefaultedOrd {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(ThreeWayComparable::three_way)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
 }
-impl LessThanComparable for DefaultedOrd {
-    fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(_a0, _a1.clone()))
-    }
+comparisons! ( DefaultedOrd , |__lhs, __rhs| { equal : { ( { operator_eq_2 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_2 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { libcc2rs::is_lt(( { operator_cmp_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater : { libcc2rs::is_gt(( { operator_cmp_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less_equal : { libcc2rs::is_lteq(( { operator_cmp_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , greater_equal : { libcc2rs::is_gteq(( { operator_cmp_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , three_way -> libcc2rs::StrongOrdering : { ( { operator_cmp_1 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+pub fn operator_eq_3(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
+    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
-impl LessThanComparable for Inline {
-    fn less(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-        return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
-    }
+pub fn operator_lt_4(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
+    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
 }
-pub fn operator_add_0(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
+pub fn operator_add_5(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     return Inline {
         a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
@@ -94,6 +94,7 @@ pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
+comparisons! ( Inline , |__lhs, __rhs| { equal : { ( { operator_eq_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_3 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { ( { operator_lt_4 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 #[derive(
     Copy,
     Clone,
@@ -112,10 +113,21 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-impl LessThanComparable for Tmpl_int_ {
-    fn less(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-        return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
-    }
+comparisons! ( OutOfLine , |__lhs, __rhs| { equal : { ( { operator_eq_6 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ( { operator_ne_7 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
+    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
+}
+pub fn operator_ne_7(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
+    return !({ operator_eq_6((x).clone(), (y).clone()) });
+}
+pub fn operator_eq_8(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
+    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
+}
+pub fn operator_lt_9(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
+    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
+}
+pub fn operator_eq_10(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
+    return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
 }
 #[derive(
     Copy,
@@ -135,6 +147,13 @@ pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
 }
+comparisons! ( Tmpl_int_ , |__lhs, __rhs| { equal : { ( { operator_eq_8 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_8 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { ( { operator_lt_9 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+pub fn operator_eq_11(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
+    return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
+}
+pub fn operator_lt_12(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
+    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
+}
 #[derive(
     Copy,
     Clone,
@@ -152,6 +171,10 @@ pub struct Tmpl_int_ {
 pub struct Tmpl_long_ {
     #[offset(0)]
     pub v: i64,
+}
+comparisons! ( Tmpl_long_ , |__lhs, __rhs| { equal : { ( { operator_eq_11 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_11 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , less : { ( { operator_lt_12 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
+pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
+    return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
 #[derive(
     Copy,
@@ -171,6 +194,7 @@ pub struct TmplDefaulted_int_ {
     #[offset(0)]
     pub v: i32,
 }
+comparisons! ( TmplDefaulted_int_ , |__lhs, __rhs| { equal : { ( { operator_eq_13 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , not_equal : { ! ( ( { operator_eq_13 ( (__lhs ).clone() , (__rhs ).clone() , ) } ) ) } , } );
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -179,22 +203,21 @@ fn main_0() -> i32 {
     let d1: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 2 }));
     let d2: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 2 }));
     let d3: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 3 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(d1.as_pointer(), d2.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(d1.as_pointer(), d3.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(d1.as_pointer(), d3.as_pointer(),) }));
+    assert!(({ operator_eq_0(d1.as_pointer(), d2.as_pointer(),) }));
+    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
+    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
     assert!(libcc2rs::is_lt(
-        ({ ThreeWayComparable::three_way(o1.as_pointer(), o2.as_pointer(),) })
+        ({ operator_cmp_1(o1.as_pointer(), o2.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({ ThreeWayComparable::three_way(o2.as_pointer(), o1.as_pointer(),) })
+        ({ operator_cmp_1(o2.as_pointer(), o1.as_pointer(),) })
     ));
-    assert!(({ WeaklyEqualityComparableWith::equal(o1.as_pointer(), o1.as_pointer(),) }));
+    assert!(({ operator_eq_2(o1.as_pointer(), o1.as_pointer(),) }));
     assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({ ThreeWayComparable::three_way(o1.as_pointer(), o2.as_pointer()) }),
-        );
+        let __a =
+            libcc2rs::PartialOrdering::from(({ operator_cmp_1(o1.as_pointer(), o2.as_pointer()) }));
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
         );
@@ -205,85 +228,41 @@ fn main_0() -> i32 {
     let i1: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     let i2: Value<Inline> = Rc::new(RefCell::new(Inline { a: 2 }));
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(i1.as_pointer(), i3.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(i1.as_pointer(), i2.as_pointer(),) }));
-    assert!(({ LessThanComparable::less(i1.as_pointer(), i2.as_pointer(),) }));
-    assert!(!({ LessThanComparable::less(i2.as_pointer(), i1.as_pointer(),) }));
+    assert!(({ operator_eq_3(i1.as_pointer(), i3.as_pointer(),) }));
+    assert!(!({ operator_eq_3(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
     assert!(
         ({
             let _x: Value<Inline> = Rc::new(RefCell::new(
-                ({ operator_add_0(i1.as_pointer(), i2.as_pointer()) }),
+                ({ operator_add_5(i1.as_pointer(), i2.as_pointer()) }),
             ));
             let _y: Value<Inline> = Rc::new(RefCell::new(Inline { a: 3 }));
-            WeaklyEqualityComparableWith::equal(_x.as_pointer(), _y.as_pointer())
+            operator_eq_3(_x.as_pointer(), _y.as_pointer())
         })
     );
     let f1: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f2: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f3: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 5 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(f1.as_pointer(), f2.as_pointer(),) }));
-    assert!(({ WeaklyEqualityComparableWith::not_equal(f1.as_pointer(), f3.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(f1.as_pointer(), f3.as_pointer(),) }));
+    assert!(({ operator_eq_6(f1.as_pointer(), f2.as_pointer(),) }));
+    assert!(({ operator_ne_7(f1.as_pointer(), f3.as_pointer(),) }));
+    assert!(!({ operator_eq_6(f1.as_pointer(), f3.as_pointer(),) }));
     let t1: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     let t2: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 2 }));
     let t3: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t3.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t2.as_pointer(),) }));
-    assert!(({ LessThanComparable::less(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!(({ operator_eq_8(t1.as_pointer(), t3.as_pointer(),) }));
+    assert!(!({ operator_eq_8(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!(({ operator_lt_9(t1.as_pointer(), t2.as_pointer(),) }));
     let u1: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 1_i64 }));
     let u2: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 2_i64 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), u1.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), u2.as_pointer(),) }));
+    assert!(({ operator_eq_10(t1.as_pointer(), u1.as_pointer(),) }));
+    assert!(!({ operator_eq_10(t1.as_pointer(), u2.as_pointer(),) }));
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v3: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 8 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v2.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
-    assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!(({ operator_eq_13(v1.as_pointer(), v2.as_pointer(),) }));
+    assert!(!({ operator_eq_13(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!(!({ operator_eq_13(v1.as_pointer(), v3.as_pointer(),) }));
     return 0;
-}
-impl WeaklyEqualityComparableWith for Defaulted {
-    fn equal(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
-        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
-            && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
-    }
-}
-impl WeaklyEqualityComparableWith for DefaultedOrd {
-    fn equal(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
-        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
-    }
-}
-impl WeaklyEqualityComparableWith for Inline {
-    fn equal(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
-    }
-}
-impl WeaklyEqualityComparableWith for OutOfLine {
-    fn equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
-    }
-    fn not_equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-        return !({ WeaklyEqualityComparableWith::equal((x).clone(), (y).clone()) });
-    }
-}
-impl WeaklyEqualityComparableWith for TmplDefaulted_int_ {
-    fn equal(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
-        return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
-    }
-}
-impl WeaklyEqualityComparableWith for Tmpl_int_ {
-    fn equal(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-        return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
-    }
-}
-impl WeaklyEqualityComparableWith<Tmpl_int_> for Tmpl_long_ {
-    fn equal(lhs: Ptr<Self>, rhs: Ptr<Tmpl_int_>) -> bool {
-        <Tmpl_int_ as WeaklyEqualityComparableWith<Tmpl_long_>>::equal(rhs, lhs)
-    }
-}
-impl WeaklyEqualityComparableWith<Tmpl_long_> for Tmpl_int_ {
-    fn equal(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
-        return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

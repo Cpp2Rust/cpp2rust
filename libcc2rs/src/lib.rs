@@ -145,6 +145,6 @@ pub use libcc2rs_macros::{
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
     Swappable, SwappableUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
     TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization,
-    ZeroInitializationUnsafe, assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe,
-    switch,
+    ZeroInitializationUnsafe, assign, assign_unsafe, comparisons, comparisons_unsafe, goto,
+    goto_block, lambda, lambda_unsafe, switch,
 };

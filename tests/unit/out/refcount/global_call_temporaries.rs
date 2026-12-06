@@ -18,9 +18,9 @@ thread_local!(
                 ({
                     __tmp_0 = Rc::new(RefCell::new(0));
                     __tmp_1 = Rc::new(RefCell::new(0));
-                    if LessThanComparable::less(
-                        __tmp_0.as_pointer().clone(),
-                        __tmp_1.as_pointer().clone(),
+                    if <i32 as LessThanComparable>::is_less(
+                        LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
+                        LvalueRef::<Const<i32>>::bind(__tmp_1.as_pointer().clone()),
                     ) {
                         __tmp_0.as_pointer()
                     } else {
@@ -46,9 +46,9 @@ thread_local!(
                 let __rhs = {
                     __tmp_2 = Rc::new(RefCell::new(6));
                     __tmp_3 = Rc::new(RefCell::new(5));
-                    (if LessThanComparable::less(
-                        __tmp_2.as_pointer().clone(),
-                        __tmp_3.as_pointer().clone(),
+                    (if <i32 as LessThanComparable>::is_less(
+                        LvalueRef::<Const<i32>>::bind(__tmp_2.as_pointer().clone()),
+                        LvalueRef::<Const<i32>>::bind(__tmp_3.as_pointer().clone()),
                     ) {
                         __tmp_2.as_pointer()
                     } else {
@@ -71,9 +71,9 @@ thread_local!(
                 let __rhs = {
                     __tmp_4 = Rc::new(RefCell::new(1));
                     __tmp_5 = Rc::new(RefCell::new(2));
-                    (if LessThanComparable::less(
-                        __tmp_4.as_pointer().clone(),
-                        __tmp_5.as_pointer().clone(),
+                    (if <i32 as LessThanComparable>::is_less(
+                        LvalueRef::<Const<i32>>::bind(__tmp_4.as_pointer().clone()),
+                        LvalueRef::<Const<i32>>::bind(__tmp_5.as_pointer().clone()),
                     ) {
                         __tmp_5.as_pointer()
                     } else {
@@ -139,9 +139,9 @@ thread_local!(
             __tmp_7 = Rc::new(RefCell::new(Box::new([{
                 __tmp_8 = Rc::new(RefCell::new(4));
                 __tmp_9 = Rc::new(RefCell::new(3));
-                (if LessThanComparable::less(
-                    __tmp_8.as_pointer().clone(),
-                    __tmp_9.as_pointer().clone(),
+                (if <i32 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<i32>>::bind(__tmp_8.as_pointer().clone()),
+                    LvalueRef::<Const<i32>>::bind(__tmp_9.as_pointer().clone()),
                 ) {
                     __tmp_8.as_pointer()
                 } else {
@@ -155,9 +155,9 @@ thread_local!(
                 value: {
                     __tmp_11 = Rc::new(RefCell::new(5));
                     __tmp_12 = Rc::new(RefCell::new(6));
-                    (if LessThanComparable::less(
-                        __tmp_11.as_pointer().clone(),
-                        __tmp_12.as_pointer().clone(),
+                    (if <i32 as LessThanComparable>::is_less(
+                        LvalueRef::<Const<i32>>::bind(__tmp_11.as_pointer().clone()),
+                        LvalueRef::<Const<i32>>::bind(__tmp_12.as_pointer().clone()),
                     ) {
                         __tmp_12.as_pointer()
                     } else {
@@ -182,9 +182,9 @@ thread_local!(
         Rc::new(RefCell::new(
             (({
                 __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)));
-                (if LessThanComparable::less(
-                    __tmp_13.as_pointer().clone(),
-                    left_10.with(|v| v.as_pointer()).clone(),
+                (if <u64 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<u64>>::bind(__tmp_13.as_pointer().clone()),
+                    LvalueRef::<Const<u64>>::bind(left_10.with(|v| v.as_pointer()).clone()),
                 ) {
                     __tmp_13.as_pointer()
                 } else {
@@ -204,9 +204,9 @@ thread_local!(
         Rc::new(RefCell::new(
             (({
                 __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)));
-                (if LessThanComparable::less(
-                    left_10.with(|v| v.as_pointer()).clone(),
-                    __tmp_14.as_pointer().clone(),
+                (if <u64 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<u64>>::bind(left_10.with(|v| v.as_pointer()).clone()),
+                    LvalueRef::<Const<u64>>::bind(__tmp_14.as_pointer().clone()),
                 ) {
                     __tmp_14.as_pointer()
                 } else {
@@ -244,9 +244,9 @@ thread_local!(
             __tmp_15 = Rc::new(RefCell::new(Box::new([{
                 __tmp_16 = Rc::new(RefCell::new(7));
                 __tmp_17 = Rc::new(RefCell::new(8));
-                (if LessThanComparable::less(
-                    __tmp_16.as_pointer().clone(),
-                    __tmp_17.as_pointer().clone(),
+                (if <i32 as LessThanComparable>::is_less(
+                    LvalueRef::<Const<i32>>::bind(__tmp_16.as_pointer().clone()),
+                    LvalueRef::<Const<i32>>::bind(__tmp_17.as_pointer().clone()),
                 ) {
                     __tmp_17.as_pointer()
                 } else {
@@ -260,9 +260,9 @@ thread_local!(
                 value: {
                     __tmp_19 = Rc::new(RefCell::new(10));
                     __tmp_20 = Rc::new(RefCell::new(9));
-                    (if LessThanComparable::less(
-                        __tmp_19.as_pointer().clone(),
-                        __tmp_20.as_pointer().clone(),
+                    (if <i32 as LessThanComparable>::is_less(
+                        LvalueRef::<Const<i32>>::bind(__tmp_19.as_pointer().clone()),
+                        LvalueRef::<Const<i32>>::bind(__tmp_20.as_pointer().clone()),
                     ) {
                         __tmp_19.as_pointer()
                     } else {

@@ -68,6 +68,7 @@ impl S {
         return (this.with(|__s| __s.v) != 0);
     }
 }
+comparisons! ( S , |__lhs, __rhs| { equal : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } == { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , not_equal : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } != { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , less : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } < { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , greater : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } > { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , less_equal : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } <= { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , greater_equal : { ({ ( { S :: to_i32 ( (__lhs ).clone() , ) } )  } >= { ( { S :: to_i32 ( (__rhs ).clone() , ) } )  }) } , } );
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

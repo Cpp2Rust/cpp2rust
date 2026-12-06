@@ -2348,7 +2348,7 @@ bool Comparisons::Has(const ComparisonTrait &trait) const {
   return llvm::all_of(trait.relations,
                       [&](const ComparisonRelation &relation) {
                         return exprs.at(relation.op) &&
-                               (!relation.test_method || tests.at(relation.op));
+                               (!relation.has_test || tests.at(relation.op));
                       }) &&
          (!trait.supertrait || Has(*trait.supertrait));
 }
@@ -2386,7 +2386,7 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
       auto *result = BuildComparison(sema, relation.op, refer(comparisons.lhs),
                                      refer(comparisons.rhs), false);
       comparisons.exprs.emplace(relation.op, result);
-      if (result && relation.test_method) {
+      if (result && relation.has_test) {
         comparisons.tests.emplace(
             relation.op,
             BuildComparison(sema, relation.op, refer(comparisons.lhs),

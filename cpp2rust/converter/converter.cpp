@@ -5853,11 +5853,12 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
 void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
   ScopedValue no_function(curr_function_, nullptr);
   const auto &comparisons = GetRecordComparisons(GetSema(), decl);
+  std::vector<const ComparisonTrait *> traits;
   for (const auto *trait :
        {&kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
         &kLessThanComparable, &kPartiallyOrderedWith}) {
     if (SatisfiesComparisonTrait(*trait, comparisons.self, comparisons.self)) {
-      EmitComparisonTrait(*trait, comparisons.self);
+      traits.push_back(trait);
     }
   }
   if (auto *three_way = comparisons.self.exprs.at(clang::BO_Cmp);
@@ -5865,79 +5866,84 @@ void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
       ctx_.CompCategories.lookupInfoForType(three_way->getType()) &&
       comparisons.self.Has(kWeaklyEqualityComparableWith) &&
       comparisons.self.Has(kPartiallyOrderedWith)) {
-    EmitComparisonTrait(kThreeWayComparable, comparisons.self);
+    traits.push_back(&kThreeWayComparable);
   }
+  EmitComparisons(traits, comparisons.self);
   clang::QualType self = ctx_.getCanonicalTagType(decl);
   for (const auto &[other, forward, reverse] : comparisons.others) {
     auto *other_record = other->getAsCXXRecordDecl();
     bool other_emits_reverse =
         other_record && IsUserDefinedDecl(other_record) &&
         llvm::is_contained(GetComparisonOperandTypes(other_record), self);
+    std::vector<const ComparisonTrait *> forward_traits;
+    std::vector<const ComparisonTrait *> reverse_traits;
     for (const auto *trait : kHeterogeneousComparisonTraits) {
       if (SatisfiesComparisonTrait(*trait, forward, reverse)) {
-        EmitComparisonTrait(*trait, forward);
+        forward_traits.push_back(trait);
       }
       if (!other_emits_reverse &&
           SatisfiesComparisonTrait(*trait, reverse, forward)) {
-        EmitComparisonTrait(*trait, reverse);
+        reverse_traits.push_back(trait);
+      }
+    }
+    EmitComparisons(forward_traits, forward);
+    EmitComparisons(reverse_traits, reverse);
+  }
+}
+
+void Converter::EmitComparisons(std::span<const ComparisonTrait *const> traits,
+                                const Comparisons &comparisons) {
+  if (traits.empty()) {
+    return;
+  }
+  StrCat(GetComparisonsMacro(), token::kOpenParen,
+         GetUnboxedTypeAsString(comparisons.lhs_type), token::kComma);
+  if (comparisons.rhs_type != comparisons.lhs_type) {
+    StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
+  }
+  StrCat(std::format("|{}, {}|", GetNamedDeclAsString(comparisons.lhs),
+                     GetNamedDeclAsString(comparisons.rhs)));
+  {
+    PushBrace brace(*this);
+    for (const auto *trait : traits) {
+      for (const auto &relation : trait->relations) {
+        EmitComparison(relation, comparisons);
       }
     }
   }
+  StrCat(token::kCloseParen, token::kSemiColon);
 }
 
-void Converter::EmitComparisonTrait(const ComparisonTrait &trait,
-                                    const Comparisons &comparisons) {
-  std::string name = GetRecordTraitSpelling(trait.trait).name;
-  if (comparisons.rhs_type != comparisons.lhs_type) {
-    name += std::format("<{}>", GetUnboxedTypeAsString(comparisons.rhs_type));
-  }
-  StrCat(std::format("impl {} for {}", name,
-                     GetUnboxedTypeAsString(comparisons.lhs_type)));
-  PushBrace impl_brace(*this);
-  for (const auto &relation : trait.relations) {
-    EmitComparisonMethod(name, relation, comparisons);
-  }
-}
-
-void Converter::EmitComparisonMethod(std::string_view trait,
-                                     const ComparisonRelation &relation,
-                                     const Comparisons &comparisons) {
+void Converter::EmitComparison(const ComparisonRelation &relation,
+                               const Comparisons &comparisons) {
   auto *expr = comparisons.exprs.at(relation.op);
   auto type = ctx_.getReferenceQualifiedType(expr);
-  auto operands = std::format("|{}, {}|", GetNamedDeclAsString(comparisons.lhs),
-                              GetNamedDeclAsString(comparisons.rhs));
-  StrCat(GetComparisonMacro(), token::kOpenParen, trait, token::kComma,
-         relation.method, token::kComma);
-  if (relation.test_method) {
-    StrCat(relation.test_method, token::kComma);
-  }
-  StrCat(relation.result, "=",
-         type->isReferenceType()
-             ? GetReferenceMarkerAsString(type)
-             : GetUnboxedTypeAsString(type.getUnqualifiedType()),
-         token::kComma);
-  if (!relation.test_method) {
+  StrCat(relation.name);
+  if (!relation.has_test) {
     assert(!type->isReferenceType() && !UsesReturnSlot(type));
-    StrCat(operands);
+    StrCat(token::kArrow, GetUnboxedTypeAsString(type.getUnqualifiedType()),
+           token::kColon);
     EmitComparisonBody([&] {
       HoistMaterializedTempBindings hoist_temps(*this);
       ConvertVarInit(type, expr);
     });
   } else {
-    StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
-    if (!type->isBooleanType()) {
-      StrCat("|__return,", operands.substr(1));
-      EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
-      StrCat(token::kComma, operands);
+    if (type->isBooleanType()) {
+      StrCat(token::kColon);
     } else {
-      StrCat(operands);
+      StrCat(token::kArrow,
+             type->isReferenceType()
+                 ? GetReferenceMarkerAsString(type)
+                 : GetUnboxedTypeAsString(type.getUnqualifiedType()),
+             token::kColon);
+      EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
     }
     EmitComparisonBody([&] {
       HoistMaterializedTempBindings hoist_temps(*this);
       ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
     });
   }
-  StrCat(token::kCloseParen, token::kSemiColon);
+  StrCat(token::kComma);
 }
 
 void Converter::EmitComparisonBody(llvm::function_ref<void()> body) {
@@ -5946,8 +5952,8 @@ void Converter::EmitComparisonBody(llvm::function_ref<void()> body) {
   ConvertFullExpression(body);
 }
 
-const char *Converter::GetComparisonMacro() const {
-  return "comparison_unsafe!";
+const char *Converter::GetComparisonsMacro() const {
+  return "comparisons_unsafe!";
 }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,

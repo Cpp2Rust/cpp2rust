@@ -104,7 +104,14 @@ impl Counter {
         });
         return this.with(|__s| __s.v);
     }
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
+        field!(this, calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
 }
+comparisons! ( Counter , |__lhs, __rhs| { equal : { ( { Counter :: operator_eq ( (__lhs ).clone() , (__rhs ).clone() , ) } ) } , } );
 #[derive(
     Copy,
     Clone,
@@ -192,8 +199,8 @@ fn main_0() -> i32 {
     assert!((({ Counter::Get(c1.as_pointer(),) }) == 3));
     assert!((({ Counter::Get(c2.as_pointer(),) }) == 3));
     assert!((({ Counter::Get((pc).clone(),) }) == 3));
-    assert!(({ WeaklyEqualityComparableWith::equal(c1.as_pointer(), c2.as_pointer(),) }));
-    assert!(({ WeaklyEqualityComparableWith::equal(c2.as_pointer(), c1.as_pointer(),) }));
+    assert!(({ Counter::operator_eq(c1.as_pointer(), c2.as_pointer(),) }));
+    assert!(({ Counter::operator_eq(c2.as_pointer(), c1.as_pointer(),) }));
     assert!(({ (*c1.borrow()).calls } == 3));
     assert!(({ (*c2.borrow()).calls } == 2));
     let t: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
@@ -205,13 +212,5 @@ fn main_0() -> i32 {
     assert!(({ (*t.borrow()).calls } == 11));
     assert!(({ (*ct.borrow()).calls } == 10));
     return 0;
-}
-impl WeaklyEqualityComparableWith for Counter {
-    fn equal(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
-        field!(this, calls).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

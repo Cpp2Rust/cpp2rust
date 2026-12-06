@@ -509,16 +509,15 @@ public:
 
   void EmitComparisonTraits(const clang::CXXRecordDecl *decl);
 
-  void EmitComparisonTrait(const ComparisonTrait &trait,
-                           const Comparisons &comparisons);
+  void EmitComparisons(std::span<const ComparisonTrait *const> traits,
+                       const Comparisons &comparisons);
 
-  void EmitComparisonMethod(std::string_view trait,
-                            const ComparisonRelation &relation,
-                            const Comparisons &comparisons);
+  void EmitComparison(const ComparisonRelation &relation,
+                      const Comparisons &comparisons);
 
   void EmitComparisonBody(llvm::function_ref<void()> body);
 
-  virtual const char *GetComparisonMacro() const;
+  virtual const char *GetComparisonsMacro() const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

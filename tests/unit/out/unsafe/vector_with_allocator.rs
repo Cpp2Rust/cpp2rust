@@ -319,7 +319,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_16) {
+        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_16),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
@@ -338,7 +341,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_17 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_17) {
+        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_17),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
@@ -357,7 +363,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_18 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_18) {
+        while <*mut u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*mut u32>>::bind(&__tmp_18),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
@@ -374,7 +383,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_19 = { src1.as_ptr().add(src1.len()) };
         let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_19) {
+        while <*const u32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*const u32>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*const u32>>::bind(&__tmp_19),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
@@ -396,7 +408,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_20 = { start.offset((len) as isize) };
         let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_20) {
+        while <*const u8 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*const u8>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*const u8>>::bind(&__tmp_20),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),

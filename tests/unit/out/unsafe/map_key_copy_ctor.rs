@@ -32,12 +32,11 @@ impl Key {
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-}
-impl LessThanComparableUnsafe for Key {
-    unsafe fn less(this: *const Self, o: *const Key) -> bool {
+    pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
         return (((*this).k) < ((*o).k));
     }
 }
+comparisons_unsafe! ( Key , |__lhs, __rhs| { less : { ( unsafe { Key :: operator_lt ( &raw const ( * __lhs ) , __rhs , ) } ) } , } );
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::constructor_1(__return, k);

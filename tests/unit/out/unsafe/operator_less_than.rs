@@ -28,11 +28,6 @@ impl Pair {
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
 }
-impl LessThanComparableUnsafe for Pair {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        Pair::operator_lt(this.cast_mut(), other)
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

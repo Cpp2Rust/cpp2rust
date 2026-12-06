@@ -48,6 +48,7 @@ impl Meters {
         return (*this).value;
     }
 }
+comparisons_unsafe! ( Meters , |__lhs, __rhs| { equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) == ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , not_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) != ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) < ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) > ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , less_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) <= ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , greater_equal : { ( ( ( unsafe { Meters :: to_i32 ( &raw const ( * __lhs ) , ) } ) ) >= ( ( unsafe { Meters :: to_i32 ( &raw const ( * __rhs ) , ) } ) ) ) } , } );
 #[repr(C)]
 #[derive(
     Copy,
