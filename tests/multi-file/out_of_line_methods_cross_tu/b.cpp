@@ -17,6 +17,10 @@ M::M(M &&) = default;
 
 M::M(const M &o) : v(o.v + 1) {}
 
+D::D() {}
+
+D::~D() {}
+
 int move_m(int x) {
   M m(x);
   M n(static_cast<M &&>(m));

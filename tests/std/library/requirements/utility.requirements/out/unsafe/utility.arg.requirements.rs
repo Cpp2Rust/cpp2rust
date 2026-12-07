@@ -37,13 +37,13 @@ pub unsafe fn test_0() {
         table28_equal_operator_Ticket { number: 9 },
         table28_equal_operator_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 7 , } )).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
+    assert!(( ( ( * { let mut __tmp_0 = { tickets .begin()  };let mut __tmp_1 = { tickets .end()  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 7 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
     assert!(match (
         (&mut {
             let mut __tmp_3 = { tickets.begin() };
             let mut __tmp_4 = { tickets.end() };
             let mut __it = (__tmp_3).clone();
-            while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 5 , } )).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<table28_equal_operator_Ticket>),
         (&mut tickets.end() as *const UnsafeRandomAccessIterator<table28_equal_operator_Ticket>),
@@ -221,13 +221,13 @@ pub unsafe fn test_1() {
         table28_result_convertible_to_bool_Ticket { number: 7 },
         table28_result_convertible_to_bool_Ticket { number: 9 },
     ]);
-    assert!(( ( ( * { let mut __tmp_9 = { tickets .begin()  };let mut __tmp_10 = { tickets .end()  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 9 , } )).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
+    assert!(( ( ( * { let mut __tmp_9 = { tickets .begin()  };let mut __tmp_10 = { tickets .end()  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 9 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
     assert!(match (
         (&mut {
             let mut __tmp_12 = { tickets.begin() };
             let mut __tmp_13 = { tickets.end() };
             let mut __it = (__tmp_12).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_13 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 5 , } )).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_13 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket>),
         (&mut tickets.end()
@@ -242,13 +242,13 @@ pub unsafe fn test_1() {
         table28_result_convertible_to_bool_Badge { id: 2 },
         table28_result_convertible_to_bool_Badge { id: 3 },
     ]);
-    assert!(( ( ( * { let mut __tmp_15 = { badges .begin()  };let mut __tmp_16 = { badges .end()  }; let mut __it = (__tmp_15 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_16 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
+    assert!(( ( ( * { let mut __tmp_15 = { badges .begin()  };let mut __tmp_16 = { badges .end()  }; let mut __it = (__tmp_15 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_16 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
     assert!(match (
         (&mut {
             let mut __tmp_18 = { badges.begin() };
             let mut __tmp_19 = { badges.end() };
             let mut __it = (__tmp_18).clone();
-            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_19 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&8 ).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_19 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&8 ).bind()) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge>),
         (&mut badges.end()

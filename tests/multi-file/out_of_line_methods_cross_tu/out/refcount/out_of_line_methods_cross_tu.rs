@@ -28,6 +28,19 @@ pub struct M {
     pub v: i32,
 }
 impl M {}
+#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
+#[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[byte_size(16)]
+pub struct D {
+    #[offset(0)]
+    pub n: i32,
+    #[offset(8)]
+    #[byte_size(8)]
+    pub p: Ptr<i32>,
+}
+impl D {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
@@ -67,6 +80,8 @@ fn main_0() -> i32 {
     object!(c, M::constructor_3(LvalueRef::bind(n.as_pointer())));
     assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
+    object!(d, D::constructor_1());
+    assert!(({ (*d.borrow()).n } == 0) && (({ (*d.borrow()).p.clone() }).is_null()));
     object!(derived, Derived::constructor_1(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
@@ -96,6 +111,12 @@ impl M {
         field!(this, v).write((o.with(|__s| __s.v) + 1));
     }
 }
+impl D {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, n).write(0);
+        field!(this, p).write(Ptr::<i32>::null());
+    }
+}
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>, mut factor: i32) {
         field!(this, factor).write(factor);
@@ -121,6 +142,10 @@ impl S {
 impl M {}
 impl M {}
 impl M {}
+impl D {}
+impl Destructible for D {
+    fn destroy(this: Ptr<Self>) {}
+}
 pub fn move_m_1(mut x: i32) -> i32 {
     object!(m, M::constructor_1(x));
     object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
@@ -129,6 +154,11 @@ pub fn move_m_1(mut x: i32) -> i32 {
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
+}
+impl Constructor<()> for D {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        unreachable!("D::default_constructor is never defined")
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for M {
     fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {

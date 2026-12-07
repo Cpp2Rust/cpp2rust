@@ -140,7 +140,7 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&2 ).bind(), ) { __it.iter_inc(); }
+        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); }
         __it
     };
     assert!(NotEqualComparable::is_not_equal(
@@ -153,7 +153,7 @@ pub unsafe fn test_3() {
             let mut __tmp_3 = { lengths.begin() };
             let mut __tmp_4 = { lengths.end() };
             let mut __it = (__tmp_3).clone();
-            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.iter_deref().bind(), (&7 ).bind(), ) { __it.iter_inc(); }
+            while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&7 ).bind()) { __it.iter_inc(); }
             __it
         } as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),
         (&mut lengths.end() as *const UnsafeRandomAccessIterator<p1_different_types_Meters>),

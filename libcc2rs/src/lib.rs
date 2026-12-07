@@ -153,6 +153,7 @@ pub use libcc2rs_macros::{
 // The unsafe model's names, without the Unsafe suffix that tells them apart
 // from those of the refcount model. The translated code of the unsafe model
 // uses them, so that it reads like that of the refcount model.
+#[allow(clippy::unsafe_removed_from_name)]
 pub mod unsafe_model {
     pub use crate::BindToUnsafe as BindTo;
     pub use crate::BindUnsafe as Bind;

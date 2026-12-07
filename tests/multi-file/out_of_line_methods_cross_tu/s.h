@@ -24,6 +24,17 @@ public:
 
 int move_m(int x);
 
+// Its default constructor, which another translation unit defines, constructs
+// the default value of its members.
+class D {
+public:
+  D();
+  ~D();
+
+  int n = 0;
+  int *p = nullptr;
+};
+
 class Base {
 public:
   virtual ~Base() {}

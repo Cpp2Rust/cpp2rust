@@ -2889,7 +2889,12 @@ bool HasValueDefaultConstructor(const clang::RecordDecl *decl) {
   }
   auto *definition =
       clang::dyn_cast_or_null<clang::CXXConstructorDecl>(ctor->getDefinition());
-  if (!definition) {
+  // Every translation unit that sees the record must make the same choice, so
+  // the definition must be in the file that defines the record.
+  auto &src_mgr = cxx->getASTContext().getSourceManager();
+  if (!definition ||
+      src_mgr.getFileID(src_mgr.getExpansionLoc(definition->getLocation())) !=
+          src_mgr.getFileID(src_mgr.getExpansionLoc(cxx->getLocation()))) {
     return false;
   }
   if (auto *body = definition->getBody()) {

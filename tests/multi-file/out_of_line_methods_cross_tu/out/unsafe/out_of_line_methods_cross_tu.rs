@@ -26,6 +26,16 @@ pub struct M {
     pub v: i32,
 }
 impl M {}
+#[repr(C)]
+#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+pub struct D {
+    pub n: i32,
+    pub p: *mut i32,
+}
+impl D {}
 pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
@@ -64,6 +74,8 @@ unsafe fn main_0() -> i32 {
     object!(c, M::constructor_3(LvalueRef::bind(&n)));
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
+    object!(d, D::constructor_1());
+    assert!(((d.n) == (0)) && ((d.p).is_null()));
     object!(derived, Derived::constructor_1(3));
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
@@ -93,6 +105,12 @@ impl M {
         (&raw mut (*this).v).write((((*o).v) + (1)));
     }
 }
+impl D {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).n).write(0);
+        (&raw mut (*this).p).write(std::ptr::null_mut());
+    }
+}
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self, mut factor: i32) {
         (&raw mut (*this).factor).write(factor);
@@ -116,6 +134,10 @@ impl S {
 impl M {}
 impl M {}
 impl M {}
+impl D {}
+impl Destructible for D {
+    unsafe fn destroy(this: *mut Self) {}
+}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
     object!(m, M::constructor_1(x));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
@@ -124,6 +146,11 @@ pub unsafe fn move_m_1(mut x: i32) -> i32 {
 impl Derived {}
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
     return (((*p).first) + ((*p).second));
+}
+impl Constructor<()> for D {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unreachable!("D::default_constructor is never defined")
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for M {
     unsafe fn constructor(this: *mut Self, _: (LvalueRef<Const<Self>>,)) {

@@ -16,6 +16,9 @@ int main() {
   assert(c.v == 3);
   assert(move_m(5) == 5);
 
+  D d;
+  assert(d.n == 0 && d.p == nullptr);
+
   Derived derived(3);
   Base *base = &derived;
   assert(base->apply(5) == 15);
