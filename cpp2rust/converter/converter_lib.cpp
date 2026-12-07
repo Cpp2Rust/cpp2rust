@@ -2846,10 +2846,10 @@ static bool IsValueDefaultFieldInit(const clang::FieldDecl *field,
   }
   auto *record =
       field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
-  if (!record || !IsUserDefinedDecl(record)) {
+  if (!record) {
     return true;
   }
-  if (!HasValueDefaultConstructor(record)) {
+  if (!IsUserDefinedDecl(record) || !HasValueDefaultConstructor(record)) {
     return false;
   }
   if (!init) {
