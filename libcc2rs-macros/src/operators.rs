@@ -60,6 +60,74 @@ const RELATIONS: &[Relation] = &[
     },
 ];
 
+#[derive(Clone, Copy, PartialEq)]
+enum Operand {
+    Const,
+    Mut,
+}
+
+struct Operator {
+    method: &'static str,
+    trait_name: &'static str,
+    result: &'static str,
+    lhs: Operand,
+    is_binary: bool,
+    is_slot: bool,
+}
+
+macro_rules! operators {
+    ($($method:literal, $trait_name:literal, $result:literal, $lhs:ident, $is_binary:literal,
+       $is_slot:literal;)*) => {
+        &[$(Operator {
+            method: $method,
+            trait_name: $trait_name,
+            result: $result,
+            lhs: Operand::$lhs,
+            is_binary: $is_binary,
+            is_slot: $is_slot,
+        },)*]
+    };
+}
+
+const OPERATORS: &[Operator] = operators!(
+    "indirection", "Indirection", "IndirectionResult", Const, false, false;
+    "class_member_access", "ClassMemberAccess", "ClassMemberAccessResult", Const, false, false;
+    "address_of", "AddressOf", "AddressOfResult", Const, false, false;
+    "unary_plus", "UnaryPlus", "UnaryPlusResult", Const, false, true;
+    "unary_minus", "UnaryMinus", "UnaryMinusResult", Const, false, true;
+    "bitwise_not", "BitwiseNot", "BitwiseNotResult", Const, false, true;
+    "logical_not", "LogicalNot", "LogicalNotResult", Const, false, false;
+    "prefix_increment", "PrefixIncrement", "PrefixIncrementResult", Mut, false, false;
+    "postfix_increment", "PostfixIncrement", "PostfixIncrementResult", Mut, false, true;
+    "prefix_decrement", "PrefixDecrement", "PrefixDecrementResult", Mut, false, false;
+    "postfix_decrement", "PostfixDecrement", "PostfixDecrementResult", Mut, false, true;
+    "multiplication", "Multiplication", "MultiplicationResult", Const, true, true;
+    "division", "Division", "DivisionResult", Const, true, true;
+    "remainder", "Remainder", "RemainderResult", Const, true, true;
+    "addition", "Addition", "AdditionResult", Const, true, true;
+    "subtraction", "Subtraction", "SubtractionResult", Const, true, true;
+    "left_shift", "LeftShift", "LeftShiftResult", Const, true, true;
+    "right_shift", "RightShift", "RightShiftResult", Const, true, true;
+    "bitwise_and", "BitwiseAnd", "BitwiseAndResult", Const, true, true;
+    "bitwise_xor", "BitwiseXor", "BitwiseXorResult", Const, true, true;
+    "bitwise_or", "BitwiseOr", "BitwiseOrResult", Const, true, true;
+    "logical_and", "LogicalAnd", "LogicalAndResult", Const, true, false;
+    "logical_or", "LogicalOr", "LogicalOrResult", Const, true, false;
+    "comma", "Comma", "CommaResult", Const, true, false;
+    "pointer_to_member", "PointerToMember", "PointerToMemberResult", Const, true, false;
+    "subscripting", "Subscripting", "SubscriptingResult", Const, true, false;
+    "multiplication_assignment", "MultiplicationAssignment", "MultiplicationAssignmentResult", Mut, true, false;
+    "division_assignment", "DivisionAssignment", "DivisionAssignmentResult", Mut, true, false;
+    "remainder_assignment", "RemainderAssignment", "RemainderAssignmentResult", Mut, true, false;
+    "addition_assignment", "AdditionAssignment", "AdditionAssignmentResult", Mut, true, false;
+    "subtraction_assignment", "SubtractionAssignment", "SubtractionAssignmentResult", Mut, true, false;
+    "left_shift_assignment", "LeftShiftAssignment", "LeftShiftAssignmentResult", Mut, true, false;
+    "right_shift_assignment", "RightShiftAssignment", "RightShiftAssignmentResult", Mut, true, false;
+    "bitwise_and_assignment", "BitwiseAndAssignment", "BitwiseAndAssignmentResult", Mut, true, false;
+    "bitwise_xor_assignment", "BitwiseXorAssignment", "BitwiseXorAssignmentResult", Mut, true, false;
+    "bitwise_or_assignment", "BitwiseOrAssignment", "BitwiseOrAssignmentResult", Mut, true, false;
+);
+
 // method = |params| [-> T] body
 struct Entry {
     method: Ident,
@@ -109,13 +177,13 @@ fn parse_entry(expr: Expr) -> syn::Result<Entry> {
     })
 }
 
-struct Comparisons {
+struct Operators {
     lhs: Type,
     rhs: Option<Type>,
     entries: Vec<Entry>,
 }
 
-impl Parse for Comparisons {
+impl Parse for Operators {
     fn parse(input: ParseStream) -> syn::Result<Self> {
         let lhs = input.parse()?;
         input.parse::<Token![,]>()?;
@@ -130,7 +198,7 @@ impl Parse for Comparisons {
             .into_iter()
             .map(parse_entry)
             .collect::<syn::Result<_>>()?;
-        Ok(Comparisons { lhs, rhs, entries })
+        Ok(Operators { lhs, rhs, entries })
     }
 }
 
@@ -151,19 +219,23 @@ impl Model {
         }
     }
 
-    fn reference(&self, ty: &TokenStream2) -> TokenStream2 {
+    fn reference(&self, ty: &TokenStream2, operand: Operand) -> TokenStream2 {
+        let ty = match operand {
+            Operand::Const => quote!(::libcc2rs::Const<#ty>),
+            Operand::Mut => quote!(#ty),
+        };
         if self.is_unsafe {
-            quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<#ty>>)
+            quote!(::libcc2rs::LvalueRefUnsafe<#ty>)
         } else {
-            quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<#ty>>)
+            quote!(::libcc2rs::LvalueRef<#ty>)
         }
     }
 
-    fn pointer(&self, operand: &Ident, ty: &TokenStream2) -> TokenStream2 {
-        if self.is_unsafe {
-            quote!(let #operand = #operand.as_ptr() as *const #ty;)
-        } else {
-            quote!(let #operand = #operand.as_pointer();)
+    fn pointer(&self, operand: &Ident, ty: &TokenStream2, kind: Operand) -> TokenStream2 {
+        match (self.is_unsafe, kind) {
+            (true, Operand::Const) => quote!(let #operand = #operand.as_ptr() as *const #ty;),
+            (true, Operand::Mut) => quote!(let #operand = #operand.as_ptr();),
+            (false, _) => quote!(let #operand = #operand.as_pointer();),
         }
     }
 
@@ -186,19 +258,19 @@ impl Model {
 
 struct Expander<'a> {
     model: Model,
-    comparisons: &'a Comparisons,
+    operators: &'a Operators,
 }
 
 impl Expander<'_> {
     fn rhs(&self) -> TokenStream2 {
-        match &self.comparisons.rhs {
+        match &self.operators.rhs {
             Some(rhs) => quote!(#rhs),
             None => quote!(Self),
         }
     }
 
     fn entry(&self, method: &str) -> Option<&Entry> {
-        self.comparisons
+        self.operators
             .entries
             .iter()
             .find(|entry| entry.method == method)
@@ -221,10 +293,10 @@ impl Expander<'_> {
         }
         let (a, b) = (&entry.params[operands - 2], &entry.params[operands - 1]);
         let fn_keyword = self.model.fn_keyword();
-        let ref_lhs = self.model.reference(&quote!(Self));
-        let ref_rhs = self.model.reference(rhs);
-        let ptr_a = self.model.pointer(a, &quote!(Self));
-        let ptr_b = self.model.pointer(b, rhs);
+        let ref_lhs = self.model.reference(&quote!(Self), Operand::Const);
+        let ref_rhs = self.model.reference(rhs, Operand::Const);
+        let ptr_a = self.model.pointer(a, &quote!(Self), Operand::Const);
+        let ptr_b = self.model.pointer(b, rhs, Operand::Const);
         let method = &entry.method;
         let body = &entry.body;
         let (slot_param, output) = match (slot, &entry.result) {
@@ -280,8 +352,8 @@ impl Expander<'_> {
             let fn_keyword = self.model.fn_keyword();
             let method = format_ident!("{}", relation.method);
             let test = &test.method;
-            let ref_lhs = self.model.reference(&quote!(Self));
-            let ref_rhs = self.model.reference(&rhs);
+            let ref_lhs = self.model.reference(&quote!(Self), Operand::Const);
+            let ref_rhs = self.model.reference(&rhs, Operand::Const);
             let slot_ty = self.model.slot(&quote!(bool));
             let (slot, a, b) = (
                 Ident::new("__return", Span::call_site()),
@@ -313,20 +385,76 @@ impl Expander<'_> {
         }))
     }
 
+    fn operator(&self, operator: &Operator) -> syn::Result<Option<TokenStream2>> {
+        let Some(entry) = self.entry(operator.method) else {
+            return Ok(None);
+        };
+        let operands = usize::from(operator.is_binary) + usize::from(operator.is_slot) + 1;
+        if entry.params.len() != operands {
+            return Err(syn::Error::new(
+                entry.method.span(),
+                format!("expected {operands} parameters"),
+            ));
+        }
+        if !operator.is_binary && self.operators.rhs.is_some() {
+            return Err(syn::Error::new(
+                entry.method.span(),
+                "a unary operator has no right operand",
+            ));
+        }
+        let Some(ty) = &entry.result else {
+            return Err(syn::Error::new(entry.method.span(), "expected -> Result"));
+        };
+        let fn_keyword = self.model.fn_keyword();
+        let (slot_param, output, operands) = if operator.is_slot {
+            let slot = &entry.params[0];
+            let slot_ty = self.model.slot(&quote!(#ty));
+            (quote!(#slot: #slot_ty,), quote!(), &entry.params[1..])
+        } else {
+            (quote!(), quote!(-> #ty), &entry.params[..])
+        };
+        let a = &operands[0];
+        let ref_a = self.model.reference(&quote!(Self), operator.lhs);
+        let ptr_a = self.model.pointer(a, &quote!(Self), operator.lhs);
+        let (param_b, ptr_b) = if operator.is_binary {
+            let b = &operands[1];
+            let rhs = self.rhs();
+            let ref_b = self.model.reference(&rhs, Operand::Const);
+            let ptr_b = self.model.pointer(b, &rhs, Operand::Const);
+            (quote!(, #b: #ref_b), ptr_b)
+        } else {
+            (quote!(), quote!())
+        };
+        let method = &entry.method;
+        let body = &entry.body;
+        let result = format_ident!("{}", operator.result);
+        Ok(Some(quote! {
+            type #result = #ty;
+            #fn_keyword #method(#slot_param #a: #ref_a #param_b) #output {
+                #ptr_a
+                #ptr_b
+                #body
+            }
+        }))
+    }
+
     fn expand(&self) -> syn::Result<TokenStream2> {
-        for entry in &self.comparisons.entries {
+        for entry in &self.operators.entries {
             if !RELATIONS.iter().any(|relation| {
                 entry.method == relation.method
                     || relation.test.is_some_and(|test| entry.method == test)
-            }) {
-                return Err(syn::Error::new(entry.method.span(), "unknown comparison"));
+            }) && !OPERATORS
+                .iter()
+                .any(|operator| entry.method == operator.method)
+            {
+                return Err(syn::Error::new(entry.method.span(), "unknown operator"));
             }
         }
         let mut impls: Vec<(&'static str, Vec<TokenStream2>)> = Vec::new();
         for relation in RELATIONS {
             let trait_path = self
                 .model
-                .trait_path(relation.trait_name, &self.comparisons.rhs);
+                .trait_path(relation.trait_name, &self.operators.rhs);
             let Some(item) = self.relation(relation, &trait_path)? else {
                 continue;
             };
@@ -338,9 +466,14 @@ impl Expander<'_> {
                 None => impls.push((relation.trait_name, vec![item])),
             }
         }
-        let lhs = &self.comparisons.lhs;
+        for operator in OPERATORS {
+            if let Some(item) = self.operator(operator)? {
+                impls.push((operator.trait_name, vec![item]));
+            }
+        }
+        let lhs = &self.operators.lhs;
         let impls = impls.into_iter().map(|(name, items)| {
-            let trait_path = self.model.trait_path(name, &self.comparisons.rhs);
+            let trait_path = self.model.trait_path(name, &self.operators.rhs);
             quote! {
                 impl #trait_path for #lhs {
                     #(#items)*
@@ -352,10 +485,10 @@ impl Expander<'_> {
 }
 
 pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
-    let comparisons = parse_macro_input!(input as Comparisons);
+    let operators = parse_macro_input!(input as Operators);
     Expander {
         model: Model { is_unsafe },
-        comparisons: &comparisons,
+        operators: &operators,
     }
     .expand()
     .unwrap_or_else(syn::Error::into_compile_error)

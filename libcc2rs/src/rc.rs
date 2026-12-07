@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{CChar, PostfixDec, PostfixInc, PrefixDec, PrefixInc};
+use crate::CChar;
 use std::any::{Any, TypeId};
 
 use std::{
@@ -1434,40 +1434,6 @@ macro_rules! impl_ptr_add_sub {
     )+ }
 }
 impl_ptr_add_sub!(i32, u32, i64, u64, isize, usize);
-
-impl<T> PostfixInc for Ptr<T> {
-    #[inline]
-    fn postfix_inc(&mut self) -> Self {
-        let ret = self.clone();
-        self.offset = self.offset.wrapping_add(self.elem_step());
-        ret
-    }
-}
-
-impl<T> PostfixDec for Ptr<T> {
-    #[inline]
-    fn postfix_dec(&mut self) -> Self {
-        let ret = self.clone();
-        self.offset = self.offset.wrapping_sub(self.elem_step());
-        ret
-    }
-}
-
-impl<T> PrefixInc for Ptr<T> {
-    #[inline]
-    fn prefix_inc(&mut self) -> &mut Self {
-        self.offset = self.offset.wrapping_add(self.elem_step());
-        self
-    }
-}
-
-impl<T> PrefixDec for Ptr<T> {
-    #[inline]
-    fn prefix_dec(&mut self) -> &mut Self {
-        self.offset = self.offset.wrapping_sub(self.elem_step());
-        self
-    }
-}
 
 pub trait AsPointer<T> {
     fn as_pointer(&self) -> Ptr<T>;

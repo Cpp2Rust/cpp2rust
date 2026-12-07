@@ -5,7 +5,6 @@ use std::any::Any;
 use std::ffi::c_void;
 use std::rc::Rc;
 
-use crate::inc_dec::PrefixInc;
 use crate::rc::Ptr;
 use crate::void::AnyPtr;
 
@@ -63,7 +62,7 @@ pub trait VaArgs {
 impl VaArgs for Ptr<VaArg> {
     fn arg<T: VaArgGet>(&mut self) -> T {
         let val = self.with(T::get);
-        self.prefix_inc();
+        *self = self.offset(1);
         val
     }
 }
