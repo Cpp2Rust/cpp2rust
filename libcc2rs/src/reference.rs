@@ -229,8 +229,45 @@ impl_bind!(
     RvalueRef<Const<S>>
 );
 
-pub trait BindTo<S> {
+pub trait BindTo<S>: Sized {
     fn bind<R: Bind<S>>(self) -> R;
+
+    #[inline]
+    fn bind_lvalue(self) -> LvalueRef<S>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_lvalue_const(self) -> LvalueRef<Const<S>>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue(self) -> RvalueRef<S>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue_const(self) -> RvalueRef<Const<S>>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObject<S> {
+        self.bind()
+    }
 }
 
 impl<S> BindTo<S> for Ptr<S> {
@@ -578,8 +615,33 @@ impl_bind_unsafe!(
     RvalueRefUnsafe<Const<S>>,
 );
 
-pub trait BindToUnsafe<S> {
+pub trait BindToUnsafe<S>: Sized {
     fn bind<R: BindUnsafe<S>>(self) -> R;
+
+    #[inline]
+    fn bind_lvalue(self) -> LvalueRefUnsafe<S> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_lvalue_const(self) -> LvalueRefUnsafe<Const<S>> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue(self) -> RvalueRefUnsafe<S> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue_const(self) -> RvalueRefUnsafe<Const<S>> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<S> {
+        self.bind()
+    }
 }
 
 macro_rules! impl_bind_to_unsafe {

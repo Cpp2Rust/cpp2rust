@@ -7442,9 +7442,10 @@ std::string Converter::ConvertIRFragment(
         value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
-      if (RuleRegistry::ParamBindsReference(ctx_, expr, arg_idx)) {
-        value = std::format("({}).bind::<{}>()", value,
-                            Mapper::GetParamType(*this, expr, arg_idx));
+      if (auto marker =
+              RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx)) {
+        value = std::format("({}).{}()", value,
+                            TranslationRule::GetBindMethod(*marker));
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

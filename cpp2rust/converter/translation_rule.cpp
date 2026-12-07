@@ -4,6 +4,7 @@
 #include "converter/translation_rule.h"
 
 #include <llvm/ADT/STLExtras.h>
+#include <llvm/ADT/StringSwitch.h>
 #include <llvm/Support/JSON.h>
 
 #include <algorithm>
@@ -32,8 +33,17 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.is_reference = *v;
   if (auto v = obj.getInteger("generic"))
     info.generic = *v;
-  if (auto v = obj.getBoolean("is_reference_marker"))
-    info.is_reference_marker = *v;
+  if (auto marker = obj.getString("reference_marker")) {
+    info.reference_marker =
+        llvm::StringSwitch<std::optional<ReferenceMarker>>(*marker)
+            .Case("lvalue", ReferenceMarker::kLvalue)
+            .Case("lvalue_const", ReferenceMarker::kLvalueConst)
+            .Case("rvalue", ReferenceMarker::kRvalue)
+            .Case("rvalue_const", ReferenceMarker::kRvalueConst)
+            .Case("parameter_object", ReferenceMarker::kParameterObject)
+            .Default(std::nullopt);
+    assert(info.reference_marker);
+  }
   assert(!(info.is_refcount_pointer && info.is_unsafe_pointer));
   if (auto *arr = obj.getArray("derives")) {
     for (const auto &elem : *arr) {
@@ -163,6 +173,22 @@ void BodyFragmentDump(const BodyFragment &frag) {
 }
 
 } // namespace
+
+std::string_view GetBindMethod(ReferenceMarker marker) {
+  switch (marker) {
+  case ReferenceMarker::kLvalue:
+    return "bind_lvalue";
+  case ReferenceMarker::kLvalueConst:
+    return "bind_lvalue_const";
+  case ReferenceMarker::kRvalue:
+    return "bind_rvalue";
+  case ReferenceMarker::kRvalueConst:
+    return "bind_rvalue_const";
+  case ReferenceMarker::kParameterObject:
+    return "bind_parameter_object";
+  }
+  llvm_unreachable("unknown reference marker");
+}
 
 bool AnyFragment(llvm::ArrayRef<BodyFragment> body,
                  llvm::function_ref<bool(const BodyFragment &)> pred) {
@@ -492,8 +518,8 @@ void TypeInfo::dump() const {
     log() << " [unsafe_ptr]";
   if (elems)
     log() << " [elems " << elems->type << ']';
-  if (is_reference_marker)
-    log() << " [reference_marker]";
+  if (reference_marker)
+    log() << " [" << GetBindMethod(*reference_marker) << ']';
   for (const auto &d : derives)
     log() << " +" << d;
 }

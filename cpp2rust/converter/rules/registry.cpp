@@ -642,15 +642,34 @@ static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
 
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index) {
+  return GetParamReferenceMarker(ctx, expr, index).has_value();
+}
+
+std::optional<TranslationRule::ReferenceMarker>
+GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
+                        unsigned index) {
+  using TranslationRule::ReferenceMarker;
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   if (index >= rule->params.size()) {
-    return false;
+    return std::nullopt;
   }
   auto &param = rule->params[index];
-  return param.is_reference_marker ||
-         (BindsGenericToReference(param, bindings) &&
-          IsReferenceToObject(bindings[param.generic - 1].getAsType()));
+  if (param.reference_marker) {
+    return param.reference_marker;
+  }
+  if (!BindsGenericToReference(param, bindings)) {
+    return std::nullopt;
+  }
+  auto type = bindings[param.generic - 1].getAsType();
+  if (!IsReferenceToObject(type)) {
+    return std::nullopt;
+  }
+  bool is_const = type->getPointeeType().isConstQualified();
+  if (type->isLValueReferenceType()) {
+    return is_const ? ReferenceMarker::kLvalueConst : ReferenceMarker::kLvalue;
+  }
+  return is_const ? ReferenceMarker::kRvalueConst : ReferenceMarker::kRvalue;
 }
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -658,7 +677,7 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
-  return param.is_pointer() || param.is_reference_marker ||
+  return param.is_pointer() || param.reference_marker.has_value() ||
          BindsGenericToReference(param, bindings);
 }
 
