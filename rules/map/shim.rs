@@ -357,7 +357,7 @@ impl<K: LessThanComparable + 'static, V: 'static> Map<K, Entry<K, V>> {
     }
 }
 
-impl<K: 'static, T: 'static> Map<K, T> {
+impl<K: 'static, T: ByteRepr> Map<K, T> {
     pub fn range(map: Ptr<Self>) -> crate::IterRange<BidirectionalIterator<T>> {
         map.with(|map| crate::IterRange::new(map.begin(), map.end()))
     }

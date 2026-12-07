@@ -15,9 +15,10 @@ use crate::{
     CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
     Cpp17EqualityComparableUnsafe, CppInputIterator, CppRange, CxxInitializerList,
     DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
-    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe, ParameterObject, ParameterObjectUnsafe, Ptr, RandomAccessIterator,
+    Indirection, IndirectionUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
+    ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr, RandomAccessIterator,
     RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, UnsafeCppInputIterator,
     UnsafeCxxInitializerList, UnsafeRandomAccessIterator, Value, ZeroInitialization,
     ZeroInitializationUnsafe, copy_constructed_unsafe, record_from_repr,
@@ -268,11 +269,12 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
             LvalueRef::bind(it.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         ) {
-            let from = it.borrow().iter_deref();
+            let from =
+                Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer();
             Self::insert_with(LvalueRef::bind(this.clone()), p + k, 1, |dst| {
                 T::construct(dst, (LvalueRef::bind(from.clone()),))
             });
-            it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
             k += 1;
         }
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
@@ -1060,11 +1062,14 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
                 LvalueRefUnsafe::bind(&raw const it),
                 LvalueRefUnsafe::bind(&raw const last),
             ) {
-                let from = it.iter_deref();
+                let from = IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(
+                    &raw const it,
+                ))
+                .as_ptr();
                 Self::insert_with(LvalueRefUnsafe::bind(this), p + k, 1, |dst| {
                     T::construct(dst, (LvalueRefUnsafe::bind(from),))
                 });
-                it.iter_inc();
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
                 k += 1;
             }
             UnsafeRandomAccessIterator::Vec((*this).start.add(p))
