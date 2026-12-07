@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -34,7 +34,7 @@ impl Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
@@ -80,10 +80,7 @@ pub fn make_0(__return: Ptr<Outer>) {
     });
     return;
 }
-pub fn two_1(
-    a: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
-    b: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
-) -> i32 {
+pub fn two_1(a: Ptr<CxxVector<i32>>, b: Ptr<CxxVector<i32>>) -> i32 {
     return ({ (CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).read()) } + {
         (CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).read())
     });

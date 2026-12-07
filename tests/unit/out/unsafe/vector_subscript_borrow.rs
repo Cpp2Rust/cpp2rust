@@ -8,10 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut next_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn bump_1(
-    mut v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    mut x: i32,
-) -> i32 {
+pub unsafe fn bump_1(mut v: *mut UnsafeCxxVector<i32>, mut x: i32) -> i32 {
     (*UnsafeCxxVector::element((v).bind_lvalue(), 0_usize)) += x;
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut next_0)).postfix_inc();
 }
@@ -22,13 +19,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (4_usize, (&mut 1).bind_lvalue_const()));
         __v
     };
-    let mut items: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+    let mut items: UnsafeCxxVector<u32> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (3_usize,));
@@ -76,16 +73,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (9)));
     (*UnsafeCxxVector::element(
         (&mut v).bind_lvalue(),
-        (bump_1(
-            (&mut v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>),
-            10,
-        ) as usize),
+        (bump_1((&mut v as *mut UnsafeCxxVector<i32>), 10) as usize),
     )) = 2;
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (2)));
     assert!(
         (({
-            let _v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                (&mut v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+            let _v: *mut UnsafeCxxVector<i32> = (&mut v as *mut UnsafeCxxVector<i32>);
             let _x: i32 = (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize));
             bump_1(_v, _x)
         }) == (1))

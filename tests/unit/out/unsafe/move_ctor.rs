@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
         }) == (5))
     );
     assert!(((e.v) == (0)));
-    let mut vec_: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> = {
+    let mut vec_: UnsafeCxxVector<MoveOnly> = {
         let mut __v: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -196,7 +196,7 @@ unsafe fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
-    let mut nv: UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>> = {
+    let mut nv: UnsafeCxxVector<NoexceptMove> = {
         let mut __v: UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

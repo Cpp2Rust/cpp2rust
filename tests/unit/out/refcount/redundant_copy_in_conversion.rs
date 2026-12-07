@@ -80,7 +80,7 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    let values: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
+    let values: Value<CxxVector<u32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
             Constructor::constructor(
                 __this,

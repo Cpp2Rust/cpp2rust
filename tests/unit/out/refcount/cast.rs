@@ -53,7 +53,7 @@ pub struct Bag {
     pub n: i32,
     #[offset(8)]
     #[byte_size(24)]
-    pub items: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub items: CxxVector<i32>,
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -229,7 +229,7 @@ pub fn over_aligned_3() {
     h.delete();
 }
 pub fn vector_capacity_4() {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -383,18 +383,10 @@ pub fn nested_5() {
             == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
     );
     assert!(((b.as_pointer()).to_int() != ib));
-    let vv: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let vv: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
             |__this| Constructor::constructor(
                 __this,
                 (

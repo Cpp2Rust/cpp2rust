@@ -141,9 +141,7 @@ comparisons!(
     },
 );
 pub fn test_3() {
-    let lengths: Value<
-        CxxVector<p1_different_types_Meters, CxxStdAllocator<p1_different_types_Meters>>,
-    > = Rc::new(RefCell::new({
+    let lengths: Value<CxxVector<p1_different_types_Meters>> = Rc::new(RefCell::new({
         object!(
             __v,
             CxxVector::<p1_different_types_Meters, CxxStdAllocator<p1_different_types_Meters>>,

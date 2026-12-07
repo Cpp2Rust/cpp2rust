@@ -23,7 +23,7 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-pub fn total_2(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for x in IterRange::new(
         CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
@@ -139,7 +139,7 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    let vec_: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -179,7 +179,7 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    let by_ref: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let by_ref: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -192,7 +192,7 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    let elem_ptr: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let elem_ptr: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -211,7 +211,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
-    let data: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let data: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,

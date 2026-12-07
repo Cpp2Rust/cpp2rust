@@ -51,7 +51,7 @@ pub unsafe fn test_0() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    let mut longs: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> = {
+    let mut longs: UnsafeCxxVector<i64> = {
         let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -89,7 +89,7 @@ pub unsafe fn test_1() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    let mut ints: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut ints: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

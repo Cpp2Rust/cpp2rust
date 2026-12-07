@@ -120,11 +120,8 @@ impl CopyAssignable for UserCopyDefaultMove {
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct Buffer {
-    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    pub rows: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    >,
+    pub data: UnsafeCxxVector<i32>,
+    pub rows: UnsafeCxxVector<UnsafeCxxVector<i32>>,
     pub n: i32,
     pub arr: [i32; 2],
 }
@@ -138,8 +135,8 @@ impl Buffer {
         });
         (&raw mut (*this).rows).write({
             let mut __v: UnsafeCxxVector<
-                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                UnsafeCxxVector<i32>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
             > = ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
             __v
@@ -159,7 +156,7 @@ impl Buffer {
 #[conversions(move)]
 #[constructor(constructor_1)]
 pub struct Owner {
-    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub data: UnsafeCxxVector<i32>,
     pub n: i32,
     pub arr: [i32; 2],
     pub p: Option<Box<i32>>,
@@ -184,7 +181,7 @@ impl Owner {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Copyable {
-    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub data: UnsafeCxxVector<i32>,
 }
 impl Copyable {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -261,7 +258,7 @@ impl Default for SeesThis {
 #[constructor(constructor_1)]
 pub struct HasSeesThis {
     pub s: SeesThis,
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl HasSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -314,7 +311,7 @@ impl Default for Counted_int_ {
 #[constructor(constructor_1)]
 pub struct HasCounted {
     pub c: Counted_int_,
-    pub w: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub w: UnsafeCxxVector<i32>,
 }
 impl HasCounted {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -381,7 +378,7 @@ impl MoveAssignable for CtorSeesThis {
 #[constructor(constructor_1)]
 pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl HasCtorSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -444,7 +441,7 @@ impl OutOfLineDefaulted {}
 pub struct OutOfLineAssign {
     pub s: SeesThis,
     pub v: i32,
-    pub w: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub w: UnsafeCxxVector<i32>,
 }
 impl OutOfLineAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -539,7 +536,7 @@ unsafe fn main_0() -> i32 {
     };
     l = j;
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
-    let mut vec_: UnsafeCxxVector<Explicit, UnsafeCxxStdAllocator<Explicit>> = {
+    let mut vec_: UnsafeCxxVector<Explicit> = {
         let mut __v: UnsafeCxxVector<Explicit, UnsafeCxxStdAllocator<Explicit>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -603,7 +600,7 @@ unsafe fn main_0() -> i32 {
             )) == (3_usize)))
             && (UnsafeCxxVector::empty((&mut q.rows).bind_lvalue_const()))
     );
-    let mut bufs: UnsafeCxxVector<Buffer, UnsafeCxxStdAllocator<Buffer>> = {
+    let mut bufs: UnsafeCxxVector<Buffer> = {
         let mut __v: UnsafeCxxVector<Buffer, UnsafeCxxStdAllocator<Buffer>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

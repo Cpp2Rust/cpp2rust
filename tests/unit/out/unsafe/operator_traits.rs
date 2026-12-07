@@ -141,7 +141,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!(((w.v) == (2)));
-    let mut lts: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> = {
+    let mut lts: UnsafeCxxVector<Lt> = {
         let mut __v: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -182,7 +182,7 @@ unsafe fn main_0() -> i32 {
             && (((*UnsafeCxxVector::element((&mut lts).bind_lvalue(), 1_usize)).v) == (2)))
             && (((*UnsafeCxxVector::element((&mut lts).bind_lvalue(), 2_usize)).v) == (3))
     );
-    let mut eqs: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> = {
+    let mut eqs: UnsafeCxxVector<Eq> = {
         let mut __v: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -236,7 +236,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const(),
         (&mut { UnsafeCxxVector::end((&mut eqs).bind_lvalue()) }).bind_lvalue_const()
     ));
-    let mut cmps: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
+    let mut cmps: UnsafeCxxVector<Cmp> =
         {
             let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
                 ZeroInitialization::zero_init();
@@ -297,7 +297,7 @@ unsafe fn main_0() -> i32 {
         .iter_deref())
         .v) == (3))
     );
-    let mut frees: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> = {
+    let mut frees: UnsafeCxxVector<Free> = {
         let mut __v: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

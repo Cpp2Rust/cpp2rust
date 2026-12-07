@@ -20,7 +20,7 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn total_2(v: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn total_2(v: *const UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for x in IterRange::new(
         UnsafeCxxVector::begin_const((v).bind_lvalue_const()),
@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut vec_: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (3_usize, (&mut 1).bind_lvalue_const()));
@@ -172,14 +172,14 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    let mut by_ref: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut by_ref: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize, (&mut 3).bind_lvalue_const()));
         __v
     };
     assert!(((total_2(&by_ref,)) == (6)));
-    let mut elem_ptr: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut elem_ptr: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));
@@ -190,7 +190,7 @@ unsafe fn main_0() -> i32 {
         7,
     );
     assert!(((*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
-    let mut data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut data: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));

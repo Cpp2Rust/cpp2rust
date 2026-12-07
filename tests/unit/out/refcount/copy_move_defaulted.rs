@@ -133,13 +133,10 @@ impl CopyAssignable for UserCopyDefaultMove {
 pub struct Buffer {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub data: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    pub rows: CxxVector<
-        CxxVector<i32, CxxStdAllocator<i32>>,
-        CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-    >,
+    pub rows: CxxVector<CxxVector<i32>>,
     #[offset(48)]
     pub n: i32,
     #[offset(52)]
@@ -165,10 +162,7 @@ impl Buffer {
         field!(this, rows).write({
             object!(
                 __v,
-                CxxVector::<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >
+                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
             );
             move_constructed(&__v.as_pointer())
         });
@@ -189,7 +183,7 @@ impl Buffer {
 pub struct Owner {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub data: CxxVector<i32>,
     #[offset(24)]
     pub n: i32,
     #[offset(28)]
@@ -220,7 +214,7 @@ impl Owner {
 pub struct Copyable {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub data: CxxVector<i32>,
 }
 impl Copyable {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -308,7 +302,7 @@ pub struct HasSeesThis {
     pub s: SeesThis,
     #[offset(8)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -365,7 +359,7 @@ pub struct HasCounted {
     pub c: Counted_int_,
     #[offset(8)]
     #[byte_size(24)]
-    pub w: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub w: CxxVector<i32>,
 }
 impl HasCounted {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -434,7 +428,7 @@ pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
     #[offset(16)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -507,7 +501,7 @@ pub struct OutOfLineAssign {
     pub v: i32,
     #[offset(16)]
     #[byte_size(24)]
-    pub w: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -596,7 +590,7 @@ fn main_0() -> i32 {
     };
     l = (j).clone();
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
-    let vec_: Value<CxxVector<Explicit, CxxStdAllocator<Explicit>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<Explicit>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Explicit, CxxStdAllocator<Explicit>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -688,7 +682,7 @@ fn main_0() -> i32 {
             ) == 3_usize))
             && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind_lvalue_const()))
     );
-    let bufs: Value<CxxVector<Buffer, CxxStdAllocator<Buffer>>> = Rc::new(RefCell::new({
+    let bufs: Value<CxxVector<Buffer>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Buffer, CxxStdAllocator<Buffer>>);
         move_constructed(&__v.as_pointer())
     }));

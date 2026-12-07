@@ -298,7 +298,7 @@ fn main_0() -> i32 {
             && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
-    let vec_: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<Counted>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Counted, CxxStdAllocator<Counted>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -354,7 +354,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
-    let range: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+    let range: Value<CxxVector<Counted>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Counted, CxxStdAllocator<Counted>>);
         CxxVector::insert_iterators(
             LvalueRef::bind(__v.as_pointer()),
@@ -368,7 +368,7 @@ fn main_0() -> i32 {
         (CxxVector::element((range.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
     );
-    let selfs: Value<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>> = Rc::new(RefCell::new({
+    let selfs: Value<CxxVector<SelfPtr>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<SelfPtr, CxxStdAllocator<SelfPtr>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -401,7 +401,7 @@ fn main_0() -> i32 {
                     .with(|__s| __s.self_.clone())
             } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), 1_usize)) })
     );
-    let temps: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+    let temps: Value<CxxVector<Counted>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Counted, CxxStdAllocator<Counted>>);
         move_constructed(&__v.as_pointer())
     }));

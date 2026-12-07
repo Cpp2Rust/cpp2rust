@@ -7,13 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn first_0(
-    u: *const Option<Box<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>,
-) -> *mut u8 {
+pub unsafe fn first_0(u: *const Option<Box<UnsafeCxxVector<u8>>>) -> *mut u8 {
     return UnsafeCxxVector::data(
         ((*u).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
-                as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
+            v as *const UnsafeCxxVector<u8> as *mut UnsafeCxxVector<u8>
         }))
         .bind_lvalue(),
     );
@@ -25,18 +22,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Option<Box<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>> = Some(Box::from_raw(
+    let mut v: Option<Box<UnsafeCxxVector<u8>>> = Some(Box::from_raw(
         (Box::leak(Box::new({
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, (3_usize,));
             __v
-        })) as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>),
+        })) as *mut UnsafeCxxVector<u8>),
     ));
     let mut p: *mut u8 = UnsafeCxxVector::data(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
-                as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
+            v as *const UnsafeCxxVector<u8> as *mut UnsafeCxxVector<u8>
         }))
         .bind_lvalue(),
     );

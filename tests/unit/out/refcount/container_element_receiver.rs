@@ -24,19 +24,19 @@ use std::rc::{Rc, Weak};
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
-    pub ref_: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
+    pub ref_: Ptr<CxxVector<i32>>,
     #[offset(8)]
     #[byte_size(24)]
-    pub vec_: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub vec_: CxxVector<i32>,
 }
 pub fn pick_0(
-    a: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
-    b: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
+    a: Ptr<CxxVector<i32>>,
+    b: Ptr<CxxVector<i32>>,
     mut first: bool,
-) -> Ptr<CxxVector<i32, CxxStdAllocator<i32>>> {
+) -> Ptr<CxxVector<i32>> {
     return if first { (a).clone() } else { (b).clone() };
 }
-pub fn sum_1(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin_const(
@@ -69,7 +69,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 9));
     CxxVector::front((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).write(1);
     assert!(((CxxVector::back((field_ptr!(h.as_pointer(), vec_)).bind_lvalue()).read()) == 5));
-    let mut p: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (field_ptr!(h.as_pointer(), vec_));
+    let mut p: Ptr<CxxVector<i32>> = (field_ptr!(h.as_pointer(), vec_));
     assert!(((CxxVector::data(((p).clone()).bind_lvalue()).read()) == 4));
     CxxVector::front(
         ({ pick_0(v.as_pointer(), field_ptr!(h.as_pointer(), vec_), false) }).bind_lvalue(),
@@ -113,8 +113,7 @@ fn main_0() -> i32 {
         ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), 0_usize).read())
             == 7)
     );
-    let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32, CxxStdAllocator<i32>>>)>> =
-        Rc::new(RefCell::new(Map::new()));
+    let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(8));
         CxxVector::push_back_rvalue(
@@ -152,7 +151,7 @@ fn main_0() -> i32 {
         .read())
             == 8)
     );
-    let c: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v.as_pointer();
+    let c: Ptr<CxxVector<i32>> = v.as_pointer();
     assert!(((CxxVector::at_const(((c).clone()).bind_lvalue_const(), 2_usize).read()) == 3));
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;

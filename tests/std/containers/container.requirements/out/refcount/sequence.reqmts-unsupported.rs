@@ -11,12 +11,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    let pairs: Value<
-        CxxVector<
-            (Value<Option<Value<i32>>>, Value<i32>),
-            CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-        >,
-    > = Rc::new(RefCell::new({
+    let pairs: Value<CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>> = Rc::new(RefCell::new({
         object!(
             __v,
             CxxVector::<
@@ -53,12 +48,7 @@ pub fn test_1() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    let pairs: Value<
-        CxxVector<
-            (Value<Option<Value<i32>>>, Value<i32>),
-            CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-        >,
-    > = Rc::new(RefCell::new({
+    let pairs: Value<CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>> = Rc::new(RefCell::new({
         object!(
             __v,
             CxxVector::<

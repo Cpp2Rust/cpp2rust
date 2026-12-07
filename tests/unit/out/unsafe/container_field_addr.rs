@@ -15,7 +15,7 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -28,18 +28,16 @@ impl S {
         });
     }
 }
-pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, mut k: i32) {
+pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32>, mut k: i32) {
     UnsafeCxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
-        let _v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            (&mut (*h).v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+        let _v: *mut UnsafeCxxVector<i32> = (&mut (*h).v as *mut UnsafeCxxVector<i32>);
         let _k: i32 = (*h).tag;
         add_0(_v, _k)
     });
-    let mut pv: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut (*h).v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut pv: *mut UnsafeCxxVector<i32> = (&mut (*h).v as *mut UnsafeCxxVector<i32>);
     UnsafeCxxVector::push_back_rvalue(
         (pv).bind_lvalue(),
         (&mut { ((UnsafeCxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32) })

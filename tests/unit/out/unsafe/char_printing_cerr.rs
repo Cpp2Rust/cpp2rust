@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut vec_: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
+    let mut vec_: UnsafeCxxVector<u8> = {
         let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

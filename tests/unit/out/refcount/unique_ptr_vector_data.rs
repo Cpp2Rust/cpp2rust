@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn first_0(u: Ptr<Option<Value<CxxVector<u8, CxxStdAllocator<u8>>>>>) -> Ptr<u8> {
+pub fn first_0(u: Ptr<Option<Value<CxxVector<u8>>>>) -> Ptr<u8> {
     return CxxVector::data(({ (*u.upgrade().deref()).as_pointer() }).bind_lvalue());
 }
 pub fn main() {
@@ -14,7 +14,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Option<Value<CxxVector<u8, CxxStdAllocator<u8>>>>> = Rc::new(RefCell::new(
+    let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
         Ptr::alloc({
             object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
                 Constructor::constructor(__this, (3_usize,))

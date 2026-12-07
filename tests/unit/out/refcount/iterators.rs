@@ -39,7 +39,7 @@ fn main_0() -> i32 {
         let mut c: i8 = (c.iter_deref().read());
         printf!(b"%c\n", (c as i32));
     }
-    let v: Value<CxxVector<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>);
         move_constructed(&__v.as_pointer())
     }));

@@ -57,7 +57,7 @@ pub unsafe fn pair_sum_9(mut p: (i32, i32)) -> i32 {
 pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
     return (s.len() - 1);
 }
-pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32>) -> i32 {
     return ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
         + (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)));
 }
@@ -113,8 +113,7 @@ unsafe fn main_0() -> i32 {
             .to_vec(),
         )) == (3_usize))
     );
-    let mut vf: Option<unsafe fn(UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32> =
-        Some(vector_sum_11);
+    let mut vf: Option<unsafe fn(UnsafeCxxVector<i32>) -> i32> = Some(vector_sum_11);
     assert!(
         (((vf).unwrap()({
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =

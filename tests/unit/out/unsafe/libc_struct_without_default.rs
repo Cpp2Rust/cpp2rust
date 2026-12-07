@@ -15,7 +15,7 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {

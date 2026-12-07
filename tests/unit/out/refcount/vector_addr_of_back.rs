@@ -11,22 +11,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let outer: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let outer: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));
-    let inner: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let inner: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -34,15 +26,9 @@ fn main_0() -> i32 {
         (outer.as_pointer()).bind_lvalue(),
         (inner.as_pointer()).bind_lvalue_const(),
     );
-    let mut sink: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> =
-        (CxxVector::back((outer.as_pointer()).bind_lvalue()));
+    let mut sink: Ptr<CxxVector<i32>> = (CxxVector::back((outer.as_pointer()).bind_lvalue()));
     assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
-    let mut p: Ptr<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = (outer.as_pointer());
+    let mut p: Ptr<CxxVector<CxxVector<i32>>> = (outer.as_pointer());
     sink = (CxxVector::back(((p).clone()).bind_lvalue()));
     assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
     return 0;

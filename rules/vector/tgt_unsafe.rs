@@ -15,7 +15,7 @@ fn t10<T1>() -> T1 {
     unimplemented!()
 }
 
-unsafe fn t11<T1>() -> UnsafeCxxVector<T1, UnsafeCxxStdAllocator<T1>> {
+unsafe fn t11<T1>() -> UnsafeCxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 

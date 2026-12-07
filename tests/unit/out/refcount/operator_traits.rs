@@ -122,7 +122,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
-    let lts: Value<CxxVector<Lt, CxxStdAllocator<Lt>>> = Rc::new(RefCell::new({
+    let lts: Value<CxxVector<Lt>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Lt, CxxStdAllocator<Lt>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
             && (CxxVector::element((lts.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
                 == 3)
     );
-    let eqs: Value<CxxVector<Eq, CxxStdAllocator<Eq>>> = Rc::new(RefCell::new({
+    let eqs: Value<CxxVector<Eq>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Eq, CxxStdAllocator<Eq>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -223,7 +223,7 @@ fn main_0() -> i32 {
             )
         }
     });
-    let cmps: Value<CxxVector<Cmp, CxxStdAllocator<Cmp>>> = Rc::new(RefCell::new({
+    let cmps: Value<CxxVector<Cmp>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Cmp, CxxStdAllocator<Cmp>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -274,7 +274,7 @@ fn main_0() -> i32 {
         .with(|__s| __s.v)
             == 3)
     );
-    let frees: Value<CxxVector<Free, CxxStdAllocator<Free>>> = Rc::new(RefCell::new({
+    let frees: Value<CxxVector<Free>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Free, CxxStdAllocator<Free>>, |__this| {
             Constructor::constructor(
                 __this,

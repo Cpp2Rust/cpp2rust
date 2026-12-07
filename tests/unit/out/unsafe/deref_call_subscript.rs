@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut g_0: std::cell::LazyCell<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>> =
+pub static mut g_0: std::cell::LazyCell<UnsafeCxxVector<u8>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
@@ -16,7 +16,7 @@ pub static mut g_0: std::cell::LazyCell<UnsafeCxxVector<u8, UnsafeCxxStdAllocato
             __v
         }
     });
-pub unsafe fn get_1() -> *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> {
+pub unsafe fn get_1() -> *mut UnsafeCxxVector<u8> {
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut g_0));
 }
 pub fn main() {
@@ -27,18 +27,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     (*UnsafeCxxVector::element((get_1()).bind_lvalue(), 1_usize)) = 4_u8;
-    let mut v: Option<Box<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>> = Some(Box::from_raw(
+    let mut v: Option<Box<UnsafeCxxVector<u8>>> = Some(Box::from_raw(
         (Box::leak(Box::new({
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, (3_usize,));
             __v
-        })) as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>),
+        })) as *mut UnsafeCxxVector<u8>),
     ));
     (*UnsafeCxxVector::element(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
-                as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
+            v as *const UnsafeCxxVector<u8> as *mut UnsafeCxxVector<u8>
         }))
         .bind_lvalue(),
         2_usize,
@@ -47,11 +46,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*UnsafeCxxVector::element(
             (v.as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const UnsafeCxxVector<
-                    u8,
-                    UnsafeCxxStdAllocator<u8>,
-                >
-                    as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>))
+                .map_or(::std::ptr::null_mut(), |v| v as *const UnsafeCxxVector<u8>
+                    as *mut UnsafeCxxVector<u8>))
             .bind_lvalue(),
             2_usize
         )) as i32)

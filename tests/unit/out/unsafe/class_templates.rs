@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct MyContainer_int_ {
-    vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    vec_: UnsafeCxxVector<i32>,
 }
 impl MyContainer_int_ {
     pub unsafe fn empty(this: *const Self) -> bool {
@@ -52,7 +52,7 @@ impl MyContainer_int_ {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct MyContainer_char_ {
-    vec_: UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>,
+    vec_: UnsafeCxxVector<libc::c_char>,
 }
 impl MyContainer_char_ {
     pub unsafe fn empty(this: *const Self) -> bool {
@@ -90,7 +90,7 @@ impl MyContainer_char_ {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct MyContainer_float_ {
-    vec_: UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>,
+    vec_: UnsafeCxxVector<f32>,
 }
 impl MyContainer_float_ {
     pub unsafe fn empty(this: *const Self) -> bool {
@@ -234,7 +234,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ev: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> = {
+    let mut ev: UnsafeCxxVector<Elem> = {
         let mut __v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

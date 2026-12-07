@@ -112,10 +112,7 @@ comparisons!(
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
 pub unsafe fn test_3() {
-    let mut lengths: UnsafeCxxVector<
-        p1_different_types_Meters,
-        UnsafeCxxStdAllocator<p1_different_types_Meters>,
-    > = {
+    let mut lengths: UnsafeCxxVector<p1_different_types_Meters> = {
         let mut __v: UnsafeCxxVector<
             p1_different_types_Meters,
             UnsafeCxxStdAllocator<p1_different_types_Meters>,

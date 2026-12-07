@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub values: UnsafeCxxVector<i32>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -47,11 +47,8 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn constructor_1(
-        this: *mut Self,
-        values: LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>,
-    ) {
-        let values = (values.as_ptr() as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<UnsafeCxxVector<i32>>>) {
+        let values = (values.as_ptr() as *const UnsafeCxxVector<i32>);
         (&raw mut (*this).last)
             .write((*UnsafeCxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
     }

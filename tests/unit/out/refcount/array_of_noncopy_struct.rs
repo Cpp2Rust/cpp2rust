@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct NonCopy {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub data: CxxVector<i32>,
     #[offset(24)]
     pub tag: i32,
 }

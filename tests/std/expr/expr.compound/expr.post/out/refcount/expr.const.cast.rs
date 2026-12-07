@@ -28,7 +28,7 @@ pub fn test_1() {
     let cpair: Ptr<p4_reference_const_cast_Pair> = pair.as_pointer();
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
-    let vec_: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -40,7 +40,7 @@ pub fn test_1() {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let cvec: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = vec_.as_pointer();
+    let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(

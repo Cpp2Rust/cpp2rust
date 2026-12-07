@@ -53,10 +53,10 @@ impl Movable {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
-    pub xs: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub xs: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    pub ys: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub ys: CxxVector<i32>,
 }
 impl Holder {
     pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {

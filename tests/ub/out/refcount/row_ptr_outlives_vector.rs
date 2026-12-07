@@ -7,18 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    let rows: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
             |__this| Constructor::constructor(
                 __this,
                 ((Rc::new(RefCell::new(CxxInitializerList::new([

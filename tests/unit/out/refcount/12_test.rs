@@ -11,18 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let v: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));

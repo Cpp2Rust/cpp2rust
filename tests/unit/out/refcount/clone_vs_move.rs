@@ -117,7 +117,7 @@ fn main_0() -> i32 {
     assert!((f2.bar.w == 20));
     assert!((f1.bar.w == 10));
     let mut N: i32 = 5;
-    let v1: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -133,7 +133,7 @@ fn main_0() -> i32 {
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             CopyConstructible::copy_constructor(__this, (v1.as_pointer()).bind_lvalue_const())
         });
@@ -178,18 +178,10 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let m1: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let m1: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));
@@ -214,18 +206,10 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let m2: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let m2: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
             |__this| {
                 CopyConstructible::copy_constructor(__this, (m1.as_pointer()).bind_lvalue_const())
             }
@@ -426,25 +410,23 @@ fn main_0() -> i32 {
     assert!(({ ((*(*pair2.borrow()).1.borrow()) == 20) }));
     assert!(({ ((*(*pair1.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*pair1.borrow()).1.borrow()) == 2) }));
-    let pair3: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> =
-        Rc::new(RefCell::new((
-            Rc::new(RefCell::new({
-                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                    Constructor::constructor(__this, (0_usize,))
-                });
-                move_constructed(&__v.as_pointer())
-            })),
-            Rc::new(RefCell::new(0)),
-        )));
-    let pair4: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> =
-        Rc::new(RefCell::new((
-            Rc::new(RefCell::new(copy_constructed(
-                (*pair3.borrow()).0.as_pointer(),
-            ))),
-            Rc::new(RefCell::new(copy_constructed(
-                (*pair3.borrow()).1.as_pointer(),
-            ))),
-        )));
+    let pair3: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(__this, (0_usize,))
+            });
+            move_constructed(&__v.as_pointer())
+        })),
+        Rc::new(RefCell::new(0)),
+    )));
+    let pair4: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair3.borrow()).0.as_pointer(),
+        ))),
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair3.borrow()).1.as_pointer(),
+        ))),
+    )));
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -482,7 +464,7 @@ fn main_0() -> i32 {
     b2.w.postfix_inc();
     assert!((b1.w == 1));
     assert!((b2.w == 2));
-    let v4: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v4: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));

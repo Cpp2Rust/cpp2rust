@@ -6,11 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(
-    v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
-    v3: CxxVector<i32, CxxStdAllocator<i32>>,
-) {
-    let v3: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new(v3));
+pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
+    let v3: Value<CxxVector<i32>> = Rc::new(RefCell::new(v3));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(20));
         CxxVector::push_back_rvalue(
@@ -19,11 +16,11 @@ pub fn fn_0(
         )
     });
     let mut x: i32 = 0_i32;
-    let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
-    let mut v4: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (v3.as_pointer());
+    let mut v4: Ptr<CxxVector<i32>> = (v3.as_pointer());
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
         CxxVector::push_back_rvalue(
@@ -80,11 +77,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
-    let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));

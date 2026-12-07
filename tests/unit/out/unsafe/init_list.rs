@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
-    let mut vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut vec_: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

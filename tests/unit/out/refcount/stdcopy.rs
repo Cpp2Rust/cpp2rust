@@ -45,7 +45,7 @@ fn main_0() -> i32 {
         }
         __out
     };
-    let widened: Value<CxxVector<i64, CxxStdAllocator<i64>>> = Rc::new(RefCell::new({
+    let widened: Value<CxxVector<i64>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i64, CxxStdAllocator<i64>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -80,7 +80,7 @@ fn main_0() -> i32 {
             && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
                 == 3_i64)
     );
-    let constructed: Value<CxxVector<Degrees, CxxStdAllocator<Degrees>>> = Rc::new(RefCell::new({
+    let constructed: Value<CxxVector<Degrees>> = Rc::new(RefCell::new({
         let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             object!(
@@ -128,7 +128,7 @@ fn main_0() -> i32 {
                 == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
-    let floating: Value<CxxVector<f64, CxxStdAllocator<f64>>> = Rc::new(RefCell::new({
+    let floating: Value<CxxVector<f64>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<f64, CxxStdAllocator<f64>>, |__this| {
             Constructor::constructor(
                 __this,

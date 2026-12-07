@@ -44,7 +44,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
         move_constructed(&__v.as_pointer())
     }));

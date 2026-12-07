@@ -33,10 +33,7 @@ pub unsafe fn test_1() {
     assigned = other;
     assert!(((assigned.x) == (3)) && ((assigned.y) == (4)));
     assert!(((other.x) == (3)) && ((other.y) == (4)));
-    let mut points: UnsafeCxxVector<
-        p9_move_trivially_copyable_Point,
-        UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
-    > = {
+    let mut points: UnsafeCxxVector<p9_move_trivially_copyable_Point> = {
         let mut __v: UnsafeCxxVector<
             p9_move_trivially_copyable_Point,
             UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
@@ -79,10 +76,7 @@ pub unsafe fn test_2() {
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
-    let mut values: UnsafeCxxVector<
-        p10_move_constructor_A,
-        UnsafeCxxStdAllocator<p10_move_constructor_A>,
-    > = {
+    let mut values: UnsafeCxxVector<p10_move_constructor_A> = {
         let mut __v: UnsafeCxxVector<
             p10_move_constructor_A,
             UnsafeCxxStdAllocator<p10_move_constructor_A>,

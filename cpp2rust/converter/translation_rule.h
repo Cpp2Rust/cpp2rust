@@ -189,10 +189,16 @@ struct ExprRule {
                              unsigned i, const clang::Expr *arg) const;
 };
 
+struct DefaultedType {
+  std::vector<unsigned> generics;
+  std::string type;
+};
+
 struct TypeRule {
   std::vector<BodyFragment> initializer; // Rust initializer expression
   unsigned generic = 0;
   TypeInfo type_info;
+  std::vector<DefaultedType> defaulted;
 
   void dump() const;
 };

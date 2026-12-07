@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v1: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
         let x: *const i32 = &(*x.iter_deref());
         sum += (*x);
     }
-    let mut v2: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> = {
+    let mut v2: UnsafeCxxVector<*mut i32> = {
         let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

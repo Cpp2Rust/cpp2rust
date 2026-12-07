@@ -12,8 +12,9 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::ir::{
-    Access, BodyFragment, Bound, Elems, ElemsKind, FileIr, FnIr, GenericCallInner, MethodCallInner,
-    Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR, TypeInfo, TypeIr,
+    Access, BodyFragment, Bound, DefaultedType, Elems, ElemsKind, FileIr, FnIr, GenericCallInner,
+    MethodCallInner, Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR,
+    TypeInfo, TypeIr,
 };
 
 /// Classify a type AST node as refcount pointer (`Ptr<T>`), unsafe pointer
@@ -72,6 +73,52 @@ fn reference_marker(ty: &ast::Type) -> Option<ReferenceMarker> {
         "ParameterObject" | "ParameterObjectUnsafe" => Some(ReferenceMarker::ParameterObject),
         _ => None,
     }
+}
+
+fn defaulted_types(ty: &ast::Type, generic_names: &[String]) -> Vec<DefaultedType> {
+    let Some((_, segment)) = path_segment(ty) else {
+        return Vec::new();
+    };
+    let Some(list) = segment.generic_arg_list() else {
+        return Vec::new();
+    };
+    let args: Vec<ast::GenericArg> = list.generic_args().collect();
+    let generic_of = |arg: &ast::GenericArg| -> Option<i32> {
+        let ast::GenericArg::TypeArg(arg) = arg else {
+            return None;
+        };
+        let name = type_text(&arg.ty()?);
+        if !generic_names.contains(&name) {
+            return None;
+        }
+        name.strip_prefix('T')?.parse().ok()
+    };
+    let start = ty.syntax().text_range().start();
+    let list_start = usize::from(list.syntax().text_range().start() - start);
+    let text = ty.syntax().text().to_string();
+    let prefix = text[..list_start].trim_end();
+    let mut defaulted = Vec::new();
+    let mut generics = Vec::new();
+    for kept in (0..args.len()).rev() {
+        let Some(generic) = generic_of(&args[kept]) else {
+            break;
+        };
+        generics.push(generic);
+        let remaining: Vec<String> = args[..kept]
+            .iter()
+            .map(|arg| arg.syntax().text().to_string())
+            .collect();
+        let ty = if remaining.is_empty() {
+            prefix.to_string()
+        } else {
+            format!("{}<{}>", prefix, remaining.join(", "))
+        };
+        defaulted.push(DefaultedType {
+            generics: generics.clone(),
+            ty,
+        });
+    }
+    defaulted
 }
 
 /// The text of a type without its lifetimes, which only matter to rustc when
@@ -1033,6 +1080,7 @@ impl<'a> TypeIrBuilder<'a> {
         TypeIr {
             init: init_ctx.finish(),
             generic,
+            defaulted: defaulted_types(&ty, &generic_names),
             type_info: TypeInfo {
                 ty: ty.syntax().text().to_string(),
                 is_refcount_pointer,

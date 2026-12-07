@@ -191,8 +191,17 @@ pub struct TypeIr {
     pub init: Vec<BodyFragment>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub defaulted: Vec<DefaultedType>,
     #[serde(flatten)]
     pub type_info: TypeInfo,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DefaultedType {
+    pub generics: Vec<i32>,
+    #[serde(rename = "type")]
+    pub ty: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

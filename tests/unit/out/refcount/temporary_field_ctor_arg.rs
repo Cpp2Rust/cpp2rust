@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -50,10 +50,7 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub fn constructor_1(
-        this: Ptr<Self>,
-        values: LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>,
-    ) {
+    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.as_pointer();
         field!(this, last).write(
             (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),

@@ -54,13 +54,13 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    let values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let values: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize, (&mut 7).bind_lvalue_const()));
         __v
     };
-    let mut copied: (UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, i32) = ((values).clone(), 3);
+    let mut copied: (UnsafeCxxVector<i32>, i32) = ((values).clone(), 3);
     assert!(((UnsafeCxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
         ((UnsafeCxxVector::size((&mut copied.0).bind_lvalue_const())) == (2_usize))

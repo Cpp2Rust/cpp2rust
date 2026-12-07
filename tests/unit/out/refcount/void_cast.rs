@@ -16,7 +16,7 @@ pub fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub data: CxxVector<i32>,
 }
 impl NonTrivial {
     pub fn constructor_1(this: Ptr<Self>) {

@@ -100,7 +100,7 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
-    let vec_: Value<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<MoveOnly>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
         move_constructed(&__v.as_pointer())
     }));

@@ -11,18 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let v: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));
@@ -54,7 +46,7 @@ fn main_0() -> i32 {
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v2.iter_deref();
+        let v2: Ptr<CxxVector<i32>> = v2.iter_deref();
         'loop_: for i in IterRange::new(
             CxxVector::begin(((v2).clone()).bind_lvalue()),
             CxxVector::end(((v2).clone()).bind_lvalue()),
@@ -69,7 +61,7 @@ fn main_0() -> i32 {
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v2.iter_deref();
+        let v2: Ptr<CxxVector<i32>> = v2.iter_deref();
         'loop_: for i in IterRange::new(
             CxxVector::begin(((v2).clone()).bind_lvalue()),
             CxxVector::end(((v2).clone()).bind_lvalue()),
@@ -82,7 +74,7 @@ fn main_0() -> i32 {
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
             object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
                 CopyConstructible::copy_constructor(__this, (v2.iter_deref()).bind_lvalue_const())
             });

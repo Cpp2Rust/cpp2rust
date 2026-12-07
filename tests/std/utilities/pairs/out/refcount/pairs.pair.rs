@@ -50,7 +50,7 @@ pub fn test_1() {
             })
         })
     );
-    let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -62,11 +62,10 @@ pub fn test_1() {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let copied: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> =
-        Rc::new(RefCell::new((
-            Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
-            Rc::new(RefCell::new(3)),
-        )));
+    let copied: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
+        Rc::new(RefCell::new(3)),
+    )));
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
         (CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const()) == 2_usize)

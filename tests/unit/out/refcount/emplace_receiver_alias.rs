@@ -7,19 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn select_rows_0(
-    mut rows: Ptr<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    >,
+    mut rows: Ptr<CxxVector<CxxVector<i32>>>,
     mut calls: Ptr<i32>,
-) -> Ptr<
-    CxxVector<
-        CxxVector<i32, CxxStdAllocator<i32>>,
-        CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-    >,
-> {
+) -> Ptr<CxxVector<CxxVector<i32>>> {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -30,18 +20,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let rows: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
             |__this| Constructor::constructor(
                 __this,
                 ((Rc::new(RefCell::new(CxxInitializerList::new([{
@@ -63,15 +45,10 @@ fn main_0() -> i32 {
     }));
     CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
     let calls: Value<i32> = Rc::new(RefCell::new(0));
-    let mut alias: Ptr<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = (rows.as_pointer());
+    let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
         let mut __tmp_0 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
-        let __init: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
             object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
             CxxVector::insert_iterators(
                 LvalueRef::bind(__v.as_pointer()),
@@ -89,7 +66,7 @@ fn main_0() -> i32 {
         object!(@guard __init);
         CxxVector::push_back_rvalue(
             ((__tmp_0).clone()).bind_lvalue(),
-            RvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::bind(__init.as_pointer()),
+            RvalueRef::<CxxVector<i32>>::bind(__init.as_pointer()),
         )
     };
     printf!(

@@ -615,6 +615,18 @@ TypeRule ParseTypeRuleJSON(const llvm::json::Object &obj) {
   if (auto generic = obj.getInteger("generic"))
     rule.generic = *generic;
   rule.type_info = ParseTypeInfoJSON(obj);
+  if (auto *defaulted = obj.getArray("defaulted")) {
+    for (const auto &elem : *defaulted) {
+      auto *object = elem.getAsObject();
+      assert(object);
+      DefaultedType type;
+      for (const auto &generic : *object->getArray("generics")) {
+        type.generics.push_back(*generic.getAsInteger());
+      }
+      type.type = object->getString("type")->str();
+      rule.defaulted.push_back(std::move(type));
+    }
+  }
   return rule;
 }
 

@@ -17,7 +17,7 @@ pub struct S {
     pub tag: i32,
     #[offset(8)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -28,7 +28,7 @@ impl S {
         });
     }
 }
-pub fn add_0(mut v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>, k: i32) {
+pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {
     let k: Value<i32> = Rc::new(RefCell::new(k));
     CxxVector::push_back(
         ((v).clone()).bind_lvalue(),
@@ -37,7 +37,7 @@ pub fn add_0(mut v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>, k: i32) {
 }
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
-    let mut pv: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (field_ptr!(h, v));
+    let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
     match (Rc::new(RefCell::new(
         ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32),
     ))

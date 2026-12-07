@@ -31,7 +31,7 @@ pub struct Outer {
     pub x: i32,
     pub inner: Inner,
     pub items: [Inner; 3],
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
     pub cursor: *mut i32,
     pub buf: [i32; 4],
 }

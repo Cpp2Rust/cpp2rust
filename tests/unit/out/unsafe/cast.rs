@@ -40,7 +40,7 @@ pub struct Grid {
 #[constructor(constructor_1)]
 pub struct Bag {
     pub n: i32,
-    pub items: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub items: UnsafeCxxVector<i32>,
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -215,7 +215,7 @@ pub unsafe fn over_aligned_3() {
     };
 }
 pub unsafe fn vector_capacity_4() {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -318,13 +318,10 @@ pub unsafe fn nested_5() {
                 as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
-    let mut vv: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = {
+    let mut vv: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
         > = ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,

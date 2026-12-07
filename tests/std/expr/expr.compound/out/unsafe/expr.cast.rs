@@ -20,7 +20,7 @@ pub unsafe fn test_2() {
     assert!(((v) == (7)));
     take_1((cr).cast_mut());
     assert!(((v) == (8)));
-    let mut vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut vec_: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -29,7 +29,7 @@ pub unsafe fn test_2() {
         );
         __v
     };
-    let cvec: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &vec_;
+    let cvec: *const UnsafeCxxVector<i32> = &vec_;
     UnsafeCxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
     assert!(((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }

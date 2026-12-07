@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
         1
     };
     assert!(((r) == (2)));
-    let mut values: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+    let mut values: UnsafeCxxVector<u32> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

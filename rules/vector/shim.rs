@@ -35,7 +35,7 @@ impl<T> ZeroInitialization for CxxStdAllocator<T> {
 // std::vector<T, A> in the refcount model. The elements are in an array of
 // `cap` objects, of which the first `len` are alive and the others are zero
 // initialized. The allocator is not called yet.
-pub struct CxxVector<T, A> {
+pub struct CxxVector<T, A = CxxStdAllocator<T>> {
     start: Ptr<T>,
     len: usize,
     cap: usize,
@@ -736,7 +736,7 @@ impl<T> ZeroInitializationUnsafe for UnsafeCxxStdAllocator<T> {
 // std::vector<T, A> in the unsafe model. The elements are in an allocation of
 // `cap` objects, of which the first `len` are alive and the others are
 // uninitialized. The allocator is not called yet.
-pub struct UnsafeCxxVector<T, A> {
+pub struct UnsafeCxxVector<T, A = UnsafeCxxStdAllocator<T>> {
     start: *mut T,
     len: usize,
     cap: usize,

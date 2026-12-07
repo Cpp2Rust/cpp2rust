@@ -16,7 +16,7 @@ use std::rc::Rc;
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
-    pub coeffs: UnsafeCxxVector<i16, UnsafeCxxStdAllocator<i16>>,
+    pub coeffs: UnsafeCxxVector<i16>,
 }
 impl Elem {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -40,11 +40,8 @@ pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
     pub arr: [i32; 3],
-    pub elems: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>,
-    pub rows: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    >,
+    pub elems: UnsafeCxxVector<Elem>,
+    pub rows: UnsafeCxxVector<UnsafeCxxVector<i32>>,
 }
 impl State {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -59,8 +56,8 @@ impl State {
         });
         (&raw mut (*this).rows).write({
             let mut __v: UnsafeCxxVector<
-                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                UnsafeCxxVector<i32>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
             > = ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
             __v
@@ -207,8 +204,8 @@ unsafe fn main_0() -> i32 {
         },
         rows: {
             let mut __v: UnsafeCxxVector<
-                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                UnsafeCxxVector<i32>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
             > = ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
             __v
@@ -314,7 +311,7 @@ unsafe fn main_0() -> i32 {
                 [(0) as usize])
                 == (100))
     );
-    let mut elems: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> = {
+    let mut elems: UnsafeCxxVector<Elem> = {
         let mut __v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize,));
@@ -369,8 +366,8 @@ unsafe fn main_0() -> i32 {
         },
         rows: {
             let mut __v: UnsafeCxxVector<
-                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                UnsafeCxxVector<i32>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
             > = ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
             __v
@@ -433,16 +430,16 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
     );
-    let mut va: [UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>; 2] =
+    let mut va: [UnsafeCxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
     UnsafeCxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut 1).bind_rvalue());
-    let mut vb: [UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>; 2] =
+    let mut vb: [UnsafeCxxVector<i32>; 2] =
         std::array::from_fn(|__i| move_constructed(&raw mut va[__i]));
     assert!(
         ((UnsafeCxxVector::size((&mut vb[(0_usize)]).bind_lvalue_const())) == (1_usize))
             && (UnsafeCxxVector::empty((&mut va[(0_usize)]).bind_lvalue_const()))
     );
-    let mut vc: [UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>; 2] =
+    let mut vc: [UnsafeCxxVector<i32>; 2] =
         std::array::from_fn::<_, 2, _>(|_| ZeroInitialization::zero_init());
     {
         for __i in 0..2 {

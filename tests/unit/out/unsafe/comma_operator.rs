@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    let mut v1: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v1: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -94,7 +94,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v2: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         CopyConstructible::copy_constructor(

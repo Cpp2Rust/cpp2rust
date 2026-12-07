@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub values: UnsafeCxxVector<i32>,
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -33,7 +33,7 @@ impl Inner {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub values: UnsafeCxxVector<i32>,
     pub inner: Inner,
 }
 impl Outer {
@@ -72,10 +72,7 @@ pub unsafe fn make_0(__return: *mut Outer) {
     });
     return;
 }
-pub unsafe fn two_1(
-    a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-) -> i32 {
+pub unsafe fn two_1(a: *const UnsafeCxxVector<i32>, b: *const UnsafeCxxVector<i32>) -> i32 {
     return ((*UnsafeCxxVector::element_const((a).bind_lvalue_const(), 0_usize))
         + (*UnsafeCxxVector::element_const((b).bind_lvalue_const(), 2_usize)));
 }
@@ -92,12 +89,12 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &(*{
+                let _a: *const UnsafeCxxVector<i32> = &(*{
                     make_0(&raw mut __tmp_0);
                     &mut __tmp_0
                 })
                 .values;
-                let _b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &(*{
+                let _b: *const UnsafeCxxVector<i32> = &(*{
                     make_0(&raw mut __tmp_1);
                     &mut __tmp_1
                 })

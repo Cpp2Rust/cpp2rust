@@ -14,48 +14,37 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<
-        Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-        UnsafeCxxStdAllocator<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-        >,
-    > = {
+    let mut v: UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>> = {
         let mut __v: UnsafeCxxVector<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            UnsafeCxxStdAllocator<
-                Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            >,
+            Vec<UnsafeCxxVector<Vec<libc::c_char>>>,
+            UnsafeCxxStdAllocator<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
         > = ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
     {
-        let mut __init: Vec<
-            UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-        > = Vec::new();
+        let mut __init: Vec<UnsafeCxxVector<Vec<libc::c_char>>> = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut v).bind_lvalue(),
-            (RvalueRef::<
-                Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            >::bind(&raw mut __init),),
+            (RvalueRef::<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>::bind(
+                &raw mut __init,
+            ),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
     {
-        let mut __init: Vec<
-            UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-        > = Vec::new();
+        let mut __init: Vec<UnsafeCxxVector<Vec<libc::c_char>>> = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut v).bind_lvalue(),
-            (RvalueRef::<
-                Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            >::bind(&raw mut __init),),
+            (RvalueRef::<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>::bind(
+                &raw mut __init,
+            ),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
-    let mut row: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> = {
+    let mut row: UnsafeCxxVector<Vec<libc::c_char>> = {
         let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -105,9 +94,7 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue(
         (match (
             (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)
-                as *mut Vec<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >),
+                as *mut Vec<UnsafeCxxVector<Vec<libc::c_char>>>),
         ) {
             (__tmp_3,) => {
                 let __n = (*__tmp_3).len() - 1;
@@ -162,12 +149,7 @@ unsafe fn main_0() -> i32 {
         (*UnsafeCxxVector::element(
             (match (
                 (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)
-                    as *mut Vec<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >),
+                    as *mut Vec<UnsafeCxxVector<Vec<libc::c_char>>>),
             ) {
                 (__tmp_5,) => {
                     {
@@ -186,17 +168,10 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    let mut copy: UnsafeCxxVector<
-        Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-        UnsafeCxxStdAllocator<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-        >,
-    > = {
+    let mut copy: UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>> = {
         let mut __v: UnsafeCxxVector<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            UnsafeCxxStdAllocator<
-                Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
-            >,
+            Vec<UnsafeCxxVector<Vec<libc::c_char>>>,
+            UnsafeCxxStdAllocator<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
         > = ZeroInitialization::zero_init();
         CopyConstructible::copy_constructor(&raw mut __v, (&mut v).bind_lvalue_const());
         __v

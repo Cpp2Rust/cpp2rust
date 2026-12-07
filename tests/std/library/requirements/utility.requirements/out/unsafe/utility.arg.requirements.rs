@@ -30,10 +30,7 @@ comparisons!(
     },
 );
 pub unsafe fn test_0() {
-    let mut tickets: UnsafeCxxVector<
-        table28_equal_operator_Ticket,
-        UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
-    > = {
+    let mut tickets: UnsafeCxxVector<table28_equal_operator_Ticket> = {
         let mut __v: UnsafeCxxVector<
             table28_equal_operator_Ticket,
             UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
@@ -251,10 +248,7 @@ comparisons!(
     },
 );
 pub unsafe fn test_1() {
-    let mut tickets: UnsafeCxxVector<
-        table28_result_convertible_to_bool_Ticket,
-        UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
-    > = {
+    let mut tickets: UnsafeCxxVector<table28_result_convertible_to_bool_Ticket> = {
         let mut __v: UnsafeCxxVector<
             table28_result_convertible_to_bool_Ticket,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
@@ -314,10 +308,7 @@ pub unsafe fn test_1() {
             .bind_lvalue_const(),
         (&mut { UnsafeCxxVector::end((&mut tickets).bind_lvalue()) }).bind_lvalue_const()
     ));
-    let mut badges: UnsafeCxxVector<
-        table28_result_convertible_to_bool_Badge,
-        UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
-    > = {
+    let mut badges: UnsafeCxxVector<table28_result_convertible_to_bool_Badge> = {
         let mut __v: UnsafeCxxVector<
             table28_result_convertible_to_bool_Badge,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
@@ -432,10 +423,7 @@ pub unsafe fn test_3() {
             == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)) == (2)));
-    let mut versions: UnsafeCxxVector<
-        table29_member_operator_Version,
-        UnsafeCxxStdAllocator<table29_member_operator_Version>,
-    > = {
+    let mut versions: UnsafeCxxVector<table29_member_operator_Version> = {
         let mut __v: UnsafeCxxVector<
             table29_member_operator_Version,
             UnsafeCxxStdAllocator<table29_member_operator_Version>,
@@ -865,10 +853,7 @@ pub unsafe fn test_6() {
             .level
         }) == (2))
     );
-    let mut priorities: UnsafeCxxVector<
-        table29_result_convertible_to_bool_Priority,
-        UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
-    > = {
+    let mut priorities: UnsafeCxxVector<table29_result_convertible_to_bool_Priority> = {
         let mut __v: UnsafeCxxVector<
             table29_result_convertible_to_bool_Priority,
             UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,

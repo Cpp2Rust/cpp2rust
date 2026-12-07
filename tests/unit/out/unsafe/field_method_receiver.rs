@@ -38,7 +38,7 @@ pub struct S {
     pub tag: i32,
     pub c: Counter,
     pub arr: [Counter; 2],
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl S {
     pub unsafe fn bump(this: *mut Self) {

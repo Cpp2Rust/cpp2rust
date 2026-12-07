@@ -29,7 +29,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
                 (&mut { UnsafeCxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const()
             ))
     );
-    let mut w: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut w: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -189,7 +189,7 @@ unsafe fn main_0() -> i32 {
         (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) })
             .bind_lvalue_const()
     ));
-    let mut p: UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> = {
+    let mut p: UnsafeCxxVector<P> = {
         let mut __v: UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> = ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,

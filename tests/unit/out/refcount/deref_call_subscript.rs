@@ -7,14 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static g_0: Value<CxxVector<u8, CxxStdAllocator<u8>>> = Rc::new(RefCell::new({
+    pub static g_0: Value<CxxVector<u8>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
             Constructor::constructor(__this, (3_usize,))
         });
         move_constructed(&__v.as_pointer())
     }));
 );
-pub fn get_1() -> Ptr<CxxVector<u8, CxxStdAllocator<u8>>> {
+pub fn get_1() -> Ptr<CxxVector<u8>> {
     return g_0.with(|v| v.as_pointer());
 }
 pub fn main() {
@@ -23,7 +23,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).write(4_u8);
-    let mut v: Option<Value<CxxVector<u8, CxxStdAllocator<u8>>>> = Ptr::alloc({
+    let mut v: Option<Value<CxxVector<u8>>> = Ptr::alloc({
         object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
             Constructor::constructor(__this, (3_usize,))
         });

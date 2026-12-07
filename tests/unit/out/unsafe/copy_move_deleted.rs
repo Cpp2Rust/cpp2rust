@@ -97,7 +97,7 @@ impl Container {}
 #[conversions(move)]
 #[constructor(constructor_1)]
 pub struct VecHolder {
-    pub items: UnsafeCxxVector<NoCopy, UnsafeCxxStdAllocator<NoCopy>>,
+    pub items: UnsafeCxxVector<NoCopy>,
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {

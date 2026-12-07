@@ -55,8 +55,8 @@ pub fn pair_sum_9(p: (Value<i32>, Value<i32>)) -> i32 {
 pub fn string_size_10(mut s: Vec<i8>) -> usize {
     return (s.len() - 1);
 }
-pub fn vector_sum_11(v: CxxVector<i32, CxxStdAllocator<i32>>) -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new(v));
+pub fn vector_sum_11(v: CxxVector<i32>) -> i32 {
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
     return ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())
         + (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()));
 }
@@ -115,8 +115,8 @@ fn main_0() -> i32 {
             })
         }) == 3_usize)
     );
-    let mut vf: FnPtr<fn(CxxVector<i32, CxxStdAllocator<i32>>) -> i32> =
-        FnPtr::<fn(CxxVector<i32, CxxStdAllocator<i32>>) -> i32>::new(vector_sum_11);
+    let mut vf: FnPtr<fn(CxxVector<i32>) -> i32> =
+        FnPtr::<fn(CxxVector<i32>) -> i32>::new(vector_sum_11);
     assert!(
         (({
             vf.call({

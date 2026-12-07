@@ -14,13 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = {
+    let mut v: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
         > = ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
@@ -50,7 +47,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &mut (*v2.iter_deref());
+        let v2: *mut UnsafeCxxVector<i32> = &mut (*v2.iter_deref());
         'loop_: for i in IterRange::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
@@ -63,7 +60,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &mut (*v2.iter_deref());
+        let v2: *mut UnsafeCxxVector<i32> = &mut (*v2.iter_deref());
         'loop_: for i in IterRange::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
@@ -76,7 +73,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut v2: UnsafeCxxVector<i32> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(

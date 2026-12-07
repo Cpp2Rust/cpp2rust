@@ -76,8 +76,8 @@ pub fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub fn ret_struct_ref_11(p: Ptr<pair_t>) -> pair_t {
     return (*p.upgrade().deref()).clone();
 }
-pub fn ret_vec_12(v: CxxVector<i32, CxxStdAllocator<i32>>) -> CxxVector<i32, CxxStdAllocator<i32>> {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new(v));
+pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
     return {
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             MoveConstructible::move_constructor(__this, (v.as_pointer()).bind_rvalue())
@@ -85,8 +85,8 @@ pub fn ret_vec_12(v: CxxVector<i32, CxxStdAllocator<i32>>) -> CxxVector<i32, Cxx
         move_constructed(&__v.as_pointer())
     };
 }
-pub fn ret_vec_local_13() -> CxxVector<i32, CxxStdAllocator<i32>> {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+pub fn ret_vec_local_13() -> CxxVector<i32> {
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));

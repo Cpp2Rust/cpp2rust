@@ -9,7 +9,7 @@ fn t5<T1, T2>() -> CxxVector<T1, T2> {
     CxxVector::zero_init()
 }
 
-fn t11<T1>() -> CxxVector<T1, CxxStdAllocator<T1>> {
+fn t11<T1>() -> CxxVector<T1> {
     CxxVector::zero_init()
 }
 

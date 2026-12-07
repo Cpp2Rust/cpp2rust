@@ -103,7 +103,7 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Bag {
-    pub items: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>,
+    pub items: UnsafeCxxVector<Tracked>,
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -187,7 +187,7 @@ unsafe fn main_0() -> i32 {
             && ((arr[(4) as usize].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut vec_: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> = {
+    let mut vec_: UnsafeCxxVector<Tracked> = {
         let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -460,7 +460,7 @@ unsafe fn main_0() -> i32 {
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bag_vec: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> = {
+    let mut bag_vec: UnsafeCxxVector<Bag> = {
         let mut __v: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (3_usize,));
@@ -642,7 +642,7 @@ unsafe fn main_0() -> i32 {
         (&mut { bag_map.end() }).bind_lvalue_const()
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut moves: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> = {
+    let mut moves: UnsafeCxxVector<MoveOnly> = {
         let mut __v: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

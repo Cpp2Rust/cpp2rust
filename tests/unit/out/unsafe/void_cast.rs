@@ -15,7 +15,7 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct NonTrivial {
-    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub data: UnsafeCxxVector<i32>,
 }
 impl NonTrivial {
     pub unsafe fn constructor_1(this: *mut Self) {

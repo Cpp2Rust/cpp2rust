@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct S {
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
     pub n: [i32; 2],
 }
 impl S {
@@ -35,7 +35,7 @@ impl S {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct T {
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl T {
     pub unsafe fn size(this: *const Self) -> i32 {

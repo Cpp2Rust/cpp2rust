@@ -237,7 +237,7 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    let mut strings: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> = {
+    let mut strings: UnsafeCxxVector<Vec<libc::c_char>> = {
         let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

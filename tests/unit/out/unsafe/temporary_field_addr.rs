@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub values: UnsafeCxxVector<i32>,
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -33,7 +33,7 @@ impl Inner {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub values: UnsafeCxxVector<i32>,
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
@@ -76,7 +76,7 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     });
     return;
 }
-pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for value in IterRange::new(
         UnsafeCxxVector::begin_const((values).bind_lvalue_const()),

@@ -8,15 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn select_rows_0(
-    mut rows: *mut UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    >,
+    mut rows: *mut UnsafeCxxVector<UnsafeCxxVector<i32>>,
     mut calls: *mut i32,
-) -> *mut UnsafeCxxVector<
-    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-> {
+) -> *mut UnsafeCxxVector<UnsafeCxxVector<i32>> {
     (*calls).prefix_inc();
     return rows;
 }
@@ -27,13 +21,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut rows: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = {
+    let mut rows: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
         > = ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
@@ -55,17 +46,11 @@ unsafe fn main_0() -> i32 {
     };
     UnsafeCxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
     let mut calls: i32 = 0;
-    let mut alias: *mut UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = (&mut rows
-        as *mut UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-        >);
+    let mut alias: *mut UnsafeCxxVector<UnsafeCxxVector<i32>> =
+        (&mut rows as *mut UnsafeCxxVector<UnsafeCxxVector<i32>>);
     {
         let mut __tmp_0 = { select_rows_0(alias, (&mut calls as *mut i32)) };
-        let mut __init: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __init: UnsafeCxxVector<i32> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, ());
@@ -86,7 +71,7 @@ unsafe fn main_0() -> i32 {
         };
         UnsafeCxxVector::push_back_rvalue(
             (__tmp_0).bind_lvalue(),
-            RvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::bind(&raw mut __init),
+            RvalueRef::<UnsafeCxxVector<i32>>::bind(&raw mut __init),
         );
         Destructible::destroy(&raw mut __init);
     };

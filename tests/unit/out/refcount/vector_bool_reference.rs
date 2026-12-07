@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v1: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
+    let v1: Value<CxxVector<bool>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -56,7 +56,7 @@ fn main_0() -> i32 {
     };
     assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     {
-        let v: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
+        let v: Value<CxxVector<bool>> = Rc::new(RefCell::new({
             object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
                 Constructor::constructor(
                     __this,

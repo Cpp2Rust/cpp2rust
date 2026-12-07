@@ -21,7 +21,7 @@ pub struct Outer_RunInfo {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub runs: UnsafeCxxVector<Outer_RunInfo, UnsafeCxxStdAllocator<Outer_RunInfo>>,
+    pub runs: UnsafeCxxVector<Outer_RunInfo>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {

@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct NonCopy {
-    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub data: UnsafeCxxVector<i32>,
     pub tag: i32,
 }
 impl NonCopy {

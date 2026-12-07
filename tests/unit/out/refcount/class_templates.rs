@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct MyContainer_int_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: CxxVector<i32, CxxStdAllocator<i32>>,
+    vec_: CxxVector<i32>,
 }
 impl MyContainer_int_ {
     pub fn empty(this: Ptr<Self>) -> bool {
@@ -53,7 +53,7 @@ impl MyContainer_int_ {
 pub struct MyContainer_char_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: CxxVector<i8, CxxStdAllocator<i8>>,
+    vec_: CxxVector<i8>,
 }
 impl MyContainer_char_ {
     pub fn empty(this: Ptr<Self>) -> bool {
@@ -91,7 +91,7 @@ impl MyContainer_char_ {
 pub struct MyContainer_float_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: CxxVector<f32, CxxStdAllocator<f32>>,
+    vec_: CxxVector<f32>,
 }
 impl MyContainer_float_ {
     pub fn empty(this: Ptr<Self>) -> bool {
@@ -249,7 +249,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let ev: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
+    let ev: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
         move_constructed(&__v.as_pointer())
     }));

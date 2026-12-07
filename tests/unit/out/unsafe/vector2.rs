@@ -7,20 +7,16 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn fn_0(
-    v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    mut v3: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-) {
+pub unsafe fn fn_0(v: *mut UnsafeCxxVector<i32>, mut v3: UnsafeCxxVector<i32>) {
     UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 20).bind_rvalue());
     let mut x: i32 = 0_i32;
-    let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v2: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    let mut v4: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut v3 as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut v4: *mut UnsafeCxxVector<i32> = (&mut v3 as *mut UnsafeCxxVector<i32>);
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 0).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
@@ -28,7 +24,7 @@ pub unsafe fn fn_0(
     (*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 0_usize)) = 1;
     (*UnsafeCxxVector::element(
         (if true {
-            (&mut v3 as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
+            (&mut v3 as *mut UnsafeCxxVector<i32>)
         } else {
             (v)
         })
@@ -59,13 +55,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v2: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

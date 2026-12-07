@@ -98,7 +98,7 @@ pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
 pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
-    pub items: CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+    pub items: CxxVector<Tracked>,
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -153,7 +153,7 @@ fn main_0() -> i32 {
             && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let vec_: Value<CxxVector<Tracked, CxxStdAllocator<Tracked>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<Tracked>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -367,7 +367,7 @@ fn main_0() -> i32 {
                 == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<CxxVector<Bag, CxxStdAllocator<Bag>>> = Rc::new(RefCell::new({
+    let bag_vec: Value<CxxVector<Bag>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Bag, CxxStdAllocator<Bag>>, |__this| {
             Constructor::constructor(__this, (3_usize,))
         });
@@ -601,7 +601,7 @@ fn main_0() -> i32 {
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let moves: Value<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>> = Rc::new(RefCell::new({
+    let moves: Value<CxxVector<MoveOnly>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
         move_constructed(&__v.as_pointer())
     }));

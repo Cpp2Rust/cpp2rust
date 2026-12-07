@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct S {
     #[offset(0)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
     #[offset(24)]
     pub a: i32,
 }

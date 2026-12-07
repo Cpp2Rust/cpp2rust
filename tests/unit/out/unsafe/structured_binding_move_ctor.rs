@@ -46,8 +46,8 @@ impl Movable {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub xs: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    pub ys: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub xs: UnsafeCxxVector<i32>,
+    pub ys: UnsafeCxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {

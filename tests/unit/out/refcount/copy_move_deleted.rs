@@ -104,7 +104,7 @@ impl Container {}
 pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
-    pub items: CxxVector<NoCopy, CxxStdAllocator<NoCopy>>,
+    pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {
     pub fn constructor_1(this: Ptr<Self>) {

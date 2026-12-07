@@ -107,7 +107,7 @@ pub unsafe fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(&mut source))
     );
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
-    let mut strings: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> = {
+    let mut strings: UnsafeCxxVector<Vec<libc::c_char>> = {
         let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

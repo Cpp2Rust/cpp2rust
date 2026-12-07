@@ -179,7 +179,7 @@ pub unsafe fn size_t_in_rules_3() {
                 .map_or(::std::ptr::null_mut(), |v| v as *const u64 as *mut u64))
                 == (3_u64))
     );
-    let mut v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
+    let mut v: UnsafeCxxVector<u64> = {
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (3_usize,));
@@ -190,7 +190,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v).bind_lvalue(),
         <UnsafeRandomAccessIterator<u64>>::from(UnsafeCxxVector::begin((&mut v).bind_lvalue())),
     );
-    let mut v2: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
+    let mut v2: UnsafeCxxVector<u64> = {
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, ());
@@ -267,7 +267,7 @@ pub unsafe fn size_t_in_rules_3() {
     (*ua.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(0_usize)) = (k as u64);
-    let mut v3: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
+    let mut v3: UnsafeCxxVector<u64> = {
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

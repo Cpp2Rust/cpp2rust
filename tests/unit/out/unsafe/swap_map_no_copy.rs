@@ -420,7 +420,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut vec_: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> = {
+    let mut vec_: UnsafeCxxVector<Tracked> = {
         let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -509,13 +509,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut grid: UnsafeCxxVector<
-        UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>,
-    > = {
+    let mut grid: UnsafeCxxVector<UnsafeCxxVector<Tracked>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>,
+            UnsafeCxxVector<Tracked>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<Tracked>>,
         > = ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (2_usize,));
         __v

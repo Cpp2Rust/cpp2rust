@@ -54,9 +54,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
     let mut n: u32 = 2_u32;
-    let const_ptr_pairs: Value<
-        CxxVector<(Value<Ptr<i32>>, Value<u64>), CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>>,
-    > = Rc::new(RefCell::new({
+    let const_ptr_pairs: Value<CxxVector<(Value<Ptr<i32>>, Value<u64>)>> = Rc::new(RefCell::new({
         object!(
             __v,
             CxxVector::<

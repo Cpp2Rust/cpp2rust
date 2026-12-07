@@ -35,6 +35,9 @@ Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
 Matcher::Match<TranslationRule::TypeRule> Search(clang::ASTContext &ctx,
                                                  clang::QualType qual_type);
 
+std::vector<unsigned> GetDefaultedGenerics(clang::ASTContext &ctx,
+                                           clang::QualType qual_type);
+
 const TranslationRule::ExprRule *GetExprRule(clang::ASTContext &ctx,
                                              const clang::Expr *expr);
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr);

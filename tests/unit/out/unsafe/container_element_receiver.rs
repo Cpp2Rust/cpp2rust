@@ -23,17 +23,17 @@ use std::rc::Rc;
 #[derive(Conversions)]
 #[conversions(copy, move)]
 pub struct Holder {
-    pub ref_: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    pub vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub ref_: *mut UnsafeCxxVector<i32>,
+    pub vec_: UnsafeCxxVector<i32>,
 }
 pub unsafe fn pick_0(
-    a: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    b: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    a: *mut UnsafeCxxVector<i32>,
+    b: *mut UnsafeCxxVector<i32>,
     mut first: bool,
-) -> *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> {
+) -> *mut UnsafeCxxVector<i32> {
     return if first { (a) } else { (b) };
 }
-pub unsafe fn sum_1(v: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn sum_1(v: *const UnsafeCxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> =
@@ -59,7 +59,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -85,13 +85,11 @@ unsafe fn main_0() -> i32 {
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)));
     (*UnsafeCxxVector::front((h.ref_).bind_lvalue())) = 1;
     assert!(((*UnsafeCxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
-    let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut h.vec_ as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut p: *mut UnsafeCxxVector<i32> = (&mut h.vec_ as *mut UnsafeCxxVector<i32>);
     assert!(((*UnsafeCxxVector::data((p).bind_lvalue())) == (4)));
     (*UnsafeCxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
     assert!(((*UnsafeCxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
-    let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> =
-        UnsafeMap::new();
+    let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32>)> = UnsafeMap::new();
     {
         let mut __tmp_1: i32;
         UnsafeCxxVector::push_back_rvalue(
@@ -125,7 +123,7 @@ unsafe fn main_0() -> i32 {
                 == (8))
         )
     };
-    let c: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &v;
+    let c: *const UnsafeCxxVector<i32> = &v;
     assert!(((*UnsafeCxxVector::at_const((c).bind_lvalue_const(), 2_usize)) == (3)));
     assert!(((sum_1(&v,)) == (7)));
     return 0;

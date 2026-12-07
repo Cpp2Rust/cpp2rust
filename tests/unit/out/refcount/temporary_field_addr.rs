@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -34,7 +34,7 @@ impl Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
@@ -89,7 +89,7 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
     });
     return;
 }
-pub fn sum_1(values: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for value in IterRange::new(
         CxxVector::begin_const(((values).clone()).bind_lvalue_const()),

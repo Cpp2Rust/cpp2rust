@@ -21,7 +21,7 @@ pub struct Elem {
     pub hist: Box<[i32]>,
     #[offset(24)]
     #[byte_size(24)]
-    pub coeffs: CxxVector<i16, CxxStdAllocator<i16>>,
+    pub coeffs: CxxVector<i16>,
 }
 impl Elem {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -52,13 +52,10 @@ pub struct State {
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(24)]
-    pub elems: CxxVector<Elem, CxxStdAllocator<Elem>>,
+    pub elems: CxxVector<Elem>,
     #[offset(64)]
     #[byte_size(24)]
-    pub rows: CxxVector<
-        CxxVector<i32, CxxStdAllocator<i32>>,
-        CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-    >,
+    pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -78,10 +75,7 @@ impl State {
         field!(this, rows).write({
             object!(
                 __v,
-                CxxVector::<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >
+                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
             );
             move_constructed(&__v.as_pointer())
         });
@@ -249,10 +243,7 @@ fn main_0() -> i32 {
         rows: {
             object!(
                 __v,
-                CxxVector::<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >
+                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
             );
             move_constructed(&__v.as_pointer())
         },
@@ -413,7 +404,7 @@ fn main_0() -> i32 {
             .read())
                 == 100)
     );
-    let elems: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
+    let elems: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>, |__this| {
             Constructor::constructor(__this, (2_usize,))
         });
@@ -497,10 +488,7 @@ fn main_0() -> i32 {
         rows: {
             object!(
                 __v,
-                CxxVector::<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >
+                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
             );
             move_constructed(&__v.as_pointer())
         },
@@ -595,9 +583,7 @@ fn main_0() -> i32 {
         ((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 3))
             && (copy_assigns_4.with(|rc| *rc.borrow()) == 3)
     );
-    let va: Value<Box<[CxxVector<i32, CxxStdAllocator<i32>>]>> = Rc::new(RefCell::new(Box::<
-        [CxxVector<i32, CxxStdAllocator<i32>>],
-    >::from(
+    let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     ({
@@ -607,17 +593,15 @@ fn main_0() -> i32 {
             (__tmp_2.as_pointer()).bind_rvalue(),
         )
     });
-    let vb: Value<Box<[CxxVector<i32, CxxStdAllocator<i32>>]>> = Rc::new(RefCell::new({
-        let __v: Value<Box<[CxxVector<i32, CxxStdAllocator<i32>>]>> = Rc::new(RefCell::new(
+    let vb: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new({
+        let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
         ));
-        let __p: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = __v.decay();
+        let __p: Ptr<CxxVector<i32>> = __v.decay();
         for __i in 0..2 {
             Constructor::constructor(
                 __p.offset(__i),
-                (RvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::bind(
-                    va.decay().offset(__i),
-                ),),
+                (RvalueRef::<CxxVector<i32>>::bind(va.decay().offset(__i)),),
             );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -626,9 +610,7 @@ fn main_0() -> i32 {
         (CxxVector::size((vb.decay().offset(0_usize)).bind_lvalue_const()) == 1_usize)
             && (CxxVector::empty((va.decay().offset(0_usize)).bind_lvalue_const()))
     );
-    let vc: Value<Box<[CxxVector<i32, CxxStdAllocator<i32>>]>> = Rc::new(RefCell::new(Box::<
-        [CxxVector<i32, CxxStdAllocator<i32>>],
-    >::from(
+    let vc: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     {

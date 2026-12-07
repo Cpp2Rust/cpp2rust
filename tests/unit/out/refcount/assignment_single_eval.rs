@@ -1303,7 +1303,7 @@ pub fn test_borrows_29() {
         (({ (selected).clone() } == { (second.as_pointer()) }) as i32),
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
-    let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -2086,7 +2086,7 @@ thread_local!(
 pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
-    let buf: Value<CxxVector<u8, CxxStdAllocator<u8>>> = Rc::new(RefCell::new({
+    let buf: Value<CxxVector<u8>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -2146,7 +2146,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -2158,7 +2158,7 @@ pub fn test_stable_containers_58() {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let vector_values: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
+    let vector_values: Value<CxxVector<u32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -2170,7 +2170,7 @@ pub fn test_stable_containers_58() {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let vr: Ptr<CxxVector<u32, CxxStdAllocator<u32>>> = vector_values.as_pointer();
+    let vr: Ptr<CxxVector<u32>> = vector_values.as_pointer();
     {
         match ({ 1_u32 }, {
             CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
@@ -2180,7 +2180,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    let ps: Value<CxxVector<Pair_60, CxxStdAllocator<Pair_60>>> = Rc::new(RefCell::new({
+    let ps: Value<CxxVector<Pair_60>> = Rc::new(RefCell::new({
         object!(
             __v,
             CxxVector::<Pair_60, CxxStdAllocator<Pair_60>>,
@@ -2252,18 +2252,10 @@ pub fn test_stable_containers_58() {
             }),
         }
     });
-    let g: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let g: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
             |__this| Constructor::constructor(
                 __this,
                 (
@@ -2374,7 +2366,7 @@ pub fn test_stable_containers_58() {
 pub struct Counts_59 {
     #[offset(0)]
     #[byte_size(24)]
-    pub counts: CxxVector<u32, CxxStdAllocator<u32>>,
+    pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
     pub fn constructor_1(this: Ptr<Self>) {

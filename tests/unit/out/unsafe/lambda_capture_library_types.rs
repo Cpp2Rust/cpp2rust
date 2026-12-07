@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+            let v: UnsafeCxxVector<i32> = {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(&raw mut __v, (&mut v).bind_lvalue_const());

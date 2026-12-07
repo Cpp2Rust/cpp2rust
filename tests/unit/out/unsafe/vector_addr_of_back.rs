@@ -14,35 +14,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut outer: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = {
+    let mut outer: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
         > = ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    let mut inner: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut inner: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
     UnsafeCxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
-    let mut sink: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+    let mut sink: *mut UnsafeCxxVector<i32> =
         (&mut *UnsafeCxxVector::back((&mut outer).bind_lvalue()));
     assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
-    let mut p: *mut UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = (&mut outer
-        as *mut UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-        >);
+    let mut p: *mut UnsafeCxxVector<UnsafeCxxVector<i32>> =
+        (&mut outer as *mut UnsafeCxxVector<UnsafeCxxVector<i32>>);
     sink = (&mut *UnsafeCxxVector::back((p).bind_lvalue()));
     assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     return 0;

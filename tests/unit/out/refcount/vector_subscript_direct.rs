@@ -29,10 +29,10 @@ impl Point {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub values: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    pub points: CxxVector<Point, CxxStdAllocator<Point>>,
+    pub points: CxxVector<Point>,
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -46,7 +46,7 @@ impl Holder {
         });
     }
 }
-pub fn push_and_index_0(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
         CxxVector::push_back_rvalue(
@@ -56,7 +56,7 @@ pub fn push_and_index_0(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
     });
     return (((CxxVector::size(((v).clone()).bind_lvalue_const())) as i32) - 1);
 }
-pub fn sum_ref_1(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: usize = 0_usize;
@@ -74,7 +74,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -187,18 +187,10 @@ fn main_0() -> i32 {
             .with(|__s| __s.x)
             == 7)
     );
-    let grid: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let grid: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));

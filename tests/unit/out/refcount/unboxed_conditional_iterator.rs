@@ -40,7 +40,7 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    let items: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
+    let items: Value<CxxVector<u32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
             Constructor::constructor(__this, ((len as usize),))
         });
@@ -102,7 +102,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         }
     }
 }
-pub fn sum_4(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
+pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
         let it: Value<RandomAccessIterator<i32>> =
@@ -149,7 +149,7 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,

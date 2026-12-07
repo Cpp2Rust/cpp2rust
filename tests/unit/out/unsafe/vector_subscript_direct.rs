@@ -26,8 +26,8 @@ impl Point {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    pub points: UnsafeCxxVector<Point, UnsafeCxxStdAllocator<Point>>,
+    pub values: UnsafeCxxVector<i32>,
+    pub points: UnsafeCxxVector<Point>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -45,11 +45,11 @@ impl Holder {
         });
     }
 }
-pub unsafe fn push_and_index_0(v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn push_and_index_0(v: *mut UnsafeCxxVector<i32>) -> i32 {
     UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 42).bind_rvalue());
     return (((UnsafeCxxVector::size((v).bind_lvalue_const())) as i32) - (1));
 }
-pub unsafe fn sum_ref_1(v: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn sum_ref_1(v: *const UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: usize = 0_usize;
@@ -69,7 +69,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -139,13 +139,10 @@ unsafe fn main_0() -> i32 {
     let mut q: Point = (*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
     q.x = 0;
     assert!((((*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
-    let mut grid: UnsafeCxxVector<
-        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-    > = {
+    let mut grid: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
         let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
         > = ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v

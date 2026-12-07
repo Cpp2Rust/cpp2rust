@@ -270,7 +270,7 @@ unsafe fn main_0() -> i32 {
             && ((hold2.arr[(1) as usize].v) == (10))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (9)));
-    let mut vec_: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> = {
+    let mut vec_: UnsafeCxxVector<Counted> = {
         let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -317,7 +317,7 @@ unsafe fn main_0() -> i32 {
         ((der2.c.v) == (20))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1)))
     );
-    let mut range: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> = {
+    let mut range: UnsafeCxxVector<Counted> = {
         let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, ());
@@ -335,7 +335,7 @@ unsafe fn main_0() -> i32 {
         (((*UnsafeCxxVector::element((&mut range).bind_lvalue(), 0_usize)).v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2)))
     );
-    let mut selfs: UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>> = {
+    let mut selfs: UnsafeCxxVector<SelfPtr> = {
         let mut __v: UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -359,7 +359,7 @@ unsafe fn main_0() -> i32 {
                 == (&mut (*UnsafeCxxVector::element((&mut selfs).bind_lvalue(), 1_usize))
                     as *mut SelfPtr))
     );
-    let mut temps: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> = {
+    let mut temps: UnsafeCxxVector<Counted> = {
         let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

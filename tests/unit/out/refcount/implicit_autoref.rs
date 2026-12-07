@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -33,7 +33,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -51,7 +51,7 @@ fn main_0() -> i32 {
             (__tmp_1.as_pointer()).bind_rvalue(),
         )
     });
-    let mut p: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (v.as_pointer());
+    let mut p: Ptr<CxxVector<i32>> = (v.as_pointer());
     let mut a: i32 = (CxxVector::element(((p).clone()).bind_lvalue(), 0_usize).read());
     CxxVector::element(((p).clone()).bind_lvalue(), 1_usize).write(30);
     object!(h, Holder::constructor_1());

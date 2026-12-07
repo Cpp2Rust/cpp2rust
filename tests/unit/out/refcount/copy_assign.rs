@@ -158,7 +158,7 @@ impl HasCopyCounted {}
 pub struct ExplicitOperatorCall {
     #[offset(0)]
     #[byte_size(24)]
-    pub w: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {

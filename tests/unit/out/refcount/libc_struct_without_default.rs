@@ -19,7 +19,7 @@ pub struct UserDefined {
     pub a: Box<[i32]>,
     #[offset(8)]
     #[byte_size(24)]
-    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
+    pub v: CxxVector<i32>,
 }
 impl UserDefined {
     pub fn constructor_1(this: Ptr<Self>) {

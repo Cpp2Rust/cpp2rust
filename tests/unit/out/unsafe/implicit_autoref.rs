@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -36,7 +36,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -44,8 +44,7 @@ unsafe fn main_0() -> i32 {
     };
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());
-    let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut p: *mut UnsafeCxxVector<i32> = (&mut v as *mut UnsafeCxxVector<i32>);
     let mut a: i32 = (*UnsafeCxxVector::element((p).bind_lvalue(), 0_usize));
     (*UnsafeCxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
     object!(h, Holder::constructor_1());

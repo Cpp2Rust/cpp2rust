@@ -11,48 +11,34 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<
-        CxxVector<
-            Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>,
-            CxxStdAllocator<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let v: Value<CxxVector<Vec<CxxVector<Vec<i8>>>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>,
-                CxxStdAllocator<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>,
-            >
+            CxxVector::<Vec<CxxVector<Vec<i8>>>, CxxStdAllocator<Vec<CxxVector<Vec<i8>>>>>
         );
         move_constructed(&__v.as_pointer())
     }));
     {
-        let __init: Value<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>> =
-            Rc::new(RefCell::new(Vec::new()));
+        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
         object!(@guard __init);
         CxxVector::emplace_back(
             (v.as_pointer()).bind_lvalue(),
-            (
-                RvalueRef::<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>::bind(
-                    __init.as_pointer(),
-                ),
-            ),
+            (RvalueRef::<Vec<CxxVector<Vec<i8>>>>::bind(
+                __init.as_pointer(),
+            ),),
         )
     };
     {
-        let __init: Value<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>> =
-            Rc::new(RefCell::new(Vec::new()));
+        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
         object!(@guard __init);
         CxxVector::emplace_back(
             (v.as_pointer()).bind_lvalue(),
-            (
-                RvalueRef::<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>::bind(
-                    __init.as_pointer(),
-                ),
-            ),
+            (RvalueRef::<Vec<CxxVector<Vec<i8>>>>::bind(
+                __init.as_pointer(),
+            ),),
         )
     };
-    let row: Value<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>> = Rc::new(RefCell::new({
+    let row: Value<CxxVector<Vec<i8>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -80,11 +66,8 @@ fn main_0() -> i32 {
             ((__tmp_1).clone()).bind_rvalue(),
         ),
     };
-    CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with_mut(
-        |__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| {
-            __v.push(({ (*row.borrow()).clone() }))
-        },
-    );
+    CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)
+        .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
     match (Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
         __bytes.push(0);
@@ -97,21 +80,16 @@ fn main_0() -> i32 {
             ((__tmp_2).clone()).bind_rvalue(),
         ),
     };
-    CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with_mut(
-        |__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| {
-            __v.push(({ (*row.borrow()).clone() }))
-        },
-    );
+    CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)
+        .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
     match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
         (__tmp_3,) => {
-            __tmp_3.with_mut(
-                |__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| {
-                    __v.push({
-                        object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
-                        move_constructed(&__v.as_pointer())
-                    })
-                },
-            );
+            __tmp_3.with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| {
+                __v.push({
+                    object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
+                    move_constructed(&__v.as_pointer())
+                })
+            });
         }
     };
     match (
@@ -203,18 +181,10 @@ fn main_0() -> i32 {
             }
         })
     );
-    let copy: Value<
-        CxxVector<
-            Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>,
-            CxxStdAllocator<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let copy: Value<CxxVector<Vec<CxxVector<Vec<i8>>>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>,
-                CxxStdAllocator<Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>,
-            >,
+            CxxVector::<Vec<CxxVector<Vec<i8>>>, CxxStdAllocator<Vec<CxxVector<Vec<i8>>>>>,
             |__this| {
                 CopyConstructible::copy_constructor(__this, (v.as_pointer()).bind_lvalue_const())
             }
@@ -331,7 +301,7 @@ fn main_0() -> i32 {
         })
     );
     CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)
-        .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| __v.remove(0));
+        .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.remove(0));
     assert!(
         ({
             match (CxxVector::element(

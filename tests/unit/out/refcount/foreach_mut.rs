@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v1: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -67,7 +67,7 @@ fn main_0() -> i32 {
         let x: Ptr<i32> = x.iter_deref();
         sum += (x.read());
     }
-    let v2: Value<CxxVector<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>> = Rc::new(RefCell::new({
+    let v2: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>);
         move_constructed(&__v.as_pointer())
     }));

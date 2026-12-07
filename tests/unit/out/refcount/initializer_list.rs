@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn f_0(bytes: CxxInitializerList<i32>) -> usize {
     let bytes: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(bytes));
-    let mut buf: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = Ptr::alloc({
+    let mut buf: Ptr<CxxVector<i32>> = Ptr::alloc({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -30,7 +30,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ f_0(CxxInitializerList::new([1, 2, 3,]),) }) == 3_usize));
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,

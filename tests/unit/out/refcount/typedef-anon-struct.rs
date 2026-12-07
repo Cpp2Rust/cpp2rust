@@ -24,7 +24,7 @@ pub struct Outer_RunInfo {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub runs: CxxVector<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>,
+    pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {

@@ -13,7 +13,7 @@ use std::rc::Rc;
 pub struct S {
     pub x: i32,
 }
-pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) {}
+pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32>) {}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -21,8 +21,8 @@ pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32, UnsafeCxxStdAllocator
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Foo {
-    pub a: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    pub b: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub a: UnsafeCxxVector<i32>,
+    pub b: UnsafeCxxVector<i32>,
 }
 impl Foo {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -52,10 +52,7 @@ impl Wrapped {
         (&raw mut (*this).v).write(v);
     }
 }
-pub unsafe fn exchange_1(
-    x: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-    y: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-) {
+pub unsafe fn exchange_1(x: *mut UnsafeCxxVector<i32>, y: *mut UnsafeCxxVector<i32>) {
     Swappable::swap((x).bind_lvalue(), (y).bind_lvalue());
 }
 pub fn main() {
@@ -65,7 +62,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v1: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -85,7 +82,7 @@ unsafe fn main_0() -> i32 {
     (*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 99_usize)) = 50;
     assert!(((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)) == (40)));
     assert!(((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 99_usize)) == (50)));
-    let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v2: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -161,7 +158,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 4_usize)) == (13)));
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 5_usize)) == (2)));
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 8_usize)) == (9)));
-    let mut src: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut src: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -209,7 +206,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2)));
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (3)));
     let mut s2: usize = UnsafeCxxVector::size((&mut v2).bind_lvalue_const());
-    let mut v3: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v3: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (100_usize, (&mut 1).bind_lvalue_const()));
@@ -227,7 +224,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v4: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> = {
+    let mut v4: UnsafeCxxVector<*mut i32> = {
         let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (100_usize,));
@@ -245,7 +242,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v5: UnsafeCxxVector<*const i32, UnsafeCxxStdAllocator<*const i32>> = {
+    let mut v5: UnsafeCxxVector<*const i32> = {
         let mut __v: UnsafeCxxVector<*const i32, UnsafeCxxStdAllocator<*const i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (100_usize,));
@@ -263,7 +260,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v6: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> = {
+    let mut v6: UnsafeCxxVector<f64> = {
         let mut __v: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (s2, (&mut 2_f64).bind_lvalue_const()));
@@ -281,7 +278,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v7: UnsafeCxxVector<(*const i32, i32), UnsafeCxxStdAllocator<(*const i32, i32)>> = {
+    let mut v7: UnsafeCxxVector<(*const i32, i32)> = {
         let mut __v: UnsafeCxxVector<(*const i32, i32), UnsafeCxxStdAllocator<(*const i32, i32)>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, (200_usize,));
@@ -366,7 +363,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: S = S { x: 1 };
     let mut pa: *mut S = (&mut a as *mut S);
-    let mut v8: UnsafeCxxVector<*const *mut S, UnsafeCxxStdAllocator<*const *mut S>> = {
+    let mut v8: UnsafeCxxVector<*const *mut S> = {
         let mut __v: UnsafeCxxVector<*const *mut S, UnsafeCxxStdAllocator<*const *mut S>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -378,7 +375,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!((((*(*(*UnsafeCxxVector::element((&mut v8).bind_lvalue(), 0_usize)))).x) == (1)));
     let mut ppa: *mut *mut S = (&mut pa as *mut *mut S);
-    let mut v9: UnsafeCxxVector<*mut *mut *mut S, UnsafeCxxStdAllocator<*mut *mut *mut S>> = {
+    let mut v9: UnsafeCxxVector<*mut *mut *mut S> = {
         let mut __v: UnsafeCxxVector<*mut *mut *mut S, UnsafeCxxStdAllocator<*mut *mut *mut S>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -390,7 +387,7 @@ unsafe fn main_0() -> i32 {
     );
     (*(*(*(*UnsafeCxxVector::element((&mut v9).bind_lvalue(), 0_usize))))).x = 2;
     assert!(((a.x) == (2)));
-    let mut v10: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v10: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -399,7 +396,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut v11: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v11: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -431,7 +428,7 @@ unsafe fn main_0() -> i32 {
             && ((*UnsafeCxxVector::element((&mut foo.a).bind_lvalue(), 0_usize)) == (4)))
             && ((*UnsafeCxxVector::element((&mut v10).bind_lvalue(), 1_usize)) == (7))
     );
-    let mut v12: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v12: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -442,7 +439,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*UnsafeCxxVector::element((&mut v12).bind_lvalue(), 0_usize)) == (5)) && ((moved) == (5))
     );
-    let mut v13: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> = {
+    let mut v13: UnsafeCxxVector<*mut i32> = {
         let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
@@ -455,7 +452,7 @@ unsafe fn main_0() -> i32 {
             == (&mut moved as *mut i32))
             && ((moved_ptr) == (&mut moved as *mut i32))
     );
-    let mut v14: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v14: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -472,7 +469,7 @@ unsafe fn main_0() -> i32 {
         ((*UnsafeCxxVector::element((&mut v14).bind_lvalue(), 0_usize)) == (6))
             && ((*UnsafeCxxVector::at((&mut v14).bind_lvalue(), 2_usize)) == (3))
     );
-    let mut v15: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v15: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -483,8 +480,7 @@ unsafe fn main_0() -> i32 {
     };
     let front: *mut i32 = &mut *UnsafeCxxVector::front((&mut v15).bind_lvalue());
     (*front) += 1;
-    let mut vp: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut v15 as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut vp: *mut UnsafeCxxVector<i32> = (&mut v15 as *mut UnsafeCxxVector<i32>);
     (*UnsafeCxxVector::back((vp).bind_lvalue())) =
         (*UnsafeCxxVector::at((vp).bind_lvalue(), 0_usize));
     let mut last: *mut i32 = (&mut *UnsafeCxxVector::back((vp).bind_lvalue()));
@@ -493,7 +489,7 @@ unsafe fn main_0() -> i32 {
         ((*UnsafeCxxVector::element((&mut v15).bind_lvalue(), 0_usize)) == (2))
             && ((*UnsafeCxxVector::element((&mut v15).bind_lvalue(), 2_usize)) == (3))
     );
-    let mut v16: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v16: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -505,7 +501,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut after_v16: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut after_v16: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(
@@ -539,7 +535,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut ints: [i32; 3] = [1, 2, 3];
-        let mut longs: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> = {
+        let mut longs: UnsafeCxxVector<i64> = {
             let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(
@@ -563,7 +559,7 @@ unsafe fn main_0() -> i32 {
                 && ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 3_usize)) == (3_i64)))
                 && ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 4_usize)) == (20_i64))
         );
-        let mut more: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut more: UnsafeCxxVector<i32> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(
@@ -584,7 +580,7 @@ unsafe fn main_0() -> i32 {
             ((UnsafeCxxVector::size((&mut longs).bind_lvalue_const())) == (7_usize))
                 && ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 6_usize)) == (5_i64))
         );
-        let mut doubles: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> = {
+        let mut doubles: UnsafeCxxVector<f64> = {
             let mut __v: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> =
                 ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
@@ -602,7 +598,7 @@ unsafe fn main_0() -> i32 {
             ((UnsafeCxxVector::size((&mut doubles).bind_lvalue_const())) == (2_usize))
                 && ((*UnsafeCxxVector::element((&mut doubles).bind_lvalue(), 1_usize)) == (2_f64))
         );
-        let mut wrapped: UnsafeCxxVector<Wrapped, UnsafeCxxStdAllocator<Wrapped>> = {
+        let mut wrapped: UnsafeCxxVector<Wrapped> = {
             let mut __v: UnsafeCxxVector<Wrapped, UnsafeCxxStdAllocator<Wrapped>> =
                 ZeroInitialization::zero_init();
             DefaultConstructible::default_constructor(&raw mut __v);
@@ -620,7 +616,7 @@ unsafe fn main_0() -> i32 {
             ((UnsafeCxxVector::size((&mut wrapped).bind_lvalue_const())) == (3_usize))
                 && (((*UnsafeCxxVector::element((&mut wrapped).bind_lvalue(), 2_usize)).v) == (3))
         );
-        let mut same: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut same: UnsafeCxxVector<i32> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(

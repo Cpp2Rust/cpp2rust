@@ -10,10 +10,7 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: UnsafeCxxVector<
-        (Option<Box<i32>>, i32),
-        UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
-    > = {
+    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
         let mut __v: UnsafeCxxVector<
             (Option<Box<i32>>, i32),
             UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
@@ -41,10 +38,7 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: UnsafeCxxVector<
-        (Option<Box<i32>>, i32),
-        UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
-    > = {
+    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
         let mut __v: UnsafeCxxVector<
             (Option<Box<i32>>, i32),
             UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,

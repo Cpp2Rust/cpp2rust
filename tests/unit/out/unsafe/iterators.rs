@@ -43,7 +43,7 @@ unsafe fn main_0() -> i32 {
         let mut c: libc::c_char = (*c.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
-    let mut v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> = {
+    let mut v: UnsafeCxxVector<*mut i32> = {
         let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);

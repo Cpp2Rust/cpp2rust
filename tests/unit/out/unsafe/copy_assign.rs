@@ -144,7 +144,7 @@ impl HasCopyCounted {}
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct ExplicitOperatorCall {
-    pub w: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    pub w: UnsafeCxxVector<i32>,
 }
 impl ExplicitOperatorCall {
     pub unsafe fn constructor_1(this: *mut Self) {

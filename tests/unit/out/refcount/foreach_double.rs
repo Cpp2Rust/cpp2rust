@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -89,22 +89,14 @@ fn main_0() -> i32 {
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    let m: Value<
-        CxxVector<
-            CxxVector<i32, CxxStdAllocator<i32>>,
-            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let m: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
         );
         move_constructed(&__v.as_pointer())
     }));
-    let v1: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -112,7 +104,7 @@ fn main_0() -> i32 {
         (m.as_pointer()).bind_lvalue(),
         (v1.as_pointer()).bind_rvalue(),
     );
-    let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -120,7 +112,7 @@ fn main_0() -> i32 {
         (m.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_rvalue(),
     );
-    let v3: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v3: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -132,7 +124,7 @@ fn main_0() -> i32 {
         CxxVector::begin((m.as_pointer()).bind_lvalue()),
         CxxVector::end((m.as_pointer()).bind_lvalue()),
     ) {
-        let row: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = row.iter_deref();
+        let row: Ptr<CxxVector<i32>> = row.iter_deref();
         'loop_: for col in IterRange::new(
             CxxVector::begin(((row).clone()).bind_lvalue()),
             CxxVector::end(((row).clone()).bind_lvalue()),

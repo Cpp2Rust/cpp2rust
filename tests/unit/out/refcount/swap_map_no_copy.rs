@@ -476,7 +476,7 @@ fn main_0() -> i32 {
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let vec_: Value<CxxVector<Tracked, CxxStdAllocator<Tracked>>> = Rc::new(RefCell::new({
+    let vec_: Value<CxxVector<Tracked>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
         move_constructed(&__v.as_pointer())
     }));
@@ -579,18 +579,10 @@ fn main_0() -> i32 {
             && (array_elem!(arrays.as_pointer(), a, 1).with(|__s| __s.v) == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let grid: Value<
-        CxxVector<
-            CxxVector<Tracked, CxxStdAllocator<Tracked>>,
-            CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
-        >,
-    > = Rc::new(RefCell::new({
+    let grid: Value<CxxVector<CxxVector<Tracked>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector::<
-                CxxVector<Tracked, CxxStdAllocator<Tracked>>,
-                CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
-            >,
+            CxxVector::<CxxVector<Tracked>, CxxStdAllocator<CxxVector<Tracked>>>,
             |__this| Constructor::constructor(__this, (2_usize,))
         );
         move_constructed(&__v.as_pointer())

@@ -38,7 +38,7 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
-    let mut items: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+    let mut items: UnsafeCxxVector<u32> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(&raw mut __v, ((len as usize),));
@@ -88,7 +88,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         }
     }
 }
-pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((v).bind_lvalue());
@@ -128,7 +128,7 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+    let mut v: UnsafeCxxVector<i32> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
         Constructor::constructor(

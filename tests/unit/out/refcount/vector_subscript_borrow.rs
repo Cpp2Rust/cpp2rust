@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static next_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn bump_1(mut v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>, mut x: i32) -> i32 {
+pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     {
         CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).with_mut(|__v| *__v = *__v + x)
     };
@@ -20,7 +20,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
             Constructor::constructor(
                 __this,
@@ -32,7 +32,7 @@ fn main_0() -> i32 {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let items: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
+    let items: Value<CxxVector<u32>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
             Constructor::constructor(__this, (3_usize,))
         });

@@ -42,7 +42,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> = {
+    let mut v: UnsafeCxxVector<Elem> = {
         let mut __v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
