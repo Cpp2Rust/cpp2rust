@@ -197,12 +197,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((UnsafeCxxVector::size((&mut v6).bind())) == (3_usize)));
     assert!(
-        ((*UnsafeCxxVector::element((&mut v6).bind(), 0_usize).0) == (1))
-            && ((*UnsafeCxxVector::element((&mut v6).bind(), 0_usize).1) == (10))
+        (((*UnsafeCxxVector::element((&mut v6).bind(), 0_usize)).0) == (1))
+            && (((*UnsafeCxxVector::element((&mut v6).bind(), 0_usize)).1) == (10))
     );
     assert!(
-        ((*UnsafeCxxVector::element((&mut v6).bind(), 2_usize).0) == (3))
-            && ((*UnsafeCxxVector::element((&mut v6).bind(), 2_usize).1) == (30))
+        (((*UnsafeCxxVector::element((&mut v6).bind(), 2_usize)).0) == (3))
+            && (((*UnsafeCxxVector::element((&mut v6).bind(), 2_usize)).1) == (30))
     );
     UnsafeCxxVector::insert_iterators(
         (&mut v6).bind(),
@@ -214,9 +214,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((UnsafeCxxVector::size((&mut v6).bind())) == (6_usize)));
     assert!(
-        (((*UnsafeCxxVector::element((&mut v6).bind(), 1_usize).0) == (1))
-            && ((*UnsafeCxxVector::element((&mut v6).bind(), 3_usize).0) == (3)))
-            && ((*UnsafeCxxVector::element((&mut v6).bind(), 4_usize).0) == (2))
+        ((((*UnsafeCxxVector::element((&mut v6).bind(), 1_usize)).0) == (1))
+            && (((*UnsafeCxxVector::element((&mut v6).bind(), 3_usize)).0) == (3)))
+            && (((*UnsafeCxxVector::element((&mut v6).bind(), 4_usize)).0) == (2))
     );
     let mut ints: [i32; 3] = [4, 5, 6];
     let mut v7: UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>> = {
@@ -233,7 +233,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    assert!(((*UnsafeCxxVector::element((&mut v7).bind(), 1_usize).value) == (5)));
+    assert!((((*UnsafeCxxVector::element((&mut v7).bind(), 1_usize)).value) == (5)));
     let mut readings: [Reading; 2] = [Reading { raw_: 4 }, Reading { raw_: 5 }];
     let mut v8: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> = {
         let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =

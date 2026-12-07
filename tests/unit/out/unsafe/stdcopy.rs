@@ -103,8 +103,8 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(
-        ((*UnsafeCxxVector::element((&mut constructed).bind(), 0_usize).value) == (1))
-            && ((*UnsafeCxxVector::element((&mut constructed).bind(), 2_usize).value) == (3))
+        (((*UnsafeCxxVector::element((&mut constructed).bind(), 0_usize)).value) == (1))
+            && (((*UnsafeCxxVector::element((&mut constructed).bind(), 2_usize)).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     let mut floating: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> = {

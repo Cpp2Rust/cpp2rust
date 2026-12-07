@@ -34,18 +34,18 @@ unsafe fn main_0() -> i32 {
         (&mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)).bind(),
         1_usize,
     );
-    *UnsafeCxxVector::element(
+    (*UnsafeCxxVector::element(
         (&mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)).bind(),
         0_usize,
-    ) = 1;
-    *UnsafeCxxVector::element(
+    )) = 1;
+    (*UnsafeCxxVector::element(
         (&mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)).bind(),
         1_usize,
-    ) = 5;
-    *UnsafeCxxVector::element(
+    )) = 5;
+    (*UnsafeCxxVector::element(
         (&mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)).bind(),
         0_usize,
-    ) = 6;
+    )) = 6;
     'loop_: for v2 in IterRange::new(
         UnsafeCxxVector::begin((&mut v).bind()),
         UnsafeCxxVector::end((&mut v).bind()),

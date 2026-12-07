@@ -13,7 +13,7 @@ pub unsafe fn receiver_0(
     mut calls: *mut i32,
 ) -> *mut UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> {
     (*calls).prefix_inc();
-    *UnsafeCxxVector::element((v).bind(), 2_usize) = 9;
+    (*UnsafeCxxVector::element((v).bind(), 2_usize)) = 9;
     return m;
 }
 pub unsafe fn hint_1(
@@ -22,7 +22,7 @@ pub unsafe fn hint_1(
     mut calls: *mut i32,
 ) -> UnsafeBidirectionalIterator<(i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> {
     (*calls).prefix_inc();
-    *UnsafeCxxVector::element((v).bind(), 2_usize) = 7;
+    (*UnsafeCxxVector::element((v).bind(), 2_usize)) = 7;
     return (*m).end();
 }
 pub fn main() {
@@ -39,16 +39,12 @@ unsafe fn main_0() -> i32 {
                 let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> =
                     UnsafeMap::new();
                 let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+                    let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
                     let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                         ZeroInitialization::zero_init();
                     Constructor::constructor(
                         &raw mut __v,
-                        (ParameterObject::bind(
-                            (UnsafeCxxInitializerList::new([1, 2, 3]))
-                                .bind()
-                                .as_const_ptr()
-                                .cast_mut(),
-                        ),),
+                        (ParameterObject::bind(&raw mut __list),),
                     );
                     __v
                 };

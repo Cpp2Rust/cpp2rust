@@ -15,17 +15,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut vec_: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
+        let mut __list = UnsafeCxxInitializerList::new([195_u8, 167_u8]);
         let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([195_u8, 167_u8]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     let mut i: i32 = 27;
@@ -37,8 +30,8 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize) as u8] as &[u8]),
-            (&[*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)) as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -64,9 +57,9 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

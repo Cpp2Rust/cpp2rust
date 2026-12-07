@@ -120,7 +120,7 @@ pub unsafe fn test_4() {
     .to_vec();
     UnsafeCxxVector::push_back_rvalue((&mut strings).bind(), (&mut text).bind());
     assert!(
-        *UnsafeCxxVector::element((&mut strings).bind(), 0_usize) == {
+        (*UnsafeCxxVector::element((&mut strings).bind(), 0_usize)) == {
             std::slice::from_raw_parts(
                 c"text".as_ptr(),
                 (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,

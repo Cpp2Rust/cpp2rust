@@ -261,7 +261,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue((&mut ev).bind(), (&mut { Elem { i: 2 } }).bind());
-    assert!(((*UnsafeCxxVector::element((&mut ev).bind(), 0_usize).i) == (2)));
+    assert!((((*UnsafeCxxVector::element((&mut ev).bind(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));

@@ -142,7 +142,9 @@ fn main_0() -> i32 {
             })
     );
     let w: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , 4 , 5 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4, 5])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!(match (
@@ -252,7 +254,13 @@ fn main_0() -> i32 {
         }
     });
     let p: Value<CxxVector<P, CxxStdAllocator<P>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<P , CxxStdAllocator<P > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ P { x : 0 , } , P { x : 1 , } , P { x : 2 , } , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<P>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([
+                P { x: 0 },
+                P { x: 1 },
+                P { x: 2 },
+            ])));
+        object!(__v, CxxVector<P , CxxStdAllocator<P > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!(match (

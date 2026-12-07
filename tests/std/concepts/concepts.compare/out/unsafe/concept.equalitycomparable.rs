@@ -116,23 +116,16 @@ pub unsafe fn test_3() {
         p1_different_types_Meters,
         UnsafeCxxStdAllocator<p1_different_types_Meters>,
     > = {
+        let mut __list = UnsafeCxxInitializerList::new([
+            p1_different_types_Meters { value: 1 },
+            p1_different_types_Meters { value: 2 },
+            p1_different_types_Meters { value: 3 },
+        ]);
         let mut __v: UnsafeCxxVector<
             p1_different_types_Meters,
             UnsafeCxxStdAllocator<p1_different_types_Meters>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([
-                    p1_different_types_Meters { value: 1 },
-                    p1_different_types_Meters { value: 2 },
-                    p1_different_types_Meters { value: 3 },
-                ]))
-                .bind()
-                .as_const_ptr()
-                .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     let mut found: UnsafeRandomAccessIterator<p1_different_types_Meters> = {

@@ -657,9 +657,9 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
 
-    // Inserts at pos n elements that construct constructs, in order. They are
-    // constructed in temporary storage first, since construct may read the
-    // elements that the insertion moves.
+    // Inserts at pos n elements that construct constructs, in order. Unless
+    // they are appended, they are constructed in temporary storage first,
+    // since construct may read the elements that the insertion moves.
     fn insert_with(this: LvalueRef<Self>, pos: usize, n: usize, mut construct: impl FnMut(Ptr<T>))
     where
         T: MoveConstructible + MoveAssignable,
@@ -668,11 +668,29 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         if n == 0 {
             return;
         }
+        let (start, len, cap) = Self::raw(LvalueRef::bind(this.clone()));
+        if pos == len {
+            if len + n <= cap {
+                for k in 0..n {
+                    construct(start.offset(len + k));
+                }
+                Self::set_len(LvalueRef::bind(this), len + n);
+            } else {
+                let new_cap = grown_capacity(len, n);
+                let new_start = allocate::<T>(new_cap);
+                for k in 0..n {
+                    construct(new_start.offset(len + k));
+                }
+                relocate(start.clone(), new_start.clone(), len);
+                free(start);
+                Self::set(LvalueRef::bind(this), new_start, len + n, new_cap);
+            }
+            return;
+        }
         let tmp = allocate::<T>(n);
         for k in 0..n {
             construct(tmp.offset(k));
         }
-        let (start, len, cap) = Self::raw(LvalueRef::bind(this.clone()));
         if len + n > cap {
             let new_cap = grown_capacity(len, n);
             let new_start = allocate::<T>(new_cap);
@@ -1516,9 +1534,9 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
         }
     }
 
-    // Inserts at pos n elements that construct constructs, in order. They are
-    // constructed in temporary storage first, since construct may read the
-    // elements that the insertion moves.
+    // Inserts at pos n elements that construct constructs, in order. Unless
+    // they are appended, they are constructed in temporary storage first,
+    // since construct may read the elements that the insertion moves.
     unsafe fn insert_with(
         this: LvalueRefUnsafe<Self>,
         pos: usize,
@@ -1532,12 +1550,32 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             return;
         }
         unsafe {
+            let (start, len, cap) = ((*this).start, (*this).len, (*this).cap);
+            if pos == len {
+                if len + n <= cap {
+                    for k in 0..n {
+                        prepare_unsafe(start.add(len + k));
+                        construct(start.add(len + k));
+                    }
+                    (*this).len = len + n;
+                } else {
+                    let new_cap = grown_capacity(len, n);
+                    let new_start = allocate_unsafe::<T>(new_cap);
+                    for k in 0..n {
+                        prepare_unsafe(new_start.add(len + k));
+                        construct(new_start.add(len + k));
+                    }
+                    relocate_unsafe(start, new_start, len);
+                    free_unsafe(start, cap);
+                    Self::set(LvalueRefUnsafe::bind(this), new_start, len + n, new_cap);
+                }
+                return;
+            }
             let tmp = allocate_unsafe::<T>(n);
             for k in 0..n {
                 prepare_unsafe(tmp.add(k));
                 construct(tmp.add(k));
             }
-            let (start, len, cap) = ((*this).start, (*this).len, (*this).cap);
             if len + n > cap {
                 let new_cap = grown_capacity(len, n);
                 let new_start = allocate_unsafe::<T>(new_cap);

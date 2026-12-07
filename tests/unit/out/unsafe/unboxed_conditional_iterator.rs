@@ -48,7 +48,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                *UnsafeCxxVector::element((&mut items).bind(), (i as usize)) = i;
+                (*UnsafeCxxVector::element((&mut items).bind(), (i as usize))) = i;
             }
             i.prefix_inc();
         }
@@ -128,17 +128,10 @@ unsafe fn main_0() -> i32 {
             && ((code[(3) as usize]) == (0_u32))
     );
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([1, 2, 3]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     assert!(((sum_4(&mut v,)) == (6)));

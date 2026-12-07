@@ -250,7 +250,7 @@ pub unsafe fn size_t_in_rules_3() {
         })
     }) as usize);
     let elem: *mut usize =
-        &mut *(&raw mut *UnsafeCxxVector::element((&mut v).bind(), 2_usize)).cast::<usize>();
+        &mut *(&raw mut (*UnsafeCxxVector::element((&mut v).bind(), 2_usize))).cast::<usize>();
     (*elem) = k;
     k = ((*UnsafeCxxVector::back((&mut v).bind())) as usize);
     m2.emplace(((k as u64), (k as u64)));
@@ -268,17 +268,10 @@ pub unsafe fn size_t_in_rules_3() {
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(0_usize)) = (k as u64);
     let mut v3: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
+        let mut __list = UnsafeCxxInitializerList::new([(k as u64), (k as u64)]);
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([(k as u64), (k as u64)]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     {

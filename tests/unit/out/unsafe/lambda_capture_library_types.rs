@@ -15,17 +15,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __list = UnsafeCxxInitializerList::new([1, 2]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([1, 2]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     let mut f: FnPtr<fn() -> i32> = lambda!(

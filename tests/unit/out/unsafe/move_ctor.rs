@@ -170,8 +170,8 @@ unsafe fn main_0() -> i32 {
     object!(f, MoveOnly::constructor_1(8));
     UnsafeCxxVector::push_back_rvalue((&mut vec_).bind(), (&mut f).bind());
     assert!(
-        ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (7))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).v) == (8))
+        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (7))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).v) == (8))
     );
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
@@ -207,9 +207,9 @@ unsafe fn main_0() -> i32 {
         (temporary!(NoexceptMove::constructor_1(4))).bind(),
     );
     assert!(
-        (((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize).v) == (4))
-            && ((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize).moves) == (1)))
-            && ((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize).copies) == (0))
+        ((((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize)).v) == (4))
+            && (((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize)).moves) == (1)))
+            && (((*UnsafeCxxVector::element((&mut nv).bind(), 0_usize)).copies) == (0))
     );
     return 0;
 }

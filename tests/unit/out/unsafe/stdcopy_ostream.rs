@@ -36,7 +36,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_1 =
                 { UnsafeRandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
             let mut __it = (__tmp_0).clone();
-            let __out = &mut ofs;
+            let __out = &mut (ofs);
             let mut __bytes: Vec<u8> = Vec::new();
             while <UnsafeRandomAccessIterator<libc::c_char> as NotEqualComparable>::is_not_equal(
                 (&__it).bind(),

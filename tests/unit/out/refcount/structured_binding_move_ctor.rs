@@ -101,11 +101,15 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).y } == 0));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         xs: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         },
         ys: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , 5 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([4, 5])));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         },
     }));

@@ -7138,6 +7138,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // block that computes it, so that it can be assigned.
   if (place && (!values.empty() || !effect.empty() || !setup.empty())) {
     result = std::format("(*{})", result);
+  } else if (place) {
+    result = std::format("({})", result);
   }
 
   returned_place_ = place && base;

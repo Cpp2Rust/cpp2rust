@@ -244,7 +244,9 @@ pub fn test_20() {
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 3 , - 1_i32 , 4 , 1 , 5 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     {

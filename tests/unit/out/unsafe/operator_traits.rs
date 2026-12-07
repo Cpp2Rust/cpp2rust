@@ -142,17 +142,10 @@ unsafe fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!(((w.v) == (2)));
     let mut lts: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> = {
+        let mut __list = UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]);
         let mut __v: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     {
@@ -179,22 +172,15 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut lts).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut lts).bind(), 1_usize).v) == (2)))
-            && ((*UnsafeCxxVector::element((&mut lts).bind(), 2_usize).v) == (3))
+        ((((*UnsafeCxxVector::element((&mut lts).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut lts).bind(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut lts).bind(), 2_usize)).v) == (3))
     );
     let mut eqs: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> = {
+        let mut __list = UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]);
         let mut __v: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     let mut two: Eq = Eq { v: 2 };
@@ -240,17 +226,10 @@ unsafe fn main_0() -> i32 {
         (&mut { UnsafeCxxVector::end((&mut eqs).bind()) }).bind()
     ));
     let mut cmps: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> = {
+        let mut __list = UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
         let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     {
@@ -277,8 +256,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*UnsafeCxxVector::element((&mut cmps).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut cmps).bind(), 2_usize).v) == (3))
+        (((*UnsafeCxxVector::element((&mut cmps).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut cmps).bind(), 2_usize)).v) == (3))
     );
     let mut three: Cmp = Cmp { v: 3 };
     assert!(
@@ -301,17 +280,10 @@ unsafe fn main_0() -> i32 {
         .v) == (3))
     );
     let mut frees: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> = {
+        let mut __list = UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]);
         let mut __v: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     {
@@ -337,7 +309,7 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__tmp_10.iter_at(__i), __v);
         }
     };
-    assert!(((*UnsafeCxxVector::element((&mut frees).bind(), 0_usize).v) == (1)));
+    assert!((((*UnsafeCxxVector::element((&mut frees).bind(), 0_usize)).v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
     assert!(
         (((*{

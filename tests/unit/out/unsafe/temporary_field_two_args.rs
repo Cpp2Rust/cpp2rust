@@ -68,32 +68,18 @@ impl Default for Outer {
 pub unsafe fn make_0(__return: *mut Outer) {
     __return.write(Outer {
         values: {
+            let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                (ParameterObject::bind(
-                    (UnsafeCxxInitializerList::new([1, 2, 3]))
-                        .bind()
-                        .as_const_ptr()
-                        .cast_mut(),
-                ),),
-            );
+            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
             __v
         },
         inner: Inner {
             values: {
+                let mut __list = UnsafeCxxInitializerList::new([4, 5, 6]);
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                Constructor::constructor(
-                    &raw mut __v,
-                    (ParameterObject::bind(
-                        (UnsafeCxxInitializerList::new([4, 5, 6]))
-                            .bind()
-                            .as_const_ptr()
-                            .cast_mut(),
-                    ),),
-                );
+                Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
                 __v
             },
         },

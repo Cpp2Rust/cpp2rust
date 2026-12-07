@@ -592,8 +592,8 @@ unsafe fn main_0() -> i32 {
         (temporary!(Explicit::constructor_1(9))).bind(),
     );
     assert!(
-        ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).v) == (9))
+        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).v) == (9))
     );
     object!(m, DefaultCopyUserMove::constructor_1(7));
     let mut m1: DefaultCopyUserMove = m;
@@ -653,7 +653,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: Buffer = ZeroInitialization::zero_init();
             <Buffer as MoveConstructible>::move_constructor(
                 &raw mut __v,
-                RvalueRef::bind(&mut *UnsafeCxxVector::element((&mut bufs).bind(), 0_usize)),
+                RvalueRef::bind(&mut (*UnsafeCxxVector::element((&mut bufs).bind(), 0_usize))),
             );
             __v
         };
@@ -665,12 +665,12 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut bufs).bind(), 1_usize).n) == (3))
+        ((((*UnsafeCxxVector::element((&mut bufs).bind(), 1_usize)).n) == (3))
             && ((UnsafeCxxVector::size(
-                (&mut *UnsafeCxxVector::element((&mut bufs).bind(), 1_usize).data).bind()
+                (&mut (*UnsafeCxxVector::element((&mut bufs).bind(), 1_usize)).data).bind()
             )) == (3_usize)))
             && (UnsafeCxxVector::empty(
-                (&mut *UnsafeCxxVector::element((&mut bufs).bind(), 0_usize).data).bind()
+                (&mut (*UnsafeCxxVector::element((&mut bufs).bind(), 0_usize)).data).bind()
             ))
     );
     let mut o1: Owner = <Owner>::default();
@@ -727,17 +727,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut c1: Copyable = Copyable {
         data: {
+            let mut __list = UnsafeCxxInitializerList::new([1, 2]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                (ParameterObject::bind(
-                    (UnsafeCxxInitializerList::new([1, 2]))
-                        .bind()
-                        .as_const_ptr()
-                        .cast_mut(),
-                ),),
-            );
+            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
             __v
         },
     };

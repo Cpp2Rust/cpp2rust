@@ -220,17 +220,10 @@ pub unsafe fn test_20() {
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     let mut values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __list = UnsafeCxxInitializerList::new([3, -1_i32, 4, 1, 5]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([3, -1_i32, 4, 1, 5]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     {

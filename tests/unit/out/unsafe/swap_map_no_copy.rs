@@ -465,8 +465,8 @@ unsafe fn main_0() -> i32 {
         (&mut *UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).bind(),
     );
     assert!(
-        ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (5))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).v) == (4))
+        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (5))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).v) == (4))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = ZeroInitialization::zero_init();
@@ -581,15 +581,15 @@ unsafe fn main_0() -> i32 {
             .bind(),
     );
     assert!(
-        ((*UnsafeCxxVector::element(
+        (((*UnsafeCxxVector::element(
             (&mut *UnsafeCxxVector::element((&mut grid).bind(), 0_usize)).bind(),
             1_usize
-        )
+        ))
         .v) == (3))
-            && ((*UnsafeCxxVector::element(
+            && (((*UnsafeCxxVector::element(
                 (&mut *UnsafeCxxVector::element((&mut grid).bind(), 1_usize)).bind(),
                 0_usize
-            )
+            ))
             .v) == (2))
     );
     Swappable::swap(
@@ -602,10 +602,10 @@ unsafe fn main_0() -> i32 {
         ((UnsafeCxxVector::size(
             (&mut *UnsafeCxxVector::element((&mut grid).bind(), 0_usize)).bind()
         )) == (1_usize))
-            && ((*UnsafeCxxVector::element(
+            && (((*UnsafeCxxVector::element(
                 (&mut *UnsafeCxxVector::element((&mut grid).bind(), 0_usize)).bind(),
                 0_usize
-            )
+            ))
             .v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));

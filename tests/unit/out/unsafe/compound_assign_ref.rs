@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 10).bind());
-    *UnsafeCxxVector::front((&mut v).bind()) += 5;
+    (*UnsafeCxxVector::front((&mut v).bind())) += 5;
     assert!(((*UnsafeCxxVector::front((&mut v).bind())) == (15)));
     return 0;
 }

@@ -42,7 +42,7 @@ impl p1_memberwise_in_declaration_order_Date {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
         this: *const Self,
@@ -173,7 +173,7 @@ impl p2_common_comparison_category_Reading {
                 return cmp;
             }
         }
-        return libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_EQUAL);
+        return libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
     }
     pub unsafe fn operator_eq(
         this: *const Self,
@@ -371,15 +371,15 @@ impl partial_ordering_from_user_operator_Interval {
         other: *const partial_ordering_from_user_operator_Interval,
     ) -> libcc2rs::PartialOrdering {
         if (((*this).high) < ((*other).low)) {
-            return libcc2rs::PARTIAL_ORDERING_LESS;
+            return (libcc2rs::PARTIAL_ORDERING_LESS);
         }
         if (((*other).high) < ((*this).low)) {
-            return libcc2rs::PARTIAL_ORDERING_GREATER;
+            return (libcc2rs::PARTIAL_ORDERING_GREATER);
         }
         if (((*this).low) == ((*other).low)) && (((*this).high) == ((*other).high)) {
-            return libcc2rs::PARTIAL_ORDERING_EQUIVALENT;
+            return (libcc2rs::PARTIAL_ORDERING_EQUIVALENT);
         }
-        return libcc2rs::PARTIAL_ORDERING_UNORDERED;
+        return (libcc2rs::PARTIAL_ORDERING_UNORDERED);
     }
 }
 comparisons!(
@@ -459,7 +459,7 @@ pub unsafe fn test_3() {
                 &overlapping,
             )),
         );
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::PARTIAL_ORDERING_UNORDERED);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_UNORDERED));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)

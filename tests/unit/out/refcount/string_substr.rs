@@ -180,27 +180,25 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     let strings: Value<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>> = Rc::new(RefCell::new({
+        let __list: Value<CxxInitializerList<Vec<i8>>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([
+                {
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                },
+                {
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                },
+            ])));
         object!(
             __v,
             CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>,
             |__this| Constructor::constructor(
                 __this,
-                (ParameterObject::bind(
-                    (CxxInitializerList::new([
-                        {
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        },
-                        {
-                            let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        },
-                    ]))
-                    .bind()
-                    .as_pointer()
-                ),)
+                (ParameterObject::bind(__list.as_pointer()),)
             )
         );
         move_constructed(&__v.as_pointer())

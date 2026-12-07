@@ -29,7 +29,7 @@ pub unsafe fn test_0() {
         (&mut source).bind(),
     );
     assert!(
-        ((**UnsafeCxxVector::element((&mut pairs).bind(), 0_usize)
+        ((*(*UnsafeCxxVector::element((&mut pairs).bind(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
@@ -54,7 +54,7 @@ pub unsafe fn test_1() {
     };
     UnsafeCxxVector::push_back_rvalue((&mut pairs).bind(), (&mut source).bind());
     assert!(
-        ((**UnsafeCxxVector::element((&mut pairs).bind(), 0_usize)
+        ((*(*UnsafeCxxVector::element((&mut pairs).bind(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))

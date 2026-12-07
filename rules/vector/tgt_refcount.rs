@@ -175,11 +175,12 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
 }
 
 fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
-    a0: LvalueRef<Const<CxxInitializerList<T1>>>,
+    a0: CxxInitializerList<T1>,
 ) -> CxxVector<T1, T2> {
+    let __list: Value<CxxInitializerList<T1>> = Rc::new(RefCell::new(a0));
     object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
         __this,
-        (ParameterObject::bind(a0.as_pointer()),)
+        (ParameterObject::bind(__list.as_pointer()),)
     ));
     move_constructed(&__v.as_pointer())
 }

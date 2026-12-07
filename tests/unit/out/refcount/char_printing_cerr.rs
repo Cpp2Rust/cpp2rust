@@ -12,7 +12,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let vec_: Value<CxxVector<u8, CxxStdAllocator<u8>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 195_u8 , 167_u8 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<u8>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8])));
+        object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let mut i: i32 = 27;

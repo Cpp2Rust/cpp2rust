@@ -150,9 +150,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut four: i32 = 4;
     UnsafeCxxVector::push_back((&mut vec_).bind(), (&mut four).bind());
-    *UnsafeCxxVector::element((&mut vec_).bind(), 0_usize) =
+    (*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)) =
         ((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize)) + (1));
-    *UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).postfix_inc();
+    (*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).postfix_inc();
     assert!(
         (((UnsafeCxxVector::size((&mut vec_).bind())) == (4_usize))
             && ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)) == (5)))
@@ -186,7 +186,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     set_0(
-        (&mut *UnsafeCxxVector::element((&mut elem_ptr).bind(), 1_usize) as *mut i32),
+        (&mut (*UnsafeCxxVector::element((&mut elem_ptr).bind(), 1_usize)) as *mut i32),
         7,
     );
     assert!(((*UnsafeCxxVector::element((&mut elem_ptr).bind(), 1_usize)) == (7)));

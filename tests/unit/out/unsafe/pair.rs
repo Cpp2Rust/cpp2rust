@@ -68,8 +68,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((**UnsafeCxxVector::element((&mut const_ptr_pairs).bind(), 0_usize).0) == (2))
-            && ((*UnsafeCxxVector::element((&mut const_ptr_pairs).bind(), 0_usize).1) == (2_u64))
+        ((*(*UnsafeCxxVector::element((&mut const_ptr_pairs).bind(), 0_usize)).0) == (2))
+            && (((*UnsafeCxxVector::element((&mut const_ptr_pairs).bind(), 0_usize)).1) == (2_u64))
     );
     let mut p: (i32, i32) = (1, 2);
     let mut q: (i32, i32) = (3, 4);

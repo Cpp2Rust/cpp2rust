@@ -57,9 +57,9 @@ unsafe fn main_0() -> i32 {
     info.num_extra_zero_runs = 2;
     UnsafeCxxVector::push_back((&mut o.runs).bind(), (&mut info).bind());
     assert!(((UnsafeCxxVector::size((&mut o.runs).bind())) == (1_usize)));
-    assert!(((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize).block_idx) == (1)));
+    assert!((((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize)).block_idx) == (1)));
     assert!(
-        ((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize).num_extra_zero_runs) == (2))
+        (((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize)).num_extra_zero_runs) == (2))
     );
     return 0;
 }

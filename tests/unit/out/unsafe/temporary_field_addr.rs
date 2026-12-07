@@ -71,32 +71,18 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
     __return.write(Outer {
         values: {
+            let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                (ParameterObject::bind(
-                    (UnsafeCxxInitializerList::new([1, 2, 3]))
-                        .bind()
-                        .as_const_ptr()
-                        .cast_mut(),
-                ),),
-            );
+            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
             __v
         },
         inner: Inner {
             values: {
+                let mut __list = UnsafeCxxInitializerList::new([4, 5, 6]);
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                Constructor::constructor(
-                    &raw mut __v,
-                    (ParameterObject::bind(
-                        (UnsafeCxxInitializerList::new([4, 5, 6]))
-                            .bind()
-                            .as_const_ptr()
-                            .cast_mut(),
-                    ),),
-                );
+                Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
                 __v
             },
         },
@@ -146,7 +132,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut element: i32 = {
         let mut __tmp_2: Outer = ZeroInitialization::zero_init();
-        *UnsafeCxxVector::at(
+        (*UnsafeCxxVector::at(
             (&mut (*{
                 make_0(&raw mut __tmp_2, &mut calls);
                 &mut __tmp_2
@@ -154,7 +140,7 @@ unsafe fn main_0() -> i32 {
             .values)
                 .bind(),
             (((calls) - (2)) as usize),
-        )
+        ))
     };
     let mut length: usize = {
         let mut __tmp_3: Outer = ZeroInitialization::zero_init();
@@ -171,31 +157,20 @@ unsafe fn main_0() -> i32 {
     let mut aggregate: i32 = sum_1(
         &Outer {
             values: {
+                let mut __list = UnsafeCxxInitializerList::new([7]);
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                Constructor::constructor(
-                    &raw mut __v,
-                    (ParameterObject::bind(
-                        (UnsafeCxxInitializerList::new([7]))
-                            .bind()
-                            .as_const_ptr()
-                            .cast_mut(),
-                    ),),
-                );
+                Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
                 __v
             },
             inner: Inner {
                 values: {
+                    let mut __list = UnsafeCxxInitializerList::new([8, 9]);
                     let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                         ZeroInitialization::zero_init();
                     Constructor::constructor(
                         &raw mut __v,
-                        (ParameterObject::bind(
-                            (UnsafeCxxInitializerList::new([8, 9]))
-                                .bind()
-                                .as_const_ptr()
-                                .cast_mut(),
-                        ),),
+                        (ParameterObject::bind(&raw mut __list),),
                     );
                     __v
                 },

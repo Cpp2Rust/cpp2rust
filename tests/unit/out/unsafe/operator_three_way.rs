@@ -16,12 +16,12 @@ pub struct S {
 impl S {
     pub unsafe fn operator_cmp(this: *const Self, o: *const S) -> libcc2rs::StrongOrdering {
         if (((*this).v) < ((*o).v)) {
-            return libcc2rs::STRONG_ORDERING_LESS;
+            return (libcc2rs::STRONG_ORDERING_LESS);
         }
         if (((*this).v) > ((*o).v)) {
-            return libcc2rs::STRONG_ORDERING_GREATER;
+            return (libcc2rs::STRONG_ORDERING_GREATER);
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
         return (((*this).v) == ((*o).v));
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
     assert!(!(S::operator_eq(&raw const a, &b,)));
     assert!({
         let __a = libcc2rs::PartialOrdering::from((S::operator_cmp(&raw const a, &b)));
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)

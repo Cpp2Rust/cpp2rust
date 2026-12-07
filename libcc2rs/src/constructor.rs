@@ -652,6 +652,28 @@ impl<T: DefaultConstructible + ByteRepr> Constructor<()> for Box<[T]> {
     }
 }
 
+impl<A: DefaultConstructible, B: DefaultConstructible> Constructor<()> for (Value<A>, Value<B>)
+where
+    Self: ByteRepr,
+{
+    fn constructor(this: Ptr<Self>, _: ()) {
+        let (first, second) = this.with(|p| (p.0.as_pointer(), p.1.as_pointer()));
+        A::default_constructor(first);
+        B::default_constructor(second);
+    }
+}
+
+impl<A: DefaultConstructibleUnsafe, B: DefaultConstructibleUnsafe> ConstructorUnsafe<()>
+    for (A, B)
+{
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe {
+            A::default_constructor(&raw mut (*this).0);
+            B::default_constructor(&raw mut (*this).1);
+        }
+    }
+}
+
 impl<T: DefaultConstructibleUnsafe, const N: usize> ConstructorUnsafe<()> for [T; N] {
     unsafe fn constructor(this: *mut Self, _: ()) {
         for elem in unsafe { (*this).iter_mut() } {

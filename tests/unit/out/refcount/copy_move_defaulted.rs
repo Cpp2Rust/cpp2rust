@@ -791,7 +791,9 @@ fn main_0() -> i32 {
     );
     let c1: Value<Copyable> = Rc::new(RefCell::new(Copyable {
         data: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         },
     }));

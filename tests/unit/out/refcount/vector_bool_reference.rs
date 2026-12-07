@@ -12,7 +12,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v1: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ true , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<bool>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([true])));
+        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind(), 0_usize);
@@ -48,7 +50,9 @@ fn main_0() -> i32 {
     assert!(!(CxxVector::element((v1.as_pointer()).bind(), 0_usize).read()));
     {
         let v: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ false , false , false , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<bool>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([false, false, false])));
+            object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         }));
         let mut i: i32 = 0;

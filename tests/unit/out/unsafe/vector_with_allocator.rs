@@ -66,9 +66,9 @@ pub unsafe fn fn_1(
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 0).bind());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 1).bind());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 3).bind());
-    x = *UnsafeCxxVector::element((v).bind(), 2_usize);
-    *UnsafeCxxVector::element((&mut v2).bind(), 0_usize) = 1;
-    *UnsafeCxxVector::element(
+    x = (*UnsafeCxxVector::element((v).bind(), 2_usize));
+    (*UnsafeCxxVector::element((&mut v2).bind(), 0_usize)) = 1;
+    (*UnsafeCxxVector::element(
         (if true {
             (&mut v3 as *mut UnsafeCxxVector<i32, TestAllocator_int_>)
         } else {
@@ -76,8 +76,8 @@ pub unsafe fn fn_1(
         })
         .bind(),
         0_usize,
-    ) = 7;
-    *UnsafeCxxVector::element((v4).bind(), 1_usize) = 13;
+    )) = 7;
+    (*UnsafeCxxVector::element((v4).bind(), 1_usize)) = 13;
     assert!(((x) == (6)));
     assert!(((*UnsafeCxxVector::front((v).bind())) == (4)));
     assert!(((*UnsafeCxxVector::element((v).bind(), 1_usize)) == (5)));
@@ -109,8 +109,8 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::resize((&mut v1).bind(), 100_usize);
     assert!(((UnsafeCxxVector::size((&mut v1).bind())) == (100_usize)));
     assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 99_usize)) == (0)));
-    *UnsafeCxxVector::element((&mut v1).bind(), 0_usize) = 40;
-    *UnsafeCxxVector::element((&mut v1).bind(), 99_usize) = 50;
+    (*UnsafeCxxVector::element((&mut v1).bind(), 0_usize)) = 40;
+    (*UnsafeCxxVector::element((&mut v1).bind(), 99_usize)) = 50;
     assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 0_usize)) == (40)));
     assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 99_usize)) == (50)));
     let mut v2: UnsafeCxxVector<i32, TestAllocator_int_> = {
@@ -212,7 +212,7 @@ unsafe fn main_0() -> i32 {
     let ref0: *mut f64 = &mut *UnsafeCxxVector::back((&mut v6).bind());
     (*ref0) = 5_f64;
     assert!(((*UnsafeCxxVector::back((&mut v6).bind())) == (5_f64)));
-    let mut x0: f64 = *UnsafeCxxVector::back((&mut v6).bind());
+    let mut x0: f64 = (*UnsafeCxxVector::back((&mut v6).bind()));
     assert!(((x0) == (5_f64)));
     x0 = 6_f64;
     assert!(((*UnsafeCxxVector::back((&mut v6).bind())) == (5_f64)));
@@ -222,7 +222,7 @@ unsafe fn main_0() -> i32 {
     let ref1: *mut f64 = &mut *UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize));
     (*ref1) += 1.5_f64;
     assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize))) == (6.5_f64)));
-    let mut x1: f64 = *UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize));
+    let mut x1: f64 = (*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize)));
     assert!(((x1) == (6.5_f64)));
     x1 -= 1.5_f64;
     assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize))) == (6.5_f64)));

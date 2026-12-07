@@ -183,13 +183,11 @@ unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<Const<UnsafeCxxInitializerList<T1>>>,
+    a0: UnsafeCxxInitializerList<T1>,
 ) -> UnsafeCxxVector<T1, T2> {
+    let mut __list = a0;
     let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(
-        &raw mut __v,
-        (ParameterObject::bind(a0.as_const_ptr().cast_mut()),),
-    );
+    Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
     __v
 }
 

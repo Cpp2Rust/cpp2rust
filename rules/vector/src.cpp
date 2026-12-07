@@ -157,7 +157,7 @@ void f80(std::vector<T1, T2> &o, const T1 &value) {
 }
 
 template <typename T1, typename T2 = std::allocator<T1>>
-std::vector<T1, T2> f91(const std::initializer_list<T1> &a0) {
+std::vector<T1, T2> f91(std::initializer_list<T1> a0) {
   return std::vector<T1, T2>(a0);
 }
 

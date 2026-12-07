@@ -60,15 +60,15 @@ unsafe fn main_0() -> i32 {
     };
     UnsafeCxxVector::push_back_rvalue(
         (&mut v2).bind(),
-        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 0_usize) as *mut i32) }).bind(),
+        (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind(), 0_usize)) as *mut i32) }).bind(),
     );
     UnsafeCxxVector::push_back_rvalue(
         (&mut v2).bind(),
-        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 1_usize) as *mut i32) }).bind(),
+        (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind(), 1_usize)) as *mut i32) }).bind(),
     );
     UnsafeCxxVector::push_back_rvalue(
         (&mut v2).bind(),
-        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 2_usize) as *mut i32) }).bind(),
+        (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind(), 2_usize)) as *mut i32) }).bind(),
     );
     'loop_: for p in IterRange::new(
         UnsafeCxxVector::begin((&mut v2).bind()),

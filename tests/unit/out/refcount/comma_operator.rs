@@ -86,7 +86,9 @@ fn main_0() -> i32 {
         assert!((b == 2));
     }
     let v1: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({

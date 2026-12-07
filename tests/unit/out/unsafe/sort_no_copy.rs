@@ -278,10 +278,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).v) == (2)))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 2_usize).v) == (7)))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize).v) == (8))
+        (((((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 2_usize)).v) == (7)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -310,8 +310,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (8))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize).v) == (1))
+        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (8))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize)).v) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -354,8 +354,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize).v) == (8))
+        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
@@ -384,9 +384,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize).v) == (8)))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize).v) == (2))
+        ((((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 1_usize)).v) == (8)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind(), 3_usize)).v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
@@ -474,7 +474,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize).items).bind(),
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize)).items).bind(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -487,7 +487,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize).items).bind(),
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize)).items).bind(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -500,7 +500,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 2_usize).items).bind(),
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 2_usize)).items).bind(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -531,14 +531,14 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         ((UnsafeCxxVector::empty(
-            (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 0_usize).items).bind()
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 0_usize)).items).bind()
         )) && ((UnsafeCxxVector::size(
-            (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize).items).bind()
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 1_usize)).items).bind()
         )) == (1_usize)))
-            && ((*UnsafeCxxVector::element(
-                (&mut *UnsafeCxxVector::element((&mut bag_vec).bind(), 2_usize).items).bind(),
+            && (((*UnsafeCxxVector::element(
+                (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind(), 2_usize)).items).bind(),
                 1_usize
-            )
+            ))
             .v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -703,9 +703,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut moves).bind(), 0_usize).v) == (1))
-            && ((*UnsafeCxxVector::element((&mut moves).bind(), 1_usize).v) == (2)))
-            && ((*UnsafeCxxVector::element((&mut moves).bind(), 2_usize).v) == (3))
+        ((((*UnsafeCxxVector::element((&mut moves).bind(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut moves).bind(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut moves).bind(), 2_usize)).v) == (3))
     );
     {
         let mut __tmp_18 = { UnsafeCxxVector::begin((&mut moves).bind()) };
@@ -747,9 +747,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut moves).bind(), 0_usize).v) == (3))
-            && ((*UnsafeCxxVector::element((&mut moves).bind(), 1_usize).v) == (2)))
-            && ((*UnsafeCxxVector::element((&mut moves).bind(), 2_usize).v) == (1))
+        ((((*UnsafeCxxVector::element((&mut moves).bind(), 0_usize)).v) == (3))
+            && (((*UnsafeCxxVector::element((&mut moves).bind(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut moves).bind(), 2_usize)).v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }

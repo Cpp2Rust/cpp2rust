@@ -59,45 +59,31 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            (ParameterObject::bind(
-                (UnsafeCxxInitializerList::new([1, 2, 3]))
-                    .bind()
-                    .as_const_ptr()
-                    .cast_mut(),
-            ),),
-        );
+        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
         __v
     };
     let mut h: Holder = Holder {
         ref_: &mut v,
         vec_: {
+            let mut __list = UnsafeCxxInitializerList::new([4, 5]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                (ParameterObject::bind(
-                    (UnsafeCxxInitializerList::new([4, 5]))
-                        .bind()
-                        .as_const_ptr()
-                        .cast_mut(),
-                ),),
-            );
+            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
             __v
         },
     };
     assert!(((*UnsafeCxxVector::data((h.ref_).bind())) == (1)));
-    *UnsafeCxxVector::front((h.ref_).bind()) = 9;
+    (*UnsafeCxxVector::front((h.ref_).bind())) = 9;
     assert!(((*UnsafeCxxVector::element((&mut v).bind(), 0_usize)) == (9)));
-    *UnsafeCxxVector::front((h.ref_).bind()) = 1;
+    (*UnsafeCxxVector::front((h.ref_).bind())) = 1;
     assert!(((*UnsafeCxxVector::back((&mut h.vec_).bind())) == (5)));
     let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut h.vec_ as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
     assert!(((*UnsafeCxxVector::data((p).bind())) == (4)));
-    *UnsafeCxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind()) = 7;
+    (*UnsafeCxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind())) = 7;
     assert!(((*UnsafeCxxVector::element((&mut h.vec_).bind(), 0_usize)) == (7)));
     let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> =
         UnsafeMap::new();

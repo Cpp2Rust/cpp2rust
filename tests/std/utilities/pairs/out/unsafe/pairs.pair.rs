@@ -266,7 +266,7 @@ pub unsafe fn test_8() {
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind(), 0);
     (*((*to_x.get_mut::<0>()).as_ptr() as *mut i32)) = 7;
     assert!(((x) == (7)));
-    *to_x.get_mut::<1>() = 3;
+    (*to_x.get_mut::<1>()) = 3;
     assert!(((to_x.1) == (3)));
 }
 pub unsafe fn test_9() {

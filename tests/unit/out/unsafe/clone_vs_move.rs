@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                *UnsafeCxxVector::element((&mut v2).bind(), (i as usize)).prefix_inc();
+                (*UnsafeCxxVector::element((&mut v2).bind(), (i as usize))).prefix_inc();
             }
             i.prefix_inc();
         }
@@ -246,11 +246,11 @@ unsafe fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (10)) {
                         'for_body: {
-                            *UnsafeCxxVector::element(
+                            (*UnsafeCxxVector::element(
                                 (&mut *UnsafeCxxVector::element((&mut m2).bind(), (i as usize)))
                                     .bind(),
                                 (j as usize),
-                            )
+                            ))
                             .postfix_inc();
                         }
                         j.prefix_inc();
@@ -405,7 +405,7 @@ unsafe fn main_0() -> i32 {
                 assert!(
                     ((*UnsafeCxxVector::element((&mut v4).bind(), (i as usize))) == ((i) + (1)))
                 );
-                *UnsafeCxxVector::element((&mut v4).bind(), (i as usize)).prefix_inc();
+                (*UnsafeCxxVector::element((&mut v4).bind(), (i as usize))).prefix_inc();
             }
             i.prefix_inc();
         }

@@ -55,14 +55,14 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 20).bind());
     let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-    let mut a: i32 = *UnsafeCxxVector::element((p).bind(), 0_usize);
-    *UnsafeCxxVector::element((p).bind(), 1_usize) = 30;
+    let mut a: i32 = (*UnsafeCxxVector::element((p).bind(), 0_usize));
+    (*UnsafeCxxVector::element((p).bind(), 1_usize)) = 30;
     let mut h: Holder = <Holder>::default();
     UnsafeCxxVector::push_back_rvalue((&mut h.v).bind(), (&mut 40).bind());
     UnsafeCxxVector::push_back_rvalue((&mut h.v).bind(), (&mut 50).bind());
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut b: i32 = *UnsafeCxxVector::element((&mut (*hp).v).bind(), 0_usize);
-    *UnsafeCxxVector::element((&mut (*hp).v).bind(), 1_usize) = 60;
+    let mut b: i32 = (*UnsafeCxxVector::element((&mut (*hp).v).bind(), 0_usize));
+    (*UnsafeCxxVector::element((&mut (*hp).v).bind(), 1_usize)) = 60;
     assert!(((a) == (10)));
     assert!(((*UnsafeCxxVector::element((p).bind(), 1_usize)) == (30)));
     assert!(((b) == (40)));

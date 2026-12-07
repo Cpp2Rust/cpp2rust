@@ -183,7 +183,9 @@ fn main_0() -> i32 {
     assert!(((CxxVector::element((v2.as_pointer()).bind(), 5_usize).read()) == 2));
     assert!(((CxxVector::element((v2.as_pointer()).bind(), 8_usize).read()) == 9));
     let src: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 21 , 22 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([21, 22])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::insert_iterators(
@@ -430,11 +432,15 @@ fn main_0() -> i32 {
     .write(2);
     assert!(({ (*a.borrow()).x } == 2));
     let v10: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let v11: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([4])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     Swappable::swap(
@@ -513,7 +519,9 @@ fn main_0() -> i32 {
         })
     );
     let v14: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let __rhs = ((CxxVector::at((v14.as_pointer()).bind(), 1_usize).read())
@@ -527,7 +535,9 @@ fn main_0() -> i32 {
             && ((CxxVector::at((v14.as_pointer()).bind(), 2_usize).read()) == 3)
     );
     let v15: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let front: Ptr<i32> = CxxVector::front((v15.as_pointer()).bind());
@@ -546,11 +556,17 @@ fn main_0() -> i32 {
             && ((CxxVector::element((v15.as_pointer()).bind(), 2_usize).read()) == 3)
     );
     let v16: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([
+                1, 2, 3, 4, 5, 6, 7, 8,
+            ])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let after_v16: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 0 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([0])));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let inserted: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
@@ -585,7 +601,9 @@ fn main_0() -> i32 {
     {
         let ints: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
         let longs: Value<CxxVector<i64, CxxStdAllocator<i64>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 10_i64 , 20_i64 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i64>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([10_i64, 20_i64])));
+            object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         }));
         let pos: Value<RandomAccessIterator<i64>> =
@@ -604,7 +622,9 @@ fn main_0() -> i32 {
                 && ((CxxVector::element((longs.as_pointer()).bind(), 4_usize).read()) == 20_i64)
         );
         let more: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , 5 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([4, 5])));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         }));
         CxxVector::insert_iterators(
@@ -647,7 +667,9 @@ fn main_0() -> i32 {
                     == 3)
         );
         let same: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 7 , ] ) ).bind().as_pointer()),) ));
+            let __list: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([7])));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
             move_constructed(&__v.as_pointer())
         }));
         CxxVector::insert_iterators(

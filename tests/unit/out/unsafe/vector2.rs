@@ -24,9 +24,9 @@ pub unsafe fn fn_0(
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 0).bind());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 1).bind());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 3).bind());
-    x = *UnsafeCxxVector::element((v).bind(), 2_usize);
-    *UnsafeCxxVector::element((&mut v2).bind(), 0_usize) = 1;
-    *UnsafeCxxVector::element(
+    x = (*UnsafeCxxVector::element((v).bind(), 2_usize));
+    (*UnsafeCxxVector::element((&mut v2).bind(), 0_usize)) = 1;
+    (*UnsafeCxxVector::element(
         (if true {
             (&mut v3 as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
         } else {
@@ -34,12 +34,12 @@ pub unsafe fn fn_0(
         })
         .bind(),
         0_usize,
-    ) = 7;
+    )) = 7;
     {
         CopyAssignable::copy_assign((&mut v2).bind().as_ptr(), (v).bind());
         &mut *(&mut v2).bind().as_ptr()
     };
-    *UnsafeCxxVector::element((v4).bind(), 1_usize) = 13;
+    (*UnsafeCxxVector::element((v4).bind(), 1_usize)) = 13;
     assert!(((x) == (6)));
     assert!(((*UnsafeCxxVector::front((v).bind())) == (4)));
     assert!(((*UnsafeCxxVector::element((v).bind(), 1_usize)) == (5)));

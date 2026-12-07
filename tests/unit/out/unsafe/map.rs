@@ -389,7 +389,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i as usize) < (UnsafeCxxVector::size((&mut indexes).bind()))) {
             'for_body: {
                 (*m2.subscript(
-                    &*UnsafeCxxVector::element((&mut indexes).bind(), (i as usize)),
+                    &(*UnsafeCxxVector::element((&mut indexes).bind(), (i as usize))),
                     || false,
                 )) = ((i).wrapping_rem(2_u32) != 0);
             }

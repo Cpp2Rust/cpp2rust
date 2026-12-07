@@ -790,7 +790,9 @@ fn main_0() -> i32 {
                 == 1)
     );
     let self_values: Value<CxxVector<i64, CxxStdAllocator<i64>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 7_i64 , ] ) ).bind().as_pointer()),) ));
+        let __list: Value<CxxInitializerList<i64>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([7_i64])));
+        object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
         move_constructed(&__v.as_pointer())
     }));
     let self_pairs: Value<CxxVector<Pair, CxxStdAllocator<Pair>>> = Rc::new(RefCell::new({
@@ -836,15 +838,24 @@ fn main_0() -> i32 {
             CxxStdAllocator<CxxVector<u8, CxxStdAllocator<u8>>>,
         >,
     > = Rc::new(RefCell::new({
+        let __list: Value<CxxInitializerList<CxxVector<u8, CxxStdAllocator<u8>>>> = Rc::new(
+            RefCell::new(CxxInitializerList::new([{
+                let __list: Value<CxxInitializerList<u8>> =
+                    Rc::new(RefCell::new(CxxInitializerList::new([1_u8, 2_u8, 3_u8])));
+                object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+                move_constructed(&__v.as_pointer())
+            }])),
+        );
         object!(
             __v,
             CxxVector<
                 CxxVector<u8, CxxStdAllocator<u8>>,
                 CxxStdAllocator<CxxVector<u8, CxxStdAllocator<u8>>>,
             >,
-            |__this| {
-                Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ {object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1_u8 , 2_u8 , 3_u8 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , ] ) ).bind().as_pointer()),) )
-            }
+            |__this| Constructor::constructor(
+                __this,
+                (ParameterObject::bind(__list.as_pointer()),)
+            )
         );
         move_constructed(&__v.as_pointer())
     }));

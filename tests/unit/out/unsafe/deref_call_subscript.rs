@@ -26,7 +26,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    *UnsafeCxxVector::element((get_1()).bind(), 1_usize) = 4_u8;
+    (*UnsafeCxxVector::element((get_1()).bind(), 1_usize)) = 4_u8;
     let mut v: Option<Box<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>> = Some(Box::from_raw(
         (Box::leak(Box::new({
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
@@ -35,14 +35,14 @@ unsafe fn main_0() -> i32 {
             __v
         })) as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>),
     ));
-    *UnsafeCxxVector::element(
+    (*UnsafeCxxVector::element(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
                 as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
         }))
         .bind(),
         2_usize,
-    ) = 5_u8;
+    )) = 5_u8;
     assert!((((*UnsafeCxxVector::element((get_1()).bind(), 1_usize)) as i32) == (4)));
     assert!(
         (((*UnsafeCxxVector::element(
