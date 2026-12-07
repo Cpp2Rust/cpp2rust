@@ -52,9 +52,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin(
-            (&mut widened as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>).bind(),
-        );
+        let mut __out = UnsafeCxxVector::begin((&mut widened).bind());
         while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_1).bind()) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.iter_deref()),
@@ -67,15 +65,8 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut widened as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>).bind(),
-            0_usize
-        )) == (1_i64))
-            && ((*UnsafeCxxVector::element(
-                (&mut widened as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>)
-                    .bind(),
-                2_usize
-            )) == (3_i64))
+        ((*UnsafeCxxVector::element((&mut widened).bind(), 0_usize)) == (1_i64))
+            && ((*UnsafeCxxVector::element((&mut widened).bind(), 2_usize)) == (3_i64))
     );
     let mut constructed: UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>> = {
         let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
@@ -99,11 +90,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin(
-            (&mut constructed
-                as LvalueRef<UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>>>)
-                .bind(),
-        );
+        let mut __out = UnsafeCxxVector::begin((&mut constructed).bind());
         while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_3).bind()) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.iter_deref()),
@@ -116,22 +103,8 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut constructed
-                as LvalueRef<UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>>>)
-                .bind(),
-            0_usize
-        )
-        .value)
-            == (1))
-            && ((*UnsafeCxxVector::element(
-                (&mut constructed
-                    as LvalueRef<UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>>>)
-                    .bind(),
-                2_usize
-            )
-            .value)
-                == (3))
+        ((*UnsafeCxxVector::element((&mut constructed).bind(), 0_usize).value) == (1))
+            && ((*UnsafeCxxVector::element((&mut constructed).bind(), 2_usize).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     let mut floating: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> = {
@@ -143,9 +116,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin(
-            (&mut floating as LvalueRef<UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>>>).bind(),
-        );
+        let mut __out = UnsafeCxxVector::begin((&mut floating).bind());
         while <*mut i64 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_4).bind()) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i64>::bind(__first.iter_deref()),
@@ -157,12 +128,7 @@ unsafe fn main_0() -> i32 {
         }
         __out
     };
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut floating as LvalueRef<UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>>>).bind(),
-            1_usize
-        )) == (8_f64))
-    );
+    assert!(((*UnsafeCxxVector::element((&mut floating).bind(), 1_usize)) == (8_f64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

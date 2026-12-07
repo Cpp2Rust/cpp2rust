@@ -20,25 +20,11 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 4).bind(),
-    );
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 7).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 4).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 7).bind());
     let mut it: UnsafeRandomAccessIterator<i32> = {
-        let mut __tmp_2 = {
-            UnsafeCxxVector::begin(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            )
-        };
-        let mut __tmp_3 = {
-            UnsafeCxxVector::end(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            )
-        };
+        let mut __tmp_2 = { UnsafeCxxVector::begin((&mut v).bind()) };
+        let mut __tmp_3 = { UnsafeCxxVector::end((&mut v).bind()) };
         let mut __it = (__tmp_2).clone();
         while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
@@ -53,39 +39,20 @@ unsafe fn main_0() -> i32 {
     };
     assert!(NotEqualComparable::is_not_equal(
         (&mut it).bind(),
-        (&mut {
-            UnsafeCxxVector::end(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            )
-        })
-            .bind()
+        (&mut { UnsafeCxxVector::end((&mut v).bind()) }).bind()
     ));
     assert!(((*it.iter_deref()) == (7)));
     {
-        let mut __tmp_5 = {
-            UnsafeCxxVector::begin(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        )
-        .iter_distance(&__tmp_5);
+        let mut __tmp_5 = { UnsafeCxxVector::begin((&mut v).bind()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind()).iter_distance(&__tmp_5);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
             Swappable::swap(__tmp_5.iter_at(__i), LvalueRef::bind(__tmp_5.iter_at(__j)));
         }
     };
     {
-        let mut __tmp_6 = {
-            UnsafeCxxVector::begin(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        )
-        .iter_distance(&__tmp_6);
+        let mut __tmp_6 = { UnsafeCxxVector::begin((&mut v).bind()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind()).iter_distance(&__tmp_6);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const i32;
@@ -107,14 +74,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            0_usize
-        )) == (4))
-            && ((*UnsafeCxxVector::element(
-                (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                1_usize
-            )) == (7))
+        ((*UnsafeCxxVector::element((&mut v).bind(), 0_usize)) == (4))
+            && ((*UnsafeCxxVector::element((&mut v).bind(), 1_usize)) == (7))
     );
     return 0;
 }

@@ -67,10 +67,8 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut middle: UnsafeRandomAccessIterator<u32> = UnsafeCxxVector::begin(
-        (&mut values as LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>).bind(),
-    )
-    .iter_add(1_isize);
+    let mut middle: UnsafeRandomAccessIterator<u32> =
+        UnsafeCxxVector::begin((&mut values).bind()).iter_add(1_isize);
     let mut const_middle: UnsafeRandomAccessIterator<u32> =
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(((*const_middle.iter_deref()) == (8_u32)));

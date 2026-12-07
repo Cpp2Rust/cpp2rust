@@ -40,31 +40,14 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back(
-        (&mut v1
-            as LvalueRef<
-                UnsafeCxxVector<
-                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                >,
-            >)
-            .bind(),
+        (&mut v1).bind(),
         ((&mut v2 as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
             .cast::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>())
         .bind(),
     );
     assert!(
         ((*UnsafeCxxVector::at(
-            (&mut *UnsafeCxxVector::back(
-                (&mut v1
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                        >,
-                    >)
-                    .bind()
-            ) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
+            (&mut *UnsafeCxxVector::back((&mut v1).bind())).bind(),
             0_usize
         )) == (1))
     );

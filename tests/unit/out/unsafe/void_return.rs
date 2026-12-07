@@ -83,12 +83,8 @@ unsafe fn main_0() -> i32 {
         __v
     };
     ({
-        let _first: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        );
-        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        );
+        let _first: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind());
+        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind());
         f1_0(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];

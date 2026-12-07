@@ -20,11 +20,11 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(

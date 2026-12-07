@@ -31,15 +31,8 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let b: *const i32 = foo_0(
-        &(*UnsafeCxxVector::begin(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        )
-        .iter_deref()),
-    );
-    UnsafeCxxVector::clear(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-    );
+    let b: *const i32 = foo_0(&(*UnsafeCxxVector::begin((&mut v).bind()).iter_deref()));
+    UnsafeCxxVector::clear((&mut v).bind());
     return (*b);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

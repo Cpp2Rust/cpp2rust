@@ -73,12 +73,7 @@ unsafe fn main_0() -> i32 {
     let mut ud: UserDefined = <UserDefined>::default();
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut ud.v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (0_usize))
-    );
+    assert!(((UnsafeCxxVector::size((&mut ud.v).bind())) == (0_usize)));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));

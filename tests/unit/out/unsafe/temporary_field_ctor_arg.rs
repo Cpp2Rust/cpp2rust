@@ -66,10 +66,7 @@ impl H {
         values: LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>,
     ) {
         let values = (values.as_ptr() as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-        (&raw mut (*this).last).write(*UnsafeCxxVector::element_const(
-            (values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-            3_usize,
-        ));
+        (&raw mut (*this).last).write(*UnsafeCxxVector::element_const((values).bind(), 3_usize));
     }
 }
 pub fn main() {

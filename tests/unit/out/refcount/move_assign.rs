@@ -112,7 +112,7 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_0,) => {
-                CxxVector::push_back((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
             }
         }
     };

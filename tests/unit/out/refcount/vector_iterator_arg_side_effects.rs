@@ -31,7 +31,7 @@ fn main_0() -> i32 {
     {
         (*r.borrow_mut()) = ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new(9));
-            CxxVector::insert(
+            CxxVector::insert_rvalue(
                 (v.as_pointer()).bind(),
                 <RandomAccessIterator<i32>>::from((*it2.borrow_mut()).iter_post_inc()),
                 (__tmp_0.as_pointer()).bind(),

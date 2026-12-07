@@ -43,8 +43,8 @@ impl Outer {
         return (((*this).x) + ((*this).inner.a));
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
-        UnsafeCxxVector::push_back(
-            (&mut (*this).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        UnsafeCxxVector::push_back_rvalue(
+            (&mut (*this).v).bind(),
             (&mut { ((k) + ((*this).x)) }).bind(),
         );
     }
@@ -140,13 +140,8 @@ unsafe fn main_0() -> i32 {
         Outer::push(&raw mut o, _k)
     });
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut o.v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-        )) == (1_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut o.v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                0_usize
-            )) == (7))
+        ((UnsafeCxxVector::size((&mut o.v).bind())) == (1_usize))
+            && ((*UnsafeCxxVector::element((&mut o.v).bind(), 0_usize)) == (7))
     );
     assert!(((Outer::sum(&raw const o,)) == (7)));
     let mut y: i32 = 0;

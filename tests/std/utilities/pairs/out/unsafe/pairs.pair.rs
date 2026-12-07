@@ -61,21 +61,10 @@ pub unsafe fn test_1() {
         __v
     };
     let mut copied: (UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, i32) = ((values).clone(), 3);
+    assert!(((UnsafeCxxVector::size((&values).bind())) == (2_usize)));
     assert!(
-        ((UnsafeCxxVector::size(
-            (&values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-        )) == (2_usize))
-    );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut copied.0 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (2_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut copied.0 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                    .bind(),
-                1_usize
-            )) == (7))
+        ((UnsafeCxxVector::size((&mut copied.0).bind())) == (2_usize))
+            && ((*UnsafeCxxVector::element((&mut copied.0).bind(), 1_usize)) == (7))
     );
     let mut referent: i32 = 5;
     let mut bound: (LvalueRef<Const<i32>>, libc::c_char) =

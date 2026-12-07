@@ -49,23 +49,17 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind(),
         (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind(),
     );
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind(),
         (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind(),
     );
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v).bind()),
+        UnsafeCxxVector::end((&mut v).bind()),
     ) {
         let mut p: *mut i32 = (*p.iter_deref());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));

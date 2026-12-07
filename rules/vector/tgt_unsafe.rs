@@ -208,9 +208,9 @@ unsafe fn f92<
 ) -> UnsafeCxxVector<T1, T2> {
     let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
     Constructor::constructor(&raw mut __v, ());
-    UnsafeCxxVector::insert_iterators(
+    UnsafeCxxVector::<T1, T2>::insert_iterators(
         LvalueRef::bind(&raw mut __v),
-        UnsafeCxxVector::end(LvalueRef::bind(&raw mut __v)),
+        UnsafeCxxVector::<T1, T2>::end(LvalueRef::bind(&raw mut __v)),
         a0,
         a1,
     );

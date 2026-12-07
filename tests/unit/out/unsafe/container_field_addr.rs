@@ -38,10 +38,7 @@ impl Default for S {
     }
 }
 pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, mut k: i32) {
-    UnsafeCxxVector::push_back(
-        (v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut k).bind(),
-    );
+    UnsafeCxxVector::push_back((v).bind(), (&mut k).bind());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
@@ -52,30 +49,14 @@ pub unsafe fn run_1(mut h: *mut S) {
     });
     let mut pv: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut (*h).v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-    UnsafeCxxVector::push_back(
-        (pv as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut {
-            ((UnsafeCxxVector::size(
-                ((pv).cast_const()
-                    as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                    .bind(),
-            )) as i32)
-        })
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (pv).bind(),
+        (&mut { ((UnsafeCxxVector::size(((pv).cast_const()).bind())) as i32) }).bind(),
     );
     assert!(
-        (((UnsafeCxxVector::size(
-            (&mut (*h).v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (2_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut (*h).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                0_usize
-            )) == (7)))
-            && ((*UnsafeCxxVector::element(
-                (&mut (*h).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                1_usize
-            )) == (1))
+        (((UnsafeCxxVector::size((&mut (*h).v).bind())) == (2_usize))
+            && ((*UnsafeCxxVector::element((&mut (*h).v).bind(), 0_usize)) == (7)))
+            && ((*UnsafeCxxVector::element((&mut (*h).v).bind(), 1_usize)) == (1))
     );
     assert!((((*h).tag) == (7)));
 }

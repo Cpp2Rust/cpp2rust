@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back((m1 .as_pointer() ).bind(), ((__tmp_0 ).clone()).bind()) } } ;
+                match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back_rvalue((m1 .as_pointer() ).bind(), ((__tmp_0 ).clone()).bind()) } } ;
             }
             i.prefix_inc();
         }
@@ -404,7 +404,7 @@ fn main_0() -> i32 {
         )));
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             ({ (*pair4.borrow()).0.as_pointer() }).bind(),
             (__tmp_1.as_pointer()).bind(),
         )

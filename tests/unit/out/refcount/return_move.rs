@@ -90,7 +90,7 @@ pub fn ret_vec_local_13() -> CxxVector<i32, CxxStdAllocator<i32>> {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     return {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| MoveConstructible::move_constructor( __this, (v .as_pointer() ).bind() ));

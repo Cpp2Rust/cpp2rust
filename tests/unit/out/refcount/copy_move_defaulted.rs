@@ -644,7 +644,7 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_0,) => {
-                CxxVector::push_back((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
             }
         }
     };
@@ -718,7 +718,7 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<Buffer , CxxStdAllocator<Buffer > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back((bufs.as_pointer()).bind(), (r.as_pointer()).bind());
+    CxxVector::push_back_rvalue((bufs.as_pointer()).bind(), (r.as_pointer()).bind());
     {
         let __init: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -754,7 +754,7 @@ fn main_0() -> i32 {
     let o1: Value<Owner> = Rc::new(RefCell::new(<Owner>::default()));
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(5));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(o1.as_pointer(), data)).bind(),
             (__tmp_2.as_pointer()).bind(),
         )
@@ -923,7 +923,7 @@ fn main_0() -> i32 {
         (*a1.borrow_mut()).v = 3;
         ({
             let __tmp_3: Value<i32> = Rc::new(RefCell::new(4));
-            CxxVector::push_back(
+            CxxVector::push_back_rvalue(
                 (field_ptr!(a1.as_pointer(), w)).bind(),
                 (__tmp_3.as_pointer()).bind(),
             )

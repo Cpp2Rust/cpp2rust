@@ -20,9 +20,7 @@ pub unsafe fn f_0(mut bytes: UnsafeCxxInitializerList<i32>) -> usize {
         __v
     }))
         as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-    let mut n: usize = UnsafeCxxInitializerList::size(
-        (&mut bytes as LvalueRef<Const<UnsafeCxxInitializerList<i32>>>).bind(),
-    );
+    let mut n: usize = UnsafeCxxInitializerList::size((&mut bytes).bind());
     {
         let __p = buf;
         if !__p.is_null() {
@@ -53,29 +51,15 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
+    assert!(((UnsafeCxxVector::size((&mut v).bind())) == (3_usize)));
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-        )) == (3_usize))
-    );
-    assert!(
-        ((((*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            0_usize
-        )) + (*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            1_usize
-        ))) + (*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            2_usize
-        ))) == (15))
+        ((((*UnsafeCxxVector::element((&mut v).bind(), 0_usize))
+            + (*UnsafeCxxVector::element((&mut v).bind(), 1_usize)))
+            + (*UnsafeCxxVector::element((&mut v).bind(), 2_usize)))
+            == (15))
     );
     let mut l: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([7, 8]);
-    assert!(
-        ((UnsafeCxxInitializerList::size(
-            (&mut l as LvalueRef<Const<UnsafeCxxInitializerList<i32>>>).bind()
-        )) == (2_usize))
-    );
+    assert!(((UnsafeCxxInitializerList::size((&mut l).bind())) == (2_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

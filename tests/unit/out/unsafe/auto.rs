@@ -23,22 +23,12 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 1).bind(),
-    );
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 2).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 1).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 2).bind());
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v).bind()),
+        UnsafeCxxVector::end((&mut v).bind()),
     ) {
         let mut elem: i32 = (*elem.iter_deref());
         sum += elem;

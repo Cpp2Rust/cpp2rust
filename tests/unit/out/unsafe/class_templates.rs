@@ -18,36 +18,20 @@ pub struct MyContainer_int_ {
 }
 impl MyContainer_int_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty(
-            (&(*this).vec_ as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind(),
-        );
+        return UnsafeCxxVector::empty((&(*this).vec_).bind());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size(
-            (&(*this).vec_ as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind(),
-        );
+        return UnsafeCxxVector::size((&(*this).vec_).bind());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut i32 {
-        return &mut *UnsafeCxxVector::back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
-        );
+        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
-        );
+        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const i32) {
-        UnsafeCxxVector::push_back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
-            (item).bind(),
-        );
+        UnsafeCxxVector::push_back((&mut (*this).vec_).bind(), (item).bind());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -78,45 +62,20 @@ pub struct MyContainer_char_ {
 }
 impl MyContainer_char_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty(
-            (&(*this).vec_
-                as LvalueRef<
-                    Const<UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>>,
-                >)
-                .bind(),
-        );
+        return UnsafeCxxVector::empty((&(*this).vec_).bind());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size(
-            (&(*this).vec_
-                as LvalueRef<
-                    Const<UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>>,
-                >)
-                .bind(),
-        );
+        return UnsafeCxxVector::size((&(*this).vec_).bind());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut libc::c_char {
-        return &mut *UnsafeCxxVector::back(
-            (&mut (*this).vec_
-                as LvalueRef<UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>>)
-                .bind(),
-        );
+        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back(
-            (&mut (*this).vec_
-                as LvalueRef<UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>>)
-                .bind(),
-        );
+        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const libc::c_char) {
-        UnsafeCxxVector::push_back(
-            (&mut (*this).vec_
-                as LvalueRef<UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>>>)
-                .bind(),
-            (item).bind(),
-        );
+        UnsafeCxxVector::push_back((&mut (*this).vec_).bind(), (item).bind());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -149,36 +108,20 @@ pub struct MyContainer_float_ {
 }
 impl MyContainer_float_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty(
-            (&(*this).vec_ as LvalueRef<Const<UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>>>)
-                .bind(),
-        );
+        return UnsafeCxxVector::empty((&(*this).vec_).bind());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size(
-            (&(*this).vec_ as LvalueRef<Const<UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>>>)
-                .bind(),
-        );
+        return UnsafeCxxVector::size((&(*this).vec_).bind());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut f32 {
-        return &mut *UnsafeCxxVector::back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>>)
-                .bind(),
-        );
+        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>>)
-                .bind(),
-        );
+        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const f32) {
-        UnsafeCxxVector::push_back(
-            (&mut (*this).vec_ as LvalueRef<UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>>>)
-                .bind(),
-            (item).bind(),
-        );
+        UnsafeCxxVector::push_back((&mut (*this).vec_).bind(), (item).bind());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -317,17 +260,8 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut ev as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        (&mut { Elem { i: 2 } }).bind(),
-    );
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut ev as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-            0_usize
-        )
-        .i) == (2))
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut ev).bind(), (&mut { Elem { i: 2 } }).bind());
+    assert!(((*UnsafeCxxVector::element((&mut ev).bind(), 0_usize).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));

@@ -17,15 +17,15 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v1.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v1.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back((v1.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v1.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back((v1.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v1.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
     });
     let mut sum: i32 = 0;
     'loop_: for x in IterRange::new(
@@ -67,21 +67,27 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_3,) => CxxVector::push_back((v2.as_pointer()).bind(), ((__tmp_3).clone()).bind()),
+        (__tmp_3,) => {
+            CxxVector::push_back_rvalue((v2.as_pointer()).bind(), ((__tmp_3).clone()).bind())
+        }
     };
     match (Rc::new(RefCell::new(
         (CxxVector::element((v1.as_pointer()).bind(), 1_usize)),
     ))
     .as_pointer(),)
     {
-        (__tmp_4,) => CxxVector::push_back((v2.as_pointer()).bind(), ((__tmp_4).clone()).bind()),
+        (__tmp_4,) => {
+            CxxVector::push_back_rvalue((v2.as_pointer()).bind(), ((__tmp_4).clone()).bind())
+        }
     };
     match (Rc::new(RefCell::new(
         (CxxVector::element((v1.as_pointer()).bind(), 2_usize)),
     ))
     .as_pointer(),)
     {
-        (__tmp_5,) => CxxVector::push_back((v2.as_pointer()).bind(), ((__tmp_5).clone()).bind()),
+        (__tmp_5,) => {
+            CxxVector::push_back_rvalue((v2.as_pointer()).bind(), ((__tmp_5).clone()).bind())
+        }
     };
     'loop_: for p in IterRange::new(
         CxxVector::begin((v2.as_pointer()).bind()),

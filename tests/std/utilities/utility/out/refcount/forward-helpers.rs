@@ -124,7 +124,7 @@ pub fn test_4() {
         __bytes.push(0);
         __bytes
     }));
-    CxxVector::push_back((strings.as_pointer()).bind(), (text.as_pointer()).bind());
+    CxxVector::push_back_rvalue((strings.as_pointer()).bind(), (text.as_pointer()).bind());
     assert!(
         ({
             match (CxxVector::element((strings.as_pointer()).bind(), 0_usize),) {

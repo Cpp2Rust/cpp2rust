@@ -49,36 +49,43 @@ impl TestAllocator_double_ {
         };
     }
 }
-pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
-pub unsafe fn fn_1(v: *mut Vec<i32>, mut v3: Vec<i32>) {
-    (*v).push_moved(&mut 20);
+pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32, TestAllocator_int_>) {}
+pub unsafe fn fn_1(
+    v: *mut UnsafeCxxVector<i32, TestAllocator_int_>,
+    mut v3: UnsafeCxxVector<i32, TestAllocator_int_>,
+) {
+    UnsafeCxxVector::push_back_rvalue((v).bind(), (&mut 20).bind());
     let mut x: i32 = 0_i32;
-    let mut v4: *mut Vec<i32> = (&mut v3 as *mut Vec<i32>);
-    let mut v2: Vec<i32> = Vec::new();
-    v2.push_moved(&mut 0);
-    v2.push_moved(&mut 1);
-    v2.push_moved(&mut 3);
-    x = (&mut (*v))[(2_usize)];
-    v2[(0_usize)] = 1;
-    (&mut (*if true {
-        (&mut v3 as *mut Vec<i32>)
-    } else {
-        (v)
-    }))[(0_usize)] = 7;
-    (&mut (*v4))[(1_usize)] = 13;
+    let mut v4: *mut UnsafeCxxVector<i32, TestAllocator_int_> =
+        (&mut v3 as *mut UnsafeCxxVector<i32, TestAllocator_int_>);
+    let mut v2: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 0).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 1).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 3).bind());
+    x = *UnsafeCxxVector::element((v).bind(), 2_usize);
+    *UnsafeCxxVector::element((&mut v2).bind(), 0_usize) = 1;
+    *UnsafeCxxVector::element(
+        (if true {
+            (&mut v3 as *mut UnsafeCxxVector<i32, TestAllocator_int_>)
+        } else {
+            (v)
+        })
+        .bind(),
+        0_usize,
+    ) = 7;
+    *UnsafeCxxVector::element((v4).bind(), 1_usize) = 13;
     assert!(((x) == (6)));
-    assert!((((&mut (*v))[0]) == (4)));
-    assert!((((&mut (*v))[(1_usize)]) == (5)));
-    assert!((((&mut (*v))[(2_usize)]) == (6)));
-    assert!(
-        ((*{
-            let __n = (*v).len() - 1;
-            &mut (&mut (*v))[__n]
-        }) == (20))
-    );
-    assert!(((v3[(0_usize)]) == (7)));
-    assert!(((v3[(1_usize)]) == (13)));
-    (*v).push_moved(&mut 20);
+    assert!(((*UnsafeCxxVector::front((v).bind())) == (4)));
+    assert!(((*UnsafeCxxVector::element((v).bind(), 1_usize)) == (5)));
+    assert!(((*UnsafeCxxVector::element((v).bind(), 2_usize)) == (6)));
+    assert!(((*UnsafeCxxVector::back((v).bind())) == (20)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 0_usize)) == (7)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 1_usize)) == (13)));
+    UnsafeCxxVector::push_back_rvalue((v).bind(), (&mut 20).bind());
 }
 pub fn main() {
     unsafe {
@@ -87,269 +94,257 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: Vec<i32> = Vec::new();
-    assert!(((v1.len()) == (0_usize)));
-    assert!(v1.is_empty());
-    v1.push_moved(&mut 1);
-    assert!(!(v1.is_empty()));
-    v1.pop();
-    assert!(v1.is_empty());
-    let mut s1: usize = v1.len();
-    v1.resize_with(100_usize, || 0_i32);
-    assert!(((v1.len()) == (100_usize)));
-    assert!(((v1[(99_usize)]) == (0)));
-    v1[(0_usize)] = 40;
-    v1[(99_usize)] = 50;
-    assert!(((v1[(0_usize)]) == (40)));
-    assert!(((v1[(99_usize)]) == (50)));
-    let mut v2: Vec<i32> = Vec::new();
-    assert!(((v2.len()) == (0_usize)));
-    v2.push_moved(&mut 1);
-    v2.push_moved(&mut 2);
-    v2.push_moved(&mut 3);
-    assert!(((v2.len()) == (3_usize)));
-    {
-        let mut __tmp_9 = { <UnsafeRandomAccessIterator<i32>>::from(v2.begin()) };
-        let pos = __tmp_9.iter_distance(&UnsafeRandomAccessIterator::Vec(v2.as_mut_ptr())) as usize;
-        v2.remove(pos);
-        (__tmp_9).clone()
+    let mut v1: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
-    assert!(((v2.len()) == (2_usize)));
-    assert!(((v2[(0_usize)]) == (2)));
-    assert!(((v2[(1_usize)]) == (3)));
-    {
-        let mut __tmp_10: i32 = 100;
-        {
-            let pos = <UnsafeRandomAccessIterator<i32>>::from(v2.begin())
-                .iter_distance(&UnsafeRandomAccessIterator::Vec(v2.as_mut_ptr()))
-                as usize;
-            UnsafeRandomAccessIterator::Vec(
-                v2.insert_mut(pos, move_constructed(&mut *&mut __tmp_10)),
-            )
-        }
+    assert!(((UnsafeCxxVector::size((&mut v1).bind())) == (0_usize)));
+    assert!(UnsafeCxxVector::empty((&mut v1).bind()));
+    UnsafeCxxVector::push_back_rvalue((&mut v1).bind(), (&mut 1).bind());
+    assert!(!(UnsafeCxxVector::empty((&mut v1).bind())));
+    UnsafeCxxVector::pop_back((&mut v1).bind());
+    assert!(UnsafeCxxVector::empty((&mut v1).bind()));
+    let mut s1: usize = UnsafeCxxVector::size((&mut v1).bind());
+    UnsafeCxxVector::resize((&mut v1).bind(), 100_usize);
+    assert!(((UnsafeCxxVector::size((&mut v1).bind())) == (100_usize)));
+    assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 99_usize)) == (0)));
+    *UnsafeCxxVector::element((&mut v1).bind(), 0_usize) = 40;
+    *UnsafeCxxVector::element((&mut v1).bind(), 99_usize) = 50;
+    assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 0_usize)) == (40)));
+    assert!(((*UnsafeCxxVector::element((&mut v1).bind(), 99_usize)) == (50)));
+    let mut v2: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
-    copy_0(copy_constructed(&mut v2));
-    assert!(((v2.len()) == (3_usize)));
-    assert!(((v2[(0_usize)]) == (100)));
-    assert!(((v2[(1_usize)]) == (2)));
-    assert!(((v2[(2_usize)]) == (3)));
-    let mut s2: usize = v2.len();
-    let mut v3: Vec<i32> = Vec::from_fn(100_usize, |_| copy_constructed(&mut 1));
-    assert!(((v3.len()) == (100_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v2).bind())) == (0_usize)));
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 1).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 2).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 3).bind());
+    assert!(((UnsafeCxxVector::size((&mut v2).bind())) == (3_usize)));
+    UnsafeCxxVector::erase(
+        (&mut v2).bind(),
+        <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::begin((&mut v2).bind())),
+    );
+    assert!(((UnsafeCxxVector::size((&mut v2).bind())) == (2_usize)));
+    assert!(((*UnsafeCxxVector::element((&mut v2).bind(), 0_usize)) == (2)));
+    assert!(((*UnsafeCxxVector::element((&mut v2).bind(), 1_usize)) == (3)));
+    {
+        let mut __tmp_9: i32 = 100;
+        UnsafeCxxVector::insert_rvalue(
+            (&mut v2).bind(),
+            <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::begin((&mut v2).bind())),
+            (&mut __tmp_9).bind(),
+        )
+    };
+    copy_0({
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor(&raw mut __v, (&mut v2).bind());
+        __v
+    });
+    assert!(((UnsafeCxxVector::size((&mut v2).bind())) == (3_usize)));
+    assert!(((*UnsafeCxxVector::element((&mut v2).bind(), 0_usize)) == (100)));
+    assert!(((*UnsafeCxxVector::element((&mut v2).bind(), 1_usize)) == (2)));
+    assert!(((*UnsafeCxxVector::element((&mut v2).bind(), 2_usize)) == (3)));
+    let mut s2: usize = UnsafeCxxVector::size((&mut v2).bind());
+    let mut v3: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (100_usize, (&mut 1).bind()));
+        __v
+    };
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (100)) {
             'for_body: {
-                assert!(((v3[(i as usize)]) == (1)));
+                assert!(((*UnsafeCxxVector::element((&mut v3).bind(), (i as usize))) == (1)));
             }
             i.prefix_inc();
         }
     }
-    let mut v6: Vec<f64> = Vec::from_fn(s2, |_| copy_constructed(&mut 2_f64));
-    assert!(((v6.len()) == (s2)));
+    let mut v6: UnsafeCxxVector<f64, TestAllocator_double_> = {
+        let mut __v: UnsafeCxxVector<f64, TestAllocator_double_> = ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (s2, (&mut 2_f64).bind()));
+        __v
+    };
+    assert!(((UnsafeCxxVector::size((&mut v6).bind())) == (s2)));
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < (s2)) {
             'for_body: {
-                assert!(((v6[(i as usize)]) == (2_f64)));
+                assert!(((*UnsafeCxxVector::element((&mut v6).bind(), (i as usize))) == (2_f64)));
             }
             i.prefix_inc();
         }
     }
-    let mut p1: *const f64 = (v6.as_mut_ptr()).cast_const();
+    let mut p1: *const f64 = (UnsafeCxxVector::data((&mut v6).bind())).cast_const();
     assert!(((*p1) == (2_f64)));
-    let mut p2: *mut i32 = v3.as_mut_ptr();
+    let mut p2: *mut i32 = UnsafeCxxVector::data((&mut v3).bind());
     assert!(((*p2) == (1)));
-    assert!(((v3[(0_usize)]) == (1)));
-    assert!(((v3[(1_usize)]) == (1)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 0_usize)) == (1)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 1_usize)) == (1)));
     (*p2) = (99_f64 as i32);
     assert!(((*p2) == (99)));
-    assert!(((v3[(0_usize)]) == (99)));
-    assert!(((v3[(1_usize)]) == (1)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 0_usize)) == (99)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 1_usize)) == (1)));
     p2.prefix_inc();
     (*p2) = 98;
-    assert!(((v3[(0_usize)]) == (99)));
-    assert!(((v3[(1_usize)]) == (98)));
-    assert!(((v3.capacity()) == (100_usize)));
-    assert!(((v3.len()) == (100_usize)));
-    if 200_usize > v3.capacity() as usize {
-        let len_0 = v3.len();
-        v3.reserve_exact(200_usize - len_0 as usize);
-    };
-    assert!(((v3.capacity()) == (200_usize)));
-    assert!(((v3.len()) == (100_usize)));
-    if 50_usize > v3.capacity() as usize {
-        let len_0 = v3.len();
-        v3.reserve_exact(50_usize - len_0 as usize);
-    };
-    assert!(((v3.capacity()) == (200_usize)));
-    assert!(((v3.len()) == (100_usize)));
-    if 200_usize > v3.capacity() as usize {
-        let len_0 = v3.len();
-        v3.reserve_exact(200_usize - len_0 as usize);
-    };
-    assert!(((v3.capacity()) == (200_usize)));
-    assert!(((v3.len()) == (100_usize)));
-    if 201_usize > v3.capacity() as usize {
-        let len_0 = v3.len();
-        v3.reserve_exact(201_usize - len_0 as usize);
-    };
-    assert!(((v3.capacity()) == (201_usize)));
-    assert!(((v3.len()) == (100_usize)));
-    assert!(
-        ((*{
-            let __n = v2.len() - 1;
-            &mut v2[__n]
-        }) == (3))
-    );
-    assert!(
-        ((*{
-            let __n = v3.len() - 1;
-            &mut v3[__n]
-        }) == (1))
-    );
-    assert!(
-        ((*{
-            let __n = v6.len() - 1;
-            &mut v6[__n]
-        }) == (2_f64))
-    );
-    let ref0: *mut f64 = {
-        let __n = v6.len() - 1;
-        &raw mut v6[__n]
-    };
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 0_usize)) == (99)));
+    assert!(((*UnsafeCxxVector::element((&mut v3).bind(), 1_usize)) == (98)));
+    assert!(((UnsafeCxxVector::capacity((&mut v3).bind())) == (100_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
+    UnsafeCxxVector::reserve((&mut v3).bind(), 200_usize);
+    assert!(((UnsafeCxxVector::capacity((&mut v3).bind())) == (200_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
+    UnsafeCxxVector::reserve((&mut v3).bind(), 50_usize);
+    assert!(((UnsafeCxxVector::capacity((&mut v3).bind())) == (200_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
+    UnsafeCxxVector::reserve((&mut v3).bind(), 200_usize);
+    assert!(((UnsafeCxxVector::capacity((&mut v3).bind())) == (200_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
+    UnsafeCxxVector::reserve((&mut v3).bind(), 201_usize);
+    assert!(((UnsafeCxxVector::capacity((&mut v3).bind())) == (201_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind())) == (100_usize)));
+    assert!(((*UnsafeCxxVector::back((&mut v2).bind())) == (3)));
+    assert!(((*UnsafeCxxVector::back((&mut v3).bind())) == (1)));
+    assert!(((*UnsafeCxxVector::back((&mut v6).bind())) == (2_f64)));
+    let ref0: *mut f64 = &mut *UnsafeCxxVector::back((&mut v6).bind());
     (*ref0) = 5_f64;
-    assert!(
-        ((*{
-            let __n = v6.len() - 1;
-            &mut v6[__n]
-        }) == (5_f64))
-    );
-    let mut x0: f64 = (*{
-        let __n = v6.len() - 1;
-        &mut v6[__n]
-    });
+    assert!(((*UnsafeCxxVector::back((&mut v6).bind())) == (5_f64)));
+    let mut x0: f64 = *UnsafeCxxVector::back((&mut v6).bind());
     assert!(((x0) == (5_f64)));
     x0 = 6_f64;
-    assert!(
-        ((*{
-            let __n = v6.len() - 1;
-            &mut v6[__n]
-        }) == (5_f64))
-    );
+    assert!(((*UnsafeCxxVector::back((&mut v6).bind())) == (5_f64)));
     let mut idx: i32 = 0;
-    assert!(((v6[(idx as usize)]) == (2_f64)));
-    assert!(((v6[(s2).wrapping_sub(1_usize)]) == (5_f64)));
-    let ref1: *mut f64 = &raw mut v6[(s2).wrapping_sub(1_usize)];
+    assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (idx as usize))) == (2_f64)));
+    assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize))) == (5_f64)));
+    let ref1: *mut f64 = &mut *UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize));
     (*ref1) += 1.5_f64;
-    assert!(((v6[(s2).wrapping_sub(1_usize)]) == (6.5_f64)));
-    let mut x1: f64 = v6[(s2).wrapping_sub(1_usize)];
+    assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize))) == (6.5_f64)));
+    let mut x1: f64 = *UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize));
     assert!(((x1) == (6.5_f64)));
     x1 -= 1.5_f64;
-    assert!(((v6[(s2).wrapping_sub(1_usize)]) == (6.5_f64)));
-    let mut v7: Vec<i32> = Vec::new();
-    let mut v8: Vec<i32> = Vec::new();
-    v7.push_moved(&mut 4);
-    v7.push_moved(&mut 5);
-    v7.push_moved(&mut 6);
-    v8.push_moved(&mut 8);
-    v8.push_moved(&mut 9);
-    fn_1(&mut v7, copy_constructed(&mut v8));
+    assert!(((*UnsafeCxxVector::at((&mut v6).bind(), (s2).wrapping_sub(1_usize))) == (6.5_f64)));
+    let mut v7: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    let mut v8: UnsafeCxxVector<i32, TestAllocator_int_> = {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v7).bind(), (&mut 4).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v7).bind(), (&mut 5).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v7).bind(), (&mut 6).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v8).bind(), (&mut 8).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v8).bind(), (&mut 9).bind());
+    fn_1(&mut v7, {
+        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor(&raw mut __v, (&mut v8).bind());
+        __v
+    });
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
-    let mut v9: Vec<u32> = {
-        let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<u32> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_16).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v9: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v9.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v9).bind())) == (3_usize)));
     assert!(
-        (((v9[(0_usize)]) == (1_u32)) && ((v9[(1_usize)]) == (2_u32)))
-            && ((v9[(2_usize)]) == (3_u32))
+        (((*UnsafeCxxVector::element((&mut v9).bind(), 0_usize)) == (1_u32))
+            && ((*UnsafeCxxVector::element((&mut v9).bind(), 1_usize)) == (2_u32)))
+            && ((*UnsafeCxxVector::element((&mut v9).bind(), 2_usize)) == (3_u32))
     );
-    let mut v10: Vec<u64> = {
-        let mut __tmp_17 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<u64> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_17).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v10: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
+        let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u64, UnsafeCxxStdAllocator<u64>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u64, UnsafeCxxStdAllocator<u64>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v10.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v10).bind())) == (3_usize)));
     assert!(
-        (((v10[(0_usize)]) == (1_u64)) && ((v10[(1_usize)]) == (2_u64)))
-            && ((v10[(2_usize)]) == (3_u64))
+        (((*UnsafeCxxVector::element((&mut v10).bind(), 0_usize)) == (1_u64))
+            && ((*UnsafeCxxVector::element((&mut v10).bind(), 1_usize)) == (2_u64)))
+            && ((*UnsafeCxxVector::element((&mut v10).bind(), 2_usize)) == (3_u64))
     );
-    let mut v11: Vec<i32> = {
-        let mut __tmp_18 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<i32> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_18).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v11: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v11.len()) == (3_usize)));
-    assert!((((v11[(0_usize)]) == (1)) && ((v11[(1_usize)]) == (2))) && ((v11[(2_usize)]) == (3)));
+    assert!(((UnsafeCxxVector::size((&mut v11).bind())) == (3_usize)));
+    assert!(
+        (((*UnsafeCxxVector::element((&mut v11).bind(), 0_usize)) == (1))
+            && ((*UnsafeCxxVector::element((&mut v11).bind(), 1_usize)) == (2)))
+            && ((*UnsafeCxxVector::element((&mut v11).bind(), 2_usize)) == (3))
+    );
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
-    let mut v12: Vec<u32> = {
-        let mut __tmp_19 = { src1.as_ptr().add(src1.len()) };
-        let mut __v: Vec<u32> = Vec::new();
-        let mut __it = src1.as_ptr();
-        while <*const u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_19).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v12: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::end(LvalueRef::bind(&raw mut __v)),
+            src1.as_ptr(),
+            src1.as_ptr().add(src1.len()),
+        );
         __v
     };
-    assert!(((v12.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v12).bind())) == (3_usize)));
     assert!(
-        (((v12[(0_usize)]) == (1_u32)) && ((v12[(1_usize)]) == (2_u32)))
-            && ((v12[(2_usize)]) == (3_u32))
+        (((*UnsafeCxxVector::element((&mut v12).bind(), 0_usize)) == (1_u32))
+            && ((*UnsafeCxxVector::element((&mut v12).bind(), 1_usize)) == (2_u32)))
+            && ((*UnsafeCxxVector::element((&mut v12).bind(), 2_usize)) == (3_u32))
     );
     let mut buf: [u8; 5] = [10_u8, 20_u8, 30_u8, 40_u8, 50_u8];
     let mut start: *const u8 = (buf.as_mut_ptr()).cast_const();
     let mut len: usize = 5_usize;
-    let mut v13: Vec<u8> = {
-        let mut __tmp_20 = { start.offset((len) as isize) };
-        let mut __v: Vec<u8> = Vec::new();
-        let mut __it = start;
-        while <*const u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_20).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v13: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
+        let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u8, UnsafeCxxStdAllocator<u8>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u8, UnsafeCxxStdAllocator<u8>>::end(LvalueRef::bind(&raw mut __v)),
+            start,
+            start.offset((len) as isize),
+        );
         __v
     };
-    assert!(((v13.len()) == (5_usize)));
-    assert!(((v13[(0_usize)] as i32) == (10)) && ((v13[(4_usize)] as i32) == (50)));
-    assert!(((((s1).wrapping_add(s2)).wrapping_add(((v2[0_usize]) as usize))) == (103_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v13).bind())) == (5_usize)));
+    assert!(
+        (((*UnsafeCxxVector::element((&mut v13).bind(), 0_usize)) as i32) == (10))
+            && (((*UnsafeCxxVector::element((&mut v13).bind(), 4_usize)) as i32) == (50))
+    );
+    assert!(
+        ((((s1).wrapping_add(s2))
+            .wrapping_add(((*UnsafeCxxVector::at((&mut v2).bind(), 0_usize)) as usize)))
+            == (103_usize))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

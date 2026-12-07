@@ -118,23 +118,9 @@ pub unsafe fn test_4() {
         (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    UnsafeCxxVector::push_back(
-        (&mut strings
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
-        (&mut text).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut strings).bind(), (&mut text).bind());
     assert!(
-        *UnsafeCxxVector::element(
-            (&mut strings
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
-            0_usize
-        ) == {
+        *UnsafeCxxVector::element((&mut strings).bind(), 0_usize) == {
             std::slice::from_raw_parts(
                 c"text".as_ptr(),
                 (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,

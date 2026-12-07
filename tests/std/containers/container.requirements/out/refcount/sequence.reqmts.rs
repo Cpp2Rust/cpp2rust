@@ -62,13 +62,12 @@ pub fn test_0() {
         object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >);
         move_constructed(&__v.as_pointer())
     }));
-    ({
-        (*longs.borrow()).insert_66_struct_p38_insert_range_by_conversion_function_Ratio_ptr_void(
-            <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind())),
-            ratios.decay(),
-            ratios.decay().offset((2) as isize),
-        )
-    });
+    CxxVector::insert_iterators(
+        (longs.as_pointer()).bind(),
+        <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind())),
+        ratios.decay(),
+        ratios.decay().offset((2) as isize),
+    );
     assert!(
         ((CxxVector::element((longs.as_pointer()).bind(), 0_usize).read()) == 1_i64)
             && ((CxxVector::element((longs.as_pointer()).bind(), 1_usize).read()) == 2_i64)
@@ -101,13 +100,12 @@ pub fn test_1() {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
         move_constructed(&__v.as_pointer())
     }));
-    ({
-        (*ints.borrow()).insert_66_struct_p38_insert_range_best_conversion_function_Level_ptr_void(
-            <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind())),
-            levels.decay(),
-            levels.decay().offset((2) as isize),
-        )
-    });
+    CxxVector::insert_iterators(
+        (ints.as_pointer()).bind(),
+        <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind())),
+        levels.decay(),
+        levels.decay().offset((2) as isize),
+    );
     assert!(
         ((CxxVector::element((ints.as_pointer()).bind(), 0_usize).read()) == 3)
             && ((CxxVector::element((ints.as_pointer()).bind(), 1_usize).read()) == 4)

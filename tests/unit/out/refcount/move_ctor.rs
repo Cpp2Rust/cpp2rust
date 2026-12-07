@@ -174,12 +174,12 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_0,) => {
-                CxxVector::push_back((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
             }
         }
     };
     object!(f, MoveOnly::constructor_1(8));
-    CxxVector::push_back((vec_.as_pointer()).bind(), (f.as_pointer()).bind());
+    CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), (f.as_pointer()).bind());
     assert!(
         (CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 7)
             && (CxxVector::element((vec_.as_pointer()).bind(), 1_usize).with(|__s| __s.v) == 8)
@@ -232,7 +232,7 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_2,) => {
-                CxxVector::push_back((nv.as_pointer()).bind(), ((__tmp_2).clone()).bind())
+                CxxVector::push_back_rvalue((nv.as_pointer()).bind(), ((__tmp_2).clone()).bind())
             }
         }
     };

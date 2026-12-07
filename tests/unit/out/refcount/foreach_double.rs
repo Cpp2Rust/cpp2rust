@@ -17,15 +17,15 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
     });
     let mut square: i32 = 0;
     'loop_: for e1 in IterRange::new(
@@ -99,7 +99,7 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back(
+    CxxVector::push_back_rvalue(
         (m.as_pointer()).bind(),
         ((v1.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>()).bind(),
     );
@@ -107,7 +107,7 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back(
+    CxxVector::push_back_rvalue(
         (m.as_pointer()).bind(),
         ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>()).bind(),
     );
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back(
+    CxxVector::push_back_rvalue(
         (m.as_pointer()).bind(),
         ((v3.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>()).bind(),
     );

@@ -58,13 +58,8 @@ pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
     return (s.len() - 1);
 }
 pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
-    return ((*UnsafeCxxVector::element(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        0_usize,
-    )) + (*UnsafeCxxVector::element(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        1_usize,
-    )));
+    return ((*UnsafeCxxVector::element((&mut v).bind(), 0_usize))
+        + (*UnsafeCxxVector::element((&mut v).bind(), 1_usize)));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt(o);

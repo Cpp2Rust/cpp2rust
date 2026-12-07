@@ -57,29 +57,15 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    ({
-        let ___position: UnsafeRandomAccessIterator<i64> =
-            <UnsafeRandomAccessIterator<i64>>::from(UnsafeCxxVector::end(
-                (&mut longs as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>).bind(),
-            ));
-        let ___first: *mut p38_insert_range_by_conversion_function_Ratio = ratios.as_mut_ptr();
-        let ___last: *mut p38_insert_range_by_conversion_function_Ratio =
-            ratios.as_mut_ptr().offset((2) as isize);
-        longs.insert_66_struct_p38_insert_range_by_conversion_function_Ratio_ptr_void(
-            ___position,
-            ___first,
-            ___last,
-        )
-    });
+    UnsafeCxxVector::insert_iterators(
+        (&mut longs).bind(),
+        <UnsafeRandomAccessIterator<i64>>::from(UnsafeCxxVector::end((&mut longs).bind())),
+        ratios.as_mut_ptr(),
+        ratios.as_mut_ptr().offset((2) as isize),
+    );
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut longs as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>).bind(),
-            0_usize
-        )) == (1_i64))
-            && ((*UnsafeCxxVector::element(
-                (&mut longs as LvalueRef<UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>>).bind(),
-                1_usize
-            )) == (2_i64))
+        ((*UnsafeCxxVector::element((&mut longs).bind(), 0_usize)) == (1_i64))
+            && ((*UnsafeCxxVector::element((&mut longs).bind(), 1_usize)) == (2_i64))
     );
 }
 #[repr(C)]
@@ -109,29 +95,15 @@ pub unsafe fn test_1() {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    ({
-        let ___position: UnsafeRandomAccessIterator<i32> =
-            <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::end(
-                (&mut ints as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            ));
-        let ___first: *mut p38_insert_range_best_conversion_function_Level = levels.as_mut_ptr();
-        let ___last: *mut p38_insert_range_best_conversion_function_Level =
-            levels.as_mut_ptr().offset((2) as isize);
-        ints.insert_66_struct_p38_insert_range_best_conversion_function_Level_ptr_void(
-            ___position,
-            ___first,
-            ___last,
-        )
-    });
+    UnsafeCxxVector::insert_iterators(
+        (&mut ints).bind(),
+        <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::end((&mut ints).bind())),
+        levels.as_mut_ptr(),
+        levels.as_mut_ptr().offset((2) as isize),
+    );
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut ints as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            0_usize
-        )) == (3))
-            && ((*UnsafeCxxVector::element(
-                (&mut ints as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                1_usize
-            )) == (4))
+        ((*UnsafeCxxVector::element((&mut ints).bind(), 0_usize)) == (3))
+            && ((*UnsafeCxxVector::element((&mut ints).bind(), 1_usize)) == (4))
     );
 }
 pub fn main() {

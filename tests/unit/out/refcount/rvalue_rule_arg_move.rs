@@ -51,7 +51,7 @@ fn main_0() -> i32 {
     CxxVector::reserve((v.as_pointer()).bind(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    CxxVector::insert(
+    CxxVector::insert_rvalue(
         (v.as_pointer()).bind(),
         <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind())),
         (a.as_pointer()).bind(),

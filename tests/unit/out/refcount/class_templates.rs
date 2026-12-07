@@ -273,7 +273,7 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));
-        CxxVector::push_back((ev.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((ev.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     assert!((CxxVector::element((ev.as_pointer()).bind(), 0_usize).with(|__s| __s.i) == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));

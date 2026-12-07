@@ -96,7 +96,7 @@ v1 .as_pointer() } ).bind() ));
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     assert!((a == 5));
     assert!((CxxVector::size((v1.as_pointer()).bind()) == 2_usize));

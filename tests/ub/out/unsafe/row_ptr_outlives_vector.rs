@@ -57,18 +57,7 @@ pub unsafe fn second_row_0() -> *mut i32 {
         __v
     };
     return UnsafeCxxVector::data(
-        (&mut *UnsafeCxxVector::element(
-            (&mut rows
-                as LvalueRef<
-                    UnsafeCxxVector<
-                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                    >,
-                >)
-                .bind(),
-            1_usize,
-        ) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-            .bind(),
+        (&mut *UnsafeCxxVector::element((&mut rows).bind(), 1_usize)).bind(),
     );
 }
 pub fn main() {

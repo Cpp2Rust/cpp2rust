@@ -38,10 +38,7 @@ unsafe fn main_0() -> i32 {
             };
         },
         || -> i32 {
-            return ((UnsafeCxxVector::size(
-                (&mut v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                    .bind(),
-            )) as i32);
+            return ((UnsafeCxxVector::size((&mut v).bind())) as i32);
         }
     );
     let mut g: FnPtr<fn() -> i32> = f.copy_from();

@@ -24,22 +24,15 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                UnsafeCxxVector::push_back(
-                    (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                    (&mut i).bind(),
-                );
+                UnsafeCxxVector::push_back((&mut v).bind(), (&mut i).bind());
             }
             i.prefix_inc();
         }
     }
     let mut sum: i32 = 0;
     'loop_: for x in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v).bind()),
+        UnsafeCxxVector::end((&mut v).bind()),
     ) {
         let mut x: i32 = (*x.iter_deref());
         sum += x;

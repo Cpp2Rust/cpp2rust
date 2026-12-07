@@ -112,21 +112,10 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v2 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 3).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v2).bind(), (&mut 3).bind());
     assert!(((a) == (5)));
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut v1 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-        )) == (2_usize))
-    );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut v2 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-        )) == (3_usize))
-    );
+    assert!(((UnsafeCxxVector::size((&mut v1).bind())) == (2_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v2).bind())) == (3_usize)));
     let mut p1: Pair = Pair {
         first: 1,
         second: 2,

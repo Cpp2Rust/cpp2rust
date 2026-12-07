@@ -48,38 +48,23 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve(
-        (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        4_usize,
-    );
+    UnsafeCxxVector::reserve((&mut v).bind(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    UnsafeCxxVector::insert(
-        (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        )),
+    UnsafeCxxVector::insert_rvalue(
+        (&mut v).bind(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind())),
         (&mut a).bind(),
     );
     UnsafeCxxVector::insert(
-        (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end(
-            (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-        )),
+        (&mut v).bind(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind())),
         (&mut b).bind(),
     );
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && ((*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-            0_usize,
-        )
-        .v) == (1)))
-        && ((*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>).bind(),
-            1_usize,
-        )
-        .v) == (2));
+        && ((*UnsafeCxxVector::element((&mut v).bind(), 0_usize).v) == (1)))
+        && ((*UnsafeCxxVector::element((&mut v).bind(), 1_usize).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,

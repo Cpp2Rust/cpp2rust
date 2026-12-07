@@ -86,10 +86,7 @@ pub unsafe fn ret_vec_local_13() -> UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 1).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 1).bind());
     return {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
@@ -140,11 +137,7 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut { ret_vec_12(ret_vec_local_13(),) }
-                as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (1_usize))
+        ((UnsafeCxxVector::size((&mut { ret_vec_12(ret_vec_local_13(),) }).bind())) == (1_usize))
     );
     assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));
     return 0;

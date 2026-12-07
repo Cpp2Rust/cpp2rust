@@ -48,7 +48,7 @@ pub fn test_1() {
             x: 5,
             y: 6,
         }));
-    CxxVector::push_back((points.as_pointer()).bind(), (element.as_pointer()).bind());
+    CxxVector::push_back_rvalue((points.as_pointer()).bind(), (element.as_pointer()).bind());
     assert!(
         (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.x) == 5)
             && (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.y) == 6)
@@ -88,7 +88,7 @@ pub fn test_2() {
             move_constructed(&__v.as_pointer())
         }));
     object!(element, p10_move_constructor_A::constructor_1(2));
-    CxxVector::push_back((values.as_pointer()).bind(), (element.as_pointer()).bind());
+    CxxVector::push_back_rvalue((values.as_pointer()).bind(), (element.as_pointer()).bind());
     assert!((CxxVector::element((values.as_pointer()).bind(), 0_usize).with(|__s| __s.value) == 2));
     assert!(({ (*element.borrow()).value } == 0));
 }

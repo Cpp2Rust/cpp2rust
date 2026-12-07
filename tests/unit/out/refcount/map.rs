@@ -590,7 +590,7 @@ fn main_0() -> i32 {
             'for_body: {
                 ({
                     let __tmp_52: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    CxxVector::push_back(
+                    CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind(),
                         (__tmp_52.as_pointer()).bind(),
                     )
@@ -605,7 +605,7 @@ fn main_0() -> i32 {
             'for_body: {
                 ({
                     let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    CxxVector::push_back(
+                    CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind(),
                         (__tmp_53.as_pointer()).bind(),
                     )
@@ -620,7 +620,7 @@ fn main_0() -> i32 {
             'for_body: {
                 ({
                     let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    CxxVector::push_back(
+                    CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind(),
                         (__tmp_54.as_pointer()).bind(),
                     )

@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     {
         CxxVector::front((v.as_pointer()).bind()).with_mut(|__v| *__v = *__v + 5)

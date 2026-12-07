@@ -49,7 +49,9 @@ pub fn run_1(mut h: Ptr<S>) {
     ))
     .as_pointer(),)
     {
-        (__tmp_0,) => CxxVector::push_back(((pv).clone()).bind(), ((__tmp_0).clone()).bind()),
+        (__tmp_0,) => {
+            CxxVector::push_back_rvalue(((pv).clone()).bind(), ((__tmp_0).clone()).bind())
+        }
     };
     assert!(
         ((CxxVector::size((field_ptr!(h, v)).bind()) == 2_usize)

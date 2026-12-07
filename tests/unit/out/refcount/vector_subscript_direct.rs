@@ -58,7 +58,7 @@ impl Default for Holder {
 pub fn push_and_index_0(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        CxxVector::push_back(((v).clone()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue(((v).clone()).bind(), (__tmp_0.as_pointer()).bind())
     });
     return (((CxxVector::size(((v).clone()).bind())) as i32) - 1);
 }
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
     CxxVector::element((field_ptr!(h.as_pointer(), values)).bind(), 1_usize).write(6);
     ({
         let __tmp_1: Value<Point> = Rc::new(RefCell::new(Point { x: 1, y: 2 }));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), points)).bind(),
             (__tmp_1.as_pointer()).bind(),
         )
@@ -195,8 +195,8 @@ fn main_0() -> i32 {
         );
         move_constructed(&__v.as_pointer())
     }));
-    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0 )).as_pointer()).bind()) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_2,) => { CxxVector::push_back((grid .as_pointer() ).bind(), ((__tmp_2 ).clone()).bind()) } } ;
-    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0 )).as_pointer()).bind()) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_3,) => { CxxVector::push_back((grid .as_pointer() ).bind(), ((__tmp_3 ).clone()).bind()) } } ;
+    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0 )).as_pointer()).bind()) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_2,) => { CxxVector::push_back_rvalue((grid .as_pointer() ).bind(), ((__tmp_2 ).clone()).bind()) } } ;
+    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0 )).as_pointer()).bind()) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_3,) => { CxxVector::push_back_rvalue((grid .as_pointer() ).bind(), ((__tmp_3 ).clone()).bind()) } } ;
     CxxVector::element(
         (CxxVector::element((grid.as_pointer()).bind(), 1_usize)).bind(),
         2_usize,

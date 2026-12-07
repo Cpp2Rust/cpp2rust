@@ -35,16 +35,8 @@ pub unsafe fn test_2() {
         __v
     };
     let cvec: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &vec_;
-    UnsafeCxxVector::push_back(
-        (((cvec).cast_mut()) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 2).bind(),
-    );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut vec_ as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (2_usize))
-    );
+    UnsafeCxxVector::push_back_rvalue(((cvec).cast_mut()).bind(), (&mut 2).bind());
+    assert!(((UnsafeCxxVector::size((&mut vec_).bind())) == (2_usize)));
 }
 pub fn main() {
     unsafe {

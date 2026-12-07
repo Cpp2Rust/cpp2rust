@@ -107,12 +107,8 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
 pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for value in IterRange::new(
-        UnsafeCxxVector::begin_const(
-            (values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-        ),
-        UnsafeCxxVector::end_const(
-            (values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-        ),
+        UnsafeCxxVector::begin_const((values).bind()),
+        UnsafeCxxVector::end_const((values).bind()),
     ) {
         let mut value: i32 = (*value.iter_deref());
         total += value;
@@ -155,7 +151,7 @@ unsafe fn main_0() -> i32 {
                 make_0(&raw mut __tmp_2, &mut calls);
                 &mut __tmp_2
             })
-            .values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+            .values)
                 .bind(),
             (((calls) - (2)) as usize),
         )

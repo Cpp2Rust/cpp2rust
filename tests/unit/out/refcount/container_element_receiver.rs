@@ -89,7 +89,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Map::new()));
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(8));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_1,) => {
                     ({

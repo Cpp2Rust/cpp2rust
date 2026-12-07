@@ -26,7 +26,7 @@ pub fn test_2() {
     let cvec: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = vec_.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back(((cvec).clone()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue(((cvec).clone()).bind(), (__tmp_0.as_pointer()).bind())
     });
     assert!((CxxVector::size((vec_.as_pointer()).bind()) == 2_usize));
 }

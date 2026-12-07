@@ -13,7 +13,7 @@ pub fn fn_0(
     let v3: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new(v3));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(20));
-        CxxVector::push_back(((v).clone()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue(((v).clone()).bind(), (__tmp_0.as_pointer()).bind())
     });
     let mut x: i32 = 0_i32;
     let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
@@ -23,15 +23,15 @@ pub fn fn_0(
     let mut v4: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (v3.as_pointer());
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
     });
     ({
         let __tmp_3: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_3.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_3.as_pointer()).bind())
     });
     x = (CxxVector::element(((v).clone()).bind(), 2_usize).read());
     CxxVector::element((v2.as_pointer()).bind(), 0_usize).write(1);
@@ -54,7 +54,7 @@ pub fn fn_0(
     assert!(((CxxVector::element((v3.as_pointer()).bind(), 1_usize).read()) == 13));
     ({
         let __tmp_4: Value<i32> = Rc::new(RefCell::new(20));
-        CxxVector::push_back(((v).clone()).bind(), (__tmp_4.as_pointer()).bind())
+        CxxVector::push_back_rvalue(((v).clone()).bind(), (__tmp_4.as_pointer()).bind())
     });
 }
 pub fn main() {
@@ -72,23 +72,23 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_5: Value<i32> = Rc::new(RefCell::new(4));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_5.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_5.as_pointer()).bind())
     });
     ({
         let __tmp_6: Value<i32> = Rc::new(RefCell::new(5));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_6.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_6.as_pointer()).bind())
     });
     ({
         let __tmp_7: Value<i32> = Rc::new(RefCell::new(6));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_7.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_7.as_pointer()).bind())
     });
     ({
         let __tmp_8: Value<i32> = Rc::new(RefCell::new(8));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_8.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_8.as_pointer()).bind())
     });
     ({
         let __tmp_9: Value<i32> = Rc::new(RefCell::new(9));
-        CxxVector::push_back((v2.as_pointer()).bind(), (__tmp_9.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v2.as_pointer()).bind(), (__tmp_9.as_pointer()).bind())
     });
     ({
         fn_0(v.as_pointer(), {

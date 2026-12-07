@@ -63,7 +63,9 @@ fn main_0() -> i32 {
     }))
     .as_pointer(),)
     {
-        (__tmp_0,) => CxxVector::push_back((row.as_pointer()).bind(), ((__tmp_0).clone()).bind()),
+        (__tmp_0,) => {
+            CxxVector::push_back_rvalue((row.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+        }
     };
     match (Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
@@ -72,7 +74,9 @@ fn main_0() -> i32 {
     }))
     .as_pointer(),)
     {
-        (__tmp_1,) => CxxVector::push_back((row.as_pointer()).bind(), ((__tmp_1).clone()).bind()),
+        (__tmp_1,) => {
+            CxxVector::push_back_rvalue((row.as_pointer()).bind(), ((__tmp_1).clone()).bind())
+        }
     };
     CxxVector::element((v.as_pointer()).bind(), 0_usize).with_mut(
         |__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| {
@@ -86,7 +90,9 @@ fn main_0() -> i32 {
     }))
     .as_pointer(),)
     {
-        (__tmp_2,) => CxxVector::push_back((row.as_pointer()).bind(), ((__tmp_2).clone()).bind()),
+        (__tmp_2,) => {
+            CxxVector::push_back_rvalue((row.as_pointer()).bind(), ((__tmp_2).clone()).bind())
+        }
     };
     CxxVector::element((v.as_pointer()).bind(), 1_usize).with_mut(
         |__v: &mut Vec<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>| {
@@ -133,7 +139,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_4, __tmp_6) => {
-            CxxVector::push_back(((__tmp_4).clone()).bind(), ((__tmp_6).clone()).bind())
+            CxxVector::push_back_rvalue(((__tmp_4).clone()).bind(), ((__tmp_6).clone()).bind())
         }
     };
     assert!(

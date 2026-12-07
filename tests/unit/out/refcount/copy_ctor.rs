@@ -298,9 +298,12 @@ fn main_0() -> i32 {
             && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
-    let vec_: Value<Vec<Counted>> = Rc::new(RefCell::new(Vec::new()));
-    CopyConstructible::push_copied(&vec_.as_pointer(), a.as_pointer());
-    assert!(({ (*vec_.borrow())[0_usize].v } == 1));
+    let vec_: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<Counted , CxxStdAllocator<Counted > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back((vec_.as_pointer()).bind(), (a.as_pointer()).bind());
+    assert!((CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
@@ -346,36 +349,25 @@ fn main_0() -> i32 {
         )
     });
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
-    let mut range: Vec<Counted> = {
-        let __v: Value<Vec<Counted>> = Rc::new(RefCell::new(Vec::new()));
-        let __it: Value<RandomAccessIterator<Counted>> =
-            Rc::new(RefCell::new(vec_.decay().begin()));
-        let __last: Value<RandomAccessIterator<Counted>> =
-            Rc::new(RefCell::new(vec_.decay().end()));
-        while <RandomAccessIterator<Counted> as NotEqualComparable>::is_not_equal(
-            __it.as_pointer().bind(),
-            __last.as_pointer().bind(),
-        ) {
-            let __i = __v.borrow().len();
-            __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<Counted>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
-            );
-            __it.borrow_mut().iter_inc();
-        }
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((range[0_usize].v == 1) && (copies_0.with(|rc| *rc.borrow()) == (before + 2)));
-    let selfs: Value<Vec<SelfPtr>> = Rc::new(RefCell::new(Vec::new()));
-    selfs.with_mut(|__b0| {
-        if 2_usize > (*__b0).capacity() as usize {
-            let len_0 = (*__b0).len();
-            (*__b0).reserve_exact(2_usize - len_0 as usize);
-        }
-    });
+    let range: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<Counted , CxxStdAllocator<Counted > >);
+        CxxVector::insert_iterators(
+            LvalueRef::bind(__v.as_pointer()),
+            CxxVector::end(LvalueRef::bind(__v.as_pointer())),
+            CxxVector::begin((vec_.as_pointer()).bind()),
+            CxxVector::end((vec_.as_pointer()).bind()),
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    assert!(
+        (CxxVector::element((range.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 1)
+            && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
+    );
+    let selfs: Value<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<SelfPtr , CxxStdAllocator<SelfPtr > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::reserve((selfs.as_pointer()).bind(), 2_usize);
     {
         let __tmp_1: Value<SelfPtr> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -383,24 +375,27 @@ fn main_0() -> i32 {
             __tmp_1.as_pointer()
         },)
         {
-            (__tmp_0,) => MoveConstructible::push_moved(&selfs.as_pointer(), (__tmp_0).clone()),
+            (__tmp_0,) => {
+                CxxVector::push_back_rvalue((selfs.as_pointer()).bind(), ((__tmp_0).clone()).bind())
+            }
         }
     };
     object!(self_src, SelfPtr::constructor_1());
-    CopyConstructible::push_copied(&selfs.as_pointer(), self_src.as_pointer());
+    CxxVector::push_back((selfs.as_pointer()).bind(), (self_src.as_pointer()).bind());
     assert!(
-        ({ { (*selfs.borrow())[0_usize].self_.clone() } } == { (selfs.decay().offset(0_usize)) })
-            && ({ { (*selfs.borrow())[1_usize].self_.clone() } } == {
-                (selfs.decay().offset(1_usize))
-            })
+        ({
+            CxxVector::element((selfs.as_pointer()).bind(), 0_usize).with(|__s| __s.self_.clone())
+        } == { (CxxVector::element((selfs.as_pointer()).bind(), 0_usize)) })
+            && ({
+                CxxVector::element((selfs.as_pointer()).bind(), 1_usize)
+                    .with(|__s| __s.self_.clone())
+            } == { (CxxVector::element((selfs.as_pointer()).bind(), 1_usize)) })
     );
-    let temps: Value<Vec<Counted>> = Rc::new(RefCell::new(Vec::new()));
-    temps.with_mut(|__b0| {
-        if 1_usize > (*__b0).capacity() as usize {
-            let len_0 = (*__b0).len();
-            (*__b0).reserve_exact(1_usize - len_0 as usize);
-        }
-    });
+    let temps: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<Counted , CxxStdAllocator<Counted > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::reserve((temps.as_pointer()).bind(), 1_usize);
     {
         let __tmp_3: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -408,11 +403,13 @@ fn main_0() -> i32 {
             __tmp_3.as_pointer()
         },)
         {
-            (__tmp_2,) => MoveConstructible::push_moved(&temps.as_pointer(), (__tmp_2).clone()),
+            (__tmp_2,) => {
+                CxxVector::push_back_rvalue((temps.as_pointer()).bind(), ((__tmp_2).clone()).bind())
+            }
         }
     };
     assert!(
-        ({ (*temps.borrow())[0_usize].v } == 30)
+        (CxxVector::element((temps.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 30)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3))
     );
     return 0;

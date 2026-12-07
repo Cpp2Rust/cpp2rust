@@ -17,11 +17,11 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<u32> = Rc::new(RefCell::new(67305985_u32));
-        CxxVector::push_back((vec_.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<u32> = Rc::new(RefCell::new(134678021_u32));
-        CxxVector::push_back((vec_.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     let mut bytes: Ptr<u8> = CxxVector::data((vec_.as_pointer()).bind()).reinterpret_cast::<u8>();
     assert!((((elem!(bytes, 0).read()) as i32) == 1));

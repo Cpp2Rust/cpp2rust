@@ -20,59 +20,34 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 1).bind(),
-    );
-    UnsafeCxxVector::push_back(
-        (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 2).bind(),
-    );
-    UnsafeCxxVector::push_back(
-        (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        (&mut 3).bind(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v1).bind(), (&mut 1).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v1).bind(), (&mut 2).bind());
+    UnsafeCxxVector::push_back_rvalue((&mut v1).bind(), (&mut 3).bind());
     let mut sum: i32 = 0;
     'loop_: for x in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v1).bind()),
+        UnsafeCxxVector::end((&mut v1).bind()),
     ) {
         let mut x: i32 = (*x.iter_deref());
         sum += (*x.prefix_inc());
     }
     'loop_: for x in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v1).bind()),
+        UnsafeCxxVector::end((&mut v1).bind()),
     ) {
         let x: i32 = (*x.iter_deref());
         sum += x;
     }
     'loop_: for x in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v1).bind()),
+        UnsafeCxxVector::end((&mut v1).bind()),
     ) {
         let x: *mut i32 = &mut (*x.iter_deref());
         (*x) += 10;
     }
     'loop_: for x in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v1).bind()),
+        UnsafeCxxVector::end((&mut v1).bind()),
     ) {
         let x: *const i32 = &(*x.iter_deref());
         sum += (*x);
@@ -83,84 +58,42 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
-        (&mut {
-            (&mut *UnsafeCxxVector::element(
-                (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                0_usize,
-            ) as *mut i32)
-        })
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v2).bind(),
+        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 0_usize) as *mut i32) }).bind(),
     );
-    UnsafeCxxVector::push_back(
-        (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
-        (&mut {
-            (&mut *UnsafeCxxVector::element(
-                (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                1_usize,
-            ) as *mut i32)
-        })
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v2).bind(),
+        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 1_usize) as *mut i32) }).bind(),
     );
-    UnsafeCxxVector::push_back(
-        (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
-        (&mut {
-            (&mut *UnsafeCxxVector::element(
-                (&mut v1 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-                2_usize,
-            ) as *mut i32)
-        })
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v2).bind(),
+        (&mut { (&mut *UnsafeCxxVector::element((&mut v1).bind(), 2_usize) as *mut i32) }).bind(),
     );
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v2).bind()),
+        UnsafeCxxVector::end((&mut v2).bind()),
     ) {
         let mut p: *mut i32 = (*p.iter_deref());
         (*p) += 5;
     }
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v2).bind()),
+        UnsafeCxxVector::end((&mut v2).bind()),
     ) {
         let p: *mut i32 = (*p.iter_deref());
         sum += (*p);
     }
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v2).bind()),
+        UnsafeCxxVector::end((&mut v2).bind()),
     ) {
         let mut p: *mut i32 = (*p.iter_deref());
         (*p) += 5;
     }
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
-        UnsafeCxxVector::end(
-            (&mut v2 as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
-                .bind(),
-        ),
+        UnsafeCxxVector::begin((&mut v2).bind()),
+        UnsafeCxxVector::end((&mut v2).bind()),
     ) {
         let mut p: *const i32 = (*p.iter_deref()).cast_const();
         sum += (*p);

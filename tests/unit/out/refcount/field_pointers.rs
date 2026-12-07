@@ -63,7 +63,7 @@ impl Outer {
     pub fn push(this: Ptr<Self>, mut k: i32) {
         ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
-            CxxVector::push_back((field_ptr!(this, v)).bind(), (__tmp_0.as_pointer()).bind())
+            CxxVector::push_back_rvalue((field_ptr!(this, v)).bind(), (__tmp_0.as_pointer()).bind())
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {

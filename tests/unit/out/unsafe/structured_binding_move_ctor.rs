@@ -139,40 +139,12 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut __decomp_3.xs
-                as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (3_usize))
-    );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut __decomp_3.ys
-                as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind()
-        )) == (2_usize))
-    );
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut __decomp_3.xs as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
-            2_usize
-        )) == (3))
-    );
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut __decomp_3.ys as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
-                .bind(),
-            0_usize
-        )) == (4))
-    );
-    assert!(UnsafeCxxVector::empty(
-        (&mut h.xs as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-    ));
-    assert!(UnsafeCxxVector::empty(
-        (&mut h.ys as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-    ));
+    assert!(((UnsafeCxxVector::size((&mut __decomp_3.xs).bind())) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut __decomp_3.ys).bind())) == (2_usize)));
+    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.xs).bind(), 2_usize)) == (3)));
+    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.ys).bind(), 0_usize)) == (4)));
+    assert!(UnsafeCxxVector::empty((&mut h.xs).bind()));
+    assert!(UnsafeCxxVector::empty((&mut h.ys).bind()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

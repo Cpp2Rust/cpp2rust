@@ -32,26 +32,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut v
-                as LvalueRef<
-                    UnsafeCxxVector<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                        UnsafeCxxStdAllocator<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                        >,
-                    >,
-                >)
-                .bind(),
+            (&mut v).bind(),
             (RvalueRef::<
                 Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
             >::bind(&raw mut __init),),
@@ -62,26 +43,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut v
-                as LvalueRef<
-                    UnsafeCxxVector<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                        UnsafeCxxStdAllocator<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                        >,
-                    >,
-                >)
-                .bind(),
+            (&mut v).bind(),
             (RvalueRef::<
                 Vec<UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>>,
             >::bind(&raw mut __init),),
@@ -95,12 +57,8 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut row
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut row).bind(),
         (&mut {
             std::slice::from_raw_parts(
                 c"a".as_ptr(),
@@ -110,12 +68,8 @@ unsafe fn main_0() -> i32 {
         })
             .bind(),
     );
-    UnsafeCxxVector::push_back(
-        (&mut row
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut row).bind(),
         (&mut {
             std::slice::from_raw_parts(
                 c"bc".as_ptr(),
@@ -125,36 +79,9 @@ unsafe fn main_0() -> i32 {
         })
             .bind(),
     );
-    *UnsafeCxxVector::element(
-        (&mut v
-            as LvalueRef<
-                UnsafeCxxVector<
-                    Vec<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                    UnsafeCxxStdAllocator<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                    >,
-                >,
-            >)
-            .bind(),
-        0_usize,
-    )
-    .push((row).clone());
-    UnsafeCxxVector::push_back(
-        (&mut row
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
+    *UnsafeCxxVector::element((&mut v).bind(), 0_usize).push((row).clone());
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut row).bind(),
         (&mut {
             std::slice::from_raw_parts(
                 c"def".as_ptr(),
@@ -164,83 +91,15 @@ unsafe fn main_0() -> i32 {
         })
             .bind(),
     );
-    *UnsafeCxxVector::element(
-        (&mut v
-            as LvalueRef<
-                UnsafeCxxVector<
-                    Vec<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                    UnsafeCxxStdAllocator<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                    >,
-                >,
-            >)
-            .bind(),
-        1_usize,
-    )
-    .push((row).clone());
-    *UnsafeCxxVector::element(
-        (&mut v
-            as LvalueRef<
-                UnsafeCxxVector<
-                    Vec<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                    UnsafeCxxStdAllocator<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                    >,
-                >,
-            >)
-            .bind(),
-        1_usize,
-    )
-    .push_mut({
+    *UnsafeCxxVector::element((&mut v).bind(), 1_usize).push((row).clone());
+    *UnsafeCxxVector::element((&mut v).bind(), 1_usize).push_mut({
         let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     });
-    UnsafeCxxVector::push_back(
-        (match ((&mut *UnsafeCxxVector::element(
-            (&mut v
-                as LvalueRef<
-                    UnsafeCxxVector<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                        UnsafeCxxStdAllocator<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                        >,
-                    >,
-                >)
-                .bind(),
-            1_usize,
-        )
+    UnsafeCxxVector::push_back_rvalue(
+        (match ((&mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)
             as *mut Vec<
                 UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
             >),)
@@ -249,44 +108,12 @@ unsafe fn main_0() -> i32 {
                 let __n = (*__tmp_3).len() - 1;
                 &raw mut (&mut (*__tmp_3))[__n]
             }
-        }
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
+        })
+        .bind(),
         (&mut {
             {
                 let mut __tmp2 = (*UnsafeCxxVector::element(
-                    (&raw mut *UnsafeCxxVector::element(
-                        (&mut v
-                            as LvalueRef<
-                                UnsafeCxxVector<
-                                    Vec<
-                                        UnsafeCxxVector<
-                                            Vec<libc::c_char>,
-                                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                        >,
-                                    >,
-                                    UnsafeCxxStdAllocator<
-                                        Vec<
-                                            UnsafeCxxVector<
-                                                Vec<libc::c_char>,
-                                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                            >,
-                                        >,
-                                    >,
-                                >,
-                            >)
-                            .bind(),
-                        0_usize,
-                    )[0]
-                        as LvalueRef<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >)
-                        .bind(),
+                    (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)[0]).bind(),
                     1_usize,
                 ))
                 .clone();
@@ -303,106 +130,15 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((UnsafeCxxVector::size(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize
-            )[0]
-                as LvalueRef<
-                    Const<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                >)
-                .bind()
+            (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)[0]).bind()
         )) == (2_usize))
     );
     assert!(
         ((UnsafeCxxVector::size(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                1_usize
-            )[0]
-                as LvalueRef<
-                    Const<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                >)
-                .bind()
+            (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)[0]).bind()
         )) == (3_usize))
             && (*UnsafeCxxVector::element(
-                (&raw mut *UnsafeCxxVector::element(
-                    (&mut v
-                        as LvalueRef<
-                            UnsafeCxxVector<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                                UnsafeCxxStdAllocator<
-                                    Vec<
-                                        UnsafeCxxVector<
-                                            Vec<libc::c_char>,
-                                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                        >,
-                                    >,
-                                >,
-                            >,
-                        >)
-                        .bind(),
-                    1_usize
-                )[0]
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >)
-                    .bind(),
+                (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)[0]).bind(),
                 2_usize
             ) == {
                 std::slice::from_raw_parts(
@@ -414,29 +150,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         *UnsafeCxxVector::element(
-            (match ((&mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                1_usize
-            )
+            (match ((&mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)
                 as *mut Vec<
                     UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
                 >),)
@@ -447,11 +161,8 @@ unsafe fn main_0() -> i32 {
                         &raw mut (&mut (*__tmp_5))[__n]
                     }
                 }
-            }
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            })
+            .bind(),
             0_usize
         ) == {
             std::slice::from_raw_parts(
@@ -478,33 +189,7 @@ unsafe fn main_0() -> i32 {
     };
     match (
         (&mut *UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut copy
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize,
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut copy).bind(), 0_usize)[0]).bind(),
             0_usize,
         ) as *mut Vec<libc::c_char>),
         (&mut {
@@ -520,33 +205,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     (*match ((&mut *UnsafeCxxVector::element(
-        (&raw mut *UnsafeCxxVector::element(
-            (&mut v
-                as LvalueRef<
-                    UnsafeCxxVector<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                        UnsafeCxxStdAllocator<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                        >,
-                    >,
-                >)
-                .bind(),
-            0_usize,
-        )[0]
-            as LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >)
-            .bind(),
+        (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)[0]).bind(),
         1_usize,
     ) as *mut Vec<libc::c_char>),)
     {
@@ -559,33 +218,7 @@ unsafe fn main_0() -> i32 {
     }) = ('B' as libc::c_char);
     assert!(
         (*UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)[0]).bind(),
             0_usize
         ) == {
             std::slice::from_raw_parts(
@@ -594,33 +227,7 @@ unsafe fn main_0() -> i32 {
             )
             .to_vec()
         }) && (*UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut copy
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut copy).bind(), 0_usize)[0]).bind(),
             0_usize
         ) == {
             std::slice::from_raw_parts(
@@ -632,33 +239,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (*UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)[0]).bind(),
             1_usize
         ) == {
             std::slice::from_raw_parts(
@@ -667,33 +248,7 @@ unsafe fn main_0() -> i32 {
             )
             .to_vec()
         }) && (*UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut copy
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                0_usize
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut copy).bind(), 0_usize)[0]).bind(),
             1_usize
         ) == {
             std::slice::from_raw_parts(
@@ -703,59 +258,10 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
-    *UnsafeCxxVector::element(
-        (&mut v
-            as LvalueRef<
-                UnsafeCxxVector<
-                    Vec<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                    UnsafeCxxStdAllocator<
-                        Vec<
-                            UnsafeCxxVector<
-                                Vec<libc::c_char>,
-                                UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                            >,
-                        >,
-                    >,
-                >,
-            >)
-            .bind(),
-        1_usize,
-    )
-    .remove(0);
+    *UnsafeCxxVector::element((&mut v).bind(), 1_usize).remove(0);
     assert!(
         *UnsafeCxxVector::element(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut v
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                1_usize
-            )[0]
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
+            (&raw mut *UnsafeCxxVector::element((&mut v).bind(), 1_usize)[0]).bind(),
             0_usize
         ) == {
             std::slice::from_raw_parts(
@@ -767,54 +273,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((UnsafeCxxVector::size(
-            (&raw mut *UnsafeCxxVector::element(
-                (&mut copy
-                    as LvalueRef<
-                        UnsafeCxxVector<
-                            Vec<
-                                UnsafeCxxVector<
-                                    Vec<libc::c_char>,
-                                    UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                >,
-                            >,
-                            UnsafeCxxStdAllocator<
-                                Vec<
-                                    UnsafeCxxVector<
-                                        Vec<libc::c_char>,
-                                        UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                                    >,
-                                >,
-                            >,
-                        >,
-                    >)
-                    .bind(),
-                1_usize
-            )[0]
-                as LvalueRef<
-                    Const<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                >)
-                .bind()
+            (&raw mut *UnsafeCxxVector::element((&mut copy).bind(), 1_usize)[0]).bind()
         )) == (3_usize))
     );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut row
-                as LvalueRef<
-                    Const<
-                        UnsafeCxxVector<
-                            Vec<libc::c_char>,
-                            UnsafeCxxStdAllocator<Vec<libc::c_char>>,
-                        >,
-                    >,
-                >)
-                .bind()
-        )) == (3_usize))
-    );
+    assert!(((UnsafeCxxVector::size((&mut row).bind())) == (3_usize)));
     let mut d: Vec<i32> = Vec::new();
     let mut first: i32 = 1;
     let mut last: i32 = 2;

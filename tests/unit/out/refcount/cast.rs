@@ -245,16 +245,16 @@ pub fn vector_capacity_4() {
     CxxVector::reserve((v.as_pointer()).bind(), 4_usize);
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     let mut i0: usize = (CxxVector::element((v.as_pointer()).bind(), 0_usize)).to_int();
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
     });
     ({
         let __tmp_3: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_3.as_pointer()).bind())
+        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_3.as_pointer()).bind())
     });
     assert!(
         ((CxxVector::element((v.as_pointer()).bind(), 2_usize)).to_int()
@@ -339,14 +339,14 @@ pub fn nested_5() {
     CxxVector::reserve((field_ptr!(b.as_pointer(), items)).bind(), 4_usize);
     ({
         let __tmp_4: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind(),
             (__tmp_4.as_pointer()).bind(),
         )
     });
     ({
         let __tmp_5: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind(),
             (__tmp_5.as_pointer()).bind(),
         )
@@ -359,7 +359,7 @@ pub fn nested_5() {
     );
     ({
         let __tmp_6: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind(),
             (__tmp_6.as_pointer()).bind(),
         )

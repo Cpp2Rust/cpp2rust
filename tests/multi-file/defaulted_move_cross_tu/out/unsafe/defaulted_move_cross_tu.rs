@@ -39,10 +39,7 @@ pub struct T {
 }
 impl T {
     pub unsafe fn size(this: *const Self) -> i32 {
-        return ((UnsafeCxxVector::size(
-            (&(*this).v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
-                .bind(),
-        )) as i32);
+        return ((UnsafeCxxVector::size((&(*this).v).bind())) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -63,10 +60,7 @@ impl Default for T {
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
-    return ((((UnsafeCxxVector::size(
-        (&(*s).v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-    )) as i32)
-        + ((*s).n[(0) as usize]))
+    return ((((UnsafeCxxVector::size((&(*s).v).bind())) as i32) + ((*s).n[(0) as usize]))
         + ((*s).n[(1) as usize]));
 }
 pub fn main() {
@@ -106,14 +100,10 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         b,
         RvalueRef::bind(&mut a)
     ));
-    assert!(UnsafeCxxVector::empty(
-        (&mut a.v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-    ));
+    assert!(UnsafeCxxVector::empty((&mut a.v).bind()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(UnsafeCxxVector::empty(
-        (&mut b.v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
-    ));
+    assert!(UnsafeCxxVector::empty((&mut b.v).bind()));
     let mut t: T = T {
         v: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =

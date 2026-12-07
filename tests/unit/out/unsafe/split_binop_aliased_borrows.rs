@@ -28,20 +28,10 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-    );
-    let r: *const i32 = &*UnsafeCxxVector::element(
-        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-        1_usize,
-    );
+    let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind());
+    let r: *const i32 = &*UnsafeCxxVector::element((&mut v).bind(), 1_usize);
     (*p.iter_deref()) = (*r);
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
-            0_usize
-        )) == (2))
-    );
+    assert!(((*UnsafeCxxVector::element((&mut v).bind(), 0_usize)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -101,7 +101,9 @@ pub fn run_0(mut o: Ptr<S>) {
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
     match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => CxxVector::push_back((field_ptr!(o, v)).bind(), ((__tmp_0).clone()).bind()),
+        (__tmp_0,) => {
+            CxxVector::push_back_rvalue((field_ptr!(o, v)).bind(), ((__tmp_0).clone()).bind())
+        }
     };
     assert!(
         (CxxVector::size((field_ptr!(o, v)).bind()) == 1_usize)

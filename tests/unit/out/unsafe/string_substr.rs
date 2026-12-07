@@ -270,15 +270,10 @@ unsafe fn main_0() -> i32 {
     };
     let mut index: usize = 0_usize;
     {
-        out = match ((&mut *UnsafeCxxVector::element(
-            (&mut strings
-                as LvalueRef<
-                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-                >)
-                .bind(),
-            index.postfix_inc(),
-        ) as *const Vec<libc::c_char>),)
-        {
+        out = match (
+            (&mut *UnsafeCxxVector::element((&mut strings).bind(), index.postfix_inc())
+                as *const Vec<libc::c_char>),
+        ) {
             (__tmp_7,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(

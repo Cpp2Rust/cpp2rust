@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         );
         move_constructed(&__v.as_pointer())
     }));
-    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back((v .as_pointer() ).bind(), ((__tmp_0 ).clone()).bind()) } } ;
+    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back_rvalue((v .as_pointer() ).bind(), ((__tmp_0 ).clone()).bind()) } } ;
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

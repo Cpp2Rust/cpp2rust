@@ -26,7 +26,7 @@ pub fn test_0() {
         );
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::insert(
+    CxxVector::insert_rvalue(
         (pairs.as_pointer()).bind(),
         <RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>::from(CxxVector::end(
             (pairs.as_pointer()).bind(),
@@ -68,7 +68,7 @@ pub fn test_1() {
         );
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back((pairs.as_pointer()).bind(), (source.as_pointer()).bind());
+    CxxVector::push_back_rvalue((pairs.as_pointer()).bind(), (source.as_pointer()).bind());
     assert!(
         ((({
             (*(*CxxVector::element((pairs.as_pointer()).bind(), 0_usize)

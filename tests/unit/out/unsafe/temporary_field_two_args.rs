@@ -104,13 +104,8 @@ pub unsafe fn two_1(
     a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
     b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 ) -> i32 {
-    return ((*UnsafeCxxVector::element_const(
-        (a as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-        0_usize,
-    )) + (*UnsafeCxxVector::element_const(
-        (b as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
-        2_usize,
-    )));
+    return ((*UnsafeCxxVector::element_const((a).bind(), 0_usize))
+        + (*UnsafeCxxVector::element_const((b).bind(), 2_usize)));
 }
 pub fn main() {
     unsafe {

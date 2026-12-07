@@ -114,26 +114,13 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>).bind(),
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut vec_).bind(),
         (temporary!(MoveOnly::constructor_1(7))).bind(),
     );
     object!(d, MoveOnly::constructor_1(8));
-    assign!(
-        *UnsafeCxxVector::element(
-            (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
-                .bind(),
-            0_usize
-        ) = RvalueRef(d)
-    );
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
-                .bind(),
-            0_usize
-        )
-        .v) == (8))
-    );
+    assign!(*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize) = RvalueRef(d));
+    assert!(((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize).v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();

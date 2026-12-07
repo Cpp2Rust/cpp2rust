@@ -45,7 +45,7 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(s.as_pointer(), v)).bind(),
             (__tmp_0.as_pointer()).bind(),
         )

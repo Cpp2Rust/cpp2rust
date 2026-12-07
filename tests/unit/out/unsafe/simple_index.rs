@@ -28,14 +28,8 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    assert!(*UnsafeCxxVector::element(
-        (&mut v as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
-        0_usize
-    ));
-    let mut r: *mut bool = UnsafeCxxVector::element(
-        (&mut v as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
-        0_usize,
-    );
+    assert!(*UnsafeCxxVector::element((&mut v).bind(), 0_usize));
+    let mut r: *mut bool = UnsafeCxxVector::element((&mut v).bind(), 0_usize);
     let mut copy: *mut bool = r;
     assert!(*copy);
     return 0;

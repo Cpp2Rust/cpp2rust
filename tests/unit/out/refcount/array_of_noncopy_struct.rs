@@ -50,7 +50,7 @@ fn main_0() -> i32 {
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        CxxVector::push_back(
+        CxxVector::push_back_rvalue(
             (field_ptr!(arr.decay().offset(1), data)).bind(),
             (__tmp_0.as_pointer()).bind(),
         )
