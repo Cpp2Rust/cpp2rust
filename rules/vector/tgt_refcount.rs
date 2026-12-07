@@ -34,10 +34,9 @@ fn t14<T1>() -> Ptr<T1> {
 }
 
 fn f38(a0: usize, a1: LvalueRef<Const<bool>>) -> CxxVector<bool, CxxStdAllocator<bool>> {
-    object!(__v, CxxVector<bool, CxxStdAllocator<bool>>, |__this| Constructor::constructor(
-        __this,
-        (a0, a1)
-    ));
+    object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+        Constructor::constructor(__this, (a0, a1))
+    });
     move_constructed(&__v.as_pointer())
 }
 
@@ -65,7 +64,7 @@ fn f62<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> boo
 }
 
 fn f63<T1: Destructible + ZeroInitialization + ByteRepr, T2: 'static>() -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>);
+    object!(__v, CxxVector::<T1, T2>);
     move_constructed(&__v.as_pointer())
 }
 
@@ -86,7 +85,10 @@ fn f66<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) ->
 fn f67<T1: Destructible + DefaultConstructible + ZeroInitialization + 'static, T2: 'static>(
     a0: usize,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(__this, (a0,)));
+    object!(__v, CxxVector::<T1, T2>, |__this| Constructor::constructor(
+        __this,
+        (a0,)
+    ));
     move_constructed(&__v.as_pointer())
 }
 
@@ -152,7 +154,7 @@ fn f78<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: usize,
     a1: LvalueRef<Const<T1>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
+    object!(__v, CxxVector::<T1, T2>, |__this| Constructor::constructor(
         __this,
         (a0, a1)
     ));
@@ -177,7 +179,7 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
 fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
+    object!(__v, CxxVector::<T1, T2>, |__this| Constructor::constructor(
         __this,
         (a0,)
     ));
@@ -198,7 +200,7 @@ fn f92<
     a0: T3,
     a1: T3,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>);
+    object!(__v, CxxVector::<T1, T2>);
     CxxVector::insert_iterators(
         LvalueRef::bind(__v.as_pointer()),
         CxxVector::end(LvalueRef::bind(__v.as_pointer())),
@@ -295,18 +297,18 @@ fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(
 fn f108<T1: Destructible + 'static, T2: 'static>(
     a0: RvalueRef<CxxVector<T1, T2>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| MoveConstructible::move_constructor(
-        __this, a0
-    ));
+    object!(__v, CxxVector::<T1, T2>, |__this| {
+        MoveConstructible::move_constructor(__this, a0)
+    });
     move_constructed(&__v.as_pointer())
 }
 
 fn f110<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| CopyConstructible::copy_constructor(
-        __this, a0
-    ));
+    object!(__v, CxxVector::<T1, T2>, |__this| {
+        CopyConstructible::copy_constructor(__this, a0)
+    });
     move_constructed(&__v.as_pointer())
 }
 
