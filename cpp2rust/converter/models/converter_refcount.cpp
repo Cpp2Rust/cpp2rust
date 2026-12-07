@@ -910,72 +910,8 @@ ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
       GetNamedDeclAsString(decl));
 }
 
-bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
-  auto *sub_expr = expr->getSubExpr();
-  const char *method = GetIncDecMethod(expr->getOpcode());
-  if (!method) {
-    return false;
-  }
-
-  if (expr->isPrefix() && isAddrOf()) {
-    auto ptr = ConvertFreshObject(sub_expr);
-    auto name = NewTempName();
-    StrCat(std::format(
-        "{{ let {0} = {1}; {0}.with_mut(|__v| {{ __v.{2}(); }}); {0} }}", name,
-        ptr, method));
-    MarkFresh();
-    return true;
-  }
-
-  bool is_prefix = expr->isPrefix();
-  bool bind = false;
-  auto str = ConvertWrittenLValue(sub_expr, bind);
-
-  if (!pending_deref_.empty() && is_prefix && isLValue()) {
-    // The binding ends the borrows made to find the place.
-    bool fresh = pending_deref_.is_fresh();
-    auto ptr = pending_deref_.take();
-    auto name = NewTempName();
-    pending_deref_.set(std::format("{{ let {0} = {1}{2}; {0}.with_mut(|__v| "
-                                   "{{ __v.{3}(); }}); {0} }}",
-                                   name, ptr, fresh ? "" : ".clone()", method),
-                       /*fresh=*/true);
-    return true;
-  }
-
-  if (!pending_deref_.empty()) {
-    PushBrace brace(*this, bind);
-    auto place = TakeWrittenPlace(bind);
-    if (!is_prefix) {
-      StrCat(place, ".with_mut(|__v| __v.", method, "())");
-    } else if (isVoid()) {
-      StrCat(place, ".with_mut(|__v| { __v.", method, "(); })");
-    } else {
-      StrCat(place, ".with_mut(|__v| __v.", method, "().clone())");
-    }
-  } else if (!isVoid() &&
-             clang::isa<clang::MemberExpr>(sub_expr->IgnoreParens()) &&
-             !IsUnboxedPlace(sub_expr)) {
-    // The struct is borrowed in a block, which ends the borrow before the
-    // result is used, e.g., to write through a pointer into the struct.
-    if (!is_prefix) {
-      StrCat(std::format("{{ {}.{}() }}", str, method));
-    } else if (isLValue()) {
-      StrCat(std::format("(*{}.{}())", str, method));
-    } else {
-      StrCat(std::format("{{ {}.{}().clone() }}", str, method));
-    }
-  } else if (is_prefix && !isVoid()) {
-    StrCat(std::format("(*{}.{}())", str, method));
-    if (!isLValue()) {
-      SetValueFreshness(expr->getType());
-      return true;
-    }
-  } else {
-    StrCat(str, '.', method, "()");
-  }
-  MarkFresh();
-  return true;
+void ConverterRefCount::EmitPointedToRangeIterator(std::string_view name) {
+  StrCat(std::format("let {0} = Rc::new(RefCell::new({0}));", name));
 }
 
 bool ConverterRefCount::ConvertLValueConditional(

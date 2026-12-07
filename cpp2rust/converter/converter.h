@@ -505,15 +505,18 @@ public:
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  void EmitComparisonTraits(const clang::CXXRecordDecl *decl);
+  void EmitOperatorTraits(const clang::CXXRecordDecl *decl);
 
-  void EmitComparisons(std::span<const ComparisonTrait *const> traits,
-                       const Comparisons &comparisons);
+  void EmitOperators(std::span<const OperatorTrait *const> traits,
+                     const Operators &operators);
 
-  void EmitComparison(const ComparisonTrait &trait,
-                      const Comparisons &comparisons);
+  void EmitComparison(const OperatorTrait &trait, const Operators &operators);
 
-  void EmitComparisonBody(llvm::function_ref<void()> body);
+  void EmitOperator(const OperatorTrait &trait, const Operators &operators);
+
+  std::string GetOperatorResultAsString(clang::QualType type);
+
+  void EmitOperatorBody(llvm::function_ref<void()> body);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -704,7 +707,9 @@ public:
                                          std::string_view lhs_value = {},
                                          std::string_view rhs_value = {});
 
-  virtual bool ConvertIncAndDec(clang::UnaryOperator *expr);
+  bool ConvertIncAndDec(clang::UnaryOperator *expr);
+
+  virtual void EmitPointedToRangeIterator(std::string_view name);
 
   virtual bool VisitUnaryOperator(clang::UnaryOperator *expr);
 

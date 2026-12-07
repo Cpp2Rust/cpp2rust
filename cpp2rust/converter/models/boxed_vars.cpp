@@ -266,9 +266,8 @@ public:
   }
 
   bool VisitUnaryOperator(clang::UnaryOperator *expr) {
-    if (expr->isIncrementDecrementOp() &&
-        (expr->isPostfix() || expr->isPRValue())) {
-      AddValueUse(expr->getSubExpr(), /*write=*/true);
+    if (expr->isIncrementDecrementOp()) {
+      AddressUseVisitor(*this).Traverse(expr->getSubExpr());
     }
     return true;
   }
@@ -505,8 +504,10 @@ BoxedVars::BoxedVars(clang::ASTContext &ctx) : ctx_(ctx) {
 }
 
 bool BoxedVars::contains(const clang::VarDecl *decl) const {
-  return !range_iterators_.contains(decl) &&
-         (!CanUnbox(ctx_, decl) || address_taken_.contains(decl));
+  if (range_iterators_.contains(decl)) {
+    return address_taken_.contains(decl);
+  }
+  return !CanUnbox(ctx_, decl) || address_taken_.contains(decl);
 }
 
 namespace {

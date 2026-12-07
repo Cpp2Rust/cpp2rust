@@ -135,8 +135,6 @@ public:
 
   void ConvertDeclRefValue(clang::Expr *expr, clang::ValueDecl *decl) override;
 
-  bool ConvertIncAndDec(clang::UnaryOperator *expr) override;
-
   bool ConvertLValueConditional(clang::ConditionalOperator *expr) override;
 
   void ConvertConditionalBranch(clang::Expr *expr,
@@ -195,6 +193,8 @@ public:
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }
+  void EmitPointedToRangeIterator(std::string_view name) override;
+
   bool MayBePointedTo(const clang::VarDecl *var) override {
     return !IsUnboxedVar(var);
   }

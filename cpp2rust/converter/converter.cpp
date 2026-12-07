@@ -1051,7 +1051,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
     ConvertCXXRecordMethods(cxx);
     ConvertVirtualMethods(cxx);
-    EmitComparisonTraits(cxx);
+    EmitOperatorTraits(cxx);
     DeclareRecordTraits(cxx);
     AddAssignmentTraits(cxx);
   }
@@ -1841,10 +1841,17 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   {
     PushBrace brace(*this);
     ScopedValue no_inc(continue_for_, false);
+    if (MayBePointedTo(begin)) {
+      EmitPointedToRangeIterator(name);
+    }
     Convert(stmt->getLoopVarStmt());
     ConvertBodyStmts(stmt->getBody());
   }
   return false;
+}
+
+void Converter::EmitPointedToRangeIterator(std::string_view name) {
+  StrCat(std::format("let mut {0} = {0};", name));
 }
 
 bool Converter::VisitBreakStmt([[maybe_unused]] clang::BreakStmt *stmt) {
@@ -3828,28 +3835,42 @@ bool Converter::IsReferenceType(const clang::Expr *expr) const {
 }
 
 bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
-  const char *method = GetIncDecMethod(expr->getOpcode());
-  if (!method) {
+  if (!expr->isIncrementDecrementOp()) {
     return false;
   }
-  if (expr->isPrefix() && isAddrOf()) {
-    auto ptr = ConvertFreshObject(expr->getSubExpr());
-    auto name = NewTempName();
-    StrCat(std::format("{{ let {0} = {1}; (*{0}).{2}(); {0} }}", name, ptr,
-                       method));
-    MarkFresh();
+  auto *sub_expr = expr->getSubExpr();
+  auto operand =
+      std::format("({}).bind_lvalue()", ConvertFreshObject(sub_expr));
+  if (expr->isPrefix() || isVoid()) {
+    auto call =
+        std::format("{}({})",
+                    expr->isIncrementOp() ? "PrefixIncrement::prefix_increment"
+                                          : "PrefixDecrement::prefix_decrement",
+                    operand);
+    if (isVoid()) {
+      StrCat(call);
+      MarkFresh();
+      return true;
+    }
+    if (isAddrOf()) {
+      StrCat(GetReferredObjectPointer(
+          call, ctx_.getLValueReferenceType(sub_expr->getType())));
+      MarkFresh();
+      return true;
+    }
+    EmitPointee(GetReferredObjectPointer(
+                    call, ctx_.getLValueReferenceType(sub_expr->getType())),
+                expr->getType(), /*fresh=*/true);
     return true;
   }
-  bool deref_prefix = expr->isPrefix() && !isVoid();
-  PushParen paren(*this, deref_prefix);
-  if (deref_prefix) {
-    StrCat(token::kStar);
-  }
-  {
-    PushExprKind push(*this, ExprKind::LValue);
-    Convert(expr->getSubExpr());
-  }
-  StrCat(std::format(".{}()", method));
+  PushBrace block(*this);
+  StrCat(CreatePlacementStorage(expr->getType()));
+  StrCat(std::format("{}({}, {});",
+                     expr->isIncrementOp()
+                         ? "PostfixIncrement::postfix_increment"
+                         : "PostfixDecrement::postfix_decrement",
+                     GetReturnSlotArg(GetPlacementReceiver()), operand));
+  StrCat(TakePlacementValue());
   MarkFresh();
   return true;
 }
@@ -6099,70 +6120,89 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
   return emitted;
 }
 
-void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
+void Converter::EmitOperatorTraits(const clang::CXXRecordDecl *decl) {
   ScopedValue no_function(curr_function_, nullptr);
-  const auto &comparisons = GetRecordComparisons(GetSema(), decl);
-  std::vector<const ComparisonTrait *> traits;
+  const auto &operators = GetRecordOperators(GetSema(), decl);
+  std::vector<const OperatorTrait *> traits;
   for (const auto *trait : kRelationalComparisonTraits) {
-    if (comparisons.self.Has(*trait)) {
+    if (operators.self.Has(*trait)) {
       traits.push_back(trait);
     }
   }
-  if (auto *three_way = comparisons.self.exprs.at(clang::BO_Cmp);
+  if (auto *three_way = operators.self.exprs.at(&kThreeWayComparable);
       three_way && three_way->isPRValue() &&
       ctx_.CompCategories.lookupInfoForType(three_way->getType()) &&
       traits.size() == std::size(kRelationalComparisonTraits)) {
     traits.push_back(&kThreeWayComparable);
   }
-  EmitComparisons(traits, comparisons.self);
+  for (std::span<const OperatorTrait> trait_list :
+       {std::span<const OperatorTrait>(kUnaryOperatorTraits),
+        std::span<const OperatorTrait>(kBinaryOperatorTraits)}) {
+    for (const auto &trait : trait_list) {
+      if (operators.self.Has(trait)) {
+        traits.push_back(&trait);
+      }
+    }
+  }
+  EmitOperators(traits, operators.self);
   clang::QualType self = ctx_.getCanonicalTagType(decl);
-  for (const auto &[other, forward, reverse] : comparisons.others) {
+  for (const auto &[other, forward, reverse] : operators.others) {
     auto *other_record = other->getAsCXXRecordDecl();
     bool other_emits_reverse =
         other_record && IsUserDefinedDecl(other_record) &&
-        llvm::is_contained(GetComparisonOperandTypes(other_record), self);
-    std::vector<const ComparisonTrait *> forward_traits;
-    std::vector<const ComparisonTrait *> reverse_traits;
-    for (const auto *trait : kRelationalComparisonTraits) {
+        llvm::is_contained(GetOperatorOperandTypes(other_record), self);
+    std::vector<const OperatorTrait *> forward_traits;
+    std::vector<const OperatorTrait *> reverse_traits;
+    auto add = [&](const OperatorTrait *trait) {
       if (forward.Has(*trait)) {
         forward_traits.push_back(trait);
       }
       if (!other_emits_reverse && reverse.Has(*trait)) {
         reverse_traits.push_back(trait);
       }
+    };
+    for (const auto *trait : kRelationalComparisonTraits) {
+      add(trait);
     }
-    EmitComparisons(forward_traits, forward);
-    EmitComparisons(reverse_traits, reverse);
+    for (const auto &trait : kBinaryOperatorTraits) {
+      add(&trait);
+    }
+    EmitOperators(forward_traits, forward);
+    EmitOperators(reverse_traits, reverse);
   }
 }
 
-void Converter::EmitComparisons(std::span<const ComparisonTrait *const> traits,
-                                const Comparisons &comparisons) {
+void Converter::EmitOperators(std::span<const OperatorTrait *const> traits,
+                              const Operators &operators) {
   if (traits.empty()) {
     return;
   }
-  StrCat("comparisons!(", GetUnboxedTypeAsString(comparisons.lhs_type),
+  StrCat("operators!(", GetUnboxedTypeAsString(operators.lhs_type),
          token::kComma);
-  if (comparisons.rhs_type != comparisons.lhs_type) {
-    StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
+  if (operators.rhs_type != operators.lhs_type) {
+    StrCat(GetUnboxedTypeAsString(operators.rhs_type), token::kComma);
   }
   for (const auto *trait : traits) {
-    EmitComparison(*trait, comparisons);
+    if (trait->is_comparison) {
+      EmitComparison(*trait, operators);
+    } else {
+      EmitOperator(*trait, operators);
+    }
   }
   StrCat(token::kCloseParen, token::kSemiColon);
 }
 
-void Converter::EmitComparison(const ComparisonTrait &trait,
-                               const Comparisons &comparisons) {
-  auto *expr = comparisons.exprs.at(trait.op);
+void Converter::EmitComparison(const OperatorTrait &trait,
+                               const Operators &operators) {
+  auto *expr = operators.exprs.at(&trait);
   auto type = ctx_.getReferenceQualifiedType(expr);
-  auto lhs = GetNamedDeclAsString(comparisons.lhs);
-  auto rhs = GetNamedDeclAsString(comparisons.rhs);
+  auto lhs = GetNamedDeclAsString(operators.lhs);
+  auto rhs = GetNamedDeclAsString(operators.rhs);
   if (!trait.has_test) {
     assert(!type->isReferenceType() && !UsesReturnSlot(type));
     StrCat(trait.name, "=", std::format("|{}, {}|", lhs, rhs), token::kArrow,
            GetUnboxedTypeAsString(type.getUnqualifiedType()));
-    EmitComparisonBody([&] {
+    EmitOperatorBody([&] {
       HoistMaterializedTempBindings hoist_temps(*this);
       ConvertVarInit(type, expr);
     });
@@ -6171,23 +6211,65 @@ void Converter::EmitComparison(const ComparisonTrait &trait,
   }
   if (!type->isBooleanType()) {
     StrCat(trait.name, "=", std::format("|__return, {}, {}|", lhs, rhs),
-           token::kArrow,
-           type->isReferenceType()
-               ? GetReferenceMarkerAsString(type)
-               : GetUnboxedTypeAsString(type.getUnqualifiedType()));
-    EmitComparisonBody([&] { InitializeReturnSlot(type, expr); });
+           token::kArrow, GetOperatorResultAsString(type));
+    EmitOperatorBody([&] { InitializeReturnSlot(type, expr); });
     StrCat(token::kComma);
   }
   StrCat(std::format("is_{}", trait.name), "=",
          std::format("|{}, {}|", lhs, rhs));
-  EmitComparisonBody([&] {
+  EmitOperatorBody([&] {
     HoistMaterializedTempBindings hoist_temps(*this);
-    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(trait.op));
+    ConvertVarInit(ctx_.BoolTy, operators.tests.at(&trait));
   });
   StrCat(token::kComma);
 }
 
-void Converter::EmitComparisonBody(llvm::function_ref<void()> body) {
+void Converter::EmitOperator(const OperatorTrait &trait,
+                             const Operators &operators) {
+  auto *expr = operators.exprs.at(&trait);
+  auto type = ctx_.getReferenceQualifiedType(expr);
+  std::string params = GetNamedDeclAsString(
+      trait.is_mutable ? operators.mutable_lhs : operators.lhs);
+  if (trait.form == OperatorForm::kBinary ||
+      trait.form == OperatorForm::kSubscript) {
+    params += std::format(", {}", GetNamedDeclAsString(operators.rhs));
+  }
+  if (trait.is_slot) {
+    params = std::format("__return, {}", params);
+  }
+  StrCat(trait.name, "=", std::format("|{}|", params), token::kArrow,
+         GetOperatorResultAsString(type));
+  EmitOperatorBody([&] {
+    if (trait.is_slot) {
+      InitializeReturnSlot(type, expr);
+      return;
+    }
+    HoistMaterializedTempBindings hoist_temps(*this);
+    if (type->isVoidType()) {
+      Convert(expr);
+      return;
+    }
+    PushParen paren(*this, type->isReferenceType());
+    if (type->isReferenceType()) {
+      StrCat(GetReferenceMarker(type->isRValueReferenceType()), "::bind");
+    }
+    PushParen bind(*this, type->isReferenceType());
+    ConvertVarInit(type, expr);
+  });
+  StrCat(token::kComma);
+}
+
+std::string Converter::GetOperatorResultAsString(clang::QualType type) {
+  if (type->isReferenceType()) {
+    return GetReferenceMarkerAsString(type);
+  }
+  if (type->isVoidType()) {
+    return "()";
+  }
+  return GetUnboxedTypeAsString(type.getUnqualifiedType());
+}
+
+void Converter::EmitOperatorBody(llvm::function_ref<void()> body) {
   PushBrace brace(*this);
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression(body);

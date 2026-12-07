@@ -526,21 +526,6 @@ void ForEachMethod(const clang::CXXRecordDecl *decl,
   ForEachTemplateInstantiatedMethod(decl, fn);
 }
 
-const char *GetIncDecMethod(clang::UnaryOperatorKind opcode) {
-  switch (opcode) {
-  case clang::UO_PostInc:
-    return "postfix_inc";
-  case clang::UO_PostDec:
-    return "postfix_dec";
-  case clang::UO_PreInc:
-    return "prefix_inc";
-  case clang::UO_PreDec:
-    return "prefix_dec";
-  default:
-    return nullptr;
-  }
-}
-
 bool IsOverloadedMethod(const clang::CXXMethodDecl *decl) {
   if (decl->getTemplateSpecializationArgs() != nullptr &&
       IsUserDefinedDecl(decl)) {
@@ -664,7 +649,7 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
          });
 }
 
-const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn) {
+const clang::CXXRecordDecl *GetOperatorRecord(const clang::FunctionDecl *fn) {
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
     return method->getParent();
   }
@@ -675,7 +660,7 @@ const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn) {
                                  : nullptr;
 }
 
-clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
+clang::QualType GetOperatorRhsType(const clang::FunctionDecl *fn) {
   return fn->getParamDecl(fn->getNumParams() - 1)
       ->getType()
       .getNonReferenceType()
@@ -683,21 +668,66 @@ clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
       .getCanonicalType();
 }
 
+static constexpr clang::OverloadedOperatorKind kBinaryTraitOperators[] = {
+    clang::OO_EqualEqual,
+    clang::OO_ExclaimEqual,
+    clang::OO_Less,
+    clang::OO_Greater,
+    clang::OO_LessEqual,
+    clang::OO_GreaterEqual,
+    clang::OO_Spaceship,
+    clang::OO_Star,
+    clang::OO_Slash,
+    clang::OO_Percent,
+    clang::OO_Plus,
+    clang::OO_Minus,
+    clang::OO_LessLess,
+    clang::OO_GreaterGreater,
+    clang::OO_Amp,
+    clang::OO_Caret,
+    clang::OO_Pipe,
+    clang::OO_AmpAmp,
+    clang::OO_PipePipe,
+    clang::OO_Comma,
+    clang::OO_ArrowStar,
+    clang::OO_Subscript,
+    clang::OO_StarEqual,
+    clang::OO_SlashEqual,
+    clang::OO_PercentEqual,
+    clang::OO_PlusEqual,
+    clang::OO_MinusEqual,
+    clang::OO_LessLessEqual,
+    clang::OO_GreaterGreaterEqual,
+    clang::OO_AmpEqual,
+    clang::OO_CaretEqual,
+    clang::OO_PipeEqual};
+
+bool IsBinaryTraitOperator(const clang::FunctionDecl *fn) {
+  if (!llvm::is_contained(kBinaryTraitOperators, fn->getOverloadedOperator())) {
+    return false;
+  }
+  return fn->getNumParams() ==
+         (clang::isa<clang::CXXMethodDecl>(fn) &&
+                  !clang::cast<clang::CXXMethodDecl>(fn)->isStatic()
+              ? 1u
+              : 2u);
+}
+
 std::vector<clang::QualType>
-GetComparisonOperandTypes(const clang::CXXRecordDecl *decl) {
+GetOperatorOperandTypes(const clang::CXXRecordDecl *decl) {
   auto &ctx = decl->getASTContext();
   clang::QualType self = ctx.getCanonicalTagType(decl);
   std::vector<clang::QualType> types;
   auto add = [&](const clang::NamedDecl *found) {
     auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
-    if (!fn || !IsComparisonOperator(fn) || fn->isDeleted()) {
+    if (!fn || !IsBinaryTraitOperator(fn) || fn->isDeleted()) {
       return;
     }
-    auto *record = GetComparisonRecord(fn);
+    auto *record = GetOperatorRecord(fn);
     if (!record || record->getCanonicalDecl() != decl->getCanonicalDecl()) {
       return;
     }
-    if (auto rhs = GetComparisonRhsType(fn);
+    if (auto rhs = GetOperatorRhsType(fn);
         rhs != self && !llvm::is_contained(types, rhs)) {
       types.push_back(rhs);
     }
@@ -708,9 +738,7 @@ GetComparisonOperandTypes(const clang::CXXRecordDecl *decl) {
   for (auto *friend_decl : decl->friends()) {
     add(friend_decl->getFriendDecl());
   }
-  for (auto op : {clang::OO_EqualEqual, clang::OO_ExclaimEqual, clang::OO_Less,
-                  clang::OO_Greater, clang::OO_LessEqual,
-                  clang::OO_GreaterEqual, clang::OO_Spaceship}) {
+  for (auto op : kBinaryTraitOperators) {
     for (auto *found : decl->getEnclosingNamespaceContext()->lookup(
              ctx.DeclarationNames.getCXXOperatorName(op))) {
       add(found);
@@ -2385,17 +2413,37 @@ private:
 };
 } // namespace
 
-static clang::Expr *BuildComparison(clang::Sema &sema,
-                                    clang::BinaryOperatorKind op,
-                                    clang::Expr *lhs, clang::Expr *rhs,
-                                    bool is_test) {
+static clang::ExprResult BuildOperatorExpr(clang::Sema &sema,
+                                           clang::Scope *scope,
+                                           const OperatorTrait &trait,
+                                           clang::Expr *lhs, clang::Expr *rhs) {
+  auto loc = lhs->getExprLoc();
+  switch (trait.form) {
+  case OperatorForm::kBinary:
+    return sema.BuildBinOp(scope, loc,
+                           static_cast<clang::BinaryOperatorKind>(trait.opcode),
+                           lhs, rhs);
+  case OperatorForm::kUnary:
+    return sema.BuildUnaryOp(
+        scope, loc, static_cast<clang::UnaryOperatorKind>(trait.opcode), lhs);
+  case OperatorForm::kArrow:
+    return sema.BuildOverloadedArrowExpr(scope, lhs, loc);
+  case OperatorForm::kSubscript:
+    return sema.ActOnArraySubscriptExpr(scope, lhs, loc, rhs, loc);
+  }
+  llvm_unreachable("unknown operator form");
+}
+
+static clang::Expr *BuildOperator(clang::Sema &sema, const OperatorTrait &trait,
+                                  clang::Expr *lhs, clang::Expr *rhs,
+                                  bool is_test) {
   TranslationUnitScope tu_scope(sema);
   RuleDecls::Trial trial(sema);
   clang::ExprResult result;
   {
     clang::Sema::GlobalEagerInstantiationScope instantiations(
         sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
-    result = sema.BuildBinOp(tu_scope.get(), lhs->getExprLoc(), op, lhs, rhs);
+    result = BuildOperatorExpr(sema, tu_scope.get(), trait, lhs, rhs);
     if (is_test && result.isUsable()) {
       result = sema.PerformContextuallyConvertToBool(result.get());
     }
@@ -2404,54 +2452,97 @@ static clang::Expr *BuildComparison(clang::Sema &sema,
     }
     instantiations.perform();
   }
-  return result.isUsable() && !trial.failed() ? result.get() : nullptr;
+  if (!result.isUsable() || trial.failed()) {
+    return nullptr;
+  }
+  if (!trait.is_comparison &&
+      !clang::isa<clang::CXXOperatorCallExpr>(result.get()->IgnoreImplicit())) {
+    return nullptr;
+  }
+  if (trait.is_slot && result.get()->getType()->isVoidType()) {
+    return nullptr;
+  }
+  return result.get();
 }
 
-bool Comparisons::Has(const ComparisonTrait &trait) const {
-  return exprs.at(trait.op) && (!trait.has_test || tests.at(trait.op));
+bool Operators::Has(const OperatorTrait &trait) const {
+  auto expr = exprs.find(&trait);
+  if (expr == exprs.end() || !expr->second) {
+    return false;
+  }
+  if (!trait.has_test) {
+    return true;
+  }
+  auto test = tests.find(&trait);
+  return test != tests.end() && test->second;
 }
 
-static Comparisons
-BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
-                 clang::QualType lhs, clang::QualType rhs,
-                 std::span<const ComparisonTrait *const> traits) {
+static Operators BuildOperators(clang::Sema &sema, clang::BlockDecl *context,
+                                clang::QualType lhs, clang::QualType rhs,
+                                std::span<const OperatorTrait *const> traits) {
   auto &ctx = sema.getASTContext();
   auto loc = context->getCaretLocation();
   auto operand = [&](llvm::StringRef name, clang::QualType type) {
-    auto reference = ctx.getLValueReferenceType(type.withConst());
+    auto reference = ctx.getLValueReferenceType(type);
     return clang::VarDecl::Create(
         ctx, context, loc, loc, &ctx.Idents.get(name), reference,
         ctx.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
   };
-  Comparisons comparisons{
-      lhs, rhs, operand("__lhs", lhs), operand("__rhs", rhs), {}};
+  Operators operators{lhs,
+                      rhs,
+                      operand("__lhs", lhs.withConst()),
+                      operand("__lhs", lhs),
+                      operand("__rhs", rhs.withConst()),
+                      {},
+                      {}};
   auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
     return clang::DeclRefExpr::Create(ctx, {}, {}, var, false, loc,
                                       var->getType().getNonReferenceType(),
                                       clang::VK_LValue);
   };
   for (const auto *trait : traits) {
-    auto *result = BuildComparison(sema, trait->op, refer(comparisons.lhs),
-                                   refer(comparisons.rhs), false);
-    comparisons.exprs.emplace(trait->op, result);
+    auto *lhs_var = trait->is_mutable ? operators.mutable_lhs : operators.lhs;
+    auto *result = BuildOperator(sema, *trait, refer(lhs_var),
+                                 refer(operators.rhs), false);
+    operators.exprs.emplace(trait, result);
     if (result && trait->has_test) {
-      comparisons.tests.emplace(
-          trait->op, BuildComparison(sema, trait->op, refer(comparisons.lhs),
-                                     refer(comparisons.rhs), true));
+      operators.tests.emplace(trait, BuildOperator(sema, *trait, refer(lhs_var),
+                                                   refer(operators.rhs), true));
     }
   }
-  return comparisons;
+  return operators;
 }
 
-static constexpr const ComparisonTrait *kHomogeneousComparisonTraits[] = {
-    &kCpp17EqualityComparable, &kNotEqualComparable,  &kLessThanComparable,
-    &kGreaterThanComparable,   &kLessEqualComparable, &kGreaterEqualComparable,
-    &kThreeWayComparable};
+static std::vector<const OperatorTrait *> SelfOperatorTraits() {
+  std::vector<const OperatorTrait *> traits(
+      std::begin(kRelationalComparisonTraits),
+      std::end(kRelationalComparisonTraits));
+  traits.push_back(&kThreeWayComparable);
+  for (const auto &trait : kUnaryOperatorTraits) {
+    traits.push_back(&trait);
+  }
+  for (const auto &trait : kBinaryOperatorTraits) {
+    traits.push_back(&trait);
+  }
+  return traits;
+}
 
-const RecordComparisons &
-GetRecordComparisons(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
-  static std::unordered_map<const clang::CXXRecordDecl *, RecordComparisons>
+static std::vector<const OperatorTrait *> OtherOperatorTraits() {
+  std::vector<const OperatorTrait *> traits(
+      std::begin(kRelationalComparisonTraits),
+      std::end(kRelationalComparisonTraits));
+  for (const auto &trait : kBinaryOperatorTraits) {
+    traits.push_back(&trait);
+  }
+  return traits;
+}
+
+const RecordOperators &GetRecordOperators(clang::Sema &sema,
+                                          const clang::CXXRecordDecl *decl) {
+  static std::unordered_map<const clang::CXXRecordDecl *, RecordOperators>
       built;
+  static const auto self_traits = SelfOperatorTraits();
+  static const auto other_traits = OtherOperatorTraits();
   decl = decl->getCanonicalDecl();
   if (auto it = built.find(decl); it != built.end()) {
     return it->second;
@@ -2460,18 +2551,14 @@ GetRecordComparisons(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
   auto *context = clang::BlockDecl::Create(ctx, ctx.getTranslationUnitDecl(),
                                            decl->getLocation());
   clang::QualType self = ctx.getCanonicalTagType(decl);
-  RecordComparisons comparisons{
-      BuildComparisons(sema, context, self, self, kHomogeneousComparisonTraits),
-      {}};
-  for (auto other : GetComparisonOperandTypes(decl)) {
-    comparisons.others.push_back(
-        {other,
-         BuildComparisons(sema, context, self, other,
-                          kRelationalComparisonTraits),
-         BuildComparisons(sema, context, other, self,
-                          kRelationalComparisonTraits)});
+  RecordOperators operators{
+      BuildOperators(sema, context, self, self, self_traits), {}};
+  for (auto other : GetOperatorOperandTypes(decl)) {
+    operators.others.push_back(
+        {other, BuildOperators(sema, context, self, other, other_traits),
+         BuildOperators(sema, context, other, self, other_traits)});
   }
-  return built.emplace(decl, std::move(comparisons)).first->second;
+  return built.emplace(decl, std::move(operators)).first->second;
 }
 
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
