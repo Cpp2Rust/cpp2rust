@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -72,27 +73,22 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 7 };
     let mut b: S = S { v: 2 };
-    assert!((((unsafe { S::operator_add_1(&raw const a, &b,) }).v) == (9)));
-    assert!((((unsafe { S::operator_sub_2(&raw const a, &b,) }).v) == (5)));
-    assert!((((unsafe { S::operator_mul(&raw const a, &b,) }).v) == (14)));
-    assert!((((unsafe { S::operator_div(&raw const a, &b,) }).v) == (3)));
-    assert!((((unsafe { S::operator_rem(&raw const a, &b,) }).v) == (1)));
-    assert!((((unsafe { S::operator_pos_6(&raw const a,) }).v) == (7)));
-    assert!((((unsafe { S::operator_neg_7(&raw const a,) }).v) == (-7_i32)));
-    assert!((((*(unsafe { S::operator_inc_8(&raw mut a,) })).v) == (8)));
-    assert!((((unsafe { S::operator_post_inc_9(&raw mut a, 0,) }).v) == (8)));
+    assert!((((S::operator_add_1(&raw const a, &b,)).v) == (9)));
+    assert!((((S::operator_sub_2(&raw const a, &b,)).v) == (5)));
+    assert!((((S::operator_mul(&raw const a, &b,)).v) == (14)));
+    assert!((((S::operator_div(&raw const a, &b,)).v) == (3)));
+    assert!((((S::operator_rem(&raw const a, &b,)).v) == (1)));
+    assert!((((S::operator_pos_6(&raw const a,)).v) == (7)));
+    assert!((((S::operator_neg_7(&raw const a,)).v) == (-7_i32)));
+    assert!((((*S::operator_inc_8(&raw mut a,)).v) == (8)));
+    assert!((((S::operator_post_inc_9(&raw mut a, 0,)).v) == (8)));
     assert!(((a.v) == (9)));
-    assert!((((*(unsafe { S::operator_dec_10(&raw mut a,) })).v) == (8)));
-    assert!((((unsafe { S::operator_post_dec_11(&raw mut a, 0,) }).v) == (8)));
+    assert!((((*S::operator_dec_10(&raw mut a,)).v) == (8)));
+    assert!((((S::operator_post_dec_11(&raw mut a, 0,)).v) == (8)));
     assert!(((a.v) == (7)));
+    assert!((((*S::operator_inc_8(&raw mut (*S::operator_inc_8(&raw mut a,)),)).v) == (9)));
     assert!(
-        (((*(unsafe {
-            S::operator_inc_8(&raw mut (*(unsafe { S::operator_inc_8(&raw mut a) })))
-        }))
-        .v) == (9))
-    );
-    assert!(
-        (((unsafe {
+        ((({
             let mut _o: S = S { v: 4 };
             S::operator_add_1(&S { v: 3 }, &mut _o)
         })

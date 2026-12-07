@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,13 +30,13 @@ impl S {
 comparisons!(
     S,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _x: *const S = __lhs;
             operator_eq_0(_x, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _x: *const S = __lhs;
             operator_lt_1(_x, __rhs)
         })
@@ -52,19 +53,19 @@ unsafe fn main_0() -> i32 {
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
     assert!(
-        (unsafe {
+        ({
             let _x: *const S = &a;
             operator_eq_0(_x, &c)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _x: *const S = &a;
             operator_lt_1(_x, &b)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _x: *const S = &b;
             operator_lt_1(_x, &a)
         })

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -122,35 +123,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe {
-        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
-    });
-    (unsafe { LifetimeTracked::use_(&raw const (*(unsafe { HasInlineMembers::instance() }))) });
-    (unsafe { b_use_7() });
+    LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)));
+    LifetimeTracked::use_(&raw const (*HasInlineMembers::instance()));
+    b_use_7();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2)));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)).uses) == (2)));
-    assert!((((*(unsafe { HasInlineMembers::instance() })).uses) == (2)));
+    assert!((((*HasInlineMembers::instance()).uses) == (2)));
     assert!(
         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))
             as *mut LifetimeTracked)
-            == (unsafe { b_shared_address_8() }))
+            == (b_shared_address_8()))
     );
-    assert!(((unsafe { HasInlineMembers::instance() }) == (unsafe { b_instance_address_9() })));
+    assert!(((HasInlineMembers::instance()) == (b_instance_address_9())));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) == (0)));
     return 0;
 }
 pub unsafe fn b_use_7() {
-    (unsafe {
-        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
-    });
-    (unsafe { LifetimeTracked::use_(&raw const (*(unsafe { HasInlineMembers::instance() }))) });
+    LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)));
+    LifetimeTracked::use_(&raw const (*HasInlineMembers::instance()));
 }
 pub unsafe fn b_shared_address_8() -> *mut LifetimeTracked {
     return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))
         as *mut LifetimeTracked);
 }
 pub unsafe fn b_instance_address_9() -> *mut LifetimeTracked {
-    return (unsafe { HasInlineMembers::instance() });
+    return (HasInlineMembers::instance());
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

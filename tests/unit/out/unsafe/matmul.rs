@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,7 +20,7 @@ pub unsafe fn matalloc_0(mut n: i32, mut p: i32, mut e: i32) -> Option<Box<[Opti
                             s.as_ptr() as *mut Option<Box<[i32]>>
                         })
                         .add((i as usize)) as *mut Option<Box<[i32]>>),
-                    (&mut Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>())
+                    (&mut { Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>()) }
                         as *mut Option<Box<[i32]>>),
                 ) {
                     (__tmp_0, __tmp_1) => {
@@ -57,7 +58,7 @@ pub unsafe fn matmul_1(
     mut n2: i32,
     mut p2: i32,
 ) -> Option<Box<[Option<Box<[i32]>>]>> {
-    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = (unsafe { matalloc_0(n1, p2, 0) });
+    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(n1, p2, 0);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n1)) {
@@ -123,9 +124,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    let mut m1: Option<Box<[Option<Box<[i32]>>]>> = (unsafe { matalloc_0(n, p, 1) });
-    let mut m2: Option<Box<[Option<Box<[i32]>>]>> = (unsafe { matalloc_0(p, n, 2) });
-    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = (unsafe {
+    let mut m1: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(n, p, 1);
+    let mut m2: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(p, n, 2);
+    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = ({
         let _m1: Option<Box<[Option<Box<[i32]>>]>> = m1.take();
         let _n1: i32 = n;
         let _p1: i32 = p;

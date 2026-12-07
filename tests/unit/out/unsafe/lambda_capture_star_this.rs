@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -26,7 +27,7 @@ impl S {
                 return (*(&raw mut this_)).n;
             }
         );
-        let mut r: i32 = (unsafe { f.call() });
+        let mut r: i32 = f.call();
         return (((r) * (100)) + ((*this).n));
     }
     pub unsafe fn snapshot(this: *mut Self) -> i32 {
@@ -35,11 +36,11 @@ impl S {
                 let this_: S = (*this);
             },
             || -> i32 {
-                return (unsafe { S::twice(&raw const (*(&raw mut this_))) });
+                return S::twice(&raw const (*(&raw mut this_)));
             }
         );
         (*this).n = 99;
-        return (unsafe { f.call() });
+        return f.call();
     }
     pub unsafe fn mixed(this: *mut Self, mut k: i32) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda!(
@@ -52,7 +53,7 @@ impl S {
             }
         );
         (*this).n = 0;
-        return (unsafe { f.call() });
+        return f.call();
     }
 }
 pub fn main() {
@@ -63,11 +64,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 1 };
-    assert!(((unsafe { S::modify_copy(&raw mut s,) }) == (1101)));
+    assert!(((S::modify_copy(&raw mut s,)) == (1101)));
     assert!(((s.n) == (1)));
-    assert!(((unsafe { S::snapshot(&raw mut s,) }) == (2)));
+    assert!(((S::snapshot(&raw mut s,)) == (2)));
     assert!(((s.n) == (99)));
-    assert!(((unsafe { S::mixed(&raw mut s, 1,) }) == (100)));
+    assert!(((S::mixed(&raw mut s, 1,)) == (100)));
     assert!(((s.n) == (0)));
     return 0;
 }

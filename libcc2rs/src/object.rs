@@ -240,3 +240,40 @@ macro_rules! object_unsafe {
         let _dtor = (&&&$crate::__object::LocalUnsafe(&raw mut $name)).guard();
     };
 }
+
+// A C++ temporary object, constructed in place and destroyed at the end of the
+// full-expression, which is the end of the Rust statement that it is in:
+//
+//     f(temporary!(Buffer::constructor_1(4)));  // f(Buffer(4));
+//     f(temporary!(Buffer, |b| make(b)));       // f(make());
+//
+// It is a pointer to the object. The storage is a temporary of the scrutinee,
+// and the destructor guard one of the result, which is created after the
+// storage and so is dropped before it. A temporary must not be in a block, a
+// match arm or a closure whose end comes before that of the full-expression.
+#[macro_export]
+macro_rules! temporary_unsafe {
+    ($ty:ident :: $ctor:ident ($($arg:expr),* $(,)?)) => {
+        $crate::temporary_unsafe!($ty, |__this| <$ty>::$ctor(__this, $($arg),*))
+    };
+    ($ty:ident ($($arg:expr),* $(,)?)) => {
+        $crate::temporary_unsafe!($ty::construct($($arg),*))
+    };
+    ($ty:ty, |$this:ident| $init:expr) => {
+        (match &mut <$ty as $crate::ZeroInitializationUnsafe>::zero_init() {
+            __storage => {
+                let $this: *mut $ty = __storage;
+                #[allow(unused_unsafe)]
+                unsafe {
+                    $init
+                };
+                #[allow(unused_imports)]
+                use $crate::__object::{
+                    GuardDestroyUnsafe as _, GuardNoneUnsafe as _, GuardTrivialUnsafe as _,
+                };
+                ($this, (&&&$crate::__object::LocalUnsafe($this)).guard())
+            }
+        })
+        .0
+    };
+}

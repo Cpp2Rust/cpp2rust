@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -14,7 +15,7 @@ pub unsafe fn test_1() {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)));
     let mut a: i32 = ((libcc2rs::is_lt(o)) as i32);
     assert!(((a) == (1)));
-    assert!(((unsafe { less_than_zero_0(o,) }) == (1)));
+    assert!(((less_than_zero_0(o,)) == (1)));
     assert!((((libcc2rs::is_lt(o)) as i32) == (1)));
     let mut d: i64 = ((libcc2rs::is_gt(o)) as i64);
     assert!(((d) == (0_i64)));
@@ -107,10 +108,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_2() });
-    (unsafe { test_3() });
-    (unsafe { test_4() });
+    test_1();
+    test_2();
+    test_3();
+    test_4();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

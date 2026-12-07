@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -100,25 +101,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe {
-        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
-    });
-    (unsafe { b_use_6() });
+    LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)));
+    b_use_6();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)).uses) == (2)));
     assert!(
         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))
             as *mut LifetimeTracked)
-            == (unsafe { b_address_7() }))
+            == (b_address_7()))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) == (0)));
     return 0;
 }
 pub unsafe fn b_use_6() {
-    (unsafe {
-        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
-    });
+    LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)));
 }
 pub unsafe fn b_address_7() -> *mut LifetimeTracked {
     return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))

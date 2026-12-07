@@ -130,12 +130,7 @@ impl p9_evaluated_each_time_called_Widget {
 }
 impl Constructor<()> for p9_evaluated_each_time_called_Widget {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            p9_evaluated_each_time_called_Widget::constructor_1(
-                this.clone(),
-                ({ count_default_13() }),
-            );
-        }
+        p9_evaluated_each_time_called_Widget::constructor_1(this.clone(), ({ count_default_13() }));
     }
 }
 thread_local!(

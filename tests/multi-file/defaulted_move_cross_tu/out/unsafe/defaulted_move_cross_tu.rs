@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -55,12 +56,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!(((unsafe { sum_0(&s,) }) == (7)));
-    assert!(((unsafe { shuffle_1(3,) }) == (10)));
+    assert!(((sum_0(&s,)) == (7)));
+    assert!(((shuffle_1(3,)) == (10)));
     let mut t: T = T {
         v: Vec::from([1, 2]),
     };
-    assert!(((unsafe { T::size(&raw const t,) }) == (2)));
+    assert!(((T::size(&raw const t,)) == (2)));
     return 0;
 }
 impl S {}
@@ -83,10 +84,9 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut w: T = <T>::default();
     assign!(w = RvalueRef(u));
     assert!(
-        (((unsafe { T::size(&raw const t,) }) == (0))
-            && ((unsafe { T::size(&raw const u,) }) == (0)))
-            && ((unsafe { T::size(&raw const w,) }) == (1))
+        (((T::size(&raw const t,)) == (0)) && ((T::size(&raw const u,)) == (0)))
+            && ((T::size(&raw const w,)) == (1))
     );
-    return (unsafe { sum_0(&c) });
+    return sum_0(&c);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

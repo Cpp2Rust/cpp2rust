@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,9 +33,7 @@ impl p4_2_elements_from_initializer_clauses_S {
 }
 impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
-        unsafe {
-            p4_2_elements_from_initializer_clauses_S::constructor_1(this, 0);
-        }
+        p4_2_elements_from_initializer_clauses_S::constructor_1(this, 0);
     }
 }
 #[repr(C)]
@@ -164,14 +163,14 @@ pub unsafe fn test_4() {
     object!(
         from_explicit,
         p4_2_elements_from_initializer_clauses_Pair,
-        |from_explicit| (unsafe { make_explicit_1(from_explicit, 5,) })
+        |from_explicit| make_explicit_1(from_explicit, 5,)
     );
     assert!(((from_explicit.first.value) == (5)));
     assert!(((from_explicit.second.value) == (6)));
     object!(
         from_braced,
         p4_2_elements_from_initializer_clauses_Pair,
-        |from_braced| (unsafe { make_braced_2(from_braced, 7,) })
+        |from_braced| make_braced_2(from_braced, 7,)
     );
     assert!(((from_braced.first.value) == (7)));
     assert!(((from_braced.second.value) == (8)));
@@ -198,21 +197,19 @@ pub unsafe fn test_4() {
         )
     };
     assert!(
-        ((unsafe {
-            let mut _pair: p4_2_elements_from_initializer_clauses_Pair =
-                ZeroInitialization::zero_init();
-            {
+        ((sum_3(temporary!(
+            p4_2_elements_from_initializer_clauses_Pair,
+            |__this| {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut _pair).first,
+                    &raw mut (*__this).first,
                     11,
                 );
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut _pair).second,
+                    &raw mut (*__this).second,
                     12,
                 );
-            };
-            sum_3(&mut _pair)
-        }) == (23))
+            }
+        ),)) == (23))
     );
     object!(
         mixed,
@@ -343,9 +340,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
 }
 impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
-        unsafe {
-            p4_2_array_elements_from_initializer_clauses_S::constructor_1(this, 0);
-        }
+        p4_2_array_elements_from_initializer_clauses_S::constructor_1(this, 0);
     }
 }
 #[repr(C)]
@@ -375,9 +370,9 @@ pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
 }
 impl p4_2_array_elements_from_initializer_clauses_WithArray {
     pub unsafe fn constructor_1(this: *mut Self) {
-        for __tmp_1 in 0..2 {
+        for __tmp_2 in 0..2 {
             p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                &raw mut (*&raw mut (*this).items)[__tmp_1],
+                &raw mut (*&raw mut (*this).items)[__tmp_2],
                 0,
             );
         }
@@ -488,21 +483,23 @@ pub unsafe fn test_7() {
     assert!(((holder.items[(0) as usize].value) == (13)));
     assert!(((holder.items[(1) as usize].value) == (14)));
     assert!(
-        ((unsafe {
-            let mut _items: [p4_2_array_elements_from_initializer_clauses_S; 2] =
-                ZeroInitialization::zero_init();
+        ((second_of_6(&mut {
             {
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut _items)[0],
-                    15,
-                );
-                p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                    &raw mut (*&raw mut _items)[1],
-                    16,
-                );
-            };
-            second_of_6(&mut _items)
-        }) == (16))
+                let mut __v: [p4_2_array_elements_from_initializer_clauses_S; 2] =
+                    ZeroInitialization::zero_init();
+                {
+                    p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __v)[0],
+                        15,
+                    );
+                    p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+                        &raw mut (*&raw mut __v)[1],
+                        16,
+                    );
+                };
+                __v
+            }
+        },)) == (16))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)) == (0)));
 }
@@ -532,9 +529,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
 }
 impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
     unsafe fn constructor(this: *mut Self, _: ()) {
-        unsafe {
-            p5_2_remaining_elements_from_empty_list_S::constructor_1(this, 7);
-        }
+        p5_2_remaining_elements_from_empty_list_S::constructor_1(this, 7);
     }
 }
 #[repr(C)]
@@ -558,9 +553,9 @@ pub unsafe fn test_9() {
         ZeroInitialization::zero_init();
     {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*&raw mut filled)[0], 1);
-        for __tmp_2 in 1..4 {
+        for __tmp_4 in 1..4 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                &raw mut (*&raw mut filled)[__tmp_2],
+                &raw mut (*&raw mut filled)[__tmp_4],
                 7,
             );
         }
@@ -570,9 +565,9 @@ pub unsafe fn test_9() {
     assert!(((filled[(3) as usize].value) == (7)));
     let mut empty: [p5_2_remaining_elements_from_empty_list_S; 3] = ZeroInitialization::zero_init();
     {
-        for __tmp_3 in 0..3 {
+        for __tmp_5 in 0..3 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                &raw mut (*&raw mut empty)[__tmp_3],
+                &raw mut (*&raw mut empty)[__tmp_5],
                 7,
             );
         }
@@ -602,14 +597,14 @@ pub unsafe fn test_9() {
                 4,
             );
         };
-        for __tmp_4 in 1..3 {
+        for __tmp_6 in 1..3 {
             {
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    &raw mut (*&raw mut (*&raw mut pairs)[__tmp_4]).first,
+                    &raw mut (*&raw mut (*&raw mut pairs)[__tmp_6]).first,
                     7,
                 );
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    &raw mut (*&raw mut (*&raw mut pairs)[__tmp_4]).second,
+                    &raw mut (*&raw mut (*&raw mut pairs)[__tmp_6]).second,
                     7,
                 );
             };
@@ -626,9 +621,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_4() });
-    (unsafe { test_7() });
-    (unsafe { test_9() });
+    test_4();
+    test_7();
+    test_9();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

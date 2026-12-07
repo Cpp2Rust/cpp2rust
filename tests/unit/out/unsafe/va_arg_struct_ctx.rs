@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -48,28 +49,24 @@ unsafe fn main_0() -> i32 {
     let mut ctx: context = <context>::default();
     ctx.verbose = 1;
     ctx.last_error = 0;
-    (unsafe {
-        set_error_0(
-            (&mut ctx as *mut context),
-            (c"error %d".as_ptr().cast_mut()).cast_const(),
-            Box::new([(42).into()]),
-        )
-    });
+    set_error_0(
+        (&mut ctx as *mut context),
+        (c"error %d".as_ptr().cast_mut()).cast_const(),
+        Box::new([(42).into()]),
+    );
     assert!(((ctx.last_error) == (42)));
     ctx.verbose = 0;
-    (unsafe {
-        set_error_0(
-            (&mut ctx as *mut context),
-            (c"error %d".as_ptr().cast_mut()).cast_const(),
-            Box::new([(99).into()]),
-        )
-    });
+    set_error_0(
+        (&mut ctx as *mut context),
+        (c"error %d".as_ptr().cast_mut()).cast_const(),
+        Box::new([(99).into()]),
+    );
     assert!(((ctx.last_error) == (42)));
     let mut v: value = <value>::default();
     v.l = ((1_i64) << (40));
-    assert!(((unsafe { pick_1(1, Box::new([(v).into(),])) }) == ((1_i64) << (40))));
+    assert!(((pick_1(1, Box::new([(v).into(),]))) == ((1_i64) << (40))));
     v.i = 7;
-    assert!(((unsafe { pick_1(0, Box::new([(v).into(),])) }) == (7_i64)));
+    assert!(((pick_1(0, Box::new([(v).into(),]))) == (7_i64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

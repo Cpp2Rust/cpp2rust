@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -20,7 +21,7 @@ unsafe fn main_0() -> i32 {
             return 1;
         }
         return ((n)
-            * (unsafe {
+            * ({
                 let _self_: FnPtr<Generic> = self_.copy_from();
                 self_
                     .spec::<fn(FnPtr<Generic>, i32) -> i32>(0)
@@ -28,7 +29,7 @@ unsafe fn main_0() -> i32 {
             }));
     });
     assert!(
-        ((unsafe {
+        (({
             let _self_: FnPtr<Generic> = fact.copy_from();
             fact.spec::<fn(FnPtr<Generic>, i32) -> i32>(0)
                 .call(_self_, 5)
@@ -45,12 +46,12 @@ unsafe fn main_0() -> i32 {
             if ((n) <= (2)) {
                 return 1;
             }
-            return ((unsafe {
+            return (({
                 let _self_: *mut FnPtr<Generic> = self_;
                 (*self_)
                     .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
                     .call(_self_, ((n) - (1)))
-            }) + (unsafe {
+            }) + ({
                 let _self_: *mut FnPtr<Generic> = self_;
                 (*self_)
                     .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
@@ -59,7 +60,7 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((unsafe {
+        (({
             let _self_: *mut FnPtr<Generic> = &mut fib;
             fib.spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
                 .call(_self_, 6)
@@ -77,7 +78,7 @@ unsafe fn main_0() -> i32 {
                 return;
             }
             (*depth).postfix_inc();
-            (unsafe {
+            ({
                 let _self_: *const FnPtr<Generic> = self_;
                 (*self_)
                     .spec::<fn(*const FnPtr<Generic>, i32)>(0)
@@ -85,7 +86,7 @@ unsafe fn main_0() -> i32 {
             });
         }
     );
-    (unsafe {
+    ({
         let _self_: *const FnPtr<Generic> = &count_down;
         count_down
             .spec::<fn(*const FnPtr<Generic>, i32)>(0)

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -99,7 +100,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_s6_addr_access_0() });
+    test_s6_addr_access_0();
     let mut buf: [u8; 16] = [0_u8; 16];
     assert!(
         (({

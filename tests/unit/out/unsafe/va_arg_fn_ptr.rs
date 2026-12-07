@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -22,7 +23,7 @@ pub unsafe fn apply_unary_3(mut x: i32, __args: Box<[VaArg]>) -> i32 {
         *mut ::libc::c_void,
         Option<unsafe fn(i32) -> i32>,
     >(ap.arg::<*mut ::libc::c_void>());
-    let mut result: i32 = (unsafe { (fn_).unwrap()(x) });
+    let mut result: i32 = (fn_).unwrap()(x);
     return result;
 }
 pub unsafe fn apply_binary_4(mut a: i32, mut b: i32, __args: Box<[VaArg]>) -> i32 {
@@ -32,7 +33,7 @@ pub unsafe fn apply_binary_4(mut a: i32, mut b: i32, __args: Box<[VaArg]>) -> i3
         *mut ::libc::c_void,
         Option<unsafe fn(i32, i32) -> i32>,
     >(ap.arg::<*mut ::libc::c_void>());
-    let mut result: i32 = (unsafe { (fn_).unwrap()(a, b) });
+    let mut result: i32 = (fn_).unwrap()(a, b);
     return result;
 }
 pub unsafe fn not_supported_5(
@@ -50,39 +51,33 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((unsafe {
-            apply_unary_3(
-                5,
-                Box::new([(Some(square_0)
-                    .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
-                .into()]),
-            )
-        }) == (25))
+        ((apply_unary_3(
+            5,
+            Box::new([(Some(square_0)
+                .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
+            .into(),])
+        )) == (25))
     );
     assert!(
-        ((unsafe {
-            apply_unary_3(
-                7,
-                Box::new([(Some(negate_1)
-                    .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
-                .into()]),
-            )
-        }) == (-7_i32))
+        ((apply_unary_3(
+            7,
+            Box::new([(Some(negate_1)
+                .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
+            .into(),])
+        )) == (-7_i32))
     );
     assert!(
-        ((unsafe {
-            apply_binary_4(
-                3,
-                4,
-                Box::new([(Some(add_2)
-                    .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
-                .into()]),
-            )
-        }) == (7))
+        ((apply_binary_4(
+            3,
+            4,
+            Box::new([
+                (Some(add_2).map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void)).into(),
+            ])
+        )) == (7))
     );
     let mut dummy: i32 = 0;
     assert!(
-        ((unsafe {
+        (({
             let _ctx: *mut ::libc::c_void = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
             let _extra: *mut ::libc::c_void = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
             not_supported_5(_ctx, Some(square_0), _extra)
@@ -90,14 +85,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut vu: Option<unsafe fn(i32, Box<[VaArg]>) -> i32> = Some(apply_unary_3);
     assert!(
-        ((unsafe {
-            (vu).unwrap()(
-                6,
-                Box::new([(Some(square_0)
-                    .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
-                .into()]),
-            )
-        }) == (36))
+        (((vu).unwrap()(
+            6,
+            Box::new([(Some(square_0)
+                .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
+            .into(),])
+        )) == (36))
     );
     let mut vb: Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32> = std::mem::transmute::<
         Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
@@ -108,14 +101,12 @@ unsafe fn main_0() -> i32 {
         Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
     >(vb);
     assert!(
-        ((unsafe {
-            (vu).unwrap()(
-                2,
-                Box::new([(Some(negate_1)
-                    .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
-                .into()]),
-            )
-        }) == (-2_i32))
+        (((vu).unwrap()(
+            2,
+            Box::new([(Some(negate_1)
+                .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
+            .into(),])
+        )) == (-2_i32))
     );
     return 0;
 }

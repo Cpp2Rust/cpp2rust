@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -57,7 +58,7 @@ pub static mut then_runs_4: std::cell::LazyCell<i32> =
 pub static mut else_runs_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_6() {
-    (unsafe { LifetimeTracked::reset() });
+    LifetimeTracked::reset();
     let mut choice: i32 = 9;
     {
         object!(guard, LifetimeTracked::constructor_1());
@@ -66,7 +67,7 @@ pub unsafe fn test_6() {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
-            (unsafe { LifetimeTracked::use_(&raw const guard) });
+            LifetimeTracked::use_(&raw const guard);
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (0)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
@@ -80,7 +81,7 @@ pub unsafe fn test_6() {
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
-            (unsafe { LifetimeTracked::use_(&raw const guard) });
+            LifetimeTracked::use_(&raw const guard);
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (4)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
@@ -103,8 +104,8 @@ pub unsafe fn only_then_8() -> i32 {
     return r;
 }
 pub unsafe fn test_9() {
-    assert!(((unsafe { pick_7() }) == (2)));
-    assert!(((unsafe { only_then_8() }) == (3)));
+    assert!(((pick_7()) == (2)));
+    assert!(((only_then_8()) == (3)));
 }
 pub unsafe fn pick_10() -> i32 {
     {
@@ -120,8 +121,8 @@ pub unsafe fn only_then_11() -> i32 {
     return r;
 }
 pub unsafe fn test_12() {
-    assert!(((unsafe { pick_10() }) == (2)));
-    assert!(((unsafe { only_then_11() }) == (4)));
+    assert!(((pick_10()) == (2)));
+    assert!(((only_then_11()) == (4)));
 }
 pub unsafe fn classify_13(mut x: i32) -> i32 {
     let mut r: i32 = 0;
@@ -153,11 +154,11 @@ pub unsafe fn classify_13(mut x: i32) -> i32 {
     return r;
 }
 pub unsafe fn test_14() {
-    assert!(((unsafe { classify_13(1,) }) == (9)));
-    assert!(((unsafe { classify_13(5,) }) == (8)));
-    assert!(((unsafe { classify_13(-20_i32,) }) == (7)));
-    assert!(((unsafe { classify_13(7,) }) == (7)));
-    assert!(((unsafe { classify_13(8,) }) == (8)));
+    assert!(((classify_13(1,)) == (9)));
+    assert!(((classify_13(5,)) == (8)));
+    assert!(((classify_13(-20_i32,)) == (7)));
+    assert!(((classify_13(7,)) == (7)));
+    assert!(((classify_13(8,)) == (8)));
 }
 pub fn main() {
     unsafe {
@@ -166,10 +167,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_14() });
-    (unsafe { test_6() });
-    (unsafe { test_9() });
-    (unsafe { test_12() });
+    test_14();
+    test_6();
+    test_9();
+    test_12();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

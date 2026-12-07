@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,7 +20,7 @@ impl P {
 }
 comparisons!(
     P,
-    is_equal = |__lhs, __rhs| { (unsafe { P::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), __rhs,) },
 );
 pub fn main() {
     unsafe {
@@ -29,18 +30,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 1;
-        v.push_moved(&mut __tmp_0)
-    };
-    {
-        let mut __tmp_1: i32 = 2;
-        v.push_moved(&mut __tmp_1)
-    };
-    {
-        let mut __tmp_2: i32 = 3;
-        v.push_moved(&mut __tmp_2)
-    };
+    v.push_moved(&mut 1);
+    v.push_moved(&mut 2);
+    v.push_moved(&mut 3);
     let mut v_begin: UnsafeRandomAccessIterator<i32> = v.begin();
     let mut v_end: UnsafeRandomAccessIterator<i32> = v.end();
     let mut it: UnsafeRandomAccessIterator<i32> = {
@@ -57,10 +49,8 @@ unsafe fn main_0() -> i32 {
         }
         __it
     };
-    let mut v_result_true: bool = match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),)
-    {
-        (__tmp_4,) => NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_4).bind()),
-    };
+    let mut v_result_true: bool =
+        NotEqualComparable::is_not_equal((&mut it).bind(), (&mut { v.end() }).bind());
     let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
     {
         let mut __tmp_5: i32;
@@ -89,119 +79,114 @@ unsafe fn main_0() -> i32 {
         NotEqualComparable::is_not_equal((&mut m_begin).bind(), (&mut m_end).bind());
     assert!(
         ((v_result_true) && (m_result_true))
-            && (match (
+            && (Cpp17EqualityComparable::is_equal(
                 (&mut {
-                    let mut __tmp_9 = { v.begin() };
-                    let mut __tmp_10 = { v.begin() };
-                    let mut __it = (__tmp_9).clone();
-                    while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                        (&__it).bind(),
-                        (&__tmp_10).bind(),
-                    ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                        __it.iter_deref().bind(),
-                        (&2).bind(),
-                    ) {
-                        __it.iter_inc();
+                    {
+                        let mut __tmp_9 = { v.begin() };
+                        let mut __tmp_10 = { v.begin() };
+                        let mut __it = (__tmp_9).clone();
+                        while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
+                            (&__it).bind(),
+                            (&__tmp_10).bind(),
+                        ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
+                            __it.iter_deref().bind(),
+                            (&2).bind(),
+                        ) {
+                            __it.iter_inc();
+                        }
+                        __it
                     }
-                    __it
-                } as *const UnsafeRandomAccessIterator<i32>),
-                (&mut v.begin() as *const UnsafeRandomAccessIterator<i32>),
-            ) {
-                (__tmp_8, __tmp_11) => {
-                    Cpp17EqualityComparable::is_equal((__tmp_8).bind(), (__tmp_11).bind())
-                }
-            })
+                })
+                    .bind(),
+                (&mut { v.begin() }).bind()
+            ))
     );
     let mut w: Vec<i32> = Vec::from([1, 2, 3, 4, 5]);
-    assert!(match (
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_13 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_14 = { w.end() };
-            let mut __it = (__tmp_13).clone();
-            while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_14).bind(),
-            ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                __it.iter_deref().bind(),
-                (&4).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_13 = { w.begin().iter_add(2_isize) };
+                let mut __tmp_14 = { w.end() };
+                let mut __it = (__tmp_13).clone();
+                while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_14).bind(),
+                ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&4).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<i32>),
-        (&mut w.begin().iter_add(3_isize) as *const UnsafeRandomAccessIterator<i32>),
-    ) {
-        (__tmp_12, __tmp_15) => {
-            Cpp17EqualityComparable::is_equal((__tmp_12).bind(), (__tmp_15).bind())
-        }
-    });
-    assert!(match (
+        })
+            .bind(),
+        (&mut { w.begin().iter_add(3_isize) }).bind()
+    ));
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_17 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_18 = { w.end() };
-            let mut __it = (__tmp_17).clone();
-            while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_18).bind(),
-            ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                __it.iter_deref().bind(),
-                (&1).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_17 = { w.begin().iter_add(2_isize) };
+                let mut __tmp_18 = { w.end() };
+                let mut __it = (__tmp_17).clone();
+                while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_18).bind(),
+                ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&1).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<i32>),
-        (&mut w.end() as *const UnsafeRandomAccessIterator<i32>),
-    ) {
-        (__tmp_16, __tmp_19) => {
-            Cpp17EqualityComparable::is_equal((__tmp_16).bind(), (__tmp_19).bind())
-        }
-    });
-    assert!(match (
+        })
+            .bind(),
+        (&mut { w.end() }).bind()
+    ));
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_21 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_22 = { w.begin().iter_add(4_isize) };
-            let mut __it = (__tmp_21).clone();
-            while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_22).bind(),
-            ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                __it.iter_deref().bind(),
-                (&5).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_21 = { w.begin().iter_add(2_isize) };
+                let mut __tmp_22 = { w.begin().iter_add(4_isize) };
+                let mut __it = (__tmp_21).clone();
+                while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_22).bind(),
+                ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&5).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<i32>),
-        (&mut w.begin().iter_add(4_isize) as *const UnsafeRandomAccessIterator<i32>),
-    ) {
-        (__tmp_20, __tmp_23) => {
-            Cpp17EqualityComparable::is_equal((__tmp_20).bind(), (__tmp_23).bind())
-        }
-    });
+        })
+            .bind(),
+        (&mut { w.begin().iter_add(4_isize) }).bind()
+    ));
     let mut p: Vec<P> = Vec::from([P { x: 0 }, P { x: 1 }, P { x: 2 }]);
-    assert!(match (
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_25 = { p.begin() };
-            let mut __tmp_26 = { p.end() };
-            let mut __it = (__tmp_25).clone();
-            while <UnsafeRandomAccessIterator<P> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_26).bind(),
-            ) && !<P as Cpp17EqualityComparable<P>>::is_equal(
-                __it.iter_deref().bind(),
-                (&(P { x: 1 })).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_25 = { p.begin() };
+                let mut __tmp_26 = { p.end() };
+                let mut __it = (__tmp_25).clone();
+                while <UnsafeRandomAccessIterator<P> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_26).bind(),
+                ) && !<P as Cpp17EqualityComparable<P>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&(P { x: 1 })).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<P>),
-        (&mut p.begin().iter_add(1_isize) as *const UnsafeRandomAccessIterator<P>),
-    ) {
-        (__tmp_24, __tmp_27) => {
-            Cpp17EqualityComparable::is_equal((__tmp_24).bind(), (__tmp_27).bind())
-        }
-    });
+        })
+            .bind(),
+        (&mut { p.begin().iter_add(1_isize) }).bind()
+    ));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

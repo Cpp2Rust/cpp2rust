@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -64,17 +65,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut i: Box_int_ = Box_int_ { val: 3 };
-    assert!(((unsafe { Box_int_::twice(&raw mut i,) }) == (6)));
+    assert!(((Box_int_::twice(&raw mut i,)) == (6)));
     let mut p: Box_Point_ = Box_Point_ {
         val: Point { x: 4 },
     };
-    assert!((((unsafe { Box_Point_::get(&raw mut p,) }).x) == (4)));
+    assert!(((Box_Point_::get(&raw mut p,).x) == (4)));
     let mut d: Deduced_int_ = Deduced_int_ { val: 5 };
-    assert!(((unsafe { Deduced_int_::twice(&raw mut d,) }) == (10)));
+    assert!(((Deduced_int_::twice(&raw mut d,)) == (10)));
     let mut dp: Deduced_Point_ = Deduced_Point_ {
         val: Point { x: 6 },
     };
-    assert!((((unsafe { Deduced_Point_::get(&raw mut dp,) }).x) == (6)));
+    assert!(((Deduced_Point_::get(&raw mut dp,).x) == (6)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

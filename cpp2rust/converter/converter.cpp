@@ -41,7 +41,8 @@ std::set<std::pair<std::string, std::string>>
     Converter::converted_record_traits_;
 
 void Converter::EmitFilePreamble() {
-  StrCat(R"(
+  // The body of an unsafe fn is an unsafe context, as in Rust 2021.
+  StrCat(R"(#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -300,9 +301,27 @@ std::string Converter::ConvertTemporaryPointer(
                         ctx_.getLValueReferenceType(
                             implicit_convert_to.value_or(expr->getType())),
                         expr, full_expression_temporaries_);
+    if (binding.empty()) {
+      return ref;
+    }
     return std::format("{{ {} {} }}", binding, ref);
   }
-  return std::format("&mut {}", ConvertFreshRValue(expr, implicit_convert_to));
+  return PointerToTemporaryValue(expr,
+                                 ConvertFreshRValue(expr, implicit_convert_to));
+}
+
+std::string Converter::PointerToTemporaryValue(const clang::Expr *expr,
+                                               std::string value) {
+  // The translation of a value may be a place, e.g., a reference variable for
+  // the address of the object it refers to, unless it is a literal.
+  if (const auto *temporary = clang::dyn_cast<clang::MaterializeTemporaryExpr>(
+          expr->IgnoreImpCasts())) {
+    expr = temporary->getSubExpr();
+  }
+  if (IsLiteral(expr)) {
+    return std::format("&mut {}", value);
+  }
+  return std::format("&mut {{ {} }}", value);
 }
 
 std::string Converter::ConvertLValue(clang::Expr *expr) {
@@ -337,6 +356,9 @@ std::pair<std::string, std::string>
 Converter::MaterializeTemp(const std::string &binding_name,
                            clang::QualType param_type, clang::Expr *expr,
                            std::string *declarations) {
+  if (InlinesTemporary(expr)) {
+    return {"", ConvertInlineTemporary(param_type, expr)};
+  }
   if (!declarations && retain_bound_temporaries_) {
     declarations = full_expression_temporaries_;
   }
@@ -380,10 +402,13 @@ Converter::MaterializeTemp(const std::string &binding_name,
 
 std::string Converter::EmitMaterializedTempBinding(clang::QualType param_type,
                                                    clang::Expr *expr) {
-  assert(materialized_temp_bindings_ && "materialized temp emitted outside a "
-                                        "HoistMaterializedTempBindings scope");
   auto [binding, ref] = MaterializeTemp(NewTempName(), param_type, expr);
-  *materialized_temp_bindings_ += std::move(binding);
+  if (!binding.empty()) {
+    assert(materialized_temp_bindings_ &&
+           "materialized temp emitted outside a "
+           "HoistMaterializedTempBindings scope");
+    *materialized_temp_bindings_ += std::move(binding);
+  }
   return ref;
 }
 
@@ -1055,8 +1080,7 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
     auto arg = GetReferredObjectPointer(
         "src", ctx_.getLValueReferenceType(source_type));
     if (!param_type->isReferenceType()) {
-      StrCat(std::format("{}(__o, {}, {}::bind({}));", GetObjectMacro(),
-                         record_name,
+      StrCat(std::format("object!(__o, {}, {}::bind({}));", record_name,
                          GetReferenceMarker(trait == &kMoveAssignable), arg));
       arg = GetReturnSlotArg(GetPlacementReceiver("__o"));
       if (UsesReturnSlot(param_type)) {
@@ -1385,8 +1409,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
 void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
   EmitFunctionPreamble(decl);
   if (ConstructsDefaultValue(decl)) {
-    StrCat(std::format("{}(<Self as Default>::default());",
-                       GetConstructorWrite()));
+    StrCat("this.write(<Self as Default>::default());");
     return;
   }
   EmitConstructorInit(decl);
@@ -1400,7 +1423,7 @@ void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
       ConstructInPlace(init, GetDelegatingReceiver());
       return;
     }
-    StrCat(GetConstructorWrite());
+    StrCat("this.write");
     {
       PushParen paren(*this);
       Convert((*decl->init_begin())->getInit());
@@ -1897,6 +1920,46 @@ void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   }
 }
 
+bool Converter::InlinesTemporariesOf(const clang::Expr *call) const {
+  auto type = call->getType();
+  // Only the unsafe model has a macro for them.
+  return *keyword_unsafe_ && call->isPRValue() &&
+         (type->isVoidType() || type->isArithmeticType() ||
+          type->isEnumeralType());
+}
+
+bool Converter::InlinesTemporary(const clang::Expr *expr) const {
+  const auto *temporary =
+      clang::dyn_cast_or_null<clang::MaterializeTemporaryExpr>(
+          inline_temporary_);
+  return temporary && (expr->IgnoreImpCasts() == temporary ||
+                       expr == temporary->getSubExpr());
+}
+
+std::string Converter::ConvertInlineTemporary(clang::QualType param_type,
+                                              clang::Expr *expr) {
+  ScopedValue nested(inline_temporary_, nullptr);
+  auto pointee = param_type.getNonReferenceType();
+  if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
+      init && pointee->isRecordType()) {
+    std::optional<std::string> tail;
+    std::string body;
+    {
+      Buffer buf(*this);
+      ConvertIntoStorage(const_cast<clang::Expr *>(init),
+                         GetStorageReceiver("__this"), &tail);
+      body = std::move(buf).str();
+    }
+    if (!tail) {
+      tail = std::format("{}, |__this| {}",
+                         GetRecordName(pointee->getAsRecordDecl()), body);
+    }
+    return std::format("temporary!({})", *tail);
+  }
+  ScopedPush init_type(curr_init_type_, pointee);
+  return PointerToTemporaryValue(expr, ConvertFreshRValue(expr, pointee));
+}
+
 bool Converter::KeepsTemporaryOwner(const clang::Expr *temporary) const {
   return full_expression_temporaries_ &&
          (retain_bound_temporaries_ ||
@@ -1968,7 +2031,11 @@ bool Converter::VisitMaterializeTemporaryExpr(
     // A borrowed owning value needs a place, not a moved-out value or another
     // model allocation around the owner.
     PushParen paren(*this);
-    StrCat("*{", binding, ref, "}");
+    if (binding.empty()) {
+      StrCat("*", ref);
+    } else {
+      StrCat("*{", binding, ref, "}");
+    }
     SetValueFreshness(expr->getType());
   }
   return false;
@@ -2447,7 +2514,7 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
     if (UsesReturnSlot(ca.param_type)) {
       ca.kind = Kind::Materialized;
     } else if (is_materialize && ca.param_type->isReferenceType()) {
-      ca.kind = Kind::Materialized;
+      ca.kind = InlinesTemporariesOf(expr) ? Kind::Inline : Kind::Materialized;
     } else if (is_materialize) {
       ca.kind = Kind::Inline;
     }
@@ -2594,6 +2661,11 @@ void Converter::EmitArgList(const CallInfo &info) {
       }
       break;
     case Kind::Inline: {
+      ScopedValue inline_temporary(
+          inline_temporary_,
+          ca.param_type->isReferenceType() && InlinesTemporariesOf(info.expr)
+              ? clang::dyn_cast<clang::MaterializeTemporaryExpr>(ca.expr)
+              : nullptr);
       StrCat(ConvertArg(info.expr,
                         [&] { ConvertParamTy(ca.param_type, ca.expr); }));
 
@@ -2649,10 +2721,18 @@ void Converter::EmitCall(CallInfo &&info) {
 }
 
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
-  PushParen outer(*this);
-  StrCat(keyword_unsafe_);
-  PushBrace unsafe_brace(*this);
-  EmitCall(CollectCallInfo(expr));
+  auto info = CollectCallInfo(expr);
+  // The refcount model ends the borrows of the arguments with the call.
+  bool block = !*keyword_unsafe_ || HoistsArgs(info);
+  PushParen outer(*this, block);
+  PushBrace brace(*this, block);
+  EmitCall(std::move(info));
+}
+
+bool Converter::HoistsArgs(const CallInfo &info) {
+  return llvm::any_of(info.args, [](const CallArg &arg) {
+    return arg.kind != CallArg::Kind::Inline;
+  });
 }
 
 std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
@@ -2670,17 +2750,11 @@ Converter::GetRecordTraitSpelling(const RecordTrait &trait) const {
 void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
   auto *callee = expr->getDirectCallee();
   auto info = CollectCallInfo(expr);
-  // A call whose result is discarded needs no block, unless it is unsafe or
-  // binds its arguments first.
-  bool block = !isVoid() || *keyword_unsafe_ ||
-               llvm::any_of(info.args, [](const CallArg &arg) {
-                 return arg.kind != CallArg::Kind::Inline;
-               });
+  // A call needs a block only if it binds its arguments first, or, in the
+  // refcount model, to end the borrows of its arguments with it.
+  bool block = HoistsArgs(info) || (!isVoid() && !*keyword_unsafe_);
   PushParen outer(*this, block);
-  if (block) {
-    StrCat(keyword_unsafe_);
-  }
-  PushBrace unsafe_brace(*this, block);
+  PushBrace brace(*this, block);
   EmitHoistedArgs(info);
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
     if (method->isInstance()) {
@@ -2697,15 +2771,11 @@ void Converter::ConvertAssignCall(clang::CallExpr *expr,
                                   const clang::CXXMethodDecl *method) {
   using Kind = CallArg::Kind;
   auto info = CollectCallInfo(expr);
-  // The assign macro is a safe expression, in a block only if it binds its
+  // The assign macro is an expression, in a block only if it binds its
   // arguments first.
-  bool block = llvm::any_of(
-      info.args, [](const CallArg &arg) { return arg.kind != Kind::Inline; });
+  bool block = HoistsArgs(info);
   PushParen outer(*this, block);
-  if (block) {
-    StrCat(keyword_unsafe_);
-  }
-  PushBrace unsafe_brace(*this, block);
+  PushBrace brace(*this, block);
   EmitHoistedArgs(info);
   // The objects are written as in C++: a bound reference is dereferenced,
   // and a source that is not an object of the class is reached from the
@@ -2737,7 +2807,7 @@ void Converter::ConvertAssignCall(clang::CallExpr *expr,
   } else {
     dst = ConvertObjectOperand(expr->getArg(0));
   }
-  StrCat(std::format("{}({} = {})", GetAssignMacro(), dst, src));
+  StrCat(std::format("assign!({} = {})", dst, src));
 }
 
 std::optional<Converter::TempMaterializationCtx>
@@ -5033,16 +5103,12 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
         declarations.empty() ? init
                              : std::format("{{ {}{} }}", declarations, init));
   }
-  StrCat(std::format("{}({}, {});", GetObjectMacro(), name, *tail));
+  StrCat(std::format("object!({}, {});", name, *tail));
 }
-
-const char *Converter::GetObjectMacro() const { return "object!"; }
 
 std::string Converter::GetStorageReceiver(std::string_view name) const {
   return std::string(name);
 }
-
-const char *Converter::GetAssignMacro() const { return "assign!"; }
 
 std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
   Buffer buf(*this);
@@ -5056,8 +5122,6 @@ std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
 }
 
 const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
-
-const char *Converter::GetConstructorWrite() const { return "this.write"; }
 
 std::string Converter::CreatePlacementStorage(clang::QualType type,
                                               std::string_view name) {
@@ -5279,7 +5343,7 @@ bool Converter::VisitLambdaExpr(clang::LambdaExpr *expr) {
     ConvertCapturelessLambda(decl);
     return false;
   }
-  StrCat(LambdaMacro());
+  StrCat("lambda!");
   PushParen paren(*this);
   if (decl->isGenericLambda()) {
     StrCat("Generic", token::kComma);
@@ -6074,8 +6138,8 @@ void Converter::EmitComparisons(std::span<const ComparisonTrait *const> traits,
   if (traits.empty()) {
     return;
   }
-  StrCat(GetComparisonsMacro(), token::kOpenParen,
-         GetUnboxedTypeAsString(comparisons.lhs_type), token::kComma);
+  StrCat("comparisons!(", GetUnboxedTypeAsString(comparisons.lhs_type),
+         token::kComma);
   if (comparisons.rhs_type != comparisons.lhs_type) {
     StrCat(GetUnboxedTypeAsString(comparisons.rhs_type), token::kComma);
   }
@@ -6125,8 +6189,6 @@ void Converter::EmitComparisonBody(llvm::function_ref<void()> body) {
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression(body);
 }
-
-const char *Converter::GetComparisonsMacro() const { return "comparisons!"; }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                         std::vector<const char *> &attrs) {
@@ -6257,8 +6319,6 @@ void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
     PushBrace impl_brace(*this);
     StrCat(spelling.signature);
     PushBrace fn_brace(*this);
-    StrCat(keyword_unsafe_);
-    PushBrace unsafe_brace(*this);
     ConstructInPlace(MakeDefaultConstructExpr(ctx_, decl, ctor),
                      spelling.receiver);
   }
@@ -6812,7 +6872,10 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     all_args[i] = returned;
   }
 
-  auto bind = tgt_ir->argsToBind(ctx_, expr, all_args);
+  bool temporaries_in_place = InlinesTemporariesOf(expr) &&
+                              !tgt_ir->usesInit() && tgt_ir->isFlatExpression();
+  ScopedValue in_place(rule_temporaries_in_place_, temporaries_in_place);
+  auto bind = tgt_ir->argsToBind(ctx_, expr, all_args, temporaries_in_place);
   auto *operand = tgt_ir->refExprOperand();
   auto effect = tgt_ir->refExprEffect();
   auto setup = tgt_ir->refExprSetup();
@@ -6920,6 +6983,12 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
         PushExprKind push(*this, ExprKind::Object);
         ScopedValue retain(retain_bound_temporaries_,
                            retain_bound_temporaries_ || tgt_ir->usesInit());
+        // A temporary in the match lives until the end of the statement.
+        ScopedValue inline_temporary(
+            inline_temporary_,
+            !retain_bound_temporaries_ && InlinesTemporariesOf(expr)
+                ? clang::dyn_cast<clang::MaterializeTemporaryExpr>(arg)
+                : nullptr);
         // The match owns the pointer, so a pointer variable is copied.
         ptr = MakeFresh(ConvertPointerReceiver(
             arg, ToString(ctx_.getPointerType(type)), convert_to));
@@ -7344,6 +7413,11 @@ std::string Converter::ConvertIRFragment(
       // accesses what they borrow, unless it may point to a temporary, which
       // would end too.
       auto outer_borrows = std::exchange(borrows_, false);
+      ScopedValue inline_temporary(
+          inline_temporary_,
+          rule_temporaries_in_place_ && !ph->conditional
+              ? clang::dyn_cast<clang::MaterializeTemporaryExpr>(arg)
+              : nullptr);
       auto value = ConvertPlaceholder(expr, arg, ph_ctx);
       if (borrows_ && isFresh() && !CreatesTemporary(arg)) {
         value = std::format("({{ {} }})", value);

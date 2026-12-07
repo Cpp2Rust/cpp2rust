@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -14,7 +15,7 @@ pub unsafe fn first_1(mut p: *const i32) -> i32 {
 }
 pub unsafe fn scaled_2(mut x: i32) -> i32 {
     if ((x) < (0)) {
-        return (unsafe { runtime_only_0(-x) });
+        return runtime_only_0(-x);
     }
     return x;
 }
@@ -34,7 +35,7 @@ impl Flag {
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!((unsafe { Flag::to_bool(&raw const f,) }));
+    assert!(Flag::to_bool(&raw const f,));
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {
@@ -43,7 +44,7 @@ pub unsafe fn checked_5(mut x: i32) -> i32 {
 }
 pub unsafe fn in_constant_context_6() -> bool {
     {}
-    return ((unsafe { runtime_only_0(1) }) == (0));
+    return ((runtime_only_0(1)) == (0));
 }
 const _: () = assert!(true, "in_constant_context()");
 pub unsafe fn imm_7(mut b: bool) -> bool {
@@ -67,25 +68,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut runtime_context: bool = (unsafe { in_constant_context_6() });
+    let mut runtime_context: bool = in_constant_context_6();
     assert!(!(runtime_context));
     let mut arr: [i32; 2] = [7, 8];
-    assert!(((unsafe { first_1((arr.as_mut_ptr()).cast_const(),) }) == (7)));
-    assert!(((unsafe { first_1((arr.as_mut_ptr().offset((1) as isize)).cast_const(),) }) == (8)));
-    assert!(((unsafe { scaled_2(3,) }) == (3)));
-    assert!(((unsafe { scaled_2(-3_i32,) }) == (6)));
-    assert!(((unsafe { half_3(5_f64,) }) == (2.5_f64)));
-    assert!(((unsafe { checked_5(1,) }) == (2)));
-    let c: i32 = (unsafe { checked_5(4) });
+    assert!(((first_1((arr.as_mut_ptr()).cast_const(),)) == (7)));
+    assert!(((first_1((arr.as_mut_ptr().offset((1) as isize)).cast_const(),)) == (8)));
+    assert!(((scaled_2(3,)) == (3)));
+    assert!(((scaled_2(-3_i32,)) == (6)));
+    assert!(((half_3(5_f64,)) == (2.5_f64)));
+    assert!(((checked_5(1,)) == (2)));
+    let c: i32 = checked_5(4);
     assert!(((c) == (5)));
-    assert!(((unsafe { use_4(Flag { v: 2 },) }) == (2)));
-    let u: i32 = (unsafe { use_4(Flag { v: 3 }) });
+    assert!(((use_4(Flag { v: 2 },)) == (2)));
+    let u: i32 = use_4(Flag { v: 3 });
     assert!(((u) == (3)));
     let mut ptr: *mut i32 = arr.as_mut_ptr();
     assert!(!(ptr).is_null());
     let mut p: P = P { v: 9 };
-    assert!(((unsafe { P::get(&raw const p,) }) == (9)));
-    let k: i32 = (unsafe { scaled_2(4) });
+    assert!(((P::get(&raw const p,)) == (9)));
+    let k: i32 = scaled_2(4);
     assert!(((k) == (4)));
     let ce: bool = true;
     assert!(ce);
@@ -94,7 +95,7 @@ unsafe fn main_0() -> i32 {
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut s_8)));
     let mut rt: bool = false;
     assert!(!(rt));
-    let mut b: bool = (unsafe { imm_7(true) });
+    let mut b: bool = imm_7(true);
     assert!(b);
     return 0;
 }

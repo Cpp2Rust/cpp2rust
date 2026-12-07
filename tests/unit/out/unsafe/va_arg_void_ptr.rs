@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -54,22 +55,18 @@ unsafe fn main_0() -> i32 {
     };
     let mut payload: i32 = 7;
     assert!(
-        ((unsafe {
-            registry_update_0(
-                (&mut r as *mut registry),
-                field_FIELD_SLOT,
-                Box::new([(&mut payload as *mut i32).into()]),
-            )
-        }) == (0))
+        ((registry_update_0(
+            (&mut r as *mut registry),
+            field_FIELD_SLOT,
+            Box::new([(&mut payload as *mut i32).into(),])
+        )) == (0))
     );
     assert!(
-        ((unsafe {
-            registry_update_0(
-                (&mut r as *mut registry),
-                field_FIELD_LEVEL,
-                Box::new([(5_i64).into()]),
-            )
-        }) == (0))
+        ((registry_update_0(
+            (&mut r as *mut registry),
+            field_FIELD_LEVEL,
+            Box::new([(5_i64).into(),])
+        )) == (0))
     );
     assert!(((r.slot) == ((&mut payload as *mut i32) as *mut ::libc::c_void)));
     assert!(((*(r.slot as *mut i32)) == (7)));

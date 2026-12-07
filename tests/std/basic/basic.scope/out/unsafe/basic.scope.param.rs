@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -31,12 +32,10 @@ pub unsafe fn test_0() {
     );
     assert!(((object.amount) == (5)));
     assert!(
-        ((unsafe {
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
-                &raw const object,
-                20,
-            )
-        }) == (25))
+        ((p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
+            &raw const object,
+            20,
+        )) == (25))
     );
     assert!(((object.amount) == (5)));
 }
@@ -49,9 +48,9 @@ pub unsafe fn read_rate_3() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1));
 }
 pub unsafe fn test_4() {
-    assert!(((unsafe { scale_2(5,) }) == (10)));
+    assert!(((scale_2(5,)) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)) == (3)));
-    assert!(((unsafe { read_rate_3() }) == (3)));
+    assert!(((read_rate_3()) == (3)));
 }
 pub unsafe fn test_5() {
     let mut amount: i32 = 6;
@@ -66,7 +65,7 @@ pub unsafe fn test_5() {
             return amount;
         }
     );
-    assert!(((unsafe { add_doubled.call(4,) }) == (8)));
+    assert!(((add_doubled.call(4,)) == (8)));
     assert!(((total) == (8)));
     assert!(((amount) == (6)));
 }
@@ -77,9 +76,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_4() });
-    (unsafe { test_5() });
+    test_0();
+    test_4();
+    test_5();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,7 +37,7 @@ unsafe fn main_0() -> i32 {
     let mut standalone: Inner = <Inner>::default();
     standalone.a = 3;
     standalone.b = 4;
-    assert!(((unsafe { sum_inner_0((&mut standalone as *mut Inner),) }) == (7)));
+    assert!(((sum_inner_0((&mut standalone as *mut Inner),)) == (7)));
     let mut outer: Outer = <Outer>::default();
     {
         let mut __tmp_0 = { ((&mut outer as *mut Outer) as *mut ::libc::c_void) };
@@ -48,7 +49,7 @@ unsafe fn main_0() -> i32 {
     };
     outer.u.inner.a = 3;
     outer.u.inner.b = 4;
-    assert!(((unsafe { sum_inner_0((&mut outer.u.inner as *mut Inner),) }) == (7)));
+    assert!(((sum_inner_0((&mut outer.u.inner as *mut Inner),)) == (7)));
     assert!((((outer.u.raw_[(0) as usize] as u8) as i32) == (3)));
     assert!((((outer.u.raw_[(4) as usize] as u8) as i32) == (4)));
     return 0;

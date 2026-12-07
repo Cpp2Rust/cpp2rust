@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,7 +20,7 @@ impl Lt {
 }
 comparisons!(
     Lt,
-    is_less = |__lhs, __rhs| { (unsafe { Lt::operator_lt(&raw const (*__lhs), __rhs,) }) },
+    is_less = |__lhs, __rhs| { Lt::operator_lt(&raw const (*__lhs), __rhs,) },
 );
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -34,8 +35,8 @@ impl Eq {
 }
 comparisons!(
     Eq,
-    is_equal = |__lhs, __rhs| { (unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_not_equal = |__lhs, __rhs| { !(unsafe { Eq::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
+    is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -53,22 +54,16 @@ impl Cmp {
 }
 comparisons!(
     Cmp,
-    is_equal = |__lhs, __rhs| { (unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_not_equal = |__lhs, __rhs| { !(unsafe { Cmp::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
+    is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), __rhs,) },
+    is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), __rhs,)) },
+    is_less = |__lhs, __rhs| { libcc2rs::is_lt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_less_equal =
+        |__lhs, __rhs| { libcc2rs::is_lteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_greater_equal =
+        |__lhs, __rhs| { libcc2rs::is_gteq(Cmp::operator_cmp(&raw const (*__lhs), __rhs,)) },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        (unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) })
+        Cmp::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
 #[repr(C)]
@@ -80,19 +75,19 @@ pub struct Free {
 comparisons!(
     Free,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Free = __lhs;
             operator_eq_0(_a, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        !(unsafe {
+        !({
             let _a: *const Free = __lhs;
             operator_eq_0(_a, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Free = __lhs;
             operator_lt_1(_a, __rhs)
         })
@@ -119,19 +114,19 @@ pub struct Wrapped_int_ {
 comparisons!(
     Wrapped_int_,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Wrapped_int_ = __lhs;
             operator_eq_2(_a, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        !(unsafe {
+        !({
             let _a: *const Wrapped_int_ = __lhs;
             operator_eq_2(_a, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Wrapped_int_ = __lhs;
             operator_lt_3(_a, __rhs)
         })
@@ -195,28 +190,27 @@ unsafe fn main_0() -> i32 {
         .iter_deref())
         .v) == (2))
     );
-    assert!(match (
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_4 = { eqs.begin() };
-            let mut __tmp_5 = { eqs.end() };
-            let mut __it = (__tmp_4).clone();
-            while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_5).bind(),
-            ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
-                __it.iter_deref().bind(),
-                (&nine).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_4 = { eqs.begin() };
+                let mut __tmp_5 = { eqs.end() };
+                let mut __it = (__tmp_4).clone();
+                while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_5).bind(),
+                ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&nine).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<Eq>),
-        (&mut eqs.end() as *const UnsafeRandomAccessIterator<Eq>),
-    ) {
-        (__tmp_3, __tmp_6) => {
-            Cpp17EqualityComparable::is_equal((__tmp_3).bind(), (__tmp_6).bind())
-        }
-    });
+        })
+            .bind(),
+        (&mut { eqs.end() }).bind()
+    ));
     let mut cmps: Vec<Cmp> = Vec::from([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
     {
         let mut __tmp_7 = { cmps.begin() };

@@ -27,9 +27,7 @@ impl Bar {
 }
 impl Constructor<()> for Bar {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            Bar::constructor_1(this.clone(), 1);
-        }
+        Bar::constructor_1(this.clone(), 1);
     }
 }
 thread_local!(

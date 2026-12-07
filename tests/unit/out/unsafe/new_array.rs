@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -49,7 +50,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    if ((unsafe { sum_0(filled, 4) }) != (10)) {
+    if ((sum_0(filled, 4)) != (10)) {
         return 1;
     }
     {

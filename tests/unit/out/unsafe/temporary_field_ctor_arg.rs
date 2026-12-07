@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -56,14 +57,14 @@ unsafe fn main_0() -> i32 {
             h,
             LvalueRef::bind(
                 &(*{
-                    (unsafe { make_0(&raw mut __tmp_0) });
+                    make_0(&raw mut __tmp_0);
                     &mut __tmp_0
                 })
                 .values,
             ),
         )
     });
-    (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

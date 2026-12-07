@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -76,7 +77,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut __v: S = ZeroInitialization::zero_init();
-        (unsafe { make_2(&raw mut __v, 1) });
+        make_2(&raw mut __v, 1);
     };
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
@@ -85,7 +86,7 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     &({
         let mut __v: S = ZeroInitialization::zero_init();
-        (unsafe { make_2(&raw mut __v, 2) });
+        make_2(&raw mut __v, 2);
     });
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
@@ -95,7 +96,7 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = {
         let mut __tmp_0: S = ZeroInitialization::zero_init();
         (*{
-            (unsafe { make_2(&raw mut __tmp_0, 3) });
+            make_2(&raw mut __tmp_0, 3);
             &mut __tmp_0
         })
         .v
@@ -107,14 +108,12 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
         let mut __tmp_1: S = ZeroInitialization::zero_init();
-        x = (unsafe {
-            S::get(
-                &(*{
-                    (unsafe { make_2(&raw mut __tmp_1, 4) });
-                    &mut __tmp_1
-                }),
-            )
-        })
+        x = S::get(
+            &(*{
+                make_2(&raw mut __tmp_1, 4);
+                &mut __tmp_1
+            }),
+        )
     };
     assert!(
         (((x) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)))
@@ -124,7 +123,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_2: Outer = ZeroInitialization::zero_init();
         x = (*{
-            (unsafe { make_outer_3(&raw mut __tmp_2) });
+            make_outer_3(&raw mut __tmp_2);
             &mut __tmp_2
         })
         .inner
@@ -138,34 +137,24 @@ unsafe fn main_0() -> i32 {
     x = S { v: 5 }.v;
     assert!(((x) == (5)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    x = (unsafe {
-        let mut _s: S = ZeroInitialization::zero_init();
-        (unsafe { make_2(&raw mut _s, 6) });
-        use_4(&mut _s)
-    });
+    x = use_4(temporary!(S, |__this| make_2(__this, 6,)));
     assert!(
         (((x) == (6)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (6))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
-    x = ((unsafe {
-        let mut _s: S = S { v: 1 };
-        value_5(&mut _s)
-    }) + (unsafe {
-        let mut _s: S = S { v: 2 };
-        value_5(&mut _s)
-    }));
+    x = ((value_5(&mut { S { v: 1 } })) + (value_5(&mut { S { v: 2 } })));
     assert!(((x) == (3)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut __tmp_3: S = ZeroInitialization::zero_init();
+        let mut __tmp_6: S = ZeroInitialization::zero_init();
         x = (*{
             if ((x) == (3)) {
-                (unsafe { make_2(&raw mut __tmp_3, 9) });
+                make_2(&raw mut __tmp_6, 9);
             } else {
-                (&raw mut __tmp_3).write(S { v: 10 });
+                (&raw mut __tmp_6).write(S { v: 10 });
             };
-            &mut __tmp_3
+            &mut __tmp_6
         })
         .v
     };
@@ -175,9 +164,9 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut __tmp_4: S = ZeroInitialization::zero_init();
-        (unsafe { make_2(&raw mut __tmp_4, 11) });
-        let r: *const S = &mut __tmp_4;
+        let mut __tmp_7: S = ZeroInitialization::zero_init();
+        make_2(&raw mut __tmp_7, 11);
+        let r: *const S = &mut __tmp_7;
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0))
                 && (((*r).v) == (11))
@@ -192,9 +181,9 @@ unsafe fn main_0() -> i32 {
         let mut s: S = S { v: 12 };
         let _dtor_s =
             std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
-        (unsafe {
+        ({
             let mut _arg0: S = ZeroInitialization::zero_init();
-            (unsafe { make_2(&raw mut _arg0, 13) });
+            make_2(&raw mut _arg0, 13);
             assign!(s = _arg0)
         });
         assert!(

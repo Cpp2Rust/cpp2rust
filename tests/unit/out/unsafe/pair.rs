@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,7 +20,7 @@ unsafe fn main_0() -> i32 {
     let mut p2: (f64, i32) = ((3 as f64), 4);
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
-    let mut p3: (f64, i32) = match ((&mut (5, 6) as *mut (i32, i32)),) {
+    let mut p3: (f64, i32) = match ((&mut { (5, 6) } as *mut (i32, i32)),) {
         (__tmp_0,) => {
             object!(__first, f64, |__this| ConstructibleFrom::construct(
                 __this,
@@ -43,7 +44,7 @@ unsafe fn main_0() -> i32 {
         Vec::from_fn(1_usize, |_| (std::ptr::null(), 0_u64));
     match (
         (&mut const_ptr_pairs[(0_usize)] as *mut (*const i32, u64)),
-        (&mut (arr.as_ptr().offset((1) as isize), n) as *mut (*const i32, u32)),
+        (&mut { (arr.as_ptr().offset((1) as isize), n) } as *mut (*const i32, u32)),
     ) {
         (__tmp_1, __tmp_2) => {
             object!(__first, *const i32, |__this| ConvertibleTo::convert(

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -15,37 +16,37 @@ pub struct S {
 comparisons!(
     S,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_eq_0(_a, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_ne_1(_a, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_lt_2(_a, __rhs)
         })
     },
     is_greater = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_gt_3(_a, __rhs)
         })
     },
     is_less_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_le_4(_a, __rhs)
         })
     },
     is_greater_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_ge_5(_a, __rhs)
         })
@@ -55,7 +56,7 @@ comparisons!(
     S,
     i32,
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const S = __lhs;
             operator_lt_6(_a, (*__rhs))
         })
@@ -65,7 +66,7 @@ comparisons!(
     i32,
     S,
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: i32 = (*__lhs);
             operator_lt_7(_a, __rhs)
         })
@@ -104,25 +105,25 @@ pub struct V {
 comparisons!(
     V,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: V = (*__lhs);
             operator_eq_8(_a, (*__rhs))
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: V = (*__lhs);
             operator_ne_9(_a, (*__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: V = (*__lhs);
             operator_lt_10(_a, (*__rhs))
         })
     },
     is_greater = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: V = (*__lhs);
             operator_gt_11(_a, (*__rhs))
         })
@@ -151,31 +152,31 @@ unsafe fn main_0() -> i32 {
     let mut y: V = V { v: 2 };
     let mut z: V = V { v: 1 };
     assert!(
-        (unsafe {
+        ({
             let _a: V = x;
             operator_eq_8(_a, z)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: V = x;
             operator_ne_9(_a, y)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: V = x;
             operator_lt_10(_a, y)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: V = y;
             operator_gt_11(_a, x)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _a: V = y;
             operator_lt_10(_a, x)
         })
@@ -184,54 +185,54 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_eq_0(_a, &c)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_ne_1(_a, &b)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_lt_2(_a, &b)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &b;
             operator_gt_3(_a, &a)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_le_4(_a, &c)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_ge_5(_a, &c)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _a: *const S = &b;
             operator_lt_2(_a, &a)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _a: *const S = &a;
             operator_lt_6(_a, 5)
         })
     );
-    assert!((unsafe { operator_lt_7(0, &a,) }));
+    assert!(operator_lt_7(0, &a,));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

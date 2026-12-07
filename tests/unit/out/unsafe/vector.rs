@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -63,10 +64,7 @@ unsafe fn main_0() -> i32 {
     let mut v1: Vec<i32> = Vec::new();
     assert!(((v1.len()) == (0_usize)));
     assert!(v1.is_empty());
-    {
-        let mut __tmp_0: i32 = 1;
-        v1.push_moved(&mut __tmp_0)
-    };
+    v1.push_moved(&mut 1);
     assert!(!(v1.is_empty()));
     v1.pop();
     assert!(v1.is_empty());
@@ -80,18 +78,9 @@ unsafe fn main_0() -> i32 {
     assert!(((v1[(99_usize)]) == (50)));
     let mut v2: Vec<i32> = Vec::new();
     assert!(((v2.len()) == (0_usize)));
-    {
-        let mut __tmp_1: i32 = 1;
-        v2.push_moved(&mut __tmp_1)
-    };
-    {
-        let mut __tmp_2: i32 = 2;
-        v2.push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: i32 = 3;
-        v2.push_moved(&mut __tmp_3)
-    };
+    v2.push_moved(&mut 1);
+    v2.push_moved(&mut 2);
+    v2.push_moved(&mut 3);
     assert!(((v2.len()) == (3_usize)));
     {
         let mut __tmp_4 = { <UnsafeRandomAccessIterator<i32>>::from(v2.begin()) };
@@ -113,7 +102,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    (unsafe { copy_0(copy_constructed(&mut v2)) });
+    copy_0(copy_constructed(&mut v2));
     assert!(((v2.len()) == (3_usize)));
     assert!(((v2[(0_usize)]) == (100)));
     assert!(((v2[(1_usize)]) == (2)));
@@ -390,17 +379,11 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { x: 1 };
     let mut pa: *mut S = (&mut a as *mut S);
     let mut v8: Vec<*const *mut S> = Vec::new();
-    {
-        let mut __tmp_13: *const *mut S = (&mut pa as *mut *mut S).cast_const();
-        v8.push_moved(&mut __tmp_13)
-    };
+    v8.push_moved(&mut { (&mut pa as *mut *mut S).cast_const() });
     assert!((((*(*v8[(0_usize)])).x) == (1)));
     let mut ppa: *mut *mut S = (&mut pa as *mut *mut S);
     let mut v9: Vec<*mut *mut *mut S> = Vec::new();
-    {
-        let mut __tmp_14: *mut *mut *mut S = (&mut ppa as *mut *mut *mut S);
-        v9.push_moved(&mut __tmp_14)
-    };
+    v9.push_moved(&mut { (&mut ppa as *mut *mut *mut S) });
     (*(*(*v9[(0_usize)]))).x = 2;
     assert!(((a.x) == (2)));
     let mut v10: Vec<i32> = Vec::from([1, 2, 3]);
@@ -411,24 +394,15 @@ unsafe fn main_0() -> i32 {
             && ((v11[(2_usize)]) == (3))
     );
     let mut foo: Foo = <Foo>::default();
-    {
-        let mut __tmp_15: i32 = 5;
-        foo.a.push_moved(&mut __tmp_15)
-    };
-    {
-        let mut __tmp_16: i32 = 6;
-        foo.b.push_moved(&mut __tmp_16)
-    };
-    {
-        let mut __tmp_17: i32 = 7;
-        foo.b.push_moved(&mut __tmp_17)
-    };
+    foo.a.push_moved(&mut 5);
+    foo.b.push_moved(&mut 6);
+    foo.b.push_moved(&mut 7);
     std::mem::swap(&mut foo.a, &mut foo.b);
     assert!(
         (((foo.a.len()) == (2_usize)) && ((foo.a[(1_usize)]) == (7)))
             && ((foo.b[(0_usize)]) == (5))
     );
-    (unsafe { exchange_1(&mut foo.a, &mut v10) });
+    exchange_1(&mut foo.a, &mut v10);
     assert!(
         (((foo.a.len()) == (1_usize)) && ((foo.a[(0_usize)]) == (4))) && ((v10[(1_usize)]) == (7))
     );

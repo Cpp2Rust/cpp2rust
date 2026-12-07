@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,9 +33,10 @@ pub unsafe fn sum_1(v: *const Vec<i32>) -> i32 {
     let mut total: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
-        'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
-            (__tmp_0,) => NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_0).bind()),
-        } {
+        'loop_: while NotEqualComparable::is_not_equal(
+            (&mut it).bind(),
+            (&mut { (*v).end() }).bind(),
+        ) {
             'for_body: {
                 total += (*it.iter_deref());
             }
@@ -69,23 +71,16 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: *mut Vec<i32> = (&mut h.vec_ as *mut Vec<i32>);
     assert!(((*(*p).as_mut_ptr()) == (4)));
-    (&mut (*(unsafe { pick_0(&mut v, &mut h.vec_, false) })))[0] = 7;
+    (&mut (*pick_0(&mut v, &mut h.vec_, false)))[0] = 7;
     assert!(((h.vec_[(0_usize)]) == (7)));
     let mut m: UnsafeMap<i32, (i32, Vec<i32>)> = UnsafeMap::new();
     {
         let mut __tmp_1: i32;
-        {
-            let mut __tmp_2: i32 = 8;
-            (*{
-                __tmp_1 = 1;
-                &raw mut (*m.subscript_move(
-                    &mut __tmp_1,
-                    |__k| cpp_move!(__k),
-                    || Default::default(),
-                ))
-            })
-            .push_moved(&mut __tmp_2)
-        }
+        (*{
+            __tmp_1 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || Default::default()))
+        })
+        .push_moved(&mut 8)
     };
     {
         let mut __tmp_3: i32;
@@ -105,7 +100,7 @@ unsafe fn main_0() -> i32 {
     };
     let c: *const Vec<i32> = &v;
     assert!((((&(*c))[2_usize]) == (3)));
-    assert!(((unsafe { sum_1(&v,) }) == (7)));
+    assert!(((sum_1(&v,)) == (7)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

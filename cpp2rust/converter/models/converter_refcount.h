@@ -77,8 +77,6 @@ public:
   std::string
   GetAssignmentTraitSignature(const RecordTrait &trait) const override;
 
-  const char *GetConstructorWrite() const override;
-
   std::string ConvertConstructorFieldWrite(const std::string &field_name,
                                            const std::string &value) override;
 

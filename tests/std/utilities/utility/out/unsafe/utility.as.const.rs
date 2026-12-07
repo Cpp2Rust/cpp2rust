@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -30,8 +31,8 @@ pub unsafe fn test_0() {
     let mut pointer: *mut i32 = (&mut number as *mut i32);
     assert!(((pointer) == (&mut number as *mut i32)));
     let mut counter: p1_as_const_Counter = p1_as_const_Counter { value: 5 };
-    assert!(((unsafe { p1_as_const_Counter::get_2(&raw const counter,) }) == (5)));
-    assert!(((unsafe { p1_as_const_Counter::get_1(&raw mut counter,) }) == (6)));
+    assert!(((p1_as_const_Counter::get_2(&raw const counter,)) == (5)));
+    assert!(((p1_as_const_Counter::get_1(&raw mut counter,)) == (6)));
 }
 pub fn main() {
     unsafe {
@@ -40,7 +41,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
+    test_0();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

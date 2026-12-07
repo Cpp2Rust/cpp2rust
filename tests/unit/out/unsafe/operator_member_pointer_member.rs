@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -58,23 +59,23 @@ unsafe fn main_0() -> i32 {
         data: [1, 2, 3],
         inner: Inner { x: 9 },
     };
-    assert!(((*(unsafe { S::operator_index_1(&raw mut s, 1,) })) == (2)));
-    (*(unsafe { S::operator_index_1(&raw mut s, 1) })) = 20;
-    assert!(((*(unsafe { S::operator_index_1(&raw mut s, 1,) })) == (20)));
+    assert!(((*S::operator_index_1(&raw mut s, 1,)) == (2)));
+    (*S::operator_index_1(&raw mut s, 1)) = 20;
+    assert!(((*S::operator_index_1(&raw mut s, 1,)) == (20)));
     let cs: *const S = &s;
-    assert!(((*(unsafe { S::operator_index_2(&raw const (*cs), 2,) })) == (3)));
-    assert!((((*(unsafe { S::operator_deref(&raw mut s,) })).x) == (9)));
-    (*(unsafe { S::operator_deref(&raw mut s) })).x = 10;
-    assert!((((*(unsafe { S::operator_arrow(&raw mut s,) })).x) == (10)));
-    (*(unsafe { S::operator_arrow(&raw mut s) })).x = 11;
+    assert!(((*S::operator_index_2(&raw const (*cs), 2,)) == (3)));
+    assert!((((*S::operator_deref(&raw mut s,)).x) == (9)));
+    (*S::operator_deref(&raw mut s)).x = 10;
+    assert!((((*S::operator_arrow(&raw mut s,)).x) == (10)));
+    (*S::operator_arrow(&raw mut s)).x = 11;
     assert!(((s.inner.x) == (11)));
-    let mut p: *mut i32 = (unsafe { S::operator_addr(&raw mut s) });
+    let mut p: *mut i32 = S::operator_addr(&raw mut s);
     assert!(((*p) == (1)));
     (*p) = 5;
     assert!(((s.data[(0) as usize]) == (5)));
     let mut t: Table = <Table>::default();
-    assert!(((*(unsafe { Table::operator_index(1,) })) == (8)));
-    (*(unsafe { Table::operator_index(1) })) = 80;
+    assert!(((*Table::operator_index(1,)) == (8)));
+    (*Table::operator_index(1)) = 80;
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(1) as usize]) == (80)));
     return 0;
 }

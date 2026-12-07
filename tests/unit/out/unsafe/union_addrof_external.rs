@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -64,7 +65,7 @@ unsafe fn main_0() -> i32 {
         }
         __tmp_1
     };
-    (unsafe {
+    ({
         let _out: *mut ::libc::c_void = ((&mut c.view as *mut anon_0) as *mut ::libc::c_void);
         let _cap: usize = ::std::mem::size_of::<anon_0>();
         fill_1(_out, _cap)

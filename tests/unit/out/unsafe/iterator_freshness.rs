@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -16,7 +17,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from_fn(4_usize, |_| 0_i32);
     let mut it: UnsafeRandomAccessIterator<i32> = vec_.begin();
-    (unsafe { foo_0((it).clone()) });
+    foo_0((it).clone());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

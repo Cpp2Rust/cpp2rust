@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -89,8 +90,8 @@ pub unsafe fn plain_function_5() -> *const libc::c_char {
     return c"plain_function".as_ptr();
 }
 pub unsafe fn test_6() {
-    assert!(((libc::strcmp((unsafe { plain_function_5() }), c"plain_function".as_ptr())) == (0)));
-    assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
+    assert!(((libc::strcmp(plain_function_5(), c"plain_function".as_ptr())) == (0)));
+    assert!(((plain_function_5()) == (plain_function_5())));
     object!(
         object,
         p9_func_declared_before_function_body_RecordsConstructorName::constructor_1()
@@ -103,7 +104,7 @@ pub unsafe fn test_6() {
                 return c"operator()".as_ptr();
             }
         });
-    assert!(((unsafe { lambda.call() }) != (enclosing)));
+    assert!(((lambda.call()) != (enclosing)));
     assert!(((libc::strcmp(enclosing, c"test".as_ptr())) == (0)));
 }
 pub unsafe fn test_7() {
@@ -132,12 +133,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_2() });
-    (unsafe { test_3() });
-    (unsafe { test_6() });
-    (unsafe { test_7() });
+    test_0();
+    test_1();
+    test_2();
+    test_3();
+    test_6();
+    test_7();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

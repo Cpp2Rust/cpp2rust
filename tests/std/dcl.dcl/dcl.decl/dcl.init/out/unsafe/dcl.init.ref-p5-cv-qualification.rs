@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -35,10 +36,10 @@ pub unsafe fn test_5() {
     let read_only: i32 = 0;
     let mut unstable: i32 = 0;
     let read_only_unstable: i32 = 0;
-    assert!(((unsafe { which_1(&mut plain,) }) == (1)));
-    assert!(((unsafe { which_2(&read_only,) }) == (2)));
-    assert!(((unsafe { which_3(&mut unstable,) }) == (3)));
-    assert!(((unsafe { which_4(&read_only_unstable,) }) == (4)));
+    assert!(((which_1(&mut plain,)) == (1)));
+    assert!(((which_2(&read_only,)) == (2)));
+    assert!(((which_3(&mut unstable,)) == (3)));
+    assert!(((which_4(&read_only_unstable,)) == (4)));
 }
 pub fn main() {
     unsafe {
@@ -47,8 +48,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_5() });
+    test_0();
+    test_5();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

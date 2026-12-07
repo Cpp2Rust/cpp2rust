@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -100,7 +101,7 @@ pub unsafe fn check_name_1(mut family: i32) {
         {
             'for_body: {
                 let mut out: [u8; 136] = [0_u8; 136];
-                (unsafe {
+                ({
                     let _buf: *mut u8 = out.as_mut_ptr();
                     let _size: u32 = (::std::mem::size_of::<[u8; 136]>() as u32);
                     check_buf_0(
@@ -119,16 +120,14 @@ pub unsafe fn check_name_1(mut family: i32) {
                 } as u32);
                 let mut small: *mut u8 = (libcc2rs::malloc_unsafe((size as usize)) as *mut u8);
                 assert!(!(small).is_null());
-                (unsafe {
-                    check_buf_0(
-                        fd,
-                        small,
-                        size,
-                        capacities[(i) as usize],
-                        ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
-                        actual,
-                    )
-                });
+                check_buf_0(
+                    fd,
+                    small,
+                    size,
+                    capacities[(i) as usize],
+                    ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
+                    actual,
+                );
                 libcc2rs::free_unsafe((small as *mut ::libc::c_void));
             }
             i.prefix_inc();
@@ -143,8 +142,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { check_name_1(libc::AF_INET) });
-    (unsafe { check_name_1(libc::AF_INET6) });
+    check_name_1(libc::AF_INET);
+    check_name_1(libc::AF_INET6);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

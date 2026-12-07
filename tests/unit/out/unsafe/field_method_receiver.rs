@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -41,7 +42,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn bump(this: *mut Self) {
-        (unsafe {
+        ({
             let _k: i32 = (*this).tag;
             Counter::add(&raw mut (*this).c, _k)
         });
@@ -63,31 +64,29 @@ impl Default for S {
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
-    (unsafe { Counter::add(&raw mut (*o).c, 2) });
-    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (2)));
-    (unsafe { Counter::add(&raw mut (*o).arr[(1) as usize], 5) });
-    assert!(((unsafe { Counter::get(&raw const (*o).arr[(1) as usize],) }) == (5)));
-    (unsafe { Counter::add(&raw mut (*(unsafe { Counter::self_(&raw mut (*o).c) })), 1) });
-    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (3)));
-    assert!(((unsafe { Counter::self_(&raw mut (*o).c,) }) == (&mut (*o).c as *mut Counter)));
-    (unsafe {
+    Counter::add(&raw mut (*o).c, 2);
+    assert!(((Counter::get(&raw const (*o).c,)) == (2)));
+    Counter::add(&raw mut (*o).arr[(1) as usize], 5);
+    assert!(((Counter::get(&raw const (*o).arr[(1) as usize],)) == (5)));
+    Counter::add(&raw mut (*Counter::self_(&raw mut (*o).c)), 1);
+    assert!(((Counter::get(&raw const (*o).c,)) == (3)));
+    assert!(((Counter::self_(&raw mut (*o).c,)) == (&mut (*o).c as *mut Counter)));
+    ({
         let _other: *mut Counter = (&mut (*o).arr[(1) as usize] as *mut Counter);
         Counter::take(&raw mut (*o).arr[(0) as usize], _other)
     });
     assert!(
-        ((unsafe { Counter::get(&raw const (*o).arr[(0) as usize],) }) == (5))
-            && ((unsafe { Counter::get(&raw const (*o).arr[(1) as usize],) }) == (0))
+        ((Counter::get(&raw const (*o).arr[(0) as usize],)) == (5))
+            && ((Counter::get(&raw const (*o).arr[(1) as usize],)) == (0))
     );
-    (unsafe {
+    ({
         let _other: *mut Counter = (&mut (*o).c as *mut Counter);
         Counter::take(&raw mut (*o).c, _other)
     });
-    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (0)));
-    (unsafe { S::bump(&raw mut (*o)) });
-    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (1)));
-    match ((&mut (unsafe { Counter::get(&raw const (*o).c) }) as *mut i32),) {
-        (__tmp_0,) => (*o).v.push_moved(__tmp_0),
-    };
+    assert!(((Counter::get(&raw const (*o).c,)) == (0)));
+    S::bump(&raw mut (*o));
+    assert!(((Counter::get(&raw const (*o).c,)) == (1)));
+    (*o).v.push_moved(&mut { Counter::get(&raw const (*o).c) });
     assert!((((*o).v.len()) == (1_usize)) && (((&mut (*o)).v[(0_usize)]) == (1)));
     assert!((((*o).tag) == (1)));
 }
@@ -105,7 +104,7 @@ unsafe fn main_0() -> i32 {
         v: Vec::new(),
     };
     local.tag = 1;
-    (unsafe { run_0((&mut local as *mut S)) });
+    run_0((&mut local as *mut S));
     let mut heap: *mut S = (Box::leak(Box::new(S {
         tag: 0_i32,
         c: <Counter>::default(),
@@ -113,7 +112,7 @@ unsafe fn main_0() -> i32 {
         v: Vec::new(),
     })) as *mut S);
     (*heap).tag = 1;
-    (unsafe { run_0(heap) });
+    run_0(heap);
     {
         let __p = heap;
         if !__p.is_null() {

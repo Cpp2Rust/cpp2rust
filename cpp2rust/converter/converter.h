@@ -290,8 +290,6 @@ public:
 
   virtual const char *GetConstructorSelf() const;
 
-  virtual const char *GetConstructorWrite() const;
-
   virtual std::string CreatePlacementStorage(clang::QualType type,
                                              std::string_view name = "__v");
 
@@ -420,12 +418,7 @@ public:
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
 
-  const char *GetObjectMacro() const;
-
   virtual std::string GetStorageReceiver(std::string_view name) const;
-
-  // The macro that calls the copy or the move operator= of a class.
-  const char *GetAssignMacro() const;
 
   // The object expr, or *expr if is_arrow, as an operand of the assign macro.
   virtual std::string ConvertObjectOperand(clang::Expr *expr,
@@ -522,8 +515,6 @@ public:
 
   void EmitComparisonBody(llvm::function_ref<void()> body);
 
-  const char *GetComparisonsMacro() const;
-
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
   virtual void ConvertParamTyConstCast(clang::QualType param_type,
@@ -558,6 +549,7 @@ public:
   void EmitCall(CallInfo &&info);
 
   void ConvertGenericCallExpr(clang::CallExpr *expr);
+  static bool HoistsArgs(const CallInfo &info);
 
   virtual void EmitFnPtrCall(clang::CallExpr *expr);
 
@@ -799,8 +791,6 @@ public:
   virtual bool VisitLambdaExpr(clang::LambdaExpr *expr);
 
   virtual void ConvertCapturelessLambda(const clang::CXXRecordDecl *decl);
-
-  const char *LambdaMacro() const { return "lambda!"; }
 
   virtual void ConvertLambdaCapture(const clang::FieldDecl *field,
                                     clang::Expr *init);
@@ -1265,6 +1255,11 @@ protected:
   }
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
+  // The argument of a call that is a temporary put in place.
+  const clang::Expr *inline_temporary_ = nullptr;
+  // Whether the placeholders of the rule being converted put the temporaries
+  // of their arguments in place.
+  bool rule_temporaries_in_place_ = false;
 
   struct InPlaceConstruct {
     const clang::Expr *expr = nullptr;
@@ -1498,6 +1493,23 @@ protected:
   virtual std::pair<std::string, std::string>
   MaterializeTemp(const std::string &binding_name, clang::QualType param_type,
                   clang::Expr *expr, std::string *declarations = nullptr);
+
+  /// Whether the temporary that a call binds to an argument is put in the
+  /// argument itself: nothing that the call computes from it outlives the
+  /// call, if the result is not a pointer, a reference or an object.
+  bool InlinesTemporariesOf(const clang::Expr *call) const;
+
+  /// Whether expr is the temporary, or its initializer, that is put in place.
+  bool InlinesTemporary(const clang::Expr *expr) const;
+
+  /// The temporary materialized from expr, for a parameter of param_type, in
+  /// the expression that binds it.
+  std::string ConvertInlineTemporary(clang::QualType param_type,
+                                     clang::Expr *expr);
+
+  /// A pointer to a temporary that holds value, the conversion of expr.
+  std::string PointerToTemporaryValue(const clang::Expr *expr,
+                                      std::string value);
 
   /// Emits binding_code to materialized_temp_bindings_.
   /// Returns ref_expression.

@@ -450,6 +450,15 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
         v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_15));
     };
 }
+pub fn push_addresses_19(mut dest: Ptr<Vec<Ptr<Chunk>>>, chunks: Ptr<Vec<Chunk>>) {
+    'loop_: for chunk in IterRange::new(chunks.decay().begin(), chunks.decay().end()) {
+        let chunk: Ptr<Chunk> = chunk.iter_deref();
+        ({
+            let __tmp_16: Value<Ptr<Chunk>> = Rc::new(RefCell::new((chunk).clone()));
+            MoveConstructible::push_moved(&dest, __tmp_16.as_pointer())
+        });
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -604,14 +613,14 @@ fn main_0() -> i32 {
     let self_values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::from([7_i64])));
     let self_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_16 = {
+        let mut __tmp_17 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Pair::constructor_3(__v.as_pointer(), 1, 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*self_pairs.borrow_mut()).push(__tmp_16);
+        (*self_pairs.borrow_mut()).push(__tmp_17);
     };
     ({ emplace_self_reads_12((self_values.as_pointer()), (self_pairs.as_pointer())) });
     {
@@ -666,6 +675,15 @@ fn main_0() -> i32 {
     assert!(
         ({ { (*counted.borrow())[0_usize] }.seen } == 0_usize)
             && ({ { (*counted.borrow())[1_usize] }.seen } == 1_usize)
+    );
+    let pointers: Value<Vec<Ptr<Chunk>>> = Rc::new(RefCell::new(Vec::new()));
+    ({ push_addresses_19((pointers.as_pointer()), chunks.as_pointer()) });
+    assert!(
+        ({
+            (((*pointers.borrow()).len() == 3_usize)
+                && ((*pointers.borrow())[0_usize] == (chunks.decay().offset(0_usize))))
+                && ((*pointers.borrow())[2_usize] == (chunks.decay().offset(2_usize)))
+        })
     );
     return 0;
 }

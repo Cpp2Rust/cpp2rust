@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -126,7 +127,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (1)) && ((a.v) == (0)));
     assign!(a = RvalueRef(b));
     assert!(((a.v) == (1)) && ((b.v) == (0)));
-    (unsafe { bump_0((&mut a as *mut NoCopy)) });
+    bump_0((&mut a as *mut NoCopy));
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = <PrivateCopy>::default();
     p.v = 3;
@@ -136,7 +137,7 @@ unsafe fn main_0() -> i32 {
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::default();
     im.v = 4;
-    (unsafe { bump_ref_1(&mut im) });
+    bump_ref_1(&mut im);
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
     assert!((((*pim).v) == (5)));
     object!(c, Container, |c| {

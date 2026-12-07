@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -48,8 +49,8 @@ unsafe fn main_0() -> i32 {
     {
         h.val = Some(Box::new(10)).take();
     };
-    (unsafe { write_val_1((&mut h as *mut Holder).cast_const(), 42) });
-    assert!(((unsafe { read_val_0((&mut h as *mut Holder).cast_const(),) }) == (42)));
+    write_val_1((&mut h as *mut Holder).cast_const(), 42);
+    assert!(((read_val_0((&mut h as *mut Holder).cast_const(),)) == (42)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

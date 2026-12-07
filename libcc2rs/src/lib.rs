@@ -222,5 +222,6 @@ pub mod unsafe_model {
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::object_unsafe as object;
     pub use crate::swap_by_move_unsafe as swap_by_move;
+    pub use crate::temporary_unsafe as temporary;
     pub use crate::*;
 }

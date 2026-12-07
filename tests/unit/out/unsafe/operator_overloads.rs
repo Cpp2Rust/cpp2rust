@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -39,24 +40,23 @@ comparisons!(
     S,
     i32,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs)) }));
+        __return.write(S::operator_eq_1(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal =
-        |__lhs, __rhs| { ((unsafe { S::operator_eq_1(&raw const (*__lhs), (*__rhs),) }) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_1(&raw const (*__lhs), (*__rhs),) != 0) },
 );
 comparisons!(
     i32,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(
-            (unsafe {
+            ({
                 let _a: i32 = (*__lhs);
                 operator_eq_0(_a, (*__rhs))
             }),
         );
     },
     is_equal = |__lhs, __rhs| {
-        ((unsafe {
+        (({
             let _a: i32 = (*__lhs);
             operator_eq_0(_a, (*__rhs))
         }) != 0)
@@ -66,24 +66,23 @@ comparisons!(
     S,
     i64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs)) }));
+        __return.write(S::operator_eq_2(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal =
-        |__lhs, __rhs| { ((unsafe { S::operator_eq_2(&raw const (*__lhs), (*__rhs),) }) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_2(&raw const (*__lhs), (*__rhs),) != 0) },
 );
 comparisons!(
     i64,
     S,
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(
-            (unsafe {
+            ({
                 let _a: i64 = (*__lhs);
                 operator_eq_1(_a, __rhs)
             }),
         );
     },
     is_equal = |__lhs, __rhs| {
-        ((unsafe {
+        (({
             let _a: i64 = (*__lhs);
             operator_eq_1(_a, __rhs)
         }) != 0)
@@ -93,10 +92,9 @@ comparisons!(
     S,
     f64,
     equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs)) }));
+        __return.write(S::operator_eq_3(&raw const (*__lhs), (*__rhs)));
     },
-    is_equal =
-        |__lhs, __rhs| { ((unsafe { S::operator_eq_3(&raw const (*__lhs), (*__rhs),) }) != 0) },
+    is_equal = |__lhs, __rhs| { (S::operator_eq_3(&raw const (*__lhs), (*__rhs),) != 0) },
 );
 pub unsafe fn operator_div_2(a: *const S, b: *const S) -> i32 {
     return (((*a).v) / ((*b).v));
@@ -125,40 +123,40 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 6 };
     let mut t: S = S { v: 4 };
-    assert!(((unsafe { S::operator_eq_1(&raw const s, 6,) }) == (1)));
-    assert!(((unsafe { S::operator_eq_2(&raw const s, 6_i64,) }) == (2)));
-    assert!(((unsafe { S::operator_eq_3(&raw const s, 6_f64,) }) == (3)));
-    assert!(((unsafe { S::operator_eq_1(&raw const s, 7,) }) == (0)));
-    assert!(((unsafe { S::operator_add(&raw const s, &t,) }) == (10)));
-    assert!(((unsafe { S::operator_sub(&raw const s, t,) }) == (2)));
-    assert!(((unsafe { S::operator_mul_6(&raw const s, &t,) }) == (24)));
-    assert!(((unsafe { S::operator_mul_7(&raw const s, 2,) }) == (13)));
+    assert!(((S::operator_eq_1(&raw const s, 6,)) == (1)));
+    assert!(((S::operator_eq_2(&raw const s, 6_i64,)) == (2)));
+    assert!(((S::operator_eq_3(&raw const s, 6_f64,)) == (3)));
+    assert!(((S::operator_eq_1(&raw const s, 7,)) == (0)));
+    assert!(((S::operator_add(&raw const s, &t,)) == (10)));
+    assert!(((S::operator_sub(&raw const s, t,)) == (2)));
+    assert!(((S::operator_mul_6(&raw const s, &t,)) == (24)));
+    assert!(((S::operator_mul_7(&raw const s, 2,)) == (13)));
     assert!(
-        ((unsafe {
+        (({
             let _a: *const S = &s;
             operator_div_2(_a, &t)
         }) == (1))
     );
     assert!(
-        ((unsafe {
+        (({
             let _a: S = s;
             operator_div_3(_a, 4)
         }) == (2))
     );
     assert!(
-        ((unsafe {
+        (({
             let _a: S = s;
             operator_rem_4(_a, t)
         }) == (2))
     );
     assert!(
-        ((unsafe {
+        (({
             let _a: *const S = &s;
             operator_rem_5(_a, 4)
         }) == (3))
     );
-    assert!(((unsafe { operator_eq_0(6, s,) }) == (4)));
-    assert!(((unsafe { operator_eq_1(6_i64, &s,) }) == (5)));
+    assert!(((operator_eq_0(6, s,)) == (4)));
+    assert!(((operator_eq_1(6_i64, &s,)) == (5)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

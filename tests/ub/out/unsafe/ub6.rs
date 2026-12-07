@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -18,7 +19,7 @@ pub unsafe fn mkPair_0(x1: *mut i32, x2: *mut i32) -> Pair {
 }
 pub unsafe fn fill_1(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) {
     let mut n2: i32 = (*n1);
-    let mut pair: Pair = (unsafe { mkPair_0(n1, &mut n2) });
+    let mut pair: Pair = mkPair_0(n1, &mut n2);
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
@@ -59,7 +60,7 @@ unsafe fn main_0() -> i32 {
             .map(|_| std::ptr::null_mut())
             .collect::<Box<[_]>>(),
     );
-    (unsafe { fill_1(&mut arr, &mut n) });
-    return ((unsafe { any_2(&mut arr, &mut n) }) as i32);
+    fill_1(&mut arr, &mut n);
+    return (any_2(&mut arr, &mut n) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

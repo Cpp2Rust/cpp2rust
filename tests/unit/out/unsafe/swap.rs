@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,12 +30,12 @@ unsafe fn main_0() -> i32 {
     let mut local: i32 = 0;
     let mut a: i32 = 1;
     let mut b: i32 = 2;
-    let mut c: i32 = (unsafe { identity_0(local) });
+    let mut c: i32 = identity_0(local);
     let mut p: *mut i32 = (&mut a as *mut i32);
     p = (&mut (b) as *mut i32);
     p = (&mut a as *mut i32);
-    (unsafe { swap_by_ptr_1(p, (&mut b as *mut i32)) });
-    (unsafe { swap_by_ref_2(&mut a, &mut c) });
+    swap_by_ptr_1(p, (&mut b as *mut i32));
+    swap_by_ref_2(&mut a, &mut c);
     assert!(((c) == (2)));
     return 0;
 }

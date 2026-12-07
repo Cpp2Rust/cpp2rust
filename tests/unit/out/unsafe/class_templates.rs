@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -234,75 +235,54 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut ev: Vec<Elem> = Vec::new();
-    {
-        let mut __tmp_0: Elem = Elem { i: 2 };
-        ev.push_moved((&mut __tmp_0))
-    };
+    ev.push_moved((&mut { Elem { i: 2 } }));
     assert!(((ev[(0_usize)].i) == (2)));
-    assert!((((unsafe { Boxed_short_::twice(2_i16,) }) as i32) == (4)));
+    assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
-    assert!(
-        ((unsafe {
-            Outer_int__Inner_int_::sum(&(unsafe { Outer_int_::with(&raw const oi, 4) }))
-        }) == (7))
-    );
+    assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));
     let mut ol: Outer_long_ = Outer_long_ { v: 5_i64 };
     let mut ic: Outer_long__Inner_char_ = Outer_long__Inner_char_ {
         t: 6_i64,
         u: ('a' as libc::c_char),
     };
+    assert!(((Outer_long__Inner_int_::sum(&Outer_long_::with(&raw const ol, 2,),)) == (7)));
     assert!(
-        ((unsafe {
-            Outer_long__Inner_int_::sum(&(unsafe { Outer_long_::with(&raw const ol, 2) }))
-        }) == (7))
+        ((Outer_long__Inner_char_::sum(&raw const ic,)) == ((6) + (('a' as libc::c_char) as i32)))
     );
-    assert!(
-        ((unsafe { Outer_long__Inner_char_::sum(&raw const ic,) })
-            == ((6) + (('a' as libc::c_char) as i32)))
-    );
-    assert!(((unsafe { Boxed_int_::twice(3,) }) == (6)));
+    assert!(((Boxed_int_::twice(3,)) == (6)));
     let mut bi: Boxed_int_ = Boxed_int_ { value: 4 };
-    assert!(((unsafe { Boxed_int_::plus(&raw const bi, 5,) }) == (9)));
-    assert!(((unsafe { Boxed_long_::twice(10_i64,) }) == (20_i64)));
+    assert!(((Boxed_int_::plus(&raw const bi, 5,)) == (9)));
+    assert!(((Boxed_long_::twice(10_i64,)) == (20_i64)));
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
-    assert!(((unsafe { Boxed_long_::plus(&raw const bl, 1_i64,) }) == (8_i64)));
+    assert!(((Boxed_long_::plus(&raw const bl, 1_i64,)) == (8_i64)));
     let mut imc: MyContainer_int_ = <MyContainer_int_>::default();
-    assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
-    (unsafe {
-        let mut _item: i32 = 1;
-        MyContainer_int_::push_back(&raw mut imc, &mut _item)
-    });
+    assert!(MyContainer_int_::empty(&raw const imc,));
+    MyContainer_int_::push_back(&raw mut imc, &mut 1);
     assert!(
-        ((unsafe { MyContainer_int_::size(&raw const imc,) }) == (1_usize))
-            && ((*(unsafe { MyContainer_int_::back_4(&raw mut imc,) })) == (1))
+        ((MyContainer_int_::size(&raw const imc,)) == (1_usize))
+            && ((*MyContainer_int_::back_4(&raw mut imc,)) == (1))
     );
-    (unsafe { MyContainer_int_::pop_back(&raw mut imc) });
-    assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
+    MyContainer_int_::pop_back(&raw mut imc);
+    assert!(MyContainer_int_::empty(&raw const imc,));
     let mut cmc: MyContainer_char_ = <MyContainer_char_>::default();
-    assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
-    (unsafe {
-        let mut _item: libc::c_char = ('a' as libc::c_char);
-        MyContainer_char_::push_back(&raw mut cmc, &mut _item)
-    });
+    assert!(MyContainer_char_::empty(&raw const cmc,));
+    MyContainer_char_::push_back(&raw mut cmc, &mut ('a' as libc::c_char));
     assert!(
-        ((unsafe { MyContainer_char_::size(&raw const cmc,) }) == (1_usize))
-            && (((*(unsafe { MyContainer_char_::back_4(&raw mut cmc,) })) as i32)
+        ((MyContainer_char_::size(&raw const cmc,)) == (1_usize))
+            && (((*MyContainer_char_::back_4(&raw mut cmc,)) as i32)
                 == (('a' as libc::c_char) as i32))
     );
-    (unsafe { MyContainer_char_::pop_back(&raw mut cmc) });
-    assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
+    MyContainer_char_::pop_back(&raw mut cmc);
+    assert!(MyContainer_char_::empty(&raw const cmc,));
     let mut fmc: MyContainer_float_ = <MyContainer_float_>::default();
-    assert!((unsafe { MyContainer_float_::empty(&raw const fmc,) }));
-    (unsafe {
-        let mut _item: f32 = (1_f64 as f32);
-        MyContainer_float_::push_back(&raw mut fmc, &mut _item)
-    });
+    assert!(MyContainer_float_::empty(&raw const fmc,));
+    MyContainer_float_::push_back(&raw mut fmc, &mut (1_f64 as f32));
     assert!(
-        ((unsafe { MyContainer_float_::size(&raw const fmc,) }) == (1_usize))
-            && (((*(unsafe { MyContainer_float_::back_4(&raw mut fmc,) })) as f64) == (1_f64))
+        ((MyContainer_float_::size(&raw const fmc,)) == (1_usize))
+            && (((*MyContainer_float_::back_4(&raw mut fmc,)) as f64) == (1_f64))
     );
-    (unsafe { MyContainer_float_::pop_back(&raw mut fmc) });
-    assert!((unsafe { MyContainer_float_::empty(&raw const fmc,) }));
+    MyContainer_float_::pop_back(&raw mut fmc);
+    assert!(MyContainer_float_::empty(&raw const fmc,));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

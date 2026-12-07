@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -10,30 +11,30 @@ pub unsafe fn pick_0() -> i32 {
     return 1;
 }
 pub unsafe fn test_1() {
-    assert!(((unsafe { pick_0() }) == (1)));
-    assert!(((unsafe { pick_in_b_2() }) == (2)));
+    assert!(((pick_0()) == (1)));
+    assert!(((pick_in_b_2()) == (2)));
 }
 pub static mut limit_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn test_4() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut limit_3)) == (10)));
-    assert!(((unsafe { limit_in_b_5() }) == (20)));
+    assert!(((limit_in_b_5()) == (20)));
     assert!(
         ((&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut limit_3)) as *const i32)
-            != (unsafe { limit_address_in_b_6() }))
+            != (limit_address_in_b_6()))
     );
 }
 pub unsafe fn test_8() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut threshold_7)) == (30)));
     assert!(
         ((&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut threshold_7)) as *const i32)
-            == (unsafe { threshold_address_in_b_9() }))
+            == (threshold_address_in_b_9()))
     );
 }
 pub unsafe fn test_11() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ceiling_10)) == (40)));
     assert!(
         ((&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut ceiling_10)) as *const i32)
-            == (unsafe { ceiling_address_in_b_12() }))
+            == (ceiling_address_in_b_12()))
     );
 }
 #[repr(C)]
@@ -46,9 +47,9 @@ pub static mut anon_13: std::cell::LazyCell<anon_13> =
     std::cell::LazyCell::new(|| unsafe { <anon_13>::default() });
 pub unsafe fn test_14() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut anon_13)).whole = 5;
-    (unsafe { set_whole_in_b_15(6) });
+    set_whole_in_b_15(6);
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut anon_13)).whole) == (5)));
-    assert!(((unsafe { whole_in_b_16() }) == (6)));
+    assert!(((whole_in_b_16()) == (6)));
 }
 pub static mut counter_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn bump_18() -> i32 {
@@ -73,26 +74,26 @@ impl Default for Record_19 {
 }
 pub static mut depth_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 pub unsafe fn test_21() {
-    assert!(((unsafe { bump_18() }) == (2)));
-    assert!(((unsafe { bump_in_b_22() }) == (51)));
+    assert!(((bump_18()) == (2)));
+    assert!(((bump_in_b_22()) == (51)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)) == (2)));
     let mut record: Record_19 = <Record_19>::default();
     assert!(((record.id) == (100)));
-    assert!(((unsafe { record_id_in_b_23() }) == (200)));
+    assert!(((record_id_in_b_23()) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depth_20)) == (3)));
-    assert!(((unsafe { depth_in_b_24() }) == (4)));
+    assert!(((depth_in_b_24()) == (4)));
 }
 pub unsafe fn test_26() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_total_25)) == (5)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_total_25)) = 7;
-    (unsafe { add_in_b_27(3) });
+    add_in_b_27(3);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_total_25)) == (10)));
 }
 pub unsafe fn test_29() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut level_28)) == (1)));
-    assert!(((unsafe { raise_30(2,) }) == (3)));
+    assert!(((raise_30(2,)) == (3)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut level_28)) = 10;
-    assert!(((unsafe { raise_30(1,) }) == (11)));
+    assert!(((raise_30(1,)) == (11)));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -107,8 +108,8 @@ impl Tally_31 {
 pub static mut total_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn test_33() {
     let mut tally: Tally_31 = <Tally_31>::default();
-    assert!(((unsafe { Tally_31::add(&raw mut tally, 1,) }) == (11)));
-    assert!(((unsafe { add_in_b_34(1,) }) == (102)));
+    assert!(((Tally_31::add(&raw mut tally, 1,)) == (11)));
+    assert!(((add_in_b_34(1,)) == (102)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) == (11)));
 }
 #[repr(C)]
@@ -118,16 +119,16 @@ pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) = 60;
-    assert!(((unsafe { p5_members_of_class_with_external_linkage_Ledger::deposit(5,) }) == (65)));
+    assert!(((p5_members_of_class_with_external_linkage_Ledger::deposit(5,)) == (65)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (65)));
 }
 pub unsafe fn read_remote_37() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut remote_38));
 }
 pub unsafe fn test_39() {
-    assert!(((unsafe { read_remote_37() }) == (70)));
-    (unsafe { set_remote_in_b_40(71) });
-    assert!(((unsafe { read_remote_37() }) == (71)));
+    assert!(((read_remote_37()) == (70)));
+    set_remote_in_b_40(71);
+    assert!(((read_remote_37()) == (71)));
 }
 pub static mut hidden_41: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 80 });
 pub unsafe fn read_hidden_through_extern_42() -> i32 {
@@ -138,10 +139,10 @@ pub unsafe fn read_hidden_through_extern_42() -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn test_43() {
-    assert!(((unsafe { read_hidden_through_extern_42() }) == (80)));
+    assert!(((read_hidden_through_extern_42()) == (80)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut hidden_41)) = 81;
-    assert!(((unsafe { read_hidden_through_extern_42() }) == (81)));
-    assert!(((unsafe { hidden_in_b_44() }) == (90)));
+    assert!(((read_hidden_through_extern_42()) == (81)));
+    assert!(((hidden_in_b_44()) == (90)));
 }
 pub unsafe fn next_even_45() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_46)) += 2;
@@ -152,12 +153,12 @@ pub unsafe fn next_odd_47() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut count_48));
 }
 pub unsafe fn test_49() {
-    assert!(((unsafe { next_even_45() }) == (2)));
-    assert!(((unsafe { next_odd_47() }) == (3)));
-    assert!(((unsafe { next_in_b_50() }) == (1000)));
-    assert!(((unsafe { next_even_45() }) == (4)));
-    assert!(((unsafe { next_odd_47() }) == (5)));
-    assert!(((unsafe { next_in_b_50() }) == (2000)));
+    assert!(((next_even_45()) == (2)));
+    assert!(((next_odd_47()) == (3)));
+    assert!(((next_in_b_50()) == (1000)));
+    assert!(((next_even_45()) == (4)));
+    assert!(((next_odd_47()) == (5)));
+    assert!(((next_in_b_50()) == (2000)));
 }
 static mut count_46: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut count_48: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
@@ -170,9 +171,9 @@ pub unsafe fn second_key_plus_value_53() -> i32 {
     return ((entry.key) + (entry.value));
 }
 pub unsafe fn test_55() {
-    assert!(((unsafe { first_key_51() }) == (1)));
-    assert!(((unsafe { second_key_plus_value_53() }) == (32)));
-    assert!(((unsafe { key_in_b_56() }) == (400)));
+    assert!(((first_key_51()) == (1)));
+    assert!(((second_key_plus_value_53()) == (32)));
+    assert!(((key_in_b_56()) == (400)));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
@@ -212,7 +213,7 @@ impl Default for Entry_54 {
 pub unsafe fn test_58() {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_57))[(1) as usize]) == (2)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut table_57))[(2) as usize] = 30;
-    assert!(((unsafe { table_sum_in_b_59() }) == (33)));
+    assert!(((table_sum_in_b_59()) == (33)));
 }
 pub fn main() {
     unsafe {
@@ -221,28 +222,28 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_4() });
-    (unsafe { test_8() });
-    (unsafe { test_11() });
-    (unsafe { test_14() });
-    (unsafe { test_21() });
-    (unsafe { test_26() });
-    (unsafe { test_29() });
-    (unsafe { test_33() });
-    (unsafe { test_36() });
-    (unsafe { test_39() });
-    (unsafe { test_43() });
-    (unsafe { test_49() });
-    (unsafe { test_55() });
-    (unsafe { test_58() });
+    test_1();
+    test_4();
+    test_8();
+    test_11();
+    test_14();
+    test_21();
+    test_26();
+    test_29();
+    test_33();
+    test_36();
+    test_39();
+    test_43();
+    test_49();
+    test_55();
+    test_58();
     return 0;
 }
 pub unsafe fn pick_60() -> i32 {
     return 2;
 }
 pub unsafe fn pick_in_b_2() -> i32 {
-    return (unsafe { pick_60() });
+    return pick_60();
 }
 pub static mut limit_61: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 20 });
 pub unsafe fn limit_in_b_5() -> i32 {
@@ -303,7 +304,7 @@ impl Default for Record_65 {
 }
 pub static mut depth_66: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 pub unsafe fn bump_in_b_22() -> i32 {
-    return (unsafe { bump_64() });
+    return bump_64();
 }
 pub unsafe fn record_id_in_b_23() -> i32 {
     let mut record: Record_65 = <Record_65>::default();
@@ -335,7 +336,7 @@ impl Tally_67 {
 pub static mut total_68: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn add_in_b_34(mut amount: i32) -> i32 {
     let mut tally: Tally_67 = <Tally_67>::default();
-    return (unsafe { Tally_67::add(&raw mut tally, amount) });
+    return Tally_67::add(&raw mut tally, amount);
 }
 pub static mut balance_35: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 impl p5_members_of_class_with_external_linkage_Ledger {

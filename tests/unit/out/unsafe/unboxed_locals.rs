@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -77,10 +78,10 @@ unsafe fn main_0() -> i32 {
     let mut typed: i32 = ((plain) + (1));
     assert!(((typed) == (5)));
     let mut addr: i32 = 0;
-    (unsafe { set_0((&mut addr as *mut i32), 5) });
+    set_0((&mut addr as *mut i32), 5);
     assert!(((addr) == (5)));
     let mut ref_: i32 = 1;
-    (unsafe { inc_1(&mut ref_) });
+    inc_1(&mut ref_);
     let alias: *mut i32 = &mut ref_;
     (*alias).postfix_inc();
     assert!(((ref_) == (3)));
@@ -94,18 +95,18 @@ unsafe fn main_0() -> i32 {
         }
     );
     captured = 8;
-    assert!(((unsafe { get.call() }) == (8)));
+    assert!(((get.call()) == (8)));
     let mut arr: [i32; 4] = [1, 2, 3, 4];
     arr[(0) as usize] = ((arr[(3) as usize]) * (2));
     arr[(1) as usize].postfix_inc();
     assert!((((arr[(0) as usize]) + (arr[(1) as usize])) == (11)));
     let mut elem: [i32; 2] = [0, 0];
-    (unsafe { set_0((&mut elem[(1) as usize] as *mut i32), 6) });
+    set_0((&mut elem[(1) as usize] as *mut i32), 6);
     assert!(((elem[(1) as usize]) == (6)));
     let mut decayed: [i32; 3] = [1, 2, 3];
-    assert!(((unsafe { sum_3((decayed.as_mut_ptr()).cast_const(), 3,) }) == (6)));
+    assert!(((sum_3((decayed.as_mut_ptr()).cast_const(), 3,)) == (6)));
     let mut elem_ref: [i32; 2] = [1, 1];
-    (unsafe { inc_1(&mut elem_ref[(0) as usize]) });
+    inc_1(&mut elem_ref[(0) as usize]);
     assert!(((elem_ref[(0) as usize]) == (2)));
     let mut p: *mut i32 = (&mut addr as *mut i32);
     p = (&mut elem[(0) as usize] as *mut i32);
@@ -120,8 +121,8 @@ unsafe fn main_0() -> i32 {
     let mut zeros: [f64; 16] = [0_f64; 16];
     zeros[(15) as usize] = 1.5_f64;
     assert!(((zeros[(0) as usize]) == (0_f64)) && ((zeros[(15) as usize]) == (1.5_f64)));
-    assert!(((unsafe { countdown_4(10, 1,) }) == (10)));
-    assert!(((unsafe { countdown_4(10, 3,) }) == (4)));
+    assert!(((countdown_4(10, 1,)) == (10)));
+    assert!(((countdown_4(10, 3,)) == (4)));
     let mut init: i32 = 3;
     let mut pair: Pair = Pair {
         first: init,
@@ -161,16 +162,16 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((low) == (2)));
     let mut by_ref: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 3));
-    assert!(((unsafe { total_2(&by_ref,) }) == (6)));
+    assert!(((total_2(&by_ref,)) == (6)));
     let mut elem_ptr: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
-    (unsafe { set_0((&mut elem_ptr[(1_usize)] as *mut i32), 7) });
+    set_0((&mut elem_ptr[(1_usize)] as *mut i32), 7);
     assert!(((elem_ptr[(1_usize)]) == (7)));
     let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
-    (unsafe { set_0(data.as_mut_ptr(), 8) });
+    set_0(data.as_mut_ptr(), 8);
     assert!(((data[(0_usize)]) == (8)));
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);
-    assert!(((unsafe { (*shape).scale(3,) }) == (6)));
+    assert!((((*shape).scale(3,)) == (6)));
     return 0;
 }
 unsafe impl Shape for Square {

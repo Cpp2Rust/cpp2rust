@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -16,11 +17,11 @@ pub unsafe fn test_0() {
                 (*n).prefix_inc();
             }
         );
-        (unsafe { increment.call() });
-        (unsafe { increment.call() });
+        increment.call();
+        increment.call();
         return n;
     });
-    assert!(((unsafe { increment_twice.spec::<fn(i32) -> i32>(0).call(3,) }) == (5)));
+    assert!(((increment_twice.spec::<fn(i32) -> i32>(0).call(3,)) == (5)));
 }
 pub fn main() {
     unsafe {
@@ -29,7 +30,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
+    test_0();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

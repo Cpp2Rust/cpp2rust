@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -266,7 +267,7 @@ unsafe fn main_0() -> i32 {
     let mut m1: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
     {
         let mut __tmp_0: i32;
-        (unsafe {
+        ({
             let mut _o: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_2(&raw mut _o, 10);
             assign!(
@@ -283,7 +284,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_1: i32;
-        (unsafe {
+        ({
             let mut _o: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_2(&raw mut _o, 20);
             assign!(
@@ -301,7 +302,7 @@ unsafe fn main_0() -> i32 {
     let mut m2: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
     {
         let mut __tmp_2: i32;
-        (unsafe {
+        ({
             let mut _o: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_2(&raw mut _o, 30);
             assign!(
@@ -541,7 +542,7 @@ unsafe fn main_0() -> i32 {
         std::array::from_fn::<_, 2, _>(|_| UnsafeMap::new());
     {
         let mut __tmp_10: i32;
-        (unsafe {
+        ({
             let mut _o: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_2(&raw mut _o, 1);
             assign!(
@@ -558,7 +559,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_11: i32;
-        (unsafe {
+        ({
             let mut _o: Tracked = ZeroInitialization::zero_init();
             Tracked::constructor_2(&raw mut _o, 2);
             assign!(
@@ -658,7 +659,7 @@ unsafe fn main_0() -> i32 {
         Swappable::swap(&mut *__a, __b)
     };
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
-    assert!((unsafe { swapped_once_6() }));
+    assert!(swapped_once_6());
     object!(mp, MovedPair, |mp| {
         Moved::constructor_1(&raw mut (*mp).x, 3);
         Moved::constructor_1(&raw mut (*mp).y, 4);
@@ -669,7 +670,7 @@ unsafe fn main_0() -> i32 {
         Swappable::swap(&mut *__a, __b)
     };
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
-    assert!((unsafe { swapped_once_6() }));
+    assert!(swapped_once_6());
     let mut marr: [Moved; 2] = ZeroInitialization::zero_init();
     {
         Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
@@ -681,14 +682,14 @@ unsafe fn main_0() -> i32 {
         Swappable::swap(&mut *__a, __b)
     };
     assert!(((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5)));
-    assert!((unsafe { swapped_once_6() }));
+    assert!(swapped_once_6());
     {
         let __a: *mut _ = &mut mv1;
         let __b: *mut _ = &mut mv1;
         Swappable::swap(&mut *__a, __b)
     };
     assert!(((mv1.v) == (2)));
-    assert!((unsafe { swapped_once_6() }));
+    assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut o1: Owner = Owner {
         p: Some(Box::new(1)),

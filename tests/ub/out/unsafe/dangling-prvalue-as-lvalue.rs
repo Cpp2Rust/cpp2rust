@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -17,7 +18,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::from([1, 2]);
-    let b: *const i32 = (unsafe { foo_0(&(*v.begin().iter_deref())) });
+    let b: *const i32 = foo_0(&(*v.begin().iter_deref()));
     v.clear();
     return (*b);
 }

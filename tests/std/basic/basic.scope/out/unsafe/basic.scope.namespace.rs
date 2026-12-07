@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -15,14 +16,14 @@ pub unsafe fn helper_2() -> i32 {
     return 100;
 }
 pub unsafe fn run_3() -> i32 {
-    return (unsafe { helper_4() });
+    return helper_4();
 }
 pub unsafe fn helper_4() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_1)).prefix_inc();
     return 9;
 }
 pub unsafe fn test_5() {
-    assert!(((unsafe { run_3() }) == (9)));
+    assert!(((run_3()) == (9)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_0)) == (0)));
 }
@@ -39,14 +40,14 @@ pub unsafe fn base_9() -> i32 {
     return 7;
 }
 pub unsafe fn twice_11() -> i32 {
-    return ((unsafe { base_9() }) * (2));
+    return ((base_9()) * (2));
 }
 pub static mut stored_10: std::cell::LazyCell<i32> =
-    std::cell::LazyCell::new(|| unsafe { ((unsafe { base_9() }) + (1)) });
+    std::cell::LazyCell::new(|| unsafe { ((base_9()) + (1)) });
 pub unsafe fn test_12() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut stored_10)) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_7)) == (1)));
-    assert!(((unsafe { twice_11() }) == (14)));
+    assert!(((twice_11()) == (14)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_7)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_6)) == (0)));
 }
@@ -56,7 +57,7 @@ pub unsafe fn next_15() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut count_13)).prefix_inc());
 }
 pub unsafe fn test_16() {
-    assert!(((unsafe { next_15() }) == (5)));
+    assert!(((next_15()) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_13)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_14)) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_14)) == (100)));
@@ -68,9 +69,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_5() });
-    (unsafe { test_12() });
-    (unsafe { test_16() });
+    test_5();
+    test_12();
+    test_16();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

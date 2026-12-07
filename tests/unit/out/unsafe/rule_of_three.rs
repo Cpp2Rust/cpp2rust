@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -112,13 +113,13 @@ unsafe fn main_0() -> i32 {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
         );
-        (unsafe {
+        ({
             let _o: *const Buffer = &c;
             assign!(c = *_o)
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
-        assert!(((unsafe { sum_2(&a,) }) == (6)));
-        assert!(((unsafe { sum_2(&b,) }) == (106)));
+        assert!(((sum_2(&a,)) == (6)));
+        assert!(((sum_2(&b,)) == (106)));
         object!(d, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))

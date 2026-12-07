@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -139,17 +140,17 @@ unsafe fn main_0() -> i32 {
     object!(d, MoveOnly::constructor_3(RvalueRef::bind(&mut c)));
     assert!(((d.v) == (1)));
     assert!(((c.v) == (0)));
-    object!(e, MoveOnly, |e| (unsafe { make_1(e, 5,) }));
+    object!(e, MoveOnly, |e| make_1(e, 5,));
     assert!(((e.v) == (5)));
     assert!(
-        ((unsafe {
+        (({
             let mut _m: MoveOnly = ZeroInitialization::zero_init();
             MoveOnly::constructor_1(&raw mut _m, 6);
             by_value_0(ParameterObject::bind(&mut _m))
         }) == (6))
     );
     assert!(
-        ((unsafe {
+        (({
             let mut _m: MoveOnly = ZeroInitialization::zero_init();
             MoveOnly::constructor_3(&raw mut _m, RvalueRef::bind(&mut e));
             by_value_0(ParameterObject::bind(&mut _m))
@@ -157,16 +158,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((e.v) == (0)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
-    {
-        let mut __tmp_1: MoveOnly = ZeroInitialization::zero_init();
-        match (({
-            MoveOnly::constructor_1(&raw mut __tmp_1, 7);
-            &mut __tmp_1
-        } as *mut MoveOnly),)
-        {
-            (__tmp_0,) => vec_.push_moved(__tmp_0),
-        }
-    };
+    vec_.push_moved(temporary!(MoveOnly::constructor_1(7)));
     object!(f, MoveOnly::constructor_1(8));
     vec_.push_moved(&mut f);
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
@@ -194,16 +186,7 @@ unsafe fn main_0() -> i32 {
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
     let mut nv: Vec<NoexceptMove> = Vec::new();
-    {
-        let mut __tmp_3: NoexceptMove = ZeroInitialization::zero_init();
-        match (({
-            NoexceptMove::constructor_1(&raw mut __tmp_3, 4);
-            &mut __tmp_3
-        } as *mut NoexceptMove),)
-        {
-            (__tmp_2,) => nv.push_moved(__tmp_2),
-        }
-    };
+    nv.push_moved(temporary!(NoexceptMove::constructor_1(4)));
     assert!(
         (((nv[(0_usize)].v) == (4)) && ((nv[(0_usize)].moves) == (1)))
             && ((nv[(0_usize)].copies) == (0))

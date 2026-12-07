@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -27,18 +28,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<Item> = Vec::new();
-    {
-        let mut __tmp_0: Item = Item { key: 3, value: 30 };
-        v.push_moved((&mut __tmp_0))
-    };
-    {
-        let mut __tmp_1: Item = Item { key: 1, value: 10 };
-        v.push_moved((&mut __tmp_1))
-    };
-    {
-        let mut __tmp_2: Item = Item { key: 2, value: 20 };
-        v.push_moved((&mut __tmp_2))
-    };
+    v.push_moved((&mut { Item { key: 3, value: 30 } }));
+    v.push_moved((&mut { Item { key: 1, value: 10 } }));
+    v.push_moved((&mut { Item { key: 2, value: 20 } }));
     {
         let mut __tmp_3 = { v.begin() };
         let __n = v.end().iter_distance(&__tmp_3);
@@ -93,7 +85,7 @@ unsafe fn main_0() -> i32 {
     assert!(((v[(1_usize)].key) == (2)));
     assert!(((v[(2_usize)].key) == (1)));
     assert!(
-        (unsafe {
+        ({
             let _a: *const Item = &v[(2_usize)];
             let _b: *const Item = &v[(0_usize)];
             (Compare_0)(_a, _b)

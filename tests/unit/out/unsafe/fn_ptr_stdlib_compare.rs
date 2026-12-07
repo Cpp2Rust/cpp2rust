@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -51,7 +52,7 @@ unsafe fn main_0() -> i32 {
             Option<unsafe fn(*mut ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize>,
         >(Some(my_alternative_fread_0));
     assert!(
-        ((unsafe { (f3).unwrap()(std::ptr::null_mut(), 0_usize, 0_usize, std::ptr::null_mut(),) })
+        (((f3).unwrap()(std::ptr::null_mut(), 0_usize, 0_usize, std::ptr::null_mut(),))
             == (22_usize))
     );
     let mut __do_while = true;
@@ -109,14 +110,12 @@ unsafe fn main_0() -> i32 {
             }
             __tmp_1
         };
-        let mut n: usize = (unsafe {
-            (fn1).unwrap()(
-                (buf.as_mut_ptr() as *mut ::libc::c_void),
-                1_usize,
-                10_usize,
-                stream,
-            )
-        });
+        let mut n: usize = (fn1).unwrap()(
+            (buf.as_mut_ptr() as *mut ::libc::c_void),
+            1_usize,
+            10_usize,
+            stream,
+        );
         assert!(((n) == (10_usize)));
         {
             let mut i: i32 = 0;
@@ -162,8 +161,7 @@ unsafe fn main_0() -> i32 {
             Option<unsafe fn(*const ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize>,
         >(Some(my_alternative_fwrite_1));
     assert!(
-        ((unsafe { (g3).unwrap()(std::ptr::null(), 0_usize, 0_usize, std::ptr::null_mut(),) })
-            == (33_usize))
+        (((g3).unwrap()(std::ptr::null(), 0_usize, 0_usize, std::ptr::null_mut(),)) == (33_usize))
     );
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
@@ -202,14 +200,12 @@ unsafe fn main_0() -> i32 {
             }
             __tmp_3
         };
-        let mut n: usize = (unsafe {
-            (gn1).unwrap()(
-                (buf.as_mut_ptr() as *const ::libc::c_void),
-                1_usize,
-                10_usize,
-                stream,
-            )
-        });
+        let mut n: usize = (gn1).unwrap()(
+            (buf.as_mut_ptr() as *const ::libc::c_void),
+            1_usize,
+            10_usize,
+            stream,
+        );
         assert!(((n) == (10_usize)));
         libc::fclose(stream);
     }

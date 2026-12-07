@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -81,33 +82,29 @@ unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
     let mut member: i32 = {
         let mut __tmp_0: Outer = ZeroInitialization::zero_init();
-        (unsafe {
-            sum_1(
-                &(*{
-                    (unsafe { make_0(&raw mut __tmp_0, &mut calls) });
-                    &mut __tmp_0
-                })
-                .values,
-            )
-        })
+        sum_1(
+            &(*{
+                make_0(&raw mut __tmp_0, &mut calls);
+                &mut __tmp_0
+            })
+            .values,
+        )
     };
     let mut nested: i32 = {
         let mut __tmp_1: Outer = ZeroInitialization::zero_init();
-        (unsafe {
-            sum_1(
-                &(*{
-                    (unsafe { make_0(&raw mut __tmp_1, &mut calls) });
-                    &mut __tmp_1
-                })
-                .inner
-                .values,
-            )
-        })
+        sum_1(
+            &(*{
+                make_0(&raw mut __tmp_1, &mut calls);
+                &mut __tmp_1
+            })
+            .inner
+            .values,
+        )
     };
     let mut element: i32 = {
         let mut __tmp_2: Outer = ZeroInitialization::zero_init();
         (*{
-            (unsafe { make_0(&raw mut __tmp_2, &mut calls) });
+            make_0(&raw mut __tmp_2, &mut calls);
             &mut __tmp_2
         })
         .values[(((calls) - (2)) as usize)]
@@ -116,7 +113,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3: Outer = ZeroInitialization::zero_init();
         libc::strlen(
             ((*{
-                (unsafe { make_0(&raw mut __tmp_3, &mut calls) });
+                make_0(&raw mut __tmp_3, &mut calls);
                 &mut __tmp_3
             })
             .name
@@ -124,30 +121,26 @@ unsafe fn main_0() -> i32 {
             .cast_const(),
         )
     };
-    let mut aggregate: i32 = (unsafe {
-        sum_1(
-            &Outer {
-                values: Vec::from([7]),
-                inner: Inner {
-                    values: Vec::from([8, 9]),
-                },
-                name: std::mem::transmute(*b"x\0\0\0\0\0\0\0"),
-            }
-            .inner
-            .values,
-        )
-    });
-    (unsafe {
-        libc::printf(
-            c"%d %d %d %zu %d %d\n".as_ptr() as *const libc::c_char,
-            (member),
-            (nested),
-            (element),
-            (length),
-            (aggregate),
-            (calls),
-        )
-    });
+    let mut aggregate: i32 = sum_1(
+        &Outer {
+            values: Vec::from([7]),
+            inner: Inner {
+                values: Vec::from([8, 9]),
+            },
+            name: std::mem::transmute(*b"x\0\0\0\0\0\0\0"),
+        }
+        .inner
+        .values,
+    );
+    libc::printf(
+        c"%d %d %d %zu %d %d\n".as_ptr() as *const libc::c_char,
+        (member),
+        (nested),
+        (element),
+        (length),
+        (aggregate),
+        (calls),
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

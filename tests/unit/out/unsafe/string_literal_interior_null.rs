@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -35,37 +36,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: i32 = (unsafe {
-        sum_bytes_0(
-            (&[
-                (1 as libc::c_char),
-                (0 as libc::c_char),
-                (0 as libc::c_char),
-            ])
-                .as_ptr(),
-            2_u32,
-        )
-    });
-    let mut b: i32 = (unsafe {
-        sum_bytes_0(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut g_packet_1)),
-            2_u32,
-        )
-    });
+    let mut a: i32 = sum_bytes_0(
+        (&[
+            (1 as libc::c_char),
+            (0 as libc::c_char),
+            (0 as libc::c_char),
+        ])
+            .as_ptr(),
+        2_u32,
+    );
+    let mut b: i32 = sum_bytes_0(
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut g_packet_1)),
+        2_u32,
+    );
     assert!(((a) == (b)));
     assert!(((a) == (1)));
-    let mut high: i32 = (unsafe {
-        sum_bytes_0(
-            (&[
-                (-62 as libc::c_char),
-                (0 as libc::c_char),
-                (65 as libc::c_char),
-                (0 as libc::c_char),
-            ])
-                .as_ptr(),
-            3_u32,
-        )
-    });
+    let mut high: i32 = sum_bytes_0(
+        (&[
+            (-62 as libc::c_char),
+            (0 as libc::c_char),
+            (65 as libc::c_char),
+            (0 as libc::c_char),
+        ])
+            .as_ptr(),
+        3_u32,
+    );
     assert!(((high) == ((194) + (65))));
     let mut c: i32 = (((*c"\r\n.\r\n".as_ptr().offset((0) as isize)) as i32)
         + ((*c"\r\n.\r\n".as_ptr().offset((3) as isize)) as i32));

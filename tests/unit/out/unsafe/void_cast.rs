@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -67,7 +68,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { unused_param_0(42) });
+    unused_param_0(42);
     let mut y: i32 = 5;
     let mut z: i32 = {
         7
@@ -82,10 +83,10 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((w) == (3)));
     assert!(((counter) == (3)));
-    &(unsafe { bump_and_return_4() });
+    &(bump_and_return_4());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (1)));
     let mut v: i32 = {
-        &(unsafe { bump_and_return_4() });
+        &(bump_and_return_4());
         99
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3)) == (2)));
@@ -110,13 +111,13 @@ unsafe fn main_0() -> i32 {
     let mut h: Holder = Holder { field: 17 };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     let mut nt: NonTrivial = <NonTrivial>::default();
-    (unsafe { unused_ref_param_1(&nt) });
-    (unsafe { unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const()) });
+    unused_ref_param_1(&nt);
+    unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = NonCopyable {
         value: Some(Box::new(9)),
     };
     ();
-    (unsafe { unused_noncopyable_param_5(&g) });
+    unused_noncopyable_param_5(&g);
     assert!(
         ((*g.value
             .as_deref()

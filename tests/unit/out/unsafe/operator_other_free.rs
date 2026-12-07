@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -33,15 +34,15 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 3 };
     let mut t: S = S { v: 4 };
     assert!(
-        (((unsafe {
+        ((({
             let _a: *const S = &s;
             operator_comma_0(_a, &t)
         })
         .v) == (34))
     );
     assert!(
-        (((unsafe {
-            let mut _a: S = (unsafe {
+        ((({
+            let mut _a: S = ({
                 let _a: *const S = &s;
                 operator_comma_0(_a, &t)
             });
@@ -50,9 +51,9 @@ unsafe fn main_0() -> i32 {
         })
         .v) == (343))
     );
-    assert!(((unsafe { operator_literal__k_1(2_u64,) }) == (2000_i64)));
-    assert!(((unsafe { operator_literal__half_2(3_f64,) }) == (1.5_f64)));
-    assert!(((unsafe { operator_literal__k_1(4_u64,) }) == (4000_i64)));
+    assert!(((operator_literal__k_1(2_u64,)) == (2000_i64)));
+    assert!(((operator_literal__half_2(3_f64,)) == (1.5_f64)));
+    assert!(((operator_literal__k_1(4_u64,)) == (4000_i64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,12 +37,10 @@ unsafe fn main_0() -> i32 {
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
     .y));
-    let mut s: i32 = (unsafe {
-        sum_0(
-            (*p.as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
-        )
-    });
+    let mut s: i32 = sum_0(
+        (*p.as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
+    );
     assert!(((s) == (30)));
     return 0;
 }

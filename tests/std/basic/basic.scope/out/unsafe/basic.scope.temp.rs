@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -17,9 +18,9 @@ pub unsafe fn plain_area_3(mut height: i32) -> i32 {
     return ((*std::cell::LazyCell::force_mut(&mut *&raw mut width_0)) * (height));
 }
 pub unsafe fn test_4() {
-    assert!(((unsafe { area_1(2,) }) == (10)));
-    assert!(((unsafe { area_2(2,) }) == (14)));
-    assert!(((unsafe { plain_area_3(2,) }) == (6)));
+    assert!(((area_1(2,)) == (10)));
+    assert!(((area_2(2,)) == (14)));
+    assert!(((plain_area_3(2,)) == (6)));
 }
 pub fn main() {
     unsafe {
@@ -28,7 +29,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_4() });
+    test_4();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

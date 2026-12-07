@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -47,20 +48,19 @@ pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
     return Overload_kRvalueOverload;
 }
 pub unsafe fn forward_by_decltype_2(x: *mut Tracked) -> Overload {
-    return (unsafe { chosen_overload_0(x) });
+    return chosen_overload_0(x);
 }
 pub unsafe fn forward_by_decltype_3(x: *mut Tracked) -> Overload {
-    return (unsafe { chosen_overload_1(x) });
+    return chosen_overload_1(x);
 }
 pub unsafe fn forward_abbreviated_4(x: *mut Tracked) -> Overload {
-    return (unsafe { chosen_overload_0(x) });
+    return chosen_overload_0(x);
 }
 pub unsafe fn forward_abbreviated_5(x: *mut Tracked) -> Overload {
-    return (unsafe { chosen_overload_1(x) });
+    return chosen_overload_1(x);
 }
 pub unsafe fn forward_abbreviated_pack_6(args_0: *mut Tracked, args_1: *mut Tracked) -> i32 {
-    return (((unsafe { chosen_overload_0(args_0) }) as i32)
-        + ((unsafe { chosen_overload_1(args_1) }) as i32));
+    return ((chosen_overload_0(args_0) as i32) + (chosen_overload_1(args_1) as i32));
 }
 pub fn main() {
     unsafe {
@@ -70,38 +70,23 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(3));
-    assert!(
-        (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
-    );
+    assert!(((forward_by_decltype_2(&mut a,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (3)));
     assert!(
-        (((unsafe {
-            let mut _x: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_1(&raw mut _x, 4);
-            forward_by_decltype_3(&mut _x)
-        }) as i32)
+        ((forward_by_decltype_3(temporary!(Tracked::constructor_1(4)),) as i32)
             == (Overload_kRvalueOverload as i32))
     );
     object!(b, Tracked::constructor_1(5));
-    assert!(
-        (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
-    );
+    assert!(((forward_abbreviated_4(&mut b,) as i32) == (Overload_kLvalueOverload as i32)));
     assert!(((b.v) == (5)));
     assert!(
-        (((unsafe {
-            let mut _x: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_1(&raw mut _x, 6);
-            forward_abbreviated_5(&mut _x)
-        }) as i32)
+        ((forward_abbreviated_5(temporary!(Tracked::constructor_1(6)),) as i32)
             == (Overload_kRvalueOverload as i32))
     );
     object!(c, Tracked::constructor_1(7));
     assert!(
-        ((unsafe {
-            let mut _args_1: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_1(&raw mut _args_1, 8);
-            forward_abbreviated_pack_6(&mut c, &mut _args_1)
-        }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
+        ((forward_abbreviated_pack_6(&mut c, temporary!(Tracked::constructor_1(8)),))
+            == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
     );
     assert!(((c.v) == (7)));
     return 0;

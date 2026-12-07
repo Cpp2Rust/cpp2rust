@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -67,13 +68,11 @@ unsafe fn main_0() -> i32 {
             == (3_i64))
     );
     assert!(((*c.offset((-1_i32) as isize)) == (30)));
-    assert!(((unsafe { sum_0((s.coords.as_mut_ptr()).cast_const(), 4,) }) == (101)));
-    assert!(
-        ((unsafe { sum_0((&mut s.coords[(2) as usize] as *mut i32).cast_const(), 2,) }) == (70))
-    );
+    assert!(((sum_0((s.coords.as_mut_ptr()).cast_const(), 4,)) == (101)));
+    assert!(((sum_0((&mut s.coords[(2) as usize] as *mut i32).cast_const(), 2,)) == (70)));
     let mut p: *mut Point = (&mut s.points[(1) as usize] as *mut Point);
     assert!((((*p).x) == (3)));
-    (unsafe { set_y_1(p.offset((1) as isize), 60) });
+    set_y_1(p.offset((1) as isize), 60);
     assert!(((s.points[(2) as usize].y) == (60)));
     let mut py: *mut i32 = (&mut s.points[(0) as usize].y as *mut i32);
     (*py) = 7;

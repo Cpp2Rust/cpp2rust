@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -10,7 +11,7 @@ pub unsafe fn set_0(r: *mut i32) {
     (*r) = 7;
 }
 pub unsafe fn set_through_1(v: *const i32) {
-    (unsafe { set_0((v).cast_mut()) });
+    set_0((v).cast_mut());
 }
 pub fn main() {
     unsafe {
@@ -26,10 +27,10 @@ unsafe fn main_0() -> i32 {
     assert!(((p) == ((q).cast_const())));
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    (unsafe { set_0((cr).cast_mut()) });
+    set_0((cr).cast_mut());
     assert!(((v) == (7)));
     v = 0;
-    (unsafe { set_through_1(&v) });
+    set_through_1(&v);
     assert!(((v) == (7)));
     return 0;
 }

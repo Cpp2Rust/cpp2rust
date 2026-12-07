@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -28,23 +29,16 @@ impl S {
 }
 comparisons!(
     S,
-    is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_not_equal = |__lhs, __rhs| { !(unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt((unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt((unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq((unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq((unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) }))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        (unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) })
-    },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
+    is_not_equal = |__lhs, __rhs| { !(S::operator_eq(&raw const (*__lhs), __rhs,)) },
+    is_less = |__lhs, __rhs| { libcc2rs::is_lt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_greater = |__lhs, __rhs| { libcc2rs::is_gt(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_less_equal =
+        |__lhs, __rhs| { libcc2rs::is_lteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    is_greater_equal =
+        |__lhs, __rhs| { libcc2rs::is_gteq(S::operator_cmp(&raw const (*__lhs), __rhs,)) },
+    three_way =
+        |__lhs, __rhs| -> libcc2rs::StrongOrdering { S::operator_cmp(&raw const (*__lhs), __rhs,) },
 );
 pub fn main() {
     unsafe {
@@ -55,21 +49,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
-    assert!(libcc2rs::is_lt(
-        (unsafe { S::operator_cmp(&raw const a, &b,) })
-    ));
-    assert!(libcc2rs::is_gt(
-        (unsafe { S::operator_cmp(&raw const b, &a,) })
-    ));
-    assert!(libcc2rs::is_lteq(
-        (unsafe { S::operator_cmp(&raw const a, &b,) })
-    ));
-    assert!(libcc2rs::is_gteq(
-        (unsafe { S::operator_cmp(&raw const b, &a,) })
-    ));
-    assert!(!(unsafe { S::operator_eq(&raw const a, &b,) }));
+    assert!(libcc2rs::is_lt(S::operator_cmp(&raw const a, &b,)));
+    assert!(libcc2rs::is_gt(S::operator_cmp(&raw const b, &a,)));
+    assert!(libcc2rs::is_lteq(S::operator_cmp(&raw const a, &b,)));
+    assert!(libcc2rs::is_gteq(S::operator_cmp(&raw const b, &a,)));
+    assert!(!(S::operator_eq(&raw const a, &b,)));
     assert!({
-        let __a = libcc2rs::PartialOrdering::from((unsafe { S::operator_cmp(&raw const a, &b) }));
+        let __a = libcc2rs::PartialOrdering::from((S::operator_cmp(&raw const a, &b)));
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)

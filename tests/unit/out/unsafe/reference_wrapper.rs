@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -39,13 +40,8 @@ unsafe fn main_0() -> i32 {
     let mut ref_4: *mut i32 = &mut i4;
     (*ref_3) = (*ref_4);
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i3, i4,);
-    (unsafe { set_0(ref_1, 99) });
-    write!(
-        (*libcc2rs::cout_unsafe()),
-        "{:} {:}\n",
-        i1,
-        (unsafe { read_1(ref_1,) }),
-    );
+    set_0(ref_1, 99);
+    write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i1, read_1(ref_1,),);
     let mut point: Point = Point { x: 3, y: 4 };
     let mut point_ref: *mut Point = &mut point;
     (*point_ref).x = 30;

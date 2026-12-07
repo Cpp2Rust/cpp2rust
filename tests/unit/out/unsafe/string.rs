@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -456,13 +457,11 @@ unsafe fn main_0() -> i32 {
         __tmp1.push(0);
         __tmp1
     };
-    (unsafe {
-        libc::printf(
-            c"position: %s %zu\n".as_ptr() as *const libc::c_char,
-            (once.as_ptr()),
-            (substr_pos),
-        )
-    });
+    libc::printf(
+        c"position: %s %zu\n".as_ptr() as *const libc::c_char,
+        (once.as_ptr()),
+        (substr_pos),
+    );
     let mut substr_count: usize = 2_usize;
     {
         once = {
@@ -476,52 +475,46 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"count: %s %zu\n".as_ptr() as *const libc::c_char,
-            (once.as_ptr()),
-            (substr_count),
-        )
-    });
+    libc::printf(
+        c"count: %s %zu\n".as_ptr() as *const libc::c_char,
+        (once.as_ptr()),
+        (substr_count),
+    );
     let mut receiver_calls: i32 = 0;
     {
-        once =
-            match ((&mut (unsafe { counted_string_0(&mut receiver_calls) })
-                as *const Vec<libc::c_char>),)
-            {
-                (__tmp_1,) => {
-                    let __range = 1_usize
-                        ..::std::cmp::min(
-                            1_usize + 2_usize,
-                            (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
-                        );
-                    let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
-                    __tmp1.push(0);
-                    __tmp1
-                }
-            };
+        once = match ((&mut { counted_string_0(&mut receiver_calls) } as *const Vec<libc::c_char>),)
+        {
+            (__tmp_1,) => {
+                let __range = 1_usize
+                    ..::std::cmp::min(
+                        1_usize + 2_usize,
+                        (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
+                    );
+                let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
+                __tmp1.push(0);
+                __tmp1
+            }
+        };
     };
-    (unsafe {
-        libc::printf(
-            c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
-            (once.as_ptr()),
-            (receiver_calls),
-        )
-    });
+    libc::printf(
+        c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
+        (once.as_ptr()),
+        (receiver_calls),
+    );
     let mut ref_calls: i32 = 0;
     let mut target: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"ab".as_ptr(),
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    match (((unsafe { counted_ref_1(&mut target, &mut ref_calls) }) as *mut Vec<libc::c_char>),) {
+    match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
         (__tmp_2,) => {
             (*__tmp_2).pop();
             (*__tmp_2).resize((1_usize) as usize, 0);
             (*__tmp_2).push(0)
         }
     };
-    (*match (((unsafe { counted_ref_1(&mut target, &mut ref_calls) }) as *mut Vec<libc::c_char>),) {
+    (*match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
         (__tmp_3,) => {
             if 0_usize >= (*__tmp_3).len() - 1 {
                 panic!("out of bounds access")
@@ -529,19 +522,15 @@ unsafe fn main_0() -> i32 {
             &mut (&mut (*__tmp_3))[0_usize]
         }
     }) = ('A' as libc::c_char);
-    (unsafe {
-        libc::printf(
-            c"reference receiver: %s %d\n".as_ptr() as *const libc::c_char,
-            (target.as_ptr()),
-            (ref_calls),
-        )
-    });
-    (unsafe {
-        libc::printf(
-            c"copy: %s\n".as_ptr() as *const libc::c_char,
-            (target.clone().as_ptr()),
-        )
-    });
+    libc::printf(
+        c"reference receiver: %s %d\n".as_ptr() as *const libc::c_char,
+        (target.as_ptr()),
+        (ref_calls),
+    );
+    libc::printf(
+        c"copy: %s\n".as_ptr() as *const libc::c_char,
+        (target.clone().as_ptr()),
+    );
     let mut targets: [Vec<libc::c_char>; 2] = [
         std::slice::from_raw_parts(
             c"cd".as_ptr(),
@@ -562,32 +551,26 @@ unsafe fn main_0() -> i32 {
             (*__tmp_4).push(0)
         }
     };
-    (unsafe {
-        libc::printf(
-            c"element receiver: %s %s %d\n".as_ptr() as *const libc::c_char,
-            (targets[(0) as usize].as_ptr()),
-            (targets[(1) as usize].as_ptr()),
-            (target_index),
-        )
-    });
+    libc::printf(
+        c"element receiver: %s %s %d\n".as_ptr() as *const libc::c_char,
+        (targets[(0) as usize].as_ptr()),
+        (targets[(1) as usize].as_ptr()),
+        (target_index),
+    );
     receiver_calls = 0;
     let mut before_end: libc::c_char =
-        (*(match (
-            (&mut (unsafe { counted_string_0(&mut receiver_calls) }) as *mut Vec<libc::c_char>),
-        ) {
+        (*(match ((&mut { counted_string_0(&mut receiver_calls) } as *mut Vec<libc::c_char>),) {
             (__tmp_5,) => {
                 UnsafeRandomAccessIterator::Vec((*__tmp_5).as_mut_ptr().add((*__tmp_5).len() - 1))
             }
         }
         .iter_add(-2_isize))
         .iter_deref());
-    (unsafe {
-        libc::printf(
-            c"temporary end: %c %d\n".as_ptr() as *const libc::c_char,
-            (before_end as i32),
-            (receiver_calls),
-        )
-    });
+    libc::printf(
+        c"temporary end: %c %d\n".as_ptr() as *const libc::c_char,
+        (before_end as i32),
+        (receiver_calls),
+    );
     let mut chained: Vec<libc::c_char> = vec![0];
     {
         {

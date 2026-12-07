@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -199,19 +200,11 @@ unsafe fn main_0() -> i32 {
                                                         & ((((result.1) as i32) == (!(hit) as i32))
                                                             as i32))
                                                         != 0;
-                                                    let mut found: bool = match ((&mut m.find(&key)
-                                                        as *const UnsafeBidirectionalIterator<(
-                                                            i32,
-                                                            i32,
-                                                        )>),)
-                                                    {
-                                                        (__tmp_6,) => {
-                                                            Cpp17EqualityComparable::is_equal(
-                                                                (&mut result.0).bind(),
-                                                                (__tmp_6).bind(),
-                                                            )
-                                                        }
-                                                    };
+                                                    let mut found: bool =
+                                                        Cpp17EqualityComparable::is_equal(
+                                                            (&mut result.0).bind(),
+                                                            (&mut { m.find(&key) }).bind(),
+                                                        );
                                                     ok = ((ok as i32) & (found as i32)) != 0;
                                                     ok = ((ok as i32)
                                                         & ((((*result.0.iter_deref()).0) == (key))
@@ -265,7 +258,7 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
     };
     let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
+        match ((argument_4(&mut source) as *mut Item),) {
             (__tmp_7,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
                 Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_7));
@@ -281,7 +274,7 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((!(hit.1)) && (((*hit.0.iter_deref()).1.value) == (10))) as i32)) != 0;
     let mut move_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
+        match ((argument_4(&mut source) as *mut Item),) {
             (__tmp_8,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
                 Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_8));
@@ -298,7 +291,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((!(move_hit.1)) && ((source.value) == (20))) as i32)) != 0;
     key.prefix_inc();
     let mut copied: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
+        match ((argument_4(&mut source) as *mut Item),) {
             (__tmp_9,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
                 Item::constructor_3(&raw mut __v, LvalueRef::bind(__tmp_9));
@@ -315,7 +308,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((copied.1) && (((*copied.0.iter_deref()).1.value) == (20))) as i32)) != 0;
     key.prefix_inc();
     let mut moved: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
+        match ((argument_4(&mut source) as *mut Item),) {
             (__tmp_10,) => items.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
                 Item::constructor_4(&raw mut __v, RvalueRef::bind(__tmp_10));
@@ -343,7 +336,7 @@ unsafe fn main_0() -> i32 {
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
     let mut ref_hit: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
-        match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
+        match ((reference_5(&mut counter) as *mut i32),) {
             (__tmp_11,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = ZeroInitialization::zero_init();
                 RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_11), 2);
@@ -358,7 +351,7 @@ unsafe fn main_0() -> i32 {
         != 0;
     key.prefix_inc();
     let mut ref_new: (UnsafeBidirectionalIterator<(i32, RefItem)>, bool) =
-        match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
+        match ((reference_5(&mut counter) as *mut i32),) {
             (__tmp_12,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = ZeroInitialization::zero_init();
                 RefItem::constructor_2(&raw mut __v, LvalueRef::bind(__tmp_12), 2);
@@ -427,16 +420,14 @@ unsafe fn main_0() -> i32 {
             && (temporary_new.1)) as i32))
         != 0;
     ok = ((ok as i32) & ((((*temporary_new.0.iter_deref()).1.value) == (40)) as i32)) != 0;
-    (unsafe {
-        libc::printf(
-            c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
-            (rows),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)),
-        )
-    });
+    libc::printf(
+        c"%d %d %d %d %d\n".as_ptr() as *const libc::c_char,
+        (rows),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)),
+    );
     return if ok { 0 } else { 1 };
 }
 pub unsafe fn __cpp2rust_init_globals() {

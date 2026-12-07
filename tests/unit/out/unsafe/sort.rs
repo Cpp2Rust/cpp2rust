@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -14,46 +15,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 10;
-        v.push_moved(&mut __tmp_0)
-    };
-    {
-        let mut __tmp_1: i32 = 1;
-        v.push_moved(&mut __tmp_1)
-    };
-    {
-        let mut __tmp_2: i32 = 9;
-        v.push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: i32 = 2;
-        v.push_moved(&mut __tmp_3)
-    };
-    {
-        let mut __tmp_4: i32 = 8;
-        v.push_moved(&mut __tmp_4)
-    };
-    {
-        let mut __tmp_5: i32 = 3;
-        v.push_moved(&mut __tmp_5)
-    };
-    {
-        let mut __tmp_6: i32 = 7;
-        v.push_moved(&mut __tmp_6)
-    };
-    {
-        let mut __tmp_7: i32 = 4;
-        v.push_moved(&mut __tmp_7)
-    };
-    {
-        let mut __tmp_8: i32 = 5;
-        v.push_moved(&mut __tmp_8)
-    };
-    {
-        let mut __tmp_9: i32 = 6;
-        v.push_moved(&mut __tmp_9)
-    };
+    v.push_moved(&mut 10);
+    v.push_moved(&mut 1);
+    v.push_moved(&mut 9);
+    v.push_moved(&mut 2);
+    v.push_moved(&mut 8);
+    v.push_moved(&mut 3);
+    v.push_moved(&mut 7);
+    v.push_moved(&mut 4);
+    v.push_moved(&mut 5);
+    v.push_moved(&mut 6);
     {
         let mut __tmp_10 = { v.begin() };
         let __n = v.end().iter_distance(&__tmp_10);

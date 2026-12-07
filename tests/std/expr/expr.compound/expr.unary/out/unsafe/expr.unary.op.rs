@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -25,7 +26,7 @@ pub unsafe fn test_2() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_0)) == (4)));
     let mut function_pointer: Option<unsafe fn()> =
         (Some(p3_2_static_member_is_ordinary_pointer_HasStaticMembers::run));
-    (unsafe { (function_pointer).unwrap()() });
+    (function_pointer).unwrap()();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (1)));
 }
 #[repr(C)]
@@ -51,9 +52,9 @@ pub unsafe fn test_3() {
     > = (Some(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
     let mut object: p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember =
         p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 };
-    assert!(((unsafe { (function_pointer).unwrap()(&object, 4,) }) == (7)));
+    assert!((((function_pointer).unwrap()(&object, 4,)) == (7)));
     object.base = 5;
-    assert!(((unsafe { (function_pointer).unwrap()(&object, 1,) }) == (6)));
+    assert!((((function_pointer).unwrap()(&object, 1,)) == (6)));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -74,20 +75,18 @@ pub unsafe fn test_4() {
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 3 };
     let mut second: p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 4 };
-    let mut p: *mut i32 = (unsafe {
+    let mut p: *mut i32 =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
             &raw mut first,
-        )
-    });
+        );
     assert!(((p) == (&mut first.value as *mut i32)));
     (*p) = 5;
     assert!(((first.value) == (5)));
     assert!(((second.value) == (4)));
-    let mut q: *mut i32 = (unsafe {
+    let mut q: *mut i32 =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
             &raw mut second,
-        )
-    });
+        );
     assert!(((q) == (&mut second.value as *mut i32)));
     (*q) = 6;
     assert!(((first.value) == (5)));
@@ -100,9 +99,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_2() });
-    (unsafe { test_3() });
-    (unsafe { test_4() });
+    test_2();
+    test_3();
+    test_4();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

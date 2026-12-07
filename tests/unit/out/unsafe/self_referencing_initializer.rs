@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -86,7 +87,7 @@ unsafe fn main_0() -> i32 {
     assert!(((d.value) == (3)));
     let mut called: list_head = <list_head>::default();
     called = list_head {
-        next: (unsafe { init_0((&mut called as *mut list_head)) }),
+        next: init_0((&mut called as *mut list_head)),
     };
     assert!(((called.next) == (&mut called as *mut list_head)));
     let mut size: usize = ::std::mem::size_of::<usize>();

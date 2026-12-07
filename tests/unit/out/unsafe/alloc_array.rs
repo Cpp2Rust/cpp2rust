@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -44,8 +45,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let N: i32 = 10;
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    (unsafe { All_0(&mut arr, N, 1) });
-    assert!(((unsafe { Consume_1(arr.take(), N,) }) == (10)));
+    All_0(&mut arr, N, 1);
+    assert!(((Consume_1(arr.take(), N,)) == (10)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

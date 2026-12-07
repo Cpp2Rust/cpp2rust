@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -10,22 +11,22 @@ pub unsafe fn sum_0() -> i32 {
     return 0;
 }
 pub unsafe fn sum_1(mut t: i32, mut u_1: i32, mut u_2: i32) -> i32 {
-    return ((t) + (unsafe { sum_2(u_1, u_2) }));
+    return ((t) + (sum_2(u_1, u_2)));
 }
 pub unsafe fn sum_2(mut t: i32, mut u: i32) -> i32 {
-    return ((t) + (unsafe { sum_3(u) }));
+    return ((t) + (sum_3(u)));
 }
 pub unsafe fn sum_3(mut t: i32) -> i32 {
-    return ((t) + (unsafe { sum_0() }));
+    return ((t) + (sum_0()));
 }
 pub unsafe fn by_value_4() -> i32 {
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (unsafe { sum_0() });
+            return sum_0();
         }
     });
     ();
-    return (unsafe { f.call() });
+    return f.call();
 }
 pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn() -> i32> = lambda!(
@@ -35,7 +36,7 @@ pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             let t_2: i32 = t_2;
         },
         || -> i32 {
-            return (unsafe { sum_1(t_0, t_1, t_2) });
+            return sum_1(t_0, t_1, t_2);
         }
     );
     {
@@ -45,7 +46,7 @@ pub unsafe fn by_value_5(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             t_2 = 0
         }
     };
-    return (unsafe { f.call() });
+    return f.call();
 }
 pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn()> = lambda!(
@@ -64,8 +65,8 @@ pub unsafe fn by_ref_6(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             };
         }
     );
-    (unsafe { f.call() });
-    return (unsafe { sum_1(t_0, t_1, t_2) });
+    f.call();
+    return sum_1(t_0, t_1, t_2);
 }
 pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let mut f: FnPtr<fn() -> i32> = lambda!(
@@ -75,24 +76,22 @@ pub unsafe fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             let xs_2: i32 = ((t_2) + (1));
         },
         || -> i32 {
-            return (unsafe { sum_1(xs_0, xs_1, xs_2) });
+            return sum_1(xs_0, xs_1, xs_2);
         }
     );
-    return (unsafe { f.call() });
+    return f.call();
 }
 pub unsafe fn implicit_8(mut t_0: i32, mut t_1: i32) -> i32 {
-    return (unsafe {
-        lambda!(
-            {
-                let t_0: i32 = t_0;
-                let t_1: i32 = t_1;
-            },
-            || -> i32 {
-                return (unsafe { sum_2(t_0, t_1) });
-            }
-        )
-        .call()
-    });
+    return lambda!(
+        {
+            let t_0: i32 = t_0;
+            let t_1: i32 = t_1;
+        },
+        || -> i32 {
+            return sum_2(t_0, t_1);
+        }
+    )
+    .call();
 }
 pub fn main() {
     unsafe {
@@ -101,11 +100,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { by_value_4() }) == (0)));
-    assert!(((unsafe { by_value_5(1, 2, 3,) }) == (6)));
-    assert!(((unsafe { by_ref_6(1, 2, 3,) }) == (12)));
-    assert!(((unsafe { init_pack_7(1, 2, 3,) }) == (9)));
-    assert!(((unsafe { implicit_8(4, 5,) }) == (9)));
+    assert!(((by_value_4()) == (0)));
+    assert!(((by_value_5(1, 2, 3,)) == (6)));
+    assert!(((by_ref_6(1, 2, 3,)) == (12)));
+    assert!(((init_pack_7(1, 2, 3,)) == (9)));
+    assert!(((implicit_8(4, 5,)) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

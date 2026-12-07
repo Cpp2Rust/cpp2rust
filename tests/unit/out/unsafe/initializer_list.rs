@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -24,7 +25,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { f_0(Vec::from([1, 2, 3,]),) }) == (3_usize)));
+    assert!(((f_0(Vec::from([1, 2, 3,]),)) == (3_usize)));
     let mut v: Vec<i32> = Vec::from([4, 5, 6]);
     assert!(((v.len()) == (3_usize)));
     assert!(((((v[(0_usize)]) + (v[(1_usize)])) + (v[(2_usize)])) == (15)));

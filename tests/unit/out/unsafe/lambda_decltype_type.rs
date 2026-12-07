@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,7 +20,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub unsafe fn insert(this: *mut Self, mut v: i32) {
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
-            && (unsafe {
+            && ({
                 let _b: i32 = (*this).items[((i) - (1)) as usize];
                 (*this).cmp.call(v, _b)
             })
@@ -62,7 +63,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub unsafe fn insert(this: *mut Self, mut v: i32) {
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
-            && (unsafe {
+            && ({
                 let _b: i32 = (*this).items[((i) - (1)) as usize];
                 (*this).cmp.call(v, _b)
             })
@@ -107,17 +108,17 @@ unsafe fn main_0() -> i32 {
         });
     let mut desc: Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ =
         <Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>::default();
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 2) });
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 7) });
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 4) });
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 2);
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 7);
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&raw mut desc, 4);
     assert!(((desc.items[(0) as usize]) == (7)));
     assert!(((desc.items[(1) as usize]) == (4)));
     assert!(((desc.items[(2) as usize]) == (2)));
     let mut asc: Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ =
         <Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>::default();
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 2) });
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 7) });
-    (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 4) });
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 2);
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 7);
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&raw mut asc, 4);
     assert!(((asc.items[(0) as usize]) == (2)));
     assert!(((asc.items[(1) as usize]) == (4)));
     assert!(((asc.items[(2) as usize]) == (7)));
@@ -127,8 +128,8 @@ unsafe fn main_0() -> i32 {
                 return ((a) > (b));
             }
         });
-    assert!(((unsafe { fresh.call(3, 1,) }) as bool));
-    assert!(!(unsafe { fresh.call(1, 3,) }));
+    assert!((fresh.call(3, 1,) as bool));
+    assert!(!(fresh.call(1, 3,)));
     let mut assigned: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
@@ -136,14 +137,14 @@ unsafe fn main_0() -> i32 {
             }
         });
     assigned = (greater).clone();
-    assert!(((unsafe { assigned.call(5, 4,) }) as bool));
+    assert!((assigned.call(5, 4,) as bool));
     let mut less: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {
                 return ((a) < (b));
             }
         });
-    assert!(((unsafe { less.call(1, 3,) }) as bool));
+    assert!((less.call(1, 3,) as bool));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

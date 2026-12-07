@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -327,14 +328,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_fputc_fputs_0() });
-    (unsafe { test_puts_1() });
-    (unsafe { test_fgets_getc_2() });
-    (unsafe { test_fgets_size_one_and_error_flag_3() });
-    (unsafe { test_freopen_4() });
-    (unsafe { test_fseeko_5() });
-    (unsafe { test_rename_6() });
-    (unsafe { test_setvbuf_7() });
+    test_fputc_fputs_0();
+    test_puts_1();
+    test_fgets_getc_2();
+    test_fgets_size_one_and_error_flag_3();
+    test_freopen_4();
+    test_fseeko_5();
+    test_rename_6();
+    test_setvbuf_7();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

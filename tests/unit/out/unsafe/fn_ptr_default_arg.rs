@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -11,7 +12,7 @@ pub unsafe fn identity_0(mut x: i32) -> i32 {
 }
 pub unsafe fn apply_1(mut x: i32, mut fn_: Option<unsafe fn(i32) -> i32>) -> i32 {
     if !(fn_).is_none() {
-        return (unsafe { (fn_).unwrap()(x) });
+        return (fn_).unwrap()(x);
     }
     return x;
 }
@@ -22,15 +23,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { apply_1(5, None,) }) == (5)));
-    assert!(((unsafe { apply_1(5, None,) }) == (5)));
-    assert!(((unsafe { apply_1(5, Some(identity_0),) }) == (5)));
+    assert!(((apply_1(5, None,)) == (5)));
+    assert!(((apply_1(5, None,)) == (5)));
+    assert!(((apply_1(5, Some(identity_0),)) == (5)));
     let mut negate: Option<unsafe fn(i32) -> i32> = Some(|mut x: i32| -> i32 {
         unsafe {
             return -x;
         }
     });
-    assert!(((unsafe { apply_1(5, negate,) }) == (-5_i32)));
+    assert!(((apply_1(5, negate,)) == (-5_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

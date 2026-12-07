@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -68,20 +69,16 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
             (*__tmp_0) = x1.take();
         }
     };
-    (unsafe {
-        SafePointer::inc(
-            &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const SafePointer as *mut SafePointer
-            })),
-        )
-    });
-    (unsafe {
-        SafePointer::inc(
-            &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const SafePointer as *mut SafePointer
-            })),
-        )
-    });
+    SafePointer::inc(
+        &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+            v as *const SafePointer as *mut SafePointer
+        })),
+    );
+    SafePointer::inc(
+        &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+            v as *const SafePointer as *mut SafePointer
+        })),
+    );
     let mut x3: Option<Box<i32>> = Some(Box::new(10));
     let mut x4: Option<Box<i32>> = Some(Box::new(20));
     (*x3.as_deref()
@@ -103,14 +100,12 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         x: (*raw_ptr2),
         y: 5,
     }));
-    (unsafe {
-        Pair::inc(
-            &raw mut (*pair
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)),
-            10,
-        )
-    });
+    Pair::inc(
+        &raw mut (*pair
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)),
+        10,
+    );
     (*(*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const SafePointer as *mut SafePointer
     }))
@@ -215,15 +210,13 @@ pub unsafe fn RndStuff_2() {
             'for_body: {
                 assert!((((*p3_0.offset((i) as isize)).x) == (1)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (2)));
-                (unsafe {
-                    Pair::inc(
-                        &raw mut (*x3
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize))),
-                        10,
-                    )
-                });
+                Pair::inc(
+                    &raw mut (*x3
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
+                        .add((i as usize))),
+                    10,
+                );
                 assert!((((*p3_0.offset((i) as isize)).x) == (11)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (12)));
             }
@@ -259,15 +252,13 @@ pub unsafe fn RndStuff_2() {
             'for_body: {
                 assert!((((*p3_1.offset((i) as isize)).x) == (-1_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-2_i32)));
-                (unsafe {
-                    Pair::inc(
-                        &raw mut (*x3
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize))),
-                        -10_i32,
-                    )
-                });
+                Pair::inc(
+                    &raw mut (*x3
+                        .as_deref()
+                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
+                        .add((i as usize))),
+                    -10_i32,
+                );
                 assert!((((*p3_1.offset((i) as isize)).x) == (-11_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-12_i32)));
             }
@@ -308,8 +299,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = Some(Box::new(0));
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
-    (unsafe { DoStuffWithSafePointer_0(&mut safe_ptr) });
-    assert!(((unsafe { Consume_1(safe_ptr.take(),) }) == (60)));
+    DoStuffWithSafePointer_0(&mut safe_ptr);
+    assert!(((Consume_1(safe_ptr.take(),)) == (60)));
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
         let mut __tmp_1 = { (Box::leak(Box::new(2)) as *mut i32) };
@@ -326,7 +317,7 @@ unsafe fn main_0() -> i32 {
     );
     p = None;
     assert!(p.is_none());
-    (unsafe { unique_ptr_that_wraps_container_3() });
+    unique_ptr_that_wraps_container_3();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

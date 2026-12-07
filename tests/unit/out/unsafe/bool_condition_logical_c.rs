@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -53,11 +54,11 @@ unsafe fn main_0() -> i32 {
         assert!(true);
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)) = 0;
-    if ((zero != 0) && ((unsafe { observe_1(1) }) != 0)) {
+    if ((zero != 0) && (observe_1(1) != 0)) {
         assert!(false);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)) == (0)));
-    if ((n != 0) || ((unsafe { observe_1(1) }) != 0)) {
+    if ((n != 0) || (observe_1(1) != 0)) {
         assert!(true);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)) == (0)));
@@ -114,19 +115,19 @@ unsafe fn main_0() -> i32 {
     if (((x) > (y)) && ((n != 0) && (!(cp).is_null()))) {
         assert!(true);
     }
-    if (((x) > (y)) && ((unsafe { returns_one_2() }) != 0)) {
+    if (((x) > (y)) && (returns_one_2() != 0)) {
         assert!(true);
     }
-    if (((x) > (y)) && (!((unsafe { returns_zero_3() }) != 0))) {
+    if (((x) > (y)) && (!(returns_zero_3() != 0))) {
         assert!(true);
     }
-    if (((x) < (y)) || ((unsafe { returns_one_2() }) != 0)) {
+    if (((x) < (y)) || (returns_one_2() != 0)) {
         assert!(true);
     }
-    if (((x) < (y)) || (!((unsafe { returns_one_2() }) != 0))) {
+    if (((x) < (y)) || (!(returns_one_2() != 0))) {
         assert!(false);
     }
-    if (((!((p).is_null())) && ((unsafe { returns_one_2() }) != 0)) && ((n) != (0))) {
+    if (((!((p).is_null())) && (returns_one_2() != 0)) && ((n) != (0))) {
         assert!(true);
     }
     return 0;

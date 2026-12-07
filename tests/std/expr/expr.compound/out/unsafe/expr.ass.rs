@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -78,10 +79,7 @@ pub unsafe fn test_1() {
     assert!(((p) == (arr.as_mut_ptr().offset((2) as isize))));
     let mut q: *mut i32 = arr.as_mut_ptr();
     let mut calls: i32 = 0;
-    match (
-        { 1 },
-        &mut (*(unsafe { next_0((&mut q as *mut *mut i32), &mut calls) })),
-    ) {
+    match ({ 1 }, &mut (*next_0((&mut q as *mut *mut i32), &mut calls))) {
         (__tmp_16, __tmp_17) => {
             (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
         }
@@ -96,7 +94,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
+    test_1();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

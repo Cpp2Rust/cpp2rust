@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -72,25 +73,23 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0: Outer = ZeroInitialization::zero_init();
         let mut __tmp_1: Outer = ZeroInitialization::zero_init();
-        (unsafe {
-            libc::printf(
-                c"%d\n".as_ptr() as *const libc::c_char,
-                (unsafe {
-                    let _a: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&raw mut __tmp_0) });
-                        &mut __tmp_0
-                    })
-                    .values;
-                    let _b: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&raw mut __tmp_1) });
-                        &mut __tmp_1
-                    })
-                    .inner
-                    .values;
-                    two_1(_a, _b)
-                }),
-            )
-        })
+        libc::printf(
+            c"%d\n".as_ptr() as *const libc::c_char,
+            ({
+                let _a: *const Vec<i32> = &(*{
+                    make_0(&raw mut __tmp_0);
+                    &mut __tmp_0
+                })
+                .values;
+                let _b: *const Vec<i32> = &(*{
+                    make_0(&raw mut __tmp_1);
+                    &mut __tmp_1
+                })
+                .inner
+                .values;
+                two_1(_a, _b)
+            }),
+        )
     };
     return 0;
 }

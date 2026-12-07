@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -122,9 +123,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
             i.prefix_inc();
         }
     }
-    match ((&mut Vec::from([1, 2, 3]) as *mut Vec<i32>),) {
-        (__tmp_2,) => (*s).rows.push_moved(__tmp_2),
-    };
+    (*s).rows.push_moved(&mut { Vec::from([1, 2, 3]) });
 }
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -191,10 +190,10 @@ unsafe fn main_0() -> i32 {
         elems: Vec::new(),
         rows: Vec::new(),
     };
-    (unsafe { fill_1((&mut s as *mut State)) });
+    fill_1((&mut s as *mut State));
     assert!(
         ((s.grid[(1) as usize][(2) as usize]) == (5))
-            && ((unsafe { sum_0((s.grid[(1) as usize].as_mut_ptr()).cast_const(), 3,) }) == (12))
+            && ((sum_0((s.grid[(1) as usize].as_mut_ptr()).cast_const(), 3,)) == (12))
     );
     assert!(((s.arr[(1_usize)]) == (7)));
     let mut e: *mut Elem = (&mut s.elems[(2_usize)] as *mut Elem);
@@ -214,7 +213,7 @@ unsafe fn main_0() -> i32 {
     (*id) = 11;
     s.count = 3;
     assert!(
-        ((unsafe { sum_0((s.elems[(2_usize)].hist.as_mut_ptr()).cast_const(), 4,) }) == (26))
+        ((sum_0((s.elems[(2_usize)].hist.as_mut_ptr()).cast_const(), 4,)) == (26))
             && ((s.elems[(2_usize)].coeffs[(1_usize)] as i32) == (7))
     );
     assert!(
@@ -320,10 +319,7 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)) == (3))
     );
     let mut va: [Vec<i32>; 2] = std::array::from_fn::<_, 2, _>(|_| Default::default());
-    {
-        let mut __tmp_3: i32 = 1;
-        va[(0_usize)].push_moved(&mut __tmp_3)
-    };
+    va[(0_usize)].push_moved(&mut 1);
     let mut vb: [Vec<i32>; 2] = std::array::from_fn(|__i| move_constructed(&raw mut va[__i]));
     assert!(((vb[(0_usize)].len()) == (1_usize)) && (va[(0_usize)].is_empty()));
     let mut vc: [Vec<i32>; 2] = std::array::from_fn::<_, 2, _>(|_| Default::default());

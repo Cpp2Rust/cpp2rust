@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,7 +33,7 @@ unsafe fn main_0() -> i32 {
     .as_mut_ptr();
     (*arr.offset((0) as isize)).value = 1;
     (*arr.offset((1) as isize)).value = 2;
-    (unsafe {
+    ({
         let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
         Item::foo(&raw mut (*arr.offset((0) as isize)), _other)
     });

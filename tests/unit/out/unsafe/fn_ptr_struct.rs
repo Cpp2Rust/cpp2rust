@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -61,10 +62,7 @@ pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
 }
 pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: ParameterObject<MoveOnly>) {
     let x = (x.as_ptr() as *mut MoveOnly);
-    MoveOnly::constructor_1(
-        __return,
-        ((unsafe { MoveOnly::get(&raw const (*x)) }) * (10)),
-    );
+    MoveOnly::constructor_1(__return, ((MoveOnly::get(&raw const (*x))) * (10)));
     return;
 }
 pub fn main() {
@@ -76,14 +74,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p1: Option<unsafe fn(i32) -> i32> = (Some(S::pick_1));
     let mut p2: Option<unsafe fn(i32) -> i32> = Some(S::solo);
-    assert!(((unsafe { (p1).unwrap()(5,) }) == (6)));
-    assert!(((unsafe { (p2).unwrap()(5,) }) == (8)));
-    assert!(((unsafe { S::pick_2(5_i64,) }) == (7)));
+    assert!((((p1).unwrap()(5,)) == (6)));
+    assert!((((p2).unwrap()(5,)) == (8)));
+    assert!(((S::pick_2(5_i64,)) == (7)));
     let mut h3: Handler = Handler {
         tag: 3,
         cb: (Some(S::pick_1)),
     };
-    assert!(((unsafe { (h3.cb).unwrap()(1,) }) == (2)));
+    assert!((((h3.cb).unwrap()(1,)) == (2)));
     let mut h1: Handler = Handler {
         tag: 1,
         cb: Some(double_it_0),
@@ -93,23 +91,23 @@ unsafe fn main_0() -> i32 {
         cb: Some(negate_1),
     };
     assert!(!((h1.cb).is_none()));
-    assert!(((unsafe { (h1.cb).unwrap()(5,) }) == (10)));
-    assert!(((unsafe { (h2.cb).unwrap()(7,) }) == (-7_i32)));
+    assert!((((h1.cb).unwrap()(5,)) == (10)));
+    assert!((((h2.cb).unwrap()(7,)) == (-7_i32)));
     (h1.cb) = Some(negate_1);
-    assert!(((unsafe { (h1.cb).unwrap()(3,) }) == (-3_i32)));
+    assert!((((h1.cb).unwrap()(3,)) == (-3_i32)));
     assert!(((h1.cb) == (h2.cb)));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
-    object!(m, MoveOnly, |m| (unsafe { (mk).unwrap()(m,) }));
-    assert!(((unsafe { MoveOnly::get(&raw const m,) }) == (4)));
+    object!(m, MoveOnly, |m| (mk).unwrap()(m,));
+    assert!(((MoveOnly::get(&raw const m,)) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
-    object!(n, MoveOnly, |n| (unsafe {
+    object!(n, MoveOnly, |n| ({
         let mut _arg0: MoveOnly = ZeroInitialization::zero_init();
         MoveOnly::constructor_2(&raw mut _arg0, RvalueRef::bind(&mut m));
         (sc).unwrap()(n, ParameterObject::bind(&mut _arg0))
     }));
-    assert!(((unsafe { MoveOnly::get(&raw const n,) }) == (40)));
-    assert!(((unsafe { MoveOnly::get(&raw const m,) }) == (0)));
+    assert!(((MoveOnly::get(&raw const n,)) == (40)));
+    assert!(((MoveOnly::get(&raw const m,)) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

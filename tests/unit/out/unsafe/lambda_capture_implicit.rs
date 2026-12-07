@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -26,9 +27,9 @@ unsafe fn main_0() -> i32 {
             return ((((a) + (b)) + (c)) + (x));
         }
     );
-    assert!(((unsafe { by_value.call(10,) }) == (16)));
+    assert!(((by_value.call(10,)) == (16)));
     a = 100;
-    assert!(((unsafe { by_value.call(10,) }) == (16)));
+    assert!(((by_value.call(10,)) == (16)));
     let mut by_ref: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let a: *mut i32 = &mut a;
@@ -39,9 +40,9 @@ unsafe fn main_0() -> i32 {
             return ((((*a) + (*b)) + (*c)) + (x));
         }
     );
-    assert!(((unsafe { by_ref.call(10,) }) == (115)));
+    assert!(((by_ref.call(10,)) == (115)));
     b = 200;
-    assert!(((unsafe { by_ref.call(10,) }) == (313)));
+    assert!(((by_ref.call(10,)) == (313)));
     let mut mixed: FnPtr<fn(i32) -> i32> = lambda!(
         {
             let c: *mut i32 = &mut c;
@@ -53,7 +54,7 @@ unsafe fn main_0() -> i32 {
             return (((a) + (b)) + (*c));
         }
     );
-    assert!(((unsafe { mixed.call(1,) }) == (((100) + (200)) + (4))));
+    assert!(((mixed.call(1,)) == (((100) + (200)) + (4))));
     assert!(((c) == (4)));
     return 0;
 }

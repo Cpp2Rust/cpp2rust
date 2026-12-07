@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -37,19 +38,19 @@ unsafe fn main_0() -> i32 {
         inner: Inner { x: 9 },
     };
     assert!(
-        (((*(unsafe {
+        (((*({
             let _s: *mut S = &mut s;
             operator_deref_0(_s)
         }))
         .x) == (9))
     );
-    (*(unsafe {
+    (*({
         let _s: *mut S = &mut s;
         operator_deref_0(_s)
     }))
     .x = 10;
     assert!(((s.inner.x) == (10)));
-    let mut p: *mut i32 = (unsafe {
+    let mut p: *mut i32 = ({
         let _s: *mut S = &mut s;
         operator_addr_1(_s)
     });

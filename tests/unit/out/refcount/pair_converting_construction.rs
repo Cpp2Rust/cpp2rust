@@ -118,9 +118,7 @@ impl Fallback {
 }
 impl Constructor<()> for Fallback {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            Fallback::constructor_1(this.clone(), -1_i32);
-        }
+        Fallback::constructor_1(this.clone(), -1_i32);
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]

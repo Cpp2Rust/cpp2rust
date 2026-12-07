@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -34,13 +35,11 @@ pub unsafe fn pass_0(
     };
 }
 pub unsafe fn test_1() {
-    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
-        pass_0({
-            let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-                ZeroInitialization::zero_init();
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
-            __v
-        })
+    let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = pass_0({
+        let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
+            ZeroInitialization::zero_init();
+        p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
+        __v
     });
     assert!(((result.value) == (7)));
 }
@@ -54,7 +53,7 @@ pub unsafe fn test_3() {
     assert!(((source.len()) == (3_usize)));
     let mut values: Vec<i32> = Vec::from([7, 8]);
     let mut it: UnsafeRandomAccessIterator<i32> = values.begin();
-    assert!(((unsafe { read_by_value_2(it.clone(),) }) == (7)));
+    assert!(((read_by_value_2(it.clone(),)) == (7)));
     assert!(((*it.iter_deref()) == (7)));
     let mut moved_it: UnsafeRandomAccessIterator<i32> = it.clone();
     assert!(((*moved_it.iter_deref()) == (7)));
@@ -199,9 +198,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_3() });
-    (unsafe { test_6() });
+    test_1();
+    test_3();
+    test_6();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

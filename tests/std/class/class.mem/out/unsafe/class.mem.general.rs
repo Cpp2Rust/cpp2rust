@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -23,9 +24,9 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub unsafe fn take(this: *mut Self, mut amount: i32) -> i32 {
         (*this).stock -= amount;
         return ((((*this).stock)
-            + (unsafe {
-                p7_1_function_body_names_later_member_HasLaterMembers::minimum((this).cast_const())
-            }))
+            + (p7_1_function_body_names_later_member_HasLaterMembers::minimum(
+                (this).cast_const(),
+            )))
             + (anon_2_reserve as i32));
     }
     pub unsafe fn minimum(this: *const Self) -> i32 {
@@ -44,9 +45,8 @@ pub unsafe fn test_3() {
     let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
         <p7_1_function_body_names_later_member_HasLaterMembers>::default();
     assert!(
-        ((unsafe {
-            p7_1_function_body_names_later_member_HasLaterMembers::take(&raw mut object, 3)
-        }) == (38))
+        ((p7_1_function_body_names_later_member_HasLaterMembers::take(&raw mut object, 3,))
+            == (38))
     );
     assert!(((object.stock) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut stock_0)) == (100)));
@@ -78,17 +78,16 @@ pub unsafe fn test_6() {
     let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
         <p7_2_default_argument_names_later_member_HasLaterStaticStep>::default();
     assert!(
-        ((unsafe {
-            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
-                &raw mut object,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut step_5)),
-            )
-        }) == (5))
+        ((p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
+            &raw mut object,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_5)),
+        )) == (5))
     );
     assert!(
-        ((unsafe {
-            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(&raw mut object, 2)
-        }) == (7))
+        ((p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
+            &raw mut object,
+            2,
+        )) == (7))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_4)) == (100)));
 }
@@ -115,7 +114,7 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).first)
             .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
-        (&raw mut (*this).second).write(( unsafe { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
+        (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
     }
 }
 pub unsafe fn test_11() {
@@ -132,9 +131,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_3() });
-    (unsafe { test_6() });
-    (unsafe { test_11() });
+    test_3();
+    test_6();
+    test_11();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

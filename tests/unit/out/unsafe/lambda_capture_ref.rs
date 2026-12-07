@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,9 +30,9 @@ unsafe fn main_0() -> i32 {
             return ((x) + (*base));
         }
     );
-    assert!(((unsafe { add_base.call(5,) }) == (15)));
+    assert!(((add_base.call(5,)) == (15)));
     base = 100;
-    assert!(((unsafe { add_base.call(5,) }) == (105)));
+    assert!(((add_base.call(5,)) == (105)));
     let mut s: S = S { x: 1, y: 2 };
     let mut sum: FnPtr<fn() -> i32> = lambda!(
         {
@@ -41,9 +42,9 @@ unsafe fn main_0() -> i32 {
             return (((*s).x) + ((*s).y));
         }
     );
-    assert!(((unsafe { sum.call() }) == (3)));
+    assert!(((sum.call()) == (3)));
     s.x = 50;
-    assert!(((unsafe { sum.call() }) == (52)));
+    assert!(((sum.call()) == (52)));
     let mut counter: i32 = 0;
     let mut bump: FnPtr<fn()> = lambda!(
         {
@@ -53,8 +54,8 @@ unsafe fn main_0() -> i32 {
             (*counter).postfix_inc();
         }
     );
-    (unsafe { bump.call() });
-    (unsafe { bump.call() });
+    bump.call();
+    bump.call();
     assert!(((counter) == (2)));
     let mut arr: [u16; 4] = [3_u16, 1_u16, 2_u16, 0_u16];
     let mut swap: FnPtr<fn(usize, usize)> = lambda!(
@@ -67,7 +68,7 @@ unsafe fn main_0() -> i32 {
             (*arr)[(i)] = t;
         }
     );
-    (unsafe { swap.call(0_usize, 3_usize) });
+    swap.call(0_usize, 3_usize);
     assert!(((arr[(0) as usize] as i32) == (0)));
     assert!(((arr[(3) as usize] as i32) == (3)));
     let mut total: i32 = 0;
@@ -79,8 +80,8 @@ unsafe fn main_0() -> i32 {
             (*t) += x;
         }
     );
-    (unsafe { add.call(2) });
-    (unsafe { add.call(3) });
+    add.call(2);
+    add.call(3);
     assert!(((total) == (5)));
     let mut set_y: FnPtr<fn(i32)> = lambda!(
         {
@@ -90,7 +91,7 @@ unsafe fn main_0() -> i32 {
             (*y) = v;
         }
     );
-    (unsafe { set_y.call(9) });
+    set_y.call(9);
     assert!(((s.y) == (9)));
     return 0;
 }

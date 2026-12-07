@@ -35,9 +35,7 @@ impl p4_2_elements_from_initializer_clauses_S {
 }
 impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            p4_2_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
-        }
+        p4_2_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
@@ -378,9 +376,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
 }
 impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            p4_2_array_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
-        }
+        p4_2_array_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
@@ -583,9 +579,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
 }
 impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            p5_2_remaining_elements_from_empty_list_S::constructor_1(this.clone(), 7);
-        }
+        p5_2_remaining_elements_from_empty_list_S::constructor_1(this.clone(), 7);
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]

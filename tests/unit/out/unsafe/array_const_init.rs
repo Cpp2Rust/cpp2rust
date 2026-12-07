@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -111,13 +112,7 @@ unsafe fn main_0() -> i32 {
     ];
     assert!((((p[(0) as usize].x) == (1)) && ((p[(0) as usize].y) == (2))));
     assert!((((p[(3) as usize].x) == (0)) && ((p[(3) as usize].y) == (0))));
-    let mut c: [i32; 5] = [
-        (unsafe { next_counter_4() }),
-        (unsafe { next_counter_4() }),
-        0_i32,
-        0_i32,
-        0_i32,
-    ];
+    let mut c: [i32; 5] = [next_counter_4(), next_counter_4(), 0_i32, 0_i32, 0_i32];
     assert!(((((c[(0) as usize]) + (c[(1) as usize])) == (3)) && ((c[(4) as usize]) == (0))));
     let mut t: [i32; 2] = [0_i32; 2];
     assert!((((t[(0) as usize]) == (0)) && ((t[(1) as usize]) == (0))));

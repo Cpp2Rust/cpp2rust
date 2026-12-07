@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -41,7 +42,7 @@ impl Bag {
 comparisons!(
     Bag,
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Bag = __lhs;
             operator_lt_4(_a, __rhs)
         })
@@ -141,8 +142,8 @@ unsafe fn main_0() -> i32 {
     assert!(((max) == (values.as_mut_ptr().offset((1) as isize))));
     assert!(
         ((*{
-            let __a: *const _ = (unsafe { pick_3(0) });
-            let __b: *const _ = (unsafe { pick_3(1) });
+            let __a: *const _ = pick_3(0);
+            let __b: *const _ = pick_3(1);
             if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 __b
             } else {
@@ -153,8 +154,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((*{
-            let __a: *const _ = (unsafe { pick_3(1) });
-            let __b: *const _ = (unsafe { pick_3(0) });
+            let __a: *const _ = pick_3(1);
+            let __b: *const _ = pick_3(0);
             if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
                 __b
             } else {
@@ -170,11 +171,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7: Bag = ZeroInitialization::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&raw mut __tmp_5, 1) });
+                    make_5(&raw mut __tmp_5, 1);
                     &mut __tmp_5
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&raw mut __tmp_7, 2) });
+                    make_5(&raw mut __tmp_7, 2);
                     &mut __tmp_7
                 } as *const Bag),
             ) {
@@ -194,11 +195,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11: Bag = ZeroInitialization::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&raw mut __tmp_9, 1) });
+                    make_5(&raw mut __tmp_9, 1);
                     &mut __tmp_9
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&raw mut __tmp_11, 2) });
+                    make_5(&raw mut __tmp_11, 2);
                     &mut __tmp_11
                 } as *const Bag),
             ) {
@@ -223,7 +224,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 largest = (({
                     let mut __tmp_13: u64 = (largest as u64);
-                    (*match ((&mut ((unsafe { size_of_2(i) }) as u64) as *const u64),) {
+                    (*match ((&mut { (size_of_2(i) as u64) } as *const u64),) {
                         (__tmp_12,) => {
                             let __a: *const _ = &mut __tmp_13;
                             let __b: *const _ = __tmp_12;

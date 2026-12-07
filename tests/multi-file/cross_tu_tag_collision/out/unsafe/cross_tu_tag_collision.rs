@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -23,8 +24,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { a_value_0() }) == (11)));
-    assert!(((unsafe { b_value_1() }) == (2)));
+    assert!(((a_value_0()) == (11)));
+    assert!(((b_value_1()) == (2)));
     return 0;
 }
 pub type widget_enum = u32;

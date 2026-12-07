@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,15 +37,13 @@ pub unsafe fn test_1() {
     let mut object: p1_member_hides_namespace_variable_HasBalance =
         <p1_member_hides_namespace_variable_HasBalance>::default();
     assert!(
-        ((unsafe { p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,) })
-            == (10))
+        ((p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,)) == (10))
     );
     assert!(((object.balance) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) == (50)));
     assert!(
-        ((unsafe {
-            p1_member_hides_namespace_variable_HasBalance::deposit_globally(&raw mut object, 4)
-        }) == (54))
+        ((p1_member_hides_namespace_variable_HasBalance::deposit_globally(&raw mut object, 4,))
+            == (54))
     );
     assert!(((object.balance) == (10)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) == (54)));
@@ -84,9 +83,8 @@ pub unsafe fn test_5() {
     let mut object: p1_out_of_class_definition_is_in_class_scope_HasStaticTotal =
         <p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default();
     assert!(
-        ((unsafe {
-            p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(&raw mut object, 4)
-        }) == (5))
+        ((p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(&raw mut object, 4,))
+            == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (13)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut initial_3)) == (6)));
@@ -99,8 +97,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_5() });
+    test_1();
+    test_5();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

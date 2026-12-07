@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,26 +37,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 10;
-        v.push_moved(&mut __tmp_0)
-    };
-    {
-        let mut __tmp_1: i32 = 20;
-        v.push_moved(&mut __tmp_1)
-    };
+    v.push_moved(&mut 10);
+    v.push_moved(&mut 20);
     let mut p: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
     let mut a: i32 = (&mut (*p))[(0_usize)];
     (&mut (*p))[(1_usize)] = 30;
     let mut h: Holder = <Holder>::default();
-    {
-        let mut __tmp_2: i32 = 40;
-        h.v.push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: i32 = 50;
-        h.v.push_moved(&mut __tmp_3)
-    };
+    h.v.push_moved(&mut 40);
+    h.v.push_moved(&mut 50);
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     let mut b: i32 = (&mut (*hp)).v[(0_usize)];
     (&mut (*hp)).v[(1_usize)] = 60;
@@ -63,7 +52,7 @@ unsafe fn main_0() -> i32 {
     assert!((((&mut (*p))[(1_usize)]) == (30)));
     assert!(((b) == (40)));
     assert!((((&mut (*hp)).v[(1_usize)]) == (60)));
-    (unsafe { write_through_0((&raw mut (&mut (*p))[0_usize])) });
+    write_through_0((&raw mut (&mut (*p))[0_usize]));
     assert!((((&mut (*p))[(0_usize)]) == (42)));
     return 0;
 }

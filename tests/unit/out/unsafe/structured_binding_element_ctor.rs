@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -84,9 +85,7 @@ unsafe fn main_0() -> i32 {
     assert!(((t.a.v) == (-1_i32)));
     let mut before_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut before_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    object!(__decomp_6, Two, |__decomp_6| (unsafe {
-        make_two_2(__decomp_6)
-    }));
+    object!(__decomp_6, Two, |__decomp_6| make_two_2(__decomp_6,));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));

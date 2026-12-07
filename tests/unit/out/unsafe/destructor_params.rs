@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -62,7 +63,7 @@ unsafe fn main_0() -> i32 {
         let _dtor_s =
             std::mem::DropGuard::new(&raw mut s, |__p| unsafe { Destructible::destroy(__p) });
         assert!(
-            ((unsafe {
+            (({
                 let mut _s: S = s.clone();
                 by_value_2(ParameterObject::bind(&mut _s))
             }) == (1))
@@ -75,7 +76,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (2)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     assert!(
-        ((unsafe {
+        (({
             let mut _s: S = S { v: 2 };
             by_value_2(ParameterObject::bind(&mut _s))
         }) == (2))
@@ -86,7 +87,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     assert!(
-        ((unsafe {
+        (({
             let mut _s: S = S { v: 5 };
             with_default_3(ParameterObject::bind(&mut _s))
         }) == (5))
@@ -106,7 +107,7 @@ unsafe fn main_0() -> i32 {
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (3))
         );
         assert!(
-            ((unsafe {
+            (({
                 let mut _s: S = S { v: 4 };
                 Holder::add(&raw const h, ParameterObject::bind(&mut _s))
             }) == (7))

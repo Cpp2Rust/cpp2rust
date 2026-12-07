@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -155,7 +156,7 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"c".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    (unsafe { append_to_reference_0(&mut indirect) });
+    append_to_reference_0(&mut indirect);
     assert!(
         indirect == {
             std::slice::from_raw_parts(
@@ -212,12 +213,10 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    (unsafe {
-        libc::printf(
-            c"checked %zu appends\n".as_ptr() as *const libc::c_char,
-            (cases),
-        )
-    });
+    libc::printf(
+        c"checked %zu appends\n".as_ptr() as *const libc::c_char,
+        (cases),
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

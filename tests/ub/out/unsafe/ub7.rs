@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,6 +30,6 @@ unsafe fn main_0() -> i32 {
         ('n' as libc::c_char),
         ('g' as libc::c_char),
     ];
-    return ((unsafe { strlen_0((&s[(0) as usize] as *const libc::c_char)) }) as i32);
+    return (strlen_0((&s[(0) as usize] as *const libc::c_char)) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

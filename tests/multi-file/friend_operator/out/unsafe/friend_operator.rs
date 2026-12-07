@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -16,19 +17,19 @@ pub struct S {
 comparisons!(
     S,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _x: *const S = __lhs;
             operator_eq_0(_x, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _x: *const S = __lhs;
             operator_ne_1(_x, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _x: *const S = __lhs;
             operator_lt_2(_x, __rhs)
         })
@@ -45,45 +46,45 @@ unsafe fn main_0() -> i32 {
     let mut s2: S = S { a: 1, b: 2 };
     let mut s3: S = S { a: 1, b: 3 };
     assert!(
-        (unsafe {
+        ({
             let _x: *const S = &s1;
             operator_eq_0(_x, &s2)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _x: *const S = &s1;
             operator_ne_1(_x, &s3)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _x: *const S = &s1;
             operator_eq_0(_x, &s3)
         })
     );
     assert!(
-        (unsafe {
+        ({
             let _x: *const S = &s1;
             operator_lt_2(_x, &s3)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _x: *const S = &s3;
             operator_lt_2(_x, &s1)
         })
     );
-    assert!(((unsafe { compare_3(&s1, &s3,) }) == (-1_i32)));
-    assert!(((unsafe { compare_3(&s3, &s1,) }) == (1)));
-    assert!(((unsafe { compare_3(&s1, &s2,) }) == (0)));
+    assert!(((compare_3(&s1, &s3,)) == (-1_i32)));
+    assert!(((compare_3(&s3, &s1,)) == (1)));
+    assert!(((compare_3(&s1, &s2,)) == (0)));
     return 0;
 }
 pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
     return (((*x).a) == ((*y).a)) && (((*x).b) == ((*y).b));
 }
 pub unsafe fn operator_ne_1(x: *const S, y: *const S) -> bool {
-    return !(unsafe {
+    return !({
         let _x: *const S = x;
         operator_eq_0(_x, y)
     });
@@ -92,13 +93,13 @@ pub unsafe fn operator_lt_2(x: *const S, y: *const S) -> bool {
     return (((*x).a) < ((*y).a)) || ((((*x).a) == ((*y).a)) && (((*x).b) < ((*y).b)));
 }
 pub unsafe fn compare_3(x: *const S, y: *const S) -> i32 {
-    if (unsafe {
+    if ({
         let _x: *const S = x;
         operator_lt_2(_x, y)
     }) {
         return -1_i32;
     }
-    if (unsafe {
+    if ({
         let _x: *const S = y;
         operator_lt_2(_x, x)
     }) {

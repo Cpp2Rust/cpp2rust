@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -51,16 +52,16 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 10 };
     let cs: S = S { v: 10 };
     let mut vs: S = S { v: 10 };
-    assert!(((unsafe { S::operator_add_1(&raw mut s, 1,) }) == (11)));
-    assert!(((unsafe { S::operator_add_2(&raw const cs, 1,) }) == (12)));
-    assert!(((unsafe { S::operator_add_3(&raw mut vs, 1,) }) == (13)));
-    assert!(((unsafe { S::operator_sub_4(&raw mut s, 1,) }) == (9)));
-    assert!(((unsafe { S::operator_sub_5(&mut S { v: 10 }, 1,) }) == (8)));
-    assert!(((unsafe { S::operator_mul_6(&raw const s, 3,) }) == (30)));
-    assert!(((unsafe { S::operator_mul_6(&raw const cs, 3,) }) == (30)));
-    assert!(((unsafe { S::operator_mul_7(&S { v: 10 }, 3,) }) == (60)));
-    assert!(((unsafe { S::operator_index_8(&raw mut s, 2,) }) == (12)));
-    assert!(((unsafe { S::operator_index_9(&raw const cs, 2,) }) == (112)));
+    assert!(((S::operator_add_1(&raw mut s, 1,)) == (11)));
+    assert!(((S::operator_add_2(&raw const cs, 1,)) == (12)));
+    assert!(((S::operator_add_3(&raw mut vs, 1,)) == (13)));
+    assert!(((S::operator_sub_4(&raw mut s, 1,)) == (9)));
+    assert!(((S::operator_sub_5(&mut S { v: 10 }, 1,)) == (8)));
+    assert!(((S::operator_mul_6(&raw const s, 3,)) == (30)));
+    assert!(((S::operator_mul_6(&raw const cs, 3,)) == (30)));
+    assert!(((S::operator_mul_7(&S { v: 10 }, 3,)) == (60)));
+    assert!(((S::operator_index_8(&raw mut s, 2,)) == (12)));
+    assert!(((S::operator_index_9(&raw const cs, 2,)) == (112)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

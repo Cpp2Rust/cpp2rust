@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -33,25 +34,21 @@ unsafe fn main_0() -> i32 {
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let c: *mut libc::c_char = &mut (*c.iter_deref());
-        (unsafe { libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32)) });
+        libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32));
     }
     'loop_: for c in IterRange::new(
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let mut c: libc::c_char = (*c.iter_deref());
-        (unsafe { libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32)) });
+        libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
     let mut v: Vec<*mut i32> = Vec::new();
-    match ((&mut (Box::leak(Box::new(2)) as *mut i32) as *mut *mut i32),) {
-        (__tmp_0,) => v.push_moved(__tmp_0),
-    };
-    match ((&mut (Box::leak(Box::new(3)) as *mut i32) as *mut *mut i32),) {
-        (__tmp_1,) => v.push_moved(__tmp_1),
-    };
+    v.push_moved(&mut { (Box::leak(Box::new(2)) as *mut i32) });
+    v.push_moved(&mut { (Box::leak(Box::new(3)) as *mut i32) });
     'loop_: for p in IterRange::new(v.begin(), v.end()) {
         let mut p: *mut i32 = (*p.iter_deref());
-        (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p)) });
+        libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
     }
     return 0;
 }

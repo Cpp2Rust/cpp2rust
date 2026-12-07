@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -76,23 +77,17 @@ pub struct X {}
 impl X {
     pub unsafe fn h(this: *mut Self, mut cond: bool, mut p: Option<unsafe fn()>) {
         if cond {
-            (unsafe {
-                X::h(
-                    this,
-                    false,
-                    Some(|| unsafe {
-                        (unsafe {
-                            LifetimeTracked::use_(
-                                &raw const (*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut local_4,
-                                )),
-                            )
-                        });
-                    }),
-                )
-            });
+            X::h(
+                this,
+                false,
+                Some(|| unsafe {
+                    LifetimeTracked::use_(
+                        &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
+                    );
+                }),
+            );
         } else {
-            (unsafe { (p).unwrap()() });
+            (p).unwrap()();
         }
     }
 }
@@ -128,41 +123,33 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
     let mut x: X = <X>::default();
-    (unsafe {
-        X::h(
-            &raw mut x,
-            true,
-            Some(|| unsafe {
-                (unsafe {
-                    LifetimeTracked::use_(
-                        &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
-                    )
-                });
-            }),
-        )
-    });
+    X::h(
+        &raw mut x,
+        true,
+        Some(|| unsafe {
+            LifetimeTracked::use_(
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
+            );
+        }),
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (1)));
-    (unsafe { b_call_6() });
+    b_call_6();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
     return 0;
 }
 pub unsafe fn b_call_6() {
     let mut x: X = <X>::default();
-    (unsafe {
-        X::h(
-            &raw mut x,
-            true,
-            Some(|| unsafe {
-                (unsafe {
-                    LifetimeTracked::use_(
-                        &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
-                    )
-                });
-            }),
-        )
-    });
+    X::h(
+        &raw mut x,
+        true,
+        Some(|| unsafe {
+            LifetimeTracked::use_(
+                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut local_4)),
+            );
+        }),
+    );
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

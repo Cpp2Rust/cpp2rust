@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -42,14 +43,13 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    let mut c: libc::c_char = (unsafe {
-        let mut _p: *mut libc::c_char = Box::leak(
+    let mut c: libc::c_char = take_0(&mut {
+        Box::leak(
             (0..4_usize)
                 .map(|_| (0 as libc::c_char))
                 .collect::<Box<[libc::c_char]>>(),
         )
-        .as_mut_ptr();
-        take_0(&mut _p)
+        .as_mut_ptr()
     });
     return 0;
 }

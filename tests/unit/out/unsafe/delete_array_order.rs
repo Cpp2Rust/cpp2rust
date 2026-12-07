@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,13 +20,11 @@ pub struct Element {
 }
 impl Destructible for Element {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe {
-            libc::printf(
-                c"%ld:%ld ".as_ptr() as *const libc::c_char,
-                ((*this).id),
-                ((*this).value),
-            )
-        });
+        libc::printf(
+            c"%ld:%ld ".as_ptr() as *const libc::c_char,
+            ((*this).id),
+            ((*this).value),
+        );
     }
 }
 pub fn main() {
@@ -66,7 +65,7 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    (unsafe { libc::printf(c"\n".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\n".as_ptr() as *const libc::c_char);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

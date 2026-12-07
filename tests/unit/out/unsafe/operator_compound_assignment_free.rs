@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -61,59 +62,59 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 6_u32 };
     let mut b: S = S { v: 4_u32 };
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_add_assign_0(_a, &b)
     });
     assert!(((a.v) == (10_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_sub_assign_1(_a, &b)
     });
     assert!(((a.v) == (6_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_mul_assign_2(_a, &b)
     });
     assert!(((a.v) == (24_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_div_assign_3(_a, &b)
     });
     assert!(((a.v) == (6_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_rem_assign_4(_a, &b)
     });
     assert!(((a.v) == (2_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_bitor_assign_6(_a, &b)
     });
     assert!(((a.v) == (6_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_bitand_assign_5(_a, &b)
     });
     assert!(((a.v) == (4_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_bitxor_assign_7(_a, &b)
     });
     assert!(((a.v) == (0_u32)));
     a.v = 3_u32;
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_shl_assign_8(_a, 2)
     });
     assert!(((a.v) == (12_u32)));
-    (unsafe {
+    ({
         let _a: *mut S = &mut a;
         operator_shr_assign_9(_a, 1)
     });
     assert!(((a.v) == (6_u32)));
-    (unsafe {
-        let _a: *mut S = &mut (*(unsafe {
+    ({
+        let _a: *mut S = &mut (*({
             let _a: *mut S = &mut a;
             operator_add_assign_0(_a, &b)
         }));

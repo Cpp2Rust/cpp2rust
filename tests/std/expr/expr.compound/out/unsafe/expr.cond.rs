@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,9 +30,9 @@ pub unsafe fn test_1() {
             first: 3,
             second: 4,
         };
-    assert!((unsafe { second_or_null_0(false,) }).is_null());
+    assert!((second_or_null_0(false,)).is_null());
     assert!(
-        ((unsafe { second_or_null_0(true,) })
+        ((second_or_null_0(true,))
             == (DataMemberPointer::from_offset(::std::mem::offset_of!(
                 p7_4_pointer_to_member_and_null_HasTwoInts,
                 second
@@ -39,7 +40,7 @@ pub unsafe fn test_1() {
     );
     assert!(
         ((*(&mut obj as *mut p7_4_pointer_to_member_and_null_HasTwoInts)
-            .wrapping_byte_offset((unsafe { second_or_null_0(true,) }).offset())
+            .wrapping_byte_offset((second_or_null_0(true,)).offset())
             .cast::<i32>())
             == (4))
     );
@@ -79,7 +80,7 @@ pub unsafe fn pick_4(__return: *mut p7_1_class_prvalue_operands_S, mut first: bo
     if first {
         p7_1_class_prvalue_operands_S::constructor_1(__return, 1);
     } else {
-        (unsafe { make_3(__return, 2) });
+        make_3(__return, 2);
     };
     return;
 }
@@ -98,7 +99,7 @@ pub struct p7_1_class_prvalue_operands_Holder {
 impl p7_1_class_prvalue_operands_Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut first: bool) {
         if first {
-            (unsafe { make_3(&raw mut (*this).held, 3) });
+            make_3(&raw mut (*this).held, 3);
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*this).held, 4);
         };
@@ -123,7 +124,7 @@ pub unsafe fn test_6() {
         |from_call| if no {
             p7_1_class_prvalue_operands_S::constructor_1(from_call, 7);
         } else {
-            (unsafe { make_3(from_call, 8) });
+            make_3(from_call, 8);
         }
     );
     assert!(((from_call.value) == (8)));
@@ -131,7 +132,7 @@ pub unsafe fn test_6() {
         p7_1_class_prvalue_operands_S::constructor_1(nested, 9);
     } else {
         if yes {
-            (unsafe { make_3(nested, 10) });
+            make_3(nested, 10);
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(nested, 11);
         };
@@ -143,7 +144,7 @@ pub unsafe fn test_6() {
         |parenthesized| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(parenthesized, 12);
         } else {
-            (unsafe { make_3(parenthesized, 13) });
+            make_3(parenthesized, 13);
         }
     );
     assert!(((parenthesized.value) == (12)));
@@ -161,7 +162,7 @@ pub unsafe fn test_6() {
         let mut __tmp_0: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
         assert!(
             (((*{
-                (unsafe { pick_4(&raw mut __tmp_0, true) });
+                pick_4(&raw mut __tmp_0, true);
                 &mut __tmp_0
             })
             .value)
@@ -172,7 +173,7 @@ pub unsafe fn test_6() {
         let mut __tmp_1: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
         assert!(
             (((*{
-                (unsafe { pick_4(&raw mut __tmp_1, false) });
+                pick_4(&raw mut __tmp_1, false);
                 &mut __tmp_1
             })
             .value)
@@ -204,26 +205,23 @@ pub unsafe fn test_6() {
         )
     };
     assert!(
-        ((unsafe {
-            let mut _s: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
-            if no {
-                p7_1_class_prvalue_operands_S::constructor_1(&raw mut _s, 16);
-            } else {
-                (unsafe { make_3(&raw mut _s, 17) });
-            };
-            read_5(&mut _s)
-        }) == (17))
+        ((read_5(temporary!(p7_1_class_prvalue_operands_S, |__this| if no {
+            p7_1_class_prvalue_operands_S::constructor_1(__this, 16);
+        } else {
+            make_3(__this, 17);
+        }),))
+            == (17))
     );
     {
-        let mut __tmp_4: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
+        let mut __tmp_5: p7_1_class_prvalue_operands_S = ZeroInitialization::zero_init();
         assert!(
             (((*{
                 if yes {
-                    (unsafe { make_3(&raw mut __tmp_4, 18) });
+                    make_3(&raw mut __tmp_5, 18);
                 } else {
-                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_4, 19);
+                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_5, 19);
                 };
-                &mut __tmp_4
+                &mut __tmp_5
             })
             .value)
                 == (18))
@@ -255,8 +253,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_6() });
+    test_1();
+    test_6();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

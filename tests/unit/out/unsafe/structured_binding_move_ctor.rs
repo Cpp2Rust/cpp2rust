@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -89,9 +90,9 @@ unsafe fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     };
-    object!(__decomp_3, Holder, |__decomp_3| (unsafe {
-        Holder::extract(&raw mut h, __decomp_3)
-    }));
+    object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
+        &raw mut h, __decomp_3,
+    ));
     assert!(((__decomp_3.xs.len()) == (3_usize)));
     assert!(((__decomp_3.ys.len()) == (2_usize)));
     assert!(((__decomp_3.xs[(2_usize)]) == (3)));

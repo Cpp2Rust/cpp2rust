@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -79,20 +80,16 @@ pub unsafe fn size_t_in_rules_3() {
         |__k| cpp_move!(__k),
         || 0_u64,
     )) = 4_u64;
-    assert!(match (
-        (&mut m.find(&1_u64) as *const UnsafeBidirectionalIterator<(u64, u64)>),
-        (&mut m.end() as *const UnsafeBidirectionalIterator<(u64, u64)>),
-    ) {
-        (__tmp_2, __tmp_3) => {
-            NotEqualComparable::is_not_equal((__tmp_2).bind(), (__tmp_3).bind())
-        }
-    });
+    assert!(NotEqualComparable::is_not_equal(
+        (&mut { m.find(&1_u64) }).bind(),
+        (&mut { m.end() }).bind()
+    ));
     assert!((((*m.begin().iter_deref()).0) == (1_u64)));
     let mut m2: UnsafeMap<u64, (u64, u64)> = std::mem::take(&mut m);
     assert!(((m2.len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
     assert!(((*p.get_mut::<0>()) == (1_u64)));
-    let mut p2: (u64, u64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
+    let mut p2: (u64, u64) = match ((&mut { (3, 4) } as *mut (i32, i32)),) {
         (__tmp_4,) => {
             object!(__first, u64, |__this| ConstructibleFrom::construct(
                 __this,
@@ -135,7 +132,7 @@ pub unsafe fn size_t_in_rules_3() {
         MoveAssignable::move_assign(&raw mut p.0, (&raw mut __first).bind());
         MoveAssignable::move_assign(&raw mut p.1, (&raw mut __second).bind());
     };
-    match ((&mut (7, 8) as *mut (i32, i32)),) {
+    match ((&mut { (7, 8) } as *mut (i32, i32)),) {
         (__tmp_5,) => {
             object!(__first, u64, |__this| ConvertibleTo::convert(
                 RvalueRef::<i32>::bind(&raw mut (*__tmp_5).0),
@@ -281,28 +278,27 @@ pub unsafe fn size_t_in_rules_3() {
             v3.push(__a2)
         }
     };
-    assert!(match (
+    assert!(NotEqualComparable::is_not_equal(
         (&mut {
-            let mut __tmp_16 = { v3.begin() };
-            let mut __tmp_17 = { v3.end() };
-            let mut __it = (__tmp_16).clone();
-            while <UnsafeRandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_17).bind(),
-            ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
-                __it.iter_deref().bind(),
-                (&(k as u64)).bind(),
-            ) {
-                __it.iter_inc();
+            {
+                let mut __tmp_16 = { v3.begin() };
+                let mut __tmp_17 = { v3.end() };
+                let mut __it = (__tmp_16).clone();
+                while <UnsafeRandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
+                    (&__it).bind(),
+                    (&__tmp_17).bind(),
+                ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&(k as u64)).bind(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
             }
-            __it
-        } as *const UnsafeRandomAccessIterator<u64>),
-        (&mut v3.end() as *const UnsafeRandomAccessIterator<u64>),
-    ) {
-        (__tmp_15, __tmp_18) => {
-            NotEqualComparable::is_not_equal((__tmp_15).bind(), (__tmp_18).bind())
-        }
-    });
+        })
+            .bind(),
+        (&mut { v3.end() }).bind()
+    ));
     assert!((((v3.len()) == (5_usize)) && ((big) >= (k))) && (((pk.1) as usize) == (k)));
     let mut ci: UnsafeRandomAccessIterator<u64> =
         <UnsafeRandomAccessIterator<u64>>::from(v.begin());
@@ -343,18 +339,16 @@ unsafe fn main_0() -> i32 {
     );
     sz = (sz).wrapping_add(1_usize);
     assert!(((sz) == (21_usize)));
-    let mut fr: usize = (unsafe {
-        add_sizes_0(
-            ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
-            (ul as usize),
-        )
-    });
+    let mut fr: usize = add_sizes_0(
+        ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
+        (ul as usize),
+    );
     assert!(
         ((fr)
             == (((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize) as usize)
                 .wrapping_add(10_usize)))
     );
-    let mut fr2: u64 = (unsafe { take_ulong_1((sz as u64)) });
+    let mut fr2: u64 = take_ulong_1((sz as u64));
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
         let mut __tmp_19: u64 = (sz as u64);
@@ -435,7 +429,7 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(idx)]) == (2_usize)));
     let mut s1: isize = 5_isize;
     let mut s2: isize = 12_isize;
-    let mut sd: isize = (unsafe { sub_signed_2(s1, s2) });
+    let mut sd: isize = sub_signed_2(s1, s2);
     assert!(((sd) == (-7_i32 as isize)));
     assert!(((sd) < (0_isize)));
     let mut l: i64 = 3_i64;
@@ -533,7 +527,7 @@ unsafe fn main_0() -> i32 {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 42;
     assert!(((*libcc2rs::cpp2rust_errno_unsafe()) == (42)));
     assert!(((u32::from_be(u32::to_be(7_u32))) == (7_u32)));
-    (unsafe { size_t_in_rules_3() });
+    size_t_in_rules_3();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

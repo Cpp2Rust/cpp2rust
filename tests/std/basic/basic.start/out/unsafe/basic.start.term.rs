@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -18,20 +19,18 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
-        (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
+        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
     }
     pub unsafe fn touch(this: *const Self) {
-        (unsafe { libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, ((*this).tag)) });
+        libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, ((*this).tag));
     }
 }
 impl Destructible for Tracker {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe {
-            libc::printf(
-                c"destroy %d\n".as_ptr() as *const libc::c_char,
-                ((*this).tag),
-            )
-        });
+        libc::printf(
+            c"destroy %d\n".as_ptr() as *const libc::c_char,
+            ((*this).tag),
+        );
     }
 }
 #[repr(C)]
@@ -72,16 +71,12 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn never_called_1() {
-    (unsafe {
-        Tracker::touch(
-            &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut never_constructed_2)),
-        )
-    });
+    Tracker::touch(
+        &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut never_constructed_2)),
+    );
 }
 pub unsafe fn test_3() {
-    (unsafe {
-        Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)))
-    });
+    Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)));
 }
 static mut never_constructed_2: std::cell::LazyCell<Tracker> =
     std::cell::LazyCell::new(|| unsafe {
@@ -121,7 +116,7 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
             let mut __v: Tracker = ZeroInitialization::zero_init();
             Tracker::constructor_1(
                 &raw mut __v,
-                (((*(unsafe { local_static_during_global_init_4() })).tag) + (1)),
+                (((*local_static_during_global_init_4()).tag) + (1)),
             );
             __v
         };
@@ -187,29 +182,21 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
         }
     });
 pub unsafe fn run_local_static_12() {
-    (unsafe {
-        Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut during_main_13)))
-    });
+    Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut during_main_13)));
 }
 pub unsafe fn test_14() {
-    (unsafe { run_local_static_12() });
-    (unsafe { run_local_static_12() });
-    (unsafe { Tracker::touch(&raw const (*(unsafe { local_static_during_global_init_4() }))) });
-    (unsafe {
-        libc::printf(
-            c"trivial %d\n".as_ptr() as *const libc::c_char,
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value),
-        )
-    });
-    (unsafe {
-        Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)))
-    });
-    (unsafe {
-        libc::printf(
-            c"captured %d\n".as_ptr() as *const libc::c_char,
-            (unsafe { (*std::cell::LazyCell::force_mut(&mut *&raw mut capturing_11)).call() }),
-        )
-    });
+    run_local_static_12();
+    run_local_static_12();
+    Tracker::touch(&raw const (*local_static_during_global_init_4()));
+    libc::printf(
+        c"trivial %d\n".as_ptr() as *const libc::c_char,
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut trivial_9)).value),
+    );
+    Tracker::touch(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)));
+    libc::printf(
+        c"captured %d\n".as_ptr() as *const libc::c_char,
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut capturing_11)).call()),
+    );
 }
 static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -246,9 +233,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_3() });
-    (unsafe { test_14() });
-    (unsafe { libc::printf(c"return from main\n".as_ptr() as *const libc::c_char) });
+    test_3();
+    test_14();
+    libc::printf(c"return from main\n".as_ptr() as *const libc::c_char);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

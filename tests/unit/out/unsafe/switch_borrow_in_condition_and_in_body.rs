@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -22,8 +23,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { borrow_in_condition_and_in_body_0(0,) }) == (1)));
-    assert!(((unsafe { borrow_in_condition_and_in_body_0(1,) }) == (2)));
+    assert!(((borrow_in_condition_and_in_body_0(0,)) == (1)));
+    assert!(((borrow_in_condition_and_in_body_0(1,)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

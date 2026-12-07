@@ -329,9 +329,10 @@ const PlaceholderFragment *ExprRule::refExprBase() const {
              : nullptr;
 }
 
-std::vector<bool>
-ExprRule::argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
-                     llvm::ArrayRef<clang::Expr *> args) const {
+std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
+                                       const clang::Expr *expr,
+                                       llvm::ArrayRef<clang::Expr *> args,
+                                       bool temporaries_in_place) const {
   // The number of evaluations of each argument, two standing for any other
   // than one, the position of the first, and the number of placeholders.
   std::vector<unsigned> uses(args.size()), first(args.size()),
@@ -402,10 +403,10 @@ ExprRule::argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
       bind_before_unused |= uses[i] == 0;
       // A temporary that a reference parameter is bound to would be
       // materialized before the call, out of order.
-      bind_rest |=
-          uses[i] != 1 ||
-          (i < params.size() && takesTemporaryAddress(ctx, expr, i, arg)) ||
-          (uses[i] == 1 && first[i] > next_first);
+      bind_rest |= uses[i] != 1 ||
+                   (i < params.size() && !temporaries_in_place &&
+                    takesTemporaryAddress(ctx, expr, i, arg)) ||
+                   (uses[i] == 1 && first[i] > next_first);
       bind[i] = bind_rest;
       if (uses[i] == 1) {
         next_first = std::min(next_first, first[i]);
@@ -427,6 +428,13 @@ ExprRule::argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
     }
   }
   return bind;
+}
+
+bool ExprRule::isFlatExpression() const {
+  return !AnyFragment(body, [](const BodyFragment &frag) {
+    auto *text = std::get_if<TextFragment>(&frag);
+    return text && text->text.find_first_of("{};") != std::string::npos;
+  });
 }
 
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,

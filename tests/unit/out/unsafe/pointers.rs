@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -30,10 +31,10 @@ pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    (unsafe { Test::update(&raw mut (*t), x, y) });
+    Test::update(&raw mut (*t), x, y);
     x = (*t).x;
     y = (*t).x;
-    (unsafe { Test::update(&raw mut (*t), x, y) });
+    Test::update(&raw mut (*t), x, y);
     return t;
 }
 pub fn main() {
@@ -44,11 +45,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut t1: Test = Test { x: 100 };
-    let mut t2: *mut Test = (unsafe { Update_0((&mut t1 as *mut Test)) });
+    let mut t2: *mut Test = Update_0((&mut t1 as *mut Test));
     let mut t3: *mut Test = std::ptr::null_mut();
     t3 = t2;
     (*t3).x = 15;
-    (*(unsafe { Test::as_ptr(&raw mut (*t3)) })) += 10;
+    (*Test::as_ptr(&raw mut (*t3))) += 10;
     assert!((((((*t3).x) + ((*t2).x)) + (t1.x)) == (75)));
     return 0;
 }

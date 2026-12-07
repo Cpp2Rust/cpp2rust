@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -61,13 +62,15 @@ pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forw
 }
 pub unsafe fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
-    object!(copied, p6_forward_like_Movable, |copied| (unsafe {
-        take_1(copied, &mut holder)
-    }));
+    object!(copied, p6_forward_like_Movable, |copied| take_1(
+        copied,
+        &mut holder,
+    ));
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
-    object!(moved, p6_forward_like_Movable, |moved| (unsafe {
-        take_2(moved, &mut holder)
-    }));
+    object!(moved, p6_forward_like_Movable, |moved| take_2(
+        moved,
+        &mut holder,
+    ));
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
@@ -171,14 +174,14 @@ pub unsafe fn make_6(
 }
 pub unsafe fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
-    object!(copied, p10_forward_in_template_A, |copied| (unsafe {
-        make_5(copied, &mut a)
-    }));
+    object!(copied, p10_forward_in_template_A, |copied| make_5(
+        copied, &mut a,
+    ));
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
-    object!(moved, p10_forward_in_template_A, |moved| (unsafe {
-        make_6(moved, &mut a)
-    }));
+    object!(moved, p10_forward_in_template_A, |moved| make_6(
+        moved, &mut a,
+    ));
     assert!((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1)));
     assert!(((a.value) == (0)));
 }
@@ -267,11 +270,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_3() });
-    (unsafe { test_4() });
-    (unsafe { test_7() });
-    (unsafe { test_8() });
+    test_0();
+    test_3();
+    test_4();
+    test_7();
+    test_8();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

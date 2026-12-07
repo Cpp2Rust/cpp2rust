@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -44,10 +45,7 @@ impl Default for Holder {
     }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
-    {
-        let mut __tmp_0: i32 = 42;
-        (*v).push_moved(&mut __tmp_0)
-    };
+    (*v).push_moved(&mut 42);
     return ((((*v).len()) as i32) - (1));
 }
 pub unsafe fn sum_ref_1(v: *const Vec<i32>) -> i32 {
@@ -90,29 +88,26 @@ unsafe fn main_0() -> i32 {
     assert!(((i) == (1)) && ((v[(0_usize)]) == (3)));
     assert!(
         ((*{
-            let __idx = ((unsafe { push_and_index_0(&mut v) }) as usize);
+            let __idx = (push_and_index_0(&mut v) as usize);
             &mut v[__idx]
         }) == (42))
     );
     (*{
-        let __idx = ((unsafe { push_and_index_0(&mut v) }) as usize);
+        let __idx = (push_and_index_0(&mut v) as usize);
         &mut v[__idx]
     }) = 5;
     assert!(((v.len()) == (5_usize)) && ((v[(4_usize)]) == (5)));
     let mut p: *mut i32 = (&mut v[(2_usize)] as *mut i32);
     (*p) = 9;
     assert!(((v[(2_usize)]) == (9)));
-    assert!(((unsafe { sum_ref_1(&v,) }) == (((((3) + (0)) + (9)) + (42)) + (5))));
+    assert!(((sum_ref_1(&v,)) == (((((3) + (0)) + (9)) + (42)) + (5))));
     let mut h: Holder = <Holder>::default();
     h.values.resize_with(2_usize, || 0_i32);
     h.values[(1_usize)] = 6;
-    {
-        let mut __tmp_1: Point = Point { x: 1, y: 2 };
-        h.points.push_moved((&mut __tmp_1))
-    };
+    h.points.push_moved((&mut { Point { x: 1, y: 2 } }));
     h.points[(0_usize)].y = 5;
     assert!(((h.values[(1_usize)]) == (6)));
-    assert!(((unsafe { Point::sum(&raw const h.points[(0_usize)],) }) == (6)));
+    assert!(((Point::sum(&raw const h.points[(0_usize)],)) == (6)));
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     (&mut (*hp)).values[(0_usize)] = (((&mut (*hp)).values[(1_usize)]) + (1));
     (&mut (*hp)).points[(0_usize)].x = (&mut (*hp)).values[(0_usize)];
@@ -121,12 +116,8 @@ unsafe fn main_0() -> i32 {
     q.x = 0;
     assert!(((h.points[(0_usize)].x) == (7)));
     let mut grid: Vec<Vec<i32>> = Vec::new();
-    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) as *mut Vec<i32>),) {
-        (__tmp_2,) => grid.push_moved(__tmp_2),
-    };
-    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) as *mut Vec<i32>),) {
-        (__tmp_3,) => grid.push_moved(__tmp_3),
-    };
+    grid.push_moved(&mut { Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) });
+    grid.push_moved(&mut { Vec::from_fn(3_usize, |_| copy_constructed(&mut 0)) });
     grid[(1_usize)][(2_usize)] = 8;
     assert!(((grid[(1_usize)][(2_usize)]) == (8)) && ((grid[(0_usize)][(2_usize)]) == (0)));
     grid[(0_usize)][(1_usize)] = grid[(1_usize)][(2_usize)];

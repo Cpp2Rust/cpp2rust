@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -64,8 +65,8 @@ pub unsafe fn select_member_6() -> DataMemberPointer {
 }
 pub unsafe fn test_7() {
     assert!(
-        ((*(unsafe { select_object_5() })
-            .wrapping_byte_offset((unsafe { select_member_6() }).offset())
+        ((*(select_object_5())
+            .wrapping_byte_offset((select_member_6()).offset())
             .cast::<i32>())
             == (7))
     );
@@ -170,10 +171,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_7() });
-    (unsafe { test_8() });
-    (unsafe { test_11() });
+    test_0();
+    test_7();
+    test_8();
+    test_11();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

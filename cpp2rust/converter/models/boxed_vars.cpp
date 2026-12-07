@@ -366,7 +366,8 @@ private:
       return;
     }
     auto all_args = BuildUnifiedArgs(expr, args, num_args);
-    auto bound = rule->argsToBind(ctx_, expr, all_args);
+    auto bound = rule->argsToBind(ctx_, expr, all_args,
+                                  /*temporaries_in_place=*/false);
     // The use of the argument that the rule returns a reference to is that of
     // the reference.
     auto *referenced = RuleRegistry::GetReferencedArg(ctx_, expr);

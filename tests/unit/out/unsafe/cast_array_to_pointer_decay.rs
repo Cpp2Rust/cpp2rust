@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,9 +37,7 @@ unsafe fn main_0() -> i32 {
         ('c' as libc::c_char),
         ('\0' as libc::c_char),
     ];
-    assert!(
-        (((unsafe { deref_0(a.as_mut_ptr(),) }) + (unsafe { strlen_1(s.as_mut_ptr(),) })) == (4))
-    );
+    assert!((((deref_0(a.as_mut_ptr(),)) + (strlen_1(s.as_mut_ptr(),))) == (4)));
     let mut m: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     let mut r: Row = Row { a: [7, 8, 9] };
     let mut row: *mut [i32; 3] = (&mut m[(1) as usize] as *mut [i32; 3]);

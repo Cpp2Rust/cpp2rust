@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -33,10 +34,10 @@ pub unsafe fn local_ptr_3(mut n: *mut node) -> *mut node {
     return p;
 }
 pub unsafe fn call_once_4(mut n: *mut node, mut m: *mut node) -> *mut node {
-    return (unsafe { pick_2(n, m) });
+    return pick_2(n, m);
 }
 pub unsafe fn call_twice_5(mut n: *mut node) -> *mut node {
-    return (unsafe {
+    return ({
         let _a: *mut node = n;
         let _b: *mut node = n;
         pick_2(_a, _b)
@@ -73,10 +74,7 @@ pub unsafe fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
 }
 pub unsafe fn ret_vec_local_13() -> Vec<i32> {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 1;
-        v.push_moved(&mut __tmp_0)
-    };
+    v.push_moved(&mut 1);
     return std::mem::take(&mut v);
 }
 pub unsafe fn ret_loop_14(mut n: *mut node) -> *mut node {
@@ -108,24 +106,21 @@ unsafe fn main_0() -> i32 {
         next: (&mut b as *mut node),
     };
     (*std::cell::LazyCell::force_mut(&mut *&raw mut global_node_0)) = (&mut a as *mut node);
-    assert!(((unsafe { id_1((&mut a as *mut node),) }) == (&mut a as *mut node)));
-    assert!(((unsafe { local_ptr_3((&mut a as *mut node),) }) == (&mut b as *mut node)));
-    assert!(
-        ((unsafe { call_once_4(std::ptr::null_mut(), (&mut b as *mut node),) })
-            == (&mut b as *mut node))
-    );
-    assert!(((unsafe { call_twice_5((&mut c as *mut node),) }) == (&mut c as *mut node)));
-    assert!(((unsafe { next_of_6((&mut b as *mut node),) }) == (&mut c as *mut node)));
-    assert!(((unsafe { ret_global_7() }) == (&mut a as *mut node)));
-    assert!(((unsafe { address_taken_8((&mut a as *mut node),) }) == (&mut a as *mut node)));
-    let mut p: pair_t = (unsafe { ret_struct_9(4, (&mut a as *mut node)) });
+    assert!(((id_1((&mut a as *mut node),)) == (&mut a as *mut node)));
+    assert!(((local_ptr_3((&mut a as *mut node),)) == (&mut b as *mut node)));
+    assert!(((call_once_4(std::ptr::null_mut(), (&mut b as *mut node),)) == (&mut b as *mut node)));
+    assert!(((call_twice_5((&mut c as *mut node),)) == (&mut c as *mut node)));
+    assert!(((next_of_6((&mut b as *mut node),)) == (&mut c as *mut node)));
+    assert!(((ret_global_7()) == (&mut a as *mut node)));
+    assert!(((address_taken_8((&mut a as *mut node),)) == (&mut a as *mut node)));
+    let mut p: pair_t = ret_struct_9(4, (&mut a as *mut node));
     assert!(((p.a) == (4)) && ((p.n) == (&mut a as *mut node)));
-    let mut q: pair_t = (unsafe { ret_struct_param_10(p) });
+    let mut q: pair_t = ret_struct_param_10(p);
     assert!(((q.a) == (4)) && ((q.n) == (&mut a as *mut node)));
-    let mut r: pair_t = (unsafe { ret_struct_ref_11(&mut q) });
+    let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
-    assert!((((unsafe { ret_vec_12((unsafe { ret_vec_local_13() }),) }).len()) == (1_usize)));
-    assert!(((unsafe { ret_loop_14((&mut a as *mut node),) }) == (&mut b as *mut node)));
+    assert!(((ret_vec_12(ret_vec_local_13(),).len()) == (1_usize)));
+    assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

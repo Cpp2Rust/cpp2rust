@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -14,14 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 4;
-        v.push_moved(&mut __tmp_0)
-    };
-    {
-        let mut __tmp_1: i32 = 7;
-        v.push_moved(&mut __tmp_1)
-    };
+    v.push_moved(&mut 4);
+    v.push_moved(&mut 7);
     let mut it: UnsafeRandomAccessIterator<i32> = {
         let mut __tmp_2 = { v.begin() };
         let mut __tmp_3 = { v.end() };
@@ -37,13 +32,10 @@ unsafe fn main_0() -> i32 {
         }
         __it
     };
-    assert!(
-        match ((&mut v.end() as *const UnsafeRandomAccessIterator<i32>),) {
-            (__tmp_4,) => {
-                NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_4).bind())
-            }
-        }
-    );
+    assert!(NotEqualComparable::is_not_equal(
+        (&mut it).bind(),
+        (&mut { v.end() }).bind()
+    ));
     assert!(((*it.iter_deref()) == (7)));
     {
         let mut __tmp_5 = { v.begin() };

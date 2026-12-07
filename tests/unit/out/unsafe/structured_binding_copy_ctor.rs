@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -55,9 +56,11 @@ unsafe fn main_0() -> i32 {
     let __decomp_4: *const Counted = &s;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!((((*__decomp_4).x) == (1)));
-    object!(__decomp_5, Counted, |__decomp_5| (unsafe {
-        make_counted_1(__decomp_5)
-    }));
+    object!(
+        __decomp_5,
+        Counted,
+        |__decomp_5| make_counted_1(__decomp_5,)
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_5.x) == (5)));
     assert!(((__decomp_5.y) == (6)));

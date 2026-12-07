@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -21,40 +22,28 @@ impl p38_insert_range_by_conversion_function_Ratio {
 comparisons!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            == (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            == (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            != (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            != (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            < (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            < (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            > (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            > (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            <= (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            <= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((unsafe { p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            >= (unsafe {
-                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
-            }))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            >= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
 pub unsafe fn test_0() {
@@ -132,8 +121,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
+    test_0();
+    test_1();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

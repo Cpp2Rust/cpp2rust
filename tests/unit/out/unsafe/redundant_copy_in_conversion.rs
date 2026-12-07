@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -9,12 +10,10 @@ use std::rc::Rc;
 pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone());
-    return if match (
-        (&mut <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone())
-            as *const UnsafeBidirectionalIterator<(i32, i32)>),
+    return if Cpp17EqualityComparable::is_equal(
+        (&mut cit).bind(),
+        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()) }).bind(),
     ) {
-        (__tmp_0,) => Cpp17EqualityComparable::is_equal((&mut cit).bind(), (__tmp_0).bind()),
-    } {
         (*it.iter_deref()).1
     } else {
         0
@@ -39,17 +38,15 @@ unsafe fn main_0() -> i32 {
     let mut it0: UnsafeBidirectionalIterator<(i32, i32)> = m.find(&0);
     let mut const_it: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it0).clone());
-    let mut r: i32 = if match (
-        (&mut <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone())
-            as *const UnsafeBidirectionalIterator<(i32, i32)>),
+    let mut r: i32 = if Cpp17EqualityComparable::is_equal(
+        (&mut const_it).bind(),
+        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()) }).bind(),
     ) {
-        (__tmp_2,) => Cpp17EqualityComparable::is_equal((&mut const_it).bind(), (__tmp_2).bind()),
-    } {
         0
     } else {
         1
     };
-    r += (unsafe { sink_0((it0).clone()) });
+    r += sink_0((it0).clone());
     r += if Cpp17EqualityComparable::is_equal((&mut end).bind(), (&mut end).bind()) {
         0
     } else {

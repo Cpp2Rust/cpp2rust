@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -18,17 +19,15 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
-        (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
+        libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
     }
 }
 impl Destructible for Tracker {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe {
-            libc::printf(
-                c"destroy %d\n".as_ptr() as *const libc::c_char,
-                ((*this).tag),
-            )
-        });
+        libc::printf(
+            c"destroy %d\n".as_ptr() as *const libc::c_char,
+            ((*this).tag),
+        );
     }
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
@@ -45,12 +44,10 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     }
 });
 pub unsafe fn exit_from_nested_call_1() {
-    (unsafe {
-        libc::printf(
-            c"local static %d\n".as_ptr() as *const libc::c_char,
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
-        )
-    });
+    libc::printf(
+        c"local static %d\n".as_ptr() as *const libc::c_char,
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
+    );
     object!(automatic, Tracker::constructor_1(3));
     libcc2rs::cpp2rust_exit(0);
 }
@@ -76,8 +73,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { exit_from_nested_call_1() });
-    (unsafe { libc::printf(c"not reached\n".as_ptr() as *const libc::c_char) });
+    exit_from_nested_call_1();
+    libc::printf(c"not reached\n".as_ptr() as *const libc::c_char);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

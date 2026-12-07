@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -40,10 +41,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| <NonCopy>::default());
     arr[(0) as usize].tag = 7;
-    {
-        let mut __tmp_0: i32 = 42;
-        arr[(1) as usize].data.push_moved(&mut __tmp_0)
-    };
+    arr[(1) as usize].data.push_moved(&mut 42);
     assert!(((arr[(0) as usize].tag) == (7)));
     assert!(((arr[(1) as usize].data.len()) == (1_usize)));
     assert!(((arr[(1) as usize].data[(0_usize)]) == (42)));

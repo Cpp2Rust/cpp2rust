@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -180,7 +181,7 @@ pub static mut global_temporary_14: std::cell::LazyCell<(
     {
         let mut __tmp_1: Temporary;
         match ((&mut (*{
-            __tmp_1 = (unsafe { make_temporary_5() });
+            __tmp_1 = make_temporary_5();
             &mut __tmp_1
         })
         .n as *mut i32),)
@@ -287,9 +288,9 @@ unsafe fn main_0() -> i32 {
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) = 0;
     let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (
-        ((unsafe { receiver_2(&mut m) }) as *mut UnsafeMap<i32, (i32, Item)>),
+        (receiver_2(&mut m) as *mut UnsafeMap<i32, (i32, Item)>),
         ({
-            let __tmp_9 = (unsafe { place_3(&mut counter) });
+            let __tmp_9 = place_3(&mut counter);
             (*__tmp_9).prefix_inc();
             __tmp_9
         } as *mut i32),
@@ -853,7 +854,7 @@ unsafe fn main_0() -> i32 {
                 let mut member: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_74: Temporary;
                     match ((&mut (*{
-                        __tmp_74 = (unsafe { make_temporary_5() });
+                        __tmp_74 = make_temporary_5();
                         &mut __tmp_74
                     })
                     .n as *mut i32),)
@@ -864,7 +865,7 @@ unsafe fn main_0() -> i32 {
                 let mut nested: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_76: Nested;
                     match ((&mut (*&mut (*{
-                        __tmp_76 = (unsafe { make_nested_6() });
+                        __tmp_76 = make_nested_6();
                         &mut __tmp_76
                     })
                     .inner)
@@ -876,7 +877,7 @@ unsafe fn main_0() -> i32 {
                 let mut element: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_78: Temporary;
                     match ((&mut (*{
-                        __tmp_78 = (unsafe { make_temporary_5() });
+                        __tmp_78 = make_temporary_5();
                         &mut __tmp_78
                     })
                     .data[(index.postfix_inc()) as usize] as *mut i32),)
@@ -922,14 +923,14 @@ unsafe fn main_0() -> i32 {
                                 {
                                     match ((if (choose != 0) {
                                         (&mut (*&mut (*{
-                                            __tmp_80 = (unsafe { make_nested_6() });
+                                            __tmp_80 = make_nested_6();
                                             &mut __tmp_80
                                         })
                                         .inner)
                                             .n as *mut i32)
                                     } else {
                                         (&mut (*{
-                                            __tmp_81 = (unsafe { make_temporary_5() });
+                                            __tmp_81 = make_temporary_5();
                                             &mut __tmp_81
                                         })
                                         .data
@@ -982,7 +983,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     match ((if (choose != 0) {
                                         (&mut (*&mut (*{
-                                            __tmp_83 = (unsafe { make_nested_6() });
+                                            __tmp_83 = make_nested_6();
                                             &mut __tmp_83
                                         })
                                         .inner)
@@ -990,7 +991,7 @@ unsafe fn main_0() -> i32 {
                                             as *mut [i32; 2])
                                     } else {
                                         (&mut (*{
-                                            __tmp_84 = (unsafe { make_temporary_5() });
+                                            __tmp_84 = make_temporary_5();
                                             &mut __tmp_84
                                         })
                                         .data
@@ -1270,14 +1271,12 @@ unsafe fn main_0() -> i32 {
                             {
                                 let mut __tmp_101: Owner;
                                 {
-                                    match (((unsafe {
-                                        Owner::value(
-                                            &mut (*{
-                                                __tmp_101 = <Owner>::default();
-                                                &mut __tmp_101
-                                            }),
-                                        )
-                                    }) as *const i32),)
+                                    match ((Owner::value(
+                                        &mut (*{
+                                            __tmp_101 = <Owner>::default();
+                                            &mut __tmp_101
+                                        }),
+                                    ) as *const i32),)
                                     {
                                         (__tmp_100,) => owners.try_emplace(key, || {
                                             let mut __v: Held = ZeroInitialization::zero_init();

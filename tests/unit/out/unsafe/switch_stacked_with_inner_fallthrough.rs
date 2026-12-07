@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -29,9 +30,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { stacked_with_inner_fallthrough_0(1, 0,) }) == (50)));
-    assert!(((unsafe { stacked_with_inner_fallthrough_0(2, 1,) }) == (999)));
-    assert!(((unsafe { stacked_with_inner_fallthrough_0(99, 0,) }) == (999)));
+    assert!(((stacked_with_inner_fallthrough_0(1, 0,)) == (50)));
+    assert!(((stacked_with_inner_fallthrough_0(2, 1,)) == (999)));
+    assert!(((stacked_with_inner_fallthrough_0(99, 0,)) == (999)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -68,7 +69,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
+    test_0();
     return 0;
 }
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]

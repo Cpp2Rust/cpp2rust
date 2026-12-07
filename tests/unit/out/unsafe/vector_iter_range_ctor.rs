@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -33,28 +34,22 @@ impl Reading {
 comparisons!(
     Reading,
     is_equal = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            == (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) == (Reading::to_i64(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            != (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) != (Reading::to_i64(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) < (Reading::to_i64(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            > (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) > (Reading::to_i64(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            <= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) <= (Reading::to_i64(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-            >= (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
+        ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
     },
 );
 pub fn main() {

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -46,37 +47,31 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((unsafe {
-            sum_mixed_0(
-                3,
-                Box::new([
-                    (0).into(),
-                    (10).into(),
-                    (1).into(),
-                    (20.5_f64).into(),
-                    (2).into(),
-                    (30_i64).into(),
-                ]),
-            )
-        }) == (60))
+        ((sum_mixed_0(
+            3,
+            Box::new([
+                (0).into(),
+                (10).into(),
+                (1).into(),
+                (20.5_f64).into(),
+                (2).into(),
+                (30_i64).into(),
+            ])
+        )) == (60))
     );
-    assert!(((unsafe { sum_mixed_0(1, Box::new([(0).into(), (42).into(),])) }) == (42)));
+    assert!(((sum_mixed_0(1, Box::new([(0).into(), (42).into(),]))) == (42)));
     assert!(
-        ((unsafe {
-            sum_mixed_0(
-                2,
-                Box::new([(1).into(), (3.7_f64).into(), (2).into(), (100_i64).into()]),
-            )
-        }) == (103))
+        ((sum_mixed_0(
+            2,
+            Box::new([(1).into(), (3.7_f64).into(), (2).into(), (100_i64).into(),])
+        )) == (103))
     );
     let mut p: pair = pair { a: 7, b: 8 };
     assert!(
-        ((unsafe {
-            sum_mixed_0(
-                2,
-                Box::new([(3).into(), (p).into(), (0).into(), (5).into()]),
-            )
-        }) == (61))
+        ((sum_mixed_0(
+            2,
+            Box::new([(3).into(), (p).into(), (0).into(), (5).into(),])
+        )) == (61))
     );
     return 0;
 }

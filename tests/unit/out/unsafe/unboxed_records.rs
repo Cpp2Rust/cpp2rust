@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -68,10 +69,10 @@ pub unsafe fn consume_3(cookie: *const Cookie) -> i32 {
     c.x = sum;
     c.inner.a += c.x;
     c.arr[(1) as usize] = c.inner.a;
-    (*c.data) = ((c.arr[(1) as usize]) + (unsafe { first_2(c.in_) }));
-    (unsafe {
+    (*c.data) = ((c.arr[(1) as usize]) + (first_2(c.in_)));
+    ({
         let _p: *mut i32 = c.data.offset((1) as isize);
-        let _v: i32 = (unsafe { first_2((c.data).cast_const()) });
+        let _v: i32 = first_2((c.data).cast_const());
         set_0(_p, _v)
     });
     return ((c.x) + (c.inner.b));
@@ -91,22 +92,22 @@ unsafe fn main_0() -> i32 {
     cookie.in_ = (in_.as_mut_ptr()).cast_const();
     cookie.inner.a = 1;
     cookie.inner.b = 3;
-    assert!(((unsafe { consume_3(&cookie,) }) == (23)));
+    assert!(((consume_3(&cookie,)) == (23)));
     assert!(
         (((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
             && ((data[(3) as usize]) == (8))
     );
-    assert!(((unsafe { get_1(&cookie,) }) == (2)));
+    assert!(((get_1(&cookie,)) == (2)));
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = ((local.a) * (2));
     local.a.postfix_inc();
     assert!((((local.a) + (local.b)) == (13)));
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
-    (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
+    set_0((&mut field_addr.b as *mut i32), 7);
     assert!(((field_addr.b) == (7)));
     let mut counter: Counter = <Counter>::default();
-    (unsafe { Counter::inc(&raw mut counter) });
+    Counter::inc(&raw mut counter);
     assert!(((counter.n) == (1)));
     return 0;
 }

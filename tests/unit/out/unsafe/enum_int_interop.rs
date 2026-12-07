@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -117,7 +118,7 @@ unsafe fn main_0() -> i32 {
     c = ((2) as Color);
     assert!(((c as i32) == (Color_BLUE as i32)));
     assert!(((c as i32) == (2)));
-    c = (unsafe { make_color_6(1) });
+    c = make_color_6(1);
     assert!(((c as i32) == (Color_GREEN as i32)));
     let mut cmp: Color = (((c as i32) + (1)) as Color);
     assert!(((cmp as i32) == (Color_BLUE as i32)));
@@ -128,11 +129,11 @@ unsafe fn main_0() -> i32 {
     assert!(((oi) == (10)));
     o = ((20) as Option);
     assert!(((o as i32) == (Option_OPT_B as i32)));
-    let mut rc: i32 = (unsafe { classify_option_5((o as i32)) });
+    let mut rc: i32 = classify_option_5((o as i32));
     assert!(((rc) == (2)));
-    rc = (unsafe { classify_option_5(20) });
+    rc = classify_option_5(20);
     assert!(((rc) == (2)));
-    rc = (unsafe { classify_option_5((Option_OPT_C as i32)) });
+    rc = classify_option_5((Option_OPT_C as i32));
     assert!(((rc) == (3)));
     let mut t: Tag = Tag_TAG_ONE;
     assert!(((t as i32) == (1)));

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -41,9 +42,9 @@ unsafe fn main_0() -> i32 {
     assert!(!((vt.create).is_none()));
     assert!(!((vt.get).is_none()));
     assert!(!((vt.destroy).is_none()));
-    let mut obj: *mut ::libc::c_void = (unsafe { (vt.create).unwrap()(42) });
-    assert!(((unsafe { (vt.get).unwrap()(obj,) }) == (42)));
-    (unsafe { (vt.destroy).unwrap()(obj) });
+    let mut obj: *mut ::libc::c_void = (vt.create).unwrap()(42);
+    assert!((((vt.get).unwrap()(obj,)) == (42)));
+    (vt.destroy).unwrap()(obj);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut storage_0)) == (0)));
     (vt.get) = None;
     assert!((vt.get).is_none());

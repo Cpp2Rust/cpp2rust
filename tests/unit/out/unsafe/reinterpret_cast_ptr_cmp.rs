@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -83,7 +84,7 @@ unsafe fn main_0() -> i32 {
     let mut vptr1: *mut ::libc::c_void = (ptr1 as *mut ::libc::c_void);
     let mut vptr2: *mut ::libc::c_void = (ptr2 as *mut ::libc::c_void);
     assert!(((vptr1) == (vptr2)));
-    (unsafe { typed_0() });
+    typed_0();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

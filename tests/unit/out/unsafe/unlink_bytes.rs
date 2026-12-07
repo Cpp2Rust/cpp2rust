@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -45,12 +46,10 @@ unsafe fn main_0() -> i32 {
                 (c"unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const()
             )) == (0))
         );
-        let mut fd: i32 = (unsafe {
-            libc::open(
-                (c"unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const() as *const i8,
-                ::libc::O_RDONLY as i32,
-            )
-        });
+        let mut fd: i32 = libc::open(
+            (c"unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const() as *const i8,
+            ::libc::O_RDONLY as i32,
+        );
         assert!(((fd) >= (0)));
         assert!(((libc::close(fd)) == (0)));
         let mut path: *mut libc::c_char = libc::realpath(

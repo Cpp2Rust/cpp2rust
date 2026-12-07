@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -67,38 +68,35 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 6_u32 };
     let mut b: S = S { v: 4_u32 };
-    (unsafe { S::operator_add_assign(&raw mut a, &b) });
+    S::operator_add_assign(&raw mut a, &b);
     assert!(((a.v) == (10_u32)));
-    (unsafe { S::operator_sub_assign(&raw mut a, &b) });
+    S::operator_sub_assign(&raw mut a, &b);
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_mul_assign(&raw mut a, &b) });
+    S::operator_mul_assign(&raw mut a, &b);
     assert!(((a.v) == (24_u32)));
-    (unsafe { S::operator_div_assign(&raw mut a, &b) });
+    S::operator_div_assign(&raw mut a, &b);
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_rem_assign(&raw mut a, &b) });
+    S::operator_rem_assign(&raw mut a, &b);
     assert!(((a.v) == (2_u32)));
-    (unsafe { S::operator_bitor_assign(&raw mut a, &b) });
+    S::operator_bitor_assign(&raw mut a, &b);
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_bitand_assign(&raw mut a, &b) });
+    S::operator_bitand_assign(&raw mut a, &b);
     assert!(((a.v) == (4_u32)));
-    (unsafe { S::operator_bitxor_assign(&raw mut a, &b) });
+    S::operator_bitxor_assign(&raw mut a, &b);
     assert!(((a.v) == (0_u32)));
-    (unsafe { S::operator_assign_1(&raw mut a, 3_u32) });
+    S::operator_assign_1(&raw mut a, 3_u32);
     assert!(((a.v) == (3_u32)));
-    (unsafe { S::operator_shl_assign(&raw mut a, 2) });
+    S::operator_shl_assign(&raw mut a, 2);
     assert!(((a.v) == (12_u32)));
-    (unsafe { S::operator_shr_assign(&raw mut a, 1) });
+    S::operator_shr_assign(&raw mut a, 1);
     assert!(((a.v) == (6_u32)));
-    (unsafe {
+    ({
         let _o: *const S = &b;
-        S::operator_add_assign(
-            &raw mut (*(unsafe { S::operator_add_assign(&raw mut a, &b) })),
-            _o,
-        )
+        S::operator_add_assign(&raw mut (*S::operator_add_assign(&raw mut a, &b)), _o)
     });
     assert!(((a.v) == (14_u32)));
     let mut c: S = S { v: 0_u32 };
-    c = (*(unsafe { S::operator_assign_1(&raw mut a, 1_u32) }));
+    c = (*S::operator_assign_1(&raw mut a, 1_u32));
     assert!(((a.v) == (1_u32)));
     assert!(((c.v) == (1_u32)));
     return 0;

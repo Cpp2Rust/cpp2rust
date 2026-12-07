@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -15,19 +16,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut fds: [i32; 2] = [0_i32; 2];
     assert!(((libc::pipe(fds.as_mut_ptr())) == (0)));
-    let mut flags: i32 = (unsafe { libc::fcntl(fds[(0) as usize] as i32, 3 as i32, (0)) });
+    let mut flags: i32 = libc::fcntl(fds[(0) as usize] as i32, 3 as i32, (0));
     assert!(((flags) >= (0)));
     assert!((((flags) & (::libc::O_NONBLOCK)) == (0)));
     assert!(
-        ((unsafe {
-            libc::fcntl(
-                fds[(0) as usize] as i32,
-                4 as i32,
-                ((flags) | (::libc::O_NONBLOCK)),
-            )
-        }) == (0))
+        ((libc::fcntl(
+            fds[(0) as usize] as i32,
+            4 as i32,
+            ((flags) | (::libc::O_NONBLOCK)),
+        )) == (0))
     );
-    flags = (unsafe { libc::fcntl(fds[(0) as usize] as i32, 3 as i32, (0)) });
+    flags = libc::fcntl(fds[(0) as usize] as i32, 3 as i32, (0));
     assert!((((flags) & (::libc::O_NONBLOCK)) != (0)));
     let mut b: libc::c_char = (0 as libc::c_char);
     assert!(
@@ -37,9 +36,9 @@ unsafe fn main_0() -> i32 {
             1_usize
         )) == (-1_i32 as isize))
     );
-    assert!((((unsafe { libc::fcntl(fds[(0) as usize] as i32, 1 as i32, (0),) }) & (1)) == (0)));
-    assert!(((unsafe { libc::fcntl(fds[(0) as usize] as i32, 2 as i32, (1),) }) == (0)));
-    assert!((((unsafe { libc::fcntl(fds[(0) as usize] as i32, 1 as i32, (0),) }) & (1)) != (0)));
+    assert!((((libc::fcntl(fds[(0) as usize] as i32, 1 as i32, (0),)) & (1)) == (0)));
+    assert!(((libc::fcntl(fds[(0) as usize] as i32, 2 as i32, (1),)) == (0)));
+    assert!((((libc::fcntl(fds[(0) as usize] as i32, 1 as i32, (0),)) & (1)) != (0)));
     assert!(((libc::close(fds[(0) as usize])) == (0)));
     assert!(((libc::close(fds[(1) as usize])) == (0)));
     return 0;

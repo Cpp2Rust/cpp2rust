@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -66,8 +67,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { convert_without_rhs_0() });
-    (unsafe { convert_with_rhs_1() });
+    convert_without_rhs_0();
+    convert_with_rhs_1();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

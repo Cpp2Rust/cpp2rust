@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -35,15 +36,13 @@ pub unsafe fn add_0(mut v: *mut Vec<i32>, mut k: i32) {
     (*v).push_copied(&mut k);
 }
 pub unsafe fn run_1(mut h: *mut S) {
-    (unsafe {
+    ({
         let _v: *mut Vec<i32> = (&mut (*h).v as *mut Vec<i32>);
         let _k: i32 = (*h).tag;
         add_0(_v, _k)
     });
     let mut pv: *mut Vec<i32> = (&mut (*h).v as *mut Vec<i32>);
-    match ((&mut (((*(pv).cast_const()).len()) as i32) as *mut i32),) {
-        (__tmp_0,) => (*pv).push_moved(__tmp_0),
-    };
+    (*pv).push_moved(&mut { (((*(pv).cast_const()).len()) as i32) });
     assert!(
         ((((*h).v.len()) == (2_usize)) && (((&mut (*h)).v[(0_usize)]) == (7)))
             && (((&mut (*h)).v[(1_usize)]) == (1))
@@ -59,10 +58,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut local: S = <S>::default();
     local.tag = 7;
-    (unsafe { run_1((&mut local as *mut S)) });
+    run_1((&mut local as *mut S));
     let mut heap: *mut S = (Box::leak(Box::new(<S>::default())) as *mut S);
     (*heap).tag = 7;
-    (unsafe { run_1(heap) });
+    run_1(heap);
     {
         let __p = heap;
         if !__p.is_null() {

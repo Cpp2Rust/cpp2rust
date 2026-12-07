@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -27,7 +28,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut calls: i32 = 0;
     let mut alias: *mut Vec<Vec<i32>> = (&mut rows as *mut Vec<Vec<i32>>);
-    (*(unsafe { select_rows_0(alias, (&mut calls as *mut i32)) })).push({
+    (*select_rows_0(alias, (&mut calls as *mut i32))).push({
         let mut __tmp_0 = { (&mut (*alias))[(0_usize)].as_mut_ptr() };
         let mut __tmp_1 = { (&mut (*alias))[(0_usize)].as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
@@ -42,14 +43,12 @@ unsafe fn main_0() -> i32 {
         }
         __v
     });
-    (unsafe {
-        libc::printf(
-            c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
-            (calls),
-            (rows.len()),
-            (rows[(1_usize)][(2_usize)]),
-        )
-    });
+    libc::printf(
+        c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
+        (calls),
+        (rows.len()),
+        (rows[(1_usize)][(2_usize)]),
+    );
     0
 }
 pub unsafe fn __cpp2rust_init_globals() {}

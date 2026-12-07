@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -13,7 +14,7 @@ pub unsafe fn zero_out_1(mut x: *mut i32) {
     (*x) = 0;
 }
 pub unsafe fn run_2(mut fn_: Option<unsafe fn(*mut i32)>, mut x: *mut i32) {
-    (unsafe { (fn_).unwrap()(x) });
+    (fn_).unwrap()(x);
 }
 pub fn main() {
     unsafe {
@@ -23,14 +24,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: i32 = 42;
-    (unsafe { run_2(Some(negate_0), (&mut a as *mut i32)) });
+    run_2(Some(negate_0), (&mut a as *mut i32));
     assert!(((a) == (-42_i32)));
-    (unsafe { run_2(Some(zero_out_1), (&mut a as *mut i32)) });
+    run_2(Some(zero_out_1), (&mut a as *mut i32));
     assert!(((a) == (0)));
     let mut fn_: Option<unsafe fn(*mut i32)> = Some(negate_0);
     assert!(!((fn_).is_none()));
     let mut b: i32 = 10;
-    (unsafe { (fn_).unwrap()((&mut b as *mut i32)) });
+    (fn_).unwrap()((&mut b as *mut i32));
     assert!(((b) == (-10_i32)));
     return 0;
 }

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -24,9 +25,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut g: FnPtr<fn() -> i32> = f.copy_from();
     let mut h: FnPtr<fn() -> i32> = f.move_from();
-    assert!(((unsafe { g.call() }) == (2)));
-    assert!(((unsafe { h.call() }) == (2)));
-    assert!(((unsafe { f.call() }) == (0)));
+    assert!(((g.call()) == (2)));
+    assert!(((h.call()) == (2)));
+    assert!(((f.call()) == (0)));
     let mut p: FnPtr<fn() -> i32> = lambda!(
         {
             let u: Option<Box<i32>> = Some(Box::new(5));
@@ -45,8 +46,8 @@ unsafe fn main_0() -> i32 {
         }
     );
     let mut q: FnPtr<fn() -> i32> = p.move_from();
-    assert!(((unsafe { q.call() }) == (5)));
-    assert!(((unsafe { p.call() }) == (0)));
+    assert!(((q.call()) == (5)));
+    assert!(((p.call()) == (0)));
     let mut n: i32 = 0;
     let mut inner: FnPtr<fn() -> i32> = lambda!(
         {
@@ -61,15 +62,15 @@ unsafe fn main_0() -> i32 {
             let inner: FnPtr<fn() -> i32> = inner.copy_from();
         },
         || -> i32 {
-            return (unsafe { inner.call() });
+            return inner.call();
         }
     );
-    assert!(((unsafe { outer.call() }) == (1)));
+    assert!(((outer.call()) == (1)));
     let mut outer2: FnPtr<fn() -> i32> = outer.copy_from();
-    assert!(((unsafe { outer2.call() }) == (2)));
-    assert!(((unsafe { outer.call() }) == (2)));
+    assert!(((outer2.call()) == (2)));
+    assert!(((outer.call()) == (2)));
     let mut outer3: FnPtr<fn() -> i32> = outer.move_from();
-    assert!(((unsafe { outer3.call() }) == (3)));
+    assert!(((outer3.call()) == (3)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

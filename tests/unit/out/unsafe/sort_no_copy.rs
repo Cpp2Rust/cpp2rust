@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -52,7 +53,7 @@ impl MoveAssignable for Tracked {
 comparisons!(
     Tracked,
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Tracked = __lhs;
             operator_lt_1(_a, __rhs)
         })
@@ -86,7 +87,7 @@ impl MoveOnly {
 comparisons!(
     MoveOnly,
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const MoveOnly = __lhs;
             operator_lt_3(_a, __rhs)
         })
@@ -112,13 +113,13 @@ impl Bag {
 comparisons!(
     Bag,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Bag = __lhs;
             operator_eq_4(_a, __rhs)
         })
     },
     is_less = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const Bag = __lhs;
             operator_lt_5(_a, __rhs)
         })
@@ -426,60 +427,58 @@ unsafe fn main_0() -> i32 {
             && ((bag_vec[(2_usize)].items[(1_usize)].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(match (
+    assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
-            let mut __tmp_8 = { bag_vec.begin() };
-            let mut __tmp_9 = { bag_vec.end() };
-            let mut __it = (__tmp_8).clone();
-            while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_9).bind(),
-            ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
-                __it.iter_deref().bind(),
-                (&bags[(1) as usize]).bind(),
-            ) {
-                __it.iter_inc();
-            }
-            __it
-        } as *const UnsafeRandomAccessIterator<Bag>),
-        (&mut bag_vec.begin().iter_add(1_isize) as *const UnsafeRandomAccessIterator<Bag>),
-    ) {
-        (__tmp_7, __tmp_10) => {
-            Cpp17EqualityComparable::is_equal((__tmp_7).bind(), (__tmp_10).bind())
-        }
-    });
-    assert!(match (
-        (&mut {
-            let mut __tmp_12 = { bag_vec.begin() };
-            let mut __tmp_13 = { bag_vec.end() };
-            let mut __best = __tmp_12.clone();
-            if <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                (&__tmp_12).bind(),
-                (&__tmp_13).bind(),
-            ) {
-                let mut __it = (__tmp_12).clone();
-                __it.iter_inc();
+            {
+                let mut __tmp_8 = { bag_vec.begin() };
+                let mut __tmp_9 = { bag_vec.end() };
+                let mut __it = (__tmp_8).clone();
                 while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
-                    (&__tmp_13).bind(),
+                    (&__tmp_9).bind(),
+                ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
+                    __it.iter_deref().bind(),
+                    (&bags[(1) as usize]).bind(),
                 ) {
-                    if <Bag as LessThanComparable>::is_less(
-                        __best.iter_deref().bind(),
-                        __it.iter_deref().bind(),
-                    ) {
-                        __best = __it.clone();
-                    }
                     __it.iter_inc();
                 }
+                __it
             }
-            __best
-        } as *const UnsafeRandomAccessIterator<Bag>),
-        (&mut bag_vec.begin().iter_add(2_isize) as *const UnsafeRandomAccessIterator<Bag>),
-    ) {
-        (__tmp_11, __tmp_14) => {
-            Cpp17EqualityComparable::is_equal((__tmp_11).bind(), (__tmp_14).bind())
-        }
-    });
+        })
+            .bind(),
+        (&mut { bag_vec.begin().iter_add(1_isize) }).bind()
+    ));
+    assert!(Cpp17EqualityComparable::is_equal(
+        (&mut {
+            {
+                let mut __tmp_12 = { bag_vec.begin() };
+                let mut __tmp_13 = { bag_vec.end() };
+                let mut __best = __tmp_12.clone();
+                if <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
+                    (&__tmp_12).bind(),
+                    (&__tmp_13).bind(),
+                ) {
+                    let mut __it = (__tmp_12).clone();
+                    __it.iter_inc();
+                    while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
+                        (&__it).bind(),
+                        (&__tmp_13).bind(),
+                    ) {
+                        if <Bag as LessThanComparable>::is_less(
+                            __best.iter_deref().bind(),
+                            __it.iter_deref().bind(),
+                        ) {
+                            __best = __it.clone();
+                        }
+                        __it.iter_inc();
+                    }
+                }
+                __best
+            }
+        })
+            .bind(),
+        (&mut { bag_vec.begin().iter_add(2_isize) }).bind()
+    ));
     assert!(
         (({
             let __a: *const _ = &mut bags[(0) as usize];
@@ -507,14 +506,10 @@ unsafe fn main_0() -> i32 {
     (*bag_map.subscript_move(&mut bag_vec[(2_usize)], |__k| cpp_move!(__k), || 0_i32)) = 2;
     (*bag_map.subscript_move(&mut bag_vec[(0_usize)], |__k| cpp_move!(__k), || 0_i32)) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
-    assert!(match (
-        (&mut bag_map.find(&bags[(1) as usize]) as *const UnsafeBidirectionalIterator<(Bag, i32)>),
-        (&mut bag_map.end() as *const UnsafeBidirectionalIterator<(Bag, i32)>),
-    ) {
-        (__tmp_15, __tmp_16) => {
-            Cpp17EqualityComparable::is_equal((__tmp_15).bind(), (__tmp_16).bind())
-        }
-    });
+    assert!(Cpp17EqualityComparable::is_equal(
+        (&mut { bag_map.find(&bags[(1) as usize]) }).bind(),
+        (&mut { bag_map.end() }).bind()
+    ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({

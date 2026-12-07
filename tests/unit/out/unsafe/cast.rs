@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -222,19 +223,10 @@ pub unsafe fn vector_capacity_4() {
         let len_0 = v.len();
         v.reserve_exact(4_usize - len_0 as usize);
     };
-    {
-        let mut __tmp_1: i32 = 1;
-        v.push_moved(&mut __tmp_1)
-    };
+    v.push_moved(&mut 1);
     let mut i0: usize = ((&mut v[(0_usize)] as *mut i32) as *mut i32 as usize);
-    {
-        let mut __tmp_2: i32 = 2;
-        v.push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: i32 = 3;
-        v.push_moved(&mut __tmp_3)
-    };
+    v.push_moved(&mut 2);
+    v.push_moved(&mut 3);
     assert!(
         (((&mut v[(2_usize)] as *mut i32) as *mut i32 as usize)
             == ((i0 as u64).wrapping_add(
@@ -303,23 +295,14 @@ pub unsafe fn nested_5() {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);
     };
-    {
-        let mut __tmp_4: i32 = 1;
-        b.items.push_moved(&mut __tmp_4)
-    };
-    {
-        let mut __tmp_5: i32 = 2;
-        b.items.push_moved(&mut __tmp_5)
-    };
+    b.items.push_moved(&mut 1);
+    b.items.push_moved(&mut 2);
     let mut ib: usize = ((&mut b.items[(0_usize)] as *mut i32) as *mut i32 as usize);
     assert!(
         (((&mut b.items[(1_usize)] as *mut i32) as *mut i32 as usize)
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
-    {
-        let mut __tmp_6: i32 = 3;
-        b.items.push_moved(&mut __tmp_6)
-    };
+    b.items.push_moved(&mut 3);
     assert!(
         (((&mut b.items[(2_usize)] as *mut i32) as *mut i32 as usize)
             == ((ib as u64).wrapping_add(
@@ -330,10 +313,11 @@ pub unsafe fn nested_5() {
     assert!(((b.items[(1_usize)]) == (20)));
     assert!(((ib as *mut i32) == (&mut b.items[(0_usize)] as *mut i32)));
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
-    let mut vv: Vec<Vec<i32>> =
-        match ((&mut Vec::from_fn(3_usize, |_| copy_constructed(&mut 5)) as *const Vec<i32>),) {
-            (__tmp_7,) => Vec::from_fn(2_usize, |_| copy_constructed(__tmp_7)),
-        };
+    let mut vv: Vec<Vec<i32>> = match (
+        (&mut { Vec::from_fn(3_usize, |_| copy_constructed(&mut 5)) } as *const Vec<i32>),
+    ) {
+        (__tmp_7,) => Vec::from_fn(2_usize, |_| copy_constructed(__tmp_7)),
+    };
     let mut iv: usize = ((&mut vv[(1_usize)][(0_usize)] as *mut i32) as *mut i32 as usize);
     assert!(
         (((&mut vv[(1_usize)][(2_usize)] as *mut i32) as *mut i32 as usize)
@@ -445,7 +429,7 @@ pub unsafe fn bool_to_floating_10() {
     let mut d: f64 = (b as u8 as f64);
     let mut f: f32 = (b as u8 as f32);
     assert!(((d) == (1_f64)) && ((f) == (1_f32)));
-    assert!((((b as u8 as f64) + (unsafe { half_9((b as u8 as f64),) })) == (1.5_f64)));
+    assert!((((b as u8 as f64) + (half_9((b as u8 as f64),))) == (1.5_f64)));
     b = (0.5_f64 != 0.0);
     assert!(b);
 }
@@ -467,16 +451,16 @@ unsafe fn main_0() -> i32 {
     let mut e: E = ((i) as E);
     assert!(((e as i32) == (E_C as i32)));
     assert!(((e as i32) == (2)));
-    (unsafe { adjacent_arrays_0() });
-    (unsafe { compare_physical_1() });
-    (unsafe { order_physical_2() });
-    (unsafe { over_aligned_3() });
-    (unsafe { vector_capacity_4() });
-    (unsafe { nested_5() });
-    (unsafe { struct_fields_6() });
-    (unsafe { heap_7() });
-    (unsafe { c_strings_8() });
-    (unsafe { bool_to_floating_10() });
+    adjacent_arrays_0();
+    compare_physical_1();
+    order_physical_2();
+    over_aligned_3();
+    vector_capacity_4();
+    nested_5();
+    struct_fields_6();
+    heap_7();
+    c_strings_8();
+    bool_to_floating_10();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

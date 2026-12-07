@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -60,12 +61,12 @@ unsafe fn main_0() -> i32 {
         p: (&mut x as *mut X),
     };
     y.x.x = 5;
-    (*(unsafe { Y::foo(&raw mut y) })).x = 1;
+    (*Y::foo(&raw mut y)).x = 1;
     (*y.p).x = 10;
     let mut p3: *mut Y = (&mut y as *mut Y);
     (*(*p3).p).x = 100;
-    (*(unsafe { Y::ptr(&raw mut y) })).x = 1;
-    (*(unsafe { Y::ptr(&raw mut y) })).x = 50;
+    (*Y::ptr(&raw mut y)).x = 1;
+    (*Y::ptr(&raw mut y)).x = 50;
     assert!(((x.x) == (100)));
     return 0;
 }

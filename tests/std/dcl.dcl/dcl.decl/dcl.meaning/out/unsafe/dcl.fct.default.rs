@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -21,16 +22,14 @@ pub unsafe fn test_4() {
     {
         let mut rate: i32 = 3;
         assert!(
-            ((unsafe {
-                total_3(
-                    (unsafe { scaled_2((*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1))) }),
-                )
-            }) == (20))
+            ((total_3(scaled_2(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut rate_1)),
+            ),)) == (20))
         );
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)) == (1)));
         assert!(((rate) == (3)));
     }
-    assert!(((unsafe { total_3(5,) }) == (5)));
+    assert!(((total_3(5,)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)) == (1)));
 }
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
@@ -44,11 +43,11 @@ pub unsafe fn issue_7(mut ticket: i32) -> i32 {
 }
 pub unsafe fn test_8() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)) == (0)));
-    assert!(((unsafe { issue_7((unsafe { next_ticket_6() }),) }) == (100)));
+    assert!(((issue_7(next_ticket_6(),)) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)) == (1)));
-    assert!(((unsafe { issue_7(7,) }) == (7)));
+    assert!(((issue_7(7,)) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)) == (1)));
-    assert!(((unsafe { issue_7((unsafe { next_ticket_6() }),) }) == (200)));
+    assert!(((issue_7(next_ticket_6(),)) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)) == (2)));
 }
 pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
@@ -78,26 +77,21 @@ pub unsafe fn test_11() {
     let mut object: p9_static_member_hides_namespace_variable_HasStaticStep =
         <p9_static_member_hides_namespace_variable_HasStaticStep>::default();
     assert!(
-        ((unsafe {
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                &raw mut object,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
-            )
-        }) == (5))
+        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+            &raw mut object,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
+        )) == (5))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)) = 6;
     assert!(
-        ((unsafe {
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                &raw mut object,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
-            )
-        }) == (11))
+        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+            &raw mut object,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
+        )) == (11))
     );
     assert!(
-        ((unsafe {
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(&raw mut object, 2)
-        }) == (13))
+        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(&raw mut object, 2,))
+            == (13))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_9)) == (100)));
 }
@@ -123,12 +117,7 @@ impl p9_evaluated_each_time_called_Widget {
 }
 impl Constructor<()> for p9_evaluated_each_time_called_Widget {
     unsafe fn constructor(this: *mut Self, _: ()) {
-        unsafe {
-            p9_evaluated_each_time_called_Widget::constructor_1(
-                this,
-                (unsafe { count_default_13() }),
-            );
-        }
+        p9_evaluated_each_time_called_Widget::constructor_1(this, count_default_13());
     }
 }
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
@@ -163,24 +152,22 @@ impl Default for p9_evaluated_each_time_called_Account {
 }
 pub unsafe fn test_17() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) = 0;
-    assert!(((unsafe { combine_14(1, (unsafe { count_default_13() }),) }) == (101)));
-    assert!(((unsafe { combine_14(2, (unsafe { count_default_13() }),) }) == (202)));
-    assert!(((unsafe { combine_14(3, 9,) }) == (309)));
+    assert!(((combine_14(1, count_default_13(),)) == (101)));
+    assert!(((combine_14(2, count_default_13(),)) == (202)));
+    assert!(((combine_14(3, 9,)) == (309)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (2)));
     let mut first: i32 = 0;
-    assert!(
-        ((unsafe { combine_14((*first.prefix_inc()), (unsafe { count_default_13() }),) }) == (103))
-    );
+    assert!(((combine_14((*first.prefix_inc()), count_default_13(),)) == (103)));
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
     object!(
         a,
-        p9_evaluated_each_time_called_Widget::constructor_1((unsafe { count_default_13() }))
+        p9_evaluated_each_time_called_Widget::constructor_1(count_default_13())
     );
     object!(b, p9_evaluated_each_time_called_Widget::constructor_1(40));
     object!(
         c,
-        p9_evaluated_each_time_called_Widget::constructor_1((unsafe { count_default_13() }))
+        p9_evaluated_each_time_called_Widget::constructor_1(count_default_13())
     );
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
@@ -189,33 +176,23 @@ pub unsafe fn test_17() {
     let mut account: p9_evaluated_each_time_called_Account =
         <p9_evaluated_each_time_called_Account>::default();
     assert!(
-        ((unsafe {
-            p9_evaluated_each_time_called_Account::deposit(
-                &raw mut account,
-                ((unsafe {
-                    p9_evaluated_each_time_called_Account::twice(
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
-                    )
-                }) + (anon_16_kBonus as i32)),
-            )
-        }) == (25))
+        ((p9_evaluated_each_time_called_Account::deposit(
+            &raw mut account,
+            ((p9_evaluated_each_time_called_Account::twice(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
+            )) + (anon_16_kBonus as i32)),
+        )) == (25))
     );
-    (unsafe { p9_evaluated_each_time_called_Account::set_base(1) });
+    p9_evaluated_each_time_called_Account::set_base(1);
     assert!(
-        ((unsafe {
-            p9_evaluated_each_time_called_Account::deposit(
-                &raw mut account,
-                ((unsafe {
-                    p9_evaluated_each_time_called_Account::twice(
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
-                    )
-                }) + (anon_16_kBonus as i32)),
-            )
-        }) == (32))
+        ((p9_evaluated_each_time_called_Account::deposit(
+            &raw mut account,
+            ((p9_evaluated_each_time_called_Account::twice(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
+            )) + (anon_16_kBonus as i32)),
+        )) == (32))
     );
-    assert!(
-        ((unsafe { p9_evaluated_each_time_called_Account::deposit(&raw mut account, 3,) }) == (35))
-    );
+    assert!(((p9_evaluated_each_time_called_Account::deposit(&raw mut account, 3,)) == (35)));
 }
 pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     return ((a) + (b));
@@ -236,12 +213,12 @@ pub unsafe fn test_20() {
     let mut p: Option<unsafe fn(i32, i32) -> i32> = Some(add_18);
     let mut q: Option<unsafe fn(i32, i32) -> i32> = (Some(add_18));
     assert!(((p) == (q)));
-    assert!(((unsafe { (p).unwrap()(1, 5,) }) == (6)));
-    assert!(((unsafe { (q).unwrap()(2, 5,) }) == (7)));
-    assert!(((unsafe { add_18(1, 2,) }) == (3)));
+    assert!((((p).unwrap()(1, 5,)) == (6)));
+    assert!((((q).unwrap()(2, 5,)) == (7)));
+    assert!(((add_18(1, 2,)) == (3)));
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
-    assert!(((unsafe { (s).unwrap()(2, 5,) }) == (10)));
-    assert!(((unsafe { p9_not_part_of_the_type_Scale::times(2, 3,) }) == (6)));
+    assert!((((s).unwrap()(2, 5,)) == (10)));
+    assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     let mut values: Vec<i32> = Vec::from([3, -1_i32, 4, 1, 5]);
     {
         let mut __tmp_0 = { values.begin() };
@@ -271,20 +248,8 @@ pub unsafe fn test_20() {
     assert!(((values[(2_usize)]) == (3)));
     assert!(((values[(3_usize)]) == (1)));
     assert!(((values[(4_usize)]) == (-1_i32)));
-    assert!(
-        (unsafe {
-            let mut _a: i32 = 1;
-            let mut _b: i32 = 0;
-            descending_19(&mut _a, &mut _b)
-        })
-    );
-    assert!(
-        !(unsafe {
-            let mut _a: i32 = -1_i32;
-            let mut _b: i32 = 0;
-            descending_19(&mut _a, &mut _b)
-        })
-    );
+    assert!(descending_19(&mut 1, &mut 0,));
+    assert!(!(descending_19(&mut { -1_i32 }, &mut 0,)));
 }
 pub fn main() {
     unsafe {
@@ -293,11 +258,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_4() });
-    (unsafe { test_8() });
-    (unsafe { test_11() });
-    (unsafe { test_17() });
-    (unsafe { test_20() });
+    test_4();
+    test_8();
+    test_11();
+    test_17();
+    test_20();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

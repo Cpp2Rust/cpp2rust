@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -22,21 +23,21 @@ impl Pair {
         return (*this).second;
     }
     pub unsafe fn Set(this: *mut Self, field: *mut i32, mut new_val: i32) -> i32 {
-        (unsafe { Pair::NOP(this) });
+        Pair::NOP(this);
         let mut old_val: i32 = (*field);
         (*field) = new_val;
         return old_val;
     }
     pub unsafe fn SetFirst(this: *mut Self, mut new_first: i32) -> i32 {
-        return ((unsafe { Pair::GetFirst((this).cast_const()) })
-            + (unsafe {
+        return ((Pair::GetFirst((this).cast_const()))
+            + ({
                 let _field: *mut i32 = &mut (*this).first;
                 Pair::Set(this, _field, new_first)
             }));
     }
     pub unsafe fn SetSecond(this: *mut Self, mut new_second: i32) -> i32 {
-        return ((unsafe { Pair::GetSecond((this).cast_const()) })
-            + (unsafe {
+        return ((Pair::GetSecond((this).cast_const()))
+            + ({
                 let _field: *mut i32 = &mut (*this).second;
                 Pair::Set(this, _field, new_second)
             }));
@@ -75,7 +76,7 @@ impl Counter {
 }
 comparisons!(
     Counter,
-    is_equal = |__lhs, __rhs| { (unsafe { Counter::operator_eq(&raw const (*__lhs), __rhs,) }) },
+    is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
 );
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -95,13 +96,13 @@ impl Tally {
 }
 pub unsafe fn RandomRoute_0(route: *mut Route) -> i32 {
     if ((((*route).path.first) % (2)) != 0) {
-        return (unsafe {
-            let _new_first: i32 = (unsafe { Pair::SetSecond(&raw mut (*route).path, 10) });
+        return ({
+            let _new_first: i32 = Pair::SetSecond(&raw mut (*route).path, 10);
             Pair::SetFirst(&raw mut (*route).path, _new_first)
         });
     } else {
-        return (unsafe {
-            let _new_second: i32 = (unsafe { Pair::SetFirst(&raw mut (*route).path, -10_i32) });
+        return ({
+            let _new_second: i32 = Pair::SetFirst(&raw mut (*route).path, -10_i32);
             Pair::SetSecond(&raw mut (*route).path, _new_second)
         });
     }
@@ -128,34 +129,28 @@ unsafe fn main_0() -> i32 {
         },
         cost: 10_f64,
     };
-    let mut old_cost: f64 = (unsafe {
-        Route::SetCost(
-            &raw mut route1,
-            (unsafe { Route::SetCost(&raw mut route2, 15_f64) }),
-        )
-    });
+    let mut old_cost: f64 =
+        Route::SetCost(&raw mut route1, Route::SetCost(&raw mut route2, 15_f64));
     assert!(
-        (((((unsafe { RandomRoute_0(&mut route1,) }) + (unsafe { RandomRoute_0(&mut route2,) }))
-            as f64)
-            + (old_cost))
+        (((((RandomRoute_0(&mut route1,)) + (RandomRoute_0(&mut route2,))) as f64) + (old_cost))
             == (9_f64))
     );
     let mut c1: Counter = Counter { v: 3, calls: 0 };
     let c2: Counter = Counter { v: 3, calls: 0 };
     let mut pc: *const Counter = (&mut c1 as *mut Counter).cast_const();
-    assert!(((unsafe { Counter::Get(&raw const c1,) }) == (3)));
-    assert!(((unsafe { Counter::Get(&raw const c2,) }) == (3)));
-    assert!(((unsafe { Counter::Get(&raw const (*pc),) }) == (3)));
-    assert!((unsafe { Counter::operator_eq(&raw const c1, &c2,) }));
-    assert!((unsafe { Counter::operator_eq(&raw const c2, &c1,) }));
+    assert!(((Counter::Get(&raw const c1,)) == (3)));
+    assert!(((Counter::Get(&raw const c2,)) == (3)));
+    assert!(((Counter::Get(&raw const (*pc),)) == (3)));
+    assert!(Counter::operator_eq(&raw const c1, &c2,));
+    assert!(Counter::operator_eq(&raw const c2, &c1,));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };
     let ct: Tally = Tally { calls: 0 };
     let rt: *const Tally = &t;
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_1(&raw mut t,) }) == (1)));
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&raw const ct,) }) == (2)));
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&raw const (*rt),) }) == (2)));
+    assert!(((Tally::SameNameBetweenConstAndNonConst_1(&raw mut t,)) == (1)));
+    assert!(((Tally::SameNameBetweenConstAndNonConst_2(&raw const ct,)) == (2)));
+    assert!(((Tally::SameNameBetweenConstAndNonConst_2(&raw const (*rt),)) == (2)));
     assert!(((t.calls) == (11)));
     assert!(((ct.calls) == (10)));
     return 0;

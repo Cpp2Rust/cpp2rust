@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -103,21 +104,21 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
-    (unsafe { LifetimeTracked::use_(&raw const (*(unsafe { instance_4() }))) });
-    (unsafe { b_use_7() });
+    LifetimeTracked::use_(&raw const (*instance_4()));
+    b_use_7();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
-    assert!((((*(unsafe { instance_4() })).uses) == (2)));
-    assert!(((unsafe { instance_4() }) == (unsafe { b_address_8() })));
+    assert!((((*instance_4()).uses) == (2)));
+    assert!(((instance_4()) == (b_address_8())));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) == (0)));
     return 0;
 }
 pub unsafe fn b_use_7() {
-    (unsafe { LifetimeTracked::use_(&raw const (*(unsafe { instance_4() }))) });
+    LifetimeTracked::use_(&raw const (*instance_4()));
 }
 pub unsafe fn b_address_8() -> *mut LifetimeTracked {
-    return (unsafe { instance_4() });
+    return (instance_4());
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -19,12 +20,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut fp: *mut ::libc::FILE = (unsafe {
-        fopen_0(
-            (c"irrelevant-file".as_ptr().cast_mut()).cast_const(),
-            (c"r".as_ptr().cast_mut()).cast_const(),
-        )
-    });
+    let mut fp: *mut ::libc::FILE = fopen_0(
+        (c"irrelevant-file".as_ptr().cast_mut()).cast_const(),
+        (c"r".as_ptr().cast_mut()).cast_const(),
+    );
     assert!(((fp).is_null()));
     return 0;
 }

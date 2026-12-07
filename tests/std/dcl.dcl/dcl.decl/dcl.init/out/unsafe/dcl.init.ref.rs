@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -24,9 +25,9 @@ pub unsafe fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
     return p5_3_reference_to_rvalue_Counter { count: count };
 }
 pub unsafe fn test_2() {
-    let mut __tmp_0: p5_3_reference_to_rvalue_Counter = (unsafe { make_1(3) });
+    let mut __tmp_0: p5_3_reference_to_rvalue_Counter = make_1(3);
     let kept: *const p5_3_reference_to_rvalue_Counter = &mut __tmp_0;
-    let mut __tmp_1: p5_3_reference_to_rvalue_Counter = (unsafe { make_1(4) });
+    let mut __tmp_1: p5_3_reference_to_rvalue_Counter = make_1(4);
     let owned: *mut p5_3_reference_to_rvalue_Counter = &mut __tmp_1;
     (*owned).count += 1;
     assert!((((*kept).count) == (3)));
@@ -51,15 +52,10 @@ pub unsafe fn which_5(_a0: *mut i32) -> i32 {
 pub unsafe fn test_6() {
     let mut x: i32 = 0;
     let y: i32 = 0;
-    assert!(((unsafe { which_3(&mut x,) }) == (1)));
-    assert!(((unsafe { which_4(&y,) }) == (2)));
-    assert!(
-        ((unsafe {
-            let mut _arg0: i32 = 5;
-            which_5(&mut _arg0)
-        }) == (3))
-    );
-    assert!(((unsafe { which_5(&mut x,) }) == (3)));
+    assert!(((which_3(&mut x,)) == (1)));
+    assert!(((which_4(&y,)) == (2)));
+    assert!(((which_5(&mut 5,)) == (3)));
+    assert!(((which_5(&mut x,)) == (3)));
 }
 pub unsafe fn which_7(_a0: *const i32) -> i32 {
     return 1;
@@ -69,14 +65,9 @@ pub unsafe fn which_8(_a0: *mut i32) -> i32 {
 }
 pub unsafe fn test_9() {
     let mut x: i32 = 0;
-    assert!(((unsafe { which_7(&x,) }) == (1)));
-    assert!(((unsafe { which_8(&mut x,) }) == (2)));
-    assert!(
-        ((unsafe {
-            let mut _arg0: i32 = 3;
-            which_8(&mut _arg0)
-        }) == (2))
-    );
+    assert!(((which_7(&x,)) == (1)));
+    assert!(((which_8(&mut x,)) == (2)));
+    assert!(((which_8(&mut 3,)) == (2)));
 }
 pub unsafe fn test_10() {
     let mut x: i32 = 1;
@@ -92,11 +83,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_2() });
-    (unsafe { test_6() });
-    (unsafe { test_9() });
-    (unsafe { test_10() });
+    test_0();
+    test_2();
+    test_6();
+    test_9();
+    test_10();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

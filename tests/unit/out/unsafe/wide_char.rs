@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -61,33 +62,20 @@ unsafe fn main_0() -> i32 {
             && ((*l.offset((2) as isize)) == (0_u32))
     );
     assert!(
-        (((*(unsafe { get_0(c"A".as_ptr(),) }).offset((0) as isize)) as i32)
-            == (('A' as libc::c_char) as i32))
+        (((*get_0(c"A".as_ptr(),).offset((0) as isize)) as i32) == (('A' as libc::c_char) as i32))
     );
+    assert!(((*get_1([258 as i32, 0 as i32,].as_ptr(),).offset((0) as isize)) == (258)));
     assert!(
-        ((*(unsafe { get_1([258 as i32, 0 as i32,].as_ptr(),) }).offset((0) as isize)) == (258))
-    );
-    assert!(
-        (((*(unsafe { get_2([196 as u8, 130 as u8, 0 as u8,].as_ptr(),) }).offset((0) as isize))
-            as i32)
+        (((*get_2([196 as u8, 130 as u8, 0 as u8,].as_ptr(),).offset((0) as isize)) as i32)
             == (196))
     );
-    assert!(
-        (((*(unsafe { get_3([258 as u16, 0 as u16,].as_ptr(),) }).offset((0) as isize)) as i32)
-            == (258))
-    );
-    assert!(
-        ((*(unsafe { get_4([258 as u32, 0 as u32,].as_ptr(),) }).offset((0) as isize))
-            == (258_u32))
-    );
-    assert!(
-        (((unsafe { second_5(&std::mem::transmute(*b"AB\0"),) }) as i32)
-            == (('B' as libc::c_char) as i32))
-    );
-    assert!(((unsafe { second_6(&[65 as i32, 258 as i32, 0 as i32,],) }) == (258)));
-    assert!((((unsafe { second_7(&[196 as u8, 130 as u8, 0 as u8,],) }) as i32) == (130)));
-    assert!((((unsafe { second_8(&[65 as u16, 258 as u16, 0 as u16,],) }) as i32) == (258)));
-    assert!(((unsafe { second_9(&[65 as u32, 258 as u32, 0 as u32,],) }) == (258_u32)));
+    assert!((((*get_3([258 as u16, 0 as u16,].as_ptr(),).offset((0) as isize)) as i32) == (258)));
+    assert!(((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258_u32)));
+    assert!(((second_5(&std::mem::transmute(*b"AB\0"),) as i32) == (('B' as libc::c_char) as i32)));
+    assert!(((second_6(&[65 as i32, 258 as i32, 0 as i32,],)) == (258)));
+    assert!(((second_7(&[196 as u8, 130 as u8, 0 as u8,],) as i32) == (130)));
+    assert!(((second_8(&[65 as u16, 258 as u16, 0 as u16,],) as i32) == (258)));
+    assert!(((second_9(&[65 as u32, 258 as u32, 0 as u32,],)) == (258_u32)));
     let nw: usize = ((::std::mem::size_of::<[i32; 4]>() as usize)
         .wrapping_div((::std::mem::size_of::<i32>() as usize)) as usize)
         .wrapping_sub(1_usize);
@@ -140,15 +128,12 @@ unsafe fn main_0() -> i32 {
             && (((*b.offset((1) as isize)) as i32) == ((130 as u8) as i32))
     );
     assert!(
-        ((unsafe { second_6(&[65 as i32, 258 as i32, 0 as i32,],) }) == (258 as i32))
-            && (((unsafe { second_8(&[65 as u16, 258 as u16, 0 as u16,],) }) as i32)
-                == ((258 as u16) as i32))
+        ((second_6(&[65 as i32, 258 as i32, 0 as i32,],)) == (258 as i32))
+            && ((second_8(&[65 as u16, 258 as u16, 0 as u16,],) as i32) == ((258 as u16) as i32))
     );
     assert!(
-        ((*(unsafe { get_4([258 as u32, 0 as u32,].as_ptr(),) }).offset((0) as isize))
-            == (258 as u32))
-            && ((*(unsafe { get_4([258 as u32, 0 as u32,].as_ptr(),) }).offset((1) as isize))
-                == (0 as u32))
+        ((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((0) as isize)) == (258 as u32))
+            && ((*get_4([258 as u32, 0 as u32,].as_ptr(),).offset((1) as isize)) == (0 as u32))
     );
     assert!((((10 as i32) == (10)) && (((9 as u16) as i32) == (9))) && ((92 as u32) == (92_u32)));
     assert!((((97 as i32) + (1)) == (98 as i32)));

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -83,41 +84,32 @@ unsafe fn main_0() -> i32 {
     assign!(a = RvalueRef(b));
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
-    (unsafe {
+    ({
         let mut _o: MoveOnly = ZeroInitialization::zero_init();
         MoveOnly::constructor_1(&raw mut _o, 3);
         assign!(b = RvalueRef(_o))
     });
     assign!(c = RvalueRef((*assign!(a = RvalueRef(b)))));
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
-    (unsafe {
+    ({
         let mut _o: MoveOnly = ZeroInitialization::zero_init();
         MoveOnly::constructor_1(&raw mut _o, 5);
         assign!(a = RvalueRef(_o))
     });
     assert!(((a.v) == (5)));
-    (unsafe {
+    ({
         let mut _o: MoveOnly = ZeroInitialization::zero_init();
-        (unsafe { make_0(&raw mut _o, 6) });
+        make_0(&raw mut _o, 6);
         assign!(a = RvalueRef(_o))
     });
     assert!(((a.v) == (6)));
-    (unsafe {
+    ({
         let _o: *mut MoveOnly = &mut a;
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
-    {
-        let mut __tmp_1: MoveOnly = ZeroInitialization::zero_init();
-        match (({
-            MoveOnly::constructor_1(&raw mut __tmp_1, 7);
-            &mut __tmp_1
-        } as *mut MoveOnly),)
-        {
-            (__tmp_0,) => vec_.push_moved(__tmp_0),
-        }
-    };
+    vec_.push_moved(temporary!(MoveOnly::constructor_1(7)));
     object!(d, MoveOnly::constructor_1(8));
     assign!(vec_[(0_usize)] = RvalueRef(d));
     assert!(((vec_[(0_usize)].v) == (8)));
@@ -126,8 +118,8 @@ unsafe fn main_0() -> i32 {
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m2: ConstMoveAssign = <ConstMoveAssign>::default();
     let cm: ConstMoveAssign = <ConstMoveAssign>::default();
-    (unsafe { ConstMoveAssign::operator_assign_2(&raw mut m1, &mut m) });
-    (unsafe { ConstMoveAssign::operator_assign_3(&raw mut m2, &cm) });
+    ConstMoveAssign::operator_assign_2(&raw mut m1, &mut m);
+    ConstMoveAssign::operator_assign_3(&raw mut m2, &cm);
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     return 0;

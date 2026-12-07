@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -60,44 +61,40 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Chain::constructor_1(1));
-    (unsafe { Chain::add_4(&raw mut (*(unsafe { Chain::add_4(&raw mut a, 1) })), 1) });
+    Chain::add_4(&raw mut (*Chain::add_4(&raw mut a, 1)), 1);
     assert!(((a.v) == (3)));
     object!(b0, Chain::constructor_1(5));
     object!(
         b,
-        Chain::constructor_3(RvalueRef::bind(
-            (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&raw mut b0, 1,) })), 1,) })
-        ))
+        Chain::constructor_3(RvalueRef::bind(Chain::add_5(
+            &mut (*Chain::add_5(&raw mut b0, 1,)),
+            1,
+        )))
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object!(c, Chain, |c| {
         let mut __tmp_0: Chain = ZeroInitialization::zero_init();
-        (unsafe {
-            Chain::take(
-                &mut (*{
-                    Chain::constructor_1(&raw mut __tmp_0, 10);
-                    &mut __tmp_0
-                }),
-                c,
-            )
-        })
+        Chain::take(
+            &mut (*{
+                Chain::constructor_1(&raw mut __tmp_0, 10);
+                &mut __tmp_0
+            }),
+            c,
+        )
     });
     assert!(((c.v) == (11)));
-    object!(d, Chain, |d| (unsafe { Chain::copy(&raw const c, d,) }));
+    object!(d, Chain, |d| Chain::copy(&raw const c, d,));
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     object!(g, Chain::constructor_1(20));
     assert!(
-        ((unsafe {
+        (({
             let mut _c: Chain = ZeroInitialization::zero_init();
-            Chain::constructor_3(
-                &raw mut _c,
-                RvalueRef::bind((unsafe { Chain::self_(&raw mut g) })),
-            );
+            Chain::constructor_3(&raw mut _c, RvalueRef::bind(Chain::self_(&raw mut g)));
             consume_0(ParameterObject::bind(&mut _c))
         }) == (21))
     );
     object!(e, Chain::constructor_1(30));
-    object!(f, Chain, |f| (unsafe { Chain::take(&raw mut e, f,) }));
+    object!(f, Chain, |f| Chain::take(&raw mut e, f,));
     assert!(((f.v) == (31)) && ((e.v) == (0)));
     return 0;
 }

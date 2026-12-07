@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -138,15 +139,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)));
-    assert!(((unsafe { count_4() }) == (1)));
-    assert!(((unsafe { b_count_local_15() }) == (1)));
-    assert!(((unsafe { count_4() }) == (2)));
-    assert!(((unsafe { count_7() }) == (1)));
-    assert!(((unsafe { b_count_int_16() }) == (2)));
-    assert!(((unsafe { count_7() }) == (3)));
+    assert!(((count_4()) == (1)));
+    assert!(((b_count_local_15()) == (1)));
+    assert!(((count_4()) == (2)));
+    assert!(((count_7()) == (1)));
+    assert!(((b_count_int_16()) == (2)));
+    assert!(((count_7()) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (3)));
-    assert!(((unsafe { count_10() }) == (1)));
-    assert!(((unsafe { b_count_long_17() }) == (2)));
+    assert!(((count_10()) == (1)));
+    assert!(((b_count_long_17()) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)));
     return 0;
 }
@@ -172,13 +173,13 @@ static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new
 });
 static mut n_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn b_count_int_16() -> i32 {
-    return (unsafe { count_7() });
+    return count_7();
 }
 pub unsafe fn b_count_long_17() -> i32 {
-    return (unsafe { count_10() });
+    return count_10();
 }
 pub unsafe fn b_count_local_15() -> i32 {
-    return (unsafe { count_18() });
+    return count_18();
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -28,7 +29,7 @@ unsafe fn main_0() -> i32 {
     let mut s: *mut S = ((libcc2rs::calloc_unsafe(1_usize, ::std::mem::size_of::<S>())) as *mut S);
     assert!(!((s).is_null()));
     (*s).b = 1;
-    (*s).a = (unsafe { bump_0(s) });
+    (*s).a = bump_0(s);
     assert!((((*s).a) == (11)));
     assert!((((*s).b) == (11)));
     (*s).a = 1;
@@ -54,7 +55,7 @@ unsafe fn main_0() -> i32 {
         y
     });
     assert!((((*s).c) == (99)) && ((y) == (99)));
-    (*s).a += (unsafe { bump_0(s) });
+    (*s).a += bump_0(s);
     assert!(((((*s).a) == (18)) && (((*s).b) == (13))) && (((*s).c) == (99)));
     libcc2rs::free_unsafe((s as *mut ::libc::c_void));
     return 0;

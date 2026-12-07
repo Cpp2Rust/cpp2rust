@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -50,25 +51,13 @@ impl TestAllocator_double_ {
 }
 pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
 pub unsafe fn fn_1(v: *mut Vec<i32>, mut v3: Vec<i32>) {
-    {
-        let mut __tmp_0: i32 = 20;
-        (*v).push_moved(&mut __tmp_0)
-    };
+    (*v).push_moved(&mut 20);
     let mut x: i32 = 0_i32;
     let mut v4: *mut Vec<i32> = (&mut v3 as *mut Vec<i32>);
     let mut v2: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_1: i32 = 0;
-        v2.push_moved(&mut __tmp_1)
-    };
-    {
-        let mut __tmp_2: i32 = 1;
-        v2.push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: i32 = 3;
-        v2.push_moved(&mut __tmp_3)
-    };
+    v2.push_moved(&mut 0);
+    v2.push_moved(&mut 1);
+    v2.push_moved(&mut 3);
     x = (&mut (*v))[(2_usize)];
     v2[(0_usize)] = 1;
     (&mut (*if true {
@@ -89,10 +78,7 @@ pub unsafe fn fn_1(v: *mut Vec<i32>, mut v3: Vec<i32>) {
     );
     assert!(((v3[(0_usize)]) == (7)));
     assert!(((v3[(1_usize)]) == (13)));
-    {
-        let mut __tmp_4: i32 = 20;
-        (*v).push_moved(&mut __tmp_4)
-    };
+    (*v).push_moved(&mut 20);
 }
 pub fn main() {
     unsafe {
@@ -104,10 +90,7 @@ unsafe fn main_0() -> i32 {
     let mut v1: Vec<i32> = Vec::new();
     assert!(((v1.len()) == (0_usize)));
     assert!(v1.is_empty());
-    {
-        let mut __tmp_5: i32 = 1;
-        v1.push_moved(&mut __tmp_5)
-    };
+    v1.push_moved(&mut 1);
     assert!(!(v1.is_empty()));
     v1.pop();
     assert!(v1.is_empty());
@@ -121,18 +104,9 @@ unsafe fn main_0() -> i32 {
     assert!(((v1[(99_usize)]) == (50)));
     let mut v2: Vec<i32> = Vec::new();
     assert!(((v2.len()) == (0_usize)));
-    {
-        let mut __tmp_6: i32 = 1;
-        v2.push_moved(&mut __tmp_6)
-    };
-    {
-        let mut __tmp_7: i32 = 2;
-        v2.push_moved(&mut __tmp_7)
-    };
-    {
-        let mut __tmp_8: i32 = 3;
-        v2.push_moved(&mut __tmp_8)
-    };
+    v2.push_moved(&mut 1);
+    v2.push_moved(&mut 2);
+    v2.push_moved(&mut 3);
     assert!(((v2.len()) == (3_usize)));
     {
         let mut __tmp_9 = { <UnsafeRandomAccessIterator<i32>>::from(v2.begin()) };
@@ -154,7 +128,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    (unsafe { copy_0(copy_constructed(&mut v2)) });
+    copy_0(copy_constructed(&mut v2));
     assert!(((v2.len()) == (3_usize)));
     assert!(((v2[(0_usize)]) == (100)));
     assert!(((v2[(1_usize)]) == (2)));
@@ -275,27 +249,12 @@ unsafe fn main_0() -> i32 {
     assert!(((v6[(s2).wrapping_sub(1_usize)]) == (6.5_f64)));
     let mut v7: Vec<i32> = Vec::new();
     let mut v8: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_11: i32 = 4;
-        v7.push_moved(&mut __tmp_11)
-    };
-    {
-        let mut __tmp_12: i32 = 5;
-        v7.push_moved(&mut __tmp_12)
-    };
-    {
-        let mut __tmp_13: i32 = 6;
-        v7.push_moved(&mut __tmp_13)
-    };
-    {
-        let mut __tmp_14: i32 = 8;
-        v8.push_moved(&mut __tmp_14)
-    };
-    {
-        let mut __tmp_15: i32 = 9;
-        v8.push_moved(&mut __tmp_15)
-    };
-    (unsafe { fn_1(&mut v7, copy_constructed(&mut v8)) });
+    v7.push_moved(&mut 4);
+    v7.push_moved(&mut 5);
+    v7.push_moved(&mut 6);
+    v8.push_moved(&mut 8);
+    v8.push_moved(&mut 9);
+    fn_1(&mut v7, copy_constructed(&mut v8));
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
     let mut v9: Vec<u32> = {
         let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };

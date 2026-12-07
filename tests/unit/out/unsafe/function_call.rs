@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -17,7 +18,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut y: i32 = (unsafe { function_0(10, 1) });
+    let mut y: i32 = function_0(10, 1);
     assert!(((y) == (16)));
     return 0;
 }

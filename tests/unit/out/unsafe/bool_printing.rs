@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -25,16 +26,8 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (false as u8),);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) != (i2)) as u8),);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) == (i2)) as u8),);
-    write!(
-        (*libcc2rs::cout_unsafe()),
-        "{:}\n",
-        ((unsafe { foo_0() }) as u8),
-    );
-    write!(
-        (*libcc2rs::cout_unsafe()),
-        "{:}\n",
-        ((unsafe { bar_1() }) as u8),
-    );
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (foo_0() as u8),);
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", (bar_1() as u8),);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

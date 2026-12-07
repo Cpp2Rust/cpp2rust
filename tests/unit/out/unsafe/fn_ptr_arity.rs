@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -60,7 +61,7 @@ unsafe fn main_0() -> i32 {
     let mut f: Option<
         unsafe fn(i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32) -> i32,
     > = (Some(foo_0));
-    assert!(((unsafe { (f).unwrap()(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,) }) == (22)));
+    assert!((((f).unwrap()(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,)) == (22)));
     let mut w: Option<
         unsafe fn(
             i32,
@@ -88,11 +89,9 @@ unsafe fn main_0() -> i32 {
         ) -> i32,
     > = (Some(wide_1));
     assert!(
-        ((unsafe {
-            (w).unwrap()(
-                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-            )
-        }) == (23))
+        (((w).unwrap()(
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        )) == (23))
     );
     let mut l: FnPtr<
         fn(
@@ -161,7 +160,7 @@ unsafe fn main_0() -> i32 {
             }
         },
     );
-    assert!(((unsafe { l.call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,) }) == (18)));
+    assert!(((l.call(2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,)) == (18)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

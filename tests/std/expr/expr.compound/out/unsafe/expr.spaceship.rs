@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -135,11 +136,11 @@ pub unsafe fn as_partial_4(mut lhs: i32, mut rhs: i32) -> libcc2rs::PartialOrder
     )));
 }
 pub unsafe fn test_5() {
-    assert!(libcc2rs::is_lt((unsafe { as_weak_3(1, 2,) })));
-    assert!(libcc2rs::is_eq((unsafe { as_weak_3(2, 2,) })));
-    assert!(libcc2rs::is_gt((unsafe { as_partial_4(3, 2,) })));
+    assert!(libcc2rs::is_lt(as_weak_3(1, 2,)));
+    assert!(libcc2rs::is_eq(as_weak_3(2, 2,)));
+    assert!(libcc2rs::is_gt(as_partial_4(3, 2,)));
     assert!({
-        let __a = libcc2rs::PartialOrdering::from((unsafe { as_partial_4(2, 2) }));
+        let __a = libcc2rs::PartialOrdering::from(as_partial_4(2, 2));
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::PARTIAL_ORDERING_EQUIVALENT);
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -153,10 +154,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_2() });
-    (unsafe { test_5() });
+    test_0();
+    test_1();
+    test_2();
+    test_5();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

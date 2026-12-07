@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -13,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { helper_0(42,) }) == (43)));
+    assert!(((helper_0(42,)) == (43)));
     return 0;
 }
 pub unsafe fn unrelated1_1() -> i32 {
@@ -26,9 +27,9 @@ pub unsafe fn unrelated3_3() -> i32 {
     return 3;
 }
 pub unsafe fn helper_0(mut x: i32) -> i32 {
-    &(unsafe { unrelated1_1() });
-    &(unsafe { unrelated2_2() });
-    &(unsafe { unrelated3_3() });
+    &(unrelated1_1());
+    &(unrelated2_2());
+    &(unrelated3_3());
     return ((x) + (1));
 }
 pub unsafe fn __cpp2rust_init_globals() {}

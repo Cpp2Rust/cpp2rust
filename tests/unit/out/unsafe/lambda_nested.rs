@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -28,10 +29,10 @@ impl S {
                         return ((((*this_).v) + (y)) + (z));
                     }
                 );
-                return (unsafe { inner.call(1) });
+                return inner.call(1);
             }
         );
-        return (unsafe { outer.call(20) });
+        return outer.call(20);
     }
 }
 pub fn main() {
@@ -56,14 +57,14 @@ unsafe fn main_0() -> i32 {
                     return (((*x) + (y)) + (z));
                 }
             );
-            return (unsafe { inner.call(1) });
+            return inner.call(1);
         }
     );
-    assert!(((unsafe { outer.call(20,) }) == (31)));
+    assert!(((outer.call(20,)) == (31)));
     x = 100;
-    assert!(((unsafe { outer.call(20,) }) == (121)));
+    assert!(((outer.call(20,)) == (121)));
     let mut s: S = S { v: 5 };
-    assert!(((unsafe { S::nested_this(&raw mut s,) }) == (26)));
+    assert!(((S::nested_this(&raw mut s,)) == (26)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

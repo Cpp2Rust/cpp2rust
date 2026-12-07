@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -162,31 +163,27 @@ pub unsafe fn test_ftruncate_5() {
     libc::unlink(path);
 }
 pub unsafe fn test_open_6() {
-    let mut fd: i32 = (unsafe {
-        libc::open(
-            (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
-            0 as i32,
-            (420),
-        )
-    });
+    let mut fd: i32 = libc::open(
+        (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
+        0 as i32,
+        (420),
+    );
     assert!(((fd) >= (-1_i32)));
     if ((fd) >= (0)) {
         libc::close(fd);
     }
-    fd = (unsafe {
-        libc::open(
-            (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
-            0 as i32,
-        )
-    });
+    fd = libc::open(
+        (c"/dev/null".as_ptr().cast_mut()).cast_const() as *const i8,
+        0 as i32,
+    );
     assert!(((fd) >= (-1_i32)));
     if ((fd) >= (0)) {
         libc::close(fd);
     }
 }
 pub unsafe fn test_fcntl_7() {
-    assert!(((unsafe { libc::fcntl(0 as i32, 1 as i32,) }) >= (-1_i32)));
-    let mut duped: i32 = (unsafe { libc::fcntl(0 as i32, 0 as i32, (100)) });
+    assert!(((libc::fcntl(0 as i32, 1 as i32,)) >= (-1_i32)));
+    let mut duped: i32 = libc::fcntl(0 as i32, 0 as i32, (100));
     assert!(((duped) >= (-1_i32)));
     if ((duped) >= (0)) {
         libc::close(duped);
@@ -194,25 +191,19 @@ pub unsafe fn test_fcntl_7() {
 }
 pub unsafe fn test_ioctl_8() {
     let mut arg: i32 = 0;
-    assert!(
-        ((unsafe { libc::ioctl(0 as i32, 0_u64 as u64, (&mut arg as *mut i32),) }) >= (-1_i32))
-    );
+    assert!(((libc::ioctl(0 as i32, 0_u64 as u64, (&mut arg as *mut i32),)) >= (-1_i32)));
 }
 pub unsafe fn test_isatty_9() {
-    (unsafe {
-        libc::printf(
-            (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (libc::isatty(0)),
-        )
-    });
+    libc::printf(
+        (c"%d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        (libc::isatty(0)),
+    );
 }
 pub unsafe fn test_geteuid_10() {
-    (unsafe {
-        libc::printf(
-            (c"%u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (libc::geteuid()),
-        )
-    });
+    libc::printf(
+        (c"%u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        (libc::geteuid()),
+    );
 }
 pub unsafe fn test_gethostname_11() {
     let mut name: [libc::c_char; 256] = [(0 as libc::c_char); 256];
@@ -222,12 +213,10 @@ pub unsafe fn test_gethostname_11() {
             ::std::mem::size_of::<[libc::c_char; 256]>()
         )) == (0))
     );
-    (unsafe {
-        libc::printf(
-            (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (name.as_mut_ptr()),
-        )
-    });
+    libc::printf(
+        (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        (name.as_mut_ptr()),
+    );
 }
 pub fn main() {
     unsafe {
@@ -236,18 +225,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_close_0() });
-    (unsafe { test_lseek_1() });
-    (unsafe { test_read_2() });
-    (unsafe { test_unlink_3() });
-    (unsafe { test_pipe_4() });
-    (unsafe { test_ftruncate_5() });
-    (unsafe { test_open_6() });
-    (unsafe { test_fcntl_7() });
-    (unsafe { test_ioctl_8() });
-    (unsafe { test_isatty_9() });
-    (unsafe { test_geteuid_10() });
-    (unsafe { test_gethostname_11() });
+    test_close_0();
+    test_lseek_1();
+    test_read_2();
+    test_unlink_3();
+    test_pipe_4();
+    test_ftruncate_5();
+    test_open_6();
+    test_fcntl_7();
+    test_ioctl_8();
+    test_isatty_9();
+    test_geteuid_10();
+    test_gethostname_11();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

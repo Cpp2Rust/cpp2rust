@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -22,7 +23,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p1: *mut i32 = (Box::leak(Box::new(1)) as *mut i32);
-    (unsafe { escape_0(p1) });
+    escape_0(p1);
     return (*p1);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

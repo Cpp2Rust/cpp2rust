@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -142,9 +143,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                match ((&mut Vec::from_fn(10_usize, |_| 0_i32) as *mut Vec<i32>),) {
-                    (__tmp_0,) => m1.push_moved(__tmp_0),
-                };
+                m1.push_moved(&mut { Vec::from_fn(10_usize, |_| 0_i32) });
             }
             i.prefix_inc();
         }
@@ -254,10 +253,7 @@ unsafe fn main_0() -> i32 {
         copy_constructed(&raw const (*&mut pair3).0),
         copy_constructed(&raw const (*&mut pair3).1),
     );
-    {
-        let mut __tmp_1: i32 = 1;
-        pair4.0.push_moved(&mut __tmp_1)
-    };
+    pair4.0.push_moved(&mut 1);
     pair4.1 = 1;
     assert!(((pair4.0.len()) == (1_usize)));
     assert!(((pair4.1) == (1)));

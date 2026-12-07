@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -44,7 +45,7 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let mut calls: i32 = 0;
     let mut out: Vec<libc::c_char> = match (
-        ((unsafe { receiver_0(&mut s, &mut calls) }) as *const Vec<libc::c_char>),
+        (receiver_0(&mut s, &mut calls) as *const Vec<libc::c_char>),
         { (calls as usize) },
     ) {
         (__tmp_0, mut __tmp_1) => {
@@ -58,16 +59,14 @@ unsafe fn main_0() -> i32 {
             __tmp1
         }
     };
-    (unsafe {
-        libc::printf(
-            c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (calls),
-        )
-    });
+    libc::printf(
+        c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (calls),
+    );
     calls = 0;
     {
-        out = match ((&mut (unsafe { temporary_1(&mut calls) }) as *const Vec<libc::c_char>),) {
+        out = match ((&mut { temporary_1(&mut calls) } as *const Vec<libc::c_char>),) {
             (__tmp_2,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(
@@ -80,13 +79,11 @@ unsafe fn main_0() -> i32 {
             }
         };
     };
-    (unsafe {
-        libc::printf(
-            c"temporary: %s %d\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (calls),
-        )
-    });
+    libc::printf(
+        c"temporary: %s %d\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (calls),
+    );
     {
         out = {
             let mut __tmp_3 = {
@@ -105,13 +102,11 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"position mutation: %s %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (s.as_ptr()),
-        )
-    });
+    libc::printf(
+        c"position mutation: %s %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (s.as_ptr()),
+    );
     {
         out = {
             let __range = 0_usize
@@ -128,22 +123,18 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"count mutation: %s %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (s.as_ptr()),
-        )
-    });
+    libc::printf(
+        c"count mutation: %s %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (s.as_ptr()),
+    );
     out[(0_usize)] = ('X' as libc::c_char);
     s[(1_usize)] = ('b' as libc::c_char);
-    (unsafe {
-        libc::printf(
-            c"independent: %s %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (s.as_ptr()),
-        )
-    });
+    libc::printf(
+        c"independent: %s %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (s.as_ptr()),
+    );
     let mut p: *const Vec<libc::c_char> = (&mut s as *mut Vec<libc::c_char>).cast_const();
     {
         out = {
@@ -157,31 +148,33 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"pointer: %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-        )
-    });
+    libc::printf(
+        c"pointer: %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+    );
     {
-        out = match ((&mut match ((&mut std::slice::from_raw_parts(
-            c"hello".as_ptr(),
-            (0..)
-                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                .count()
-                + 1,
-        )
-        .to_vec() as *const Vec<libc::c_char>),)
-        {
-            (__tmp_5,) => {
-                let __range = 1_usize
-                    ..::std::cmp::min(
-                        1_usize + 3_usize,
-                        (*(__tmp_5 as *const Vec<libc::c_char>)).len() - 1,
-                    );
-                let mut __tmp1 = (&*(__tmp_5 as *const Vec<libc::c_char>))[__range].to_vec();
-                __tmp1.push(0);
-                __tmp1
+        out = match ((&mut {
+            match ((&mut {
+                std::slice::from_raw_parts(
+                    c"hello".as_ptr(),
+                    (0..)
+                        .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                        .count()
+                        + 1,
+                )
+                .to_vec()
+            } as *const Vec<libc::c_char>),)
+            {
+                (__tmp_5,) => {
+                    let __range = 1_usize
+                        ..::std::cmp::min(
+                            1_usize + 3_usize,
+                            (*(__tmp_5 as *const Vec<libc::c_char>)).len() - 1,
+                        );
+                    let mut __tmp1 = (&*(__tmp_5 as *const Vec<libc::c_char>))[__range].to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                }
             }
         } as *const Vec<libc::c_char>),)
         {
@@ -197,12 +190,10 @@ unsafe fn main_0() -> i32 {
             }
         };
     };
-    (unsafe {
-        libc::printf(
-            c"nested: %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-        )
-    });
+    libc::printf(
+        c"nested: %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+    );
     {
         out = {
             let mut __tmp_6 = { (s.len() - 1) };
@@ -216,12 +207,10 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"empty: %zu\n".as_ptr() as *const libc::c_char,
-            (out.len() - 1),
-        )
-    });
+    libc::printf(
+        c"empty: %zu\n".as_ptr() as *const libc::c_char,
+        (out.len() - 1),
+    );
     let mut field: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"hello".as_ptr(),
         (0..)
@@ -243,13 +232,11 @@ unsafe fn main_0() -> i32 {
             __tmp1
         };
     };
-    (unsafe {
-        libc::printf(
-            c"field: %s %s\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            ((*text.value).as_ptr()),
-        )
-    });
+    libc::printf(
+        c"field: %s %s\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        ((*text.value).as_ptr()),
+    );
     let mut strings: Vec<Vec<libc::c_char>> = Vec::from([
         std::slice::from_raw_parts(
             c"hello".as_ptr(),
@@ -283,13 +270,11 @@ unsafe fn main_0() -> i32 {
             }
         };
     };
-    (unsafe {
-        libc::printf(
-            c"element: %s %zu\n".as_ptr() as *const libc::c_char,
-            (out.as_ptr()),
-            (index),
-        )
-    });
+    libc::printf(
+        c"element: %s %zu\n".as_ptr() as *const libc::c_char,
+        (out.as_ptr()),
+        (index),
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

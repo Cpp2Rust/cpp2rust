@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -34,32 +35,25 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 42;
     assert!(
-        ((unsafe {
-            first_nonnull_0(
-                2,
-                Box::new([
-                    (0 as *mut ::libc::c_void).into(),
-                    (&mut x as *mut i32).into(),
-                ]),
-            )
-        }) == (42))
+        ((first_nonnull_0(
+            2,
+            Box::new([
+                (0 as *mut ::libc::c_void).into(),
+                (&mut x as *mut i32).into(),
+            ])
+        )) == (42))
     );
     assert!(
-        ((unsafe {
-            first_nonnull_0(
-                3,
-                Box::new([
-                    (0 as *mut ::libc::c_void).into(),
-                    (0 as *mut ::libc::c_void).into(),
-                    (&mut x as *mut i32).into(),
-                ]),
-            )
-        }) == (42))
+        ((first_nonnull_0(
+            3,
+            Box::new([
+                (0 as *mut ::libc::c_void).into(),
+                (0 as *mut ::libc::c_void).into(),
+                (&mut x as *mut i32).into(),
+            ])
+        )) == (42))
     );
-    assert!(
-        ((unsafe { first_nonnull_0(1, Box::new([(0 as *mut ::libc::c_void).into(),])) })
-            == (-1_i32))
-    );
+    assert!(((first_nonnull_0(1, Box::new([(0 as *mut ::libc::c_void).into(),]))) == (-1_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

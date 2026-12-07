@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -25,16 +26,16 @@ impl S {
     }
     pub unsafe fn constructor_1(this: *mut Self, mut init: i32) {
         (&raw mut (*this).v).write(init);
-        (unsafe { S::mut_method(this) });
+        S::mut_method(this);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            (unsafe { S::const_method((this).cast_const()) });
+            S::const_method((this).cast_const());
     }
 }
 impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe { S::mut_method(this) });
+        S::mut_method(this);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            (unsafe { S::const_method((this).cast_const()) });
+            S::const_method((this).cast_const());
     }
 }
 #[repr(C)]

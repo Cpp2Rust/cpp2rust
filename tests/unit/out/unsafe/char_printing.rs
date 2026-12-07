@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -71,7 +72,7 @@ unsafe fn main_0() -> i32 {
     );
     (*libcc2rs::cout_unsafe()).write_all(
         &([
-            (&(unsafe { make_1(c"once".as_ptr()) })
+            (&(make_1(c"once".as_ptr()))
                 .split_last()
                 .unwrap()
                 .1
@@ -83,7 +84,7 @@ unsafe fn main_0() -> i32 {
         .concat()),
     );
     (*libcc2rs::cout_unsafe()).write_all(
-        &(unsafe { make_1(c"alone".as_ptr()) })
+        &(make_1(c"alone".as_ptr()))
             .split_last()
             .unwrap()
             .1

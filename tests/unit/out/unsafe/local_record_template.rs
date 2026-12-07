@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -23,11 +24,11 @@ pub unsafe fn twice_8(mut t: Local_3) -> i32 {
 }
 pub unsafe fn wrap_9(mut v: i32) -> i32 {
     let mut l: Local_5 = Local_5 { x: v };
-    return (unsafe { get_4(l) });
+    return get_4(l);
 }
 pub unsafe fn wrap_10(mut v: i64) -> i32 {
     let mut l: Local_7 = Local_7 { x: v };
-    return (unsafe { get_6(l) });
+    return get_6(l);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -43,7 +44,7 @@ pub struct Local_7 {
 }
 pub unsafe fn other_11() -> i32 {
     let mut l: Local_1 = Local_1 { x: 3_i64, y: 4_i64 };
-    return ((unsafe { get_0(l) }) + (l.y as i32));
+    return ((get_0(l)) + (l.y as i32));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -60,11 +61,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut l: Local_3 = Local_3 { x: 7 };
-    assert!(((unsafe { get_2(l,) }) == (7)));
-    assert!(((unsafe { twice_8(l,) }) == (14)));
-    assert!(((unsafe { other_11() }) == (7)));
-    assert!(((unsafe { wrap_9(5,) }) == (5)));
-    assert!(((unsafe { wrap_10(6_i64,) }) == (6)));
+    assert!(((get_2(l,)) == (7)));
+    assert!(((twice_8(l,)) == (14)));
+    assert!(((other_11()) == (7)));
+    assert!(((wrap_9(5,)) == (5)));
+    assert!(((wrap_10(6_i64,)) == (6)));
     return 0;
 }
 #[repr(C)]

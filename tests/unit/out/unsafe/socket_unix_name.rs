@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -65,17 +66,15 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
                 || ((actual as usize) == (::std::mem::size_of::<libc::sockaddr>())))
         );
     }
-    (unsafe {
-        libc::printf(
-            (c"%s: length %u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (if !(path).is_null() {
-                c"named".as_ptr().cast_mut()
-            } else {
-                c"unnamed".as_ptr().cast_mut()
-            }),
-            (actual as u32),
-        )
-    });
+    libc::printf(
+        (c"%s: length %u\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        (if !(path).is_null() {
+            c"named".as_ptr().cast_mut()
+        } else {
+            c"unnamed".as_ptr().cast_mut()
+        }),
+        (actual as u32),
+    );
     let mut capacities: [libc::socklen_t; 6] = [
         (0 as libc::socklen_t),
         (1 as libc::socklen_t),
@@ -159,7 +158,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut fd: i32 = libc::socket(1, libc::SOCK_DGRAM, 0);
     assert!(((fd) >= (0)));
-    (unsafe { check_name_0(fd, std::ptr::null()) });
+    check_name_0(fd, std::ptr::null());
     let mut addr: libc::sockaddr_storage = std::mem::zeroed();
     {
         let mut __tmp_4 = { ((&mut addr as *mut libc::sockaddr_storage) as *mut ::libc::c_void) };
@@ -200,7 +199,7 @@ unsafe fn main_0() -> i32 {
                 as libc::socklen_t)
         )) == (0))
     );
-    (unsafe { check_name_0(fd, ((*un).sun_path.as_mut_ptr()).cast_const()) });
+    check_name_0(fd, ((*un).sun_path.as_mut_ptr()).cast_const());
     assert!(((libc::close(fd)) == (0)));
     assert!(((libc::unlink(((*un).sun_path.as_mut_ptr()).cast_const())) == (0)));
     return 0;

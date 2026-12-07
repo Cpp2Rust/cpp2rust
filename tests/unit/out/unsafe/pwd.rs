@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -12,12 +13,10 @@ pub unsafe fn test_getpwuid_0() {
     assert!((((*pw).pw_uid) == (libc::geteuid())));
     assert!(((libc::strlen(((*pw).pw_name).cast_const())) > (0_usize)));
     assert!((!(((*pw).pw_dir).is_null())));
-    (unsafe {
-        libc::printf(
-            (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            ((*pw).pw_name),
-        )
-    });
+    libc::printf(
+        (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        ((*pw).pw_name),
+    );
 }
 pub unsafe fn test_getpwuid_missing_1() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
@@ -44,12 +43,10 @@ pub unsafe fn test_getpwuid_r_2() {
     let mut pw2: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
     assert!((!((pw2).is_null())));
     assert!(((libc::strcmp((pw.pw_name).cast_const(), ((*pw2).pw_name).cast_const())) == (0)));
-    (unsafe {
-        libc::printf(
-            (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-            (pw.pw_name),
-        )
-    });
+    libc::printf(
+        (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+        (pw.pw_name),
+    );
 }
 pub unsafe fn test_getpwuid_r_erange_3() {
     let mut pw: ::libc::passwd = std::mem::zeroed();
@@ -73,10 +70,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_getpwuid_0() });
-    (unsafe { test_getpwuid_missing_1() });
-    (unsafe { test_getpwuid_r_2() });
-    (unsafe { test_getpwuid_r_erange_3() });
+    test_getpwuid_0();
+    test_getpwuid_missing_1();
+    test_getpwuid_r_2();
+    test_getpwuid_r_erange_3();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

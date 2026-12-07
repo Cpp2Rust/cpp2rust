@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -37,7 +38,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: C = <C>::default();
-    assert!(((unsafe { C::get(&raw mut c,) }) == (1)));
+    assert!(((C::get(&raw mut c,)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     let mut s: S = <S>::default();
     let mut p: *mut S = (&mut s as *mut S);
@@ -50,8 +51,8 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) += 5;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (25)));
-    assert!(((unsafe { S::f() }) == (25)));
-    assert!(((unsafe { S::f() }) == (25)));
+    assert!(((S::f()) == (25)));
+    assert!(((S::f()) == (25)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -16,9 +17,9 @@ pub struct node_t {
 }
 pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
     if ((value) < ((*node).value)) && (!(((*node).left).is_null())) {
-        return (unsafe { find_0((*node).left, value) });
+        return find_0((*node).left, value);
     } else if ((value) > ((*node).value)) && (!(((*node).right).is_null())) {
-        return (unsafe { find_0((*node).right, value) });
+        return find_0((*node).right, value);
     } else if ((value) == ((*node).value)) {
         return node;
     }
@@ -33,18 +34,18 @@ pub unsafe fn insert_1(mut node: *mut node_t, mut value: i32) -> *mut node_t {
         })) as *mut node_t);
     }
     if ((value) < ((*node).value)) {
-        (*node).left = (unsafe { insert_1((*node).left, value) });
+        (*node).left = insert_1((*node).left, value);
     } else if ((value) > ((*node).value)) {
-        (*node).right = (unsafe { insert_1((*node).right, value) });
+        (*node).right = insert_1((*node).right, value);
     }
     return node;
 }
 pub unsafe fn del_2(mut node: *mut node_t) {
     if !(((*node).left).is_null()) {
-        (unsafe { del_2((*node).left) });
+        del_2((*node).left);
     }
     if !(((*node).right).is_null()) {
-        (unsafe { del_2((*node).right) });
+        del_2((*node).right);
     }
     {
         let __p = node;
@@ -65,17 +66,17 @@ unsafe fn main_0() -> i32 {
         right: std::ptr::null_mut(),
         value: 0,
     })) as *mut node_t);
-    root = (unsafe { insert_1(root, 1) });
-    root = (unsafe { insert_1(root, 2) });
-    root = (unsafe { insert_1(root, 3) });
-    root = (unsafe { insert_1(root, 4) });
-    let mut out: bool = (((((((*(unsafe { find_0(root, 0) })).value) == (0))
-        && (((*(unsafe { find_0(root, 1) })).value) == (1)))
-        && (((*(unsafe { find_0(root, 2) })).value) == (2)))
-        && (((*(unsafe { find_0(root, 3) })).value) == (3)))
-        && (((*(unsafe { find_0(root, 4) })).value) == (4)))
-        && ((unsafe { find_0(root, 5) }).is_null());
-    (unsafe { del_2(root) });
+    root = insert_1(root, 1);
+    root = insert_1(root, 2);
+    root = insert_1(root, 3);
+    root = insert_1(root, 4);
+    let mut out: bool = (((((((*find_0(root, 0)).value) == (0))
+        && (((*find_0(root, 1)).value) == (1)))
+        && (((*find_0(root, 2)).value) == (2)))
+        && (((*find_0(root, 3)).value) == (3)))
+        && (((*find_0(root, 4)).value) == (4)))
+        && ((find_0(root, 5)).is_null());
+    del_2(root);
     assert!(out);
     return 0;
 }

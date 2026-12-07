@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -24,11 +25,11 @@ impl Guard {
 }
 impl Destructible for Guard {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe { libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit)) });
+        libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
 pub unsafe fn step_0(i: *mut i32) {
-    (unsafe { libc::printf(c"9 ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"9 ".as_ptr() as *const libc::c_char);
     (*i).prefix_inc();
 }
 pub fn main() {
@@ -38,7 +39,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { libc::printf(c"normal/continue: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"normal/continue: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (2)) {
@@ -55,10 +56,10 @@ unsafe fn main_0() -> i32 {
                     break 'for_body;
                 }
             }
-            (unsafe { step_0(&mut i) });
+            step_0(&mut i);
         }
     }
-    (unsafe { libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\nbreak: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (2)) {
@@ -69,10 +70,10 @@ unsafe fn main_0() -> i32 {
                 });
                 break 'loop_;
             }
-            (unsafe { step_0(&mut i) });
+            step_0(&mut i);
         }
     }
-    (unsafe { libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\nnested for: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (1)) {
@@ -95,15 +96,15 @@ unsafe fn main_0() -> i32 {
                             }
                             break 'loop_;
                         }
-                        (unsafe { step_0(&mut j) });
+                        step_0(&mut j);
                     }
                 }
                 break 'for_body;
             }
-            (unsafe { step_0(&mut i) });
+            step_0(&mut i);
         }
     }
-    (unsafe { libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\ninner while/do/range: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (1)) {
@@ -149,10 +150,10 @@ unsafe fn main_0() -> i32 {
                 }
                 break 'for_body;
             }
-            (unsafe { step_0(&mut i) });
+            step_0(&mut i);
         }
     }
-    (unsafe { libc::printf(c"\ncondition: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\ncondition: ".as_ptr() as *const libc::c_char);
     {
         let mut i: i32 = 2;
         'loop_: loop {
@@ -160,7 +161,7 @@ unsafe fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 Destructible::destroy(__p)
             });
-            if !(unsafe { Guard::to_bool(&raw const condition) }) {
+            if !(Guard::to_bool(&raw const condition)) {
                 break;
             }
             'for_body: {
@@ -174,13 +175,11 @@ unsafe fn main_0() -> i32 {
             }
             {
                 i.prefix_dec();
-                (unsafe {
-                    libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, (condition.digit))
-                })
+                libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, (condition.digit))
             };
         }
     }
-    (unsafe { libc::printf(c"\ninit/noncompound: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\ninit/noncompound: ".as_ptr() as *const libc::c_char);
     let mut i: i32 = 0;
     {
         let mut init: Guard = Guard { digit: 5 };
@@ -193,10 +192,10 @@ unsafe fn main_0() -> i32 {
                     Destructible::destroy(__p)
                 });
             }
-            (unsafe { step_0(&mut i) });
+            step_0(&mut i);
         }
     }
-    (unsafe { libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\nno increment: ".as_ptr() as *const libc::c_char);
     {
         let mut j: i32 = 0;
         'loop_: while ((j) < (2)) {
@@ -208,7 +207,7 @@ unsafe fn main_0() -> i32 {
             continue 'loop_;
         }
     }
-    (unsafe { libc::printf(c"\n".as_ptr() as *const libc::c_char) });
+    libc::printf(c"\n".as_ptr() as *const libc::c_char);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

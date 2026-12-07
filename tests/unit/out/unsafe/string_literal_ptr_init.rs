@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -62,10 +63,9 @@ unsafe fn main_0() -> i32 {
             == ('s' as i32))
     );
     assert!(
-        ((unsafe {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut table_1))[(1) as usize].probe).unwrap()(
-            )
-        }) == (1))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_1))[(1) as usize].probe)
+            .unwrap()())
+            == (1))
     );
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut table_1))[(1) as usize].mask) == (32))

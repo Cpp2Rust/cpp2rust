@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -22,9 +23,9 @@ unsafe fn main_0() -> i32 {
             return start.postfix_inc();
         }
     );
-    assert!(((unsafe { next.call() }) == (5)));
-    assert!(((unsafe { next.call() }) == (6)));
-    assert!(((unsafe { next.call() }) == (7)));
+    assert!(((next.call()) == (5)));
+    assert!(((next.call()) == (6)));
+    assert!(((next.call()) == (7)));
     assert!(((start) == (5)));
     let mut total: i32 = 0;
     let mut accumulate: FnPtr<fn(i32) -> i32> = lambda!(
@@ -36,8 +37,8 @@ unsafe fn main_0() -> i32 {
             return total;
         }
     );
-    assert!(((unsafe { accumulate.call(1,) }) == (1)));
-    assert!(((unsafe { accumulate.call(2,) }) == (3)));
+    assert!(((accumulate.call(1,)) == (1)));
+    assert!(((accumulate.call(2,)) == (3)));
     assert!(((total) == (0)));
     return 0;
 }

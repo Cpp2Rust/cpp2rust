@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -91,8 +92,8 @@ pub unsafe fn test_12() {
     );
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_function_pointer_8)).is_none());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut thread_local_long_9)) == (0_i64)));
-    assert!(((unsafe { next_count_10() }) == (1)));
-    assert!(((unsafe { next_count_10() }) == (2)));
+    assert!(((next_count_10()) == (1)));
+    assert!(((next_count_10()) == (2)));
     let mut value_int: i32 = 0_i32;
     let mut value_double: f64 = 0_f64;
     let mut value_pointer: *mut i32 = std::ptr::null_mut();
@@ -155,14 +156,14 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
     }
 }
 pub unsafe fn test_15() {
-    (unsafe { check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13))) });
+    check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13)));
     let mut value_outer: p6_2_zero_initialized_class_Outer =
         <p6_2_zero_initialized_class_Outer>::default();
-    (unsafe { check_14(&value_outer) });
+    check_14(&value_outer);
     let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
         (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
             as *mut p6_2_zero_initialized_class_Outer);
-    (unsafe { check_14(&(*heap_outer)) });
+    check_14(&(*heap_outer));
     {
         let __p = heap_outer;
         if !__p.is_null() {
@@ -470,13 +471,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_12() });
-    (unsafe { test_15() });
-    (unsafe { test_17() });
-    (unsafe { test_21() });
-    (unsafe { test_23() });
-    (unsafe { test_24() });
+    test_1();
+    test_12();
+    test_15();
+    test_17();
+    test_21();
+    test_23();
+    test_24();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

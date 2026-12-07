@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -90,31 +91,29 @@ unsafe fn main_0() -> i32 {
             return (((c.copies) * (10)) + (c.moves));
         }
     );
-    assert!(((unsafe { f.call() }) == (10)));
+    assert!(((f.call()) == (10)));
     let mut g: FnPtr<fn() -> i32> = f.copy_from();
-    assert!(((unsafe { g.call() }) == (20)));
-    assert!(((unsafe { f.call() }) == (10)));
+    assert!(((g.call()) == (20)));
+    assert!(((f.call()) == (10)));
     let mut h: FnPtr<fn() -> i32> = f.move_from();
-    assert!(((unsafe { h.call() }) == (11)));
+    assert!(((h.call()) == (11)));
     let mut returned: i32 = {
         let mut __tmp_0: Counted = ZeroInitialization::zero_init();
         (*{
-            (unsafe {
-                lambda!(
-                    {
-                        let c: Counted = {
-                            let mut __v: Counted = ZeroInitialization::zero_init();
-                            Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
-                            __v
-                        };
-                    },
-                    |__return: *mut Counted| {
-                        Counted::constructor_2(__return, LvalueRef::bind(&c));
-                        return;
-                    }
-                )
-                .call(&raw mut __tmp_0)
-            });
+            lambda!(
+                {
+                    let c: Counted = {
+                        let mut __v: Counted = ZeroInitialization::zero_init();
+                        Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                        __v
+                    };
+                },
+                |__return: *mut Counted| {
+                    Counted::constructor_2(__return, LvalueRef::bind(&c));
+                    return;
+                }
+            )
+            .call(&raw mut __tmp_0);
             &mut __tmp_0
         })
         .copies
@@ -138,11 +137,11 @@ unsafe fn main_0() -> i32 {
             return ((arr[(0) as usize].copies) + (arr[(1) as usize].copies));
         }
     );
-    assert!(((unsafe { a.call() }) == (2)));
+    assert!(((a.call()) == (2)));
     let mut a2: FnPtr<fn() -> i32> = a.copy_from();
-    assert!(((unsafe { a2.call() }) == (4)));
+    assert!(((a2.call()) == (4)));
     let mut a3: FnPtr<fn() -> i32> = a.move_from();
-    assert!(((unsafe { a3.call() }) == (2)));
+    assert!(((a3.call()) == (2)));
     {
         let mut m: FnPtr<fn()> = lambda!(
             {

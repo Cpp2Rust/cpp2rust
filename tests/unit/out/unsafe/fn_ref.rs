@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -13,13 +14,13 @@ pub unsafe fn twice_1(mut x: i32) -> i32 {
     return ((2) * (x));
 }
 pub unsafe fn call_ref_2(f: Option<unsafe fn(i32) -> i32>, mut x: i32) -> i32 {
-    return (unsafe { (f).unwrap()(x) });
+    return (f).unwrap()(x);
 }
 pub unsafe fn call_deduced_3(f: Option<unsafe fn(i32) -> i32>, mut x: i32) -> i32 {
-    return (unsafe { (f).unwrap()(x) });
+    return (f).unwrap()(x);
 }
 pub unsafe fn call_forwarded_4(f: Option<unsafe fn(i32) -> i32>, mut x: i32) -> i32 {
-    return (unsafe { (f).unwrap()(x) });
+    return (f).unwrap()(x);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -29,7 +30,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn run(this: *const Self, mut x: i32) -> i32 {
-        return (unsafe { ((*this).f).unwrap()(x) });
+        return ((*this).f).unwrap()(x);
     }
 }
 pub fn main() {
@@ -39,15 +40,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { call_ref_2(Some(square_0), 3,) }) == (9)));
-    assert!(((unsafe { call_ref_2(Some(twice_1), 3,) }) == (6)));
+    assert!(((call_ref_2(Some(square_0), 3,)) == (9)));
+    assert!(((call_ref_2(Some(twice_1), 3,)) == (6)));
     let r: Option<unsafe fn(i32) -> i32> = Some(square_0);
-    assert!(((unsafe { (r).unwrap()(4,) }) == (16)));
-    assert!(((unsafe { call_ref_2(r, 5,) }) == (25)));
-    assert!(((unsafe { call_deduced_3(Some(twice_1), 7,) }) == (14)));
-    assert!(((unsafe { call_forwarded_4(Some(square_0), 6,) }) == (36)));
+    assert!((((r).unwrap()(4,)) == (16)));
+    assert!(((call_ref_2(r, 5,)) == (25)));
+    assert!(((call_deduced_3(Some(twice_1), 7,)) == (14)));
+    assert!(((call_forwarded_4(Some(square_0), 6,)) == (36)));
     let mut h: Holder = Holder { f: Some(twice_1) };
-    assert!(((unsafe { Holder::run(&raw const h, 8,) }) == (16)));
+    assert!(((Holder::run(&raw const h, 8,)) == (16)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

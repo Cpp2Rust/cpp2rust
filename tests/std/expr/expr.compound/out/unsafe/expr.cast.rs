@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -15,16 +16,13 @@ pub unsafe fn take_1(r: *mut i32) {
 pub unsafe fn test_2() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    (unsafe { set_0((cr).cast_mut()) });
+    set_0((cr).cast_mut());
     assert!(((v) == (7)));
-    (unsafe { take_1((cr).cast_mut()) });
+    take_1((cr).cast_mut());
     assert!(((v) == (8)));
     let mut vec_: Vec<i32> = Vec::from([1]);
     let cvec: *const Vec<i32> = &vec_;
-    {
-        let mut __tmp_0: i32 = 2;
-        (*(&raw const (*cvec)).cast_mut()).push_moved(&mut __tmp_0)
-    };
+    (*(&raw const (*cvec)).cast_mut()).push_moved(&mut 2);
     assert!(((vec_.len()) == (2_usize)));
 }
 pub fn main() {
@@ -34,7 +32,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_2() });
+    test_2();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -63,12 +64,12 @@ unsafe fn main_0() -> i32 {
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
-    (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
+    f_0(Vec::from([1, 2, 3, 4]));
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
-    (unsafe { Holder::operator_assign_1(&raw mut h, &mut p) });
+    Holder::operator_assign_1(&raw mut h, &mut p);
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
-    assert!(((unsafe { sum_1(&p,) }) == (3)));
+    assert!(((sum_1(&p,)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;

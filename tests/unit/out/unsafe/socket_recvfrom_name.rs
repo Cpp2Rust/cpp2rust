@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -224,14 +225,12 @@ unsafe fn main_0() -> i32 {
             (&mut len as *mut libc::socklen_t)
         )) == (0))
     );
-    (unsafe {
-        check_from_0(
-            receiver,
-            sender,
-            (&mut addr as *mut libc::sockaddr_storage),
-            len,
-        )
-    });
+    check_from_0(
+        receiver,
+        sender,
+        (&mut addr as *mut libc::sockaddr_storage),
+        len,
+    );
     received = (0 as libc::c_char);
     assert!(
         ((libc::send(

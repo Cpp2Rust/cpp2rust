@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -237,14 +238,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     assert!(
-        ((unsafe {
+        (({
             let mut _c: Counted = ZeroInitialization::zero_init();
             Counted::constructor_2(&raw mut _c, LvalueRef::bind(&a));
             by_value_2(ParameterObject::bind(&mut _c))
         }) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (4)));
-    object!(e, Counted, |e| (unsafe { make_3(e, 5,) }));
+    object!(e, Counted, |e| make_3(e, 5,));
     assert!(((e.v) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     object!(f, Counted::constructor_1(6));
@@ -300,7 +301,7 @@ unsafe fn main_0() -> i32 {
     assert!(((t1.copied_from) == (2)));
     let ct: Tracked = <Tracked>::default();
     object!(t3, Tracked::constructor_2(LvalueRef::bind(&ct)));
-    (unsafe { touch_1((&ct as *const Tracked)) });
+    touch_1((&ct as *const Tracked));
     assert!(((ct.copied_from) == (2)));
     let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(der, Derived::constructor_1());
@@ -338,16 +339,7 @@ unsafe fn main_0() -> i32 {
         let len_0 = selfs.len();
         selfs.reserve_exact(2_usize - len_0 as usize);
     };
-    {
-        let mut __tmp_3: SelfPtr = ZeroInitialization::zero_init();
-        match (({
-            SelfPtr::constructor_1(&raw mut __tmp_3);
-            &mut __tmp_3
-        } as *mut SelfPtr),)
-        {
-            (__tmp_2,) => selfs.push_moved(__tmp_2),
-        }
-    };
+    selfs.push_moved(temporary!(SelfPtr::constructor_1()));
     object!(self_src, SelfPtr::constructor_1());
     selfs.push_copied(&mut self_src);
     assert!(
@@ -359,16 +351,7 @@ unsafe fn main_0() -> i32 {
         let len_0 = temps.len();
         temps.reserve_exact(1_usize - len_0 as usize);
     };
-    {
-        let mut __tmp_5: Counted = ZeroInitialization::zero_init();
-        match (({
-            Counted::constructor_1(&raw mut __tmp_5, 30);
-            &mut __tmp_5
-        } as *mut Counted),)
-        {
-            (__tmp_4,) => temps.push_moved(__tmp_4),
-        }
-    };
+    temps.push_moved(temporary!(Counted::constructor_1(30)));
     assert!(
         ((temps[(0_usize)].v) == (30))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3)))

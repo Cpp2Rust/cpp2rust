@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -131,20 +132,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { early_0(-1_i32,) }) == (-1_i32)));
-    assert!(((unsafe { early_0(5,) }) == (100)));
-    assert!(((unsafe { from_loop_1(2,) }) == (999)));
-    assert!(((unsafe { from_loop_1(10,) }) == (7)));
-    assert!(((unsafe { from_switch_2(1,) }) == (10)));
-    assert!(((unsafe { from_switch_2(2,) }) == (999)));
+    assert!(((early_0(-1_i32,)) == (-1_i32)));
+    assert!(((early_0(5,)) == (100)));
+    assert!(((from_loop_1(2,)) == (999)));
+    assert!(((from_loop_1(10,)) == (7)));
+    assert!(((from_switch_2(1,)) == (10)));
+    assert!(((from_switch_2(2,)) == (999)));
     let mut value: i32 = 42;
     let mut w: wrapper = wrapper {
         item: (&mut value as *mut i32),
     };
-    assert!(((unsafe { via_pointer_3((&mut w as *mut wrapper), 0,) }) == (42)));
-    assert!(((unsafe { via_pointer_3((&mut w as *mut wrapper), 1,) }) == (-1_i32)));
-    assert!(((unsafe { via_arrays_4(0,) }) == (11)));
-    assert!(((unsafe { via_arrays_4(1,) }) == (-1_i32)));
+    assert!(((via_pointer_3((&mut w as *mut wrapper), 0,)) == (42)));
+    assert!(((via_pointer_3((&mut w as *mut wrapper), 1,)) == (-1_i32)));
+    assert!(((via_arrays_4(0,)) == (11)));
+    assert!(((via_arrays_4(1,)) == (-1_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -3620,10 +3620,6 @@ ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
                      value);
 }
 
-const char *ConverterRefCount::GetConstructorWrite() const {
-  return "this.write";
-}
-
 std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
                                                       std::string_view name) {
   std::string type_name;

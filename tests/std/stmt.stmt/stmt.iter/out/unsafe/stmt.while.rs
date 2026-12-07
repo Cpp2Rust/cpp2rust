@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -40,11 +41,9 @@ pub unsafe fn test_2() {
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
-        if !(unsafe {
-            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
-                &raw const condition,
-            )
-        }) {
+        if !(p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
+            &raw const condition,
+        )) {
             break;
         }
         iterations.prefix_inc();
@@ -94,9 +93,8 @@ pub unsafe fn test_5() {
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
-        if !(unsafe {
-            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&raw const condition)
-        }) {
+        if !(p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&raw const condition))
+        {
             break;
         }
         remaining.prefix_dec();
@@ -122,8 +120,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_2() });
-    (unsafe { test_5() });
+    test_2();
+    test_5();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

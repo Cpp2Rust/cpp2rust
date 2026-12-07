@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -89,10 +90,7 @@ unsafe fn main_0() -> i32 {
         a = 5;
         &mut v1
     });
-    {
-        let mut __tmp_0: i32 = 3;
-        v2.push_moved(&mut __tmp_0)
-    };
+    v2.push_moved(&mut 3);
     assert!(((a) == (5)));
     assert!(((v1.len()) == (2_usize)));
     assert!(((v2.len()) == (3_usize)));
@@ -107,19 +105,12 @@ unsafe fn main_0() -> i32 {
     p2.first = 10;
     assert!(((p1.first) == (1)));
     assert!(((p2.first) == (10)));
+    assert!(((twice_0(&mut { (a as i64) },)) == (10_i64)));
     assert!(
-        ((unsafe {
-            let mut _v: i64 = (a as i64);
-            twice_0(&mut _v)
-        }) == (10_i64))
-    );
-    assert!(
-        ((unsafe {
-            sum_1(&{
-                a = 7;
-                p1
-            })
-        }) == (3))
+        ((sum_1(&{
+            a = 7;
+            p1
+        },)) == (3))
     );
     assert!(((a) == (7)));
     object!(c, Counted, |c| {

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -66,13 +67,10 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     }
                     __it
                 };
-                assert!(
-                    match ((&mut items.end() as *const UnsafeRandomAccessIterator<u32>),) {
-                        (__tmp_2,) => {
-                            NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_2).bind())
-                        }
-                    }
-                );
+                assert!(NotEqualComparable::is_not_equal(
+                    (&mut it).bind(),
+                    (&mut { items.end() }).bind()
+                ));
                 (*code.offset((i) as isize)) = ((it.iter_distance(&items.begin())) as u32);
                 {
                     let mut __tmp_3 = { <UnsafeRandomAccessIterator<u32>>::from((it).clone()) };
@@ -91,9 +89,10 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
-        'loop_: while match ((&mut (*v).end() as *const UnsafeRandomAccessIterator<i32>),) {
-            (__tmp_4,) => NotEqualComparable::is_not_equal((&mut it).bind(), (__tmp_4).bind()),
-        } {
+        'loop_: while NotEqualComparable::is_not_equal(
+            (&mut it).bind(),
+            (&mut { (*v).end() }).bind(),
+        ) {
             'for_body: {
                 s += (*it.iter_deref());
             }
@@ -111,23 +110,23 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { median_0(1, 5, 7,) }) == (1)));
-    assert!(((unsafe { median_0(1, 5, 0,) }) == (5)));
-    assert!(((unsafe { median_0(1, 5, 3,) }) == (3)));
-    assert!(((unsafe { at_least_1(1, 3,) }) == (3)));
-    assert!(((unsafe { at_least_1(4, 3,) }) == (4)));
-    assert!(((unsafe { assign_2(true, 5,) }) == (62)));
-    assert!(((unsafe { assign_2(false, 5,) }) == (16)));
+    assert!(((median_0(1, 5, 7,)) == (1)));
+    assert!(((median_0(1, 5, 0,)) == (5)));
+    assert!(((median_0(1, 5, 3,)) == (3)));
+    assert!(((at_least_1(1, 3,)) == (3)));
+    assert!(((at_least_1(4, 3,)) == (4)));
+    assert!(((assign_2(true, 5,)) == (62)));
+    assert!(((assign_2(false, 5,)) == (16)));
     let mut sigma: [u32; 4] = [2_u32, 0_u32, 3_u32, 1_u32];
     let mut code: [u32; 4] = [0_u32; 4];
-    (unsafe { lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr()) });
+    lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
     assert!(
         ((((code[(0) as usize]) == (2_u32)) && ((code[(1) as usize]) == (0_u32)))
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
     let mut v: Vec<i32> = Vec::from([1, 2, 3]);
-    assert!(((unsafe { sum_4(&mut v,) }) == (6)));
+    assert!(((sum_4(&mut v,)) == (6)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -16,7 +17,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut __decomp_1: (i32, bool) = (unsafe { make_std_pair_0(5) });
+    let mut __decomp_1: (i32, bool) = make_std_pair_0(5);
     let value: *mut i32 = &mut *__decomp_1.get_mut::<0>();
     let positive: *mut bool = &mut *__decomp_1.get_mut::<1>();
     assert!(((*value) == (5)));

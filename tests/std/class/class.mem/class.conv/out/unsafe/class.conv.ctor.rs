@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -78,7 +79,7 @@ pub unsafe fn test_1() {
     };
     assert!(((copied.0.value) == (3)) && ((copied.1) == (4_i64)));
     let mut moved: (p1_implicit_conversion_by_constructor_Meters, i64) =
-        match ((&mut (6, 7) as *mut (i32, i32)),) {
+        match ((&mut { (6, 7) } as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 object!(
                     __first,
@@ -118,7 +119,7 @@ pub unsafe fn test_2() {
     object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
     assert!(((cast.degrees) == (4)));
     let mut converted: (p2_explicit_constructor_Celsius, i32) =
-        match ((&mut (5, 6) as *mut (i32, i32)),) {
+        match ((&mut { (5, 6) } as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 object!(__first, p2_explicit_constructor_Celsius, |__this| {
                     ConstructibleFrom::construct(
@@ -186,9 +187,7 @@ pub unsafe fn test_3() {
         ))
     );
     assert!(((direct.from) == (1)));
-    let mut copied: p2_explicit_constructor_and_conversion_function_Target = (unsafe {
-        p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( &raw const source , )
-    });
+    let mut copied : p2_explicit_constructor_and_conversion_function_Target = p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( &raw const source , ) ;
     assert!(((copied.from) == (2)));
 }
 pub fn main() {
@@ -198,10 +197,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_2() });
-    (unsafe { test_3() });
+    test_0();
+    test_1();
+    test_2();
+    test_3();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

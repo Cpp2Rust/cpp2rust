@@ -157,8 +157,16 @@ struct ExprRule {
   // evaluated before them. Values computed from others, which the body may
   // evaluate more than once, are bound too. Arguments a conditional init would
   // skip are bound without constructing init. args are those of expr.
+  // With temporaries_in_place, the temporaries that the body takes the address
+  // of are constructed where the body uses them, instead of being bound.
   std::vector<bool> argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
-                               llvm::ArrayRef<clang::Expr *> args) const;
+                               llvm::ArrayRef<clang::Expr *> args,
+                               bool temporaries_in_place) const;
+
+  // Whether the body is a single expression without blocks, so that only its
+  // conditional placeholders are in a temporary scope of their own: those in
+  // closures, branches and the right operands of && and ||.
+  bool isFlatExpression() const;
 
   // Whether the body takes a pointer to arg, argument i of expr, rather than
   // its value.

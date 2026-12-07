@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -21,7 +22,7 @@ unsafe fn main_0() -> i32 {
     let mut value: i32 = 41;
     let mut opaque: *mut ::libc::c_void = ((&mut value as *mut i32) as *mut ::libc::c_void);
     let mut typed: *mut i32 = (opaque as *mut i32);
-    assert!(((unsafe { bump_0(opaque,) }) == (42)));
+    assert!(((bump_0(opaque,)) == (42)));
     assert!(((*typed) == (42)));
     (*typed) = 7;
     assert!(((value) == (7)));

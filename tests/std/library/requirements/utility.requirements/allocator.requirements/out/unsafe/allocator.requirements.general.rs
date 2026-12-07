@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -25,13 +26,13 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
 comparisons!(
     p16_rebind_member_Alloc_std_pair_const_int__int__,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
             operator_eq_0(_a, __rhs)
         })
     },
     is_not_equal = |__lhs, __rhs| {
-        !(unsafe {
+        !({
             let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
             operator_eq_0(_a, __rhs)
         })
@@ -103,8 +104,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_2() });
+    test_1();
+    test_2();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

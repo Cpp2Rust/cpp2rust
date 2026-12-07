@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -90,59 +91,49 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { used_0(<A>::default(),) }) == (1)));
+    assert!(((used_0(<A>::default(),)) == (1)));
     assert!(
-        ((unsafe {
-            used_0({
+        ((used_0({
+            let mut __v: A = ZeroInitialization::zero_init();
+            A::constructor_2(&raw mut __v, 5);
+            __v
+        },)) == (5))
+    );
+    assert!(((used_1(<B>::default(),)) == (2)));
+    assert!(
+        ((scaled_2(
+            {
                 let mut __v: A = ZeroInitialization::zero_init();
-                A::constructor_2(&raw mut __v, 5);
+                A::constructor_2(&raw mut __v, 3);
                 __v
-            })
-        }) == (5))
-    );
-    assert!(((unsafe { used_1(<B>::default(),) }) == (2)));
-    assert!(
-        ((unsafe {
-            scaled_2(
-                {
-                    let mut __v: A = ZeroInitialization::zero_init();
-                    A::constructor_2(&raw mut __v, 3);
-                    __v
-                },
-                (::std::mem::size_of::<A>() as i32),
-            )
-        }) == ((3) * (::std::mem::size_of::<A>() as i32)))
+            },
+            (::std::mem::size_of::<A>() as i32),
+        )) == ((3) * (::std::mem::size_of::<A>() as i32)))
     );
     assert!(
-        ((unsafe {
-            scaled_2(
-                {
-                    let mut __v: A = ZeroInitialization::zero_init();
-                    A::constructor_2(&raw mut __v, 3);
-                    __v
-                },
-                2,
-            )
-        }) == (6))
-    );
-    assert!(
-        ((unsafe {
-            always_given_3({
-                let mut __v: NoDefault = ZeroInitialization::zero_init();
-                NoDefault::constructor_1(&raw mut __v, 3);
+        ((scaled_2(
+            {
+                let mut __v: A = ZeroInitialization::zero_init();
+                A::constructor_2(&raw mut __v, 3);
                 __v
-            })
-        }) == (3))
+            },
+            2,
+        )) == (6))
+    );
+    assert!(
+        ((always_given_3({
+            let mut __v: NoDefault = ZeroInitialization::zero_init();
+            NoDefault::constructor_1(&raw mut __v, 3);
+            __v
+        },)) == (3))
     );
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
-        ((unsafe {
-            S_NoDefault_::get(&raw const s, {
-                let mut __v: NoDefault = ZeroInitialization::zero_init();
-                NoDefault::constructor_1(&raw mut __v, 4);
-                __v
-            })
-        }) == (5))
+        ((S_NoDefault_::get(&raw const s, {
+            let mut __v: NoDefault = ZeroInitialization::zero_init();
+            NoDefault::constructor_1(&raw mut __v, 4);
+            __v
+        },)) == (5))
     );
     return 0;
 }

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -20,8 +21,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { a_value_1() }) == (7)));
-    assert!(((unsafe { b_value_2() }) == (9)));
+    assert!(((a_value_1()) == (7)));
+    assert!(((b_value_2()) == (9)));
     return 0;
 }
 pub type anon_3 = u32;

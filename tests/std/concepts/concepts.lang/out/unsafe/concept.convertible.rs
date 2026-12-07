@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -46,33 +47,33 @@ impl p1_convertible_to_Ratio {
 comparisons!(
     p1_convertible_to_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            == (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            == (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            != (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            != (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            < (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            < (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            > (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            > (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            <= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            <= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
-            >= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
+            >= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) }),
-            &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }),
+            &(p1_convertible_to_Ratio::to_i32(&raw const (*__lhs))),
+            &(p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))),
         ))
     },
 );
@@ -83,27 +84,27 @@ pub unsafe fn to_meters_0(mut meters: p1_convertible_to_Meters) -> p1_convertibl
     return meters;
 }
 pub unsafe fn test_1() {
-    let mut meters: p1_convertible_to_Meters = (unsafe {
-        to_meters_0({
-            let mut __v: p1_convertible_to_Meters = ZeroInitialization::zero_init();
-            p1_convertible_to_Meters::constructor_1(&raw mut __v, 7);
-            __v
-        })
+    let mut meters: p1_convertible_to_Meters = to_meters_0({
+        let mut __v: p1_convertible_to_Meters = ZeroInitialization::zero_init();
+        p1_convertible_to_Meters::constructor_1(&raw mut __v, 7);
+        __v
     });
     assert!(((meters.value) == (7)));
     let mut ratio: p1_convertible_to_Ratio = p1_convertible_to_Ratio {
         numerator: 8,
         denominator: 4,
     };
-    let mut value: i32 = (unsafe { p1_convertible_to_Ratio::to_i32(&raw const ratio) });
+    let mut value: i32 = p1_convertible_to_Ratio::to_i32(&raw const ratio);
     assert!(((value) == (2)));
-    let mut converted: (p1_convertible_to_Meters, i32) = match ((&mut (
-        3,
-        (p1_convertible_to_Ratio {
-            numerator: 10,
-            denominator: 5,
-        }),
-    )
+    let mut converted: (p1_convertible_to_Meters, i32) = match ((&mut {
+        (
+            3,
+            (p1_convertible_to_Ratio {
+                numerator: 10,
+                denominator: 5,
+            }),
+        )
+    }
         as *mut (i32, p1_convertible_to_Ratio)),)
     {
         (__tmp_0,) => {
@@ -144,7 +145,7 @@ pub unsafe fn test_2() {
         )
     };
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
-    let mut flags: (bool, f64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
+    let mut flags: (bool, f64) = match ((&mut { (3, 4) } as *mut (i32, i32)),) {
         (__tmp_1,) => {
             object!(__first, bool, |__this| ConstructibleFrom::construct(
                 __this,
@@ -169,8 +170,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_1() });
-    (unsafe { test_2() });
+    test_1();
+    test_2();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -71,8 +72,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),])) }) == (6)));
-    assert!(((unsafe { sum_ptr_2(2, Box::new([(4).into(), (5).into(),])) }) == (9)));
+    assert!(((sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),]))) == (6)));
+    assert!(((sum_ptr_2(2, Box::new([(4).into(), (5).into(),]))) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

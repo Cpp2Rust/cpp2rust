@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -42,24 +43,18 @@ unsafe fn main_0() -> i32 {
                 if (select_receiver != 0) {
                     {
                         let mut __tmp_0 = {
-                            (unsafe {
-                                receiver_0(
-                                    (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
-                                    (&mut v as *mut Vec<i32>),
-                                    (&mut a as *mut i32),
-                                )
-                            })
+                            receiver_0(
+                                (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
+                                (&mut v as *mut Vec<i32>),
+                                (&mut a as *mut i32),
+                            )
                         };
                         let mut __tmp_1 = {
-                            <UnsafeBidirectionalIterator<(i32, Vec<i32>)>>::from(
-                                (unsafe {
-                                    hint_1(
-                                        (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
-                                        (&mut v as *mut Vec<i32>),
-                                        (&mut b as *mut i32),
-                                    )
-                                }),
-                            )
+                            <UnsafeBidirectionalIterator<(i32, Vec<i32>)>>::from(hint_1(
+                                (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
+                                (&mut v as *mut Vec<i32>),
+                                (&mut b as *mut i32),
+                            ))
                         };
                         let mut __tmp_2 = { (1, (v).clone()) };
                         let _ = (__tmp_1).clone();
@@ -67,29 +62,22 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let _ = <UnsafeBidirectionalIterator<(i32, Vec<i32>)>>::from(
-                            (unsafe {
-                                hint_1(
-                                    (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
-                                    (&mut v as *mut Vec<i32>),
-                                    (&mut b as *mut i32),
-                                )
-                            }),
-                        );
+                        let _ = <UnsafeBidirectionalIterator<(i32, Vec<i32>)>>::from(hint_1(
+                            (&mut m as *mut UnsafeMap<i32, (i32, Vec<i32>)>),
+                            (&mut v as *mut Vec<i32>),
+                            (&mut b as *mut i32),
+                        ));
                         m.emplace((1, (v).clone())).0
                     };
                 }
                 let inserted: *const Vec<i32> = &raw const (*m.get(&1).expect("out of range!")).1;
-                (unsafe {
-                    libc::printf(
-                        c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr()
-                            as *const libc::c_char,
-                        (a),
-                        (b),
-                        (v[(2_usize)]),
-                        ((&(*inserted))[(2_usize)]),
-                    )
-                });
+                libc::printf(
+                    c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
+                    (a),
+                    (b),
+                    (v[(2_usize)]),
+                    ((&(*inserted))[(2_usize)]),
+                );
             }
             select_receiver.prefix_dec();
         }

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -21,8 +22,7 @@ impl p2_non_const_conversion_function_Gauge {
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
-    let mut converted: i64 =
-        (unsafe { p2_non_const_conversion_function_Gauge::to_i64(&raw mut gauge) });
+    let mut converted: i64 = p2_non_const_conversion_function_Gauge::to_i64(&raw mut gauge);
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }
@@ -42,28 +42,28 @@ impl p2_implicit_conversion_function_Ratio {
 comparisons!(
     p2_implicit_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            == (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            == (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            != (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            != (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            < (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            < (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            > (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            > (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            <= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            <= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-            >= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
+        ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
+            >= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
 pub unsafe fn test_1() {
@@ -71,8 +71,7 @@ pub unsafe fn test_1() {
         numerator: 9,
         denominator: 3,
     };
-    let mut value: i32 =
-        (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const ratio) });
+    let mut value: i32 = p2_implicit_conversion_function_Ratio::to_i32(&raw const ratio);
     assert!(((value) == (3)));
     let mut source: (
         p2_implicit_conversion_function_Ratio,
@@ -128,9 +127,9 @@ pub unsafe fn test_2() {
         p2_explicit_conversion_function_Flag { value: 1 };
     let mut off: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 0 };
-    assert!((unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on,) }));
-    assert!(!(unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const off,) }));
-    let mut cast: bool = (unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on) });
+    assert!(p2_explicit_conversion_function_Flag::to_bool(&raw const on,));
+    assert!(!(p2_explicit_conversion_function_Flag::to_bool(&raw const off,)));
+    let mut cast: bool = p2_explicit_conversion_function_Flag::to_bool(&raw const on);
     assert!(cast);
 }
 #[repr(C)]
@@ -182,12 +181,12 @@ pub unsafe fn test_3() {
     object!(
         celsius,
         p2_conversion_function_to_class_Celsius,
-        |celsius| (unsafe {
+        |celsius| {
             p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
                 &raw const kelvin,
                 celsius,
             )
-        })
+        }
     );
     assert!(((celsius.degrees) == (27)));
 }
@@ -205,8 +204,7 @@ impl p1_conversion_function_to_reference_Holder {
 pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =
         p1_conversion_function_to_reference_Holder { value: 1 };
-    let ref_: *mut i32 =
-        (unsafe { p1_conversion_function_to_reference_Holder::to_pmuti32(&raw mut holder) });
+    let ref_: *mut i32 = p1_conversion_function_to_reference_Holder::to_pmuti32(&raw mut holder);
     (*ref_) = 5;
     assert!(((holder.value) == (5)));
 }
@@ -217,11 +215,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_2() });
-    (unsafe { test_3() });
-    (unsafe { test_4() });
+    test_0();
+    test_1();
+    test_2();
+    test_3();
+    test_4();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

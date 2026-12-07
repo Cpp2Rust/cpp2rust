@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -38,7 +39,7 @@ impl Key {
 }
 comparisons!(
     Key,
-    is_less = |__lhs, __rhs| { (unsafe { Key::operator_lt(&raw const (*__lhs), __rhs,) }) },
+    is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
@@ -77,7 +78,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_1: Key = ZeroInitialization::zero_init();
         (*match (({
-            (unsafe { make_key_3(&raw mut __tmp_1, 4) });
+            make_key_3(&raw mut __tmp_1, 4);
             &mut __tmp_1
         } as *mut Key),)
         {
@@ -87,7 +88,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3: Key = ZeroInitialization::zero_init();
         (*match (({
-            (unsafe { make_key_3(&raw mut __tmp_3, 4) });
+            make_key_3(&raw mut __tmp_3, 4);
             &mut __tmp_3
         } as *mut Key),)
         {
@@ -156,14 +157,12 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))
             as i32))
         != 0;
-    (unsafe {
-        libc::printf(
-            c"%d %d %d\n".as_ptr() as *const libc::c_char,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)),
-        )
-    });
+    libc::printf(
+        c"%d %d %d\n".as_ptr() as *const libc::c_char,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)),
+    );
     return if ok { 0 } else { 1 };
 }
 pub unsafe fn __cpp2rust_init_globals() {

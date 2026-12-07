@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -80,12 +81,10 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
         .v) == (3))
     );
-    (unsafe {
-        Holder::set(
-            &raw mut h,
-            (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
-        )
-    });
+    Holder::set(
+        &raw mut h,
+        (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
+    );
     assert!(
         (((*(*hp)
             .data
@@ -106,8 +105,8 @@ unsafe fn main_0() -> i32 {
         .v) == (5))
     );
     match (
-        (&mut (*(unsafe { pick_holder_1(hp) })).data as *mut Option<Box<Data>>),
-        { (unsafe { make_data_2(6) }) },
+        (&mut (*pick_holder_1(hp)).data as *mut Option<Box<Data>>),
+        { make_data_2(6) },
     ) {
         (__tmp_1, mut __tmp_2) => {
             (*__tmp_1) = if __tmp_2.is_null() {

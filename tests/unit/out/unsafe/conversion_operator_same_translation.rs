@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -46,18 +47,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 65 };
-    let mut a: libc::c_char = (unsafe { S::to_libcc_char(&raw const s) });
-    let mut b: u8 = (unsafe { S::to_u8(&raw const s) });
+    let mut a: libc::c_char = S::to_libcc_char(&raw const s);
+    let mut b: u8 = S::to_u8(&raw const s);
     assert!(((a as i32) == (('A' as libc::c_char) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        ((((unsafe { S::to_libcc_char(&raw const s,) }) as i32)
-            + ((unsafe { S::to_u8(&raw const s,) }) as i32))
-            == (131))
+        (((S::to_libcc_char(&raw const s,) as i32) + (S::to_u8(&raw const s,) as i32)) == (131))
     );
     let mut t: T = T { v: 3 };
-    let mut c: i64 = (unsafe { T::to_i64_1(&raw const t) });
-    let mut d: i64 = (unsafe { T::to_i64_2(&raw const t) });
+    let mut c: i64 = T::to_i64_1(&raw const t);
+    let mut d: i64 = T::to_i64_2(&raw const t);
     assert!(((c) == (3_i64)));
     assert!(((d) == (4_i64)));
     return 0;

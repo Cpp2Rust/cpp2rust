@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -18,7 +19,7 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe { (*this).f.call() });
+        (*this).f.call();
     }
 }
 #[repr(C)]
@@ -29,7 +30,7 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     unsafe fn destroy(this: *mut Self) {
-        (unsafe { (*this).f.call() });
+        (*this).f.call();
     }
 }
 #[repr(C)]
@@ -42,7 +43,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
         (*this).calls.postfix_inc();
-        return (unsafe { (*this).f.call(x) });
+        return (*this).f.call(x);
     }
 }
 #[repr(C)]
@@ -55,7 +56,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
         (*this).calls.postfix_inc();
-        return (unsafe { (*this).f.call(x) });
+        return (*this).f.call(x);
     }
 }
 #[repr(C)]
@@ -86,7 +87,7 @@ pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
             let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
         },
         |mut x: i32| -> i32 {
-            return ((unsafe { fn_.call(x) }) + (1));
+            return ((fn_.call(x)) + (1));
         }
     );
 }
@@ -96,7 +97,7 @@ pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
             let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
         },
         |mut x: i32| -> i32 {
-            return ((unsafe { fn_.call(x) }) + (1));
+            return ((fn_.call(x)) + (1));
         }
     );
 }
@@ -129,9 +130,7 @@ unsafe fn main_0() -> i32 {
             }),
             calls: 0,
         };
-    assert!(
-        ((unsafe { Holder__lambda_at_lambda_as_field_cpp_39_12__::call(&raw mut n, 2,) }) == (3))
-    );
+    assert!(((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(&raw mut n, 2,)) == (3)));
     assert!(((n.calls) == (1)));
     let mut cleaned: i32 = 0;
     {
@@ -165,27 +164,21 @@ unsafe fn main_0() -> i32 {
             calls: 0,
         };
     factor = 100;
-    assert!(
-        ((unsafe { Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 2,) }) == (6))
-    );
-    assert!(
-        ((unsafe { Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 5,) }) == (15))
-    );
+    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 2,)) == (6)));
+    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 5,)) == (15)));
     assert!(((h.calls) == (2)));
-    let mut w: FnPtr<fn(i32) -> i32> = (unsafe {
-        wrap_0(lambda!(
-            {
-                let factor: i32 = factor;
-            },
-            |mut x: i32| -> i32 {
-                return ((x) * (factor));
-            }
-        ))
-    });
+    let mut w: FnPtr<fn(i32) -> i32> = wrap_0(lambda!(
+        {
+            let factor: i32 = factor;
+        },
+        |mut x: i32| -> i32 {
+            return ((x) * (factor));
+        }
+    ));
     factor = 7;
-    assert!(((unsafe { w.call(2,) }) == (201)));
-    let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_1(w.copy_from()) });
-    assert!(((unsafe { ww.call(2,) }) == (202)));
+    assert!(((w.call(2,)) == (201)));
+    let mut ww: FnPtr<fn(i32) -> i32> = wrap_1(w.copy_from());
+    assert!(((ww.call(2,)) == (202)));
     object!(
         m,
         Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_1(FnPtr::<fn(i32) -> i32>::new(
@@ -200,7 +193,7 @@ unsafe fn main_0() -> i32 {
         m2,
         Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRef::bind(&mut m))
     );
-    assert!(((unsafe { m2.f.call(3,) }) == (6)));
+    assert!(((m2.f.call(3,)) == (6)));
     assert!(((m2.moves) == (1)));
     return 0;
 }

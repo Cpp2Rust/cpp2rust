@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -81,70 +82,46 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
 comparisons!(
     p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
     is_equal = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) == (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) == (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) != (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) != (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
     is_less = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) < (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) < (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
     is_greater = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) > (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) > (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) <= (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) <= (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__lhs),
-            )
-        }) >= (unsafe {
-            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                &raw const (*__rhs),
-            )
-        }))
+        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__lhs),
+        )) >= (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+            &raw const (*__rhs),
+        )))
     },
 );
 pub unsafe fn test_7() {
@@ -156,11 +133,9 @@ pub unsafe fn test_7() {
         });
         'switch: {
             match {
-                (unsafe {
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                        &raw const selector,
-                    )
-                })
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    &raw const selector,
+                )
             } {
                 __v if __v == 2 => {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_4))
@@ -186,7 +161,7 @@ pub static mut matching_case_runs_8: std::cell::LazyCell<i32> =
 pub static mut other_case_runs_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_10() {
-    (unsafe { LifetimeTracked::reset() });
+    LifetimeTracked::reset();
     let mut selector: i32 = 9;
     {
         object!(guard, LifetimeTracked::constructor_1());
@@ -196,7 +171,7 @@ pub unsafe fn test_10() {
                 __v if __v == 2 => {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_8))
                         .prefix_inc();
-                    (unsafe { LifetimeTracked::use_(&raw const guard) });
+                    LifetimeTracked::use_(&raw const guard);
                     assert!(((guard.uses) == (1)));
                     assert!(((selector) == (2)));
                     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
@@ -247,10 +222,10 @@ pub unsafe fn classify_11(mut x: i32) -> i32 {
     return r;
 }
 pub unsafe fn test_12() {
-    assert!(((unsafe { classify_11(1,) }) == (-1_i32)));
-    assert!(((unsafe { classify_11(2,) }) == (22)));
-    assert!(((unsafe { classify_11(3,) }) == (33)));
-    assert!(((unsafe { classify_11(0,) }) == (0)));
+    assert!(((classify_11(1,)) == (-1_i32)));
+    assert!(((classify_11(2,)) == (22)));
+    assert!(((classify_11(3,)) == (33)));
+    assert!(((classify_11(0,)) == (0)));
 }
 pub fn main() {
     unsafe {
@@ -259,9 +234,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_12() });
-    (unsafe { test_7() });
-    (unsafe { test_10() });
+    test_12();
+    test_7();
+    test_10();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

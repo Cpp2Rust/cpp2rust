@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -27,8 +28,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut out: i32 =
-        (*(unsafe { foo_0((&mut (*p1.offset((1) as isize)) as *mut i32)) }).offset((3) as isize));
+    let mut out: i32 = (*foo_0((&mut (*p1.offset((1) as isize)) as *mut i32)).offset((3) as isize));
     {
         let __p = p1;
         if !__p.is_null() {

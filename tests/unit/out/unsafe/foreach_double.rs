@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -14,18 +15,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_0: i32 = 1;
-        v.push_moved(&mut __tmp_0)
-    };
-    {
-        let mut __tmp_1: i32 = 2;
-        v.push_moved(&mut __tmp_1)
-    };
-    {
-        let mut __tmp_2: i32 = 3;
-        v.push_moved(&mut __tmp_2)
-    };
+    v.push_moved(&mut 1);
+    v.push_moved(&mut 2);
+    v.push_moved(&mut 3);
     let mut square: i32 = 0;
     'loop_: for e1 in IterRange::new(v.begin(), v.end()) {
         let mut e1: i32 = (*e1.iter_deref());

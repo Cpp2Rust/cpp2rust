@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -85,9 +86,7 @@ pub unsafe fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             Destructible::destroy(__p)
         });
-        if (unsafe {
-            p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition)
-        }) {
+        if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
@@ -104,9 +103,7 @@ pub unsafe fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             Destructible::destroy(__p)
         });
-        if (unsafe {
-            p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition)
-        }) {
+        if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
             assert!(((condition.value) == (6)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));
@@ -137,7 +134,7 @@ pub unsafe fn test_8() {
     assert!(((index) == (42)));
 }
 pub unsafe fn test_9() {
-    (unsafe { LifetimeTracked::reset() });
+    LifetimeTracked::reset();
     object!(scoped, LifetimeTracked::constructor_1());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     {
@@ -162,7 +159,7 @@ pub unsafe fn test_9() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (5)));
-    (unsafe { LifetimeTracked::use_(&raw const scoped) });
+    LifetimeTracked::use_(&raw const scoped);
     assert!(((scoped.uses) == (1)));
 }
 pub unsafe fn test_10() {
@@ -182,18 +179,18 @@ pub unsafe fn test_10() {
     assert!(((depth) == (111)));
 }
 pub unsafe fn test_11() {
-    (unsafe { LifetimeTracked::reset() });
+    LifetimeTracked::reset();
     object!(tracked, LifetimeTracked::constructor_1());
     {
         object!(tracked, LifetimeTracked::constructor_1());
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2)));
-        (unsafe { LifetimeTracked::use_(&raw const tracked) });
+        LifetimeTracked::use_(&raw const tracked);
         assert!(((tracked.uses) == (1)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     assert!(((tracked.uses) == (0)));
-    (unsafe { LifetimeTracked::use_(&raw const tracked) });
+    LifetimeTracked::use_(&raw const tracked);
     assert!(((tracked.uses) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
 }
@@ -263,13 +260,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_7() });
-    (unsafe { test_8() });
-    (unsafe { test_9() });
-    (unsafe { test_10() });
-    (unsafe { test_11() });
-    (unsafe { test_12() });
-    (unsafe { test_16() });
+    test_7();
+    test_8();
+    test_9();
+    test_10();
+    test_11();
+    test_12();
+    test_16();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

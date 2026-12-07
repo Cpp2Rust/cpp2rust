@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -39,10 +40,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = <S>::default();
-    {
-        let mut __tmp_0: i32 = 1;
-        s.v.push_moved(&mut __tmp_0)
-    };
+    s.v.push_moved(&mut 1);
     'loop_: for e in IterRange::new(s.v.begin(), s.v.end()) {
         let mut e: i32 = (*e.iter_deref());
         s.a.postfix_inc();

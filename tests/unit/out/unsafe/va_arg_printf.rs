@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -12,7 +13,7 @@ pub unsafe fn logf_impl_0(mut fmt: *const libc::c_char, mut ap: *const VaArg) ->
 pub unsafe fn logf_1(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut result: i32 = (unsafe { logf_impl_0(fmt, ap) });
+    let mut result: i32 = logf_impl_0(fmt, ap);
     return result;
 }
 pub unsafe fn lenf_2(mut fmt: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
@@ -31,41 +32,33 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut dummy: *const libc::c_char = (c"dummy".as_ptr().cast_mut()).cast_const();
     assert!(
-        ((unsafe {
-            logf_1(
-                (c"hello %d %d".as_ptr().cast_mut()).cast_const(),
-                Box::new([(10).into(), (libc::strlen(dummy)).into()]),
-            )
-        }) == (15))
+        ((logf_1(
+            (c"hello %d %d".as_ptr().cast_mut()).cast_const(),
+            Box::new([(10).into(), (libc::strlen(dummy)).into(),])
+        )) == (15))
     );
     assert!(
-        ((unsafe {
-            logf_1(
-                (c"x %d %d".as_ptr().cast_mut()).cast_const(),
-                Box::new([(1).into(), (2).into()]),
-            )
-        }) == (3))
+        ((logf_1(
+            (c"x %d %d".as_ptr().cast_mut()).cast_const(),
+            Box::new([(1).into(), (2).into(),])
+        )) == (3))
     );
     assert!(
-        ((unsafe {
-            lenf_2(
-                (c"%s".as_ptr().cast_mut()).cast_const(),
-                Box::new([(dummy).into()]),
-            )
-        }) == (5))
+        ((lenf_2(
+            (c"%s".as_ptr().cast_mut()).cast_const(),
+            Box::new([(dummy).into(),])
+        )) == (5))
     );
     assert!(
-        ((unsafe {
-            lenf_2(
-                (c"%s".as_ptr().cast_mut()).cast_const(),
-                Box::new([(if (((*dummy.offset((0) as isize)) as i32) != 0) {
-                    dummy
-                } else {
-                    (c"".as_ptr().cast_mut() as *const libc::c_char)
-                })
-                .into()]),
-            )
-        }) == (5))
+        ((lenf_2(
+            (c"%s".as_ptr().cast_mut()).cast_const(),
+            Box::new([(if (((*dummy.offset((0) as isize)) as i32) != 0) {
+                dummy
+            } else {
+                (c"".as_ptr().cast_mut() as *const libc::c_char)
+            })
+            .into(),])
+        )) == (5))
     );
     return 0;
 }

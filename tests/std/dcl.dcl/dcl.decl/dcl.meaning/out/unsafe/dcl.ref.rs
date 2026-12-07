@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -35,7 +36,7 @@ pub unsafe fn as_lvalue_reference_3(target: *mut i32) -> *mut i32 {
 }
 pub unsafe fn test_4() {
     let mut x: i32 = 1;
-    (unsafe { assign_through_2(&mut x, 5) });
+    assign_through_2(&mut x, 5);
     assert!(((x) == (5)));
     let lvalue_of_lvalue: *mut i32 = &mut x;
     let rvalue_of_lvalue: *mut i32 = &mut x;
@@ -49,7 +50,7 @@ pub unsafe fn test_4() {
     assert!(((lvalue_of_lvalue) == (&mut x as *mut i32)));
     assert!(((rvalue_of_lvalue) == (&mut x as *mut i32)));
     assert!(((lvalue_of_rvalue) == (&mut x as *mut i32)));
-    (*(unsafe { as_lvalue_reference_3(&mut x) })) = 9;
+    (*as_lvalue_reference_3(&mut x)) = 9;
     assert!(((x) == (9)));
 }
 pub unsafe fn take_5(value: *mut i32) -> i32 {
@@ -57,13 +58,8 @@ pub unsafe fn take_5(value: *mut i32) -> i32 {
 }
 pub unsafe fn test_6() {
     let mut x: i32 = 4;
-    assert!(((unsafe { take_5(&mut x,) }) == (4)));
-    assert!(
-        ((unsafe {
-            let mut _value: i32 = 11;
-            take_5(&mut _value)
-        }) == (11))
-    );
+    assert!(((take_5(&mut x,)) == (4)));
+    assert!(((take_5(&mut 11,)) == (11)));
 }
 pub fn main() {
     unsafe {
@@ -72,10 +68,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_4() });
-    (unsafe { test_6() });
+    test_0();
+    test_1();
+    test_4();
+    test_6();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

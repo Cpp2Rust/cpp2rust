@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -28,21 +29,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((unsafe {
-            sum_ints_0(
-                1,
-                Box::new([(2).into(), (3).into(), (4).into(), (0).into()]),
-            )
-        }) == (10))
+        ((sum_ints_0(
+            1,
+            Box::new([(2).into(), (3).into(), (4).into(), (0).into(),])
+        )) == (10))
     );
-    assert!(((unsafe { sum_ints_0(100, Box::new([(0).into(),])) }) == (100)));
+    assert!(((sum_ints_0(100, Box::new([(0).into(),]))) == (100)));
     assert!(
-        ((unsafe {
-            sum_ints_0(
-                5,
-                Box::new([(5).into(), (5).into(), (5).into(), (5).into(), (0).into()]),
-            )
-        }) == (25))
+        ((sum_ints_0(
+            5,
+            Box::new([(5).into(), (5).into(), (5).into(), (5).into(), (0).into(),])
+        )) == (25))
     );
     return 0;
 }

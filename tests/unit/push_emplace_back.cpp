@@ -137,6 +137,14 @@ void emplace_from_sibling(Bytes *s) {
   v->emplace_back(p, p + 3);
 }
 
+// The pointer that is pushed is a temporary, not the reference that it is the
+// address of.
+void push_addresses(std::vector<Chunk *> *dest, std::vector<Chunk> &chunks) {
+  for (Chunk &chunk : chunks) {
+    dest->push_back(&chunk);
+  }
+}
+
 int main() {
   std::vector<std::vector<uint8_t>> vecs;
   push_param(&vecs);
@@ -240,6 +248,11 @@ int main() {
   emplace_counted(&counted);
   emplace_counted(&counted);
   assert(counted[0].seen == 0 && counted[1].seen == 1);
+
+  std::vector<Chunk *> pointers;
+  push_addresses(&pointers, chunks);
+  assert(pointers.size() == 3 && pointers[0] == &chunks[0] &&
+         pointers[2] == &chunks[2]);
 
   return 0;
 }

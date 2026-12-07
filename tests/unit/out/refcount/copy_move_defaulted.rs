@@ -489,9 +489,7 @@ impl OutOfLineDefaulted {
 }
 impl Constructor<()> for OutOfLineDefaulted {
     fn constructor(this: Ptr<Self>, _: ()) {
-        {
-            OutOfLineDefaulted::construct(this.clone());
-        }
+        OutOfLineDefaulted::construct(this.clone());
     }
 }
 impl OutOfLineDefaulted {}

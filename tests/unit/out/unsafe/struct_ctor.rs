@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -67,9 +68,9 @@ unsafe fn main_0() -> i32 {
     object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
-        (((*(unsafe { foo_0(&mut x,) })) == (3))
-            && ((*(unsafe { StructWithCtor::x1(&raw const struct_with_ctor,) })) == (2)))
-            && ((*(unsafe { StructWithCtor::x2(&raw const struct_with_ctor,) })) == (1))
+        (((*foo_0(&mut x,)) == (3))
+            && ((*StructWithCtor::x1(&raw const struct_with_ctor,)) == (2)))
+            && ((*StructWithCtor::x2(&raw const struct_with_ctor,)) == (1))
     );
     object!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));

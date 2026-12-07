@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,24 +33,22 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec()
     };
-    (unsafe { libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (s.len() - 1)) });
-    (unsafe {
-        libc::printf(
-            c"%zu %zu\n".as_ptr() as *const libc::c_char,
-            (libc::strlen((buf.as_mut_ptr()).cast_const())),
-            ({
-                let mut __tmp_1 = { (buf.as_mut_ptr()).cast_const() };
-                match s.iter().rposition(|&c| {
-                    ::std::ffi::CStr::from_ptr(__tmp_1)
-                        .to_bytes()
-                        .contains(&(c as u8))
-                }) {
-                    Some(idx) => idx,
-                    None => usize::MAX,
-                }
-            }),
-        )
-    });
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (s.len() - 1));
+    libc::printf(
+        c"%zu %zu\n".as_ptr() as *const libc::c_char,
+        (libc::strlen((buf.as_mut_ptr()).cast_const())),
+        ({
+            let mut __tmp_1 = { (buf.as_mut_ptr()).cast_const() };
+            match s.iter().rposition(|&c| {
+                ::std::ffi::CStr::from_ptr(__tmp_1)
+                    .to_bytes()
+                    .contains(&(c as u8))
+            }) {
+                Some(idx) => idx,
+                None => usize::MAX,
+            }
+        }),
+    );
     let mut lit: *const libc::c_char = (&[
         (120 as libc::c_char),
         (121 as libc::c_char),
@@ -62,7 +61,7 @@ unsafe fn main_0() -> i32 {
     let mut t: Vec<libc::c_char> =
         std::slice::from_raw_parts(lit, (0..).take_while(|&i| *lit.add(i) != 0).count() + 1)
             .to_vec();
-    (unsafe { libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (t.len() - 1)) });
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (t.len() - 1));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

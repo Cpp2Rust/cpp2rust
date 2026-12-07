@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -305,12 +306,12 @@ unsafe fn main_0() -> i32 {
     assign!(c = (*assign!(a = b)));
     assert!(((c.v) == (2)) && ((c.keep) == (300)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
-    (unsafe {
+    ({
         let _o: *const Partial = &a;
         assign!(a = *_o)
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
-    (unsafe {
+    ({
         let mut _o: Partial = ZeroInitialization::zero_init();
         Partial::constructor_1(&raw mut _o, 9, 900);
         assign!(a = _o)
@@ -340,8 +341,8 @@ unsafe fn main_0() -> i32 {
     let mut n1: NonConstAssign = <NonConstAssign>::default();
     let mut n2: NonConstAssign = <NonConstAssign>::default();
     let cn: NonConstAssign = <NonConstAssign>::default();
-    (unsafe { NonConstAssign::operator_assign_2(&raw mut n1, &mut n) });
-    (unsafe { NonConstAssign::operator_assign_3(&raw mut n2, &cn) });
+    NonConstAssign::operator_assign_2(&raw mut n1, &mut n);
+    NonConstAssign::operator_assign_3(&raw mut n2, &cn);
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = <RefQualified>::default();
@@ -385,17 +386,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
     let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
-    {
-        let mut __tmp_0: i32 = 5;
-        e1.w.push_moved(&mut __tmp_0)
-    };
+    e1.w.push_moved(&mut 5);
     assign!(e2 = e1);
     assert!(
         (((e2.w.len()) == (1_usize)) && ((e2.w[(0_usize)]) == (5))) && ((e1.w.len()) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
-    (unsafe {
+    ({
         let mut _o: Swapped = ZeroInitialization::zero_init();
         Swapped::constructor_2(&raw mut _o, LvalueRef::bind(&sw2));
         Swapped::copy_assign(&raw mut sw1, ParameterObject::bind(&mut _o))

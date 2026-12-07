@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -36,32 +37,25 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 100;
     assert!(
-        ((unsafe {
-            mixed_args_0(
-                3,
-                Box::new([
-                    (0).into(),
-                    (10).into(),
-                    (1).into(),
-                    (&mut x as *mut i32).into(),
-                    (0).into(),
-                    (20).into(),
-                ]),
-            )
-        }) == (130))
+        ((mixed_args_0(
+            3,
+            Box::new([
+                (0).into(),
+                (10).into(),
+                (1).into(),
+                (&mut x as *mut i32).into(),
+                (0).into(),
+                (20).into(),
+            ])
+        )) == (130))
     );
     let mut y: i32 = 50;
+    assert!(((mixed_args_0(1, Box::new([(1).into(), (&mut y as *mut i32).into(),]))) == (50)));
     assert!(
-        ((unsafe { mixed_args_0(1, Box::new([(1).into(), (&mut y as *mut i32).into(),])) })
-            == (50))
-    );
-    assert!(
-        ((unsafe {
-            mixed_args_0(
-                2,
-                Box::new([(0).into(), (5).into(), (0).into(), (3).into()]),
-            )
-        }) == (8))
+        ((mixed_args_0(
+            2,
+            Box::new([(0).into(), (5).into(), (0).into(), (3).into(),])
+        )) == (8))
     );
     return 0;
 }

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -37,8 +38,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { while_in_switch_break_0(0,) }) == (1006)));
-    assert!(((unsafe { while_in_switch_break_0(99,) }) == (-1_i32)));
+    assert!(((while_in_switch_break_0(0,)) == (1006)));
+    assert!(((while_in_switch_break_0(99,)) == (-1_i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

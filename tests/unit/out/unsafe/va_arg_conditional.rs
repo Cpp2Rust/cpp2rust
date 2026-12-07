@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -27,22 +28,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(
-        ((unsafe {
-            conditional_log_0(
-                1,
-                (c"%d".as_ptr().cast_mut()).cast_const(),
-                Box::new([(42).into()]),
-            )
-        }) == (42))
+        ((conditional_log_0(
+            1,
+            (c"%d".as_ptr().cast_mut()).cast_const(),
+            Box::new([(42).into(),])
+        )) == (42))
     );
     assert!(
-        ((unsafe {
-            conditional_log_0(
-                0,
-                (c"%d".as_ptr().cast_mut()).cast_const(),
-                Box::new([(99).into()]),
-            )
-        }) == (-1_i32))
+        ((conditional_log_0(
+            0,
+            (c"%d".as_ptr().cast_mut()).cast_const(),
+            Box::new([(99).into(),])
+        )) == (-1_i32))
     );
     return 0;
 }

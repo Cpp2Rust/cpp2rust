@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -34,9 +35,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((unsafe { switch_enum_0(Color_kRed,) }) == (10)));
-    assert!(((unsafe { switch_enum_0(Color_kGreen,) }) == (20)));
-    assert!(((unsafe { switch_enum_0(Color_kBlue,) }) == (30)));
+    assert!(((switch_enum_0(Color_kRed,)) == (10)));
+    assert!(((switch_enum_0(Color_kGreen,)) == (20)));
+    assert!(((switch_enum_0(Color_kBlue,)) == (30)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -70,10 +71,10 @@ unsafe fn main_0() -> i32 {
     );
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { Destructible::destroy(__p) });
     assert!((o.p).is_null());
-    assert!(((unsafe { f.call() }) == (5)));
+    assert!(((f.call()) == (5)));
     let mut g: FnPtr<fn() -> i32> = f.move_from();
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
-    assert!(((unsafe { g.call() }) == (5)));
+    assert!(((g.call()) == (5)));
     let mut total: i32 = 0;
     let mut consume: FnPtr<fn()> = lambda!(
         {
@@ -92,14 +93,14 @@ unsafe fn main_0() -> i32 {
     let _dtor_consume = std::mem::DropGuard::new(&raw mut consume, |__p| unsafe {
         Destructible::destroy(__p)
     });
-    (unsafe { consume.call() });
-    (unsafe { consume.call() });
+    consume.call();
+    consume.call();
     assert!(((total) == (7)));
     object!(o2, Owner::constructor_1(9));
-    let mut t: FnPtr<fn() -> i32> = (unsafe { Owner::take(&raw mut o2) });
+    let mut t: FnPtr<fn() -> i32> = Owner::take(&raw mut o2);
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { Destructible::destroy(__p) });
     assert!((o2.p).is_null());
-    assert!(((unsafe { t.call() }) == (9)));
+    assert!(((t.call()) == (9)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

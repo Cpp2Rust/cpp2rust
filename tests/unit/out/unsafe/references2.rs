@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -20,7 +21,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<i32>> = Some(Box::new(5));
-    (unsafe { change_0(&mut a) });
+    change_0(&mut a);
     assert!(
         ((*a.as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))

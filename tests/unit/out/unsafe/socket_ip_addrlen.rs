@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -196,7 +197,7 @@ unsafe fn main_0() -> i32 {
     };
     in_.sin_family = (2 as libc::sa_family_t);
     in_.sin_addr.s_addr = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
-    (unsafe {
+    ({
         let _addr: *mut libc::sockaddr =
             ((&mut in_ as *mut ::libc::sockaddr_in) as *mut libc::sockaddr);
         let _expected: libc::socklen_t =

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -56,22 +57,22 @@ impl p1_each_relation_is_an_operator_Score {
 comparisons!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs) })
+        p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
     },
     is_not_equal = |__lhs, __rhs| {
-        !(unsafe { p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs) })
+        !(p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs))
     },
     is_less = |__lhs, __rhs| {
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs) })
+        p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs)
     },
     is_greater = |__lhs, __rhs| {
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_gt(&raw const (*__lhs), __rhs) })
+        p1_each_relation_is_an_operator_Score::operator_gt(&raw const (*__lhs), __rhs)
     },
     is_less_equal = |__lhs, __rhs| {
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_le(&raw const (*__lhs), __rhs) })
+        p1_each_relation_is_an_operator_Score::operator_le(&raw const (*__lhs), __rhs)
     },
     is_greater_equal = |__lhs, __rhs| {
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_ge(&raw const (*__lhs), __rhs) })
+        p1_each_relation_is_an_operator_Score::operator_ge(&raw const (*__lhs), __rhs)
     },
 );
 pub unsafe fn test_3() {
@@ -79,27 +80,29 @@ pub unsafe fn test_3() {
         p1_each_relation_is_an_operator_Score { points: 10 };
     let mut high: p1_each_relation_is_an_operator_Score =
         p1_each_relation_is_an_operator_Score { points: 20 };
+    assert!(p1_each_relation_is_an_operator_Score::operator_lt(
+        &raw const low,
+        &high,
+    ));
+    assert!(p1_each_relation_is_an_operator_Score::operator_gt(
+        &raw const high,
+        &low,
+    ));
+    assert!(p1_each_relation_is_an_operator_Score::operator_le(
+        &raw const low,
+        &high,
+    ));
     assert!(
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_lt(&raw const low, &high,) })
-    );
-    assert!(
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_gt(&raw const high, &low,) })
-    );
-    assert!(
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_le(&raw const low, &high,) })
-    );
-    assert!(
-        (unsafe {
+        ({
             let _other: *const p1_each_relation_is_an_operator_Score = &low;
             p1_each_relation_is_an_operator_Score::operator_le(&raw const low, _other)
         })
     );
-    assert!(
-        (unsafe { p1_each_relation_is_an_operator_Score::operator_ge(&raw const high, &low,) })
-    );
-    assert!(
-        !(unsafe { p1_each_relation_is_an_operator_Score::operator_ge(&raw const low, &high,) })
-    );
+    assert!(p1_each_relation_is_an_operator_Score::operator_ge(
+        &raw const high,
+        &low,
+    ));
+    assert!(!(p1_each_relation_is_an_operator_Score::operator_ge(&raw const low, &high,)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)) == (2)));
@@ -130,41 +133,37 @@ impl p1_relations_from_three_way_Level {
 comparisons!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
-        (unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
+        p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs)
     },
     is_not_equal = |__lhs, __rhs| {
-        !(unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) })
+        !(p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs))
     },
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_gt(p1_relations_from_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_lteq(p1_relations_from_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_gteq(p1_relations_from_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs) })
+        p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
 pub unsafe fn test_4() {
@@ -173,29 +172,28 @@ pub unsafe fn test_4() {
     let mut deep: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 5 };
     assert!(libcc2rs::is_lt(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
+        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,)
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
+        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,)
     ));
     assert!(libcc2rs::is_lteq(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
+        p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,)
     ));
     assert!(libcc2rs::is_lteq(
-        (unsafe {
+        ({
             let _other: *const p1_relations_from_three_way_Level = &shallow;
             p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, _other)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
+        p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,)
     ));
     assert!(
-        !(libcc2rs::is_gteq(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep)
-            })
-        ))
+        !(libcc2rs::is_gteq(p1_relations_from_three_way_Level::operator_cmp(
+            &raw const shallow,
+            &deep,
+        )))
     );
 }
 pub static mut greater_calls_5: std::cell::LazyCell<i32> =
@@ -227,30 +225,25 @@ impl p1_operator_preferred_over_three_way_Level {
 comparisons!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (unsafe {
-                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     is_greater = |__lhs, __rhs| {
-        (unsafe {
-            p1_operator_preferred_over_three_way_Level::operator_gt(&raw const (*__lhs), __rhs)
-        })
+        p1_operator_preferred_over_three_way_Level::operator_gt(&raw const (*__lhs), __rhs)
     },
     is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (unsafe {
-                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_lteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
     is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (unsafe {
-                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-            }),
-        )
+        libcc2rs::is_gteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            &raw const (*__lhs),
+            __rhs,
+        ))
     },
 );
 pub unsafe fn test_6() {
@@ -258,21 +251,16 @@ pub unsafe fn test_6() {
         p1_operator_preferred_over_three_way_Level { depth: 1 };
     let mut deep: p1_operator_preferred_over_three_way_Level =
         p1_operator_preferred_over_three_way_Level { depth: 5 };
-    assert!(
-        (unsafe {
-            p1_operator_preferred_over_three_way_Level::operator_gt(&raw const deep, &shallow)
-        })
-    );
+    assert!(p1_operator_preferred_over_three_way_Level::operator_gt(
+        &raw const deep,
+        &shallow,
+    ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
     assert!(libcc2rs::is_lt(
-        (unsafe {
-            p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const shallow, &deep)
-        })
+        p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const shallow, &deep,)
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe {
-            p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const deep, &shallow)
-        })
+        p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const deep, &shallow,)
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
@@ -292,22 +280,26 @@ impl p1_some_relations_Deadline {
 }
 comparisons!(
     p1_some_relations_Deadline,
-    is_greater = |__lhs, __rhs| {
-        (unsafe { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs) })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        (unsafe { p1_some_relations_Deadline::operator_le(&raw const (*__lhs), __rhs) })
-    },
+    is_greater =
+        |__lhs, __rhs| { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs,) },
+    is_less_equal =
+        |__lhs, __rhs| { p1_some_relations_Deadline::operator_le(&raw const (*__lhs), __rhs,) },
 );
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub unsafe fn test_7() {
     let mut early: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 3 };
     let mut late: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 9 };
-    assert!((unsafe { p1_some_relations_Deadline::operator_gt(&raw const late, &early,) }));
-    assert!(!(unsafe { p1_some_relations_Deadline::operator_gt(&raw const early, &late,) }));
-    assert!((unsafe { p1_some_relations_Deadline::operator_le(&raw const early, &late,) }));
+    assert!(p1_some_relations_Deadline::operator_gt(
+        &raw const late,
+        &early,
+    ));
+    assert!(!(p1_some_relations_Deadline::operator_gt(&raw const early, &late,)));
+    assert!(p1_some_relations_Deadline::operator_le(
+        &raw const early,
+        &late,
+    ));
     assert!(
-        (unsafe {
+        ({
             let _other: *const p1_some_relations_Deadline = &early;
             p1_some_relations_Deadline::operator_le(&raw const early, _other)
         })
@@ -331,44 +323,30 @@ comparisons!(
     p1_one_direction_with_other_type_Temperature,
     i32,
     is_less = |__lhs, __rhs| {
-        (unsafe {
-            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const (*__lhs), __rhs)
-        })
+        p1_one_direction_with_other_type_Temperature::operator_lt(&raw const (*__lhs), __rhs)
     },
     is_greater_equal = |__lhs, __rhs| {
-        (unsafe {
-            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const (*__lhs), __rhs)
-        })
+        p1_one_direction_with_other_type_Temperature::operator_ge(&raw const (*__lhs), __rhs)
     },
 );
 const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub unsafe fn test_8() {
     let mut cold: p1_one_direction_with_other_type_Temperature =
         p1_one_direction_with_other_type_Temperature { degrees: -5_i32 };
+    assert!(p1_one_direction_with_other_type_Temperature::operator_lt(
+        &raw const cold,
+        &mut 0,
+    ));
     assert!(
-        (unsafe {
-            let mut _other: i32 = 0;
-            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut _other)
-        })
+        !(p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut {
+            -10_i32
+        },))
     );
-    assert!(
-        !(unsafe {
-            let mut _other: i32 = -10_i32;
-            p1_one_direction_with_other_type_Temperature::operator_lt(&raw const cold, &mut _other)
-        })
-    );
-    assert!(
-        (unsafe {
-            let mut _other: i32 = -5_i32;
-            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut _other)
-        })
-    );
-    assert!(
-        !(unsafe {
-            let mut _other: i32 = 0;
-            p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut _other)
-        })
-    );
+    assert!(p1_one_direction_with_other_type_Temperature::operator_ge(
+        &raw const cold,
+        &mut { -5_i32 },
+    ));
+    assert!(!(p1_one_direction_with_other_type_Temperature::operator_ge(&raw const cold, &mut 0,)));
 }
 pub fn main() {
     unsafe {
@@ -377,11 +355,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_3() });
-    (unsafe { test_4() });
-    (unsafe { test_6() });
-    (unsafe { test_7() });
-    (unsafe { test_8() });
+    test_3();
+    test_4();
+    test_6();
+    test_7();
+    test_8();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

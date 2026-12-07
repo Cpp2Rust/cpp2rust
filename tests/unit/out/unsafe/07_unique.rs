@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -34,7 +35,7 @@ unsafe fn main_0() -> i32 {
         f = Some(Box::new(9)).take();
     };
     {
-        f = (unsafe { fn_0(f.take()) }).take();
+        f = fn_0(f.take()).take();
     };
     assert!(
         ((*f.as_deref()

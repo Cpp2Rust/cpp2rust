@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -59,50 +60,40 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: *const libc::c_char = std::ptr::null();
     assert!(
-        ((unsafe {
-            dispatch_0(
-                (opt_OPT_STRING_OUT as i32),
-                Box::new([(&mut s as *mut *const libc::c_char).into()]),
-            )
-        }) == (1))
+        ((dispatch_0(
+            (opt_OPT_STRING_OUT as i32),
+            Box::new([(&mut s as *mut *const libc::c_char).into(),])
+        )) == (1))
     );
     assert!((!((s).is_null())));
     assert!(
-        ((unsafe {
-            dispatch_0(
-                (opt_OPT_FILE as i32),
-                Box::new([(libcc2rs::stdout_unsafe()).into()]),
-            )
-        }) == (1))
+        ((dispatch_0(
+            (opt_OPT_FILE as i32),
+            Box::new([(libcc2rs::stdout_unsafe()).into(),])
+        )) == (1))
     );
     assert!(
-        ((unsafe {
-            dispatch_0(
-                (opt_OPT_FILE as i32),
-                Box::new([((0 as *mut ::libc::c_void) as *mut ::libc::FILE).into()]),
-            )
-        }) == (0))
+        ((dispatch_0(
+            (opt_OPT_FILE as i32),
+            Box::new([((0 as *mut ::libc::c_void) as *mut ::libc::FILE).into(),])
+        )) == (0))
     );
     let mut head: node = node {
         data: 42,
         next: std::ptr::null_mut(),
     };
     assert!(
-        ((unsafe {
-            dispatch_0(
-                (opt_OPT_NODE as i32),
-                Box::new([(&mut head as *mut node).into()]),
-            )
-        }) == (42))
+        ((dispatch_0(
+            (opt_OPT_NODE as i32),
+            Box::new([(&mut head as *mut node).into(),])
+        )) == (42))
     );
     let mut outp: *mut node = (&mut head as *mut node);
     assert!(
-        ((unsafe {
-            dispatch_0(
-                (opt_OPT_NODE_OUT as i32),
-                Box::new([(&mut outp as *mut *mut node).into()]),
-            )
-        }) == (2))
+        ((dispatch_0(
+            (opt_OPT_NODE_OUT as i32),
+            Box::new([(&mut outp as *mut *mut node).into(),])
+        )) == (2))
     );
     assert!(((outp).is_null()));
     return 0;

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -44,25 +45,25 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let x2: i32 = 2;
-    (unsafe { more_refs_0(3, 4, &mut x1, &x2) });
+    more_refs_0(3, 4, &mut x1, &x2);
     assert!((((x1) + (x2)) == (21)));
     let mut v: Val = Val { x: 5 };
-    let mut acc: i32 = (unsafe {
+    let mut acc: i32 = ({
         let _a: Val = v;
         let _b: Val = v;
         sum_1(_a, _b)
     });
-    acc += (unsafe {
+    acc += ({
         let _a: Val = v;
         let _b: Val = v;
         sum_1(_a, _b)
     });
-    acc += (unsafe {
+    acc += ({
         let _a: Val = v;
         let _b: Val = v;
         sum_1(_a, _b)
     });
-    acc += (unsafe {
+    acc += ({
         let _a: Val = v;
         let _b: Val = v;
         sum_1(_a, _b)
@@ -70,10 +71,10 @@ unsafe fn main_0() -> i32 {
     assert!(((acc) == (40)));
     let mut y: i32 = 1;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2)) = (&mut y as *mut i32);
-    (unsafe { store_3(y) });
+    store_3(y);
     assert!(((y) == (2)));
     assert!(
-        ((unsafe {
+        (({
             let _a: *mut i32 = &mut y;
             let _b: i32 = y;
             twice_4(_a, _b)

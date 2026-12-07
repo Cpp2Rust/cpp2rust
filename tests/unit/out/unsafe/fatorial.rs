@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -10,7 +11,7 @@ pub unsafe fn fatorial_0(mut n: i32) -> i32 {
     if ((n) == (0)) {
         return 1;
     }
-    return ((n) * (unsafe { fatorial_0(((n) - (1))) }));
+    return ((n) * (fatorial_0(((n) - (1)))));
 }
 pub unsafe fn fatorial_by_ref_1(n: *mut i32) {
     if ((*n) == (1)) {
@@ -18,7 +19,7 @@ pub unsafe fn fatorial_by_ref_1(n: *mut i32) {
         return;
     }
     let mut n_1: i32 = ((*n) - (1));
-    (unsafe { fatorial_by_ref_1(&mut n_1) });
+    fatorial_by_ref_1(&mut n_1);
     (*n) *= n_1;
 }
 pub unsafe fn fatorial_by_ptr_2(mut n: *mut i32) {
@@ -27,7 +28,7 @@ pub unsafe fn fatorial_by_ptr_2(mut n: *mut i32) {
         return;
     }
     let mut n_1: i32 = ((*n) - (1));
-    (unsafe { fatorial_by_ptr_2((&mut n_1 as *mut i32)) });
+    fatorial_by_ptr_2((&mut n_1 as *mut i32));
     (*n) *= n_1;
 }
 pub fn main() {
@@ -38,10 +39,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n1: i32 = 2;
-    (unsafe { fatorial_by_ptr_2((&mut n1 as *mut i32)) });
+    fatorial_by_ptr_2((&mut n1 as *mut i32));
     let mut n: i32 = ((n1) + (1));
-    (unsafe { fatorial_by_ref_1(&mut n) });
-    assert!(((unsafe { fatorial_0(n,) }) == (720)));
+    fatorial_by_ref_1(&mut n);
+    assert!(((fatorial_0(n,)) == (720)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

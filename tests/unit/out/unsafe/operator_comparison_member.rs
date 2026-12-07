@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -37,17 +38,17 @@ impl S {
 }
 comparisons!(
     S,
-    is_equal = |__lhs, __rhs| { (unsafe { S::operator_eq(&raw const (*__lhs), __rhs,) }) },
-    is_not_equal = |__lhs, __rhs| { (unsafe { S::operator_ne(&raw const (*__lhs), __rhs,) }) },
-    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs,) }) },
-    is_greater = |__lhs, __rhs| { (unsafe { S::operator_gt(&raw const (*__lhs), __rhs,) }) },
-    is_less_equal = |__lhs, __rhs| { (unsafe { S::operator_le(&raw const (*__lhs), __rhs,) }) },
-    is_greater_equal = |__lhs, __rhs| { (unsafe { S::operator_ge(&raw const (*__lhs), __rhs,) }) },
+    is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
+    is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), __rhs,) },
+    is_less = |__lhs, __rhs| { S::operator_lt_3(&raw const (*__lhs), __rhs,) },
+    is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), __rhs,) },
+    is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), __rhs,) },
+    is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), __rhs,) },
 );
 comparisons!(
     S,
     i32,
-    is_less = |__lhs, __rhs| { (unsafe { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) }) },
+    is_less = |__lhs, __rhs| { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) },
 );
 pub fn main() {
     unsafe {
@@ -59,14 +60,14 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
-    assert!((unsafe { S::operator_eq(&raw const a, &c,) }));
-    assert!((unsafe { S::operator_ne(&raw const a, &b,) }));
-    assert!((unsafe { S::operator_lt_3(&raw const a, &b,) }));
-    assert!((unsafe { S::operator_gt(&raw const b, &a,) }));
-    assert!((unsafe { S::operator_le(&raw const a, &c,) }));
-    assert!((unsafe { S::operator_ge(&raw const a, &c,) }));
-    assert!(!(unsafe { S::operator_lt_3(&raw const b, &a,) }));
-    assert!((unsafe { S::operator_lt_7(&raw const a, 5,) }));
+    assert!(S::operator_eq(&raw const a, &c,));
+    assert!(S::operator_ne(&raw const a, &b,));
+    assert!(S::operator_lt_3(&raw const a, &b,));
+    assert!(S::operator_gt(&raw const b, &a,));
+    assert!(S::operator_le(&raw const a, &c,));
+    assert!(S::operator_ge(&raw const a, &c,));
+    assert!(!(S::operator_lt_3(&raw const b, &a,)));
+    assert!(S::operator_lt_7(&raw const a, 5,));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

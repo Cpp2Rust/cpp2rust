@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,18 +33,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: S = S { v: 1 };
     let mut f: S = S { v: 0 };
-    assert!((unsafe { S::operator_not(&raw const f,) }));
-    assert!(!(unsafe { S::operator_not(&raw const t,) }));
+    assert!(S::operator_not(&raw const f,));
+    assert!(!(S::operator_not(&raw const t,)));
     assert!(
-        (unsafe {
+        ({
             let _o: *const S = &t;
             S::operator_and(&raw const t, _o)
         })
     );
-    assert!(!(unsafe { S::operator_and(&raw const t, &f,) }));
-    assert!((unsafe { S::operator_or(&raw const t, &f,) }));
+    assert!(!(S::operator_and(&raw const t, &f,)));
+    assert!(S::operator_or(&raw const t, &f,));
     assert!(
-        !(unsafe {
+        !({
             let _o: *const S = &f;
             S::operator_or(&raw const f, _o)
         })

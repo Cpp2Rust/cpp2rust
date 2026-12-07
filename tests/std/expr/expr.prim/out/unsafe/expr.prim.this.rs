@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -81,7 +82,7 @@ pub unsafe fn test_2() {
     let mut cursor: *mut p1_this_is_a_copy_of_the_pointer_Node =
         (&mut first as *mut p1_this_is_a_copy_of_the_pointer_Node);
     assert!(
-        ((unsafe {
+        (({
             let _cursor: *mut *mut p1_this_is_a_copy_of_the_pointer_Node = &mut cursor;
             p1_this_is_a_copy_of_the_pointer_Node::advance(&raw mut (*cursor), _cursor)
         }) == (1))
@@ -95,9 +96,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_0() });
-    (unsafe { test_1() });
-    (unsafe { test_2() });
+    test_0();
+    test_1();
+    test_2();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

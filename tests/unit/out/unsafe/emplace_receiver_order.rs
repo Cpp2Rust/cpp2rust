@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -32,9 +33,8 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut calls: i32 = 0;
                 if (bound != 0) {
-                    let mut receiver: *mut Vec<Vec<i32>> = (unsafe {
-                        select_rows_0((&mut rows as *mut Vec<Vec<i32>>), (&mut calls as *mut i32))
-                    });
+                    let mut receiver: *mut Vec<Vec<i32>> =
+                        select_rows_0((&mut rows as *mut Vec<Vec<i32>>), (&mut calls as *mut i32));
                     (*receiver).push({
                         let mut __tmp_0 = { rows[(0_usize)].as_mut_ptr() };
                         let mut __tmp_1 = { rows[(0_usize)].as_mut_ptr().offset((3) as isize) };
@@ -56,12 +56,10 @@ unsafe fn main_0() -> i32 {
                 } else {
                     {
                         let mut __tmp_2 = {
-                            (unsafe {
-                                select_rows_0(
-                                    (&mut rows as *mut Vec<Vec<i32>>),
-                                    (&mut calls as *mut i32),
-                                )
-                            })
+                            select_rows_0(
+                                (&mut rows as *mut Vec<Vec<i32>>),
+                                (&mut calls as *mut i32),
+                            )
                         };
                         let mut __tmp_5 = {
                             {
@@ -87,14 +85,12 @@ unsafe fn main_0() -> i32 {
                         (*__tmp_2).push(__tmp_5)
                     };
                 }
-                (unsafe {
-                    libc::printf(
-                        c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
-                        (rows[(0_usize)][(2_usize)]),
-                        (rows[(1_usize)][(2_usize)]),
-                        (calls),
-                    )
-                });
+                libc::printf(
+                    c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
+                    (rows[(0_usize)][(2_usize)]),
+                    (rows[(1_usize)][(2_usize)]),
+                    (calls),
+                );
             }
             bound.prefix_inc();
         }

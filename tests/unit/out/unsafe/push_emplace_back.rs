@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -45,9 +46,7 @@ impl Default for JPEGData {
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
-    match ((&mut Vec::new() as *mut Vec<u8>),) {
-        (__tmp_0,) => (*dest).push_moved(__tmp_0),
-    };
+    (*dest).push_moved(&mut { Vec::new() });
 }
 pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
@@ -57,23 +56,22 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
     } else {
         dest = (&mut (*jpg).app_data as *mut Vec<Vec<u8>>);
     }
-    match ((&mut {
-        let mut __tmp_2 = { head.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<u8> = Vec::new();
-        let mut __it = head.as_mut_ptr();
-        while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_2).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
+    (*dest).push_moved(&mut {
+        {
+            let mut __tmp_2 = { head.as_mut_ptr().offset((3) as isize) };
+            let mut __v: Vec<u8> = Vec::new();
+            let mut __it = head.as_mut_ptr();
+            while <*mut u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_2).bind()) {
+                __v.push(ZeroInitialization::zero_init());
+                ConstructibleFrom::construct(
+                    __v.as_mut_ptr().add(__v.len() - 1),
+                    (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
+                );
+                __it.iter_inc();
+            }
+            __v
         }
-        __v
-    } as *mut Vec<u8>),)
-    {
-        (__tmp_1,) => (*dest).push_moved(__tmp_1),
-    };
+    });
 }
 pub unsafe fn shrink_through_ptr_2(mut comps: *mut Vec<Chunk>) {
     (*comps).shrink_to_fit();
@@ -303,6 +301,12 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
         __v
     });
 }
+pub unsafe fn push_addresses_19(mut dest: *mut Vec<*mut Chunk>, chunks: *mut Vec<Chunk>) {
+    'loop_: for chunk in IterRange::new((*chunks).begin(), (*chunks).end()) {
+        let chunk: *mut Chunk = &mut (*chunk.iter_deref());
+        (*dest).push_moved(&mut { (chunk) });
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -311,11 +315,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut vecs: Vec<Vec<u8>> = Vec::new();
-    (unsafe { push_param_0((&mut vecs as *mut Vec<Vec<u8>>)) });
+    push_param_0((&mut vecs as *mut Vec<Vec<u8>>));
     assert!(((vecs.len()) == (1_usize)));
     assert!(vecs[(0_usize)].is_empty());
     let mut jpg: JPEGData = <JPEGData>::default();
-    (unsafe { push_local_from_field_1((&mut jpg as *mut JPEGData), true) });
+    push_local_from_field_1((&mut jpg as *mut JPEGData), true);
     assert!(((jpg.com_data.len()) == (1_usize)));
     assert!(((jpg.com_data[(0_usize)].len()) == (3_usize)));
     assert!(((jpg.com_data[(0_usize)][(0_usize)] as i32) == (1)));
@@ -323,15 +327,15 @@ unsafe fn main_0() -> i32 {
     assert!(((jpg.com_data[(0_usize)][(2_usize)] as i32) == (3)));
     assert!(jpg.app_data.is_empty());
     let mut chunks: Vec<Chunk> = Vec::new();
-    (unsafe { shrink_through_ptr_2((&mut chunks as *mut Vec<Chunk>)) });
+    shrink_through_ptr_2((&mut chunks as *mut Vec<Chunk>));
     assert!(chunks.is_empty());
     let mut w: Writer = <Writer>::default();
     w.chunk.data = 42;
     w.output = (&mut chunks as *mut Vec<Chunk>);
-    (unsafe { nested_push_move_3((&mut w as *mut Writer)) });
+    nested_push_move_3((&mut w as *mut Writer));
     assert!(((chunks.len()) == (1_usize)));
     assert!(((chunks[(0_usize)].data) == (42)));
-    (unsafe { emplace_local_from_field_4((&mut jpg as *mut JPEGData), false) });
+    emplace_local_from_field_4((&mut jpg as *mut JPEGData), false);
     assert!(((jpg.app_data.len()) == (1_usize)));
     assert!(((jpg.app_data[(0_usize)].len()) == (3_usize)));
     assert!(((jpg.app_data[(0_usize)][(0_usize)] as i32) == (1)));
@@ -339,20 +343,20 @@ unsafe fn main_0() -> i32 {
     assert!(((jpg.com_data.len()) == (1_usize)));
     w.chunk.data = 99;
     w.output = (&mut chunks as *mut Vec<Chunk>);
-    (unsafe { nested_emplace_move_5((&mut w as *mut Writer)) });
+    nested_emplace_move_5((&mut w as *mut Writer));
     assert!(((chunks.len()) == (2_usize)));
     assert!(((chunks[(1_usize)].data) == (99)));
-    (unsafe { self_ref_push_6((&mut chunks as *mut Vec<Chunk>)) });
+    self_ref_push_6((&mut chunks as *mut Vec<Chunk>));
     assert!(((chunks.len()) == (3_usize)));
     assert!(((chunks[(2_usize)].data) == (42)));
     let mut pairs: Vec<Pair> = Vec::new();
-    (unsafe { emplace_ctor_args_7((&mut pairs as *mut Vec<Pair>)) });
+    emplace_ctor_args_7((&mut pairs as *mut Vec<Pair>));
     assert!(((pairs.len()) == (3_usize)));
     assert!(((pairs[(0_usize)].first) == (-1_i32)) && ((pairs[(0_usize)].second) == (-1_i32)));
     assert!(((pairs[(1_usize)].first) == (3)) && ((pairs[(1_usize)].second) == (0)));
     assert!(((pairs[(2_usize)].first) == (4)) && ((pairs[(2_usize)].second) == (10)));
     let mut queue: Vec<Pair> = Vec::new();
-    (unsafe { emplace_deque_8((&mut queue as *mut Vec<Pair>)) });
+    emplace_deque_8((&mut queue as *mut Vec<Pair>));
     assert!(((queue[0].first) == (6)) && ((queue[0].second) == (14)));
     assert!(
         (((*{
@@ -369,7 +373,7 @@ unsafe fn main_0() -> i32 {
                 == (-1_i32))
     );
     let mut values: Vec<i64> = Vec::new();
-    (unsafe { emplace_scalar_9((&mut values as *mut Vec<i64>), 7) });
+    emplace_scalar_9((&mut values as *mut Vec<i64>), 7);
     assert!(((values.len()) == (2_usize)));
     assert!(((values[(0_usize)]) == (0_i64)));
     assert!(((values[(1_usize)]) == (7_i64)));
@@ -377,7 +381,7 @@ unsafe fn main_0() -> i32 {
     ints.push_mut(0);
     let r: *mut i32 = ints.push_mut(1);
     (*r) = 5;
-    let mut q: *mut i32 = (unsafe { emplace_addr_11(&mut ints) });
+    let mut q: *mut i32 = emplace_addr_11(&mut ints);
     (*q) += 1;
     assert!(
         (((ints.len()) == (3_usize)) && ((ints[(1_usize)]) == (5))) && ((ints[(2_usize)]) == (10))
@@ -386,7 +390,7 @@ unsafe fn main_0() -> i32 {
     (*ints_queue.push_mut(2)) += 3;
     assert!(((ints_queue[0]) == (5)));
     let mut more_pairs: Vec<Pair> = Vec::new();
-    (unsafe { emplace_ref_through_ptr_10((&mut more_pairs as *mut Vec<Pair>)) });
+    emplace_ref_through_ptr_10((&mut more_pairs as *mut Vec<Pair>));
     assert!(((more_pairs[(0_usize)].first) == (1)) && ((more_pairs[(0_usize)].second) == (3)));
     assert!(((more_pairs[(1_usize)].first) == (4)) && ((more_pairs[(1_usize)].second) == (1)));
     let mut self_values: Vec<i64> = Vec::from([7_i64]);
@@ -396,13 +400,11 @@ unsafe fn main_0() -> i32 {
         Pair::constructor_3(&raw mut __v, 1, 2);
         __v
     });
-    (unsafe {
-        emplace_self_reads_12(
-            (&mut self_values as *mut Vec<i64>),
-            (&mut self_pairs as *mut Vec<Pair>),
-        )
-    });
-    (*(unsafe { emplace_ref_self_read_13(&mut self_values) })) += 1_i64;
+    emplace_self_reads_12(
+        (&mut self_values as *mut Vec<i64>),
+        (&mut self_pairs as *mut Vec<Pair>),
+    );
+    (*emplace_ref_self_read_13(&mut self_values)) += 1_i64;
     assert!(
         (((self_values.len()) == (3_usize)) && ((self_values[(1_usize)]) == (1_i64)))
             && ((self_values[(2_usize)]) == (8_i64))
@@ -410,23 +412,30 @@ unsafe fn main_0() -> i32 {
     assert!(((self_pairs[(1_usize)].first) == (1)) && ((self_pairs[(1_usize)].second) == (4)));
     assert!(((self_pairs[(2_usize)].first) == (1)) && ((self_pairs[(2_usize)].second) == (4)));
     let mut rows: Vec<Vec<u8>> = Vec::from([Vec::from([1_u8, 2_u8, 3_u8])]);
-    (unsafe { emplace_from_element_14((&mut rows as *mut Vec<Vec<u8>>)) });
+    emplace_from_element_14((&mut rows as *mut Vec<Vec<u8>>));
     assert!(((rows.len()) == (2_usize)) && ((rows[(1_usize)][(2_usize)] as i32) == (3)));
     let mut bytes: Bytes = Bytes {
         v: Vec::new(),
         b: [4_u8, 5_u8, 6_u8],
     };
-    (unsafe { emplace_from_sibling_18((&mut bytes as *mut Bytes)) });
+    emplace_from_sibling_18((&mut bytes as *mut Bytes));
     assert!(((bytes.v.len()) == (1_usize)) && ((bytes.v[(0_usize)][(2_usize)] as i32) == (6)));
     let mut plains: Vec<Plain> = Vec::new();
-    (unsafe { emplace_plain_15((&mut plains as *mut Vec<Plain>)) });
+    emplace_plain_15((&mut plains as *mut Vec<Plain>));
     assert!(((plains[(0_usize)].a) == (1)) && ((plains[(0_usize)].b[(1) as usize]) == (3_f64)));
     let mut counted: Vec<Counted> = Vec::new();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)) =
         (&mut counted as *mut Vec<Counted>);
-    (unsafe { emplace_counted_17((&mut counted as *mut Vec<Counted>)) });
-    (unsafe { emplace_counted_17((&mut counted as *mut Vec<Counted>)) });
+    emplace_counted_17((&mut counted as *mut Vec<Counted>));
+    emplace_counted_17((&mut counted as *mut Vec<Counted>));
     assert!(((counted[(0_usize)].seen) == (0_usize)) && ((counted[(1_usize)].seen) == (1_usize)));
+    let mut pointers: Vec<*mut Chunk> = Vec::new();
+    push_addresses_19((&mut pointers as *mut Vec<*mut Chunk>), &mut chunks);
+    assert!(
+        (((pointers.len()) == (3_usize))
+            && ((pointers[(0_usize)]) == (&mut chunks[(0_usize)] as *mut Chunk)))
+            && ((pointers[(2_usize)]) == (&mut chunks[(2_usize)] as *mut Chunk))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

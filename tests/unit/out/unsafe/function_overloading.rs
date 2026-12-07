@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -48,28 +49,28 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 1;
     let mut out: i32 = 0;
-    out += (unsafe { foo_0(0) });
-    out += (unsafe { foo_1((&mut x as *mut i32)) });
-    out += (unsafe { bar_4(&mut x) });
-    out += (unsafe {
+    out += foo_0(0);
+    out += foo_1((&mut x as *mut i32));
+    out += bar_4(&mut x);
+    out += ({
         let _x: *mut i32 = (&mut x as *mut i32);
         let _y: *mut i32 = (&mut x as *mut i32);
         let _z: *mut i32 = &mut x;
         foo_3(_x, _y, _z)
     });
-    out += (unsafe {
+    out += ({
         let _x: *mut i32 = (&mut x as *mut i32);
         let _y: *mut i32 = (&mut x as *mut i32);
         foo_2(_x, _y)
     });
     let mut bar: i32 = 5;
-    out += (((bar) + (unsafe { foo_0(0) })) + (unsafe { foo_1((&mut x as *mut i32)) }));
+    out += (((bar) + (foo_0(0))) + (foo_1((&mut x as *mut i32))));
     let mut foo1: Foo = <Foo>::default();
     let foo2: Foo = <Foo>::default();
-    (unsafe { Foo::foo_2(&raw mut foo1) });
-    (unsafe { Foo::method_3(&raw mut foo1, 1) });
-    (unsafe { Foo::foo_1(&raw const foo2) });
-    (unsafe { Foo::method_4(&raw const foo2, 2) });
+    Foo::foo_2(&raw mut foo1);
+    Foo::method_3(&raw mut foo1, 1);
+    Foo::foo_1(&raw const foo2);
+    Foo::method_4(&raw const foo2, 2);
     assert!(((out) == (13)));
     return 0;
 }

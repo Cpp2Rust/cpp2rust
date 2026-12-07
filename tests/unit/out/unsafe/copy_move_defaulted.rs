@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -421,9 +422,7 @@ impl OutOfLineDefaulted {
 }
 impl Constructor<()> for OutOfLineDefaulted {
     unsafe fn constructor(this: *mut Self, _: ()) {
-        unsafe {
-            OutOfLineDefaulted::construct(this);
-        }
+        OutOfLineDefaulted::construct(this);
     }
 }
 impl OutOfLineDefaulted {}
@@ -458,7 +457,7 @@ impl CopyAssignable for OutOfLineAssign {
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> *mut OutOfLineAssign {
         let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
-        (unsafe {
+        ({
             let _arg0: *const SeesThis = &(*_a0).s;
             assign!((*this).s = *_arg0)
         });
@@ -475,7 +474,7 @@ impl MoveAssignable for OutOfLineAssign {
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> *mut OutOfLineAssign {
         let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
-        (unsafe {
+        ({
             let _arg0: *mut SeesThis = &mut (*_a0).s;
             assign!((*this).s = RvalueRef(*_arg0))
         });
@@ -500,18 +499,15 @@ unsafe fn main_0() -> i32 {
     let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { Destructible::destroy(__p) });
     let mut d: Explicit = a.clone();
     let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { Destructible::destroy(__p) });
-    assert!(
-        ((unsafe { same_0(&b, &a,) }) && (unsafe { same_0(&c, &a,) }))
-            && (unsafe { same_0(&d, &a,) })
-    );
+    assert!(((same_0(&b, &a,)) && (same_0(&c, &a,))) && (same_0(&d, &a,)));
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
     assign!(e = b);
     assign!(f = RvalueRef(c));
-    assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
+    assert!((same_0(&e, &b,)) && (same_0(&f, &c,)));
     object!(g, Explicit::constructor_1(4));
     assign!(g = (*assign!(e = f)));
-    assert!((unsafe { same_0(&g, &f,) }) && (unsafe { same_0(&e, &f,) }));
+    assert!((same_0(&g, &f,)) && (same_0(&e, &f,)));
     let mut i: Implicit = Implicit {
         v: 5,
         inner: Inner { x: 50 },
@@ -530,16 +526,7 @@ unsafe fn main_0() -> i32 {
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
     let mut vec_: Vec<Explicit> = Vec::new();
     vec_.push_copied(&mut b);
-    {
-        let mut __tmp_1: Explicit = ZeroInitialization::zero_init();
-        match (({
-            Explicit::constructor_1(&raw mut __tmp_1, 9);
-            &mut __tmp_1
-        } as *mut Explicit),)
-        {
-            (__tmp_0,) => vec_.push_moved(__tmp_0),
-        }
-    };
+    vec_.push_moved(temporary!(Explicit::constructor_1(9)));
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
     object!(m, DefaultCopyUserMove::constructor_1(7));
     let mut m1: DefaultCopyUserMove = m;
@@ -585,7 +572,7 @@ unsafe fn main_0() -> i32 {
     let mut bufs: Vec<Buffer> = Vec::new();
     bufs.push_moved(&mut r);
     {
-        let mut __tmp_2 = {
+        let mut __tmp_1 = {
             {
                 let mut __v: Buffer = ZeroInitialization::zero_init();
                 <Buffer as MoveConstructible>::move_constructor(
@@ -595,26 +582,23 @@ unsafe fn main_0() -> i32 {
                 __v
             }
         };
-        bufs.push_mut(__tmp_2)
+        bufs.push_mut(__tmp_1)
     };
     assert!(
         (((bufs[(1_usize)].n) == (3)) && ((bufs[(1_usize)].data.len()) == (3_usize)))
             && (bufs[(0_usize)].data.is_empty())
     );
     let mut o1: Owner = <Owner>::default();
-    {
-        let mut __tmp_3: i32 = 5;
-        o1.data.push_moved(&mut __tmp_3)
-    };
+    o1.data.push_moved(&mut 5);
     o1.n = 5;
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
     {
-        let mut __tmp_4 = { (Box::leak(Box::new(7)) as *mut i32) };
-        o1.p = if __tmp_4.is_null() {
+        let mut __tmp_3 = { (Box::leak(Box::new(7)) as *mut i32) };
+        o1.p = if __tmp_3.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_4))
+            Some(Box::from_raw(__tmp_3))
         }
     };
     object!(o2, Owner, |o2| {
@@ -668,11 +652,11 @@ unsafe fn main_0() -> i32 {
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     object!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_5 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_5.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_5))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     object!(h2, Holder, |h2| {
@@ -766,10 +750,7 @@ unsafe fn main_0() -> i32 {
         let mut a2: OutOfLineAssign = <OutOfLineAssign>::default();
         let mut a3: OutOfLineAssign = <OutOfLineAssign>::default();
         a1.v = 3;
-        {
-            let mut __tmp_6: i32 = 4;
-            a1.w.push_moved(&mut __tmp_6)
-        };
+        a1.w.push_moved(&mut 4);
         assign!(a2 = a1);
         assert!((((a2.v) == (3)) && ((a2.w.len()) == (1_usize))) && ((a1.w.len()) == (1_usize)));
         assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -90,19 +91,19 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_expect_0() });
-    (unsafe { test_ctz_1() });
-    (unsafe { test_clz_2() });
-    (unsafe { test_bswap16_3() });
-    (unsafe { test_bswap32_4() });
-    (unsafe { test_bswap64_5() });
-    (unsafe { test_ctzl_6() });
-    (unsafe { test_popcountl_7() });
-    (unsafe { test_clzl_8() });
-    (unsafe { test_inff_9() });
-    (unsafe { test_nanf_10() });
-    (unsafe { test_mul_overflow_long_11() });
-    (unsafe { test_mul_overflow_long_long_12() });
+    test_expect_0();
+    test_ctz_1();
+    test_clz_2();
+    test_bswap16_3();
+    test_bswap32_4();
+    test_bswap64_5();
+    test_ctzl_6();
+    test_popcountl_7();
+    test_clzl_8();
+    test_inff_9();
+    test_nanf_10();
+    test_mul_overflow_long_11();
+    test_mul_overflow_long_long_12();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

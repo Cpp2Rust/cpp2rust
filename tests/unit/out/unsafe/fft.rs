@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -124,18 +125,18 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
             i.postfix_inc();
         }
     }
-    let mut y0: Option<Box<[Complex]>> = (unsafe { fft_3(&mut A0, ((N) / (2))) });
-    let mut y1: Option<Box<[Complex]>> = (unsafe { fft_3(&mut A1, ((N) / (2))) });
+    let mut y0: Option<Box<[Complex]>> = fft_3(&mut A0, ((N) / (2)));
+    let mut y1: Option<Box<[Complex]>> = fft_3(&mut A1, ((N) / (2)));
     {
         let mut k: i32 = 0;
         'loop_: while ((k) < ((N) / (2))) {
             'for_body: {
-                let mut yk: Complex = (unsafe {
+                let mut yk: Complex = ({
                     let _z1: Complex = (*y0
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
                         .add((k as usize)));
-                    let _z2: Complex = (unsafe {
+                    let _z2: Complex = ({
                         let _z1: Complex = (*w
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
@@ -154,26 +155,24 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
                     re: yk.re,
                     img: yk.img,
                 };
-                let mut yk_n2: Complex = (unsafe {
+                let mut yk_n2: Complex = ({
                     let _z1: Complex = (*y0
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
                         .add((k as usize)));
-                    let _z2: Complex = (unsafe {
-                        Neg_2(
-                            (unsafe {
-                                let _z1: Complex = (*w
-                                    .as_deref()
-                                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                                    .add((k as usize)));
-                                let _z2: Complex = (*y1
-                                    .as_deref()
-                                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                                    .add((k as usize)));
-                                Product_0(_z1, _z2)
-                            }),
-                        )
-                    });
+                    let _z2: Complex = Neg_2(
+                        ({
+                            let _z1: Complex = (*w
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
+                                .add((k as usize)));
+                            let _z2: Complex = (*y1
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
+                                .add((k as usize)));
+                            Product_0(_z1, _z2)
+                        }),
+                    );
                     Sum_1(_z1, _z2)
                 });
                 (*y.as_deref()
@@ -215,7 +214,7 @@ unsafe fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    let mut b: Option<Box<[Complex]>> = (unsafe { fft_3(&mut a, N) });
+    let mut b: Option<Box<[Complex]>> = fft_3(&mut a, N);
     let mut reals: Option<Box<[i32]>> =
         Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let mut imgs: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());

@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -27,7 +28,7 @@ pub struct V {
 comparisons!(
     V,
     is_equal = |__lhs, __rhs| {
-        (unsafe {
+        ({
             let _a: *const V = __lhs;
             operator_eq_1(_a, __rhs)
         })
@@ -70,27 +71,27 @@ unsafe fn main_0() -> i32 {
     let mut a: V = V { x: 3 };
     let mut b: V = V { x: 3 };
     let mut c: V = V { x: 4 };
-    assert!(((unsafe { get_0(&a,) }) == (3)));
+    assert!(((get_0(&a,)) == (3)));
     assert!(
-        (unsafe {
+        ({
             let _a: *const V = &a;
             operator_eq_1(_a, &b)
         })
     );
     assert!(
-        !(unsafe {
+        !({
             let _a: *const V = &a;
             operator_eq_1(_a, &c)
         })
     );
-    assert!(((unsafe { scaled_2(&c, 2,) }) == (8)));
-    assert!(((unsafe { scaled_3(&c, 1.5_f64,) }) == (6_f64)));
+    assert!(((scaled_2(&c, 2,)) == (8)));
+    assert!(((scaled_3(&c, 1.5_f64,)) == (6_f64)));
     let mut wi: W_int_ = W_int_ { x: 5 };
     let mut wl: W_long_ = W_long_ { x: 6_i64 };
-    assert!(((unsafe { get_4(&wi,) }) == (5)));
-    assert!(((unsafe { get_5(&wl,) }) == (6_i64)));
+    assert!(((get_4(&wi,)) == (5)));
+    assert!(((get_5(&wl,)) == (6_i64)));
     let mut d: D = D { x: 7 };
-    assert!(((unsafe { declared_then_defined_6(&d,) }) == (8)));
+    assert!(((declared_then_defined_6(&d,)) == (8)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

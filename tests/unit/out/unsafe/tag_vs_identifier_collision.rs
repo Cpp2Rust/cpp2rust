@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -65,7 +66,7 @@ unsafe fn main_0() -> i32 {
     let mut w: widget = <widget>::default();
     w.id = 7;
     w.mode = widget_enum_MODE_ACTIVE;
-    assert!(((unsafe { is_active_0((&mut w as *mut widget),) }) != 0));
+    assert!((is_active_0((&mut w as *mut widget),) != 0));
     w.mode = widget_enum_MODE_DONE;
     assert!(((w.mode as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
     let mut p: point_struct = <point_struct>::default();

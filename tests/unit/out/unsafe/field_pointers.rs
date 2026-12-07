@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -42,10 +43,7 @@ impl Outer {
         return (((*this).x) + ((*this).inner.a));
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
-        {
-            let mut __tmp_0: i32 = ((k) + ((*this).x));
-            (*this).v.push_moved(&mut __tmp_0)
-        };
+        (*this).v.push_moved(&mut { ((k) + ((*this).x)) });
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -92,7 +90,7 @@ unsafe fn main_0() -> i32 {
     (*px) = 2;
     assert!(((o.x) == (2)));
     let mut pa: *mut i32 = (&mut o.inner.a as *mut i32);
-    (unsafe { set_0(pa, 3) });
+    set_0(pa, 3);
     assert!(((o.inner.a) == (3)));
     let mut pi: *mut i32 = (&mut o.items[(1) as usize].a as *mut i32);
     (*pi) = 4;
@@ -120,16 +118,16 @@ unsafe fn main_0() -> i32 {
         ((o.buf[(1) as usize]) == (6)) && ((o.cursor) == (&mut o.buf[(2) as usize] as *mut i32))
     );
     o.x = 0;
-    let mut first: i32 = (unsafe { Outer::next(&raw mut o) });
+    let mut first: i32 = Outer::next(&raw mut o);
     assert!(((first) == (0)) && ((o.x) == (1)));
-    o.x = ((o.inner.a) + (unsafe { bump_1((&mut o as *mut Outer)) }));
+    o.x = ((o.inner.a) + (bump_1((&mut o as *mut Outer))));
     assert!(((o.x) == (4)));
-    (unsafe {
+    ({
         let _k: i32 = o.inner.a;
         Outer::push(&raw mut o, _k)
     });
     assert!(((o.v.len()) == (1_usize)) && ((o.v[(0_usize)]) == (7)));
-    assert!(((unsafe { Outer::sum(&raw const o,) }) == (7)));
+    assert!(((Outer::sum(&raw const o,)) == (7)));
     let mut y: i32 = 0;
     {
         let mut __tmp_1 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
@@ -152,7 +150,7 @@ unsafe fn main_0() -> i32 {
     let mut view: *mut Header = (bytes.as_mut_ptr() as *mut Header);
     (*view).tag = 16909060;
     assert!(((bytes[(0) as usize] as i32) == (4)) || ((bytes[(3) as usize] as i32) == (4)));
-    (unsafe { set_0((&mut (*view).tag as *mut i32), 0) });
+    set_0((&mut (*view).tag as *mut i32), 0);
     assert!(((bytes[(0) as usize] as i32) == (0)) && ((bytes[(3) as usize] as i32) == (0)));
     (*view).size = 1_i16;
     assert!((((bytes[(4) as usize] as i32) + (bytes[(5) as usize] as i32)) == (1)));

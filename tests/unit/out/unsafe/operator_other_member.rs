@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -47,24 +48,18 @@ impl S {
 }
 comparisons!(
     S,
-    is_equal = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) == (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) != (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
-    is_less = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) < (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) > (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) <= (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((unsafe { S::to_i32(&raw const (*__lhs)) }) >= (unsafe { S::to_i32(&raw const (*__rhs)) }))
-    },
+    is_equal =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) == (S::to_i32(&raw const (*__rhs),))) },
+    is_not_equal =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) != (S::to_i32(&raw const (*__rhs),))) },
+    is_less =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) < (S::to_i32(&raw const (*__rhs),))) },
+    is_greater =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) > (S::to_i32(&raw const (*__rhs),))) },
+    is_less_equal =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) <= (S::to_i32(&raw const (*__rhs),))) },
+    is_greater_equal =
+        |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) >= (S::to_i32(&raw const (*__rhs),))) },
 );
 pub fn main() {
     unsafe {
@@ -75,26 +70,26 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 3 };
     let mut t: S = S { v: 4 };
-    assert!(((unsafe { S::operator_call_1(&raw const s,) }) == (3)));
-    assert!(((unsafe { S::operator_call_2(&raw const s, 1,) }) == (4)));
-    assert!(((unsafe { S::operator_call_3(&raw const s, 1, 2,) }) == (6)));
-    assert!((((unsafe { S::operator_comma(&raw const s, &t,) }).v) == (34)));
-    let mut i: i32 = (unsafe { S::to_i32(&raw const s) });
+    assert!(((S::operator_call_1(&raw const s,)) == (3)));
+    assert!(((S::operator_call_2(&raw const s, 1,)) == (4)));
+    assert!(((S::operator_call_3(&raw const s, 1, 2,)) == (6)));
+    assert!((((S::operator_comma(&raw const s, &t,)).v) == (34)));
+    let mut i: i32 = S::to_i32(&raw const s);
     assert!(((i) == (3)));
-    assert!((((unsafe { S::to_i32(&raw const s,) }) + (1)) == (4)));
-    if (unsafe { S::to_bool(&raw const s) }) {
-        assert!((unsafe { S::to_bool(&raw const s,) }));
+    assert!((((S::to_i32(&raw const s,)) + (1)) == (4)));
+    if S::to_bool(&raw const s) {
+        assert!(S::to_bool(&raw const s,));
     } else {
         assert!(false);
     }
     let mut z: S = S { v: 0 };
-    assert!((unsafe { S::to_bool(&raw const s,) }));
-    assert!(!(unsafe { S::to_bool(&raw const z,) }));
-    assert!((unsafe { S::to_bool(&raw const s,) }) && (!(unsafe { S::to_bool(&raw const z,) })));
+    assert!(S::to_bool(&raw const s,));
+    assert!(!(S::to_bool(&raw const z,)));
+    assert!((S::to_bool(&raw const s,)) && (!(S::to_bool(&raw const z,))));
     let mut st: Static = <Static>::default();
-    assert!(((unsafe { Static::operator_call(6, 7,) }) == (42)));
-    assert!(((unsafe { S::operator_call_1(&S { v: 5 },) }) == (5)));
-    assert!(((unsafe { S::operator_call_3(&S { v: 5 }, 1, 1,) }) == (7)));
+    assert!(((Static::operator_call(6, 7,)) == (42)));
+    assert!(((S::operator_call_1(&S { v: 5 },)) == (5)));
+    assert!(((S::operator_call_3(&S { v: 5 }, 1, 1,)) == (7)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

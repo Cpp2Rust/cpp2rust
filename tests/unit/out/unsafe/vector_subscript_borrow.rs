@@ -1,3 +1,4 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -48,12 +49,12 @@ unsafe fn main_0() -> i32 {
     v[((*p) as usize)] = 9;
     assert!(((v[(1_usize)]) == (9)));
     (*{
-        let __idx = ((unsafe { bump_1((&mut v as *mut Vec<i32>), 10) }) as usize);
+        let __idx = (bump_1((&mut v as *mut Vec<i32>), 10) as usize);
         &mut v[__idx]
     }) = 2;
     assert!(((v[(0_usize)]) == (2)));
     assert!(
-        ((unsafe {
+        (({
             let _v: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
             let _x: i32 = v[(2_usize)];
             bump_1(_v, _x)
