@@ -65,10 +65,7 @@ pub unsafe fn exchange_1(
     x: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
     y: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 ) {
-    Swappable::swap(
-        LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(&(x).bind()),
-        (y).bind(),
-    );
+    Swappable::swap((x).bind(), (y).bind());
 }
 pub fn main() {
     unsafe {
@@ -407,10 +404,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    Swappable::swap(
-        LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(&(&mut v10).bind()),
-        (&mut v11).bind(),
-    );
+    Swappable::swap((&mut v10).bind(), (&mut v11).bind());
     assert!(
         ((((UnsafeCxxVector::size((&mut v10).bind())) == (1_usize))
             && ((*UnsafeCxxVector::element((&mut v10).bind(), 0_usize)) == (4)))
@@ -421,10 +415,7 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut foo.a).bind(), (&mut 5).bind());
     UnsafeCxxVector::push_back_rvalue((&mut foo.b).bind(), (&mut 6).bind());
     UnsafeCxxVector::push_back_rvalue((&mut foo.b).bind(), (&mut 7).bind());
-    Swappable::swap(
-        LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(&(&mut foo.a).bind()),
-        (&mut foo.b).bind(),
-    );
+    Swappable::swap((&mut foo.a).bind(), (&mut foo.b).bind());
     assert!(
         (((UnsafeCxxVector::size((&mut foo.a).bind())) == (2_usize))
             && ((*UnsafeCxxVector::element((&mut foo.a).bind(), 1_usize)) == (7)))

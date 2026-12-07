@@ -69,10 +69,7 @@ pub fn exchange_1(
     x: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
     y: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
 ) {
-    Swappable::swap(
-        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&((x).clone()).bind()),
-        ((y).clone()).bind(),
-    );
+    Swappable::swap(((x).clone()).bind(), ((y).clone()).bind());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -436,10 +433,7 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , ] ) )).as_pointer()).bind(),)));
         move_constructed(&__v.as_pointer())
     }));
-    Swappable::swap(
-        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&(v10.as_pointer()).bind()),
-        (v11.as_pointer()).bind(),
-    );
+    Swappable::swap((v10.as_pointer()).bind(), (v11.as_pointer()).bind());
     assert!(
         (((CxxVector::size((v10.as_pointer()).bind()) == 1_usize)
             && ((CxxVector::element((v10.as_pointer()).bind(), 0_usize).read()) == 4))
@@ -469,9 +463,7 @@ fn main_0() -> i32 {
         )
     });
     Swappable::swap(
-        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
-            &(field_ptr!(foo.as_pointer(), a)).bind(),
-        ),
+        (field_ptr!(foo.as_pointer(), a)).bind(),
         (field_ptr!(foo.as_pointer(), b)).bind(),
     );
     assert!(

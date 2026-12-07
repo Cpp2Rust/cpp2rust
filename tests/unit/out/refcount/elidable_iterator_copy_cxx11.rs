@@ -62,7 +62,10 @@ fn main_0() -> i32 {
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            Swappable::swap(__tmp_4.iter_at(__i), LvalueRef::bind(__tmp_4.iter_at(__j)));
+            <i32 as Swappable>::swap(
+                LvalueRef::bind(__tmp_4.iter_at(__i)),
+                LvalueRef::bind(__tmp_4.iter_at(__j)),
+            );
         }
     };
     {

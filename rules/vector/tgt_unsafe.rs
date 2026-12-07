@@ -234,7 +234,7 @@ unsafe fn f97<T1, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: LvalueRef<UnsafeCxxVector<T1, T2>>,
 ) {
-    Swappable::swap(a0, a1)
+    <UnsafeCxxVector<T1, T2> as Swappable>::swap(a0, a1)
 }
 
 unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {

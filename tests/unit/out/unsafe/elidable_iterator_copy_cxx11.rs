@@ -47,7 +47,10 @@ unsafe fn main_0() -> i32 {
         let __n = UnsafeCxxVector::end((&mut v).bind()).iter_distance(&__tmp_5);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
-            Swappable::swap(__tmp_5.iter_at(__i), LvalueRef::bind(__tmp_5.iter_at(__j)));
+            <i32 as Swappable>::swap(
+                LvalueRef::bind(__tmp_5.iter_at(__i)),
+                LvalueRef::bind(__tmp_5.iter_at(__j)),
+            );
         }
     };
     {
