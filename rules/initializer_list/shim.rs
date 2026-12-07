@@ -57,6 +57,16 @@ impl<T> ZeroInitialization for CxxInitializerList<T> {
 
 impl<T: 'static> ByteRepr for CxxInitializerList<T> {}
 
+// TODO: remove, once records and copies of library objects use
+// CopyConstructible instead of Clone.
+impl<T> Clone for CxxInitializerList<T> {
+    fn clone(&self) -> Self {
+        Self {
+            elems: self.elems.clone(),
+        }
+    }
+}
+
 impl<T> Destructible for CxxInitializerList<T> {
     fn destroy(_this: Ptr<Self>) {}
 }
@@ -152,6 +162,16 @@ impl<T> ZeroInitializationUnsafe for UnsafeCxxInitializerList<T> {
 }
 
 impl<T: 'static> ByteRepr for UnsafeCxxInitializerList<T> {}
+
+// TODO: remove, once records and copies of library objects use
+// CopyConstructible instead of Clone.
+impl<T> Clone for UnsafeCxxInitializerList<T> {
+    fn clone(&self) -> Self {
+        Self {
+            elems: self.elems.clone(),
+        }
+    }
+}
 
 impl<T> DestructibleUnsafe for UnsafeCxxInitializerList<T> {
     unsafe fn destroy(_this: *mut Self) {}

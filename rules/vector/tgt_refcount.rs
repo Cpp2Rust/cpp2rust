@@ -117,7 +117,7 @@ fn f73<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
-    CxxVector::push_back(a0, a1)
+    CxxVector::push_back_rvalue(a0, a1)
 }
 
 fn f74<
@@ -145,7 +145,7 @@ fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitializatio
     a1: RandomAccessIterator<T1>,
     a2: RvalueRef<T1>,
 ) -> RandomAccessIterator<T1> {
-    CxxVector::insert(a0, a1, a2)
+    CxxVector::insert_rvalue(a0, a1, a2)
 }
 
 fn f78<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
@@ -184,6 +184,30 @@ fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     move_constructed(&__v.as_pointer())
 }
 
+fn f92<
+    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+        + MoveConstructible
+        + MoveAssignable
+        + Destructible
+        + ZeroInitialization
+        + ByteRepr,
+    T2: 'static,
+    T3: CppInputIterator<T4>,
+    T4: ByteRepr,
+>(
+    a0: T3,
+    a1: T3,
+) -> CxxVector<T1, T2> {
+    object!(__v, CxxVector<T1, T2>);
+    CxxVector::insert_iterators(
+        LvalueRef::bind(__v.as_pointer()),
+        CxxVector::end(LvalueRef::bind(__v.as_pointer())),
+        a0,
+        a1,
+    );
+    move_constructed(&__v.as_pointer())
+}
+
 fn f93<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
     CxxVector::data_const(a0)
 }
@@ -213,6 +237,25 @@ fn f98<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: us
 
 fn f99<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
     CxxVector::back_const(a0)
+}
+
+fn f101<
+    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+        + MoveConstructible
+        + MoveAssignable
+        + Destructible
+        + ZeroInitialization
+        + ByteRepr,
+    T2: 'static,
+    T3: CppInputIterator<T4>,
+    T4: ByteRepr,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
+    a2: T3,
+    a3: T3,
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_iterators(a0, a1, a2, a3)
 }
 
 fn f102<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2: 'static>(
@@ -282,7 +325,7 @@ fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(
 ) {
     let __init: Value<T1> = Rc::new(RefCell::new(init));
     object!(@guard __init);
-    CxxVector::push_back(a0, RvalueRef::<T1>::bind(__init.as_pointer()))
+    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(__init.as_pointer()))
 }
 
 fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2: 'static>(

@@ -161,6 +161,11 @@ std::vector<T1, T2> f91(const std::initializer_list<T1> &a0) {
   return std::vector<T1, T2>(a0);
 }
 
+template <typename T1, typename T2 = std::allocator<T1>, typename T3>
+std::vector<T1, T2> f92(T3 first, T3 last) {
+  return std::vector<T1, T2>(first, last);
+}
+
 template <typename T1, typename T2 = std::allocator<T1>>
 const T1 *f93(const std::vector<T1, T2> &o) {
   return o.data();
@@ -189,6 +194,13 @@ const T1 &f98(const std::vector<T1, T2> &o, std::size_t idx) {
 template <typename T1, typename T2 = std::allocator<T1>>
 const T1 &f99(const std::vector<T1, T2> &o) {
   return o.back();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>, typename T3>
+typename std::vector<T1, T2>::iterator
+f101(std::vector<T1, T2> &o, typename std::vector<T1, T2>::const_iterator pos,
+     T3 first, T3 last) {
+  return o.insert(pos, first, last);
 }
 
 template <typename T1, typename T2 = std::allocator<T1>>
