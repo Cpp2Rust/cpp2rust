@@ -647,12 +647,13 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_54: i64;
             let mut __tmp_55: i64;
             Swappable::swap(
-                ({
-                    __tmp_54 = 1_i64;
-                    &mut (*t.subscript_move(&mut __tmp_54, |__k| cpp_move!(__k), || 0_i32))
-                })
-                .bind()
-                .as_ptr(),
+                LvalueRef::<i32>::as_ptr(
+                    &({
+                        __tmp_54 = 1_i64;
+                        &mut (*t.subscript_move(&mut __tmp_54, |__k| cpp_move!(__k), || 0_i32))
+                    })
+                    .bind(),
+                ),
                 ({
                     __tmp_55 = 2_i64;
                     &mut (*t.subscript_move(&mut __tmp_55, |__k| cpp_move!(__k), || 0_i32))

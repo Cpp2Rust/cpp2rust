@@ -110,7 +110,7 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
 }
 
 fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    Swappable::swap(a0.as_pointer(), a1)
+    Swappable::swap(LvalueRef::<T1>::as_pointer(&a0), a1)
 }
 
 fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(

@@ -517,8 +517,15 @@ impl CopyAssignable for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         {
-            CopyAssignable::copy_assign((&mut (*this).w).bind().as_ptr(), (&(*_a0).w).bind());
-            &mut *(&mut (*this).w).bind().as_ptr()
+            CopyAssignable::copy_assign(
+                LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                    &(&mut (*this).w).bind(),
+                ),
+                (&(*_a0).w).bind(),
+            );
+            &mut *LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                &(&mut (*this).w).bind(),
+            )
         };
         return &mut (*this);
     }
@@ -535,8 +542,15 @@ impl MoveAssignable for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         {
-            MoveAssignable::move_assign((&mut (*this).w).bind().as_ptr(), (&mut (*_a0).w).bind());
-            &mut *(&mut (*this).w).bind().as_ptr()
+            MoveAssignable::move_assign(
+                LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                    &(&mut (*this).w).bind(),
+                ),
+                (&mut (*_a0).w).bind(),
+            );
+            &mut *LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                &(&mut (*this).w).bind(),
+            )
         };
         return &mut (*this);
     }
@@ -649,7 +663,7 @@ unsafe fn main_0() -> i32 {
     };
     UnsafeCxxVector::push_back_rvalue((&mut bufs).bind(), (&mut r).bind());
     {
-        let mut __init = {
+        let mut __init: Buffer = {
             let mut __v: Buffer = ZeroInitialization::zero_init();
             <Buffer as MoveConstructible>::move_constructor(
                 &raw mut __v,

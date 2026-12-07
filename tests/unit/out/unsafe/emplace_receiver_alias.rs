@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
         >);
     {
         let mut __tmp_0 = { select_rows_0(alias, (&mut calls as *mut i32)) };
-        let mut __init = {
+        let mut __init: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, ());

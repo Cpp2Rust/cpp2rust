@@ -235,7 +235,7 @@ unsafe fn f97<T1, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: LvalueRef<UnsafeCxxVector<T1, T2>>,
 ) {
-    Swappable::swap(a0.as_ptr(), a1)
+    Swappable::swap(LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0), a1)
 }
 
 unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
@@ -276,8 +276,8 @@ unsafe fn f103<'a, T1: Destructible, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: RvalueRef<UnsafeCxxVector<T1, T2>>,
 ) -> &'a mut UnsafeCxxVector<T1, T2> {
-    MoveAssignable::move_assign(a0.as_ptr(), a1);
-    &mut *a0.as_ptr()
+    MoveAssignable::move_assign(LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0), a1);
+    &mut *LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0)
 }
 
 unsafe fn f104<T1, T2>(
@@ -290,8 +290,8 @@ unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
 ) -> &'a mut UnsafeCxxVector<T1, T2> {
-    CopyAssignable::copy_assign(a0.as_ptr(), a1);
-    &mut *a0.as_ptr()
+    CopyAssignable::copy_assign(LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0), a1);
+    &mut *LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0)
 }
 
 unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
@@ -318,7 +318,7 @@ unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     init: T1,
 ) -> &'a mut T1 {
-    let mut __init = init;
+    let mut __init: T1 = init;
     let __elem = UnsafeCxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
     Destructible::destroy(&raw mut __init);
     &mut *__elem
@@ -328,7 +328,7 @@ unsafe fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     init: T1,
 ) {
-    let mut __init = init;
+    let mut __init: T1 = init;
     UnsafeCxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
     Destructible::destroy(&raw mut __init);
 }

@@ -152,7 +152,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
             >);
     }
     {
-        let mut __init = {
+        let mut __init: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, ());
@@ -176,7 +176,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
 }
 pub unsafe fn nested_emplace_move_5(mut bw: *mut Writer) {
     {
-        let mut __init = (*bw).chunk;
+        let mut __init: Chunk = (*bw).chunk;
         let __elem = UnsafeCxxVector::emplace_back(
             ((*bw).output).bind(),
             (RvalueRef::<Chunk>::bind(&raw mut __init),),
@@ -230,7 +230,7 @@ pub unsafe fn emplace_ctor_args_7(
     mut pairs: *mut UnsafeCxxVector<Pair, UnsafeCxxStdAllocator<Pair>>,
 ) {
     {
-        let mut __init = <Pair>::default();
+        let mut __init: Pair = <Pair>::default();
         let __elem = UnsafeCxxVector::emplace_back(
             (pairs).bind(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
@@ -239,7 +239,7 @@ pub unsafe fn emplace_ctor_args_7(
         &mut *__elem
     };
     {
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_2(&raw mut __v, 3);
             __v
@@ -252,7 +252,7 @@ pub unsafe fn emplace_ctor_args_7(
         &mut *__elem
     };
     {
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_3(&raw mut __v, 4, 5);
             __v
@@ -278,7 +278,7 @@ pub unsafe fn emplace_scalar_9(
     mut x: i32,
 ) {
     {
-        let mut __init = 0_i64;
+        let mut __init: i64 = 0_i64;
         let __elem = UnsafeCxxVector::emplace_back(
             (values).bind(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
@@ -287,7 +287,7 @@ pub unsafe fn emplace_scalar_9(
         &mut *__elem
     };
     {
-        let mut __init = (x as i64);
+        let mut __init: i64 = (x as i64);
         let __elem = UnsafeCxxVector::emplace_back(
             (values).bind(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
@@ -300,7 +300,7 @@ pub unsafe fn emplace_ref_through_ptr_10(
     mut pairs: *mut UnsafeCxxVector<Pair, UnsafeCxxStdAllocator<Pair>>,
 ) {
     let p: *mut Pair = {
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_3(&raw mut __v, 1, 2);
             __v
@@ -314,7 +314,7 @@ pub unsafe fn emplace_ref_through_ptr_10(
     };
     (*p).second = 3;
     (*{
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_2(&raw mut __v, 4);
             __v
@@ -332,7 +332,7 @@ pub unsafe fn emplace_addr_11(
     values: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 ) -> *mut i32 {
     return ({
-        let mut __init = 9;
+        let mut __init: i32 = 9;
         let __elem = UnsafeCxxVector::emplace_back(
             (values).bind(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
@@ -346,7 +346,7 @@ pub unsafe fn emplace_self_reads_12(
     mut pairs: *mut UnsafeCxxVector<Pair, UnsafeCxxStdAllocator<Pair>>,
 ) {
     {
-        let mut __init = ((UnsafeCxxVector::size(((values).cast_const()).bind())) as i64);
+        let mut __init: i64 = ((UnsafeCxxVector::size(((values).cast_const()).bind())) as i64);
         let __elem = UnsafeCxxVector::emplace_back(
             (values).bind(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
@@ -355,7 +355,7 @@ pub unsafe fn emplace_self_reads_12(
         &mut *__elem
     };
     {
-        let mut __init = (*UnsafeCxxVector::element((pairs).bind(), 0_usize));
+        let mut __init: Pair = (*UnsafeCxxVector::element((pairs).bind(), 0_usize));
         let __elem = UnsafeCxxVector::emplace_back(
             (pairs).bind(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
@@ -364,7 +364,7 @@ pub unsafe fn emplace_self_reads_12(
         &mut *__elem
     };
     {
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_3(
                 &raw mut __v,
@@ -385,7 +385,7 @@ pub unsafe fn emplace_ref_self_read_13(
     values: *mut UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>>,
 ) -> *mut i64 {
     return {
-        let mut __init = (*UnsafeCxxVector::front((values).bind()));
+        let mut __init: i64 = (*UnsafeCxxVector::front((values).bind()));
         let __elem = UnsafeCxxVector::emplace_back(
             (values).bind(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
@@ -438,7 +438,7 @@ pub unsafe fn emplace_from_element_14(
     let mut p: *mut u8 =
         UnsafeCxxVector::data((&mut *UnsafeCxxVector::element((v).bind(), 0_usize)).bind());
     {
-        let mut __init = {
+        let mut __init: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, ());
@@ -473,7 +473,7 @@ pub unsafe fn emplace_plain_15(mut v: *mut UnsafeCxxVector<Plain, UnsafeCxxStdAl
         b: [2_f64, 3_f64],
     };
     {
-        let mut __init = p;
+        let mut __init: Plain = p;
         let __elem =
             UnsafeCxxVector::emplace_back((v).bind(), (RvalueRef::<Plain>::bind(&raw mut __init),));
         Destructible::destroy(&raw mut __init);
@@ -502,7 +502,7 @@ pub unsafe fn emplace_counted_17(
     mut v: *mut UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>,
 ) {
     {
-        let mut __init = {
+        let mut __init: Counted = {
             let mut __v: Counted = ZeroInitialization::zero_init();
             Counted::constructor_1(&raw mut __v, 1);
             __v
@@ -526,7 +526,7 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
             UnsafeCxxStdAllocator<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>,
         >);
     {
-        let mut __init = {
+        let mut __init: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
             let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
                 ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, ());
@@ -722,7 +722,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     {
-        let mut __init = 0;
+        let mut __init: i32 = 0;
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut ints).bind(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
@@ -731,7 +731,7 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     let r: *mut i32 = {
-        let mut __init = 1;
+        let mut __init: i32 = 1;
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut ints).bind(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
@@ -781,7 +781,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     {
-        let mut __init = {
+        let mut __init: Pair = {
             let mut __v: Pair = ZeroInitialization::zero_init();
             Pair::constructor_3(&raw mut __v, 1, 2);
             __v

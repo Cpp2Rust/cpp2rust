@@ -1081,13 +1081,20 @@ fn main_0() -> i32 {
             })
         });
         Swappable::swap(
-            (match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-                (__tmp_79,) => {
-                    ({ (*t.borrow_mut()).subscript_move(__tmp_79, |__k| cpp_move!(__k), || 0_i32) })
-                }
-            })
-            .bind()
-            .as_pointer(),
+            LvalueRef::<i32>::as_pointer(
+                &(match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+                    (__tmp_79,) => {
+                        ({
+                            (*t.borrow_mut()).subscript_move(
+                                __tmp_79,
+                                |__k| cpp_move!(__k),
+                                || 0_i32,
+                            )
+                        })
+                    }
+                })
+                .bind(),
+            ),
             (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
                 (__tmp_80,) => {
                     ({ (*t.borrow_mut()).subscript_move(__tmp_80, |__k| cpp_move!(__k), || 0_i32) })

@@ -19,15 +19,13 @@ pub unsafe fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
 pub unsafe fn size_t_in_rules_3() {
     let mut s: [usize; 2] = [1_usize, 2_usize];
     Swappable::swap(
-        ((&mut s[(0) as usize] as *mut usize).cast::<u64>())
-            .bind()
-            .as_ptr(),
+        LvalueRef::<u64>::as_ptr(&((&mut s[(0) as usize] as *mut usize).cast::<u64>()).bind()),
         ((&mut s[(1) as usize] as *mut usize).cast::<u64>()).bind(),
     );
     let mut a: usize = 1_usize;
     let mut b: usize = 2_usize;
     Swappable::swap(
-        ((&mut a as *mut usize).cast::<u64>()).bind().as_ptr(),
+        LvalueRef::<u64>::as_ptr(&((&mut a as *mut usize).cast::<u64>()).bind()),
         ((&mut b as *mut usize).cast::<u64>()).bind(),
     );
     assert!(((s[(0) as usize]) == (2_usize)) && ((a) == (2_usize)));
@@ -211,7 +209,7 @@ pub unsafe fn size_t_in_rules_3() {
         UnsafeCxxVector::push_back((&mut v).bind(), (&mut __tmp_7).bind())
     };
     {
-        let mut __init = (k as u64);
+        let mut __init: u64 = (k as u64);
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut v).bind(),
             (RvalueRef::<u64>::bind(&raw mut __init),),
@@ -232,9 +230,9 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     Swappable::swap(
-        (&mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize))
-            .bind()
-            .as_ptr(),
+        LvalueRef::<u64>::as_ptr(
+            &(&mut *UnsafeCxxVector::element((&mut v).bind(), 0_usize)).bind(),
+        ),
         ((&mut k as *mut usize).cast::<u64>()).bind(),
     );
     let mut big: usize = (({

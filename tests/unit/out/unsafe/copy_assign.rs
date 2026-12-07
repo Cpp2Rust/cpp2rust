@@ -158,8 +158,15 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> *mut ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
-            CopyAssignable::copy_assign((&mut (*this).w).bind().as_ptr(), (&(*o).w).bind());
-            &mut *(&mut (*this).w).bind().as_ptr()
+            CopyAssignable::copy_assign(
+                LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                    &(&mut (*this).w).bind(),
+                ),
+                (&(*o).w).bind(),
+            );
+            &mut *LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                &(&mut (*this).w).bind(),
+            )
         };
         return &mut (*this);
     }

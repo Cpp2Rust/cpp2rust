@@ -40,7 +40,10 @@ pub fn fn_0(
         0_usize,
     )
     .write(7);
-    CopyAssignable::copy_assign((v2.as_pointer()).bind().as_pointer(), ((v).clone()).bind());
+    CopyAssignable::copy_assign(
+        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&(v2.as_pointer()).bind()),
+        ((v).clone()).bind(),
+    );
     CxxVector::element(((v4).clone()).bind(), 1_usize).write(13);
     assert!((x == 6));
     assert!(((CxxVector::front(((v).clone()).bind()).read()) == 4));

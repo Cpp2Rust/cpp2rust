@@ -172,7 +172,9 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> Ptr<ExplicitOperatorCall> {
         let o = o.as_pointer();
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w)).bind().as_pointer(),
+            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
+                &(field_ptr!(this, w)).bind(),
+            ),
             (field_ptr!(o, w)).bind(),
         );
         return (this).clone();

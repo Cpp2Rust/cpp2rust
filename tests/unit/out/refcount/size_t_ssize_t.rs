@@ -18,17 +18,13 @@ pub fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
 pub fn size_t_in_rules_3() {
     let s: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([1_usize, 2_usize])));
     Swappable::swap(
-        ((s.decay().offset(0)).reinterpret_cast::<u64>())
-            .bind()
-            .as_pointer(),
+        LvalueRef::<u64>::as_pointer(&((s.decay().offset(0)).reinterpret_cast::<u64>()).bind()),
         ((s.decay().offset(1)).reinterpret_cast::<u64>()).bind(),
     );
     let a: Value<usize> = Rc::new(RefCell::new(1_usize));
     let b: Value<usize> = Rc::new(RefCell::new(2_usize));
     Swappable::swap(
-        ((a.as_pointer()).reinterpret_cast::<u64>())
-            .bind()
-            .as_pointer(),
+        LvalueRef::<u64>::as_pointer(&((a.as_pointer()).reinterpret_cast::<u64>()).bind()),
         ((b.as_pointer()).reinterpret_cast::<u64>()).bind(),
     );
     assert!(({ ((*s.borrow())[(0) as usize] == 2_usize) && ((*a.borrow()) == 2_usize) }));
@@ -292,9 +288,9 @@ pub fn size_t_in_rules_3() {
         }
     };
     Swappable::swap(
-        (CxxVector::element((v.as_pointer()).bind(), 0_usize))
-            .bind()
-            .as_pointer(),
+        LvalueRef::<u64>::as_pointer(
+            &(CxxVector::element((v.as_pointer()).bind(), 0_usize)).bind(),
+        ),
         ((k.as_pointer()).reinterpret_cast::<u64>()).bind(),
     );
     let mut big: usize = (({

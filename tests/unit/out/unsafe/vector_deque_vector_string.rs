@@ -30,7 +30,9 @@ unsafe fn main_0() -> i32 {
         __v
     };
     {
-        let mut __init = Vec::new();
+        let mut __init: Vec<
+            UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
+        > = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut v).bind(),
             (RvalueRef::<
@@ -41,7 +43,9 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     {
-        let mut __init = Vec::new();
+        let mut __init: Vec<
+            UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
+        > = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
             (&mut v).bind(),
             (RvalueRef::<

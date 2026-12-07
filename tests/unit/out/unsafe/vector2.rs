@@ -36,8 +36,15 @@ pub unsafe fn fn_0(
         0_usize,
     )) = 7;
     {
-        CopyAssignable::copy_assign((&mut v2).bind().as_ptr(), (v).bind());
-        &mut *(&mut v2).bind().as_ptr()
+        CopyAssignable::copy_assign(
+            LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+                &(&mut v2).bind(),
+            ),
+            (v).bind(),
+        );
+        &mut *LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
+            &(&mut v2).bind(),
+        )
     };
     (*UnsafeCxxVector::element((v4).bind(), 1_usize)) = 13;
     assert!(((x) == (6)));

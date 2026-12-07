@@ -440,7 +440,7 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     CopyAssignable::copy_assign(
-        (v4.as_pointer()).bind().as_pointer(),
+        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&(v4.as_pointer()).bind()),
         (v2.as_pointer()).bind(),
     );
     {

@@ -563,7 +563,9 @@ impl CopyAssignable for OutOfLineAssign {
         assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w)).bind().as_pointer(),
+            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
+                &(field_ptr!(this, w)).bind(),
+            ),
             (field_ptr!(_a0, w)).bind(),
         );
         return (this).clone();
@@ -575,7 +577,9 @@ impl MoveAssignable for OutOfLineAssign {
         assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
         MoveAssignable::move_assign(
-            (field_ptr!(this, w)).bind().as_pointer(),
+            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
+                &(field_ptr!(this, w)).bind(),
+            ),
             (field_ptr!(_a0, w)).bind(),
         );
         return (this).clone();
