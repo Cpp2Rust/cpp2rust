@@ -95,23 +95,20 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut a_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-            (&mut { distinct.find(&distinct_a) })
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+            (&mut a_it).bind_lvalue_const(),
+            (&mut { distinct.find(&distinct_a) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut b_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-            (&mut { distinct.find(&distinct_b) })
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+            (&mut b_it).bind_lvalue_const(),
+            (&mut { distinct.find(&distinct_b) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
         & ((NotEqualComparable::is_not_equal(
-            (&mut b_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-            (&mut { distinct.end() })
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+            (&mut b_it).bind_lvalue_const(),
+            (&mut { distinct.end() }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
@@ -172,27 +169,21 @@ unsafe fn main_0() -> i32 {
     if reused {
         ok = ((ok as i32)
             & ((NotEqualComparable::is_not_equal(
-                (&mut first_it)
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-                (&mut { equivalent.end() })
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.end() }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it)
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-                (&mut { equivalent.find(&equivalent_a) })
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_a) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it)
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-                (&mut { equivalent.find(&equivalent_b) })
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_b) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
@@ -233,10 +224,8 @@ unsafe fn main_0() -> i32 {
     if reused {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it)
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-                (&mut { equivalent.find(&equivalent_a) })
-                    .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_a) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
@@ -278,10 +267,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it)
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-            (&mut { matching.find(&matching_b) })
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+            (&mut matched_it).bind_lvalue_const(),
+            (&mut { matching.find(&matching_b) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
@@ -298,10 +285,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it)
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
-            (&mut { matching.find(&matching_a) })
-                .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>>(),
+            (&mut matched_it).bind_lvalue_const(),
+            (&mut { matching.find(&matching_a) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)

@@ -182,7 +182,7 @@ fn main_0() -> i32 {
     let strings: Value<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>> = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>,
+            CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>,
             |__this| Constructor::constructor(
                 __this,
                 ((Rc::new(RefCell::new(CxxInitializerList::new([
@@ -198,25 +198,23 @@ fn main_0() -> i32 {
                     },
                 ])))
                 .as_pointer())
-                .bind::<ParameterObject<CxxInitializerList<Vec<i8>>>>(),)
+                .bind_parameter_object(),)
             )
         );
         move_constructed(&__v.as_pointer())
     }));
     let mut index: usize = 0_usize;
     {
-        (*out.borrow_mut()) = CxxVector::element(
-            (strings.as_pointer())
-                .bind::<LvalueRef<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>(),
-            index.postfix_inc(),
-        )
-        .with(|__s: &Vec<i8>| {
-            let mut __tmp1 = __s
-                [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                .to_vec();
-            __tmp1.push(0);
-            __tmp1
-        });
+        (*out.borrow_mut()) =
+            CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()).with(
+                |__s: &Vec<i8>| {
+                    let mut __tmp1 = __s
+                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                },
+            );
     };
     printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;

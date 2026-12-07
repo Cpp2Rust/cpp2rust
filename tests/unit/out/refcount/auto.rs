@@ -15,29 +15,27 @@ fn main_0() -> i32 {
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-            (__tmp_1.as_pointer()).bind::<RvalueRef<i32>>(),
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_1.as_pointer()).bind_rvalue(),
         )
     });
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(
-        CxxVector::begin(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-        ),
-        CxxVector::end((v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()),
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
         let mut elem: i32 = (elem.iter_deref().read());
         sum += elem;

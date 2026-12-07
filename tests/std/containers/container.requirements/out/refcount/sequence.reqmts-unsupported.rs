@@ -19,7 +19,7 @@ pub fn test_0() {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 (Value<Option<Value<i32>>>, Value<i32>),
                 CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
             >
@@ -27,35 +27,17 @@ pub fn test_0() {
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::insert_rvalue(
-        (pairs.as_pointer()).bind::<LvalueRef<
-            CxxVector<
-                (Value<Option<Value<i32>>>, Value<i32>),
-                CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-            >,
-        >>(),
+        (pairs.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>::from(CxxVector::end(
-            (pairs.as_pointer()).bind::<LvalueRef<
-                CxxVector<
-                    (Value<Option<Value<i32>>>, Value<i32>),
-                    CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-                >,
-            >>(),
+            (pairs.as_pointer()).bind_lvalue(),
         )),
-        (source.as_pointer()).bind::<RvalueRef<(Value<Option<Value<i32>>>, Value<i32>)>>(),
+        (source.as_pointer()).bind_rvalue(),
     );
     assert!(
         ((({
-            (*(*CxxVector::element(
-                (pairs.as_pointer()).bind::<LvalueRef<
-                    CxxVector<
-                        (Value<Option<Value<i32>>>, Value<i32>),
-                        CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-                    >,
-                >>(),
-                0_usize,
-            )
-            .upgrade()
-            .deref())
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                .upgrade()
+                .deref())
             .0
             .borrow())
             .as_pointer()
@@ -79,7 +61,7 @@ pub fn test_1() {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 (Value<Option<Value<i32>>>, Value<i32>),
                 CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
             >
@@ -87,27 +69,14 @@ pub fn test_1() {
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::push_back_rvalue(
-        (pairs.as_pointer()).bind::<LvalueRef<
-            CxxVector<
-                (Value<Option<Value<i32>>>, Value<i32>),
-                CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-            >,
-        >>(),
-        (source.as_pointer()).bind::<RvalueRef<(Value<Option<Value<i32>>>, Value<i32>)>>(),
+        (pairs.as_pointer()).bind_lvalue(),
+        (source.as_pointer()).bind_rvalue(),
     );
     assert!(
         ((({
-            (*(*CxxVector::element(
-                (pairs.as_pointer()).bind::<LvalueRef<
-                    CxxVector<
-                        (Value<Option<Value<i32>>>, Value<i32>),
-                        CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
-                    >,
-                >>(),
-                0_usize,
-            )
-            .upgrade()
-            .deref())
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                .upgrade()
+                .deref())
             .0
             .borrow())
             .as_pointer()

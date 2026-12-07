@@ -64,30 +64,21 @@ impl Outer {
         ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
             CxxVector::push_back_rvalue(
-                (field_ptr!(this, v)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+                (field_ptr!(this, v)).bind_lvalue(),
+                (__tmp_0.as_pointer()).bind_rvalue(),
             )
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                x: 0_i32,
-                inner: <Inner>::default(),
-                items: (0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
-                v: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-                cursor: Ptr::<i32>::null(),
-                buf: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
+        field!(this, x).write(0_i32);
+        field!(this, inner).write(<Inner>::default());
+        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!(this, v).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
+        field!(this, cursor).write(Ptr::<i32>::null());
+        field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
@@ -107,7 +98,7 @@ fn main_0() -> i32 {
         inner: <Inner>::default(),
         items: Box::new([<Inner>::default(), <Inner>::default(), <Inner>::default()]),
         v: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
             move_constructed(&__v.as_pointer())
         },
         cursor: Ptr::<i32>::null(),
@@ -174,16 +165,9 @@ fn main_0() -> i32 {
     assert!(({ (*o.borrow()).x } == 4));
     ({ Outer::push(o.as_pointer(), { (*o.borrow()).inner.a }) });
     assert!(
-        (CxxVector::size(
-            (field_ptr!(o.as_pointer(), v))
-                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
-        ) == 1_usize)
-            && ((CxxVector::element(
-                (field_ptr!(o.as_pointer(), v))
-                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                0_usize
-            )
-            .read())
+        (CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), 0_usize)
+                .read())
                 == 7)
     );
     assert!((({ Outer::sum(o.as_pointer(),) }) == 7));

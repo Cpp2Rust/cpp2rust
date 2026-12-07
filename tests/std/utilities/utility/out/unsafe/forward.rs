@@ -46,36 +46,10 @@ pub unsafe fn test_1() {
     };
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut points).bind::<LvalueRef<
-            UnsafeCxxVector<
-                p9_move_trivially_copyable_Point,
-                UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
-            >,
-        >>(),
-        (&mut element).bind::<RvalueRef<p9_move_trivially_copyable_Point>>(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut points).bind_lvalue(), (&mut element).bind_rvalue());
     assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut points).bind::<LvalueRef<
-                UnsafeCxxVector<
-                    p9_move_trivially_copyable_Point,
-                    UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
-                >,
-            >>(),
-            0_usize
-        ))
-        .x) == (5))
-            && (((*UnsafeCxxVector::element(
-                (&mut points).bind::<LvalueRef<
-                    UnsafeCxxVector<
-                        p9_move_trivially_copyable_Point,
-                        UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
-                    >,
-                >>(),
-                0_usize
-            ))
-            .y) == (6))
+        (((*UnsafeCxxVector::element((&mut points).bind_lvalue(), 0_usize)).x) == (5))
+            && (((*UnsafeCxxVector::element((&mut points).bind_lvalue(), 0_usize)).y) == (6))
     );
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
@@ -117,25 +91,8 @@ pub unsafe fn test_2() {
         __v
     };
     object!(element, p10_move_constructor_A::constructor_1(2));
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut values).bind::<LvalueRef<
-            UnsafeCxxVector<p10_move_constructor_A, UnsafeCxxStdAllocator<p10_move_constructor_A>>,
-        >>(),
-        (&mut element).bind::<RvalueRef<p10_move_constructor_A>>(),
-    );
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut values).bind::<LvalueRef<
-                UnsafeCxxVector<
-                    p10_move_constructor_A,
-                    UnsafeCxxStdAllocator<p10_move_constructor_A>,
-                >,
-            >>(),
-            0_usize
-        ))
-        .value)
-            == (2))
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
+    assert!((((*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)).value) == (2)));
     assert!(((element.value) == (0)));
 }
 pub fn main() {

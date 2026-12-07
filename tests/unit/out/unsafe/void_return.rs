@@ -68,23 +68,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
-        );
-        __v
-    };
+    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+        {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7]) })
+                    .bind_parameter_object(),),
+            );
+            __v
+        };
     ({
-        let _first: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        );
-        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        );
+        let _first: UnsafeRandomAccessIterator<i32> =
+            UnsafeCxxVector::begin((&mut v).bind_lvalue());
+        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind_lvalue());
         f1_0(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];

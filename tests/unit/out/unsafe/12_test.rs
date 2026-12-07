@@ -26,12 +26,7 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<
-            UnsafeCxxVector<
-                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-            >,
-        >>(),
+        (&mut v).bind_lvalue(),
         (&mut {
             {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
@@ -40,7 +35,7 @@ unsafe fn main_0() -> i32 {
                 __v
             }
         })
-            .bind::<RvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            .bind_rvalue(),
     );
     return 0;
 }

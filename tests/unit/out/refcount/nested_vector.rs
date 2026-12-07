@@ -19,7 +19,7 @@ fn main_0() -> i32 {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 CxxVector<i32, CxxStdAllocator<i32>>,
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >
@@ -27,28 +27,25 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::push_back(
-        (v1.as_pointer()).bind::<LvalueRef<
-            CxxVector<
-                CxxVector<i32, CxxStdAllocator<i32>>,
-                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-            >,
-        >>(),
+        (v1.as_pointer()).bind_lvalue(),
         ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            .bind_lvalue_const(),
     );
     assert!(
         ((CxxVector::at(
-            (CxxVector::back((v1.as_pointer()).bind::<LvalueRef<
-                CxxVector<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >,
-            >>()))
-            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (CxxVector::back((v1.as_pointer()).bind_lvalue())).bind_lvalue(),
             0_usize
         )
         .read())

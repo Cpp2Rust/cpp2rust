@@ -68,8 +68,7 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         __v
     };

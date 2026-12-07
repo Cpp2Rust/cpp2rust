@@ -12,20 +12,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ true , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<bool >>>(),) ));
+        object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([true]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
-    assert!(
-        CxxVector::element(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-            0_usize
-        )
-        .read()
-    );
-    let mut r: Ptr<bool> = CxxVector::element(
-        (v.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-        0_usize,
-    );
+    assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
+    let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
     let mut copy: Ptr<bool> = (r).clone();
     assert!(copy.read());
     return 0;

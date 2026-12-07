@@ -281,18 +281,9 @@ impl DisjointSet {
         }
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for DisjointSet {
-    fn default() -> Self {
-        unsafe {
-            DisjointSet {
-                rank: None,
-                parent: None,
-                n: 0_i32,
-            }
-        }
+        (&raw mut (*this).rank).write(None);
+        (&raw mut (*this).parent).write(None);
+        (&raw mut (*this).n).write(0_i32);
     }
 }
 #[repr(C)]
@@ -308,18 +299,9 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Graph {
-    fn default() -> Self {
-        unsafe {
-            Graph {
-                edges: None,
-                V: 0_i32,
-                E: 0_i32,
-            }
-        }
+        (&raw mut (*this).edges).write(None);
+        (&raw mut (*this).V).write(0_i32);
+        (&raw mut (*this).E).write(0_i32);
     }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {

@@ -19,29 +19,17 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            S {
-                tag: 0_i32,
-                v: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-            }
-        }
+        (&raw mut (*this).tag).write(0_i32);
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, mut k: i32) {
-    UnsafeCxxVector::push_back(
-        (v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut k).bind::<LvalueRef<Const<i32>>>(),
-    );
+    UnsafeCxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
@@ -53,28 +41,14 @@ pub unsafe fn run_1(mut h: *mut S) {
     let mut pv: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut (*h).v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
     UnsafeCxxVector::push_back_rvalue(
-        (pv).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut {
-            ((UnsafeCxxVector::size(
-                ((pv).cast_const())
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            )) as i32)
-        })
-            .bind::<RvalueRef<i32>>(),
+        (pv).bind_lvalue(),
+        (&mut { ((UnsafeCxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32) })
+            .bind_rvalue(),
     );
     assert!(
-        (((UnsafeCxxVector::size(
-            (&mut (*h).v)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (2_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut (*h).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                0_usize
-            )) == (7)))
-            && ((*UnsafeCxxVector::element(
-                (&mut (*h).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                1_usize
-            )) == (1))
+        (((UnsafeCxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
+            && ((*UnsafeCxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
+            && ((*UnsafeCxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)) == (1))
     );
     assert!((((*h).tag) == (7)));
 }
@@ -85,10 +59,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = <S>::default();
+    object!(local, S::constructor_1());
     local.tag = 7;
     run_1((&mut local as *mut S));
-    let mut heap: *mut S = (Box::leak(Box::new(<S>::default())) as *mut S);
+    let mut heap: *mut S = {
+        let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
+        S::constructor_1(__p);
+        __p
+    };
     (*heap).tag = 7;
     run_1(heap);
     {

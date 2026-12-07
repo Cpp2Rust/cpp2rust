@@ -19,21 +19,12 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for NonTrivial {
-    fn default() -> Self {
-        unsafe {
-            NonTrivial {
-                data: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-            }
-        }
+        (&raw mut (*this).data).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
@@ -61,12 +52,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for NonCopyable {
-    fn default() -> Self {
-        unsafe { NonCopyable { value: None } }
+        (&raw mut (*this).value).write(None);
     }
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
@@ -119,7 +105,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut h: Holder = Holder { field: 17 };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut nt: NonTrivial = <NonTrivial>::default();
+    object!(nt, NonTrivial::constructor_1());
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     let mut g: NonCopyable = NonCopyable {

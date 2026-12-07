@@ -262,16 +262,14 @@ unsafe fn main_0() -> i32 {
                     .to_vec(),
                 ])
             })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<Vec<libc::c_char>>>>(),),
+                .bind_parameter_object(),),
         );
         __v
     };
     let mut index: usize = 0_usize;
     {
         out = match ((&mut *UnsafeCxxVector::element(
-            (&mut strings).bind::<LvalueRef<
-                UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
-            >>(),
+            (&mut strings).bind_lvalue(),
             index.postfix_inc(),
         ) as *const Vec<libc::c_char>),)
         {

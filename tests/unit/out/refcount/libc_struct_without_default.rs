@@ -23,20 +23,13 @@ pub struct UserDefined {
 }
 impl UserDefined {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for UserDefined {
-    fn default() -> Self {
-        {
-            UserDefined {
-                a: Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| 0_i32)),
-                v: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
+            0_i32
+        })));
+        field!(this, v).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -72,15 +65,10 @@ fn main_0() -> i32 {
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     (*st.borrow_mut()).st_size = (1024 as ::libc::off_t);
     assert!(({ (*st.borrow()).st_size } == (1024 as ::libc::off_t)));
-    let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::default()));
+    object!(ud, UserDefined::constructor_1());
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
-    assert!(
-        (CxxVector::size(
-            (field_ptr!(ud.as_pointer(), v))
-                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
-        ) == 0_usize)
-    );
+    assert!((CxxVector::size((field_ptr!(ud.as_pointer(), v)).bind_lvalue_const()) == 0_usize));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));

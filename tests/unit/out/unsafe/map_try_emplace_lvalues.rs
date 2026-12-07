@@ -97,26 +97,17 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        (&raw mut (*this).ptr).write(Some(Box::new({
+            let mut __v: Temporary = ZeroInitialization::zero_init();
+            Temporary::constructor_1(&raw mut __v);
+            __v
+        })));
     }
     pub unsafe fn value(this: *mut Self) -> *const i32 {
         return &(*(*this).ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const Temporary as *mut Temporary
         }))
         .n;
-    }
-}
-impl Default for Owner {
-    fn default() -> Self {
-        unsafe {
-            Owner {
-                ptr: Some(Box::new({
-                    let mut __v: Temporary = ZeroInitialization::zero_init();
-                    Temporary::constructor_1(&raw mut __v);
-                    __v
-                })),
-            }
-        }
     }
 }
 #[repr(C)]
@@ -1269,11 +1260,11 @@ unsafe fn main_0() -> i32 {
                             );
                             let mut owners: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             {
-                                let mut __tmp_101: Owner;
+                                let mut __tmp_101: Owner = ZeroInitialization::zero_init();
                                 {
                                     match ((Owner::value(
                                         &mut (*{
-                                            __tmp_101 = <Owner>::default();
+                                            Owner::constructor_1(&raw mut __tmp_101);
                                             &mut __tmp_101
                                         }),
                                     ) as *const i32),)

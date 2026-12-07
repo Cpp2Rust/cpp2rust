@@ -219,18 +219,9 @@ impl DisjointSet {
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for DisjointSet {
-    fn default() -> Self {
-        {
-            DisjointSet {
-                rank: None,
-                parent: None,
-                n: 0_i32,
-            }
-        }
+        field!(this, rank).write(None);
+        field!(this, parent).write(None);
+        field!(this, n).write(0_i32);
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
@@ -250,18 +241,9 @@ pub struct Graph {
 }
 impl Graph {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Graph {
-    fn default() -> Self {
-        {
-            Graph {
-                edges: None,
-                V: 0_i32,
-                E: 0_i32,
-            }
-        }
+        field!(this, edges).write(None);
+        field!(this, V).write(0_i32);
+        field!(this, E).write(0_i32);
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {

@@ -19,8 +19,7 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<u8>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8]) }).bind_parameter_object(),),
         );
         __v
     };
@@ -33,14 +32,8 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*UnsafeCxxVector::element(
-                (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
-                0_usize,
-            )) as u8] as &[u8]),
-            (&[(*UnsafeCxxVector::element(
-                (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
-                1_usize,
-            )) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -66,15 +59,9 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*UnsafeCxxVector::element(
-                (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
-                0_usize,
-            )) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*UnsafeCxxVector::element(
-                (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
-                1_usize,
-            )) as u8] as &[u8]),
+            (&[(*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

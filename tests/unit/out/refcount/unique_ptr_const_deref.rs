@@ -19,12 +19,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        { Holder { val: None } }
+        field!(this, val).write(None);
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
@@ -38,7 +33,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
+    object!(h, Holder::constructor_1());
     {
         (*h.borrow_mut()).val = Some(Rc::new(RefCell::new(10))).take();
     };

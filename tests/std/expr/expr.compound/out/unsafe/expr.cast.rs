@@ -25,22 +25,13 @@ pub unsafe fn test_2() {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1]) }).bind_parameter_object(),),
         );
         __v
     };
     let cvec: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &vec_;
-    UnsafeCxxVector::push_back_rvalue(
-        ((cvec).cast_mut()).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 2).bind::<RvalueRef<i32>>(),
-    );
-    assert!(
-        ((UnsafeCxxVector::size(
-            (&mut vec_)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (2_usize))
-    );
+    UnsafeCxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
+    assert!(((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {
     unsafe {

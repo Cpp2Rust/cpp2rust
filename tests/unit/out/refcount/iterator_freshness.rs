@@ -15,11 +15,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let vec_: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (4_usize ,)));
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(__this, (4_usize,))
+        });
         move_constructed(&__v.as_pointer())
     }));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        (vec_.as_pointer()).bind_lvalue(),
     )));
     ({ foo_0({ (*it.borrow()).clone() }) });
     return 0;

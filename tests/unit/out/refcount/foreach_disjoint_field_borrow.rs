@@ -21,20 +21,11 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                v: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-                a: 0_i32,
-            }
-        }
+        field!(this, v).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
+        field!(this, a).write(0_i32);
     }
 }
 pub fn main() {
@@ -42,24 +33,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
+    object!(s, S::constructor_1());
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
-            (field_ptr!(s.as_pointer(), v))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+            (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
     'loop_: for e in IterRange::new(
-        CxxVector::begin(
-            (field_ptr!(s.as_pointer(), v))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-        ),
-        CxxVector::end(
-            (field_ptr!(s.as_pointer(), v))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-        ),
+        CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
+        CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
     ) {
         let mut e: i32 = (e.iter_deref().read());
         (*s.borrow_mut()).a.postfix_inc();

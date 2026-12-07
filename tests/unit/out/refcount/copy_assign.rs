@@ -162,7 +162,10 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, w).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {
@@ -172,24 +175,10 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> Ptr<ExplicitOperatorCall> {
         let o = o.as_pointer();
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()
-                .as_pointer(),
-            (field_ptr!(o, w)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(o, w)).bind_lvalue_const(),
         );
         return (this).clone();
-    }
-}
-impl Default for ExplicitOperatorCall {
-    fn default() -> Self {
-        {
-            ExplicitOperatorCall {
-                w: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
     }
 }
 thread_local!(
@@ -416,33 +405,22 @@ fn main_0() -> i32 {
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
-    let e1: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
-    let e2: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    object!(e1, ExplicitOperatorCall::constructor_1());
+    object!(e2, ExplicitOperatorCall::constructor_1());
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
         CxxVector::push_back_rvalue(
-            (field_ptr!(e1.as_pointer(), w))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+            (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
     assign!(e2 = e1);
     assert!(
-        ((CxxVector::size(
-            (field_ptr!(e2.as_pointer(), w))
-                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
-        ) == 1_usize)
-            && ((CxxVector::element(
-                (field_ptr!(e2.as_pointer(), w))
-                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                0_usize
-            )
-            .read())
+        ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), 0_usize)
+                .read())
                 == 5))
-            && (CxxVector::size(
-                (field_ptr!(e1.as_pointer(), w))
-                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
-            ) == 1_usize)
+            && (CxxVector::size((field_ptr!(e1.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

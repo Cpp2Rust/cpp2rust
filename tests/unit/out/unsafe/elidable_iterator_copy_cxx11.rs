@@ -20,25 +20,11 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 4).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 7).bind::<RvalueRef<i32>>(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
     let mut it: UnsafeRandomAccessIterator<i32> = {
-        let mut __tmp_2 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        };
-        let mut __tmp_3 = {
-            UnsafeCxxVector::end(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        };
+        let mut __tmp_2 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_3 = { UnsafeCxxVector::end((&mut v).bind_lvalue()) };
         let mut __it = (__tmp_2).clone();
         while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
             (&__it).bind(),
@@ -52,25 +38,13 @@ unsafe fn main_0() -> i32 {
         __it
     };
     assert!(NotEqualComparable::is_not_equal(
-        (&mut it).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
-        (&mut {
-            UnsafeCxxVector::end(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        })
-            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>()
+        (&mut it).bind_lvalue_const(),
+        (&mut { UnsafeCxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const()
     ));
     assert!(((*it.iter_deref()) == (7)));
     {
-        let mut __tmp_5 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        )
-        .iter_distance(&__tmp_5);
+        let mut __tmp_5 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_5);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
             <i32 as Swappable>::swap(
@@ -80,15 +54,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let mut __tmp_6 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        )
-        .iter_distance(&__tmp_6);
+        let mut __tmp_6 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_6);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const i32;
@@ -110,14 +77,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            0_usize
-        )) == (4))
-            && ((*UnsafeCxxVector::element(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                1_usize
-            )) == (7))
+        ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (4))
+            && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
     );
     return 0;
 }

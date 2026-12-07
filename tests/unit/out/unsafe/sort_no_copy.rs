@@ -107,7 +107,12 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        (&raw mut (*this).items).write({
+            let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 comparisons!(
@@ -125,37 +130,13 @@ comparisons!(
         })
     },
 );
-impl Default for Bag {
-    fn default() -> Self {
-        unsafe {
-            Bag {
-                items: {
-                    let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-            }
-        }
-    }
-}
 pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
-    return ((UnsafeCxxVector::size(
-        (&(*a).items)
-            .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(),
-    )) < (UnsafeCxxVector::size(
-        (&(*b).items)
-            .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(),
-    )));
+    return ((UnsafeCxxVector::size((&(*a).items).bind_lvalue_const()))
+        < (UnsafeCxxVector::size((&(*b).items).bind_lvalue_const())));
 }
 pub unsafe fn operator_eq_4(a: *const Bag, b: *const Bag) -> bool {
-    return ((UnsafeCxxVector::size(
-        (&(*a).items)
-            .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(),
-    )) == (UnsafeCxxVector::size(
-        (&(*b).items)
-            .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(),
-    )));
+    return ((UnsafeCxxVector::size((&(*a).items).bind_lvalue_const()))
+        == (UnsafeCxxVector::size((&(*b).items).bind_lvalue_const())));
 }
 pub fn main() {
     unsafe {
@@ -211,10 +192,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve(
-        (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-        4_usize,
-    );
+    UnsafeCxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -222,8 +200,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -236,8 +213,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -250,8 +226,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -264,25 +239,15 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut vec_).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
     {
-        let mut __tmp_1 = {
-            UnsafeCxxVector::begin(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_1);
+        let mut __tmp_1 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_1);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Tracked;
@@ -304,44 +269,15 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*UnsafeCxxVector::element(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            0_usize
-        ))
-        .v) == (1))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                1_usize
-            ))
-            .v) == (2)))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                2_usize
-            ))
-            .v) == (7)))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                3_usize
-            ))
-            .v) == (8))
+        (((((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 2_usize)).v) == (7)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let mut __tmp_2 = {
-            UnsafeCxxVector::begin(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_2);
+        let mut __tmp_2 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_2);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_2.iter_at(__x) as *const _;
@@ -365,32 +301,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            0_usize
-        ))
-        .v) == (8))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                3_usize
-            ))
-            .v) == (1))
+        (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let mut __tmp_3 = {
-            UnsafeCxxVector::begin(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_3);
+        let mut __tmp_3 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_3.iter_at(__x) as *const _;
@@ -428,33 +345,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            0_usize
-        ))
-        .v) == (1))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                3_usize
-            ))
-            .v) == (8))
+        (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (8))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let mut __tmp_4 = {
-            UnsafeCxxVector::begin(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            )
-            .iter_add(1_isize)
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_4);
+        let mut __tmp_4 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()).iter_add(1_isize) };
+        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_4.iter_at(__x) as *const _;
@@ -478,27 +375,15 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*UnsafeCxxVector::element(
-            (&mut vec_)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            0_usize
-        ))
-        .v) == (1))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                1_usize
-            ))
-            .v) == (8)))
-            && (((*UnsafeCxxVector::element(
-                (&mut vec_)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-                3_usize
-            ))
-            .v) == (2))
+        ((((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8)))
+            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)).v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
+    let mut bags: [Bag; 3] = ZeroInitialization::zero_init();
+    for __tmp_5 in 0..3 {
+        Bag::constructor_1(&raw mut (*&raw mut bags)[__tmp_5]);
+    }
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -506,8 +391,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut bags[(0) as usize].items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -520,8 +404,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut bags[(0) as usize].items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut bags[(0) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -534,115 +417,18 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut bags[(2) as usize].items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+            (&mut bags[(2) as usize].items).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
     {
-        let mut __tmp_5 = { bags.as_mut_ptr() };
+        let mut __tmp_6 = { bags.as_mut_ptr() };
         let __n = bags
             .as_mut_ptr()
             .offset((3) as isize)
-            .iter_distance(&__tmp_5);
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_5.iter_at(__x) as *const Bag;
-            let __b = __tmp_5.iter_at(__y) as *const Bag;
-            if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
-                std::cmp::Ordering::Less
-            } else if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_5.iter_at(__i), __v);
-        }
-    };
-    assert!(( ( UnsafeCxxVector::empty((& mut bags [ ( 0 ) as usize ] . items ).bind::<LvalueRef<Const<UnsafeCxxVector<Tracked , UnsafeCxxStdAllocator<Tracked > >>>>()) ) && ( ( ( UnsafeCxxVector::size((& mut bags [ ( 1 ) as usize ] . items ).bind::<LvalueRef<Const<UnsafeCxxVector<Tracked , UnsafeCxxStdAllocator<Tracked > >>>>()) ) == ( 1_usize ) ) ) ) && ( ( ( UnsafeCxxVector::size((& mut bags [ ( 2 ) as usize ] . items ).bind::<LvalueRef<Const<UnsafeCxxVector<Tracked , UnsafeCxxStdAllocator<Tracked > >>>>()) ) == ( 2_usize ) ) ) );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bag_vec: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> = {
-        let mut __v: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (3_usize,));
-        __v
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 4);
-            __v
-        };
-        let __elem = UnsafeCxxVector::emplace_back(
-            (&mut (*UnsafeCxxVector::element(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                1_usize,
-            ))
-            .items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(&raw mut __init);
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 5);
-            __v
-        };
-        let __elem = UnsafeCxxVector::emplace_back(
-            (&mut (*UnsafeCxxVector::element(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                1_usize,
-            ))
-            .items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(&raw mut __init);
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 6);
-            __v
-        };
-        let __elem = UnsafeCxxVector::emplace_back(
-            (&mut (*UnsafeCxxVector::element(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                2_usize,
-            ))
-            .items)
-                .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(&raw mut __init);
-        &mut *__elem
-    };
-    {
-        let mut __tmp_6 = {
-            UnsafeCxxVector::begin(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut bag_vec).bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-        )
-        .iter_distance(&__tmp_6);
+            .iter_distance(&__tmp_6);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const Bag;
@@ -664,33 +450,95 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
+        ((UnsafeCxxVector::empty((&mut bags[(0) as usize].items).bind_lvalue_const()))
+            && ((UnsafeCxxVector::size((&mut bags[(1) as usize].items).bind_lvalue_const()))
+                == (1_usize)))
+            && ((UnsafeCxxVector::size((&mut bags[(2) as usize].items).bind_lvalue_const()))
+                == (2_usize))
+    );
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
+    let mut bag_vec: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> = {
+        let mut __v: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (3_usize,));
+        __v
+    };
+    {
+        let mut __init: Tracked = {
+            let mut __v: Tracked = ZeroInitialization::zero_init();
+            Tracked::constructor_2(&raw mut __v, 4);
+            __v
+        };
+        let __elem = UnsafeCxxVector::emplace_back(
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+                .bind_lvalue(),
+            (RvalueRef::<Tracked>::bind(&raw mut __init),),
+        );
+        Destructible::destroy(&raw mut __init);
+        &mut *__elem
+    };
+    {
+        let mut __init: Tracked = {
+            let mut __v: Tracked = ZeroInitialization::zero_init();
+            Tracked::constructor_2(&raw mut __v, 5);
+            __v
+        };
+        let __elem = UnsafeCxxVector::emplace_back(
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+                .bind_lvalue(),
+            (RvalueRef::<Tracked>::bind(&raw mut __init),),
+        );
+        Destructible::destroy(&raw mut __init);
+        &mut *__elem
+    };
+    {
+        let mut __init: Tracked = {
+            let mut __v: Tracked = ZeroInitialization::zero_init();
+            Tracked::constructor_2(&raw mut __v, 6);
+            __v
+        };
+        let __elem = UnsafeCxxVector::emplace_back(
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
+                .bind_lvalue(),
+            (RvalueRef::<Tracked>::bind(&raw mut __init),),
+        );
+        Destructible::destroy(&raw mut __init);
+        &mut *__elem
+    };
+    {
+        let mut __tmp_7 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()).iter_distance(&__tmp_7);
+        let mut __order: Vec<isize> = (0..__n).collect();
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_7.iter_at(__x) as *const Bag;
+            let __b = __tmp_7.iter_at(__y) as *const Bag;
+            if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+                std::cmp::Ordering::Less
+            } else if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
+        let __values: Vec<_> = __order
+            .iter()
+            .map(|&__i| std::ptr::read(__tmp_7.iter_at(__i)))
+            .collect();
+        for (__i, __v) in (0..__n).zip(__values) {
+            std::ptr::write(__tmp_7.iter_at(__i), __v);
+        }
+    };
+    assert!(
         ((UnsafeCxxVector::empty(
-            (&mut (*UnsafeCxxVector::element(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                0_usize
-            ))
-            .items)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(
-                )
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize)).items)
+                .bind_lvalue_const()
         )) && ((UnsafeCxxVector::size(
-            (&mut (*UnsafeCxxVector::element(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                1_usize
-            ))
-            .items)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>>(
-                )
+            (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 1_usize)).items)
+                .bind_lvalue_const()
         )) == (1_usize)))
             && (((*UnsafeCxxVector::element(
-                (&mut (*UnsafeCxxVector::element(
-                    (&mut bag_vec)
-                        .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                    2_usize
-                ))
-                .items)
-                    .bind::<LvalueRef<UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>>>>(),
+                (&mut (*UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize)).items)
+                    .bind_lvalue(),
                 1_usize
             ))
             .v) == (5))
@@ -699,22 +547,12 @@ unsafe fn main_0() -> i32 {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_8 = {
-                    UnsafeCxxVector::begin(
-                        (&mut bag_vec)
-                            .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                    )
-                };
-                let mut __tmp_9 = {
-                    UnsafeCxxVector::end(
-                        (&mut bag_vec)
-                            .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                    )
-                };
-                let mut __it = (__tmp_8).clone();
+                let mut __tmp_9 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
+                let mut __tmp_10 = { UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()) };
+                let mut __it = (__tmp_9).clone();
                 while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
-                    (&__tmp_9).bind(),
+                    (&__tmp_10).bind(),
                 ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
                     __it.iter_deref().bind(),
                     (&bags[(1) as usize]).bind(),
@@ -724,41 +562,25 @@ unsafe fn main_0() -> i32 {
                 __it
             }
         })
-            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<Bag>>>>(),
-        (&mut {
-            UnsafeCxxVector::begin(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-            )
-            .iter_add(1_isize)
-        })
-            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<Bag>>>>()
+            .bind_lvalue_const(),
+        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()).iter_add(1_isize) })
+            .bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_12 = {
-                    UnsafeCxxVector::begin(
-                        (&mut bag_vec)
-                            .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                    )
-                };
-                let mut __tmp_13 = {
-                    UnsafeCxxVector::end(
-                        (&mut bag_vec)
-                            .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-                    )
-                };
-                let mut __best = __tmp_12.clone();
+                let mut __tmp_13 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
+                let mut __tmp_14 = { UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()) };
+                let mut __best = __tmp_13.clone();
                 if <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                    (&__tmp_12).bind(),
                     (&__tmp_13).bind(),
+                    (&__tmp_14).bind(),
                 ) {
-                    let mut __it = (__tmp_12).clone();
+                    let mut __it = (__tmp_13).clone();
                     __it.iter_inc();
                     while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                         (&__it).bind(),
-                        (&__tmp_13).bind(),
+                        (&__tmp_14).bind(),
                     ) {
                         if <Bag as LessThanComparable>::is_less(
                             __best.iter_deref().bind(),
@@ -772,15 +594,9 @@ unsafe fn main_0() -> i32 {
                 __best
             }
         })
-            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<Bag>>>>(),
-        (&mut {
-            UnsafeCxxVector::begin(
-                (&mut bag_vec)
-                    .bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-            )
-            .iter_add(2_isize)
-        })
-            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<Bag>>>>()
+            .bind_lvalue_const(),
+        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()).iter_add(2_isize) })
+            .bind_lvalue_const()
     ));
     assert!(
         (({
@@ -807,27 +623,19 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bag_map: UnsafeMap<Bag, (Bag, i32)> = UnsafeMap::new();
     (*bag_map.subscript_move(
-        &mut *UnsafeCxxVector::element(
-            (&mut bag_vec).bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-            2_usize,
-        ),
+        &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
         |__k| cpp_move!(__k),
         || 0_i32,
     )) = 2;
     (*bag_map.subscript_move(
-        &mut *UnsafeCxxVector::element(
-            (&mut bag_vec).bind::<LvalueRef<UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>>>>(),
-            0_usize,
-        ),
+        &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize),
         |__k| cpp_move!(__k),
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut { bag_map.find(&bags[(1) as usize]) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>>(),
-        (&mut { bag_map.end() })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>>()
+        (&mut { bag_map.find(&bags[(1) as usize]) }).bind_lvalue_const(),
+        (&mut { bag_map.end() }).bind_lvalue_const()
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> = {
@@ -843,8 +651,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -857,8 +664,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
@@ -871,30 +677,19 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let __elem = UnsafeCxxVector::emplace_back(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
+            (&mut moves).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
     {
-        let mut __tmp_17 = {
-            UnsafeCxxVector::begin(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
-        )
-        .iter_distance(&__tmp_17);
+        let mut __tmp_18 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut moves).bind_lvalue()).iter_distance(&__tmp_18);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_17.iter_at(__x) as *const MoveOnly;
-            let __b = __tmp_17.iter_at(__y) as *const MoveOnly;
+            let __a = __tmp_18.iter_at(__x) as *const MoveOnly;
+            let __b = __tmp_18.iter_at(__y) as *const MoveOnly;
             if <MoveOnly as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
                 std::cmp::Ordering::Less
             } else if <MoveOnly as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
@@ -905,51 +700,24 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_17.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_18.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_17.iter_at(__i), __v);
+            std::ptr::write(__tmp_18.iter_at(__i), __v);
         }
     };
     assert!(
-        ((((*UnsafeCxxVector::element(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
-            0_usize
-        ))
-        .v) == (1))
-            && (((*UnsafeCxxVector::element(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-                1_usize
-            ))
-            .v) == (2)))
-            && (((*UnsafeCxxVector::element(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-                2_usize
-            ))
-            .v) == (3))
+        ((((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (1))
+            && (((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (3))
     );
     {
-        let mut __tmp_18 = {
-            UnsafeCxxVector::begin(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
-        )
-        .iter_distance(&__tmp_18);
+        let mut __tmp_19 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut moves).bind_lvalue()).iter_distance(&__tmp_19);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_18.iter_at(__x) as *const _;
-            let __b = __tmp_18.iter_at(__y) as *const _;
+            let __a = __tmp_19.iter_at(__x) as *const _;
+            let __b = __tmp_19.iter_at(__y) as *const _;
             if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
                 |a: *const MoveOnly, b: *const MoveOnly| -> bool {
                     unsafe {
@@ -976,33 +744,16 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_18.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_19.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_18.iter_at(__i), __v);
+            std::ptr::write(__tmp_19.iter_at(__i), __v);
         }
     };
     assert!(
-        ((((*UnsafeCxxVector::element(
-            (&mut moves)
-                .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(),
-            0_usize
-        ))
-        .v) == (3))
-            && (((*UnsafeCxxVector::element(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-                1_usize
-            ))
-            .v) == (2)))
-            && (((*UnsafeCxxVector::element(
-                (&mut moves)
-                    .bind::<LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>>(
-                    ),
-                2_usize
-            ))
-            .v) == (1))
+        ((((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 0_usize)).v) == (3))
+            && (((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 1_usize)).v) == (2)))
+            && (((*UnsafeCxxVector::element((&mut moves).bind_lvalue(), 2_usize)).v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }

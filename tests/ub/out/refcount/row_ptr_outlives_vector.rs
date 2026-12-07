@@ -15,27 +15,44 @@ pub fn second_row_0() -> Ptr<i32> {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 CxxVector<i32, CxxStdAllocator<i32>>,
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >,
-            |__this| {
-                Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<CxxVector<i32 , CxxStdAllocator<i32 > > >>>(),) )
-            }
+            |__this| Constructor::constructor(
+                __this,
+                ((Rc::new(RefCell::new(CxxInitializerList::new([
+                    {
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
+                                    .as_pointer())
+                                .bind_parameter_object(),),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    },
+                    {
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                ((Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])))
+                                    .as_pointer())
+                                .bind_parameter_object(),),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    },
+                ])))
+                .as_pointer())
+                .bind_parameter_object(),)
+            )
         );
         move_constructed(&__v.as_pointer())
     }));
     return CxxVector::data(
-        (CxxVector::element(
-            (rows.as_pointer()).bind::<LvalueRef<
-                CxxVector<
-                    CxxVector<i32, CxxStdAllocator<i32>>,
-                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                >,
-            >>(),
-            1_usize,
-        ))
-        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
     );
 }
 pub fn main() {

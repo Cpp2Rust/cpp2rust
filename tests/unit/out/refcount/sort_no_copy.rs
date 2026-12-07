@@ -102,7 +102,10 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, items).write({
+            object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 comparisons!(
@@ -110,42 +113,14 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_4((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_5((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl Default for Bag {
-    fn default() -> Self {
-        {
-            Bag {
-                items: {
-                    object!(__v, CxxVector<Tracked , CxxStdAllocator<Tracked > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
-    }
-}
 pub fn operator_lt_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({
-        CxxVector::size(
-            (field_ptr!(a, items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>(),
-        )
-    } < {
-        CxxVector::size(
-            (field_ptr!(b, items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>(),
-        )
+    return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } < {
+        CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())
     });
 }
 pub fn operator_eq_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({
-        CxxVector::size(
-            (field_ptr!(a, items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>(),
-        )
-    } == {
-        CxxVector::size(
-            (field_ptr!(b, items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>(),
-        )
+    return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } == {
+        CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())
     });
 }
 pub fn main() {
@@ -179,13 +154,10 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let vec_: Value<CxxVector<Tracked, CxxStdAllocator<Tracked>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Tracked , CxxStdAllocator<Tracked > >);
+        object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::reserve(
-        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-        4_usize,
-    );
+    CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -194,7 +166,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -206,7 +178,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -218,7 +190,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -230,66 +202,30 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
     {
-        let mut __tmp_1 = {
-            CxxVector::begin(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_1);
+        let mut __tmp_1 = { CxxVector::begin((vec_.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((vec_.as_pointer()).bind_lvalue()).iter_distance(&__tmp_1);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_1.iter_at(__x), &__tmp_1.iter_at(__y)));
         reorder(__order, |__i| __tmp_1.iter_at(__i));
     };
     assert!(
-        (((CxxVector::element(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 1)
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                1_usize
-            )
-            .with(|__s| __s.v)
+        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                2_usize
-            )
-            .with(|__s| __s.v)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
                 == 7))
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                3_usize
-            )
-            .with(|__s| __s.v)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
                 == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_2 = {
-            CxxVector::begin(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_2);
+        let mut __tmp_2 = { CxxVector::begin((vec_.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((vec_.as_pointer()).bind_lvalue()).iter_distance(&__tmp_2);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_2.iter_at(__x);
@@ -305,32 +241,14 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_2.iter_at(__i));
     };
     assert!(
-        (CxxVector::element(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 8)
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                3_usize
-            )
-            .with(|__s| __s.v)
+        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 8)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
                 == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_3 = {
-            CxxVector::begin(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_3);
+        let mut __tmp_3 = { CxxVector::begin((vec_.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((vec_.as_pointer()).bind_lvalue()).iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_3.iter_at(__x);
@@ -362,33 +280,14 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_3.iter_at(__i));
     };
     assert!(
-        (CxxVector::element(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 1)
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                3_usize
-            )
-            .with(|__s| __s.v)
+        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
                 == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
-        let mut __tmp_4 = {
-            CxxVector::begin(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            )
-            .iter_add(1_isize)
-        };
-        let __n = CxxVector::end(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-        )
-        .iter_distance(&__tmp_4);
+        let mut __tmp_4 = { CxxVector::begin((vec_.as_pointer()).bind_lvalue()).iter_add(1_isize) };
+        let __n = CxxVector::end((vec_.as_pointer()).bind_lvalue()).iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_4.iter_at(__x);
@@ -404,31 +303,19 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_4.iter_at(__i));
     };
     assert!(
-        ((CxxVector::element(
-            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 1)
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                1_usize
-            )
-            .with(|__s| __s.v)
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
                 == 8))
-            && (CxxVector::element(
-                (vec_.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
-                3_usize
-            )
-            .with(|__s| __s.v)
+            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).with(|__s| __s.v)
                 == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
+        (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
+    for __tmp_5 in 0..3 {
+        Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_5));
+    }
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -437,8 +324,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(0), items))
-                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -450,8 +336,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(0), items))
-                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -463,34 +348,29 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(2), items))
-                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            (field_ptr!(bags.decay().offset(2), items)).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
     {
-        let mut __tmp_5 = { bags.decay() };
-        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_5);
+        let mut __tmp_6 = { bags.decay() };
+        let __n = bags.decay().offset((3) as isize).iter_distance(&__tmp_6);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_5.iter_at(__x), &__tmp_5.iter_at(__y)));
-        reorder(__order, |__i| __tmp_5.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_6.iter_at(__x), &__tmp_6.iter_at(__y)));
+        reorder(__order, |__i| __tmp_6.iter_at(__i));
     };
     assert!(
-        ((CxxVector::empty(
-            (field_ptr!(bags.decay().offset(0), items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
-        )) && (CxxVector::size(
-            (field_ptr!(bags.decay().offset(1), items))
-                .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
-        ) == 1_usize))
-            && (CxxVector::size(
-                (field_ptr!(bags.decay().offset(2), items))
-                    .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
-            ) == 2_usize)
+        ((CxxVector::empty((field_ptr!(bags.decay().offset(0), items)).bind_lvalue_const()))
+            && (CxxVector::size((field_ptr!(bags.decay().offset(1), items)).bind_lvalue_const())
+                == 1_usize))
+            && (CxxVector::size((field_ptr!(bags.decay().offset(2), items)).bind_lvalue_const())
+                == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_vec: Value<CxxVector<Bag, CxxStdAllocator<Bag>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Bag , CxxStdAllocator<Bag > >, |__this| Constructor::constructor(__this, (3_usize ,)));
+        object!(__v, CxxVector::<Bag, CxxStdAllocator<Bag>>, |__this| {
+            Constructor::constructor(__this, (3_usize,))
+        });
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -502,14 +382,10 @@ fn main_0() -> i32 {
         object!(@guard __init);
         CxxVector::emplace_back(
             (field_ptr!(
-                CxxVector::element(
-                    (bag_vec.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                    1_usize
-                ),
+                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 1_usize),
                 items
             ))
-            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -522,14 +398,10 @@ fn main_0() -> i32 {
         object!(@guard __init);
         CxxVector::emplace_back(
             (field_ptr!(
-                CxxVector::element(
-                    (bag_vec.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                    1_usize
-                ),
+                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 1_usize),
                 items
             ))
-            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -542,63 +414,40 @@ fn main_0() -> i32 {
         object!(@guard __init);
         CxxVector::emplace_back(
             (field_ptr!(
-                CxxVector::element(
-                    (bag_vec.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                    2_usize
-                ),
+                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 2_usize),
                 items
             ))
-            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
     {
-        let mut __tmp_6 = {
-            CxxVector::begin(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-        )
-        .iter_distance(&__tmp_6);
+        let mut __tmp_7 = { CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((bag_vec.as_pointer()).bind_lvalue()).iter_distance(&__tmp_7);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_6.iter_at(__x), &__tmp_6.iter_at(__y)));
-        reorder(__order, |__i| __tmp_6.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_7.iter_at(__x), &__tmp_7.iter_at(__y)));
+        reorder(__order, |__i| __tmp_7.iter_at(__i));
     };
     assert!(
         ((CxxVector::empty(
             (field_ptr!(
-                CxxVector::element(
-                    (bag_vec.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                    0_usize
-                ),
+                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 0_usize),
                 items
             ))
-            .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
+            .bind_lvalue_const()
         )) && (CxxVector::size(
             (field_ptr!(
-                CxxVector::element(
-                    (bag_vec.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                    1_usize
-                ),
+                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 1_usize),
                 items
             ))
-            .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
+            .bind_lvalue_const()
         ) == 1_usize))
             && (CxxVector::element(
                 (field_ptr!(
-                    CxxVector::element(
-                        (bag_vec.as_pointer())
-                            .bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-                        2_usize
-                    ),
+                    CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), 2_usize),
                     items
                 ))
-                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+                .bind_lvalue(),
                 1_usize
             )
             .with(|__s| __s.v)
@@ -608,10 +457,10 @@ fn main_0() -> i32 {
     assert!(match (
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(CxxVector::begin(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
+                (bag_vec.as_pointer()).bind_lvalue(),
             )));
             let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(CxxVector::end(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
+                (bag_vec.as_pointer()).bind_lvalue(),
             )));
             while <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
                 __it.as_pointer().bind(),
@@ -626,27 +475,24 @@ fn main_0() -> i32 {
         }))
         .as_pointer(),
         Rc::new(RefCell::new(
-            CxxVector::begin(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>()
-            )
-            .iter_add(1_isize)
+            CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()).iter_add(1_isize)
         ))
         .as_pointer(),
     ) {
-        (__tmp_7, __tmp_8) => {
+        (__tmp_8, __tmp_9) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_7).clone()).bind::<LvalueRef<Const<RandomAccessIterator<Bag>>>>(),
-                ((__tmp_8).clone()).bind::<LvalueRef<Const<RandomAccessIterator<Bag>>>>(),
+                ((__tmp_8).clone()).bind_lvalue_const(),
+                ((__tmp_9).clone()).bind_lvalue_const(),
             )
         }
     });
     assert!(match (
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(CxxVector::begin(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
+                (bag_vec.as_pointer()).bind_lvalue(),
             )));
             let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(CxxVector::end(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
+                (bag_vec.as_pointer()).bind_lvalue(),
             )));
             let mut __best = __it.borrow().clone();
             if <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
@@ -671,17 +517,14 @@ fn main_0() -> i32 {
         }))
         .as_pointer(),
         Rc::new(RefCell::new(
-            CxxVector::begin(
-                (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>()
-            )
-            .iter_add(2_isize)
+            CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()).iter_add(2_isize)
         ))
         .as_pointer(),
     ) {
-        (__tmp_9, __tmp_10) => {
+        (__tmp_10, __tmp_11) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_9).clone()).bind::<LvalueRef<Const<RandomAccessIterator<Bag>>>>(),
-                ((__tmp_10).clone()).bind::<LvalueRef<Const<RandomAccessIterator<Bag>>>>(),
+                ((__tmp_10).clone()).bind_lvalue_const(),
+                ((__tmp_11).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -708,22 +551,22 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (CxxVector::element(
-        (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
+        (bag_vec.as_pointer()).bind_lvalue(),
         2_usize,
-    ),)
-    {
-        (__tmp_11,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_11, |__k| cpp_move!(__k), || 0_i32) })
-        }
-    }
-    .write(2);
-    match (CxxVector::element(
-        (bag_vec.as_pointer()).bind::<LvalueRef<CxxVector<Bag, CxxStdAllocator<Bag>>>>(),
-        0_usize,
     ),)
     {
         (__tmp_12,) => {
             ({ (*bag_map.borrow_mut()).subscript_move(__tmp_12, |__k| cpp_move!(__k), || 0_i32) })
+        }
+    }
+    .write(2);
+    match (CxxVector::element(
+        (bag_vec.as_pointer()).bind_lvalue(),
+        0_usize,
+    ),)
+    {
+        (__tmp_13,) => {
+            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_13, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(0);
@@ -750,18 +593,16 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_13, __tmp_14) => {
+        (__tmp_14, __tmp_15) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_13).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>>(),
-                ((__tmp_14).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>>(),
+                ((__tmp_14).clone()).bind_lvalue_const(),
+                ((__tmp_15).clone()).bind_lvalue_const(),
             )
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let moves: Value<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<MoveOnly , CxxStdAllocator<MoveOnly > >);
+        object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -772,8 +613,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            (moves.as_pointer()).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
         )
     };
@@ -785,8 +625,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            (moves.as_pointer()).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
         )
     };
@@ -798,66 +637,31 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            (moves.as_pointer()).bind_lvalue(),
             (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
         )
     };
     {
-        let mut __tmp_15 = {
-            CxxVector::begin(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-        )
-        .iter_distance(&__tmp_15);
+        let mut __tmp_16 = { CxxVector::begin((moves.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((moves.as_pointer()).bind_lvalue()).iter_distance(&__tmp_16);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_15.iter_at(__x), &__tmp_15.iter_at(__y)));
-        reorder(__order, |__i| __tmp_15.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_16.iter_at(__x), &__tmp_16.iter_at(__y)));
+        reorder(__order, |__i| __tmp_16.iter_at(__i));
     };
     assert!(
-        ((CxxVector::element(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 1)
-            && (CxxVector::element(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-                1_usize
-            )
-            .with(|__s| __s.v)
+        ((CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
+            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-                2_usize
-            )
-            .with(|__s| __s.v)
+            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
                 == 3)
     );
     {
-        let mut __tmp_16 = {
-            CxxVector::begin(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-            )
-        };
-        let __n = CxxVector::end(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-        )
-        .iter_distance(&__tmp_16);
+        let mut __tmp_17 = { CxxVector::begin((moves.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((moves.as_pointer()).bind_lvalue()).iter_distance(&__tmp_17);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_16.iter_at(__x);
-            let __b = __tmp_16.iter_at(__y);
+            let __a = __tmp_17.iter_at(__x);
+            let __b = __tmp_17.iter_at(__y);
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
@@ -882,29 +686,13 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_16.iter_at(__i));
+        reorder(__order, |__i| __tmp_17.iter_at(__i));
     };
     assert!(
-        ((CxxVector::element(
-            (moves.as_pointer())
-                .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.v)
-            == 3)
-            && (CxxVector::element(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-                1_usize
-            )
-            .with(|__s| __s.v)
+        ((CxxVector::element((moves.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 3)
+            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element(
-                (moves.as_pointer())
-                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
-                2_usize
-            )
-            .with(|__s| __s.v)
+            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
                 == 1)
     );
     return copies_0.with(|rc| *rc.borrow());

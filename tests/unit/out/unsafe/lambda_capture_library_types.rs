@@ -19,8 +19,7 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
         );
         __v
     };
@@ -29,20 +28,12 @@ unsafe fn main_0() -> i32 {
             let v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor(
-                    &raw mut __v,
-                    (&mut v)
-                        .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(
-                        ),
-                );
+                CopyConstructible::copy_constructor(&raw mut __v, (&mut v).bind_lvalue_const());
                 __v
             };
         },
         || -> i32 {
-            return ((UnsafeCxxVector::size(
-                (&mut v)
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            )) as i32);
+            return ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) as i32);
         }
     );
     let mut g: FnPtr<fn() -> i32> = f.copy_from();

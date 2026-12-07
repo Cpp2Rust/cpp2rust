@@ -26,12 +26,7 @@ impl SafePointer {
             });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for SafePointer {
-    fn default() -> Self {
-        { SafePointer { ptr: None } }
+        field!(this, ptr).write(None);
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]

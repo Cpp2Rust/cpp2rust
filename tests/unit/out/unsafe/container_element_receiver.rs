@@ -36,18 +36,11 @@ pub unsafe fn pick_0(
 pub unsafe fn sum_1(v: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
     let mut total: i32 = 0;
     {
-        let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin_const(
-            (v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-        );
+        let mut it: UnsafeRandomAccessIterator<i32> =
+            UnsafeCxxVector::begin_const((v).bind_lvalue_const());
         'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
-            (&mut {
-                UnsafeCxxVector::end_const(
-                    (v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(
-                    ),
-                )
-            })
-                .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+            (&mut it).bind_lvalue_const(),
+            (&mut { UnsafeCxxVector::end_const((v).bind_lvalue_const()) }).bind_lvalue_const(),
         ) {
             'for_body: {
                 total += (*it.iter_deref());
@@ -57,11 +50,7 @@ pub unsafe fn sum_1(v: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) 
             };
         }
     }
-    return ((total)
-        + (*UnsafeCxxVector::at_const(
-            (v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            0_usize,
-        )));
+    return ((total) + (*UnsafeCxxVector::at_const((v).bind_lvalue_const(), 0_usize)));
 }
 pub fn main() {
     unsafe {
@@ -75,8 +64,7 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         __v
     };
@@ -87,51 +75,21 @@ unsafe fn main_0() -> i32 {
                 ZeroInitialization::zero_init();
             Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([4, 5]) })
-                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
             );
             __v
         },
     };
-    assert!(
-        ((*UnsafeCxxVector::data(
-            (h.ref_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
-        )) == (1))
-    );
-    (*UnsafeCxxVector::front(
-        (h.ref_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-    )) = 9;
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            0_usize
-        )) == (9))
-    );
-    (*UnsafeCxxVector::front(
-        (h.ref_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-    )) = 1;
-    assert!(
-        ((*UnsafeCxxVector::back(
-            (&mut h.vec_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
-        )) == (5))
-    );
+    assert!(((*UnsafeCxxVector::data((h.ref_).bind_lvalue())) == (1)));
+    (*UnsafeCxxVector::front((h.ref_).bind_lvalue())) = 9;
+    assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)));
+    (*UnsafeCxxVector::front((h.ref_).bind_lvalue())) = 1;
+    assert!(((*UnsafeCxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
     let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut h.vec_ as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-    assert!(
-        ((*UnsafeCxxVector::data(
-            (p).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
-        )) == (4))
-    );
-    (*UnsafeCxxVector::front(
-        (pick_0(&mut v, &mut h.vec_, false))
-            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-    )) = 7;
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut h.vec_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            0_usize
-        )) == (7))
-    );
+    assert!(((*UnsafeCxxVector::data((p).bind_lvalue())) == (4)));
+    (*UnsafeCxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
+    assert!(((*UnsafeCxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> =
         UnsafeMap::new();
     {
@@ -145,8 +103,8 @@ unsafe fn main_0() -> i32 {
                     || ZeroInitialization::zero_init(),
                 ))
             })
-            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            (&mut 8).bind::<RvalueRef<i32>>(),
+            .bind_lvalue(),
+            (&mut 8).bind_rvalue(),
         )
     };
     {
@@ -161,19 +119,14 @@ unsafe fn main_0() -> i32 {
                         || ZeroInitialization::zero_init(),
                     ))
                 })
-                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
+                .bind_lvalue()
             )
             .iter_deref())
                 == (8))
         )
     };
     let c: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &v;
-    assert!(
-        ((*UnsafeCxxVector::at_const(
-            (c).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            2_usize
-        )) == (3))
-    );
+    assert!(((*UnsafeCxxVector::at_const((c).bind_lvalue_const(), 2_usize)) == (3)));
     assert!(((sum_1(&v,)) == (7)));
     return 0;
 }

@@ -116,7 +116,7 @@ pub fn test_4() {
     );
     assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
     let strings: Value<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
+        object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
         move_constructed(&__v.as_pointer())
     }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -125,14 +125,13 @@ pub fn test_4() {
         __bytes
     }));
     CxxVector::push_back_rvalue(
-        (strings.as_pointer()).bind::<LvalueRef<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>(),
-        (text.as_pointer()).bind::<RvalueRef<Vec<i8>>>(),
+        (strings.as_pointer()).bind_lvalue(),
+        (text.as_pointer()).bind_rvalue(),
     );
     assert!(
         ({
             match (CxxVector::element(
-                (strings.as_pointer())
-                    .bind::<LvalueRef<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>(),
+                (strings.as_pointer()).bind_lvalue(),
                 0_usize,
             ),)
             {

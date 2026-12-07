@@ -45,43 +45,26 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Elem , CxxStdAllocator<Elem > >);
+        object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::reserve(
-        (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-        4_usize,
-    );
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     CxxVector::insert_rvalue(
-        (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-        )),
-        (a.as_pointer()).bind::<RvalueRef<Elem>>(),
+        (v.as_pointer()).bind_lvalue(),
+        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        (a.as_pointer()).bind_rvalue(),
     );
     CxxVector::insert(
-        (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-        )),
-        (b.as_pointer()).bind::<LvalueRef<Const<Elem>>>(),
+        (v.as_pointer()).bind_lvalue(),
+        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        (b.as_pointer()).bind_lvalue_const(),
     );
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && (CxxVector::element(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-            0_usize,
-        )
-        .with(|__s| __s.v)
-            == 1))
-        && (CxxVector::element(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-            1_usize,
-        )
-        .with(|__s| __s.v)
-            == 2);
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1))
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",

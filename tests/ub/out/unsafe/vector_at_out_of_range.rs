@@ -19,18 +19,12 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         __v
     };
-    let mut idx: usize = UnsafeCxxVector::size(
-        (&mut v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-    );
-    let mut p: *mut i32 = (&mut *UnsafeCxxVector::at(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        idx,
-    ));
+    let mut idx: usize = UnsafeCxxVector::size((&mut v).bind_lvalue_const());
+    let mut p: *mut i32 = (&mut *UnsafeCxxVector::at((&mut v).bind_lvalue(), idx));
     return (((p).is_null()) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

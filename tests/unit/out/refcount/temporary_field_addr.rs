@@ -19,19 +19,10 @@ pub struct Inner {
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Inner {
-    fn default() -> Self {
-        {
-            Inner {
-                values: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, values).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -54,39 +45,55 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                values: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-                inner: <Inner>::default(),
-                name: (0..8).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
+        field!(this, values).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
+        Inner::constructor_1(field_ptr!(this, inner));
+        field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
 pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , inner : Inner { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , } , name : i8::array_from_literal(b"abc\0\0\0\0\0") , } ) ;
+    __return.write(Outer {
+        values: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        },
+        inner: Inner {
+            values: {
+                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                    Constructor::constructor(
+                        __this,
+                        (
+                            (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])))
+                                .as_pointer())
+                            .bind_parameter_object(),
+                        ),
+                    )
+                });
+                move_constructed(&__v.as_pointer())
+            },
+        },
+        name: i8::array_from_literal(b"abc\0\0\0\0\0"),
+    });
     return;
 }
 pub fn sum_1(values: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for value in IterRange::new(
-        CxxVector::begin_const(
-            ((values).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-        ),
-        CxxVector::end_const(
-            ((values).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-        ),
+        CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
+        CxxVector::end_const(((values).clone()).bind_lvalue_const()),
     ) {
         let mut value: i32 = (value.iter_deref().read());
         total += value;
@@ -134,7 +141,7 @@ fn main_0() -> i32 {
             } {
                 __tmp_4 => field_ptr!(__tmp_4, values),
             })
-            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            .bind_lvalue(),
             ({ (((*calls.borrow()) - 2) as usize) }),
         )
         .read())
@@ -151,7 +158,40 @@ fn main_0() -> i32 {
         .count()
     };
     let mut aggregate: i32 = ({
-        sum_1 ( ( match Rc::new(RefCell::new(Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 7 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , inner : Inner { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 8 , 9 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , } , name : i8::array_from_literal(b"x\0\0\0\0\0\0\0") , } )).as_pointer() { __tmp_8 => field_ptr!(field_ptr!(__tmp_8, inner) , values) } ) , )
+        sum_1(
+            (match Rc::new(RefCell::new(Outer {
+                values: {
+                    object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                        Constructor::constructor(
+                            __this,
+                            (
+                                (Rc::new(RefCell::new(CxxInitializerList::new([7]))).as_pointer())
+                                    .bind_parameter_object(),
+                            ),
+                        )
+                    });
+                    move_constructed(&__v.as_pointer())
+                },
+                inner: Inner {
+                    values: {
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                ((Rc::new(RefCell::new(CxxInitializerList::new([8, 9])))
+                                    .as_pointer())
+                                .bind_parameter_object(),),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    },
+                },
+                name: i8::array_from_literal(b"x\0\0\0\0\0\0\0"),
+            }))
+            .as_pointer()
+            {
+                __tmp_8 => field_ptr!(field_ptr!(__tmp_8, inner), values),
+            }),
+        )
     });
     printf!(
         b"%d %d %d %zu %d %d\n",

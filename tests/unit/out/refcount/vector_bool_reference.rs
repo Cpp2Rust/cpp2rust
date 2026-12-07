@@ -12,49 +12,35 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v1: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ true , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<bool >>>(),) ));
+        object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([true]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
-    let mut r1: Ptr<bool> = CxxVector::element(
-        (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-        0_usize,
-    );
-    assert!(
-        (CxxVector::element(
-            (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-            0_usize
-        )
-        .read())
-            && (r1.read())
-    );
+    let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+    assert!((CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()) && (r1.read()));
     {
         r1.write(false);
         (r1).clone()
     };
-    assert!(
-        !(CxxVector::element(
-            (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-            0_usize
-        )
-        .read())
-    );
+    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
+        (v1.as_pointer()).bind_lvalue(),
     )));
     let mut r2: Ptr<bool> = ({ (*it.borrow()).iter_deref() });
     {
         r2.write(true);
         (r2).clone()
     };
-    assert!(
-        CxxVector::element(
-            (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-            0_usize
-        )
-        .read()
-    );
+    assert!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read());
     match (Rc::new(RefCell::new(CxxVector::element(
-        (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
+        (v1.as_pointer()).bind_lvalue(),
         0_usize,
     )))
     .as_pointer(),)
@@ -68,21 +54,24 @@ fn main_0() -> i32 {
             })
         }
     };
-    assert!(
-        !(CxxVector::element(
-            (v1.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
-            0_usize
-        )
-        .read())
-    );
+    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     {
         let v: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ false , false , false , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<bool >>>(),) ));
+            object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([false, false, false])))
+                            .as_pointer())
+                        .bind_parameter_object(),
+                    ),
+                )
+            });
             move_constructed(&__v.as_pointer())
         }));
         let mut i: i32 = 0;
         let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
-            (v.as_pointer()).bind::<LvalueRef<CxxVector<bool, CxxStdAllocator<bool>>>>(),
+            (v.as_pointer()).bind_lvalue(),
             (i.postfix_inc() as usize),
         )))
         .as_pointer(),)

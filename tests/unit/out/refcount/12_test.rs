@@ -19,14 +19,26 @@ fn main_0() -> i32 {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 CxxVector<i32, CxxStdAllocator<i32>>,
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >
         );
         move_constructed(&__v.as_pointer())
     }));
-    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back_rvalue((v .as_pointer() ).bind::<LvalueRef<CxxVector<CxxVector<i32 , CxxStdAllocator<i32 > > , CxxStdAllocator<CxxVector<i32 , CxxStdAllocator<i32 > > > >>>(), ((__tmp_0 ).clone()).bind::<RvalueRef<CxxVector<i32 , CxxStdAllocator<i32 > > >>()) } } ;
+    match (Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(__this, (10_usize,))
+        });
+        move_constructed(&__v.as_pointer())
+    }))
+    .as_pointer(),)
+    {
+        (__tmp_0,) => CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            ((__tmp_0).clone()).bind_rvalue(),
+        ),
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

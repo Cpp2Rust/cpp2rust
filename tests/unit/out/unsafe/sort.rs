@@ -20,56 +20,19 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 10).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 1).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 9).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 2).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 8).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 3).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 7).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 4).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 5).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 6).bind::<RvalueRef<i32>>(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 9).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 8).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 5).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 6).bind_rvalue());
     {
-        let mut __tmp_10 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        )
-        .iter_distance(&__tmp_10);
+        let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_10);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_10.iter_at(__x) as *const i32;
@@ -93,23 +56,15 @@ unsafe fn main_0() -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize)
-            < ((UnsafeCxxVector::size(
-                (&mut v)
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            ))
-            .wrapping_sub(1_usize)))
+            < ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
         {
             'for_body: {
                 assert!(
-                    ((*UnsafeCxxVector::element(
-                        (&mut v)
-                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                        (i as usize)
-                    )) < (*UnsafeCxxVector::element(
-                        (&mut v)
-                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                        (((i).wrapping_add(1_u32)) as usize)
-                    )))
+                    ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), (i as usize)))
+                        < (*UnsafeCxxVector::element(
+                            (&mut v).bind_lvalue(),
+                            (((i).wrapping_add(1_u32)) as usize)
+                        )))
                 );
             }
             i.prefix_inc();

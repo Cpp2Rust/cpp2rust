@@ -19,19 +19,12 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([true]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<bool>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([true]) }).bind_parameter_object(),),
         );
         __v
     };
-    assert!(*UnsafeCxxVector::element(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>>(),
-        0_usize
-    ));
-    let mut r: *mut bool = UnsafeCxxVector::element(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>>(),
-        0_usize,
-    );
+    assert!(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize));
+    let mut r: *mut bool = UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize);
     let mut copy: *mut bool = r;
     assert!(*copy);
     return 0;

@@ -200,8 +200,8 @@ unsafe fn main_0() -> i32 {
     let mut const_it: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&10_i16));
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
-        (&mut it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut end).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
+        (&mut it).bind_lvalue_const(),
+        (&mut end).bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -209,9 +209,9 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if Cpp17EqualityComparable::is_equal(
-        (&mut const_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
+        (&mut const_it).bind_lvalue_const(),
         (&mut { <UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone()) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
+            .bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -219,8 +219,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x2) == (0_u32)));
     let mut x3: u32 = if Cpp17EqualityComparable::is_equal(
-        (&mut it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.end() }).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
+        (&mut it).bind_lvalue_const(),
+        (&mut { m.end() }).bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -228,9 +228,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if Cpp17EqualityComparable::is_equal(
-        (&mut const_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
+        (&mut const_it).bind_lvalue_const(),
+        (&mut { <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()) }).bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -278,16 +277,14 @@ unsafe fn main_0() -> i32 {
     let r: *mut UnsafeMap<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
     assert!(NotEqualComparable::is_not_equal(
-        (&mut { m.find(&4_i16) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.end() }).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>()
+        (&mut { m.find(&4_i16) }).bind_lvalue_const(),
+        (&mut { m.end() }).bind_lvalue_const()
     ));
     (*r).erase(&(it4).clone());
     assert!((((*r).len()) == (3_usize)));
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut { m.find(&4_i16) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.end() }).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>()
+        (&mut { m.find(&4_i16) }).bind_lvalue_const(),
+        (&mut { m.end() }).bind_lvalue_const()
     ));
     {
         let mut __tmp_28: i16;
@@ -319,22 +316,20 @@ unsafe fn main_0() -> i32 {
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&7_i16));
     let mut next: UnsafeBidirectionalIterator<(i16, u32)> = m.erase(&(cit).clone());
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut next).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.find(&8_i16) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>()
+        (&mut next).bind_lvalue_const(),
+        (&mut { m.find(&8_i16) }).bind_lvalue_const()
     ));
     {
         next = m.erase(&(next).clone());
     };
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut next).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.end() }).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>()
+        (&mut next).bind_lvalue_const(),
+        (&mut { m.end() }).bind_lvalue_const()
     ));
     assert!((((*r).len()) == (3_usize)));
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut { m.find(&8_i16) })
-            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>(),
-        (&mut { m.end() }).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i16, u32)>>>>()
+        (&mut { m.find(&8_i16) }).bind_lvalue_const(),
+        (&mut { m.end() }).bind_lvalue_const()
     ));
     let mut other_map: UnsafeMap<(i32, i64), ((i32, i64), f64)> = UnsafeMap::new();
     assert!(((other_map.len()) == (0_usize)));
@@ -364,9 +359,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (30_u32)) {
             'for_body: {
                 UnsafeCxxVector::push_back_rvalue(
-                    (&mut indexes)
-                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                    (&mut { (i as i32) }).bind::<RvalueRef<i32>>(),
+                    (&mut indexes).bind_lvalue(),
+                    (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
             i.prefix_dec();
@@ -377,9 +371,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (60_u32)) {
             'for_body: {
                 UnsafeCxxVector::push_back_rvalue(
-                    (&mut indexes)
-                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                    (&mut { (i as i32) }).bind::<RvalueRef<i32>>(),
+                    (&mut indexes).bind_lvalue(),
+                    (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
             i.prefix_dec();
@@ -390,9 +383,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (0_u32)) {
             'for_body: {
                 UnsafeCxxVector::push_back_rvalue(
-                    (&mut indexes)
-                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                    (&mut { (i as i32) }).bind::<RvalueRef<i32>>(),
+                    (&mut indexes).bind_lvalue(),
+                    (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
             i.prefix_dec();
@@ -400,32 +392,17 @@ unsafe fn main_0() -> i32 {
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
-            < (UnsafeCxxVector::size(
-                (&mut indexes)
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
-            )))
-        {
+        'loop_: while ((i as usize) < (UnsafeCxxVector::size((&mut indexes).bind_lvalue_const()))) {
             'for_body: {
                 (*m2.subscript(
-                    &(*UnsafeCxxVector::element(
-                        (&mut indexes)
-                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                        (i as usize),
-                    )),
+                    &(*UnsafeCxxVector::element((&mut indexes).bind_lvalue(), (i as usize))),
                     || false,
                 )) = ((i).wrapping_rem(2_u32) != 0);
             }
             i.prefix_inc();
         }
     }
-    assert!(
-        ((m2.len())
-            == (UnsafeCxxVector::size(
-                (&mut indexes)
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-            )))
-    );
+    assert!(((m2.len()) == (UnsafeCxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
     'loop_: for pair in IterRange::new(m2.begin(), m2.end()) {
         let pair: *mut (i32, bool) = &mut (*pair.iter_deref());
@@ -680,12 +657,12 @@ unsafe fn main_0() -> i32 {
                     __tmp_54 = 1_i64;
                     &mut (*t.subscript_move(&mut __tmp_54, |__k| cpp_move!(__k), || 0_i32))
                 })
-                .bind::<LvalueRef<i32>>(),
+                .bind_lvalue(),
                 ({
                     __tmp_55 = 2_i64;
                     &mut (*t.subscript_move(&mut __tmp_55, |__k| cpp_move!(__k), || 0_i32))
                 })
-                .bind::<LvalueRef<i32>>(),
+                .bind_lvalue(),
             )
         };
         let mut x: i32 = {

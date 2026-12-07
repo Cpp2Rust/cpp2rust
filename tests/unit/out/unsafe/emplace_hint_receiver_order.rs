@@ -13,10 +13,7 @@ pub unsafe fn receiver_0(
     mut calls: *mut i32,
 ) -> *mut UnsafeMap<i32, (i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> {
     (*calls).prefix_inc();
-    (*UnsafeCxxVector::element(
-        (v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        2_usize,
-    )) = 9;
+    (*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize)) = 9;
     return m;
 }
 pub unsafe fn hint_1(
@@ -25,10 +22,7 @@ pub unsafe fn hint_1(
     mut calls: *mut i32,
 ) -> UnsafeBidirectionalIterator<(i32, UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)> {
     (*calls).prefix_inc();
-    (*UnsafeCxxVector::element(
-        (v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        2_usize,
-    )) = 7;
+    (*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize)) = 7;
     return (*m).end();
 }
 pub fn main() {
@@ -50,7 +44,7 @@ unsafe fn main_0() -> i32 {
                     Constructor::constructor(
                         &raw mut __v,
                         ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                            .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+                            .bind_parameter_object(),),
                     );
                     __v
                 };
@@ -106,7 +100,13 @@ unsafe fn main_0() -> i32 {
                 }
                 let inserted: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     &raw const (*m.get(&1).expect("out of range!")).1;
-                libc:: printf ( c"receiver=%d hint=%d source=%d inserted=%d\n" .as_ptr() as *const libc::c_char , ( a ) , ( b ) , ( (*UnsafeCxxVector::element((& mut v ).bind::<LvalueRef<UnsafeCxxVector<i32 , UnsafeCxxStdAllocator<i32 > >>>(), 2_usize )) ) , ( (*UnsafeCxxVector::element_const((inserted ).bind::<LvalueRef<Const<UnsafeCxxVector<i32 , UnsafeCxxStdAllocator<i32 > >>>>(), 2_usize )) ) , ) ;
+                libc::printf(
+                    c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
+                    (a),
+                    (b),
+                    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)),
+                    (*UnsafeCxxVector::element_const((inserted).bind_lvalue_const(), 2_usize)),
+                );
             }
             select_receiver.prefix_dec();
         }

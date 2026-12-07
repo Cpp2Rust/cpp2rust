@@ -214,10 +214,8 @@ fn main_0() -> i32 {
         ),
     ));
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
-        (it.as_pointer())
-            .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-        (end.as_pointer())
-            .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+        (it.as_pointer()).bind_lvalue_const(),
+        (end.as_pointer()).bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -233,10 +231,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_20,) => Cpp17EqualityComparable::is_equal(
-            (const_it.as_pointer())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-            ((__tmp_20).clone())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+            (const_it.as_pointer()).bind_lvalue_const(),
+            ((__tmp_20).clone()).bind_lvalue_const(),
         ),
     } {
         0_u32
@@ -253,10 +249,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_21,) => Cpp17EqualityComparable::is_equal(
-            (it.as_pointer())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-            ((__tmp_21).clone())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+            (it.as_pointer()).bind_lvalue_const(),
+            ((__tmp_21).clone()).bind_lvalue_const(),
         ),
     } {
         0_u32
@@ -276,10 +270,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_22,) => Cpp17EqualityComparable::is_equal(
-            (const_it.as_pointer())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-            ((__tmp_22).clone())
-                .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+            (const_it.as_pointer()).bind_lvalue_const(),
+            ((__tmp_22).clone()).bind_lvalue_const(),
         ),
     } {
         0_u32
@@ -387,10 +379,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_28, __tmp_30) => {
             NotEqualComparable::is_not_equal(
-                ((__tmp_28).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-                ((__tmp_30).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+                ((__tmp_28).clone()).bind_lvalue_const(),
+                ((__tmp_30).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -415,10 +405,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_31, __tmp_33) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_31).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-                ((__tmp_33).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+                ((__tmp_31).clone()).bind_lvalue_const(),
+                ((__tmp_33).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -480,10 +468,8 @@ fn main_0() -> i32 {
     {
         (__tmp_40,) => {
             Cpp17EqualityComparable::is_equal(
-                (next.as_pointer())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-                ((__tmp_40).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+                (next.as_pointer()).bind_lvalue_const(),
+                ((__tmp_40).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -498,10 +484,8 @@ fn main_0() -> i32 {
     {
         (__tmp_42,) => {
             Cpp17EqualityComparable::is_equal(
-                (next.as_pointer())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-                ((__tmp_42).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+                (next.as_pointer()).bind_lvalue_const(),
+                ((__tmp_42).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -525,10 +509,8 @@ fn main_0() -> i32 {
     ) {
         (__tmp_43, __tmp_45) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_43).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
-                ((__tmp_45).clone())
-                    .bind::<LvalueRef<Const<BidirectionalIterator<(Value<i16>, Value<u32>)>>>>(),
+                ((__tmp_43).clone()).bind_lvalue_const(),
+                ((__tmp_45).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -602,7 +584,7 @@ fn main_0() -> i32 {
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
     let indexes: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -612,9 +594,8 @@ fn main_0() -> i32 {
                 ({
                     let __tmp_52: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
-                        (indexes.as_pointer())
-                            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                        (__tmp_52.as_pointer()).bind::<RvalueRef<i32>>(),
+                        (indexes.as_pointer()).bind_lvalue(),
+                        (__tmp_52.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -628,9 +609,8 @@ fn main_0() -> i32 {
                 ({
                     let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
-                        (indexes.as_pointer())
-                            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                        (__tmp_53.as_pointer()).bind::<RvalueRef<i32>>(),
+                        (indexes.as_pointer()).bind_lvalue(),
+                        (__tmp_53.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -644,9 +624,8 @@ fn main_0() -> i32 {
                 ({
                     let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
-                        (indexes.as_pointer())
-                            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                        (__tmp_54.as_pointer()).bind::<RvalueRef<i32>>(),
+                        (indexes.as_pointer()).bind_lvalue(),
+                        (__tmp_54.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -655,16 +634,10 @@ fn main_0() -> i32 {
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
-            < CxxVector::size(
-                (indexes.as_pointer())
-                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-            ))
-        {
+        'loop_: while ((i as usize) < CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) {
             'for_body: {
                 match (CxxVector::element(
-                    (indexes.as_pointer())
-                        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                    (indexes.as_pointer()).bind_lvalue(),
                     (i as usize),
                 ),)
                 {
@@ -676,13 +649,7 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        ({
-            ((*m2.borrow()).len()
-                == CxxVector::size(
-                    (indexes.as_pointer())
-                        .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-                ))
-        })
+        ({ ((*m2.borrow()).len() == CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) })
     );
     let mut last: i32 = -1_i32;
     'loop_: for pair in IterRange::new(
@@ -1124,13 +1091,13 @@ fn main_0() -> i32 {
                     ({ (*t.borrow_mut()).subscript_move(__tmp_79, |__k| cpp_move!(__k), || 0_i32) })
                 }
             })
-            .bind::<LvalueRef<i32>>(),
+            .bind_lvalue(),
             (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
                 (__tmp_80,) => {
                     ({ (*t.borrow_mut()).subscript_move(__tmp_80, |__k| cpp_move!(__k), || 0_i32) })
                 }
             })
-            .bind::<LvalueRef<i32>>(),
+            .bind_lvalue(),
         );
         let mut x: i32 = ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
             (__tmp_81,) => {

@@ -48,24 +48,15 @@ impl S {
         });
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            S {
-                tag: 0_i32,
-                c: <Counter>::default(),
-                arr: [<Counter>::default(); 2],
-                v: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-            }
-        }
+        (&raw mut (*this).tag).write(0_i32);
+        (&raw mut (*this).c).write(<Counter>::default());
+        (&raw mut (*this).arr).write([<Counter>::default(); 2]);
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
@@ -92,18 +83,12 @@ pub unsafe fn run_0(mut o: *mut S) {
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
     UnsafeCxxVector::push_back_rvalue(
-        (&mut (*o).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut { Counter::get(&raw const (*o).c) }).bind::<RvalueRef<i32>>(),
+        (&mut (*o).v).bind_lvalue(),
+        (&mut { Counter::get(&raw const (*o).c) }).bind_rvalue(),
     );
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut (*o).v)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (1_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut (*o).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                0_usize
-            )) == (1))
+        ((UnsafeCxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
+            && ((*UnsafeCxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)) == (1))
     );
     assert!((((*o).tag) == (1)));
 }

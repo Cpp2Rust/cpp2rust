@@ -19,48 +19,29 @@ pub struct MyContainer_int_ {
 }
 impl MyContainer_int_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return CxxVector::empty(
-            (field_ptr!(this, vec_))
-                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-        );
+        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return CxxVector::size(
-            (field_ptr!(this, vec_))
-                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
-        );
+        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<i32> {
-        return CxxVector::back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-        );
+        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        CxxVector::pop_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-        );
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<i32>) {
         CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-            ((item).clone()).bind::<LvalueRef<Const<i32>>>(),
+            (field_ptr!(this, vec_)).bind_lvalue(),
+            ((item).clone()).bind_lvalue_const(),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for MyContainer_int_ {
-    fn default() -> Self {
-        {
-            MyContainer_int_ {
-                vec_: {
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, vec_).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -76,46 +57,29 @@ pub struct MyContainer_char_ {
 }
 impl MyContainer_char_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return CxxVector::empty(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<Const<CxxVector<i8, CxxStdAllocator<i8>>>>>(),
-        );
+        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return CxxVector::size(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<Const<CxxVector<i8, CxxStdAllocator<i8>>>>>(),
-        );
+        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<i8> {
-        return CxxVector::back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i8, CxxStdAllocator<i8>>>>(),
-        );
+        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        CxxVector::pop_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i8, CxxStdAllocator<i8>>>>(),
-        );
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<i8>) {
         CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<i8, CxxStdAllocator<i8>>>>(),
-            ((item).clone()).bind::<LvalueRef<Const<i8>>>(),
+            (field_ptr!(this, vec_)).bind_lvalue(),
+            ((item).clone()).bind_lvalue_const(),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for MyContainer_char_ {
-    fn default() -> Self {
-        {
-            MyContainer_char_ {
-                vec_: {
-                    object!(__v, CxxVector<i8 , CxxStdAllocator<i8 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, vec_).write({
+            object!(__v, CxxVector::<i8, CxxStdAllocator<i8>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -131,48 +95,29 @@ pub struct MyContainer_float_ {
 }
 impl MyContainer_float_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return CxxVector::empty(
-            (field_ptr!(this, vec_))
-                .bind::<LvalueRef<Const<CxxVector<f32, CxxStdAllocator<f32>>>>>(),
-        );
+        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return CxxVector::size(
-            (field_ptr!(this, vec_))
-                .bind::<LvalueRef<Const<CxxVector<f32, CxxStdAllocator<f32>>>>>(),
-        );
+        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<f32> {
-        return CxxVector::back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<f32, CxxStdAllocator<f32>>>>(),
-        );
+        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        CxxVector::pop_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<f32, CxxStdAllocator<f32>>>>(),
-        );
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<f32>) {
         CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind::<LvalueRef<CxxVector<f32, CxxStdAllocator<f32>>>>(),
-            ((item).clone()).bind::<LvalueRef<Const<f32>>>(),
+            (field_ptr!(this, vec_)).bind_lvalue(),
+            ((item).clone()).bind_lvalue_const(),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for MyContainer_float_ {
-    fn default() -> Self {
-        {
-            MyContainer_float_ {
-                vec_: {
-                    object!(__v, CxxVector<f32 , CxxStdAllocator<f32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, vec_).write({
+            object!(__v, CxxVector::<f32, CxxStdAllocator<f32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -305,24 +250,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let ev: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Elem , CxxStdAllocator<Elem > >);
+        object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
         move_constructed(&__v.as_pointer())
     }));
     ({
         let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));
         CxxVector::push_back_rvalue(
-            (ev.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-            (__tmp_0.as_pointer()).bind::<RvalueRef<Elem>>(),
+            (ev.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
-    assert!(
-        (CxxVector::element(
-            (ev.as_pointer()).bind::<LvalueRef<CxxVector<Elem, CxxStdAllocator<Elem>>>>(),
-            0_usize
-        )
-        .with(|__s| __s.i)
-            == 2)
-    );
+    assert!((CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.i) == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     assert!(
@@ -351,7 +289,7 @@ fn main_0() -> i32 {
     assert!((({ Boxed_long_::twice(10_i64,) }) == 20_i64));
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_::plus(bl.as_pointer(), 1_i64,) }) == 8_i64));
-    let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::default()));
+    object!(imc, MyContainer_int_::constructor_1());
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -363,7 +301,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_int_::pop_back(imc.as_pointer()) });
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
-    let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::default()));
+    object!(cmc, MyContainer_char_::constructor_1());
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -376,7 +314,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_char_::pop_back(cmc.as_pointer()) });
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
-    let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::default()));
+    object!(fmc, MyContainer_float_::constructor_1());
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));

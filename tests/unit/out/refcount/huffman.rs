@@ -227,20 +227,11 @@ impl MinHeap {
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for MinHeap {
-    fn default() -> Self {
-        {
-            MinHeap {
-                size: 0_i32,
-                capacity: 0_i32,
-                arr: None,
-                next: 0_i32,
-                alloc: None,
-            }
-        }
+        field!(this, size).write(0_i32);
+        field!(this, capacity).write(0_i32);
+        field!(this, arr).write(None);
+        field!(this, next).write(0_i32);
+        field!(this, alloc).write(None);
     }
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {

@@ -1304,7 +1304,15 @@ pub fn test_borrows_29() {
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
     let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (1_usize , (Rc::new(RefCell::new(10 )).as_pointer()).bind::<LvalueRef<Const<i32 >>>()) ));
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    1_usize,
+                    (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
     printf!(
@@ -1313,11 +1321,7 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 99 }, {
-                        CxxVector::element(
-                            (values.as_pointer())
-                                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                            0_usize,
-                        )
+                        CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
                     }) {
                         (__tmp_97, __tmp_98) => __tmp_98.with_mut(|__tmp_98| {
                             (*__tmp_98) = __tmp_97;
@@ -1325,10 +1329,7 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                (CxxVector::element(
-                    (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                    0_usize,
-                )),
+                (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)),
             )
         })
     );
@@ -1338,11 +1339,7 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 5 }, {
-                        CxxVector::element(
-                            (values.as_pointer())
-                                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                            0_usize,
-                        )
+                        CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)
                     }) {
                         (__tmp_99, __tmp_100) => __tmp_100.with_mut(|__tmp_100| {
                             (*__tmp_100) = (*__tmp_100) + __tmp_99;
@@ -1350,10 +1347,7 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                (CxxVector::element(
-                    (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
-                    0_usize,
-                )),
+                (CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize)),
             )
         })
     );
@@ -2093,13 +2087,21 @@ pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
     let buf: Value<CxxVector<u8, CxxStdAllocator<u8>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(10_u8 )).as_pointer()).bind::<LvalueRef<Const<u8 >>>()) ));
+        object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(10_u8)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
     {
         match ({ (key as i32) }, {
             CxxVector::element(
-                (buf.as_pointer()).bind::<LvalueRef<CxxVector<u8, CxxStdAllocator<u8>>>>(),
+                (buf.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
@@ -2119,15 +2121,23 @@ pub fn test_stable_containers_58() {
     s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
     let owner: Value<Counts_59> = Rc::new(RefCell::new(Counts_59 {
         counts: {
-            object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 10_u32 , 20_u32 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<u32 >>>(),) ));
+            object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([10_u32, 20_u32])))
+                            .as_pointer())
+                        .bind_parameter_object(),
+                    ),
+                )
+            });
             move_constructed(&__v.as_pointer())
         },
     }));
     {
         match ({ 1_u32 }, {
             CxxVector::element(
-                (field_ptr!(owner.as_pointer(), counts))
-                    .bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+                (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
@@ -2137,20 +2147,33 @@ pub fn test_stable_containers_58() {
         }
     };
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(10 )).as_pointer()).bind::<LvalueRef<Const<i32 >>>()) ));
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
     let vector_values: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(10_u32 )).as_pointer()).bind::<LvalueRef<Const<u32 >>>()) ));
+        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(10_u32)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
         move_constructed(&__v.as_pointer())
     }));
     let vr: Ptr<CxxVector<u32, CxxStdAllocator<u32>>> = vector_values.as_pointer();
     {
         match ({ 1_u32 }, {
-            CxxVector::element(
-                ((vr).clone()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
-                ({ ((*k.borrow()) as usize) }),
-            )
+            CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
         }) {
             (__tmp_140, __tmp_141) => __tmp_141.with_mut(|__tmp_141| {
                 (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
@@ -2158,15 +2181,25 @@ pub fn test_stable_containers_58() {
         }
     };
     let ps: Value<CxxVector<Pair_60, CxxStdAllocator<Pair_60>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<Pair_60 , CxxStdAllocator<Pair_60 > >, |__this| Constructor::constructor( __this, (2_usize , ((Rc::new(RefCell::new(Pair_60 { u : 10_u32 , f : 20 , } )).as_pointer())).bind::<LvalueRef<Const<Pair_60 >>>()) ));
+        object!(
+            __v,
+            CxxVector::<Pair_60, CxxStdAllocator<Pair_60>>,
+            |__this| Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })).as_pointer())
+                        .bind_lvalue_const()
+                )
+            )
+        );
         move_constructed(&__v.as_pointer())
     }));
     {
         match ({ 1_u32 }, {
             field_ptr!(
                 CxxVector::element(
-                    (ps.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Pair_60, CxxStdAllocator<Pair_60>>>>(),
+                    (ps.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) })
                 ),
                 u
@@ -2180,7 +2213,7 @@ pub fn test_stable_containers_58() {
     let mut compound: i32 = ({
         match ({ 1 }, {
             CxxVector::element(
-                (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                (v.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
@@ -2193,7 +2226,7 @@ pub fn test_stable_containers_58() {
     let mut simple: i32 = ({
         match ({ 2 }, {
             CxxVector::element(
-                (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                (v.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
@@ -2207,8 +2240,7 @@ pub fn test_stable_containers_58() {
         match ({ 4 }, {
             field_ptr!(
                 CxxVector::element(
-                    (ps.as_pointer())
-                        .bind::<LvalueRef<CxxVector<Pair_60, CxxStdAllocator<Pair_60>>>>(),
+                    (ps.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) })
                 ),
                 f
@@ -2228,13 +2260,30 @@ pub fn test_stable_containers_58() {
     > = Rc::new(RefCell::new({
         object!(
             __v,
-            CxxVector<
+            CxxVector::<
                 CxxVector<i32, CxxStdAllocator<i32>>,
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >,
-            |__this| {
-                Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(10 )).as_pointer()).bind::<LvalueRef<Const<i32 >>>()) )); move_constructed(&__v.as_pointer())} )).as_pointer()).bind::<LvalueRef<Const<CxxVector<i32 , CxxStdAllocator<i32 > > >>>()) )
-            }
+            |__this| Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new({
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                (
+                                    2_usize,
+                                    (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
+                                ),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    }))
+                    .as_pointer())
+                    .bind_lvalue_const()
+                )
+            )
         );
         move_constructed(&__v.as_pointer())
     }));
@@ -2242,15 +2291,10 @@ pub fn test_stable_containers_58() {
         match ({ 5 }, {
             CxxVector::element(
                 (CxxVector::element(
-                    (g.as_pointer()).bind::<LvalueRef<
-                        CxxVector<
-                            CxxVector<i32, CxxStdAllocator<i32>>,
-                            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
-                        >,
-                    >>(),
+                    (g.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) }),
                 ))
-                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                .bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
@@ -2273,25 +2317,20 @@ pub fn test_stable_containers_58() {
     printf!(
         b"containers %u %u %d %u %u %u %d %d %d %d %u\n",
         ((CxxVector::element(
-            (buf.as_pointer()).bind::<LvalueRef<CxxVector<u8, CxxStdAllocator<u8>>>>(),
+            (buf.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
         )
         .read()) as u32),
         { (*a.borrow())[((*k.borrow()) as usize)] },
         (s[((*k.borrow()) as usize)] as i32),
         (CxxVector::element(
-            (field_ptr!(owner.as_pointer(), counts))
-                .bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+            (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
         )
         .read()),
-        (CxxVector::element(
-            ((vr).clone()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
-            ({ ((*k.borrow()) as usize) })
-        )
-        .read()),
+        (CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) })).read()),
         CxxVector::element(
-            (ps.as_pointer()).bind::<LvalueRef<CxxVector<Pair_60, CxxStdAllocator<Pair_60>>>>(),
+            (ps.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
         )
         .with(|__s| __s.u),
@@ -2302,7 +2341,7 @@ pub fn test_stable_containers_58() {
         indirect
     );
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        (v.as_pointer()).bind_lvalue(),
     )));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, { ({ (*it.borrow()).iter_deref() }) }) {
@@ -2339,19 +2378,10 @@ pub struct Counts_59 {
 }
 impl Counts_59 {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Counts_59 {
-    fn default() -> Self {
-        {
-            Counts_59 {
-                counts: {
-                    object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >);
-                    move_constructed(&__v.as_pointer())
-                },
-            }
-        }
+        field!(this, counts).write({
+            object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]

@@ -48,38 +48,23 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-        4_usize,
-    );
+    UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     UnsafeCxxVector::insert_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-        )),
-        (&mut a).bind::<RvalueRef<Elem>>(),
+        (&mut v).bind_lvalue(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind_lvalue())),
+        (&mut a).bind_rvalue(),
     );
     UnsafeCxxVector::insert(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-        )),
-        (&mut b).bind::<LvalueRef<Const<Elem>>>(),
+        (&mut v).bind_lvalue(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind_lvalue())),
+        (&mut b).bind_lvalue_const(),
     );
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-            0_usize,
-        ))
-        .v) == (1)))
-        && (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>>>>(),
-            1_usize,
-        ))
-        .v) == (2));
+        && (((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
+        && (((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,

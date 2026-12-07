@@ -44,22 +44,13 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Bag {
-    fn default() -> Self {
-        unsafe {
-            Bag {
-                n: 0_i32,
-                items: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-            }
-        }
+        (&raw mut (*this).n).write(0_i32);
+        (&raw mut (*this).items).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn adjacent_arrays_0() {
@@ -229,31 +220,15 @@ pub unsafe fn vector_capacity_4() {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        4_usize,
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 1).bind::<RvalueRef<i32>>(),
-    );
-    let mut i0: usize = ((&mut (*UnsafeCxxVector::element(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        0_usize,
-    )) as *mut i32) as *mut i32 as usize);
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 2).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 3).bind::<RvalueRef<i32>>(),
-    );
+    UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    let mut i0: usize = ((&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
+        as *mut i32) as *mut i32 as usize);
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
     assert!(
-        (((&mut (*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            2_usize
-        )) as *mut i32) as *mut i32 as usize)
+        (((&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32)
+            as *mut i32 as usize)
             == ((i0 as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -261,19 +236,12 @@ pub unsafe fn vector_capacity_4() {
     assert!(
         ((*(((i0 as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) == (2))
     );
-    UnsafeCxxVector::reserve(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        100_usize,
-    );
-    let mut j0: usize = ((&mut (*UnsafeCxxVector::element(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        0_usize,
-    )) as *mut i32) as *mut i32 as usize);
+    UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 100_usize);
+    let mut j0: usize = ((&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
+        as *mut i32) as *mut i32 as usize);
     assert!(
-        ((((&mut (*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            2_usize
-        )) as *mut i32) as *mut i32 as usize)
+        ((((&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32)
+            as *mut i32 as usize)
             .wrapping_sub(j0))
             == ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
     );
@@ -322,57 +290,31 @@ pub unsafe fn nested_5() {
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
-    let mut b: Bag = <Bag>::default();
-    UnsafeCxxVector::reserve(
-        (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        4_usize,
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 1).bind::<RvalueRef<i32>>(),
-    );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 2).bind::<RvalueRef<i32>>(),
-    );
-    let mut ib: usize = ((&mut (*UnsafeCxxVector::element(
-        (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        0_usize,
-    )) as *mut i32) as *mut i32 as usize);
+    object!(b, Bag::constructor_1());
+    UnsafeCxxVector::reserve((&mut b.items).bind_lvalue(), 4_usize);
+    UnsafeCxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut 1).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut 2).bind_rvalue());
+    let mut ib: usize = ((&mut (*UnsafeCxxVector::element((&mut b.items).bind_lvalue(), 0_usize))
+        as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*UnsafeCxxVector::element(
-            (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            1_usize
-        )) as *mut i32) as *mut i32 as usize)
+        (((&mut (*UnsafeCxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) as *mut i32)
+            as *mut i32 as usize)
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
-    UnsafeCxxVector::push_back_rvalue(
-        (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 3).bind::<RvalueRef<i32>>(),
-    );
+    UnsafeCxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut 3).bind_rvalue());
     assert!(
-        (((&mut (*UnsafeCxxVector::element(
-            (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            2_usize
-        )) as *mut i32) as *mut i32 as usize)
+        (((&mut (*UnsafeCxxVector::element((&mut b.items).bind_lvalue(), 2_usize)) as *mut i32)
+            as *mut i32 as usize)
             == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     (*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 20;
-    assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut b.items).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            1_usize
-        )) == (20))
-    );
+    assert!(((*UnsafeCxxVector::element((&mut b.items).bind_lvalue(), 1_usize)) == (20)));
     assert!(
         ((ib as *mut i32)
-            == (&mut (*UnsafeCxxVector::element(
-                (&mut b.items)
-                    .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                0_usize
-            )) as *mut i32))
+            == (&mut (*UnsafeCxxVector::element((&mut b.items).bind_lvalue(), 0_usize))
+                as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     let mut vv: UnsafeCxxVector<
@@ -393,41 +335,23 @@ pub unsafe fn nested_5() {
                             ZeroInitialization::zero_init();
                         Constructor::constructor(
                             &raw mut __v,
-                            (3_usize, (&mut 5).bind::<LvalueRef<Const<i32>>>()),
+                            (3_usize, (&mut 5).bind_lvalue_const()),
                         );
                         __v
                     }
                 })
-                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+                    .bind_lvalue_const(),
             ),
         );
         __v
     };
     let mut iv: usize = ((&mut (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element(
-            (&mut vv).bind::<LvalueRef<
-                UnsafeCxxVector<
-                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                >,
-            >>(),
-            1_usize,
-        ))
-            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
     )) as *mut i32) as *mut i32 as usize);
     assert!(
         (((&mut (*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element(
-                (&mut vv).bind::<LvalueRef<
-                    UnsafeCxxVector<
-                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                    >,
-                >>(),
-                1_usize
-            ))
-                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
             2_usize
         )) as *mut i32) as *mut i32 as usize)
             == ((iv as u64).wrapping_add(
@@ -436,16 +360,7 @@ pub unsafe fn nested_5() {
     );
     assert!(
         (((&mut (*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element(
-                (&mut vv).bind::<LvalueRef<
-                    UnsafeCxxVector<
-                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                    >,
-                >>(),
-                0_usize
-            ))
-                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 0_usize)).bind_lvalue(),
             0_usize
         )) as *mut i32) as *mut i32 as usize)
             != (iv))
@@ -453,16 +368,7 @@ pub unsafe fn nested_5() {
     (*(((iv as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 9;
     assert!(
         ((*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element(
-                (&mut vv).bind::<LvalueRef<
-                    UnsafeCxxVector<
-                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                    >,
-                >>(),
-                1_usize
-            ))
-                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
             1_usize
         )) == (9))
     );
@@ -471,16 +377,7 @@ pub unsafe fn nested_5() {
             .wrapping_add(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
             as *mut i32)
             == (&mut (*UnsafeCxxVector::element(
-                (&mut *UnsafeCxxVector::element(
-                    (&mut vv).bind::<LvalueRef<
-                        UnsafeCxxVector<
-                            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                        >,
-                    >>(),
-                    1_usize
-                ))
-                    .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
                 2_usize
             )) as *mut i32))
     );

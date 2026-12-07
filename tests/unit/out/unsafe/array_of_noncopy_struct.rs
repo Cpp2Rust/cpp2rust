@@ -19,22 +19,13 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for NonCopy {
-    fn default() -> Self {
-        unsafe {
-            NonCopy {
-                data: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-                tag: 0,
-            }
-        }
+        (&raw mut (*this).data).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
+        (&raw mut (*this).tag).write(0);
     }
 }
 pub fn main() {
@@ -44,33 +35,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| <NonCopy>::default());
+    let mut arr: [NonCopy; 3] = ZeroInitialization::zero_init();
+    for __tmp_0 in 0..3 {
+        NonCopy::constructor_1(&raw mut (*&raw mut arr)[__tmp_0]);
+    }
     arr[(0) as usize].tag = 7;
     UnsafeCxxVector::push_back_rvalue(
-        (&mut arr[(1) as usize].data)
-            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        (&mut 42).bind::<RvalueRef<i32>>(),
+        (&mut arr[(1) as usize].data).bind_lvalue(),
+        (&mut 42).bind_rvalue(),
     );
     assert!(((arr[(0) as usize].tag) == (7)));
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut arr[(1) as usize].data)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (1_usize))
+        ((UnsafeCxxVector::size((&mut arr[(1) as usize].data).bind_lvalue_const())) == (1_usize))
     );
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut arr[(1) as usize].data)
-                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            0_usize
-        )) == (42))
+        ((*UnsafeCxxVector::element((&mut arr[(1) as usize].data).bind_lvalue(), 0_usize)) == (42))
     );
     assert!(((arr[(2) as usize].tag) == (0)));
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut arr[(2) as usize].data)
-                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (0_usize))
+        ((UnsafeCxxVector::size((&mut arr[(2) as usize].data).bind_lvalue_const())) == (0_usize))
     );
     return 0;
 }

@@ -50,12 +50,8 @@ unsafe fn main_0() -> i32 {
         __v
     };
     match (
-        (&mut *UnsafeCxxVector::element(
-            (&mut const_ptr_pairs).bind::<LvalueRef<
-                UnsafeCxxVector<(*const i32, u64), UnsafeCxxStdAllocator<(*const i32, u64)>>,
-            >>(),
-            0_usize,
-        ) as *mut (*const i32, u64)),
+        (&mut *UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
+            as *mut (*const i32, u64)),
         (&mut { (arr.as_ptr().offset((1) as isize), n) } as *mut (*const i32, u32)),
     ) {
         (__tmp_1, __tmp_2) => {
@@ -72,20 +68,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*(*UnsafeCxxVector::element(
-            (&mut const_ptr_pairs).bind::<LvalueRef<
-                UnsafeCxxVector<(*const i32, u64), UnsafeCxxStdAllocator<(*const i32, u64)>>,
-            >>(),
-            0_usize
-        ))
-        .0) == (2))
-            && (((*UnsafeCxxVector::element(
-                (&mut const_ptr_pairs).bind::<LvalueRef<
-                    UnsafeCxxVector<(*const i32, u64), UnsafeCxxStdAllocator<(*const i32, u64)>>,
-                >>(),
-                0_usize
-            ))
-            .1) == (2_u64))
+        ((*(*UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)).0) == (2))
+            && (((*UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)).1)
+                == (2_u64))
     );
     let mut p: (i32, i32) = (1, 2);
     let mut q: (i32, i32) = (3, 4);

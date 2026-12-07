@@ -44,31 +44,22 @@ impl Outer {
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
         UnsafeCxxVector::push_back_rvalue(
-            (&mut (*this).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-            (&mut { ((k) + ((*this).x)) }).bind::<RvalueRef<i32>>(),
+            (&mut (*this).v).bind_lvalue(),
+            (&mut { ((k) + ((*this).x)) }).bind_rvalue(),
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        unsafe {
-            Outer {
-                x: 0_i32,
-                inner: <Inner>::default(),
-                items: [<Inner>::default(); 3],
-                v: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    DefaultConstructible::default_constructor(&raw mut __v);
-                    __v
-                },
-                cursor: std::ptr::null_mut(),
-                buf: [0_i32; 4],
-            }
-        }
+        (&raw mut (*this).x).write(0_i32);
+        (&raw mut (*this).inner).write(<Inner>::default());
+        (&raw mut (*this).items).write([<Inner>::default(); 3]);
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
+        (&raw mut (*this).cursor).write(std::ptr::null_mut());
+        (&raw mut (*this).buf).write([0_i32; 4]);
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
@@ -140,13 +131,8 @@ unsafe fn main_0() -> i32 {
         Outer::push(&raw mut o, _k)
     });
     assert!(
-        ((UnsafeCxxVector::size(
-            (&mut o.v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
-        )) == (1_usize))
-            && ((*UnsafeCxxVector::element(
-                (&mut o.v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                0_usize
-            )) == (7))
+        ((UnsafeCxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
+            && ((*UnsafeCxxVector::element((&mut o.v).bind_lvalue(), 0_usize)) == (7))
     );
     assert!(((Outer::sum(&raw const o,)) == (7)));
     let mut y: i32 = 0;

@@ -48,11 +48,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                (*UnsafeCxxVector::element(
-                    (&mut items)
-                        .bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
-                    (i as usize),
-                )) = i;
+                (*UnsafeCxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
             i.prefix_inc();
         }
@@ -62,12 +58,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         'loop_: while ((i) < (len)) {
             'for_body: {
                 let mut it: UnsafeRandomAccessIterator<u32> = {
-                    let mut __tmp_0 = {
-                        UnsafeCxxVector::begin((& mut items ).bind::<LvalueRef<UnsafeCxxVector<u32 , UnsafeCxxStdAllocator<u32 > >>>())
-                    };
-                    let mut __tmp_1 = {
-                        UnsafeCxxVector::end((& mut items ).bind::<LvalueRef<UnsafeCxxVector<u32 , UnsafeCxxStdAllocator<u32 > >>>())
-                    };
+                    let mut __tmp_0 = { UnsafeCxxVector::begin((&mut items).bind_lvalue()) };
+                    let mut __tmp_1 = { UnsafeCxxVector::end((&mut items).bind_lvalue()) };
                     let mut __it = (__tmp_0).clone();
                     while <UnsafeRandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
                         (&__it).bind(),
@@ -80,14 +72,15 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     }
                     __it
                 };
-                assert!(NotEqualComparable::is_not_equal((& mut it ).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<u32 > >>>(), (&mut { UnsafeCxxVector::end((& mut items ).bind::<LvalueRef<UnsafeCxxVector<u32 , UnsafeCxxStdAllocator<u32 > >>>())  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<u32 > >>>()) );
-                (*code.offset((i) as isize)) = ((it.iter_distance(&UnsafeCxxVector::begin(
-                    (&mut items)
-                        .bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
-                ))) as u32);
+                assert!(NotEqualComparable::is_not_equal(
+                    (&mut it).bind_lvalue_const(),
+                    (&mut { UnsafeCxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
+                ));
+                (*code.offset((i) as isize)) = ((it
+                    .iter_distance(&UnsafeCxxVector::begin((&mut items).bind_lvalue())))
+                    as u32);
                 UnsafeCxxVector::erase(
-                    (&mut items)
-                        .bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+                    (&mut items).bind_lvalue(),
                     <UnsafeRandomAccessIterator<u32>>::from((it).clone()),
                 );
             }
@@ -98,17 +91,10 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
 pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
-            (v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-        );
+        let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((v).bind_lvalue());
         'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
-            (&mut {
-                UnsafeCxxVector::end(
-                    (v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-                )
-            })
-                .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+            (&mut it).bind_lvalue_const(),
+            (&mut { UnsafeCxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
         ) {
             'for_body: {
                 s += (*it.iter_deref());
@@ -147,8 +133,7 @@ unsafe fn main_0() -> i32 {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         __v
     };

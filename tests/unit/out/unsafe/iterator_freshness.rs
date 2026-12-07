@@ -21,9 +21,7 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor(&raw mut __v, (4_usize,));
         __v
     };
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
-        (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
-    );
+    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut vec_).bind_lvalue());
     foo_0((it).clone());
     return 0;
 }

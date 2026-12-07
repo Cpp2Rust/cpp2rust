@@ -34,27 +34,20 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-        (&mut { Item { key: 3, value: 30 } }).bind::<RvalueRef<Item>>(),
+        (&mut v).bind_lvalue(),
+        (&mut { Item { key: 3, value: 30 } }).bind_rvalue(),
     );
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-        (&mut { Item { key: 1, value: 10 } }).bind::<RvalueRef<Item>>(),
+        (&mut v).bind_lvalue(),
+        (&mut { Item { key: 1, value: 10 } }).bind_rvalue(),
     );
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-        (&mut { Item { key: 2, value: 20 } }).bind::<RvalueRef<Item>>(),
+        (&mut v).bind_lvalue(),
+        (&mut { Item { key: 2, value: 20 } }).bind_rvalue(),
     );
     {
-        let mut __tmp_3 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-        )
-        .iter_distance(&__tmp_3);
+        let mut __tmp_3 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_3.iter_at(__x) as *const _;
@@ -75,40 +68,12 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__tmp_3.iter_at(__i), __v);
         }
     };
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            0_usize
-        ))
-        .key)
-            == (1))
-    );
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            1_usize
-        ))
-        .key)
-            == (2))
-    );
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            2_usize
-        ))
-        .key)
-            == (3))
-    );
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (1)));
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (2)));
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (3)));
     {
-        let mut __tmp_4 = {
-            UnsafeCxxVector::begin(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            )
-        };
-        let __n = UnsafeCxxVector::end(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-        )
-        .iter_distance(&__tmp_4);
+        let mut __tmp_4 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_4.iter_at(__x) as *const _;
@@ -130,40 +95,13 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__tmp_4.iter_at(__i), __v);
         }
     };
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            0_usize
-        ))
-        .key)
-            == (3))
-    );
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            1_usize
-        ))
-        .key)
-            == (2))
-    );
-    assert!(
-        (((*UnsafeCxxVector::element(
-            (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-            2_usize
-        ))
-        .key)
-            == (1))
-    );
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (3)));
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (2)));
+    assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (1)));
     assert!(
         ({
-            let _a: *const Item = &(*UnsafeCxxVector::element(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-                2_usize,
-            ));
-            let _b: *const Item = &(*UnsafeCxxVector::element(
-                (&mut v).bind::<LvalueRef<UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>>>>(),
-                0_usize,
-            ));
+            let _a: *const Item = &(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize));
+            let _b: *const Item = &(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize));
             (Compare_0)(_a, _b)
         })
     );

@@ -26,7 +26,7 @@ pub unsafe fn second_row_0() -> *mut i32 {
                         Constructor::constructor(
                             &raw mut __v,
                             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+                                .bind_parameter_object(),),
                         );
                         __v
                     },
@@ -36,29 +36,18 @@ pub unsafe fn second_row_0() -> *mut i32 {
                         Constructor::constructor(
                             &raw mut __v,
                             ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
-                                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
+                                .bind_parameter_object(),),
                         );
                         __v
                     },
                 ])
             })
-                .bind::<ParameterObject<
-                    UnsafeCxxInitializerList<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                >>(),),
+                .bind_parameter_object(),),
         );
         __v
     };
     return UnsafeCxxVector::data(
-        (&mut *UnsafeCxxVector::element(
-            (&mut rows).bind::<LvalueRef<
-                UnsafeCxxVector<
-                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-                >,
-            >>(),
-            1_usize,
-        ))
-            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut *UnsafeCxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
     );
 }
 pub fn main() {
