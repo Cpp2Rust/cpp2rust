@@ -11,9 +11,9 @@ unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: 
     __order.sort_by(|&__x, &__y| {
         let __a = a0.iter_at(__x) as *const T2;
         let __b = a0.iter_at(__y) as *const T2;
-        if <T2 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+        if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
             std::cmp::Ordering::Less
-        } else if <T2 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+        } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             std::cmp::Ordering::Greater
         } else {
             std::cmp::Ordering::Equal
@@ -43,12 +43,15 @@ where
 {
     let mut __first = a0;
     let mut __out = a2;
-    while <T1 as NotEqualComparable>::is_not_equal((&__first).bind(), (&a1).bind()) {
+    while NotEqualComparable::is_not_equal(
+        (&__first).bind_lvalue_const(),
+        (&a1).bind_lvalue_const(),
+    ) {
         object!(__value, T4, |__this| ConvertibleTo::convert(
             LvalueRef::<T3>::bind(__first.iter_deref()),
             __this
         ));
-        MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+        MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
         __first.iter_inc();
         __out.iter_inc();
     }
@@ -61,8 +64,11 @@ unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
-    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind())
-        && !<T3 as Cpp17EqualityComparable<T2>>::is_equal(__it.iter_deref().bind(), (&a2).bind())
+    while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const())
+        && !Cpp17EqualityComparable::is_equal(
+            __it.iter_deref().bind_lvalue_const(),
+            (&a2).bind_lvalue_const(),
+        )
     {
         __it.iter_inc();
     }
@@ -97,13 +103,16 @@ where
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
-    if <T1 as NotEqualComparable>::is_not_equal((&a0).bind(), (&a1).bind()) {
+    if NotEqualComparable::is_not_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
-            if <T2 as LessThanComparable>::is_less(
-                __best.iter_deref().bind(),
-                __it.iter_deref().bind(),
+        while NotEqualComparable::is_not_equal(
+            (&__it).bind_lvalue_const(),
+            (&a1).bind_lvalue_const(),
+        ) {
+            if LessThanComparable::is_less(
+                __best.iter_deref().bind_lvalue_const(),
+                __it.iter_deref().bind_lvalue_const(),
             ) {
                 __best = __it.clone();
             }
@@ -121,16 +130,19 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + 
     a0: T1,
     a1: T1,
 ) -> T1 {
-    if <T1 as Cpp17EqualityComparable>::is_equal((&a0).bind(), (&a1).bind()) {
+    if Cpp17EqualityComparable::is_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         a1
     } else {
         let mut __write = a0.clone();
         let mut __it = a0;
         __it.iter_inc();
-        while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
-            if !<T2 as Cpp17EqualityComparable>::is_equal(
-                __write.iter_deref().bind(),
-                __it.iter_deref().bind(),
+        while NotEqualComparable::is_not_equal(
+            (&__it).bind_lvalue_const(),
+            (&a1).bind_lvalue_const(),
+        ) {
+            if !Cpp17EqualityComparable::is_equal(
+                __write.iter_deref().bind_lvalue_const(),
+                __it.iter_deref().bind_lvalue_const(),
             ) {
                 __write.iter_inc();
                 *__write.iter_deref() = (*__it.iter_deref()).clone();
@@ -144,7 +156,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + 
 
 unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
-    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
+    while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         *__it.iter_deref() = Clone::clone(&a2);
         __it.iter_inc();
     }
@@ -158,7 +170,7 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while <T1 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
+    while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         __bytes.push(*__it.iter_deref() as u8);
         __it.iter_inc();
     }
@@ -185,7 +197,7 @@ where
 unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if <T1 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+    if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
         __b
     } else {
         __a
@@ -195,7 +207,7 @@ unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1
 unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if <T1 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+    if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
         __b
     } else {
         __a
@@ -206,9 +218,6 @@ unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: 
     let __n = a1.iter_distance(&a0);
     for __i in (1..__n).rev() {
         let __j = libc::rand() as isize % (__i + 1);
-        <T2 as Swappable>::swap(
-            LvalueRef::bind(a0.iter_at(__i)),
-            LvalueRef::bind(a0.iter_at(__j)),
-        );
+        Swappable::swap(a0.iter_at(__i).bind_lvalue(), a0.iter_at(__j).bind_lvalue());
     }
 }

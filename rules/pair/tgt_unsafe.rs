@@ -148,8 +148,8 @@ where
         LvalueRef::<Const<T4>>::bind(&raw const a1.1),
         __this
     ));
-    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind());
-    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind());
+    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind_rvalue());
+    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind_rvalue());
     a0
 }
 
@@ -175,8 +175,8 @@ where
         RvalueRef::<T4>::bind(&raw mut a1.1),
         __this
     ));
-    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind());
-    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind());
+    MoveAssignable::move_assign(&raw mut a0.0, (&raw mut __first).bind_rvalue());
+    MoveAssignable::move_assign(&raw mut a0.1, (&raw mut __second).bind_rvalue());
     a0
 }
 
@@ -191,44 +191,50 @@ unsafe fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    !(<T1 as Cpp17EqualityComparable>::is_equal((&a0.0).bind(), (&a1.0).bind())
-        && <T2 as Cpp17EqualityComparable>::is_equal((&a0.1).bind(), (&a1.1).bind()))
+    !(Cpp17EqualityComparable::is_equal((&a0.0).bind_lvalue_const(), (&a1.0).bind_lvalue_const())
+        && Cpp17EqualityComparable::is_equal(
+            (&a0.1).bind_lvalue_const(),
+            (&a1.1).bind_lvalue_const(),
+        ))
 }
 
 unsafe fn f29<T1: LessThanComparable, T2: LessThanComparable>(
     a0: LvalueRef<Const<(T1, T2)>>,
     a1: LvalueRef<Const<(T1, T2)>>,
 ) -> bool {
-    <(T1, T2) as LessThanComparable>::is_less(a0, a1)
+    LessThanComparable::is_less(a0, a1)
 }
 
 unsafe fn f30<T1: LessThanComparable, T2: LessThanComparable>(
     a0: LvalueRef<Const<(T1, T2)>>,
     a1: LvalueRef<Const<(T1, T2)>>,
 ) -> bool {
-    !<(T1, T2) as LessThanComparable>::is_less(a1, a0)
+    !LessThanComparable::is_less(a1, a0)
 }
 
 unsafe fn f31<T1: LessThanComparable, T2: LessThanComparable>(
     a0: LvalueRef<Const<(T1, T2)>>,
     a1: LvalueRef<Const<(T1, T2)>>,
 ) -> bool {
-    <(T1, T2) as LessThanComparable>::is_less(a1, a0)
+    LessThanComparable::is_less(a1, a0)
 }
 
 unsafe fn f32<T1: LessThanComparable, T2: LessThanComparable>(
     a0: LvalueRef<Const<(T1, T2)>>,
     a1: LvalueRef<Const<(T1, T2)>>,
 ) -> bool {
-    !<(T1, T2) as LessThanComparable>::is_less(a0, a1)
+    !LessThanComparable::is_less(a0, a1)
 }
 
 unsafe fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    <T1 as Cpp17EqualityComparable>::is_equal((&a0.0).bind(), (&a1.0).bind())
-        && <T2 as Cpp17EqualityComparable>::is_equal((&a0.1).bind(), (&a1.1).bind())
+    Cpp17EqualityComparable::is_equal((&a0.0).bind_lvalue_const(), (&a1.0).bind_lvalue_const())
+        && Cpp17EqualityComparable::is_equal(
+            (&a0.1).bind_lvalue_const(),
+            (&a1.1).bind_lvalue_const(),
+        )
 }
 
 unsafe fn f34<
