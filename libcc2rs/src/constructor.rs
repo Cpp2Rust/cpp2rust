@@ -203,7 +203,7 @@ pub trait MoveAssignableUnsafe: Sized {
 
 pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
 
-pub trait SwappableUnsafe {
+pub trait SwappableUnsafe: Sized {
     /// # Safety
     /// `other` must point to a live value.
     unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>);

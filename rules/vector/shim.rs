@@ -964,8 +964,8 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
             let list = list.as_ptr();
             let (from, n) = (
-                UnsafeCxxInitializerList::begin(LvalueRefUnsafe::bind(list)),
-                UnsafeCxxInitializerList::size(LvalueRefUnsafe::bind(list)),
+                UnsafeCxxInitializerList::<T>::begin(LvalueRefUnsafe::bind(list)),
+                UnsafeCxxInitializerList::<T>::size(LvalueRefUnsafe::bind(list)),
             );
             let mut k = 0;
             Self::insert_with(LvalueRefUnsafe::bind(this), p, n, |dst| {
@@ -1069,8 +1069,8 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
         unsafe {
             let list = list.as_ptr();
             let (from, n) = (
-                UnsafeCxxInitializerList::begin(LvalueRefUnsafe::bind(list)),
-                UnsafeCxxInitializerList::size(LvalueRefUnsafe::bind(list)),
+                UnsafeCxxInitializerList::<T>::begin(LvalueRefUnsafe::bind(list)),
+                UnsafeCxxInitializerList::<T>::size(LvalueRefUnsafe::bind(list)),
             );
             let start = allocate_unsafe::<T>(n);
             for i in 0..n {
