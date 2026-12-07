@@ -59,7 +59,7 @@ pub fn test_3() {
     assert!((CxxInitializerList::size((moved.as_pointer()).bind()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind()) == 3_usize));
     let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 7 , 8 , ] ) )).as_pointer()).bind(),) ));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 7 , 8 , ] ) )).as_pointer()).bind(),)));
         move_constructed(&__v.as_pointer())
     }));
     let it: Value<RandomAccessIterator<i32>> =

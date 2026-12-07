@@ -2102,7 +2102,7 @@ pub fn test_stable_containers_58() {
     s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
     let owner: Value<Counts_59> = Rc::new(RefCell::new(Counts_59 {
         counts: {
-            object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 10_u32 , 20_u32 , ] ) )).as_pointer()).bind(),) ));
+            object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >, |__this| <CxxVector<u32 , CxxStdAllocator<u32 > > as Constructor<( ParameterObject<CxxInitializerList<u32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 10_u32 , 20_u32 , ] ) )).as_pointer()).bind(),)));
             move_constructed(&__v.as_pointer())
         },
     }));

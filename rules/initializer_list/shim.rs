@@ -145,13 +145,13 @@ impl<T> UnsafeCxxInitializerList<T> {
     /// # Safety
     /// `this` points to a live list.
     pub unsafe fn size(this: LvalueRefUnsafe<Const<Self>>) -> usize {
-        unsafe { (&(*this.as_const_ptr()).elems).len() }
+        unsafe { (*this.as_const_ptr()).elems.len() }
     }
 
     /// # Safety
     /// `this` points to a live list.
     pub unsafe fn begin(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
-        unsafe { (&(*this.as_const_ptr()).elems).as_ptr() }
+        unsafe { (*this.as_const_ptr()).elems.as_ptr() }
     }
 }
 

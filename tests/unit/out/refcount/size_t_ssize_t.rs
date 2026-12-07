@@ -362,7 +362,7 @@ pub fn size_t_in_rules_3() {
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
     ua.decay().offset(0_usize).write({ ((*k.borrow()) as u64) });
     let v3: Value<CxxVector<u64, CxxStdAllocator<u64>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<u64 , CxxStdAllocator<u64 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new({ CxxInitializerList::new([ ( (*k.borrow()) as u64 ) , ( (*k.borrow()) as u64 ) , ] )  })).as_pointer()).bind(),) ));
+        object!(__v, CxxVector<u64 , CxxStdAllocator<u64 > >, |__this| <CxxVector<u64 , CxxStdAllocator<u64 > > as Constructor<( ParameterObject<CxxInitializerList<u64 >>, )>>::constructor(__this, ((Rc::new(RefCell::new({ CxxInitializerList::new([ ( (*k.borrow()) as u64 ) , ( (*k.borrow()) as u64 ) , ] )  })).as_pointer()).bind(),)));
         move_constructed(&__v.as_pointer())
     }));
     ({

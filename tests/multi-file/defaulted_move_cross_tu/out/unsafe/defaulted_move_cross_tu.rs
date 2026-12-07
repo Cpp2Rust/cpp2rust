@@ -77,7 +77,9 @@ unsafe fn main_0() -> i32 {
         v: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind(),),
             );
@@ -103,7 +105,9 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         v: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([1]) }).bind(),),
             );

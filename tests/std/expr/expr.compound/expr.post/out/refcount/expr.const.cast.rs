@@ -29,7 +29,7 @@ pub fn test_1() {
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
     let vec_: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind(),) ));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind(),)));
         move_constructed(&__v.as_pointer())
     }));
     let cvec: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = vec_.as_pointer();

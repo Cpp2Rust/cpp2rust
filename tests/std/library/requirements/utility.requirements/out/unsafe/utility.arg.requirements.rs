@@ -38,7 +38,12 @@ pub unsafe fn test_0() {
             table28_equal_operator_Ticket,
             UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            table28_equal_operator_Ticket,
+            UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+        > as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<table28_equal_operator_Ticket>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -195,7 +200,12 @@ pub unsafe fn test_1() {
             table28_result_convertible_to_bool_Ticket,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            table28_result_convertible_to_bool_Ticket,
+            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
+        > as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<table28_result_convertible_to_bool_Ticket>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -218,7 +228,12 @@ pub unsafe fn test_1() {
             table28_result_convertible_to_bool_Badge,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            table28_result_convertible_to_bool_Badge,
+            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
+        > as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<table28_result_convertible_to_bool_Badge>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -304,7 +319,12 @@ pub unsafe fn test_3() {
             table29_member_operator_Version,
             UnsafeCxxStdAllocator<table29_member_operator_Version>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            table29_member_operator_Version,
+            UnsafeCxxStdAllocator<table29_member_operator_Version>,
+        > as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<table29_member_operator_Version>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -731,7 +751,12 @@ pub unsafe fn test_6() {
             table29_result_convertible_to_bool_Priority,
             UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            table29_result_convertible_to_bool_Priority,
+            UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+        > as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<table29_result_convertible_to_bool_Priority>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([

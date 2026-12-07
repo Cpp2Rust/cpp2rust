@@ -240,30 +240,7 @@ unsafe fn main_0() -> i32 {
     let mut strings: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> = {
         let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut {
-                UnsafeCxxInitializerList::new([
-                    std::slice::from_raw_parts(
-                        c"hello".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec(),
-                    std::slice::from_raw_parts(
-                        c"world".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec(),
-                ])
-            })
-                .bind(),),
-        );
+        <UnsafeCxxVector<Vec<libc::c_char> , UnsafeCxxStdAllocator<Vec<libc::c_char> > > as Constructor<(ParameterObject<UnsafeCxxInitializerList<Vec<libc::c_char> >>,)>>::constructor(&raw mut __v, ((&mut { UnsafeCxxInitializerList::new([ std::slice::from_raw_parts(c"hello" .as_ptr() , (0..).take_while(|&i| *c"hello" .as_ptr() .add(i) != 0).count() + 1).to_vec() , std::slice::from_raw_parts(c"world" .as_ptr() , (0..).take_while(|&i| *c"world" .as_ptr() .add(i) != 0).count() + 1).to_vec() , ] )  }).bind(),));
         __v
     };
     let mut index: usize = 0_usize;

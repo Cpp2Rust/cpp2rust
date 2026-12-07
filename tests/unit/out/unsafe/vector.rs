@@ -174,7 +174,9 @@ unsafe fn main_0() -> i32 {
     let mut src: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([21, 22]) }).bind(),),
         );
@@ -386,7 +388,9 @@ unsafe fn main_0() -> i32 {
     let mut v10: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
         );
@@ -395,7 +399,9 @@ unsafe fn main_0() -> i32 {
     let mut v11: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([4]) }).bind(),),
         );
@@ -454,7 +460,9 @@ unsafe fn main_0() -> i32 {
     let mut v14: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
         );
@@ -471,7 +479,9 @@ unsafe fn main_0() -> i32 {
     let mut v15: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
         );
@@ -491,7 +501,9 @@ unsafe fn main_0() -> i32 {
     let mut v16: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5, 6, 7, 8]) }).bind(),),
         );
@@ -500,7 +512,9 @@ unsafe fn main_0() -> i32 {
     let mut after_v16: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([0]) }).bind(),),
         );
@@ -534,7 +548,9 @@ unsafe fn main_0() -> i32 {
         let mut longs: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> = {
             let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i64>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([10_i64, 20_i64]) }).bind(),),
             );
@@ -557,7 +573,9 @@ unsafe fn main_0() -> i32 {
         let mut more: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind(),),
             );
@@ -610,7 +628,9 @@ unsafe fn main_0() -> i32 {
         let mut same: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([7]) }).bind(),),
             );

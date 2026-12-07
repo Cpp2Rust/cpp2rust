@@ -1726,7 +1726,9 @@ pub unsafe fn test_stable_containers_58() {
         counts: {
             let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<u32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([10_u32, 20_u32]) }).bind(),),
             );

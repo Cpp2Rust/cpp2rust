@@ -186,7 +186,7 @@ unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
     a0: ParameterObject<UnsafeCxxInitializerList<T1>>,
 ) -> UnsafeCxxVector<T1, T2> {
     let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (a0,));
+    <UnsafeCxxVector<T1, T2> as Constructor<(ParameterObject<UnsafeCxxInitializerList<T1>>,)>>::constructor(&raw mut __v, (a0,));
     __v
 }
 

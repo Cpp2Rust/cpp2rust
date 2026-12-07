@@ -144,7 +144,9 @@ unsafe fn main_0() -> i32 {
     let mut lts: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> = {
         let mut __v: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<Lt>>,
+        )>>::constructor(
             &raw mut __v,
             (
                 (&mut { UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]) })
@@ -184,7 +186,9 @@ unsafe fn main_0() -> i32 {
     let mut eqs: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> = {
         let mut __v: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<Eq>>,
+        )>>::constructor(
             &raw mut __v,
             (
                 (&mut { UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]) })
@@ -239,7 +243,9 @@ unsafe fn main_0() -> i32 {
         {
             let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<Cmp>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut {
                     UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }])
@@ -298,7 +304,9 @@ unsafe fn main_0() -> i32 {
     let mut frees: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> = {
         let mut __v: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<Free>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]) }).bind(),),
         );

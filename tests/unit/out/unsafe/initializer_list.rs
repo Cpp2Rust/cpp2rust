@@ -11,7 +11,9 @@ pub unsafe fn f_0(mut bytes: UnsafeCxxInitializerList<i32>) -> usize {
     let mut buf: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = (Box::leak(Box::new({
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, ((&mut { bytes.clone() }).bind(),));
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(&raw mut __v, ((&mut { bytes.clone() }).bind(),));
         __v
     }))
         as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
@@ -35,7 +37,9 @@ unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<i32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind(),),
         );

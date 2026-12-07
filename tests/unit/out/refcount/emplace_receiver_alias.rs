@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >,
             |__this| {
-                Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),) )); move_constructed(&__v.as_pointer())} , ] ) )).as_pointer()).bind(),) )
+                <CxxVector<CxxVector<i32 , CxxStdAllocator<i32 > > , CxxStdAllocator<CxxVector<i32 , CxxStdAllocator<i32 > > > > as Constructor<( ParameterObject<CxxInitializerList<CxxVector<i32 , CxxStdAllocator<i32 > > >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , ] ) )).as_pointer()).bind(),))
             }
         );
         move_constructed(&__v.as_pointer())

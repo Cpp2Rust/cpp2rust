@@ -268,7 +268,9 @@ pub unsafe fn size_t_in_rules_3() {
     let mut v3: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<u64>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([(k as u64), (k as u64)]) }).bind(),),
         );

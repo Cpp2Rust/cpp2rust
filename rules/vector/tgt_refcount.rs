@@ -177,10 +177,9 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
 fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
-        __this,
-        (a0,)
-    ));
+    object!(__v, CxxVector<T1, T2>, |__this| <CxxVector<T1, T2> as Constructor<(
+        ParameterObject<CxxInitializerList<T1>>,
+    )>>::constructor(__this, (a0,)));
     move_constructed(&__v.as_pointer())
 }
 

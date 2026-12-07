@@ -56,7 +56,9 @@ unsafe fn main_0() -> i32 {
     let mut values: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> as Constructor<(
+            ParameterObject<UnsafeCxxInitializerList<u32>>,
+        )>>::constructor(
             &raw mut __v,
             ((&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32]) }).bind(),),
         );

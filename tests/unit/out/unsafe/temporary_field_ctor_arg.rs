@@ -40,7 +40,9 @@ pub unsafe fn make_0(__return: *mut Outer) {
         values: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(
+            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
+                ParameterObject<UnsafeCxxInitializerList<i32>>,
+            )>>::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind(),),
             );

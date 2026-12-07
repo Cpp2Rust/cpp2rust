@@ -120,7 +120,12 @@ pub unsafe fn test_3() {
             p1_different_types_Meters,
             UnsafeCxxStdAllocator<p1_different_types_Meters>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(
+        <UnsafeCxxVector<
+            p1_different_types_Meters,
+            UnsafeCxxStdAllocator<p1_different_types_Meters>,
+        > as Constructor<
+            (ParameterObject<UnsafeCxxInitializerList<p1_different_types_Meters>>,),
+        >>::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([

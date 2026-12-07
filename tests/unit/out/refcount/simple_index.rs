@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<CxxVector<bool, CxxStdAllocator<bool>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ true , ] ) )).as_pointer()).bind(),) ));
+        object!(__v, CxxVector<bool , CxxStdAllocator<bool > >, |__this| <CxxVector<bool , CxxStdAllocator<bool > > as Constructor<( ParameterObject<CxxInitializerList<bool >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ true , ] ) )).as_pointer()).bind(),)));
         move_constructed(&__v.as_pointer())
     }));
     assert!(CxxVector::element((v.as_pointer()).bind(), 0_usize).read());
