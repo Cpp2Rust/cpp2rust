@@ -31,15 +31,7 @@ pub fn test_0() {
     let tickets: Value<
         CxxVector<table28_equal_operator_Ticket, CxxStdAllocator<table28_equal_operator_Ticket>>,
     > = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<table28_equal_operator_Ticket>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                table28_equal_operator_Ticket { number: 4 },
-                table28_equal_operator_Ticket { number: 4 },
-                table28_equal_operator_Ticket { number: 7 },
-                table28_equal_operator_Ticket { number: 9 },
-                table28_equal_operator_Ticket { number: 9 },
-            ])));
-        object!(__v, CxxVector<table28_equal_operator_Ticket , CxxStdAllocator<table28_equal_operator_Ticket > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<table28_equal_operator_Ticket , CxxStdAllocator<table28_equal_operator_Ticket > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ table28_equal_operator_Ticket { number : 4 , } , table28_equal_operator_Ticket { number : 4 , } , table28_equal_operator_Ticket { number : 7 , } , table28_equal_operator_Ticket { number : 9 , } , table28_equal_operator_Ticket { number : 9 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!(( ({ let __tmp_0 : Value<table28_equal_operator_Ticket > = Rc::new(RefCell::new(table28_equal_operator_Ticket { number : 7 , } )); {let __it: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(CxxVector::begin((tickets .as_pointer() ).bind()) )); let __last: Value<RandomAccessIterator<table28_equal_operator_Ticket > > = Rc::new(RefCell::new(CxxVector::end((tickets .as_pointer() ).bind()) )); while <RandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_0.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 7 ) );
@@ -230,13 +222,7 @@ pub fn test_1() {
             CxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
         >,
     > = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<table28_result_convertible_to_bool_Ticket>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                table28_result_convertible_to_bool_Ticket { number: 4 },
-                table28_result_convertible_to_bool_Ticket { number: 7 },
-                table28_result_convertible_to_bool_Ticket { number: 9 },
-            ])));
-        object!(__v, CxxVector<table28_result_convertible_to_bool_Ticket , CxxStdAllocator<table28_result_convertible_to_bool_Ticket > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<table28_result_convertible_to_bool_Ticket , CxxStdAllocator<table28_result_convertible_to_bool_Ticket > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ table28_result_convertible_to_bool_Ticket { number : 4 , } , table28_result_convertible_to_bool_Ticket { number : 7 , } , table28_result_convertible_to_bool_Ticket { number : 9 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!(( ({ let __tmp_5 : Value<table28_result_convertible_to_bool_Ticket > = Rc::new(RefCell::new(table28_result_convertible_to_bool_Ticket { number : 9 , } )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(CxxVector::begin((tickets .as_pointer() ).bind()) )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Ticket > > = Rc::new(RefCell::new(CxxVector::end((tickets .as_pointer() ).bind()) )); while <RandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal( __it.borrow().iter_deref().bind(), (__tmp_5.as_pointer()).clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . number ) == 9 ) );
@@ -247,13 +233,7 @@ pub fn test_1() {
             CxxStdAllocator<table28_result_convertible_to_bool_Badge>,
         >,
     > = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<table28_result_convertible_to_bool_Badge>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                table28_result_convertible_to_bool_Badge { id: 1 },
-                table28_result_convertible_to_bool_Badge { id: 2 },
-                table28_result_convertible_to_bool_Badge { id: 3 },
-            ])));
-        object!(__v, CxxVector<table28_result_convertible_to_bool_Badge , CxxStdAllocator<table28_result_convertible_to_bool_Badge > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<table28_result_convertible_to_bool_Badge , CxxStdAllocator<table28_result_convertible_to_bool_Badge > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ table28_result_convertible_to_bool_Badge { id : 1 , } , table28_result_convertible_to_bool_Badge { id : 2 , } , table28_result_convertible_to_bool_Badge { id : 3 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!(( ({ let __tmp_9 : Value<i32 > = Rc::new(RefCell::new(2 )); {let __it: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(CxxVector::begin((badges .as_pointer() ).bind()) )); let __last: Value<RandomAccessIterator<table28_result_convertible_to_bool_Badge > > = Rc::new(RefCell::new(CxxVector::end((badges .as_pointer() ).bind()) )); while <RandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_9.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) .iter_deref() .with(|__s| __s . id ) == 2 ) );
@@ -327,13 +307,7 @@ pub fn test_3() {
             CxxStdAllocator<table29_member_operator_Version>,
         >,
     > = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<table29_member_operator_Version>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                table29_member_operator_Version { major: 2, minor: 1 },
-                table29_member_operator_Version { major: 1, minor: 9 },
-                table29_member_operator_Version { major: 2, minor: 0 },
-            ])));
-        object!(__v, CxxVector<table29_member_operator_Version , CxxStdAllocator<table29_member_operator_Version > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<table29_member_operator_Version , CxxStdAllocator<table29_member_operator_Version > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ table29_member_operator_Version { major : 2 , minor : 1 , } , table29_member_operator_Version { major : 1 , minor : 9 , } , table29_member_operator_Version { major : 2 , minor : 0 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -792,13 +766,7 @@ pub fn test_6() {
             CxxStdAllocator<table29_result_convertible_to_bool_Priority>,
         >,
     > = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<table29_result_convertible_to_bool_Priority>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                table29_result_convertible_to_bool_Priority { level: 5 },
-                table29_result_convertible_to_bool_Priority { level: 1 },
-                table29_result_convertible_to_bool_Priority { level: 3 },
-            ])));
-        object!(__v, CxxVector<table29_result_convertible_to_bool_Priority , CxxStdAllocator<table29_result_convertible_to_bool_Priority > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<table29_result_convertible_to_bool_Priority , CxxStdAllocator<table29_result_convertible_to_bool_Priority > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ table29_result_convertible_to_bool_Priority { level : 5 , } , table29_result_convertible_to_bool_Priority { level : 1 , } , table29_result_convertible_to_bool_Priority { level : 3 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {

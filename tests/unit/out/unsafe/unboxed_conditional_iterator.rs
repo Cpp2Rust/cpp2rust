@@ -128,10 +128,12 @@ unsafe fn main_0() -> i32 {
             && ((code[(3) as usize]) == (0_u32))
     );
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
-        let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+        );
         __v
     };
     assert!(((sum_4(&mut v,)) == (6)));

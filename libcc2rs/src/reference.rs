@@ -672,6 +672,20 @@ impl<T> Clone for ParameterObjectUnsafe<T> {
 
 impl<T> Copy for ParameterObjectUnsafe<T> {}
 
+impl<S> Bind<S> for ParameterObject<S> {
+    #[inline]
+    fn bind(ptr: Ptr<S>) -> Self {
+        Self(ptr)
+    }
+}
+
+impl<S> BindUnsafe<S> for ParameterObjectUnsafe<S> {
+    #[inline]
+    fn bind(ptr: *const S) -> Self {
+        Self(ptr.cast_mut())
+    }
+}
+
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         let src = src.as_const_ptr();

@@ -183,11 +183,10 @@ unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
-    a0: UnsafeCxxInitializerList<T1>,
+    a0: ParameterObject<UnsafeCxxInitializerList<T1>>,
 ) -> UnsafeCxxVector<T1, T2> {
-    let mut __list = a0;
     let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+    Constructor::constructor(&raw mut __v, (a0,));
     __v
 }
 
@@ -345,10 +344,9 @@ unsafe fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroIniti
 unsafe fn f116<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: UnsafeRandomAccessIterator<T1>,
-    a2: UnsafeCxxInitializerList<T1>,
+    a2: ParameterObject<UnsafeCxxInitializerList<T1>>,
 ) -> UnsafeRandomAccessIterator<T1> {
-    let mut __list = a2;
-    UnsafeCxxVector::insert_list(a0, a1, ParameterObject::bind(&raw mut __list))
+    UnsafeCxxVector::insert_list(a0, a1, a2)
 }
 
 fn f117(a0: *mut bool) -> *mut bool {

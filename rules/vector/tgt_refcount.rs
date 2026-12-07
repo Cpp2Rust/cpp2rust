@@ -175,12 +175,11 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
 }
 
 fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
-    a0: CxxInitializerList<T1>,
+    a0: ParameterObject<CxxInitializerList<T1>>,
 ) -> CxxVector<T1, T2> {
-    let __list: Value<CxxInitializerList<T1>> = Rc::new(RefCell::new(a0));
     object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
         __this,
-        (ParameterObject::bind(__list.as_pointer()),)
+        (a0,)
     ));
     move_constructed(&__v.as_pointer())
 }
@@ -341,10 +340,9 @@ fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitializati
 fn f116<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
-    a2: CxxInitializerList<T1>,
+    a2: ParameterObject<CxxInitializerList<T1>>,
 ) -> RandomAccessIterator<T1> {
-    let __list: Value<CxxInitializerList<T1>> = Rc::new(RefCell::new(a2));
-    CxxVector::insert_list(a0, a1, ParameterObject::bind(__list.as_pointer()))
+    CxxVector::insert_list(a0, a1, a2)
 }
 
 fn f118<T1: 'static>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> Ptr<bool> {

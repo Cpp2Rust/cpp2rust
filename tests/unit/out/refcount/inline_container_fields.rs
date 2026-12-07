@@ -165,7 +165,7 @@ pub fn fill_1(mut s: Ptr<State>) {
             i.prefix_inc();
         }
     }
-    match (Rc::new(RefCell::new({let __list: Value<CxxInitializerList<i32 >> = Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )); object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_1,) => { CxxVector::push_back_rvalue((field_ptr!(s , rows) ).bind(), ((__tmp_1 ).clone()).bind()) } } ;
+    match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),) )); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_1,) => { CxxVector::push_back_rvalue((field_ptr!(s , rows) ).bind(), ((__tmp_1 ).clone()).bind()) } } ;
 }
 thread_local!(
     pub static copies_2: Value<i32> = Rc::new(RefCell::new(0));

@@ -35,7 +35,7 @@ impl Default for Outer {
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return .write ( Outer { values : {let __list: Value<CxxInitializerList<i32 >> = Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )); object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) )); move_constructed(&__v.as_pointer())} , } ) ;
+    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )).as_pointer()).bind(),) )); move_constructed(&__v.as_pointer())} , } ) ;
     return;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]

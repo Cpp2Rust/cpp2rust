@@ -142,10 +142,15 @@ unsafe fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!(((w.v) == (2)));
     let mut lts: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> = {
-        let mut __list = UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]);
         let mut __v: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            (
+                (&mut { UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]) })
+                    .bind(),
+            ),
+        );
         __v
     };
     {
@@ -177,10 +182,15 @@ unsafe fn main_0() -> i32 {
             && (((*UnsafeCxxVector::element((&mut lts).bind(), 2_usize)).v) == (3))
     );
     let mut eqs: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> = {
-        let mut __list = UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]);
         let mut __v: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            (
+                (&mut { UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]) })
+                    .bind(),
+            ),
+        );
         __v
     };
     let mut two: Eq = Eq { v: 2 };
@@ -225,13 +235,19 @@ unsafe fn main_0() -> i32 {
             .bind(),
         (&mut { UnsafeCxxVector::end((&mut eqs).bind()) }).bind()
     ));
-    let mut cmps: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> = {
-        let mut __list = UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
-        let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
-        __v
-    };
+    let mut cmps: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
+        {
+            let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut {
+                    UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }])
+                })
+                    .bind(),),
+            );
+            __v
+        };
     {
         let mut __tmp_7 = { UnsafeCxxVector::begin((&mut cmps).bind()) };
         let __n = UnsafeCxxVector::end((&mut cmps).bind()).iter_distance(&__tmp_7);
@@ -280,10 +296,12 @@ unsafe fn main_0() -> i32 {
         .v) == (3))
     );
     let mut frees: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> = {
-        let mut __list = UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]);
         let mut __v: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]) }).bind(),),
+        );
         __v
     };
     {

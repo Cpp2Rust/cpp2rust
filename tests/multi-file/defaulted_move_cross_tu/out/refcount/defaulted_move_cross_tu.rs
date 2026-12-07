@@ -76,9 +76,7 @@ fn main_0() -> i32 {
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
         v: {
-            let __list: Value<CxxInitializerList<i32>> =
-                Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));
@@ -99,9 +97,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     assert!(CxxVector::empty((field_ptr!(b.as_pointer(), v)).bind()));
     let t: Value<T> = Rc::new(RefCell::new(T {
         v: {
-            let __list: Value<CxxInitializerList<i32>> =
-                Rc::new(RefCell::new(CxxInitializerList::new([1])));
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));

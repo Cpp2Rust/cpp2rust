@@ -768,10 +768,12 @@ unsafe fn main_0() -> i32 {
             && (((*UnsafeCxxVector::element((&mut more_pairs).bind(), 1_usize)).second) == (1))
     );
     let mut self_values: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> = {
-        let mut __list = UnsafeCxxInitializerList::new([7_i64]);
         let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([7_i64]) }).bind(),),
+        );
         __v
     };
     let mut self_pairs: UnsafeCxxVector<Pair, UnsafeCxxStdAllocator<Pair>> = {
@@ -815,18 +817,25 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>,
         UnsafeCxxStdAllocator<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>,
     > = {
-        let mut __list = UnsafeCxxInitializerList::new([{
-            let mut __list = UnsafeCxxInitializerList::new([1_u8, 2_u8, 3_u8]);
-            let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
-            __v
-        }]);
         let mut __v: UnsafeCxxVector<
             UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>,
             UnsafeCxxStdAllocator<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut {
+                UnsafeCxxInitializerList::new([{
+                    let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
+                        ZeroInitialization::zero_init();
+                    Constructor::constructor(
+                        &raw mut __v,
+                        ((&mut { UnsafeCxxInitializerList::new([1_u8, 2_u8, 3_u8]) }).bind(),),
+                    );
+                    __v
+                }])
+            })
+                .bind(),),
+        );
         __v
     };
     emplace_from_element_14(

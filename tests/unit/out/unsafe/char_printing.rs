@@ -27,10 +27,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut vec_: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
-        let mut __list = UnsafeCxxInitializerList::new([195_u8, 167_u8]);
         let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8]) }).bind(),),
+        );
         __v
     };
     let mut i: i32 = 27;

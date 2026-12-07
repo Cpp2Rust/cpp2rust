@@ -6664,7 +6664,10 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_ptr_wrap()) {
-    if (clang::isa<clang::MaterializeTemporaryExpr>(arg)) {
+    // A parameter object is initialized by a prvalue, and bound to.
+    if (clang::isa<clang::MaterializeTemporaryExpr>(arg) ||
+        (arg->isPRValue() &&
+         RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx))) {
       return ConvertTemporaryPointer(arg, ph_ctx.implicit_convert_to);
     }
     // A reference parameter binds to an object of the same C++ type, whose
@@ -7136,10 +7139,13 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
 
   // A place is reached through a reference to it, out of the match or the
   // block that computes it, so that it can be assigned.
-  if (place && (!values.empty() || !effect.empty() || !setup.empty())) {
-    result = std::format("(*{})", result);
-  } else if (place) {
-    result = std::format("({})", result);
+  if (place) {
+    result = !values.empty() || !effect.empty() || !setup.empty()
+                 ? std::format("(*{})", result)
+                 : std::format("({})", result);
+    if (auto wrap = std::exchange(autoref_mut_, std::nullopt)) {
+      result = std::format("({} {})", *wrap ? "&mut" : "&", result);
+    }
   }
 
   returned_place_ = place && base;

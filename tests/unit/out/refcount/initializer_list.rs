@@ -9,9 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn f_0(bytes: CxxInitializerList<i32>) -> usize {
     let bytes: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(bytes));
     let mut buf: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = Ptr::alloc({
-        let __list: Value<CxxInitializerList<i32>> =
-            Rc::new(RefCell::new(({ (*bytes.borrow()).clone() })));
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new({ ((*bytes.borrow()) ).clone()  })).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     });
     let mut n: usize = CxxInitializerList::size((bytes.as_pointer()).bind());
@@ -25,9 +23,7 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!((({ f_0(CxxInitializerList::new([1, 2, 3,]),) }) == 3_usize));
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<i32>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])));
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!((CxxVector::size((v.as_pointer()).bind()) == 3_usize));

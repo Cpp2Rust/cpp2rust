@@ -119,7 +119,7 @@ fn main_0() -> i32 {
         FnPtr::<fn(CxxVector<i32, CxxStdAllocator<i32>>) -> i32>::new(vector_sum_11);
     assert!(
         (({
-            vf .call ( {let __list: Value<CxxInitializerList<i32 >> = Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )); object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) )); move_constructed(&__v.as_pointer())} , )
+            vf .call ( {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind(),) )); move_constructed(&__v.as_pointer())} , )
         }) == 3)
     );
     let mut of: FnPtr<fn(libcc2rs::StrongOrdering) -> bool> =

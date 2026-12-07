@@ -108,17 +108,21 @@ unsafe fn main_0() -> i32 {
     assert!(((m.y) == (0)));
     let mut h: Holder = Holder {
         xs: {
-            let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+            );
             __v
         },
         ys: {
-            let mut __list = UnsafeCxxInitializerList::new([4, 5]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind(),),
+            );
             __v
         },
     };

@@ -117,10 +117,12 @@ unsafe fn main_0() -> i32 {
         Some(vector_sum_11);
     assert!(
         (((vf).unwrap()({
-            let mut __list = UnsafeCxxInitializerList::new([1, 2]);
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind(),),
+            );
             __v
         },)) == (3))
     );

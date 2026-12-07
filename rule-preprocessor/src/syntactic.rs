@@ -53,7 +53,12 @@ fn is_reference_marker(ty: &ast::Type) -> bool {
         .is_some_and(|name| {
             matches!(
                 name.text().as_str(),
-                "LvalueRef" | "LvalueRefUnsafe" | "RvalueRef" | "RvalueRefUnsafe"
+                "LvalueRef"
+                    | "LvalueRefUnsafe"
+                    | "RvalueRef"
+                    | "RvalueRefUnsafe"
+                    | "ParameterObject"
+                    | "ParameterObjectUnsafe"
             )
         })
 }

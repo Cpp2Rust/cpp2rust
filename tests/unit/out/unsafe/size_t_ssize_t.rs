@@ -266,10 +266,12 @@ pub unsafe fn size_t_in_rules_3() {
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
         .add(0_usize)) = (k as u64);
     let mut v3: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> = {
-        let mut __list = UnsafeCxxInitializerList::new([(k as u64), (k as u64)]);
         let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([(k as u64), (k as u64)]) }).bind(),),
+        );
         __v
     };
     {

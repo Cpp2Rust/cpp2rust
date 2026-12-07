@@ -1724,10 +1724,12 @@ pub unsafe fn test_stable_containers_58() {
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     let mut owner: Counts_59 = Counts_59 {
         counts: {
-            let mut __list = UnsafeCxxInitializerList::new([10_u32, 20_u32]);
             let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([10_u32, 20_u32]) }).bind(),),
+            );
             __v
         },
     };

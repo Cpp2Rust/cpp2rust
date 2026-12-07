@@ -123,13 +123,7 @@ fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
     let lts: Value<CxxVector<Lt, CxxStdAllocator<Lt>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<Lt>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                Lt { v: 3 },
-                Lt { v: 1 },
-                Lt { v: 2 },
-            ])));
-        object!(__v, CxxVector<Lt , CxxStdAllocator<Lt > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<Lt , CxxStdAllocator<Lt > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ Lt { v : 3 , } , Lt { v : 1 , } , Lt { v : 2 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -145,13 +139,7 @@ fn main_0() -> i32 {
             && (CxxVector::element((lts.as_pointer()).bind(), 2_usize).with(|__s| __s.v) == 3)
     );
     let eqs: Value<CxxVector<Eq, CxxStdAllocator<Eq>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<Eq>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                Eq { v: 1 },
-                Eq { v: 2 },
-                Eq { v: 3 },
-            ])));
-        object!(__v, CxxVector<Eq , CxxStdAllocator<Eq > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<Eq , CxxStdAllocator<Eq > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ Eq { v : 1 , } , Eq { v : 2 , } , Eq { v : 3 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     let two: Value<Eq> = Rc::new(RefCell::new(Eq { v: 2 }));
@@ -205,13 +193,7 @@ fn main_0() -> i32 {
         }
     });
     let cmps: Value<CxxVector<Cmp, CxxStdAllocator<Cmp>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<Cmp>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                Cmp { v: 3 },
-                Cmp { v: 1 },
-                Cmp { v: 2 },
-            ])));
-        object!(__v, CxxVector<Cmp , CxxStdAllocator<Cmp > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<Cmp , CxxStdAllocator<Cmp > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ Cmp { v : 3 , } , Cmp { v : 1 , } , Cmp { v : 2 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {
@@ -248,12 +230,7 @@ fn main_0() -> i32 {
             == 3)
     );
     let frees: Value<CxxVector<Free, CxxStdAllocator<Free>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<Free>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([
-                Free { v: 2 },
-                Free { v: 1 },
-            ])));
-        object!(__v, CxxVector<Free , CxxStdAllocator<Free > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<Free , CxxStdAllocator<Free > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ Free { v : 2 , } , Free { v : 1 , } , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {

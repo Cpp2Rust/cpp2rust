@@ -144,9 +144,7 @@ fn main_0() -> i32 {
         })
     );
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        let __list: Value<CxxInitializerList<i32>> =
-            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind(__list.as_pointer()),) ));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!((({ sum_4(v.as_pointer(),) }) == 6));

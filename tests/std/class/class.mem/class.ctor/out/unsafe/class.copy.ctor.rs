@@ -52,10 +52,12 @@ pub unsafe fn test_3() {
     assert!(((UnsafeCxxInitializerList::size((&mut moved).bind())) == (3_usize)));
     assert!(((UnsafeCxxInitializerList::size((&mut source).bind())) == (3_usize)));
     let mut values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
-        let mut __list = UnsafeCxxInitializerList::new([7, 8]);
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([7, 8]) }).bind(),),
+        );
         __v
     };
     let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut values).bind());

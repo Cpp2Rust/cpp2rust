@@ -12,27 +12,36 @@ pub unsafe fn second_row_0() -> *mut i32 {
         UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
         UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
     > = {
-        let mut __list = UnsafeCxxInitializerList::new([
-            {
-                let mut __list = UnsafeCxxInitializerList::new([1, 2, 3]);
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
-                __v
-            },
-            {
-                let mut __list = UnsafeCxxInitializerList::new([4, 5, 6]);
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
-                __v
-            },
-        ]);
         let mut __v: UnsafeCxxVector<
             UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
             UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
         > = ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (ParameterObject::bind(&raw mut __list),));
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+                        );
+                        __v
+                    },
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind(),),
+                        );
+                        __v
+                    },
+                ])
+            })
+                .bind(),),
+        );
         __v
     };
     return UnsafeCxxVector::data(
