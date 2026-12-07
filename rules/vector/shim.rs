@@ -460,7 +460,8 @@ impl<T: CopyConstructible + Destructible + ZeroInitialization, A: 'static> CopyA
 }
 
 impl<T: 'static, A: 'static> Swappable for CxxVector<T, A> {
-    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         let (a, a_len, a_cap) = Self::take(LvalueRef::bind(this.clone()));
         let (b, b_len, b_cap) = Self::take(LvalueRef::bind(other.clone()));
@@ -1295,8 +1296,9 @@ impl<T: CopyConstructibleUnsafe + DestructibleUnsafe + ZeroInitializationUnsafe,
 }
 
 impl<T, A> SwappableUnsafe for UnsafeCxxVector<T, A> {
-    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
         unsafe {
+            let this = this.as_ptr();
             let other = other.as_ptr();
             let (a, a_len, a_cap) = Self::take(LvalueRefUnsafe::bind(this));
             let (b, b_len, b_cap) = Self::take(LvalueRefUnsafe::bind(other));

@@ -162,10 +162,11 @@ impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
     }
 }
 
-pub fn swap_by_move<T>(this: Ptr<T>, other: crate::LvalueRef<T>)
+pub fn swap_by_move<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
+    let this = this.as_pointer();
     let other = other.as_pointer();
     let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     let tmp = AsPointer::<T>::as_pointer(&storage);
@@ -180,10 +181,13 @@ where
 
 /// # Safety
 /// `other` must point to a live value.
-pub unsafe fn swap_by_move_unsafe<T>(this: *mut T, other: crate::LvalueRefUnsafe<T>)
-where
+pub unsafe fn swap_by_move_unsafe<T>(
+    this: crate::LvalueRefUnsafe<T>,
+    other: crate::LvalueRefUnsafe<T>,
+) where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
+    let this = this.as_ptr();
     let other = other.as_ptr();
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {

@@ -227,7 +227,7 @@ fn f97<T1: 'static, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Swappable::swap(LvalueRef::<CxxVector<T1, T2>>::as_pointer(&a0), a1)
+    Swappable::swap(a0, a1)
 }
 
 fn f98<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {

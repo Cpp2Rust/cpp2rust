@@ -114,7 +114,7 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1:
 }
 
 unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    Swappable::swap(LvalueRef::<T1>::as_ptr(&a0), a1)
+    Swappable::swap(a0, a1)
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
@@ -206,6 +206,9 @@ unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: 
     let __n = a1.iter_distance(&a0);
     for __i in (1..__n).rev() {
         let __j = libc::rand() as isize % (__i + 1);
-        Swappable::swap(a0.iter_at(__i), LvalueRef::bind(a0.iter_at(__j)));
+        Swappable::swap(
+            LvalueRef::bind(a0.iter_at(__i)),
+            LvalueRef::bind(a0.iter_at(__j)),
+        );
     }
 }

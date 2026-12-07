@@ -90,7 +90,7 @@ pub trait MoveAssignable: ByteRepr + Sized {
 pub trait TriviallyMoveAssignable: MoveAssignable {}
 
 pub trait Swappable: ByteRepr + Sized {
-    fn swap(this: Ptr<Self>, other: LvalueRef<Self>);
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>);
 }
 
 pub trait TriviallyDefaultConstructible: DefaultConstructible {}
@@ -206,7 +206,7 @@ pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
 pub trait SwappableUnsafe: Sized {
     /// # Safety
     /// `other` must point to a live value.
-    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>);
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>);
 }
 
 pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
@@ -359,14 +359,14 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone + $crate::ByteRepr,
         {
-            fn swap(this: $crate::Ptr<Self>, other: $crate::LvalueRef<Self>) {
-                this.swap_with(&other.as_pointer(), |p| p.with(Self::clone));
+            fn swap(this: $crate::LvalueRef<Self>, other: $crate::LvalueRef<Self>) {
+                this.as_pointer().swap_with(&other.as_pointer(), |p| p.with(Self::clone));
             }
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(this: *mut Self, other: $crate::LvalueRefUnsafe<Self>) {
-                unsafe { std::ptr::swap(this, other.as_ptr()) }
+            unsafe fn swap(this: $crate::LvalueRefUnsafe<Self>, other: $crate::LvalueRefUnsafe<Self>) {
+                unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
             }
         }
     )*};
@@ -515,14 +515,14 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default + $crate::ByteRepr,
         {
-            fn swap(this: $crate::Ptr<Self>, other: $crate::LvalueRef<Self>) {
-                this.swap_with(&other.as_pointer(), |p| p.with_mut(std::mem::take));
+            fn swap(this: $crate::LvalueRef<Self>, other: $crate::LvalueRef<Self>) {
+                this.as_pointer().swap_with(&other.as_pointer(), |p| p.with_mut(std::mem::take));
             }
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(this: *mut Self, other: $crate::LvalueRefUnsafe<Self>) {
-                unsafe { std::ptr::swap(this, other.as_ptr()) }
+            unsafe fn swap(this: $crate::LvalueRefUnsafe<Self>, other: $crate::LvalueRefUnsafe<Self>) {
+                unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
             }
         }
     )*};
@@ -862,14 +862,15 @@ impl<T: FnSig> CopyAssignable for FnPtr<T> {
 impl<T: FnSig> TriviallyCopyAssignable for FnPtr<T> {}
 
 impl<T: FnSig> Swappable for FnPtr<T> {
-    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
-        this.swap_with(&other.as_pointer(), |p| p.with(FnPtr::move_from));
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        this.as_pointer()
+            .swap_with(&other.as_pointer(), |p| p.with(FnPtr::move_from));
     }
 }
 
 impl<T: FnSig> SwappableUnsafe for FnPtr<T> {
-    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
-        unsafe { std::ptr::swap(this, other.as_ptr()) }
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
     }
 }
 
@@ -1005,22 +1006,30 @@ impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
 impl<T: TriviallyCopyAssignable + ByteRepr> TriviallyCopyAssignable for Box<[T]> {}
 
 impl<T: Swappable + ByteRepr> Swappable for Box<[T]> {
-    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
         let other = other.as_pointer();
         let len = other.with(|elems| elems.len());
-        let (dst, src) = (this.decay(), other.decay());
+        let (dst, src) = (this.as_pointer().decay(), other.decay());
         for i in 0..len {
-            T::swap(dst.offset(i), LvalueRef::bind(src.offset(i)));
+            T::swap(
+                LvalueRef::bind(dst.offset(i)),
+                LvalueRef::bind(src.offset(i)),
+            );
         }
     }
 }
 
 impl<T: SwappableUnsafe, const N: usize> SwappableUnsafe for [T; N] {
-    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
         let other = other.as_ptr() as *mut T;
-        let this = this as *mut T;
+        let this = this.as_ptr() as *mut T;
         for i in 0..N {
-            unsafe { SwappableUnsafe::swap(this.add(i), LvalueRefUnsafe::bind(other.add(i))) }
+            unsafe {
+                T::swap(
+                    LvalueRefUnsafe::bind(this.add(i)),
+                    LvalueRefUnsafe::bind(other.add(i)),
+                )
+            }
         }
     }
 }

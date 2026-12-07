@@ -110,7 +110,7 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
 }
 
 fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    Swappable::swap(LvalueRef::<T1>::as_pointer(&a0), a1)
+    Swappable::swap(a0, a1)
 }
 
 fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(
@@ -216,6 +216,9 @@ fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __random = std::hash::RandomState::new();
     for __i in (1..__n).rev() {
         let __j = (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-        Swappable::swap(a0.iter_at(__i), LvalueRef::bind(a0.iter_at(__j)));
+        Swappable::swap(
+            LvalueRef::bind(a0.iter_at(__i)),
+            LvalueRef::bind(a0.iter_at(__j)),
+        );
     }
 }
