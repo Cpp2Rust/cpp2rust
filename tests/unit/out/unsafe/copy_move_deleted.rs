@@ -97,7 +97,7 @@ impl Container {}
 #[conversions(move)]
 #[constructor(constructor_1)]
 pub struct VecHolder {
-    pub items: Vec<NoCopy>,
+    pub items: UnsafeCxxVector<NoCopy, UnsafeCxxStdAllocator<NoCopy>>,
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -106,7 +106,16 @@ impl VecHolder {
 }
 impl Default for VecHolder {
     fn default() -> Self {
-        unsafe { VecHolder { items: Vec::new() } }
+        unsafe {
+            VecHolder {
+                items: {
+                    let mut __v: UnsafeCxxVector<NoCopy, UnsafeCxxStdAllocator<NoCopy>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
+            }
+        }
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
@@ -152,7 +161,13 @@ unsafe fn main_0() -> i32 {
     object!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))
     });
-    assert!(((h2.items.len()) == (0_usize)));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut h2.items
+                as LvalueRef<Const<UnsafeCxxVector<NoCopy, UnsafeCxxStdAllocator<NoCopy>>>>)
+                .bind()
+        )) == (0_usize))
+    );
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

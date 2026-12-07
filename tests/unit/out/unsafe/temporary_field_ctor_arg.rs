@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: Vec<i32>,
+    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -23,12 +23,34 @@ impl Outer {
 }
 impl Default for Outer {
     fn default() -> Self {
-        unsafe { Outer { values: Vec::new() } }
+        unsafe {
+            Outer {
+                values: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
+            }
+        }
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     __return.write(Outer {
-        values: Vec::from([1, 2, 3, 4]),
+        values: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                (ParameterObject::bind(
+                    (UnsafeCxxInitializerList::new([1, 2, 3, 4]))
+                        .bind()
+                        .as_const_ptr()
+                        .cast_mut(),
+                ),),
+            );
+            __v
+        },
     });
     return;
 }
@@ -39,9 +61,15 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<Vec<i32>>>) {
-        let values = (values.as_ptr() as *const Vec<i32>);
-        (&raw mut (*this).last).write((&(*values))[(3_usize)]);
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        values: LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>,
+    ) {
+        let values = (values.as_ptr() as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+        (&raw mut (*this).last).write(*UnsafeCxxVector::element_const(
+            (values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
+            3_usize,
+        ));
     }
 }
 pub fn main() {

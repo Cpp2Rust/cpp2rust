@@ -15,7 +15,7 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -27,7 +27,12 @@ impl Default for UserDefined {
         unsafe {
             UserDefined {
                 a: std::array::from_fn::<_, 1, _>(|_| 0_i32),
-                v: Vec::new(),
+                v: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
             }
         }
     }
@@ -68,7 +73,12 @@ unsafe fn main_0() -> i32 {
     let mut ud: UserDefined = <UserDefined>::default();
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
-    assert!(((ud.v.len()) == (0_usize)));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut ud.v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (0_usize))
+    );
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));

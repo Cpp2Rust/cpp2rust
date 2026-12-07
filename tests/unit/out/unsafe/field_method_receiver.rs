@@ -38,7 +38,7 @@ pub struct S {
     pub tag: i32,
     pub c: Counter,
     pub arr: [Counter; 2],
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl S {
     pub unsafe fn bump(this: *mut Self) {
@@ -58,7 +58,12 @@ impl Default for S {
                 tag: 0_i32,
                 c: <Counter>::default(),
                 arr: [<Counter>::default(); 2],
-                v: Vec::new(),
+                v: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
             }
         }
     }
@@ -86,8 +91,20 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(&raw const (*o).c,)) == (0)));
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
-    (*o).v.push_moved(&mut { Counter::get(&raw const (*o).c) });
-    assert!((((*o).v.len()) == (1_usize)) && (((&mut (*o)).v[(0_usize)]) == (1)));
+    UnsafeCxxVector::push_back(
+        (&mut (*o).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut { Counter::get(&raw const (*o).c) }).bind(),
+    );
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut (*o).v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (1_usize))
+            && ((*UnsafeCxxVector::element(
+                (&mut (*o).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+                0_usize
+            )) == (1))
+    );
     assert!((((*o).tag) == (1)));
 }
 pub fn main() {
@@ -101,7 +118,12 @@ unsafe fn main_0() -> i32 {
         tag: 0_i32,
         c: <Counter>::default(),
         arr: [<Counter>::default(); 2],
-        v: Vec::new(),
+        v: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        },
     };
     local.tag = 1;
     run_0((&mut local as *mut S));
@@ -109,7 +131,12 @@ unsafe fn main_0() -> i32 {
         tag: 0_i32,
         c: <Counter>::default(),
         arr: [<Counter>::default(); 2],
-        v: Vec::new(),
+        v: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        },
     })) as *mut S);
     (*heap).tag = 1;
     run_0(heap);

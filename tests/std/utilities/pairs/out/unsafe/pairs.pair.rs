@@ -54,10 +54,29 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    let values: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 7));
-    let mut copied: (Vec<i32>, i32) = ((values).clone(), 3);
-    assert!(((values.len()) == (2_usize)));
-    assert!(((copied.0.len()) == (2_usize)) && ((copied.0[(1_usize)]) == (7)));
+    let values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (2_usize, (&mut 7).bind()));
+        __v
+    };
+    let mut copied: (UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>, i32) = ((values).clone(), 3);
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&values as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
+        )) == (2_usize))
+    );
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut copied.0 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (2_usize))
+            && ((*UnsafeCxxVector::element(
+                (&mut copied.0 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                    .bind(),
+                1_usize
+            )) == (7))
+    );
     let mut referent: i32 = 5;
     let mut bound: (LvalueRef<Const<i32>>, libc::c_char) =
         ((&mut referent).bind(), ('c' as libc::c_char));

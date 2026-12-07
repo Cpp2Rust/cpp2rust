@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct NonCopy {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: Vec<i32>,
+    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
     #[offset(24)]
     pub tag: i32,
 }
@@ -28,7 +28,10 @@ impl Default for NonCopy {
     fn default() -> Self {
         {
             NonCopy {
-                data: Vec::new(),
+                data: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
                 tag: 0,
             }
         }
@@ -47,16 +50,19 @@ fn main_0() -> i32 {
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        MoveConstructible::push_moved(
-            &field_ref!(arr.decay().offset(1), data).as_pointer(),
-            __tmp_0.as_pointer(),
+        CxxVector::push_back(
+            (field_ptr!(arr.decay().offset(1), data)).bind(),
+            (__tmp_0.as_pointer()).bind(),
         )
     });
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));
-    assert!(({ ((*arr.borrow())[(1) as usize].data.len() == 1_usize) }));
-    assert!(((vec_elem!(arr.decay().offset(1), data, 0_usize).read()) == 42));
+    assert!((CxxVector::size((field_ptr!(arr.decay().offset(1), data)).bind()) == 1_usize));
+    assert!(
+        ((CxxVector::element((field_ptr!(arr.decay().offset(1), data)).bind(), 0_usize).read())
+            == 42)
+    );
     assert!(({ (*arr.borrow())[(2) as usize].tag } == 0));
-    assert!(({ ((*arr.borrow())[(2) as usize].data.len() == 0_usize) }));
+    assert!((CxxVector::size((field_ptr!(arr.decay().offset(2), data)).bind()) == 0_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: Vec<i32>,
+    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -24,13 +24,18 @@ impl Outer {
 }
 impl Default for Outer {
     fn default() -> Self {
-        { Outer { values: Vec::new() } }
+        {
+            Outer {
+                values: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return.write(Outer {
-        values: Vec::from([1, 2, 3, 4]),
-    });
+    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , } ) ;
     return;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
@@ -41,9 +46,13 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<Vec<i32>>>) {
+    pub fn constructor_1(
+        this: Ptr<Self>,
+        values: LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>,
+    ) {
         let values = values.as_pointer();
-        field!(this, last).write((index!(values, 3_usize).read()));
+        field!(this, last)
+            .write((CxxVector::element_const(((values).clone()).bind(), 3_usize).read()));
     }
 }
 pub fn main() {
@@ -60,7 +69,7 @@ fn main_0() -> i32 {
                     ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                     __tmp_1.as_pointer()
                 } {
-                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                    __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
             ),
         )

@@ -14,17 +14,23 @@ fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     let mut sum: i32 = 0;
-    'loop_: for elem in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for elem in IterRange::new(
+        CxxVector::begin((v.as_pointer()).bind()),
+        CxxVector::end((v.as_pointer()).bind()),
+    ) {
         let mut elem: i32 = (elem.iter_deref().read());
         sum += elem;
     }

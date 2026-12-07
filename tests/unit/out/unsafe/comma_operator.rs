@@ -85,15 +85,48 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    let mut v1: Vec<i32> = Vec::from([1, 2]);
-    let mut v2: Vec<i32> = copy_constructed({
-        a = 5;
-        &mut v1
-    });
-    v2.push_moved(&mut 3);
+    let mut v1: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([1, 2]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
+    let mut v2: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor(
+            &raw mut __v,
+            ({
+                a = 5;
+                &mut v1
+            })
+            .bind(),
+        );
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut v2 as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 3).bind(),
+    );
     assert!(((a) == (5)));
-    assert!(((v1.len()) == (2_usize)));
-    assert!(((v2.len()) == (3_usize)));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut v1 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
+        )) == (2_usize))
+    );
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut v2 as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind()
+        )) == (3_usize))
+    );
     let mut p1: Pair = Pair {
         first: 1,
         second: 2,

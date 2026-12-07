@@ -26,22 +26,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<Item>> = Rc::new(RefCell::new(Vec::new()));
+    let v: Value<CxxVector<Item, CxxStdAllocator<Item>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<Item , CxxStdAllocator<Item > >);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<Item> = Rc::new(RefCell::new(Item { key: 3, value: 30 }));
-        MoveConstructible::push_moved(&v.as_pointer(), (__tmp_0.as_pointer()))
+        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
     ({
         let __tmp_1: Value<Item> = Rc::new(RefCell::new(Item { key: 1, value: 10 }));
-        MoveConstructible::push_moved(&v.as_pointer(), (__tmp_1.as_pointer()))
+        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
     });
     ({
         let __tmp_2: Value<Item> = Rc::new(RefCell::new(Item { key: 2, value: 20 }));
-        MoveConstructible::push_moved(&v.as_pointer(), (__tmp_2.as_pointer()))
+        CxxVector::push_back((v.as_pointer()).bind(), (__tmp_2.as_pointer()).bind())
     });
     {
-        let mut __tmp_3 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_3);
+        let mut __tmp_3 = { CxxVector::begin((v.as_pointer()).bind()) };
+        let __n = CxxVector::end((v.as_pointer()).bind()).iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_3.iter_at(__x);
@@ -56,12 +59,12 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_3.iter_at(__i));
     };
-    assert!(({ { (*v.borrow())[0_usize] }.key } == 1));
-    assert!(({ { (*v.borrow())[1_usize] }.key } == 2));
-    assert!(({ { (*v.borrow())[2_usize] }.key } == 3));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 0_usize).with(|__s| __s.key) == 1));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 1_usize).with(|__s| __s.key) == 2));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 2_usize).with(|__s| __s.key) == 3));
     {
-        let mut __tmp_4 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_4);
+        let mut __tmp_4 = { CxxVector::begin((v.as_pointer()).bind()) };
+        let __n = CxxVector::end((v.as_pointer()).bind()).iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_4.iter_at(__x);
@@ -76,10 +79,17 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_4.iter_at(__i));
     };
-    assert!(({ { (*v.borrow())[0_usize] }.key } == 3));
-    assert!(({ { (*v.borrow())[1_usize] }.key } == 2));
-    assert!(({ { (*v.borrow())[2_usize] }.key } == 1));
-    assert!(({ (Compare_0)(v.decay().offset(2_usize), v.decay().offset(0_usize),) }));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 0_usize).with(|__s| __s.key) == 3));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 1_usize).with(|__s| __s.key) == 2));
+    assert!((CxxVector::element((v.as_pointer()).bind(), 2_usize).with(|__s| __s.key) == 1));
+    assert!(
+        ({
+            (Compare_0)(
+                CxxVector::element((v.as_pointer()).bind(), 2_usize),
+                CxxVector::element((v.as_pointer()).bind(), 0_usize),
+            )
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

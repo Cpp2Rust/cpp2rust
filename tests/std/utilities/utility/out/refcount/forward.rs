@@ -34,16 +34,24 @@ pub fn test_1() {
     assigned = other;
     assert!((assigned.x == 3) && (assigned.y == 4));
     assert!((other.x == 3) && (other.y == 4));
-    let points: Value<Vec<p9_move_trivially_copyable_Point>> = Rc::new(RefCell::new(Vec::new()));
+    let points: Value<
+        CxxVector<
+            p9_move_trivially_copyable_Point,
+            CxxStdAllocator<p9_move_trivially_copyable_Point>,
+        >,
+    > = Rc::new(RefCell::new({
+        object!(__v, CxxVector<p9_move_trivially_copyable_Point , CxxStdAllocator<p9_move_trivially_copyable_Point > >);
+        move_constructed(&__v.as_pointer())
+    }));
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
             x: 5,
             y: 6,
         }));
-    MoveConstructible::push_moved(&points.as_pointer(), element.as_pointer());
+    CxxVector::push_back((points.as_pointer()).bind(), (element.as_pointer()).bind());
     assert!(
-        ({ { (*points.borrow())[0_usize] }.x } == 5)
-            && ({ { (*points.borrow())[0_usize] }.y } == 6)
+        (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.x) == 5)
+            && (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.y) == 6)
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
@@ -74,10 +82,14 @@ pub fn test_2() {
     );
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
-    let values: Value<Vec<p10_move_constructor_A>> = Rc::new(RefCell::new(Vec::new()));
+    let values: Value<CxxVector<p10_move_constructor_A, CxxStdAllocator<p10_move_constructor_A>>> =
+        Rc::new(RefCell::new({
+            object!(__v, CxxVector<p10_move_constructor_A , CxxStdAllocator<p10_move_constructor_A > >);
+            move_constructed(&__v.as_pointer())
+        }));
     object!(element, p10_move_constructor_A::constructor_1(2));
-    MoveConstructible::push_moved(&values.as_pointer(), element.as_pointer());
-    assert!(({ (*values.borrow())[0_usize].value } == 2));
+    CxxVector::push_back((values.as_pointer()).bind(), (element.as_pointer()).bind());
+    assert!((CxxVector::element((values.as_pointer()).bind(), 0_usize).with(|__s| __s.value) == 2));
     assert!(({ (*element.borrow()).value } == 0));
 }
 pub fn main() {

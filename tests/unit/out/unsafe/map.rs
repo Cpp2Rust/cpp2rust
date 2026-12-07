@@ -342,12 +342,21 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: UnsafeMap<i32, (i32, bool)> = UnsafeMap::new();
     assert!(((m2.len()) == (0_usize)));
-    let mut indexes: Vec<i32> = Vec::new();
+    let mut indexes: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
     {
         let mut i: u32 = 60_u32;
         'loop_: while ((i) > (30_u32)) {
             'for_body: {
-                indexes.push_moved(&mut { (i as i32) });
+                UnsafeCxxVector::push_back(
+                    (&mut indexes as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                        .bind(),
+                    (&mut { (i as i32) }).bind(),
+                );
             }
             i.prefix_dec();
         }
@@ -356,7 +365,11 @@ unsafe fn main_0() -> i32 {
         let mut i: u32 = 100_u32;
         'loop_: while ((i) > (60_u32)) {
             'for_body: {
-                indexes.push_moved(&mut { (i as i32) });
+                UnsafeCxxVector::push_back(
+                    (&mut indexes as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                        .bind(),
+                    (&mut { (i as i32) }).bind(),
+                );
             }
             i.prefix_dec();
         }
@@ -365,21 +378,46 @@ unsafe fn main_0() -> i32 {
         let mut i: u32 = 30_u32;
         'loop_: while ((i) > (0_u32)) {
             'for_body: {
-                indexes.push_moved(&mut { (i as i32) });
+                UnsafeCxxVector::push_back(
+                    (&mut indexes as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                        .bind(),
+                    (&mut { (i as i32) }).bind(),
+                );
             }
             i.prefix_dec();
         }
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (indexes.len())) {
+        'loop_: while ((i as usize)
+            < (UnsafeCxxVector::size(
+                (&mut indexes
+                    as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                    .bind(),
+            )))
+        {
             'for_body: {
-                (*m2.subscript(&indexes[(i as usize)], || false)) = ((i).wrapping_rem(2_u32) != 0);
+                (*m2.subscript(
+                    &*UnsafeCxxVector::element(
+                        (&mut indexes
+                            as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                            .bind(),
+                        (i as usize),
+                    ),
+                    || false,
+                )) = ((i).wrapping_rem(2_u32) != 0);
             }
             i.prefix_inc();
         }
     }
-    assert!(((m2.len()) == (indexes.len())));
+    assert!(
+        ((m2.len())
+            == (UnsafeCxxVector::size(
+                (&mut indexes
+                    as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                    .bind()
+            )))
+    );
     let mut last: i32 = -1_i32;
     'loop_: for pair in IterRange::new(m2.begin(), m2.end()) {
         let pair: *mut (i32, bool) = &mut (*pair.iter_deref());
@@ -629,17 +667,19 @@ unsafe fn main_0() -> i32 {
         {
             let mut __tmp_54: i64;
             let mut __tmp_55: i64;
-            {
-                let __a: *mut _ = {
+            Swappable::swap(
+                ({
                     __tmp_54 = 1_i64;
                     &mut (*t.subscript_move(&mut __tmp_54, |__k| cpp_move!(__k), || 0_i32))
-                };
-                let __b: *mut _ = {
+                })
+                .bind()
+                .as_ptr(),
+                ({
                     __tmp_55 = 2_i64;
                     &mut (*t.subscript_move(&mut __tmp_55, |__k| cpp_move!(__k), || 0_i32))
-                };
-                Swappable::swap(&mut *__a, __b)
-            }
+                })
+                .bind(),
+            )
         };
         let mut x: i32 = {
             let mut __tmp_56: i64;

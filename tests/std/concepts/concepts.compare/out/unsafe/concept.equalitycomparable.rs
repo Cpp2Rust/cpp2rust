@@ -112,24 +112,76 @@ comparisons!(
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
 pub unsafe fn test_3() {
-    let mut lengths: Vec<p1_different_types_Meters> = Vec::from([
-        p1_different_types_Meters { value: 1 },
-        p1_different_types_Meters { value: 2 },
-        p1_different_types_Meters { value: 3 },
-    ]);
+    let mut lengths: UnsafeCxxVector<
+        p1_different_types_Meters,
+        UnsafeCxxStdAllocator<p1_different_types_Meters>,
+    > = {
+        let mut __v: UnsafeCxxVector<
+            p1_different_types_Meters,
+            UnsafeCxxStdAllocator<p1_different_types_Meters>,
+        > = ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([
+                    p1_different_types_Meters { value: 1 },
+                    p1_different_types_Meters { value: 2 },
+                    p1_different_types_Meters { value: 3 },
+                ]))
+                .bind()
+                .as_const_ptr()
+                .cast_mut(),
+            ),),
+        );
+        __v
+    };
     let mut found: UnsafeRandomAccessIterator<p1_different_types_Meters> = {
-        let mut __tmp_4 = { lengths.begin() };
-        let mut __tmp_5 = { lengths.end() };
+        let mut __tmp_4 = {
+            UnsafeCxxVector::begin(
+                (&mut lengths
+                    as LvalueRef<
+                        UnsafeCxxVector<
+                            p1_different_types_Meters,
+                            UnsafeCxxStdAllocator<p1_different_types_Meters>,
+                        >,
+                    >)
+                    .bind(),
+            )
+        };
+        let mut __tmp_5 = {
+            UnsafeCxxVector::end(
+                (&mut lengths
+                    as LvalueRef<
+                        UnsafeCxxVector<
+                            p1_different_types_Meters,
+                            UnsafeCxxStdAllocator<p1_different_types_Meters>,
+                        >,
+                    >)
+                    .bind(),
+            )
+        };
         let mut __it = (__tmp_4).clone();
         while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_5 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); }
         __it
     };
     assert!(NotEqualComparable::is_not_equal(
         (&mut found).bind(),
-        (&mut { lengths.end() }).bind()
+        (&mut {
+            UnsafeCxxVector::end(
+                (&mut lengths
+                    as LvalueRef<
+                        UnsafeCxxVector<
+                            p1_different_types_Meters,
+                            UnsafeCxxStdAllocator<p1_different_types_Meters>,
+                        >,
+                    >)
+                    .bind(),
+            )
+        })
+            .bind()
     ));
     assert!((((*found.iter_deref()).value) == (2)));
-    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_7 = { lengths .begin()  };let mut __tmp_8 = { lengths .end()  }; let mut __it = (__tmp_7 ).clone(); while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_8 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&7 ).bind()) { __it.iter_inc(); } __it }  }).bind(), (&mut { lengths .end()  }).bind()) );
+    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_7 = { UnsafeCxxVector::begin(((& mut lengths  as LvalueRef<UnsafeCxxVector<p1_different_types_Meters , UnsafeCxxStdAllocator<p1_different_types_Meters > >>)).bind())  };let mut __tmp_8 = { UnsafeCxxVector::end(((& mut lengths  as LvalueRef<UnsafeCxxVector<p1_different_types_Meters , UnsafeCxxStdAllocator<p1_different_types_Meters > >>)).bind())  }; let mut __it = (__tmp_7 ).clone(); while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_8 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&7 ).bind()) { __it.iter_inc(); } __it }  }).bind(), (&mut { UnsafeCxxVector::end(((& mut lengths  as LvalueRef<UnsafeCxxVector<p1_different_types_Meters , UnsafeCxxStdAllocator<p1_different_types_Meters > >>)).bind())  }).bind()) );
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]

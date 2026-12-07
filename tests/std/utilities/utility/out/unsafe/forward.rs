@@ -33,11 +33,56 @@ pub unsafe fn test_1() {
     assigned = other;
     assert!(((assigned.x) == (3)) && ((assigned.y) == (4)));
     assert!(((other.x) == (3)) && ((other.y) == (4)));
-    let mut points: Vec<p9_move_trivially_copyable_Point> = Vec::new();
+    let mut points: UnsafeCxxVector<
+        p9_move_trivially_copyable_Point,
+        UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
+    > = {
+        let mut __v: UnsafeCxxVector<
+            p9_move_trivially_copyable_Point,
+            UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    points.push_moved(&mut element);
-    assert!(((points[(0_usize)].x) == (5)) && ((points[(0_usize)].y) == (6)));
+    UnsafeCxxVector::push_back(
+        (&mut points
+            as LvalueRef<
+                UnsafeCxxVector<
+                    p9_move_trivially_copyable_Point,
+                    UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
+                >,
+            >)
+            .bind(),
+        (&mut element).bind(),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut points
+                as LvalueRef<
+                    UnsafeCxxVector<
+                        p9_move_trivially_copyable_Point,
+                        UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
+                    >,
+                >)
+                .bind(),
+            0_usize
+        )
+        .x) == (5))
+            && ((*UnsafeCxxVector::element(
+                (&mut points
+                    as LvalueRef<
+                        UnsafeCxxVector<
+                            p9_move_trivially_copyable_Point,
+                            UnsafeCxxStdAllocator<p9_move_trivially_copyable_Point>,
+                        >,
+                    >)
+                    .bind(),
+                0_usize
+            )
+            .y) == (6))
+    );
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
@@ -66,10 +111,44 @@ pub unsafe fn test_2() {
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
-    let mut values: Vec<p10_move_constructor_A> = Vec::new();
+    let mut values: UnsafeCxxVector<
+        p10_move_constructor_A,
+        UnsafeCxxStdAllocator<p10_move_constructor_A>,
+    > = {
+        let mut __v: UnsafeCxxVector<
+            p10_move_constructor_A,
+            UnsafeCxxStdAllocator<p10_move_constructor_A>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
     object!(element, p10_move_constructor_A::constructor_1(2));
-    values.push_moved(&mut element);
-    assert!(((values[(0_usize)].value) == (2)));
+    UnsafeCxxVector::push_back(
+        (&mut values
+            as LvalueRef<
+                UnsafeCxxVector<
+                    p10_move_constructor_A,
+                    UnsafeCxxStdAllocator<p10_move_constructor_A>,
+                >,
+            >)
+            .bind(),
+        (&mut element).bind(),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values
+                as LvalueRef<
+                    UnsafeCxxVector<
+                        p10_move_constructor_A,
+                        UnsafeCxxStdAllocator<p10_move_constructor_A>,
+                    >,
+                >)
+                .bind(),
+            0_usize
+        )
+        .value)
+            == (2))
+    );
     assert!(((element.value) == (0)));
 }
 pub fn main() {

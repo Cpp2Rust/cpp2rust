@@ -57,8 +57,14 @@ pub unsafe fn pair_sum_9(mut p: (i32, i32)) -> i32 {
 pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
     return (s.len() - 1);
 }
-pub unsafe fn vector_sum_11(mut v: Vec<i32>) -> i32 {
-    return ((v[(0_usize)]) + (v[(1_usize)]));
+pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
+    return ((*UnsafeCxxVector::element(
+        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        0_usize,
+    )) + (*UnsafeCxxVector::element(
+        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        1_usize,
+    )));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt(o);
@@ -112,8 +118,24 @@ unsafe fn main_0() -> i32 {
             .to_vec(),
         )) == (3_usize))
     );
-    let mut vf: Option<unsafe fn(Vec<i32>) -> i32> = Some(vector_sum_11);
-    assert!((((vf).unwrap()(Vec::from([1, 2,]),)) == (3)));
+    let mut vf: Option<unsafe fn(UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32> =
+        Some(vector_sum_11);
+    assert!(
+        (((vf).unwrap()({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                (ParameterObject::bind(
+                    (UnsafeCxxInitializerList::new([1, 2]))
+                        .bind()
+                        .as_const_ptr()
+                        .cast_mut(),
+                ),),
+            );
+            __v
+        },)) == (3))
+    );
     let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
     assert!((of).unwrap()(libcc2rs::StrongOrdering::from(
         std::cmp::Ord::cmp(&(1), &(2))

@@ -219,10 +219,30 @@ pub unsafe fn test_20() {
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
-    let mut values: Vec<i32> = Vec::from([3, -1_i32, 4, 1, 5]);
+    let mut values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([3, -1_i32, 4, 1, 5]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     {
-        let mut __tmp_0 = { values.begin() };
-        let __n = values.end().iter_distance(&__tmp_0);
+        let mut __tmp_0 = {
+            UnsafeCxxVector::begin(
+                (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            )
+        };
+        let __n = UnsafeCxxVector::end(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        )
+        .iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const _;
@@ -243,11 +263,36 @@ pub unsafe fn test_20() {
             std::ptr::write(__tmp_0.iter_at(__i), __v);
         }
     };
-    assert!(((values[(0_usize)]) == (5)));
-    assert!(((values[(1_usize)]) == (4)));
-    assert!(((values[(2_usize)]) == (3)));
-    assert!(((values[(3_usize)]) == (1)));
-    assert!(((values[(4_usize)]) == (-1_i32)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            0_usize
+        )) == (5))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            1_usize
+        )) == (4))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            2_usize
+        )) == (3))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            3_usize
+        )) == (1))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut values as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            4_usize
+        )) == (-1_i32))
+    );
     assert!(descending_19(&mut 1, &mut 0,));
     assert!(!(descending_19(&mut { -1_i32 }, &mut 0,)));
 }

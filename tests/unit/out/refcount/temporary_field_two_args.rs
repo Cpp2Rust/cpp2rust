@@ -15,7 +15,7 @@ use std::rc::{Rc, Weak};
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: Vec<i32>,
+    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -24,7 +24,14 @@ impl Inner {
 }
 impl Default for Inner {
     fn default() -> Self {
-        { Inner { values: Vec::new() } }
+        {
+            Inner {
+                values: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -36,7 +43,7 @@ impl Default for Inner {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: Vec<i32>,
+    pub values: CxxVector<i32, CxxStdAllocator<i32>>,
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
@@ -50,23 +57,26 @@ impl Default for Outer {
     fn default() -> Self {
         {
             Outer {
-                values: Vec::new(),
+                values: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
                 inner: <Inner>::default(),
             }
         }
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return.write(Outer {
-        values: Vec::from([1, 2, 3]),
-        inner: Inner {
-            values: Vec::from([4, 5, 6]),
-        },
-    });
+    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , inner : Inner { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , 5 , 6 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , } , } ) ;
     return;
 }
-pub fn two_1(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>) -> i32 {
-    return ({ (index!(a, 0_usize).read()) } + { (index!(b, 2_usize).read()) });
+pub fn two_1(
+    a: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
+    b: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
+) -> i32 {
+    return ({ (CxxVector::element_const(((a).clone()).bind(), 0_usize).read()) } + {
+        (CxxVector::element_const(((b).clone()).bind(), 2_usize).read())
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -84,13 +94,13 @@ fn main_0() -> i32 {
                         ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                         __tmp_1.as_pointer()
                     } {
-                        __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                        __tmp_0 => field_ptr!(__tmp_0, values),
                     }),
                     (match {
                         ({ make_0(Ptr::clone(&__tmp_3.as_pointer())) });
                         __tmp_3.as_pointer()
                     } {
-                        __tmp_2 => field_ref!(field_ptr!(__tmp_2, inner), values).as_pointer(),
+                        __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
                     }),
                 )
             })

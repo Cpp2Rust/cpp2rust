@@ -16,7 +16,7 @@ pub fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: Vec<i32>,
+    pub data: CxxVector<i32, CxxStdAllocator<i32>>,
 }
 impl NonTrivial {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -25,7 +25,14 @@ impl NonTrivial {
 }
 impl Default for NonTrivial {
     fn default() -> Self {
-        { NonTrivial { data: Vec::new() } }
+        {
+            NonTrivial {
+                data: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}

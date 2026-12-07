@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -23,7 +23,16 @@ impl Holder {
 }
 impl Default for Holder {
     fn default() -> Self {
-        unsafe { Holder { v: Vec::new() } }
+        unsafe {
+            Holder {
+                v: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
+            }
+        }
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -36,24 +45,74 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::new();
-    v.push_moved(&mut 10);
-    v.push_moved(&mut 20);
-    let mut p: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
-    let mut a: i32 = (&mut (*p))[(0_usize)];
-    (&mut (*p))[(1_usize)] = 30;
+    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 10).bind(),
+    );
+    UnsafeCxxVector::push_back(
+        (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 20).bind(),
+    );
+    let mut p: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+        (&mut v as *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
+    let mut a: i32 = *UnsafeCxxVector::element(
+        ((p) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        0_usize,
+    );
+    *UnsafeCxxVector::element(
+        ((p) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        1_usize,
+    ) = 30;
     let mut h: Holder = <Holder>::default();
-    h.v.push_moved(&mut 40);
-    h.v.push_moved(&mut 50);
+    UnsafeCxxVector::push_back(
+        (&mut h.v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 40).bind(),
+    );
+    UnsafeCxxVector::push_back(
+        (&mut h.v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 50).bind(),
+    );
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut b: i32 = (&mut (*hp)).v[(0_usize)];
-    (&mut (*hp)).v[(1_usize)] = 60;
+    let mut b: i32 = *UnsafeCxxVector::element(
+        (&mut (*hp).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        0_usize,
+    );
+    *UnsafeCxxVector::element(
+        (&mut (*hp).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        1_usize,
+    ) = 60;
     assert!(((a) == (10)));
-    assert!((((&mut (*p))[(1_usize)]) == (30)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            ((p) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            1_usize
+        )) == (30))
+    );
     assert!(((b) == (40)));
-    assert!((((&mut (*hp)).v[(1_usize)]) == (60)));
-    write_through_0((&raw mut (&mut (*p))[0_usize]));
-    assert!((((&mut (*p))[(0_usize)]) == (42)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut (*hp).v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            1_usize
+        )) == (60))
+    );
+    write_through_0(
+        (&mut *UnsafeCxxVector::at(
+            (p as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            0_usize,
+        )),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            ((p) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+            0_usize
+        )) == (42))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

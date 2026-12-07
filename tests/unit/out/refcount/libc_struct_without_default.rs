@@ -19,7 +19,7 @@ pub struct UserDefined {
     pub a: Box<[i32]>,
     #[offset(8)]
     #[byte_size(24)]
-    pub v: Vec<i32>,
+    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
 }
 impl UserDefined {
     pub fn constructor_1(this: Ptr<Self>) {
@@ -31,7 +31,10 @@ impl Default for UserDefined {
         {
             UserDefined {
                 a: Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| 0_i32)),
-                v: Vec::new(),
+                v: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
             }
         }
     }
@@ -72,7 +75,7 @@ fn main_0() -> i32 {
     let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::default()));
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
-    assert!(({ ((*ud.borrow()).v.len() == 0_usize) }));
+    assert!((CxxVector::size((field_ptr!(ud.as_pointer(), v)).bind()) == 0_usize));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));

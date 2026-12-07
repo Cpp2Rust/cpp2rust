@@ -32,8 +32,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 3, 0, 2, 8, 7])));
-    ({ f1_0(v.decay().begin(), v.decay().end()) });
+    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 3 , 0 , 2 , 8 , 7 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    ({
+        f1_0(
+            CxxVector::begin((v.as_pointer()).bind()),
+            CxxVector::end((v.as_pointer()).bind()),
+        )
+    });
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     ({ f1_1(a.decay(), a.decay().offset((2) as isize)) });
     return 0;

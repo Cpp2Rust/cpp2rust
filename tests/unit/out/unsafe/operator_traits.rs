@@ -141,10 +141,30 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!(((w.v) == (2)));
-    let mut lts: Vec<Lt> = Vec::from([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]);
+    let mut lts: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> = {
+        let mut __v: UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([Lt { v: 3 }, Lt { v: 1 }, Lt { v: 2 }]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     {
-        let mut __tmp_0 = { lts.begin() };
-        let __n = lts.end().iter_distance(&__tmp_0);
+        let mut __tmp_0 = {
+            UnsafeCxxVector::begin(
+                (&mut lts as LvalueRef<UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>>>).bind(),
+            )
+        };
+        let __n = UnsafeCxxVector::end(
+            (&mut lts as LvalueRef<UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>>>).bind(),
+        )
+        .iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const Lt;
@@ -166,15 +186,50 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((lts[(0_usize)].v) == (1)) && ((lts[(1_usize)].v) == (2))) && ((lts[(2_usize)].v) == (3))
+        (((*UnsafeCxxVector::element(
+            (&mut lts as LvalueRef<UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>>>).bind(),
+            0_usize
+        )
+        .v) == (1))
+            && ((*UnsafeCxxVector::element(
+                (&mut lts as LvalueRef<UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>>>).bind(),
+                1_usize
+            )
+            .v) == (2)))
+            && ((*UnsafeCxxVector::element(
+                (&mut lts as LvalueRef<UnsafeCxxVector<Lt, UnsafeCxxStdAllocator<Lt>>>).bind(),
+                2_usize
+            )
+            .v) == (3))
     );
-    let mut eqs: Vec<Eq> = Vec::from([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]);
+    let mut eqs: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> = {
+        let mut __v: UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([Eq { v: 1 }, Eq { v: 2 }, Eq { v: 3 }]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     let mut two: Eq = Eq { v: 2 };
     let mut nine: Eq = Eq { v: 9 };
     assert!(
         (((*{
-            let mut __tmp_1 = { eqs.begin() };
-            let mut __tmp_2 = { eqs.end() };
+            let mut __tmp_1 = {
+                UnsafeCxxVector::begin(
+                    (&mut eqs as LvalueRef<UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>>>).bind(),
+                )
+            };
+            let mut __tmp_2 = {
+                UnsafeCxxVector::end(
+                    (&mut eqs as LvalueRef<UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>>>).bind(),
+                )
+            };
             let mut __it = (__tmp_1).clone();
             while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                 (&__it).bind(),
@@ -193,8 +248,18 @@ unsafe fn main_0() -> i32 {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_4 = { eqs.begin() };
-                let mut __tmp_5 = { eqs.end() };
+                let mut __tmp_4 = {
+                    UnsafeCxxVector::begin(
+                        (&mut eqs as LvalueRef<UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>>>)
+                            .bind(),
+                    )
+                };
+                let mut __tmp_5 = {
+                    UnsafeCxxVector::end(
+                        (&mut eqs as LvalueRef<UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>>>)
+                            .bind(),
+                    )
+                };
                 let mut __it = (__tmp_4).clone();
                 while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
@@ -209,12 +274,37 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind(),
-        (&mut { eqs.end() }).bind()
+        (&mut {
+            UnsafeCxxVector::end(
+                (&mut eqs as LvalueRef<UnsafeCxxVector<Eq, UnsafeCxxStdAllocator<Eq>>>).bind(),
+            )
+        })
+            .bind()
     ));
-    let mut cmps: Vec<Cmp> = Vec::from([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
+    let mut cmps: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> = {
+        let mut __v: UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     {
-        let mut __tmp_7 = { cmps.begin() };
-        let __n = cmps.end().iter_distance(&__tmp_7);
+        let mut __tmp_7 = {
+            UnsafeCxxVector::begin(
+                (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>).bind(),
+            )
+        };
+        let __n = UnsafeCxxVector::end(
+            (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>).bind(),
+        )
+        .iter_distance(&__tmp_7);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_7.iter_at(__x) as *const Cmp;
@@ -235,12 +325,33 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__tmp_7.iter_at(__i), __v);
         }
     };
-    assert!(((cmps[(0_usize)].v) == (1)) && ((cmps[(2_usize)].v) == (3)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>).bind(),
+            0_usize
+        )
+        .v) == (1))
+            && ((*UnsafeCxxVector::element(
+                (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>).bind(),
+                2_usize
+            )
+            .v) == (3))
+    );
     let mut three: Cmp = Cmp { v: 3 };
     assert!(
         (((*{
-            let mut __tmp_8 = { cmps.begin() };
-            let mut __tmp_9 = { cmps.end() };
+            let mut __tmp_8 = {
+                UnsafeCxxVector::begin(
+                    (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>)
+                        .bind(),
+                )
+            };
+            let mut __tmp_9 = {
+                UnsafeCxxVector::end(
+                    (&mut cmps as LvalueRef<UnsafeCxxVector<Cmp, UnsafeCxxStdAllocator<Cmp>>>)
+                        .bind(),
+                )
+            };
             let mut __it = (__tmp_8).clone();
             while <UnsafeRandomAccessIterator<Cmp> as NotEqualComparable>::is_not_equal(
                 (&__it).bind(),
@@ -256,10 +367,31 @@ unsafe fn main_0() -> i32 {
         .iter_deref())
         .v) == (3))
     );
-    let mut frees: Vec<Free> = Vec::from([Free { v: 2 }, Free { v: 1 }]);
+    let mut frees: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> = {
+        let mut __v: UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([Free { v: 2 }, Free { v: 1 }]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     {
-        let mut __tmp_10 = { frees.begin() };
-        let __n = frees.end().iter_distance(&__tmp_10);
+        let mut __tmp_10 = {
+            UnsafeCxxVector::begin(
+                (&mut frees as LvalueRef<UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>>>)
+                    .bind(),
+            )
+        };
+        let __n = UnsafeCxxVector::end(
+            (&mut frees as LvalueRef<UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>>>).bind(),
+        )
+        .iter_distance(&__tmp_10);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_10.iter_at(__x) as *const Free;
@@ -280,12 +412,28 @@ unsafe fn main_0() -> i32 {
             std::ptr::write(__tmp_10.iter_at(__i), __v);
         }
     };
-    assert!(((frees[(0_usize)].v) == (1)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut frees as LvalueRef<UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>>>).bind(),
+            0_usize
+        )
+        .v) == (1))
+    );
     let mut ftwo: Free = Free { v: 2 };
     assert!(
         (((*{
-            let mut __tmp_11 = { frees.begin() };
-            let mut __tmp_12 = { frees.end() };
+            let mut __tmp_11 = {
+                UnsafeCxxVector::begin(
+                    (&mut frees as LvalueRef<UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>>>)
+                        .bind(),
+                )
+            };
+            let mut __tmp_12 = {
+                UnsafeCxxVector::end(
+                    (&mut frees as LvalueRef<UnsafeCxxVector<Free, UnsafeCxxStdAllocator<Free>>>)
+                        .bind(),
+                )
+            };
             let mut __it = (__tmp_11).clone();
             while <UnsafeRandomAccessIterator<Free> as NotEqualComparable>::is_not_equal(
                 (&__it).bind(),

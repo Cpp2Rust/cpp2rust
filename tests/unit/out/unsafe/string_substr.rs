@@ -237,27 +237,48 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    let mut strings: Vec<Vec<libc::c_char>> = Vec::from([
-        std::slice::from_raw_parts(
-            c"hello".as_ptr(),
-            (0..)
-                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                .count()
-                + 1,
-        )
-        .to_vec(),
-        std::slice::from_raw_parts(
-            c"world".as_ptr(),
-            (0..)
-                .take_while(|&i| *c"world".as_ptr().add(i) != 0)
-                .count()
-                + 1,
-        )
-        .to_vec(),
-    ]);
+    let mut strings: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> = {
+        let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([
+                    std::slice::from_raw_parts(
+                        c"hello".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                            .count()
+                            + 1,
+                    )
+                    .to_vec(),
+                    std::slice::from_raw_parts(
+                        c"world".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                            .count()
+                            + 1,
+                    )
+                    .to_vec(),
+                ]))
+                .bind()
+                .as_const_ptr()
+                .cast_mut(),
+            ),),
+        );
+        __v
+    };
     let mut index: usize = 0_usize;
     {
-        out = match ((&mut strings[(index.postfix_inc())] as *const Vec<libc::c_char>),) {
+        out = match ((&mut *UnsafeCxxVector::element(
+            (&mut strings
+                as LvalueRef<
+                    UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>>,
+                >)
+                .bind(),
+            index.postfix_inc(),
+        ) as *const Vec<libc::c_char>),)
+        {
             (__tmp_7,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(

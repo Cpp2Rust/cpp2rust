@@ -27,10 +27,31 @@ pub unsafe fn test_1() {
     let cpair: *const p4_reference_const_cast_Pair = &pair;
     (*(&raw const (*cpair)).cast_mut()).x = 2;
     assert!(((pair.x) == (2)));
-    let mut vec_: Vec<i32> = Vec::from([1]);
-    let cvec: *const Vec<i32> = &vec_;
-    (*(&raw const (*cvec)).cast_mut()).push_moved(&mut 2);
-    assert!(((vec_.len()) == (2_usize)));
+    let mut vec_: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([1]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
+    let cvec: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &vec_;
+    UnsafeCxxVector::push_back(
+        ((cvec).cast_mut() as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        (&mut 2).bind(),
+    );
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut vec_ as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (2_usize))
+    );
 }
 pub fn main() {
     unsafe {

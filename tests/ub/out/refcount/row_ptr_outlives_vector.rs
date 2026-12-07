@@ -7,11 +7,25 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    let rows: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::from([
-        Vec::from([1, 2, 3]),
-        Vec::from([4, 5, 6]),
-    ])));
-    return rows.decay().offset(1_usize).decay();
+    let rows: Value<
+        CxxVector<
+            CxxVector<i32, CxxStdAllocator<i32>>,
+            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+        >,
+    > = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+            |__this| {
+                Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , 5 , 6 , ] ) ).bind().as_pointer()),) )); move_constructed(&__v.as_pointer())} , ] ) ).bind().as_pointer()),) )
+            }
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    return CxxVector::data((CxxVector::element((rows.as_pointer()).bind(), 1_usize)).bind());
 }
 pub fn main() {
     __cpp2rust_init_globals();

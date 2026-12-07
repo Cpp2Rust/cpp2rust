@@ -11,14 +11,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
-    let mut idx: usize = (*v.borrow()).len();
-    let mut p: Ptr<i32> = ({
-        if idx >= (*v.borrow()).len() {
-            panic!("out of bounds access")
-        }
-        v.decay().offset((idx) as isize)
-    });
+    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , 3 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    let mut idx: usize = CxxVector::size((v.as_pointer()).bind());
+    let mut p: Ptr<i32> = (CxxVector::at((v.as_pointer()).bind(), idx));
     return (((p).is_null()) as i32);
 }
 pub fn __cpp2rust_init_globals() {}

@@ -11,7 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut vec_: Vec<u8> = Vec::from([195_u8, 167_u8]);
+    let vec_: Value<CxxVector<u8, CxxStdAllocator<u8>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 195_u8 , 167_u8 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"bar.").to_c_bytes();
@@ -21,8 +24,8 @@ fn main_0() -> i32 {
     write!(libcc2rs::cerr(), "{:} a", i,);
     libcc2rs::cerr().write_all(
         &([
-            (&[vec_[0_usize] as u8] as &[u8]),
-            (&[vec_[1_usize] as u8] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind(), 0_usize).read()) as u8] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind(), 1_usize).read()) as u8] as &[u8]),
             (&[('o' as i8) as u8] as &[u8]),
             (&(*str.borrow())
                 .split_last()
@@ -48,9 +51,9 @@ fn main_0() -> i32 {
     write!(libcc2rs::cerr(), "Hello, World!\n",);
     libcc2rs::cerr().write_all(
         &([
-            (&[vec_[0_usize] as u8] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind(), 0_usize).read()) as u8] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
-            (&[vec_[1_usize] as u8] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind(), 1_usize).read()) as u8] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
         ]
         .concat()),

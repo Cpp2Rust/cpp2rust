@@ -50,19 +50,21 @@ pub fn test_1() {
             })
         })
     );
-    let mut values: Vec<i32> = (0..2_usize)
-        .map(|_| copy_constructed(Rc::new(RefCell::new(7)).as_pointer().clone()))
-        .collect();
-    let copied: Value<(Value<Vec<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((values).clone())),
-        Rc::new(RefCell::new(3)),
-    )));
-    assert!((values.len() == 2_usize));
+    let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(7 )).as_pointer()).bind()) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    let copied: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> =
+        Rc::new(RefCell::new((
+            Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
+            Rc::new(RefCell::new(3)),
+        )));
+    assert!((CxxVector::size((values.as_pointer()).bind()) == 2_usize));
     assert!(
-        ({
-            ((*(*copied.borrow()).0.borrow()).len() == 2_usize)
-                && ((elem!((*copied.borrow()).0.decay(), 1_usize).read()) == 7)
-        })
+        (CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind()) == 2_usize)
+            && ((CxxVector::element(({ (*copied.borrow()).0.as_pointer() }).bind(), 1_usize)
+                .read())
+                == 7)
     );
     let referent: Value<i32> = Rc::new(RefCell::new(5));
     let bound: Value<(Value<LvalueRef<Const<i32>>>, Value<i8>)> = Rc::new(RefCell::new((

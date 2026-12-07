@@ -14,13 +14,34 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::from([1, 2]);
+    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([1, 2]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let v: Vec<i32> = copy_constructed(&mut v);
+            let v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                    ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(&raw mut __v, (&mut v).bind());
+                __v
+            };
         },
         || -> i32 {
-            return ((v.len()) as i32);
+            return ((UnsafeCxxVector::size(
+                (&mut v as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                    .bind(),
+            )) as i32);
         }
     );
     let mut g: FnPtr<fn() -> i32> = f.copy_from();

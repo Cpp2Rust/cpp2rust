@@ -44,7 +44,7 @@ pub struct Outer {
     pub items: Box<[Inner]>,
     #[offset(56)]
     #[byte_size(24)]
-    pub v: Vec<i32>,
+    pub v: CxxVector<i32, CxxStdAllocator<i32>>,
     #[offset(80)]
     #[byte_size(8)]
     pub cursor: Ptr<i32>,
@@ -63,7 +63,7 @@ impl Outer {
     pub fn push(this: Ptr<Self>, mut k: i32) {
         ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
-            MoveConstructible::push_moved(&field_ref!(this, v).as_pointer(), __tmp_0.as_pointer())
+            CxxVector::push_back((field_ptr!(this, v)).bind(), (__tmp_0.as_pointer()).bind())
         });
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -77,7 +77,10 @@ impl Default for Outer {
                 x: 0_i32,
                 inner: <Inner>::default(),
                 items: (0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
-                v: Vec::new(),
+                v: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
                 cursor: Ptr::<i32>::null(),
                 buf: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
             }
@@ -100,7 +103,10 @@ fn main_0() -> i32 {
         x: 0_i32,
         inner: <Inner>::default(),
         items: Box::new([<Inner>::default(), <Inner>::default(), <Inner>::default()]),
-        v: Vec::new(),
+        v: {
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+            move_constructed(&__v.as_pointer())
+        },
         cursor: Ptr::<i32>::null(),
         buf: Box::new([0; 4]),
     }));
@@ -165,10 +171,8 @@ fn main_0() -> i32 {
     assert!(({ (*o.borrow()).x } == 4));
     ({ Outer::push(o.as_pointer(), { (*o.borrow()).inner.a }) });
     assert!(
-        ({
-            ((*o.borrow()).v.len() == 1_usize)
-                && ((vec_elem!(o.as_pointer(), v, 0_usize).read()) == 7)
-        })
+        (CxxVector::size((field_ptr!(o.as_pointer(), v)).bind()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind(), 0_usize).read()) == 7)
     );
     assert!((({ Outer::sum(o.as_pointer(),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));

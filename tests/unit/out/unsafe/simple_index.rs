@@ -14,9 +14,28 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<bool> = Vec::from([true]);
-    assert!(*(&mut (v)[0_usize] as *mut bool));
-    let mut r: *mut bool = (&mut (v)[0_usize] as *mut bool);
+    let mut v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> = {
+        let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([true]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
+    assert!(*UnsafeCxxVector::element(
+        (&mut v as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+        0_usize
+    ));
+    let mut r: *mut bool = UnsafeCxxVector::element(
+        (&mut v as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+        0_usize,
+    );
     let mut copy: *mut bool = r;
     assert!(*copy);
     return 0;

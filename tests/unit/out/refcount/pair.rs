@@ -54,15 +54,21 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
     let mut n: u32 = 2_u32;
-    let const_ptr_pairs: Value<Vec<(Value<Ptr<i32>>, Value<u64>)>> =
-        Rc::new(RefCell::new(Vec::from_fn(1_usize, |_| {
-            (
-                Rc::new(RefCell::new(Ptr::<i32>::null())),
-                Rc::new(RefCell::new(0_u64)),
-            )
-        })));
+    let const_ptr_pairs: Value<
+        CxxVector<(Value<Ptr<i32>>, Value<u64>), CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>>,
+    > = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector<
+                (Value<Ptr<i32>>, Value<u64>),
+                CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>,
+            >,
+            |__this| Constructor::constructor(__this, (1_usize,))
+        );
+        move_constructed(&__v.as_pointer())
+    }));
     match (
-        const_ptr_pairs.decay().offset(0_usize),
+        CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize),
         Rc::new(RefCell::new((
             Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
             Rc::new(RefCell::new(n)),
@@ -90,8 +96,19 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*(*const_ptr_pairs.borrow())[0_usize].0.borrow()).read()) == 2)
-                && ((*(*const_ptr_pairs.borrow())[0_usize].1.borrow()) == 2_u64)
+            (((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize)
+                .upgrade()
+                .deref())
+            .0
+            .borrow())
+            .read())
+                == 2)
+                && ((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize)
+                    .upgrade()
+                    .deref())
+                .1
+                .borrow())
+                    == 2_u64)
         })
     );
     let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((

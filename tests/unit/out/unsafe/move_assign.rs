@@ -108,11 +108,32 @@ unsafe fn main_0() -> i32 {
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
-    let mut vec_: Vec<MoveOnly> = Vec::new();
-    vec_.push_moved(temporary!(MoveOnly::constructor_1(7)));
+    let mut vec_: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> = {
+        let mut __v: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>).bind(),
+        (temporary!(MoveOnly::constructor_1(7))).bind(),
+    );
     object!(d, MoveOnly::constructor_1(8));
-    assign!(vec_[(0_usize)] = RvalueRef(d));
-    assert!(((vec_[(0_usize)].v) == (8)));
+    assign!(
+        *UnsafeCxxVector::element(
+            (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
+                .bind(),
+            0_usize
+        ) = RvalueRef(d)
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
+                .bind(),
+            0_usize
+        )
+        .v) == (8))
+    );
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();

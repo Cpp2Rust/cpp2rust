@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct NonCopy {
-    pub data: Vec<i32>,
+    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
     pub tag: i32,
 }
 impl NonCopy {
@@ -26,7 +26,12 @@ impl Default for NonCopy {
     fn default() -> Self {
         unsafe {
             NonCopy {
-                data: Vec::new(),
+                data: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
                 tag: 0,
             }
         }
@@ -41,12 +46,36 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| <NonCopy>::default());
     arr[(0) as usize].tag = 7;
-    arr[(1) as usize].data.push_moved(&mut 42);
+    UnsafeCxxVector::push_back(
+        (&mut arr[(1) as usize].data
+            as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+            .bind(),
+        (&mut 42).bind(),
+    );
     assert!(((arr[(0) as usize].tag) == (7)));
-    assert!(((arr[(1) as usize].data.len()) == (1_usize)));
-    assert!(((arr[(1) as usize].data[(0_usize)]) == (42)));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut arr[(1) as usize].data
+                as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (1_usize))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut arr[(1) as usize].data
+                as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+                .bind(),
+            0_usize
+        )) == (42))
+    );
     assert!(((arr[(2) as usize].tag) == (0)));
-    assert!(((arr[(2) as usize].data.len()) == (0_usize)));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut arr[(2) as usize].data
+                as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>)
+                .bind()
+        )) == (0_usize))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

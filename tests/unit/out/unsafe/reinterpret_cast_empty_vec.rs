@@ -14,8 +14,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<u32> = Vec::new();
-    let mut bytes: *mut u16 = ((v.as_mut_ptr()) as *mut u16);
+    let mut v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    let mut bytes: *mut u16 = ((UnsafeCxxVector::data(
+        (&mut v as LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>).bind(),
+    )) as *mut u16);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

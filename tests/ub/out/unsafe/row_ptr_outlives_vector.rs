@@ -8,8 +8,68 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
-    let mut rows: Vec<Vec<i32>> = Vec::from([Vec::from([1, 2, 3]), Vec::from([4, 5, 6])]);
-    return rows[(1_usize)].as_mut_ptr();
+    let mut rows: UnsafeCxxVector<
+        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    > = {
+        let mut __v: UnsafeCxxVector<
+            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+        > = ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            (ParameterObject::bind(
+                                (UnsafeCxxInitializerList::new([1, 2, 3]))
+                                    .bind()
+                                    .as_const_ptr()
+                                    .cast_mut(),
+                            ),),
+                        );
+                        __v
+                    },
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            (ParameterObject::bind(
+                                (UnsafeCxxInitializerList::new([4, 5, 6]))
+                                    .bind()
+                                    .as_const_ptr()
+                                    .cast_mut(),
+                            ),),
+                        );
+                        __v
+                    },
+                ]))
+                .bind()
+                .as_const_ptr()
+                .cast_mut(),
+            ),),
+        );
+        __v
+    };
+    return UnsafeCxxVector::data(
+        (&mut *UnsafeCxxVector::element(
+            (&mut rows
+                as LvalueRef<
+                    UnsafeCxxVector<
+                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                    >,
+                >)
+                .bind(),
+            1_usize,
+        ) as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>)
+            .bind(),
+    );
 }
 pub fn main() {
     unsafe {

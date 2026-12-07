@@ -43,10 +43,30 @@ unsafe fn main_0() -> i32 {
         let mut c: libc::c_char = (*c.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
-    let mut v: Vec<*mut i32> = Vec::new();
-    v.push_moved(&mut { (Box::leak(Box::new(2)) as *mut i32) });
-    v.push_moved(&mut { (Box::leak(Box::new(3)) as *mut i32) });
-    'loop_: for p in IterRange::new(v.begin(), v.end()) {
+    let mut v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> = {
+        let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
+        (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind(),
+    );
+    UnsafeCxxVector::push_back(
+        (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>).bind(),
+        (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind(),
+    );
+    'loop_: for p in IterRange::new(
+        UnsafeCxxVector::begin(
+            (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
+                .bind(),
+        ),
+        UnsafeCxxVector::end(
+            (&mut v as LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>)
+                .bind(),
+        ),
+    ) {
         let mut p: *mut i32 = (*p.iter_deref());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
     }

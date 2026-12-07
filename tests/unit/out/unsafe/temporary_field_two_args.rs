@@ -14,7 +14,7 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    pub values: Vec<i32>,
+    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -23,7 +23,16 @@ impl Inner {
 }
 impl Default for Inner {
     fn default() -> Self {
-        unsafe { Inner { values: Vec::new() } }
+        unsafe {
+            Inner {
+                values: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
+            }
+        }
     }
 }
 #[repr(C)]
@@ -33,7 +42,7 @@ impl Default for Inner {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: Vec<i32>,
+    pub values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
     pub inner: Inner,
 }
 impl Outer {
@@ -45,7 +54,12 @@ impl Default for Outer {
     fn default() -> Self {
         unsafe {
             Outer {
-                values: Vec::new(),
+                values: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
                 inner: <Inner>::default(),
             }
         }
@@ -53,15 +67,50 @@ impl Default for Outer {
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     __return.write(Outer {
-        values: Vec::from([1, 2, 3]),
+        values: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                (ParameterObject::bind(
+                    (UnsafeCxxInitializerList::new([1, 2, 3]))
+                        .bind()
+                        .as_const_ptr()
+                        .cast_mut(),
+                ),),
+            );
+            __v
+        },
         inner: Inner {
-            values: Vec::from([4, 5, 6]),
+            values: {
+                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                    ZeroInitialization::zero_init();
+                Constructor::constructor(
+                    &raw mut __v,
+                    (ParameterObject::bind(
+                        (UnsafeCxxInitializerList::new([4, 5, 6]))
+                            .bind()
+                            .as_const_ptr()
+                            .cast_mut(),
+                    ),),
+                );
+                __v
+            },
         },
     });
     return;
 }
-pub unsafe fn two_1(a: *const Vec<i32>, b: *const Vec<i32>) -> i32 {
-    return (((&(*a))[(0_usize)]) + ((&(*b))[(2_usize)]));
+pub unsafe fn two_1(
+    a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+    b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+) -> i32 {
+    return ((*UnsafeCxxVector::element_const(
+        (a as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
+        0_usize,
+    )) + (*UnsafeCxxVector::element_const(
+        (b as LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>).bind(),
+        2_usize,
+    )));
 }
 pub fn main() {
     unsafe {
@@ -76,12 +125,12 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const Vec<i32> = &(*{
+                let _a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &(*{
                     make_0(&raw mut __tmp_0);
                     &mut __tmp_0
                 })
                 .values;
-                let _b: *const Vec<i32> = &(*{
+                let _b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = &(*{
                     make_0(&raw mut __tmp_1);
                     &mut __tmp_1
                 })

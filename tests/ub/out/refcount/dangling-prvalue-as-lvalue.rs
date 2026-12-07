@@ -14,9 +14,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2])));
-    let b: Ptr<i32> = ({ foo_0(v.decay().begin().iter_deref()) });
-    (*v.borrow_mut()).clear();
+    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 1 , 2 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    let b: Ptr<i32> = ({ foo_0(CxxVector::begin((v.as_pointer()).bind()).iter_deref()) });
+    CxxVector::clear((v.as_pointer()).bind());
     return (b.read());
 }
 pub fn __cpp2rust_init_globals() {}

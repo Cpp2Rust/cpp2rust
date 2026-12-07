@@ -157,11 +157,36 @@ unsafe fn main_0() -> i32 {
         }) == (5))
     );
     assert!(((e.v) == (0)));
-    let mut vec_: Vec<MoveOnly> = Vec::new();
-    vec_.push_moved(temporary!(MoveOnly::constructor_1(7)));
+    let mut vec_: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> = {
+        let mut __v: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>).bind(),
+        (temporary!(MoveOnly::constructor_1(7))).bind(),
+    );
     object!(f, MoveOnly::constructor_1(8));
-    vec_.push_moved(&mut f);
-    assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
+    UnsafeCxxVector::push_back(
+        (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>).bind(),
+        (&mut f).bind(),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut vec_ as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
+                .bind(),
+            0_usize
+        )
+        .v) == (7))
+            && ((*UnsafeCxxVector::element(
+                (&mut vec_
+                    as LvalueRef<UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>>>)
+                    .bind(),
+                1_usize
+            )
+            .v) == (8))
+    );
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
     object!(m1, ConstMove::constructor_2(RvalueRef::bind(&mut m)));
@@ -185,11 +210,45 @@ unsafe fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
-    let mut nv: Vec<NoexceptMove> = Vec::new();
-    nv.push_moved(temporary!(NoexceptMove::constructor_1(4)));
+    let mut nv: UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>> = {
+        let mut __v: UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut nv as LvalueRef<UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>>>)
+            .bind(),
+        (temporary!(NoexceptMove::constructor_1(4))).bind(),
+    );
     assert!(
-        (((nv[(0_usize)].v) == (4)) && ((nv[(0_usize)].moves) == (1)))
-            && ((nv[(0_usize)].copies) == (0))
+        (((*UnsafeCxxVector::element(
+            (&mut nv
+                as LvalueRef<UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>>>)
+                .bind(),
+            0_usize
+        )
+        .v) == (4))
+            && ((*UnsafeCxxVector::element(
+                (&mut nv
+                    as LvalueRef<
+                        UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>>,
+                    >)
+                    .bind(),
+                0_usize
+            )
+            .moves)
+                == (1)))
+            && ((*UnsafeCxxVector::element(
+                (&mut nv
+                    as LvalueRef<
+                        UnsafeCxxVector<NoexceptMove, UnsafeCxxStdAllocator<NoexceptMove>>,
+                    >)
+                    .bind(),
+                0_usize
+            )
+            .copies)
+                == (0))
     );
     return 0;
 }

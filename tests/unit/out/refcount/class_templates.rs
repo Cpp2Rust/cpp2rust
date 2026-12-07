@@ -15,27 +15,24 @@ use std::rc::{Rc, Weak};
 pub struct MyContainer_int_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: Vec<i32>,
+    vec_: CxxVector<i32, CxxStdAllocator<i32>>,
 }
 impl MyContainer_int_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return (*this.upgrade().deref()).vec_.is_empty();
+        return CxxVector::empty((field_ptr!(this, vec_)).bind());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return (*this.upgrade().deref()).vec_.len();
+        return CxxVector::size((field_ptr!(this, vec_)).bind());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<i32> {
-        return {
-            let __n = (*this.upgrade().deref()).vec_.len() - 1;
-            field_ref!(this, vec_).decay().offset((__n) as isize)
-        };
+        return CxxVector::back((field_ptr!(this, vec_)).bind());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        field!(this, vec_).with_mut(|__v: &mut Vec<i32>| __v.pop());
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<i32>) {
-        CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
+        CxxVector::push_back((field_ptr!(this, vec_)).bind(), ((item).clone()).bind());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -43,7 +40,14 @@ impl MyContainer_int_ {
 }
 impl Default for MyContainer_int_ {
     fn default() -> Self {
-        { MyContainer_int_ { vec_: Vec::new() } }
+        {
+            MyContainer_int_ {
+                vec_: {
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -55,27 +59,24 @@ impl Default for MyContainer_int_ {
 pub struct MyContainer_char_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: Vec<i8>,
+    vec_: CxxVector<i8, CxxStdAllocator<i8>>,
 }
 impl MyContainer_char_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return (*this.upgrade().deref()).vec_.is_empty();
+        return CxxVector::empty((field_ptr!(this, vec_)).bind());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return (*this.upgrade().deref()).vec_.len();
+        return CxxVector::size((field_ptr!(this, vec_)).bind());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<i8> {
-        return {
-            let __n = (*this.upgrade().deref()).vec_.len() - 1;
-            field_ref!(this, vec_).decay().offset((__n) as isize)
-        };
+        return CxxVector::back((field_ptr!(this, vec_)).bind());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        field!(this, vec_).with_mut(|__v: &mut Vec<i8>| __v.pop());
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<i8>) {
-        CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
+        CxxVector::push_back((field_ptr!(this, vec_)).bind(), ((item).clone()).bind());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -83,7 +84,14 @@ impl MyContainer_char_ {
 }
 impl Default for MyContainer_char_ {
     fn default() -> Self {
-        { MyContainer_char_ { vec_: Vec::new() } }
+        {
+            MyContainer_char_ {
+                vec_: {
+                    object!(__v, CxxVector<i8 , CxxStdAllocator<i8 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -95,27 +103,24 @@ impl Default for MyContainer_char_ {
 pub struct MyContainer_float_ {
     #[offset(0)]
     #[byte_size(24)]
-    vec_: Vec<f32>,
+    vec_: CxxVector<f32, CxxStdAllocator<f32>>,
 }
 impl MyContainer_float_ {
     pub fn empty(this: Ptr<Self>) -> bool {
-        return (*this.upgrade().deref()).vec_.is_empty();
+        return CxxVector::empty((field_ptr!(this, vec_)).bind());
     }
     pub fn size(this: Ptr<Self>) -> usize {
-        return (*this.upgrade().deref()).vec_.len();
+        return CxxVector::size((field_ptr!(this, vec_)).bind());
     }
     pub fn back_4(this: Ptr<Self>) -> Ptr<f32> {
-        return {
-            let __n = (*this.upgrade().deref()).vec_.len() - 1;
-            field_ref!(this, vec_).decay().offset((__n) as isize)
-        };
+        return CxxVector::back((field_ptr!(this, vec_)).bind());
     }
     pub fn pop_back(this: Ptr<Self>) {
-        field!(this, vec_).with_mut(|__v: &mut Vec<f32>| __v.pop());
+        CxxVector::pop_back((field_ptr!(this, vec_)).bind());
         return;
     }
     pub fn push_back(this: Ptr<Self>, item: Ptr<f32>) {
-        CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
+        CxxVector::push_back((field_ptr!(this, vec_)).bind(), ((item).clone()).bind());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -123,7 +128,14 @@ impl MyContainer_float_ {
 }
 impl Default for MyContainer_float_ {
     fn default() -> Self {
-        { MyContainer_float_ { vec_: Vec::new() } }
+        {
+            MyContainer_float_ {
+                vec_: {
+                    object!(__v, CxxVector<f32 , CxxStdAllocator<f32 > >);
+                    move_constructed(&__v.as_pointer())
+                },
+            }
+        }
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -255,12 +267,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let ev: Value<Vec<Elem>> = Rc::new(RefCell::new(Vec::new()));
+    let ev: Value<CxxVector<Elem, CxxStdAllocator<Elem>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<Elem , CxxStdAllocator<Elem > >);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));
-        MoveConstructible::push_moved(&ev.as_pointer(), (__tmp_0.as_pointer()))
+        CxxVector::push_back((ev.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
     });
-    assert!(({ { (*ev.borrow())[0_usize] }.i } == 2));
+    assert!((CxxVector::element((ev.as_pointer()).bind(), 0_usize).with(|__s| __s.i) == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     assert!(

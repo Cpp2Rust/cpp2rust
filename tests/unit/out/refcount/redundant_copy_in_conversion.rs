@@ -77,9 +77,13 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    let values: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::from([7_u32, 8_u32, 9_u32])));
-    let middle: Value<RandomAccessIterator<u32>> =
-        Rc::new(RefCell::new(values.decay().begin().iter_add(1_isize)));
+    let values: Value<CxxVector<u32, CxxStdAllocator<u32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<u32 , CxxStdAllocator<u32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 7_u32 , 8_u32 , 9_u32 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
+        CxxVector::begin((values.as_pointer()).bind()).iter_add(1_isize),
+    ));
     let const_middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
         <RandomAccessIterator<u32>>::from(({ (*middle.borrow()).clone() })),
     ));

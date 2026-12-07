@@ -6,10 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn f_0(bytes: Vec<i32>) -> usize {
-    let bytes: Value<Vec<i32>> = Rc::new(RefCell::new(bytes));
-    let mut buf: Ptr<Vec<i32>> = Ptr::alloc(({ (*bytes.borrow()).clone() }));
-    let mut n: usize = (*bytes.borrow()).len();
+pub fn f_0(bytes: CxxInitializerList<i32>) -> usize {
+    let bytes: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(bytes));
+    let mut buf: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = Ptr::alloc({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((({ ((*bytes.borrow()) ).clone()  })).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    });
+    let mut n: usize = CxxInitializerList::size((bytes.as_pointer()).bind());
     buf.delete();
     return n;
 }
@@ -18,12 +21,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ f_0(Vec::from([1, 2, 3,]),) }) == 3_usize));
-    let mut v: Vec<i32> = Vec::from([4, 5, 6]);
-    assert!((v.len() == 3_usize));
-    assert!((((v[0_usize] + v[1_usize]) + v[2_usize]) == 15));
-    let l: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([7, 8])));
-    assert!(({ ((*l.borrow()).len() == 2_usize) }));
+    assert!((({ f_0(CxxInitializerList::new([1, 2, 3,]),) }) == 3_usize));
+    let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (ParameterObject::bind((CxxInitializerList::new([ 4 , 5 , 6 , ] ) ).bind().as_pointer()),) ));
+        move_constructed(&__v.as_pointer())
+    }));
+    assert!((CxxVector::size((v.as_pointer()).bind()) == 3_usize));
+    assert!(
+        ((((CxxVector::element((v.as_pointer()).bind(), 0_usize).read())
+            + (CxxVector::element((v.as_pointer()).bind(), 1_usize).read()))
+            + (CxxVector::element((v.as_pointer()).bind(), 2_usize).read()))
+            == 15)
+    );
+    let l: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(CxxInitializerList::new([7, 8])));
+    assert!((CxxInitializerList::size((l.as_pointer()).bind()) == 2_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

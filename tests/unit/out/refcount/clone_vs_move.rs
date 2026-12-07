@@ -117,22 +117,28 @@ fn main_0() -> i32 {
     assert!((f2.bar.w == 20));
     assert!((f1.bar.w == 10));
     let mut N: i32 = 5;
-    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let v1: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
             'for_body: {
-                CopyConstructible::push_copied(&v1.as_pointer(), i.as_pointer());
+                CxxVector::push_back((v1.as_pointer()).bind(), (i.as_pointer()).bind());
             }
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(copy_constructed(v1.as_pointer())));
+    let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| CopyConstructible::copy_constructor( __this, (v1 .as_pointer() ).bind() ));
+        move_constructed(&__v.as_pointer())
+    }));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                assert!(({ (*v2.borrow())[(i as usize)] } == i));
+                assert!(((CxxVector::element((v2.as_pointer()).bind(), (i as usize)).read()) == i));
             }
             i.prefix_inc();
         }
@@ -141,56 +147,100 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                (*v2.borrow_mut())[(i as usize)].prefix_inc();
+                CxxVector::element((v2.as_pointer()).bind(), (i as usize)).with_mut(|__v| {
+                    __v.prefix_inc();
+                });
             }
             i.prefix_inc();
         }
     }
-    {
-        let mut i: i32 = 0;
-        'loop_: while (i < N) {
-            'for_body: {
-                assert!(({ (*v2.borrow())[(i as usize)] } == (i + 1)));
-                assert!(({ (*v1.borrow())[(i as usize)] } == i));
-            }
-            i.prefix_inc();
-        }
-    }
-    let m1: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let mut i: i32 = 0;
-        'loop_: while (i < N) {
-            'for_body: {
-                match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
-                    (__tmp_0,) => {
-                        MoveConstructible::push_moved(&m1.as_pointer(), (__tmp_0).clone())
-                    }
-                };
-            }
-            i.prefix_inc();
-        }
-    }
-    let m2: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(copy_constructed(m1.as_pointer())));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    ({ ((*m1.decay().offset((i as usize)).upgrade().deref()).len() == 10_usize) })
+                    ((CxxVector::element((v2.as_pointer()).bind(), (i as usize)).read())
+                        == (i + 1))
+                );
+                assert!(((CxxVector::element((v1.as_pointer()).bind(), (i as usize)).read()) == i));
+            }
+            i.prefix_inc();
+        }
+    }
+    let m1: Value<
+        CxxVector<
+            CxxVector<i32, CxxStdAllocator<i32>>,
+            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+        >,
+    > = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
+            'for_body: {
+                match (Rc::new(RefCell::new({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (10_usize ,))); move_constructed(&__v.as_pointer())} )).as_pointer(),) { (__tmp_0,) => { CxxVector::push_back((m1 .as_pointer() ).bind(), ((__tmp_0 ).clone()).bind()) } } ;
+            }
+            i.prefix_inc();
+        }
+    }
+    let m2: Value<
+        CxxVector<
+            CxxVector<i32, CxxStdAllocator<i32>>,
+            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+        >,
+    > = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+            |__this| CopyConstructible::copy_constructor(__this, (m1.as_pointer()).bind())
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
+            'for_body: {
+                assert!(
+                    (CxxVector::size(
+                        (CxxVector::element((m1.as_pointer()).bind(), (i as usize))).bind()
+                    ) == 10_usize)
                 );
                 assert!(
-                    ({ ((*m2.decay().offset((i as usize)).upgrade().deref()).len() == 10_usize) })
+                    (CxxVector::size(
+                        (CxxVector::element((m2.as_pointer()).bind(), (i as usize))).bind()
+                    ) == 10_usize)
                 );
                 {
                     let mut j: i32 = 0;
                     'loop_: while (j < 10) {
                         'for_body: {
                             assert!(
-                                ((index!(elem!(m1.decay(), (i as usize)), (j as usize)).read())
+                                ((CxxVector::element(
+                                    (CxxVector::element((m1.as_pointer()).bind(), (i as usize)))
+                                        .bind(),
+                                    (j as usize)
+                                )
+                                .read())
                                     == 0)
                             );
                             assert!(
-                                ((index!(elem!(m2.decay(), (i as usize)), (j as usize)).read())
+                                ((CxxVector::element(
+                                    (CxxVector::element((m2.as_pointer()).bind(), (i as usize)))
+                                        .bind(),
+                                    (j as usize)
+                                )
+                                .read())
                                     == 0)
                             );
                         }
@@ -209,8 +259,11 @@ fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while (j < 10) {
                         'for_body: {
-                            index!(elem!(m2.decay(), (i as usize)), (j as usize))
-                                .with_mut(|__v| __v.postfix_inc());
+                            CxxVector::element(
+                                (CxxVector::element((m2.as_pointer()).bind(), (i as usize))).bind(),
+                                (j as usize),
+                            )
+                            .with_mut(|__v| __v.postfix_inc());
                         }
                         j.prefix_inc();
                     }
@@ -224,21 +277,35 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    ({ ((*m1.decay().offset((i as usize)).upgrade().deref()).len() == 10_usize) })
+                    (CxxVector::size(
+                        (CxxVector::element((m1.as_pointer()).bind(), (i as usize))).bind()
+                    ) == 10_usize)
                 );
                 assert!(
-                    ({ ((*m2.decay().offset((i as usize)).upgrade().deref()).len() == 10_usize) })
+                    (CxxVector::size(
+                        (CxxVector::element((m2.as_pointer()).bind(), (i as usize))).bind()
+                    ) == 10_usize)
                 );
                 {
                     let mut j: i32 = 0;
                     'loop_: while (j < 10) {
                         'for_body: {
                             assert!(
-                                ((index!(elem!(m1.decay(), (i as usize)), (j as usize)).read())
+                                ((CxxVector::element(
+                                    (CxxVector::element((m1.as_pointer()).bind(), (i as usize)))
+                                        .bind(),
+                                    (j as usize)
+                                )
+                                .read())
                                     == 0)
                             );
                             assert!(
-                                ((index!(elem!(m2.decay(), (i as usize)), (j as usize)).read())
+                                ((CxxVector::element(
+                                    (CxxVector::element((m2.as_pointer()).bind(), (i as usize)))
+                                        .bind(),
+                                    (j as usize)
+                                )
+                                .read())
                                     == 1)
                             );
                         }
@@ -317,29 +384,35 @@ fn main_0() -> i32 {
     assert!(({ ((*(*pair2.borrow()).1.borrow()) == 20) }));
     assert!(({ ((*(*pair1.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*pair1.borrow()).1.borrow()) == 2) }));
-    let pair3: Value<(Value<Vec<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(Vec::from_fn(0_usize, |_| 0_i32))),
-        Rc::new(RefCell::new(0)),
-    )));
-    let pair4: Value<(Value<Vec<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair3.borrow()).0.as_pointer(),
-        ))),
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair3.borrow()).1.as_pointer(),
-        ))),
-    )));
+    let pair3: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> = Rc::new(
+        RefCell::new((
+            Rc::new(RefCell::new({
+                object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (0_usize ,)));
+                move_constructed(&__v.as_pointer())
+            })),
+            Rc::new(RefCell::new(0)),
+        )),
+    );
+    let pair4: Value<(Value<CxxVector<i32, CxxStdAllocator<i32>>>, Value<i32>)> =
+        Rc::new(RefCell::new((
+            Rc::new(RefCell::new(copy_constructed(
+                (*pair3.borrow()).0.as_pointer(),
+            ))),
+            Rc::new(RefCell::new(copy_constructed(
+                (*pair3.borrow()).1.as_pointer(),
+            ))),
+        )));
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
-        MoveConstructible::push_moved(
-            &({ (*pair4.borrow()).0.as_pointer() }),
-            __tmp_1.as_pointer(),
+        CxxVector::push_back(
+            ({ (*pair4.borrow()).0.as_pointer() }).bind(),
+            (__tmp_1.as_pointer()).bind(),
         )
     });
     (*(*pair4.borrow()).1.borrow_mut()) = 1;
-    assert!(({ ((*(*pair4.borrow()).0.borrow()).len() == 1_usize) }));
+    assert!((CxxVector::size(({ (*pair4.borrow()).0.as_pointer() }).bind()) == 1_usize));
     assert!(({ ((*(*pair4.borrow()).1.borrow()) == 1) }));
-    assert!(({ ((*(*pair3.borrow()).0.borrow()).len() == 0_usize) }));
+    assert!((CxxVector::size(({ (*pair3.borrow()).0.as_pointer() }).bind()) == 0_usize));
     assert!(({ ((*(*pair3.borrow()).1.borrow()) == 0) }));
     let mut s1: Vec<i8> = vec![('a' as i8); (3_usize) as usize]
         .iter()
@@ -362,16 +435,25 @@ fn main_0() -> i32 {
     b2.w.postfix_inc();
     assert!((b1.w == 1));
     assert!((b2.w == 2));
-    let mut v4: Vec<i32> = Vec::new();
-    {
-        v4 = copy_constructed(v2.as_pointer());
-    };
+    let v4: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    CopyAssignable::copy_assign(
+        (v4.as_pointer()).bind().as_pointer(),
+        (v2.as_pointer()).bind(),
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                assert!((v4[(i as usize)] == (i + 1)));
-                v4[(i as usize)].prefix_inc();
+                assert!(
+                    ((CxxVector::element((v4.as_pointer()).bind(), (i as usize)).read())
+                        == (i + 1))
+                );
+                CxxVector::element((v4.as_pointer()).bind(), (i as usize)).with_mut(|__v| {
+                    __v.prefix_inc();
+                });
             }
             i.prefix_inc();
         }
@@ -380,8 +462,14 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                assert!((v4[(i as usize)] == (i + 2)));
-                assert!(({ (*v2.borrow())[(i as usize)] } == (i + 1)));
+                assert!(
+                    ((CxxVector::element((v4.as_pointer()).bind(), (i as usize)).read())
+                        == (i + 2))
+                );
+                assert!(
+                    ((CxxVector::element((v2.as_pointer()).bind(), (i as usize)).read())
+                        == (i + 1))
+                );
             }
             i.prefix_inc();
         }

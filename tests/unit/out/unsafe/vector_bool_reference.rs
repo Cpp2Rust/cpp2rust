@@ -14,34 +14,93 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: Vec<bool> = Vec::from([true]);
-    let mut r1: *mut bool = (&mut (v1)[0_usize] as *mut bool);
-    assert!((*(&mut (v1)[0_usize] as *mut bool)) && (*r1));
+    let mut v1: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> = {
+        let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([true]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
+    let mut r1: *mut bool = UnsafeCxxVector::element(
+        (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+        0_usize,
+    );
+    assert!(
+        (*UnsafeCxxVector::element(
+            (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+            0_usize
+        )) && (*r1)
+    );
     {
         *r1 = false;
         r1
     };
-    assert!(!(*(&mut (v1)[0_usize] as *mut bool)));
-    let mut it: UnsafeRandomAccessIterator<bool> = v1.begin();
+    assert!(
+        !(*UnsafeCxxVector::element(
+            (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+            0_usize
+        ))
+    );
+    let mut it: UnsafeRandomAccessIterator<bool> = UnsafeCxxVector::begin(
+        (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+    );
     let mut r2: *mut bool = it.iter_deref();
     {
         *r2 = true;
         r2
     };
-    assert!(*(&mut (v1)[0_usize] as *mut bool));
-    match ((&mut { (&mut (v1)[0_usize] as *mut bool) } as *mut *mut bool),) {
+    assert!(*UnsafeCxxVector::element(
+        (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+        0_usize
+    ));
+    match ((&mut {
+        UnsafeCxxVector::element(
+            (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+            0_usize,
+        )
+    } as *mut *mut bool),)
+    {
         (__tmp_0,) => {
             *(*__tmp_0) = false;
             (*__tmp_0)
         }
     };
-    assert!(!(*(&mut (v1)[0_usize] as *mut bool)));
+    assert!(
+        !(*UnsafeCxxVector::element(
+            (&mut v1 as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+            0_usize
+        ))
+    );
     {
-        let mut v: Vec<bool> = Vec::from([false, false, false]);
+        let mut v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> = {
+            let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                (ParameterObject::bind(
+                    (UnsafeCxxInitializerList::new([false, false, false]))
+                        .bind()
+                        .as_const_ptr()
+                        .cast_mut(),
+                ),),
+            );
+            __v
+        };
         let mut i: i32 = 0;
-        let mut b: bool = *match (
-            (&mut { (&mut (v)[(i.postfix_inc() as usize)] as *mut bool) } as *mut *mut bool),
-        ) {
+        let mut b: bool = *match ((&mut {
+            UnsafeCxxVector::element(
+                (&mut v as LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>).bind(),
+                (i.postfix_inc() as usize),
+            )
+        } as *mut *mut bool),)
+        {
             (__tmp_1,) => {
                 *(*__tmp_1) = true;
                 (*__tmp_1)

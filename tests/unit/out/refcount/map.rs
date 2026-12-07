@@ -580,14 +580,20 @@ fn main_0() -> i32 {
     );
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
-    let indexes: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let indexes: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
     {
         let mut i: u32 = 60_u32;
         'loop_: while (i > 30_u32) {
             'for_body: {
                 ({
                     let __tmp_52: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    MoveConstructible::push_moved(&indexes.as_pointer(), __tmp_52.as_pointer())
+                    CxxVector::push_back(
+                        (indexes.as_pointer()).bind(),
+                        (__tmp_52.as_pointer()).bind(),
+                    )
                 });
             }
             i.prefix_dec();
@@ -599,7 +605,10 @@ fn main_0() -> i32 {
             'for_body: {
                 ({
                     let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    MoveConstructible::push_moved(&indexes.as_pointer(), __tmp_53.as_pointer())
+                    CxxVector::push_back(
+                        (indexes.as_pointer()).bind(),
+                        (__tmp_53.as_pointer()).bind(),
+                    )
                 });
             }
             i.prefix_dec();
@@ -611,7 +620,10 @@ fn main_0() -> i32 {
             'for_body: {
                 ({
                     let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
-                    MoveConstructible::push_moved(&indexes.as_pointer(), __tmp_54.as_pointer())
+                    CxxVector::push_back(
+                        (indexes.as_pointer()).bind(),
+                        (__tmp_54.as_pointer()).bind(),
+                    )
                 });
             }
             i.prefix_dec();
@@ -619,9 +631,13 @@ fn main_0() -> i32 {
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (*indexes.borrow()).len()) {
+        'loop_: while ((i as usize) < CxxVector::size((indexes.as_pointer()).bind())) {
             'for_body: {
-                match (indexes.decay().offset((i as usize)),) {
+                match (CxxVector::element(
+                    (indexes.as_pointer()).bind(),
+                    (i as usize),
+                ),)
+                {
                     (__tmp_55,) => ({ (*m2.borrow_mut()).subscript(__tmp_55, || false) }),
                 }
                 .write(((i).wrapping_rem(2_u32) != 0));
@@ -629,7 +645,7 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    assert!(({ ((*m2.borrow()).len() == (*indexes.borrow()).len()) }));
+    assert!(({ ((*m2.borrow()).len() == CxxVector::size((indexes.as_pointer()).bind())) }));
     let mut last: i32 = -1_i32;
     'loop_: for pair in IterRange::new(
         m2.as_pointer()
@@ -1065,16 +1081,19 @@ fn main_0() -> i32 {
             })
         });
         Swappable::swap(
-            match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+            (match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
                 (__tmp_79,) => {
                     ({ (*t.borrow_mut()).subscript_move(__tmp_79, |__k| cpp_move!(__k), || 0_i32) })
                 }
-            },
-            match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+            })
+            .bind()
+            .as_pointer(),
+            (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
                 (__tmp_80,) => {
                     ({ (*t.borrow_mut()).subscript_move(__tmp_80, |__k| cpp_move!(__k), || 0_i32) })
                 }
-            },
+            })
+            .bind(),
         );
         let mut x: i32 = ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
             (__tmp_81,) => {

@@ -58,40 +58,21 @@ pub fn test_0() {
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
-    let longs: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let mut __tmp_0 = { <RandomAccessIterator<i64>>::from(longs.decay().end()) };
-        let start_idx = __tmp_0.index();
-        let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
-        let __it: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>> =
-            Rc::new(RefCell::new(ratios.decay()));
-        let __last: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>> =
-            Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
-        while
-            <Ptr<p38_insert_range_by_conversion_function_Ratio> as NotEqualComparable>::is_not_equal(
-                __it.as_pointer().bind(),
-                __last.as_pointer().bind(),
-            )
-        {
-            let __i = temp_vec.borrow().len();
-            temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                temp_vec.as_pointer().decay().offset(__i),
-                (LvalueRef::<
-                    Const<p38_insert_range_by_conversion_function_Ratio>,
-                >::bind(__it.borrow().iter_deref()),),
-            );
-            __it.borrow_mut().iter_inc();
-        }
-        longs.as_pointer().with_mut(|v: &mut Vec<i64>| {
-            v.splice(
-                start_idx..start_idx,
-                Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
-            );
-        });
-        (__tmp_0).clone()
-    };
-    assert!(({ (*longs.borrow())[0_usize] } == 1_i64) && ({ (*longs.borrow())[1_usize] } == 2_i64));
+    let longs: Value<CxxVector<i64, CxxStdAllocator<i64>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    ({
+        (*longs.borrow()).insert_66_struct_p38_insert_range_by_conversion_function_Ratio_ptr_void(
+            <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind())),
+            ratios.decay(),
+            ratios.decay().offset((2) as isize),
+        )
+    });
+    assert!(
+        ((CxxVector::element((longs.as_pointer()).bind(), 0_usize).read()) == 1_i64)
+            && ((CxxVector::element((longs.as_pointer()).bind(), 1_usize).read()) == 2_i64)
+    );
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
@@ -116,25 +97,21 @@ pub fn test_1() {
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
-    let ints: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let mut __tmp_1 = { <RandomAccessIterator<i32>>::from(ints.decay().end()) };
-        let start_idx = __tmp_1.index();
-        let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-        let __it: Value<Ptr<p38_insert_range_best_conversion_function_Level>> =
-            Rc::new(RefCell::new(levels.decay()));
-        let __last: Value<Ptr<p38_insert_range_best_conversion_function_Level>> =
-            Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
-        while <Ptr< p38_insert_range_best_conversion_function_Level >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
-        ints.as_pointer().with_mut(|v: &mut Vec<i32>| {
-            v.splice(
-                start_idx..start_idx,
-                Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
-            );
-        });
-        (__tmp_1).clone()
-    };
-    assert!(({ (*ints.borrow())[0_usize] } == 3) && ({ (*ints.borrow())[1_usize] } == 4));
+    let ints: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    ({
+        (*ints.borrow()).insert_66_struct_p38_insert_range_best_conversion_function_Level_ptr_void(
+            <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind())),
+            levels.decay(),
+            levels.decay().offset((2) as isize),
+        )
+    });
+    assert!(
+        ((CxxVector::element((ints.as_pointer()).bind(), 0_usize).read()) == 3)
+            && ((CxxVector::element((ints.as_pointer()).bind(), 1_usize).read()) == 4)
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

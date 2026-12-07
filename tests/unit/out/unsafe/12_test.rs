@@ -14,8 +14,36 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<Vec<i32>> = Vec::new();
-    v.push_moved(&mut { Vec::from_fn(10_usize, |_| 0_i32) });
+    let mut v: UnsafeCxxVector<
+        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    > = {
+        let mut __v: UnsafeCxxVector<
+            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back(
+        (&mut v
+            as LvalueRef<
+                UnsafeCxxVector<
+                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                >,
+            >)
+            .bind(),
+        (&mut {
+            {
+                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                    ZeroInitialization::zero_init();
+                Constructor::constructor(&raw mut __v, (10_usize,));
+                __v
+            }
+        })
+            .bind(),
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

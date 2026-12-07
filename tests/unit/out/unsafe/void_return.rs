@@ -68,10 +68,27 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::from([1, 3, 0, 2, 8, 7]);
+    let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            (ParameterObject::bind(
+                (UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7]))
+                    .bind()
+                    .as_const_ptr()
+                    .cast_mut(),
+            ),),
+        );
+        __v
+    };
     ({
-        let _first: UnsafeRandomAccessIterator<i32> = v.begin();
-        let _last: UnsafeRandomAccessIterator<i32> = v.end();
+        let _first: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
+            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        );
+        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end(
+            (&mut v as LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>).bind(),
+        );
         f1_0(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];

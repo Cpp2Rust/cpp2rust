@@ -15,7 +15,7 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct NonTrivial {
-    pub data: Vec<i32>,
+    pub data: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 }
 impl NonTrivial {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -24,7 +24,16 @@ impl NonTrivial {
 }
 impl Default for NonTrivial {
     fn default() -> Self {
-        unsafe { NonTrivial { data: Vec::new() } }
+        unsafe {
+            NonTrivial {
+                data: {
+                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                        ZeroInitialization::zero_init();
+                    DefaultConstructible::default_constructor(&raw mut __v);
+                    __v
+                },
+            }
+        }
     }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}

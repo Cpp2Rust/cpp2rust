@@ -11,20 +11,40 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let outer: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let inner: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    CopyConstructible::push_copied(&outer.as_pointer(), inner.as_pointer());
-    let mut sink: Ptr<Vec<i32>> = ({
-        let __n = (*outer.borrow()).len() - 1;
-        outer.decay().offset((__n) as isize)
-    });
-    assert!(({ ((*sink.upgrade().deref()).len() == 0_usize) }));
-    let mut p: Ptr<Vec<Vec<i32>>> = (outer.as_pointer());
-    sink = ({
-        let __n = (*p.upgrade().deref()).len() - 1;
-        p.decay().offset((__n) as isize)
-    });
-    assert!(({ ((*sink.upgrade().deref()).len() == 0_usize) }));
+    let outer: Value<
+        CxxVector<
+            CxxVector<i32, CxxStdAllocator<i32>>,
+            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+        >,
+    > = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    let inner: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back(
+        (outer.as_pointer()).bind(),
+        ((inner.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>()).bind(),
+    );
+    let mut sink: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> =
+        (CxxVector::back((outer.as_pointer()).bind()));
+    assert!((CxxVector::size(((sink).clone()).bind()) == 0_usize));
+    let mut p: Ptr<
+        CxxVector<
+            CxxVector<i32, CxxStdAllocator<i32>>,
+            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+        >,
+    > = (outer.as_pointer());
+    sink = (CxxVector::back(((p).clone()).bind()));
+    assert!((CxxVector::size(((sink).clone()).bind()) == 0_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}
