@@ -25,13 +25,17 @@ impl Elem {
     pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Elem>>) {
         let other = (other.as_ptr() as *const Elem);
         (&raw mut (*this).v).write((((*other).v) + (100)));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))).bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Elem>) {
         let other = (other.as_ptr() as *mut Elem);
         (&raw mut (*this).v).write((((*other).v) + (1000)));
         (*other).v = -1_i32;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1))).bind_lvalue(),
+        );
     }
 }
 #[repr(C)]

@@ -32,7 +32,7 @@ impl Reading {
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
-comparisons!(
+operators!(
     Reading,
     is_equal = |__lhs, __rhs| {
         ({ ({ Reading::to_i64((__lhs).clone()) }) } == { ({ Reading::to_i64((__rhs).clone()) }) })
@@ -216,9 +216,23 @@ fn main_0() -> i32 {
     );
     CxxVector::insert_iterators(
         (v6.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<(Value<i32>, Value<i32>)>>::from(
-            CxxVector::begin((v6.as_pointer()).bind_lvalue()).iter_add(1_isize),
-        ),
+        <RandomAccessIterator<(Value<i32>, Value<i32>)>>::from({
+            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+            object!(
+                __r,
+                RandomAccessIterator<(Value<i32>, Value<i32>)>,
+                |__this| Addition::addition(
+                    __this,
+                    (Rc::new(RefCell::new(CxxVector::begin(
+                        (v6.as_pointer()).bind_lvalue()
+                    )))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                    __n.as_pointer().bind_lvalue_const()
+                )
+            );
+            move_constructed(&__r.as_pointer())
+        }),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
         m.as_pointer()

@@ -50,7 +50,7 @@ impl Outer {
     }
 }
 pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     __return.write(Outer {
         values: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
@@ -82,7 +82,7 @@ pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32>) -> i32 {
         UnsafeCxxVector::begin_const((values).bind_lvalue_const()),
         UnsafeCxxVector::end_const((values).bind_lvalue_const()),
     ) {
-        let mut value: i32 = (*value.iter_deref());
+        let mut value: i32 = (*Indirection::indirection((&mut value).bind_lvalue_const()).as_ptr());
         total += value;
     }
     return total;

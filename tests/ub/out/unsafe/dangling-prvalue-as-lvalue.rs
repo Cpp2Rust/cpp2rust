@@ -26,7 +26,12 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let b: *const i32 = foo_0(&(*UnsafeCxxVector::begin((&mut v).bind_lvalue()).iter_deref()));
+    let b: *const i32 = foo_0(
+        &(*Indirection::indirection(
+            (&mut { UnsafeCxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        )
+        .as_ptr()),
+    );
     UnsafeCxxVector::clear((&mut v).bind_lvalue());
     return (*b);
 }

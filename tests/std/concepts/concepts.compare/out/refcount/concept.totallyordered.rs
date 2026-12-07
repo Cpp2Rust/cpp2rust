@@ -30,19 +30,23 @@ impl p1_each_relation_is_an_operator_Score {
         return ({ this.with(|__s| __s.points) } < { other.with(|__s| __s.points) });
     }
     pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        (*greater_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((greater_calls_0.with(|v| v.as_pointer())).bind_lvalue());
         return ({ this.with(|__s| __s.points) } > { other.with(|__s| __s.points) });
     }
     pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        (*less_equal_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (less_equal_calls_1.with(|v| v.as_pointer())).bind_lvalue(),
+        );
         return ({ this.with(|__s| __s.points) } <= { other.with(|__s| __s.points) });
     }
     pub fn operator_ge(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        (*greater_equal_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (greater_equal_calls_2.with(|v| v.as_pointer())).bind_lvalue(),
+        );
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
 }
-comparisons!(
+operators!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
         ({ p1_each_relation_is_an_operator_Score::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -127,7 +131,7 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
         ({ p1_relations_from_three_way_Level::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -227,11 +231,11 @@ impl p1_operator_preferred_over_three_way_Level {
         this: Ptr<Self>,
         other: Ptr<p1_operator_preferred_over_three_way_Level>,
     ) -> bool {
-        (*greater_calls_5.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((greater_calls_5.with(|v| v.as_pointer())).bind_lvalue());
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
 }
-comparisons!(
+operators!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
@@ -323,7 +327,7 @@ impl p1_some_relations_Deadline {
         return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
     }
 }
-comparisons!(
+operators!(
     p1_some_relations_Deadline,
     is_greater = |__lhs, __rhs| {
         ({ p1_some_relations_Deadline::operator_gt((__lhs).clone(), (__rhs).clone()) })
@@ -358,7 +362,7 @@ impl p1_one_direction_with_other_type_Temperature {
         return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
     }
 }
-comparisons!(
+operators!(
     p1_one_direction_with_other_type_Temperature,
     i32,
     is_less = |__lhs, __rhs| {

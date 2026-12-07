@@ -10,7 +10,9 @@ use std::rc::Rc;
 pub static mut g_cursor_0: std::cell::LazyCell<*mut *mut i32> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn advance_1() -> i32 {
-    (*(*std::cell::LazyCell::force_mut(&mut *&raw mut g_cursor_0))).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut g_cursor_0)).bind_lvalue(),
+    );
     return 10;
 }
 #[repr(C)]

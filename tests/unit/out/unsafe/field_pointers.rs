@@ -37,7 +37,11 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn next(this: *mut Self) -> i32 {
-        return (*this).buf[((*this).x.postfix_inc()) as usize];
+        return (*this).buf[({
+            let mut __v: i32 = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment(&raw mut __v, (&mut (*this).x).bind_lvalue());
+            __v
+        }) as usize];
     }
     pub unsafe fn sum(this: *const Self) -> i32 {
         return (((*this).x) + ((*this).inner.a));
@@ -66,7 +70,7 @@ pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
     (*p) = value;
 }
 pub unsafe fn bump_1(mut o: *mut Outer) -> i32 {
-    (*o).x.postfix_inc();
+    PrefixIncrement::prefix_increment((&mut (*o).x).bind_lvalue());
     return 1;
 }
 pub fn main() {
@@ -108,7 +112,7 @@ unsafe fn main_0() -> i32 {
                 (*name.offset((i) as isize)) =
                     (((('a' as libc::c_char) as i32) + (i)) as libc::c_char);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((libc::strlen((o.inner.name.as_mut_ptr()).cast_const())) == (3_usize)));
@@ -117,7 +121,11 @@ unsafe fn main_0() -> i32 {
     );
     o.cursor = (&mut o.buf[(1) as usize] as *mut i32);
     (*o.cursor) = 5;
-    (*o.cursor.postfix_inc()) += 1;
+    (*{
+        let mut __v: *mut i32 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(&raw mut __v, (&mut o.cursor).bind_lvalue());
+        __v
+    }) += 1;
     assert!(
         ((o.buf[(1) as usize]) == (6)) && ((o.cursor) == (&mut o.buf[(2) as usize] as *mut i32))
     );

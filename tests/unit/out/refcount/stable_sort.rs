@@ -13,12 +13,26 @@ pub fn main() {
 fn main_0() -> i32 {
     let arr1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 2, 8, 1, 3])));
     {
-        let mut __tmp_0 = { arr1.decay() };
-        let __n = arr1.decay().offset((5) as isize).iter_distance(&__tmp_0);
+        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay()));
+        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay().offset((5) as isize)));
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&__distance.as_pointer());
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x);
-            let __b = __tmp_0.iter_at(__y);
+            let __a = __at(__x);
+            let __b = __at(__y);
             if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
                     return (x < y);
@@ -39,7 +53,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_0.iter_at(__i));
+        reorder(__order, __at);
     };
     return 0;
 }

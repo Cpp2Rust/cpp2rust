@@ -15,7 +15,7 @@ pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
         (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()) })
             .bind_lvalue_const(),
     ) {
-        (*it.iter_deref()).1
+        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
     } else {
         0
     };
@@ -70,11 +70,21 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    let mut middle: UnsafeRandomAccessIterator<u32> =
-        UnsafeCxxVector::begin((&mut values).bind_lvalue()).iter_add(1_isize);
+    let mut middle: UnsafeRandomAccessIterator<u32> = {
+        object!(__r, UnsafeRandomAccessIterator<u32>, |__this| {
+            Addition::addition(
+                __this,
+                (&mut { UnsafeCxxVector::begin((&mut values).bind_lvalue()) }).bind_lvalue_const(),
+                (&1_isize).bind_lvalue_const(),
+            )
+        });
+        move_constructed(&raw mut __r)
+    };
     let mut const_middle: UnsafeRandomAccessIterator<u32> =
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
-    assert!(((*const_middle.iter_deref()) == (8_u32)));
+    assert!(
+        ((*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) == (8_u32))
+    );
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut const_middle).bind_lvalue_const(),
         (&mut middle).bind_lvalue_const()

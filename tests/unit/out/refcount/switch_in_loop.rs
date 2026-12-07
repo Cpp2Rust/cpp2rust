@@ -9,11 +9,11 @@ use std::rc::{Rc, Weak};
 pub fn switch_in_loop_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < n) {
             'for_body: {
                 'switch: {
-                    match { (i % 3) } {
+                    match { ((*i.borrow()) % 3) } {
                         __v if __v == 0 => {
                             r += 1;
                             break 'switch;
@@ -30,7 +30,7 @@ pub fn switch_in_loop_0(mut n: i32) -> i32 {
                 };
                 r += 10;
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return r;

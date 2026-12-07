@@ -47,7 +47,9 @@ thread_local!(
     pub static counter_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn next_counter_4() -> i32 {
-    return (*(*counter_3.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((counter_3.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -56,53 +58,64 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!(({ (*s_0.with(Value::clone).borrow()).head } == 5));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
-                assert!(((array_elem!(s_0.with(|v| v.as_pointer()), tail, i).read()) == 0));
+                assert!(
+                    ({
+                        ((array_elem!(s_0.with(|v| v.as_pointer()), tail, (*i.borrow())).read())
+                            == 0)
+                    })
+                );
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 4) {
             'for_body: {
-                assert!((((array_elem!(s_0.with(|v| v.as_pointer()), buf, i).read()) as i32) == 0));
+                assert!(
+                    ({
+                        (((array_elem!(s_0.with(|v| v.as_pointer()), buf, (*i.borrow())).read())
+                            as i32)
+                            == 0)
+                    })
+                );
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut a: [i32; 10] = [0_i32; 10];
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 10) {
             'for_body: {
-                assert!((a[(i) as usize] == 0));
+                assert!(({ (a[(*i.borrow()) as usize] == 0) }));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut seven: [i32; 4] = [7, 0_i32, 0_i32, 0_i32];
     assert!((seven[(0) as usize] == 7));
     {
-        let mut i: i32 = 1;
-        'loop_: while (i < 4) {
+        let i: Value<i32> = Rc::new(RefCell::new(1));
+        'loop_: while ((*i.borrow()) < 4) {
             'for_body: {
-                assert!((seven[(i) as usize] == 0));
+                assert!(({ (seven[(*i.borrow()) as usize] == 0) }));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
     assert!((((b[(0) as usize] == 1) && (b[(1) as usize] == 0)) && (b[(2) as usize] == 2)));
     {
-        let mut i: i32 = 3;
-        'loop_: while (i < 6) {
+        let i: Value<i32> = Rc::new(RefCell::new(3));
+        'loop_: while ((*i.borrow()) < 6) {
             'for_body: {
-                assert!((b[(i) as usize] == 0));
+                assert!(({ (b[(*i.borrow()) as usize] == 0) }));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut d: [f64; 4] = [-0_f64, 0_f64, 0_f64, 0_f64];

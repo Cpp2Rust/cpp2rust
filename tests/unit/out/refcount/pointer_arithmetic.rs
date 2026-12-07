@@ -12,28 +12,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let mut p: Ptr<i32> = (x.as_pointer());
+    let p: Value<Ptr<i32>> = Rc::new(RefCell::new((x.as_pointer())));
     {
-        p.with_mut(|__v| *__v = *__v + 1)
+        (*p.borrow()).with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*x.borrow()) == 2) }));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
-    p = (a.decay().offset(1));
+    (*p.borrow_mut()) = (a.decay().offset(1));
     {
-        p.with_mut(|__v| *__v = *__v + 1)
+        (*p.borrow()).with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*a.borrow())[(0) as usize] == 1) && ((*a.borrow())[(1) as usize] == 3) }));
-    p.prefix_dec();
+    PrefixDecrement::prefix_decrement((p.as_pointer()).bind_lvalue());
     {
-        p.with_mut(|__v| *__v = *__v + 1)
+        (*p.borrow()).with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*a.borrow())[(0) as usize] == 2) && ((*a.borrow())[(1) as usize] == 3) }));
-    p = (x.as_pointer());
+    (*p.borrow_mut()) = (x.as_pointer());
     {
-        p.with_mut(|__v| *__v = *__v + 1)
+        (*p.borrow()).with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*x.borrow()) == 3) }));
-    let mut p2: Ptr<i32> = (p).clone();
+    let mut p2: Ptr<i32> = (*p.borrow()).clone();
     {
         p2.with_mut(|__v| *__v = *__v + 1)
     };

@@ -32,7 +32,7 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-comparisons!(
+operators!(
     Meters,
     is_equal = |__lhs, __rhs| {
         ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })
@@ -140,7 +140,7 @@ impl Observer {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
-        field!(c, hits).with_mut(|__v| __v.postfix_inc());
+        PrefixIncrement::prefix_increment((field_ptr!(c, hits)).bind_lvalue());
     }
 }
 impl Tag {
@@ -170,9 +170,7 @@ impl Name {
         let mut s = s.as_pointer();
         field!(this, len).write(0);
         'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
-            field!(this, len).with_mut(|__v| {
-                __v.prefix_inc();
-            });
+            PrefixIncrement::prefix_increment((field_ptr!(this, len)).bind_lvalue());
         }
     }
 }

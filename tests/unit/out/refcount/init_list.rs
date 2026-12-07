@@ -87,12 +87,12 @@ fn main_0() -> i32 {
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 4) {
             'for_body: {
-                assert!((sevens[(i) as usize].v == 7));
+                assert!(({ (sevens[(*i.borrow()) as usize].v == 7) }));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return 0;

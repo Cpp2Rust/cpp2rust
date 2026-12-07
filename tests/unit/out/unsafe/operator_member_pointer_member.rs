@@ -48,6 +48,13 @@ impl S {
         return (&mut (*this).data[(0) as usize] as *mut i32);
     }
 }
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
+        (LvalueRef::bind(&(*S::operator_index_2(&raw const (*__lhs), (*__rhs)))))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

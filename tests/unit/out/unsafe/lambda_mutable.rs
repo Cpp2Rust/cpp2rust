@@ -20,7 +20,11 @@ unsafe fn main_0() -> i32 {
             let start: i32 = start;
         },
         || -> i32 {
-            return start.postfix_inc();
+            return {
+                let mut __v: i32 = ZeroInitialization::zero_init();
+                PostfixIncrement::postfix_increment(&raw mut __v, (&mut start).bind_lvalue());
+                __v
+            };
         }
     );
     assert!(((next.call()) == (5)));

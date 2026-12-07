@@ -15,11 +15,11 @@ pub fn matalloc_0(
         (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
     )));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < n) {
             'for_body: {
                 match (
-                    m.decay().offset((i as usize)),
+                    m.decay().offset(({ ((*i.borrow()) as usize) })),
                     Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                         (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
                     )))))
@@ -31,21 +31,24 @@ pub fn matalloc_0(
                     }),
                 };
                 {
-                    let mut j: i32 = 0;
-                    'loop_: while (j < p) {
+                    let j: Value<i32> = Rc::new(RefCell::new(0));
+                    'loop_: while ((*j.borrow()) < p) {
                         'for_body: {
                             ({
-                                (*m.decay().offset((i as usize)).upgrade().deref())
-                                    .decay()
-                                    .offset((j as usize))
+                                (*m.decay()
+                                    .offset(({ ((*i.borrow()) as usize) }))
+                                    .upgrade()
+                                    .deref())
+                                .decay()
+                                .offset(({ ((*j.borrow()) as usize) }))
                             })
                             .write(e);
                         }
-                        j.prefix_inc();
+                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
                     }
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return m.take();
@@ -60,46 +63,57 @@ pub fn matmul_1(
 ) -> Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> {
     let mut m3: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(n1, p2, 0) });
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < n1) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < n1) {
             'for_body: {
                 {
-                    let mut j: i32 = 0;
+                    let j: Value<i32> = Rc::new(RefCell::new(0));
                     let mut sum: i32 = 0;
-                    'loop_: while (j < p2) {
+                    'loop_: while ((*j.borrow()) < p2) {
                         'for_body: {
                             {
-                                let mut k: i32 = 0;
-                                'loop_: while (k < p1) {
+                                let k: Value<i32> = Rc::new(RefCell::new(0));
+                                'loop_: while ((*k.borrow()) < p1) {
                                     'for_body: {
                                         sum += ((({
-                                            (*m1.decay().offset((i as usize)).upgrade().deref())
-                                                .decay()
-                                                .offset((k as usize))
+                                            (*m1.decay()
+                                                .offset(({ ((*i.borrow()) as usize) }))
+                                                .upgrade()
+                                                .deref())
+                                            .decay()
+                                            .offset(({ ((*k.borrow()) as usize) }))
                                         })
                                         .read())
                                             * (({
-                                                (*m2.decay().offset((k as usize)).upgrade().deref())
-                                                    .decay()
-                                                    .offset((j as usize))
+                                                (*m2.decay()
+                                                    .offset(({ ((*k.borrow()) as usize) }))
+                                                    .upgrade()
+                                                    .deref())
+                                                .decay()
+                                                .offset(({ ((*j.borrow()) as usize) }))
                                             })
                                             .read()));
                                     }
-                                    k.prefix_inc();
+                                    PrefixIncrement::prefix_increment(
+                                        (k.as_pointer()).bind_lvalue(),
+                                    );
                                 }
                             }
                             ({
-                                (*m3.decay().offset((i as usize)).upgrade().deref())
-                                    .decay()
-                                    .offset((j as usize))
+                                (*m3.decay()
+                                    .offset(({ ((*i.borrow()) as usize) }))
+                                    .upgrade()
+                                    .deref())
+                                .decay()
+                                .offset(({ ((*j.borrow()) as usize) }))
                             })
                             .write(sum);
                         }
-                        j.prefix_inc();
+                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
                     }
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return m3.take();

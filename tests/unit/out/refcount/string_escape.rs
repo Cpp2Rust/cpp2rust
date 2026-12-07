@@ -15,22 +15,24 @@ fn main_0() -> i32 {
         b"\x07\x08\t\n\x0b\x0c\r !\"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~\xff",
     );
     {
-        let mut i: i32 = 0;
-        'loop_: while (i
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow())
             < (((::std::mem::size_of::<[i8; 41]>() as usize)
                 .wrapping_div((::std::mem::size_of::<i8>() as usize))) as i32))
         {
             'for_body: {
                 assert!(
-                    ({ ((elem!(special, i).read()) as i32) } == {
-                        (({
-                            let __idx0 = (i) as usize;
-                            expected_0.with(|rc| rc.borrow()[__idx0])
-                        }) as i32)
+                    ({
+                        ({ ((elem!(special, (*i.borrow())).read()) as i32) } == {
+                            (({
+                                let __idx0 = (*i.borrow()) as usize;
+                                expected_0.with(|rc| rc.borrow()[__idx0])
+                            }) as i32)
+                        })
                     })
                 );
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return 0;

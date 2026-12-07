@@ -30,12 +30,12 @@ impl Node {
 pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < idx) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < idx) {
             'for_body: {
                 curr = curr.with(|__s| __s.next.clone());
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return curr;
@@ -43,12 +43,12 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
 pub fn FindBack_1(mut tail: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (tail).clone();
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < idx) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < idx) {
             'for_body: {
                 curr = curr.with(|__s| __s.prev.clone());
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return curr;

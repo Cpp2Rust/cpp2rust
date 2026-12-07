@@ -23,7 +23,7 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         this.write(<Self as Default>::default());
     }
 }
-comparisons!(
+operators!(
     p16_rebind_member_Alloc_std_pair_const_int__int__,
     is_equal = |__lhs, __rhs| {
         ({

@@ -122,7 +122,7 @@ fn main_0() -> i32 {
     {
         ({ bar_2(x1.as_pointer()) }).with_mut(|__v| *__v = *__v + 10)
     };
-    ({ bar_2(x1.as_pointer()) }).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(({ bar_2(x1.as_pointer()) }).bind_lvalue());
     let mut bar_out: i32 = (({
         bar_2(field_ptr!(
             ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
@@ -130,8 +130,18 @@ fn main_0() -> i32 {
         ))
     })
     .read());
-    let mut bar_inc: i32 = ({ bar_2(x1.as_pointer()) }).with_mut(|__v| __v.prefix_inc().clone());
-    bar_inc = ({ bar_2(x1.as_pointer()) }).with_mut(|__v| __v.postfix_inc());
+    let mut bar_inc: i32 =
+        (PrefixIncrement::prefix_increment(({ bar_2(x1.as_pointer()) }).bind_lvalue())
+            .as_pointer()
+            .read());
+    bar_inc = {
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PostfixIncrement::postfix_increment(
+            Ptr::clone(&__v.as_pointer()),
+            ({ bar_2(x1.as_pointer()) }).bind_lvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     bar_inc = (((({ bar_2(x1.as_pointer()) }).read()) + ({ foo_0(x4) })) + 1);
     {
         ({
@@ -142,44 +152,55 @@ fn main_0() -> i32 {
         })
         .with_mut(|__v| *__v = *__v + 10)
     };
-    ({
-        bar_2(field_ptr!(
-            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-            v
-        ))
-    })
-    .with_mut(|__v| __v.postfix_inc());
-    let mut bar_inc2: i32 = ({
-        bar_2(field_ptr!(
-            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-            v
-        ))
-    })
-    .with_mut(|__v| __v.prefix_inc().clone());
-    bar_inc2 = ({
-        bar_2(field_ptr!(
-            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-            v
-        ))
-    })
-    .with_mut(|__v| __v.postfix_inc());
-    ({ ptr_1((x1.as_pointer())) }).with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(
+        ({
+            bar_2(field_ptr!(
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                v
+            ))
+        })
+        .bind_lvalue(),
+    );
+    let mut bar_inc2: i32 = (PrefixIncrement::prefix_increment(
+        ({
+            bar_2(field_ptr!(
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                v
+            ))
+        })
+        .bind_lvalue(),
+    )
+    .as_pointer()
+    .read());
+    bar_inc2 = {
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PostfixIncrement::postfix_increment(
+            Ptr::clone(&__v.as_pointer()),
+            ({
+                bar_2(field_ptr!(
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                    v
+                ))
+            })
+            .bind_lvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    PrefixIncrement::prefix_increment(({ ptr_1((x1.as_pointer())) }).bind_lvalue());
     {
         ({ ptr_1((x1.as_pointer())) }).with_mut(|__v| *__v = *__v + 1)
     };
-    ({
-        ptr_1(
-            (field_ptr!(
-                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-                v
-            )),
-        )
-    })
-    .with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(
+        ({
+            ptr_1(
+                (field_ptr!(
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                    v
+                )),
+            )
+        })
+        .bind_lvalue(),
+    );
     {
         ({
             ptr_1(
@@ -202,15 +223,22 @@ fn main_0() -> i32 {
         })
         .with_mut(|__v| *__v = *__v + 1)
     };
-    let mut ptr1: i32 = ({
-        ptr_1(
-            (field_ptr!(
-                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-                v
-            )),
-        )
-    })
-    .with_mut(|__v| __v.postfix_inc());
+    let mut ptr1: i32 = {
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PostfixIncrement::postfix_increment(
+            Ptr::clone(&__v.as_pointer()),
+            ({
+                ptr_1(
+                    (field_ptr!(
+                        ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                        v
+                    )),
+                )
+            })
+            .bind_lvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     let ptr2: Ptr<i32> = ({
         ptr_1(
             (field_ptr!(
@@ -242,13 +270,15 @@ fn main_0() -> i32 {
             v
         ))
     });
-    ({
-        bar_2(field_ptr!(
-            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
-            v
-        ))
-    })
-    .with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(
+        ({
+            bar_2(field_ptr!(
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
+                v
+            ))
+        })
+        .bind_lvalue(),
+    );
     assert!(
         ((((({
             ptr_1(

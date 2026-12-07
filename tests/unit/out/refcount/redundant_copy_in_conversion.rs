@@ -22,9 +22,12 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
             ((__tmp_0).clone()).bind_lvalue_const(),
         ),
     } {
-        (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
+        (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     } else {
         0
     };
@@ -93,13 +96,28 @@ fn main_0() -> i32 {
         });
         move_constructed(&__v.as_pointer())
     }));
-    let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
-        CxxVector::begin((values.as_pointer()).bind_lvalue()).iter_add(1_isize),
-    ));
+    let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
+        let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+        object!(__r, RandomAccessIterator<u32>, |__this| Addition::addition(
+            __this,
+            (Rc::new(RefCell::new(CxxVector::begin(
+                (values.as_pointer()).bind_lvalue()
+            )))
+            .as_pointer())
+            .bind_lvalue_const(),
+            __n.as_pointer().bind_lvalue_const()
+        ));
+        move_constructed(&__r.as_pointer())
+    }));
     let const_middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
         <RandomAccessIterator<u32>>::from(({ (*middle.borrow()).clone() })),
     ));
-    assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
+    assert!(
+        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 8_u32)
+    );
     assert!(Cpp17EqualityComparable::is_equal(
         (const_middle.as_pointer()).bind_lvalue_const(),
         (middle.as_pointer()).bind_lvalue_const()

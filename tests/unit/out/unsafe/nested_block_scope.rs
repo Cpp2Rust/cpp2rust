@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
                 }
                 sum += y;
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((sum) == (33)));

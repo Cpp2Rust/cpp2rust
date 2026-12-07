@@ -16,7 +16,8 @@ pub struct p2_non_const_conversion_function_Gauge {
 }
 impl p2_non_const_conversion_function_Gauge {
     pub unsafe fn to_i64(this: *mut Self) -> i64 {
-        return (*(*this).value.prefix_inc());
+        return (*(PrefixIncrement::prefix_increment((&mut (*this).value).bind_lvalue()).as_ptr()
+            as *mut i64));
     }
 }
 pub unsafe fn test_0() {
@@ -39,7 +40,7 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-comparisons!(
+operators!(
     p2_implicit_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ((p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)))

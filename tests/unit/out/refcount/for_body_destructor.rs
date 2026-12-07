@@ -30,9 +30,7 @@ impl Destructible for Guard {
 }
 pub fn step_0(i: Ptr<i32>) {
     printf!(b"9 ");
-    i.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((i).clone()).bind_lvalue());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -112,13 +110,17 @@ fn main_0() -> i32 {
                 let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                let mut j: i32 = 0;
-                'loop_: while ((*j.prefix_inc()) < 3) {
+                let j: Value<i32> = Rc::new(RefCell::new(0));
+                'loop_: while ((PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue())
+                    .as_pointer()
+                    .read())
+                    < 3)
+                {
                     let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: 5 }));
                     let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
                         Destructible::destroy(__p.as_pointer())
                     });
-                    if (j == 1) {
+                    if ((*j.borrow()) == 1) {
                         continue 'loop_;
                     }
                     break;
@@ -153,9 +155,11 @@ fn main_0() -> i32 {
     }
     printf!(b"\ncondition: ");
     {
-        let mut i: i32 = 2;
+        let i: Value<i32> = Rc::new(RefCell::new(2));
         'loop_: loop {
-            let condition: Value<Guard> = Rc::new(RefCell::new(Guard { digit: i }));
+            let condition: Value<Guard> = Rc::new(RefCell::new(Guard {
+                digit: (*i.borrow()),
+            }));
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
@@ -167,12 +171,12 @@ fn main_0() -> i32 {
                 let _dtor_body = std::mem::DropGuard::new(body.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
-                if (i == 2) {
+                if ((*i.borrow()) == 2) {
                     break 'for_body;
                 }
             }
             {
-                i.prefix_dec();
+                PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
                 printf!(b"inc%d ", { (*condition.borrow()).digit })
             };
         }
@@ -195,10 +199,12 @@ fn main_0() -> i32 {
     }
     printf!(b"\nno increment: ");
     {
-        let mut j: i32 = 0;
-        'loop_: while (j < 2) {
+        let j: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*j.borrow()) < 2) {
             let g: Value<Guard> = Rc::new(RefCell::new(Guard {
-                digit: (*j.prefix_inc()),
+                digit: (PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue())
+                    .as_pointer()
+                    .read()),
             }));
             let _dtor_g =
                 std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));

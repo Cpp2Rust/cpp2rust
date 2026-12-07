@@ -35,12 +35,12 @@ pub struct Shape {
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < n) {
             'for_body: {
-                s += (elem!(p, i).read());
+                s += (elem!(p, (*i.borrow())).read());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return s;

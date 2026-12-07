@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*p1.offset((i) as isize)) = (i as i32);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut out: i32 = (*foo_0((&mut (*p1.offset((1) as isize)) as *mut i32)).offset((3) as isize));

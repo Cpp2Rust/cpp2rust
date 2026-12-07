@@ -31,7 +31,7 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-comparisons!(
+operators!(
     Reading,
     is_equal = |__lhs, __rhs| {
         ((Reading::to_i64(&raw const (*__lhs))) == (Reading::to_i64(&raw const (*__rhs))))
@@ -206,9 +206,16 @@ unsafe fn main_0() -> i32 {
     );
     UnsafeCxxVector::insert_iterators(
         (&mut v6).bind_lvalue(),
-        <UnsafeRandomAccessIterator<(i32, i32)>>::from(
-            UnsafeCxxVector::begin((&mut v6).bind_lvalue()).iter_add(1_isize),
-        ),
+        <UnsafeRandomAccessIterator<(i32, i32)>>::from({
+            object!(__r, UnsafeRandomAccessIterator<(i32, i32)>, |__this| {
+                Addition::addition(
+                    __this,
+                    (&mut { UnsafeCxxVector::begin((&mut v6).bind_lvalue()) }).bind_lvalue_const(),
+                    (&1_isize).bind_lvalue_const(),
+                )
+            });
+            move_constructed(&raw mut __r)
+        }),
         m.begin(),
         m.end(),
     );

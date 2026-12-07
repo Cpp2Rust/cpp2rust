@@ -50,23 +50,21 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copyCount_1.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn use_(this: Ptr<Self>) {
-        field!(this, uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((field_ptr!(this, uses)).bind_lvalue());
+        PrefixIncrement::prefix_increment((useCount_3.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((dtorCount_2.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 thread_local!(
@@ -97,7 +95,7 @@ impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((dtorCount_6.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 pub fn test_7() {
@@ -111,9 +109,9 @@ pub fn test_7() {
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
-            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment((then_runs_4.with(|v| v.as_pointer())).bind_lvalue());
         } else {
-            (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment((else_runs_5.with(|v| v.as_pointer())).bind_lvalue());
             assert!(({ (*condition.borrow()).value } == 0));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
         }
@@ -131,11 +129,11 @@ pub fn test_7() {
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
-            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment((then_runs_4.with(|v| v.as_pointer())).bind_lvalue());
             assert!(({ (*condition.borrow()).value } == 6));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
         } else {
-            (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment((else_runs_5.with(|v| v.as_pointer())).bind_lvalue());
         }
     }
     assert!((then_runs_4.with(|rc| *rc.borrow()) == 1));
@@ -144,19 +142,19 @@ pub fn test_7() {
 }
 pub fn test_8() {
     let mut index: i32 = 42;
-    let mut iterations: i32 = 0;
+    let iterations: Value<i32> = Rc::new(RefCell::new(0));
     let mut sum: i32 = 0;
     {
-        let mut index: i32 = 0;
-        'loop_: while (index < 3) {
+        let index: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*index.borrow()) < 3) {
             'for_body: {
-                iterations.prefix_inc();
-                sum += index;
+                PrefixIncrement::prefix_increment((iterations.as_pointer()).bind_lvalue());
+                sum += (*index.borrow());
             }
-            index.prefix_inc();
+            PrefixIncrement::prefix_increment((index.as_pointer()).bind_lvalue());
         }
     }
-    assert!((iterations == 3));
+    assert!(({ ((*iterations.borrow()) == 3) }));
     assert!((sum == 3));
     assert!((index == 42));
 }
@@ -165,12 +163,12 @@ pub fn test_9() {
     object!(scoped, LifetimeTracked::constructor_1());
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     {
-        let mut index: i32 = 0;
-        'loop_: while (index < 3) {
+        let index: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*index.borrow()) < 3) {
             'for_body: {
                 object!(scoped, LifetimeTracked::constructor_1());
             }
-            index.prefix_inc();
+            PrefixIncrement::prefix_increment((index.as_pointer()).bind_lvalue());
         }
     }
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
@@ -226,32 +224,34 @@ pub fn test_11() {
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
 }
 pub fn test_12() {
-    let mut outer_iterations: i32 = 0;
-    let mut inner_iterations: i32 = 0;
+    let outer_iterations: Value<i32> = Rc::new(RefCell::new(0));
+    let inner_iterations: Value<i32> = Rc::new(RefCell::new(0));
     let mut sum: i32 = 0;
     {
-        let mut index: i32 = 0;
-        'loop_: while (index < 2) {
+        let index: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*index.borrow()) < 2) {
             'for_body: {
                 {
-                    let mut index: i32 = 10;
-                    'loop_: while (index < 13) {
+                    let index: Value<i32> = Rc::new(RefCell::new(10));
+                    'loop_: while ((*index.borrow()) < 13) {
                         'for_body: {
-                            inner_iterations.prefix_inc();
-                            sum += index;
+                            PrefixIncrement::prefix_increment(
+                                (inner_iterations.as_pointer()).bind_lvalue(),
+                            );
+                            sum += (*index.borrow());
                         }
-                        index.prefix_inc();
+                        PrefixIncrement::prefix_increment((index.as_pointer()).bind_lvalue());
                     }
                 }
             }
             {
-                index.prefix_inc();
-                outer_iterations.prefix_inc()
+                PrefixIncrement::prefix_increment((index.as_pointer()).bind_lvalue());
+                PrefixIncrement::prefix_increment((outer_iterations.as_pointer()).bind_lvalue())
             };
         }
     }
-    assert!((outer_iterations == 2));
-    assert!((inner_iterations == 6));
+    assert!(({ ((*outer_iterations.borrow()) == 2) }));
+    assert!(({ ((*inner_iterations.borrow()) == 6) }));
     assert!((sum == 66));
 }
 thread_local!(
@@ -270,14 +270,20 @@ pub fn test_16() {
             {
                 let mut choice: i32 = 0;
                 if (choice != 0) {
-                    (*inner_then_runs_13.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (inner_then_runs_13.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                 } else {
-                    (*inner_else_runs_14.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (inner_else_runs_14.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                     assert!((choice == 0));
                 }
             }
         } else {
-            (*outer_else_runs_15.with(Value::clone).borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (outer_else_runs_15.with(|v| v.as_pointer())).bind_lvalue(),
+            );
             assert!((choice == 0));
         }
     }

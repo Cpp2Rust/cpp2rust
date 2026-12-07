@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn counted_string_0(calls: *mut i32) -> Vec<libc::c_char> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return std::slice::from_raw_parts(
         c"hello".as_ptr(),
         (0..)
@@ -19,7 +19,7 @@ pub unsafe fn counted_string_0(calls: *mut i32) -> Vec<libc::c_char> {
     .to_vec();
 }
 pub unsafe fn counted_ref_1(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return s;
 }
 pub fn main() {
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
                         && ((s2[(i as usize)] as i32) == (('a' as libc::c_char) as i32))
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((s2.len() - 1) == (10_usize)));
@@ -121,7 +121,7 @@ unsafe fn main_0() -> i32 {
                         && ((s2[(i as usize)] as i32) == (('a' as libc::c_char) as i32))
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut s3: Vec<libc::c_char> = {
@@ -143,7 +143,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!((((*p3.offset((i) as isize)) as i32) == (s3[(i as usize)] as i32)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut s4: Vec<libc::c_char> = {
@@ -173,7 +173,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!((((*p4.offset((i) as isize)) as i32) == (s4[(i as usize)] as i32)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut s5: Vec<libc::c_char> = {
@@ -197,7 +197,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!((((*p5.offset((i) as isize)) as i32) == (s5[(i as usize)] as i32)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut arr: [libc::c_char; 7] = [
@@ -447,7 +447,13 @@ unsafe fn main_0() -> i32 {
     assert!(((diff) == (3_i64)));
     let mut substr_pos: usize = 1_usize;
     let mut once: Vec<libc::c_char> = {
-        let mut __tmp_0 = { substr_pos.postfix_inc() };
+        let mut __tmp_0 = {
+            {
+                let mut __v: usize = ZeroInitialization::zero_init();
+                PostfixIncrement::postfix_increment(&raw mut __v, (&mut substr_pos).bind_lvalue());
+                __v
+            }
+        };
         let __range = __tmp_0
             ..::std::cmp::min(
                 __tmp_0 + 2_usize,
@@ -467,7 +473,14 @@ unsafe fn main_0() -> i32 {
         once = {
             let __range = 1_usize
                 ..::std::cmp::min(
-                    1_usize + substr_count.postfix_inc(),
+                    1_usize + {
+                        let mut __v: usize = ZeroInitialization::zero_init();
+                        PostfixIncrement::postfix_increment(
+                            &raw mut __v,
+                            (&mut substr_count).bind_lvalue(),
+                        );
+                        __v
+                    },
                     (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
                 );
             let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
@@ -544,7 +557,12 @@ unsafe fn main_0() -> i32 {
         .to_vec(),
     ];
     let mut target_index: i32 = 0;
-    match ((&mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {
+    match ((&mut targets[({
+        let mut __v: i32 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(&raw mut __v, (&mut target_index).bind_lvalue());
+        __v
+    }) as usize] as *mut Vec<libc::c_char>),)
+    {
         (__tmp_4,) => {
             (*__tmp_4).pop();
             (*__tmp_4).resize((1_usize) as usize, 0);
@@ -558,14 +576,31 @@ unsafe fn main_0() -> i32 {
         (target_index),
     );
     receiver_calls = 0;
-    let mut before_end: libc::c_char =
-        (*(match ((&mut { counted_string_0(&mut receiver_calls) } as *mut Vec<libc::c_char>),) {
-            (__tmp_5,) => {
-                UnsafeRandomAccessIterator::Vec((*__tmp_5).as_mut_ptr().add((*__tmp_5).len() - 1))
-            }
-        }
-        .iter_add(-2_isize))
-        .iter_deref());
+    let mut before_end: libc::c_char = (*Indirection::indirection(
+        (&mut {
+            ({
+                object!(__r, UnsafeRandomAccessIterator<libc::c_char>, |__this| {
+                    Subtraction::subtraction(
+                        __this,
+                        (&mut {
+                            match ((&mut { counted_string_0(&mut receiver_calls) }
+                                as *mut Vec<libc::c_char>),)
+                            {
+                                (__tmp_5,) => UnsafeRandomAccessIterator::Vec(
+                                    (*__tmp_5).as_mut_ptr().add((*__tmp_5).len() - 1),
+                                ),
+                            }
+                        })
+                            .bind_lvalue_const(),
+                        (&2_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            })
+        })
+            .bind_lvalue_const(),
+    )
+    .as_ptr());
     libc::printf(
         c"temporary end: %c %d\n".as_ptr() as *const libc::c_char,
         (before_end as i32),

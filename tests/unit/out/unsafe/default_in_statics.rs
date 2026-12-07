@@ -106,7 +106,7 @@ unsafe fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(
@@ -126,7 +126,7 @@ unsafe fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_foo_3)).s2).is_null());
@@ -156,7 +156,7 @@ unsafe fn main_0() -> i32 {
                         .is_none()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     check_local_static_5();

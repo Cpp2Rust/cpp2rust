@@ -40,12 +40,15 @@ pub unsafe fn size_t_in_rules_3() {
             (&__tmp_0).bind_lvalue_const(),
         ) {
             object!(__value, u64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
+                Indirection::indirection((&__first).bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
-            __first.iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -85,7 +88,10 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut { m.find(&1_u64) }).bind_lvalue_const(),
         (&mut { m.end() }).bind_lvalue_const()
     ));
-    assert!((((*m.begin().iter_deref()).0) == (1_u64)));
+    assert!(
+        (((*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0)
+            == (1_u64))
+    );
     let mut m2: UnsafeMap<u64, (u64, u64)> = std::mem::take(&mut m);
     assert!(((m2.len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
@@ -228,8 +234,9 @@ pub unsafe fn size_t_in_rules_3() {
             (&__it).bind_lvalue_const(),
             (&__tmp_9).bind_lvalue_const(),
         ) {
-            *__it.iter_deref() = Clone::clone(&(k as u64));
-            __it.iter_inc();
+            *Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() =
+                Clone::clone(&(k as u64));
+            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
     };
     Swappable::swap(
@@ -254,7 +261,12 @@ pub unsafe fn size_t_in_rules_3() {
     (*elem) = k;
     k = ((*UnsafeCxxVector::back((&mut v).bind_lvalue())) as usize);
     m2.emplace(((k as u64), (k as u64)));
-    assert!(((((*m2.find(&(k as u64)).iter_deref()).1) as usize) == (k)));
+    assert!(
+        ((((*Indirection::indirection((&mut { m2.find(&(k as u64)) }).bind_lvalue_const())
+            .as_ptr())
+        .1) as usize)
+            == (k))
+    );
     (*m2.subscript(&(k as u64), || 0_u64)) = (big as u64);
     let mv: *mut usize = &mut *(&raw mut (*m2.subscript(&(k as u64), || 0_u64))).cast::<usize>();
     (*mv) = 1_usize;
@@ -307,10 +319,12 @@ pub unsafe fn size_t_in_rules_3() {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_15).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&(k as u64)).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
@@ -324,7 +338,7 @@ pub unsafe fn size_t_in_rules_3() {
     );
     let mut ci: UnsafeRandomAccessIterator<u64> =
         <UnsafeRandomAccessIterator<u64>>::from(UnsafeCxxVector::begin((&mut v).bind_lvalue()));
-    assert!(((*ci.iter_deref()) == (9_u64)));
+    assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
 }
 pub fn main() {
     unsafe {
@@ -422,7 +436,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 data[(i)] = (((i).wrapping_mul(2_usize)) as i32);
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut total: usize = 0_usize;
@@ -432,7 +446,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 total = (total).wrapping_add((data[(i)] as usize));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((total) == (56_usize)));

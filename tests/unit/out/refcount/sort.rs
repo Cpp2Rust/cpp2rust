@@ -86,28 +86,49 @@ fn main_0() -> i32 {
         )
     });
     {
-        let mut __tmp_10 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_10);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (v.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&__distance.as_pointer());
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_10.iter_at(__x), &__tmp_10.iter_at(__y)));
-        reorder(__order, |__i| __tmp_10.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     {
-        let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
+        'loop_: while (((*i.borrow()) as usize)
             < (CxxVector::size((v.as_pointer()).bind_lvalue_const())).wrapping_sub(1_usize))
         {
             'for_body: {
                 assert!(
-                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (i as usize)).read())
+                    ((CxxVector::element(
+                        (v.as_pointer()).bind_lvalue(),
+                        ({ ((*i.borrow()) as usize) })
+                    )
+                    .read())
                         < (CxxVector::element(
                             (v.as_pointer()).bind_lvalue(),
-                            (((i).wrapping_add(1_u32)) as usize)
+                            ({ (((*i.borrow()).wrapping_add(1_u32)) as usize) })
                         )
                         .read()))
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return 0;

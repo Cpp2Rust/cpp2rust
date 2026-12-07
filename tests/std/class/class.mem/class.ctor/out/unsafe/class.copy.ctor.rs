@@ -44,7 +44,7 @@ pub unsafe fn test_1() {
     assert!(((result.value) == (7)));
 }
 pub unsafe fn read_by_value_2(mut it: UnsafeRandomAccessIterator<i32>) -> i32 {
-    return (*it.iter_deref());
+    return (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
 }
 pub unsafe fn test_3() {
     let mut source: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([1, 2, 3]);
@@ -63,10 +63,10 @@ pub unsafe fn test_3() {
     let mut it: UnsafeRandomAccessIterator<i32> =
         UnsafeCxxVector::begin((&mut values).bind_lvalue());
     assert!(((read_by_value_2(it.clone(),)) == (7)));
-    assert!(((*it.iter_deref()) == (7)));
+    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     let mut moved_it: UnsafeRandomAccessIterator<i32> = it.clone();
-    assert!(((*moved_it.iter_deref()) == (7)));
-    assert!(((*it.iter_deref()) == (7)));
+    assert!(((*Indirection::indirection((&mut moved_it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
 }
 pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -91,7 +91,9 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = (other.as_ptr() as *const p14_array_member_copied_elementwise_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4))).bind_lvalue(),
+        );
     }
 }
 #[repr(C)]

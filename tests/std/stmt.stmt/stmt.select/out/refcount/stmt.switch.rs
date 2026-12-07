@@ -50,23 +50,21 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copyCount_1.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn use_(this: Ptr<Self>) {
-        field!(this, uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((field_ptr!(this, uses)).bind_lvalue());
+        PrefixIncrement::prefix_increment((useCount_3.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((dtorCount_2.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 thread_local!(
@@ -97,10 +95,10 @@ impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     fn destroy(this: Ptr<Self>) {
-        (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((dtorCount_6.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
-comparisons!(
+operators!(
     p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
     is_equal = |__lhs, __rhs| {
         ({
@@ -211,13 +209,17 @@ pub fn test_7() {
                 })
             } {
                 __v if __v == 2 => {
-                    (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (matching_case_runs_4.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                     assert!(({ (*selector.borrow()).value } == 2));
                     assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
                 }
                 _ => {
-                    (*other_case_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (other_case_runs_5.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                     break 'switch;
                 }
             }
@@ -242,7 +244,9 @@ pub fn test_10() {
         'switch: {
             match { selector } {
                 __v if __v == 2 => {
-                    (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (matching_case_runs_8.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                     ({ LifetimeTracked::use_(guard.as_pointer()) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
@@ -250,7 +254,9 @@ pub fn test_10() {
                     break 'switch;
                 }
                 _ => {
-                    (*other_case_runs_9.with(Value::clone).borrow_mut()).prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (other_case_runs_9.with(|v| v.as_pointer())).bind_lvalue(),
+                    );
                     break 'switch;
                 }
             }
@@ -262,10 +268,11 @@ pub fn test_10() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     assert!((selector == 9));
 }
-pub fn classify_11(mut x: i32) -> i32 {
+pub fn classify_11(x: i32) -> i32 {
+    let x: Value<i32> = Rc::new(RefCell::new(x));
     let mut r: i32 = 0;
     'switch: {
-        match { x } {
+        match { (*x.borrow()) } {
             __v if __v == 1 => {
                 std::hint::cold_path();
                 return -1_i32;
@@ -284,7 +291,15 @@ pub fn classify_11(mut x: i32) -> i32 {
             }
         }
     };
-    'loop_: while (x.postfix_dec() > 0) {
+    'loop_: while ({
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PostfixDecrement::postfix_decrement(
+            Ptr::clone(&__v.as_pointer()),
+            (x.as_pointer()).bind_lvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    } > 0)
+    {
         std::hint::cold_path();
         {
             r += 10;

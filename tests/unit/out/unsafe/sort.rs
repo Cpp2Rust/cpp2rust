@@ -32,11 +32,20 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 6).bind_rvalue());
     {
         let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_10);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_10).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&__tmp_10).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_10.iter_at(__x) as *const i32;
-            let __b = __tmp_10.iter_at(__y) as *const i32;
+            let __a = __at(__x) as *const i32;
+            let __b = __at(__y) as *const i32;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -48,10 +57,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_10.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_10.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     {
@@ -68,7 +77,7 @@ unsafe fn main_0() -> i32 {
                         )))
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return 0;

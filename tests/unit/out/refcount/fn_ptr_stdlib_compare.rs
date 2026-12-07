@@ -61,21 +61,26 @@ fn main_0() -> i32 {
             libcc2rs::fread_refcount((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
         assert!((n == 10_usize));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 10) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!(({ (((*buf.borrow())[(*i.borrow()) as usize] as i32) == 0) }));
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         {
-            let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            let i: Value<i32> = Rc::new(RefCell::new(10));
+            'loop_: while ((*i.borrow()) < 16) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!(
+                        ({
+                            (((*buf.borrow())[(*i.borrow()) as usize] as i32)
+                                == (('X' as i8) as i32))
+                        })
+                    );
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         {
@@ -109,21 +114,26 @@ fn main_0() -> i32 {
             ({ (fn1).call((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone()) });
         assert!((n == 10_usize));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 10) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 10) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
+                    assert!(({ (((*buf.borrow())[(*i.borrow()) as usize] as i32) == 0) }));
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         {
-            let mut i: i32 = 10;
-            'loop_: while (i < 16) {
+            let i: Value<i32> = Rc::new(RefCell::new(10));
+            'loop_: while ((*i.borrow()) < 16) {
                 'for_body: {
-                    assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
+                    assert!(
+                        ({
+                            (((*buf.borrow())[(*i.borrow()) as usize] as i32)
+                                == (('X' as i8) as i32))
+                        })
+                    );
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         {

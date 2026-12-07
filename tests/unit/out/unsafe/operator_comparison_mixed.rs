@@ -33,7 +33,7 @@ impl S {
         return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
     }
 }
-comparisons!(
+operators!(
     S,
     i32,
     is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), (*__rhs),) },
@@ -42,7 +42,7 @@ comparisons!(
     is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) },
     is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) },
 );
-comparisons!(
+operators!(
     i32,
     S,
     is_equal = |__lhs, __rhs| {
@@ -76,7 +76,7 @@ comparisons!(
         })
     },
 );
-comparisons!(
+operators!(
     S,
     f64,
     is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) },
@@ -85,7 +85,7 @@ comparisons!(
     is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), (*__rhs),) },
     is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), ((*__rhs) as i64),) },
 );
-comparisons!(
+operators!(
     f64,
     S,
     is_equal = |__lhs, __rhs| {
@@ -119,7 +119,7 @@ comparisons!(
         })
     },
 );
-comparisons!(
+operators!(
     S,
     i64,
     is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), ((*__rhs) as i32),) },
@@ -128,7 +128,7 @@ comparisons!(
     is_greater = |__lhs, __rhs| { S::operator_gt(&raw const (*__lhs), ((*__rhs) as f64),) },
     is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), (*__rhs),) },
 );
-comparisons!(
+operators!(
     i64,
     S,
     is_equal = |__lhs, __rhs| {
@@ -162,12 +162,12 @@ comparisons!(
         })
     },
 );
-comparisons!(
+operators!(
     S,
     *const libc::c_char,
     is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), (*__rhs),) },
 );
-comparisons!(
+operators!(
     *const libc::c_char,
     S,
     is_greater_equal = |__lhs, __rhs| {

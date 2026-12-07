@@ -42,6 +42,17 @@ impl S {
         return ((((*this).v) + (i)) + (100));
     }
 }
+operators!(
+    S,
+    i32,
+    multiplication = |__return, __lhs, __rhs| -> i32 {
+        __return.write(S::operator_mul_6(&raw const (*__lhs), (*__rhs)));
+    },
+    addition = |__return, __lhs, __rhs| -> i32 {
+        __return.write(S::operator_add_2(&raw const (*__lhs), (*__rhs)));
+    },
+    subscripting = |__lhs, __rhs| -> i32 { S::operator_index_9(&raw const (*__lhs), (*__rhs),) },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

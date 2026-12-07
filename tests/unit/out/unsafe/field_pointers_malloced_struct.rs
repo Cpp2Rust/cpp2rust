@@ -35,11 +35,23 @@ unsafe fn main_0() -> i32 {
     (*s).a = 1;
     (*s).b = 2;
     (*s).c = 0;
-    if (((*s).a) < ((*s).b)) && (((*s).c.postfix_inc()) == (0)) {
+    if (((*s).a) < ((*s).b))
+        && (({
+            let mut __v: i32 = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment(&raw mut __v, (&mut (*s).c).bind_lvalue());
+            __v
+        }) == (0))
+    {
         (*s).a = 5;
     }
     assert!((((*s).a) == (5)) && (((*s).c) == (1)));
-    if (((*s).a) < ((*s).b)) && (((*s).c.postfix_inc()) == (0)) {
+    if (((*s).a) < ((*s).b))
+        && (({
+            let mut __v: i32 = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment(&raw mut __v, (&mut (*s).c).bind_lvalue());
+            __v
+        }) == (0))
+    {
         (*s).a = 6;
     }
     assert!((((*s).a) == (5)) && (((*s).c) == (1)));

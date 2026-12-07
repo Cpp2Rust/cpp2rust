@@ -46,24 +46,60 @@ impl S {
         return S { v: -(*this).v };
     }
     pub unsafe fn operator_inc_8(this: *mut Self) -> *mut S {
-        (*this).v.prefix_inc();
+        PrefixIncrement::prefix_increment((&mut (*this).v).bind_lvalue());
         return &mut (*this);
     }
     pub unsafe fn operator_post_inc_9(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
-        (*this).v.prefix_inc();
+        PrefixIncrement::prefix_increment((&mut (*this).v).bind_lvalue());
         return old;
     }
     pub unsafe fn operator_dec_10(this: *mut Self) -> *mut S {
-        (*this).v.prefix_dec();
+        PrefixDecrement::prefix_decrement((&mut (*this).v).bind_lvalue());
         return &mut (*this);
     }
     pub unsafe fn operator_post_dec_11(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
-        (*this).v.prefix_dec();
+        PrefixDecrement::prefix_decrement((&mut (*this).v).bind_lvalue());
         return old;
     }
 }
+operators!(
+    S,
+    unary_plus = |__return, __lhs| -> S {
+        __return.write(S::operator_pos_6(&raw const (*__lhs)));
+    },
+    unary_minus = |__return, __lhs| -> S {
+        __return.write(S::operator_neg_7(&raw const (*__lhs)));
+    },
+    prefix_increment = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_inc_8(&raw mut (*__lhs)))))
+    },
+    postfix_increment = |__return, __lhs| -> S {
+        __return.write(S::operator_post_inc_9(&raw mut (*__lhs), 0));
+    },
+    prefix_decrement = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_dec_10(&raw mut (*__lhs)))))
+    },
+    postfix_decrement = |__return, __lhs| -> S {
+        __return.write(S::operator_post_dec_11(&raw mut (*__lhs), 0));
+    },
+    multiplication = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_mul(&raw const (*__lhs), __rhs));
+    },
+    division = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_div(&raw const (*__lhs), __rhs));
+    },
+    remainder = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_rem(&raw const (*__lhs), __rhs));
+    },
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_add_1(&raw const (*__lhs), __rhs));
+    },
+    subtraction = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_sub_2(&raw const (*__lhs), __rhs));
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

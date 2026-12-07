@@ -25,7 +25,7 @@ pub unsafe fn for_switch_for_break_0(mut n: i32) -> i32 {
                                         }
                                         r += 1;
                                     }
-                                    j.prefix_inc();
+                                    PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
                                 }
                             }
                             r += 100;
@@ -38,7 +38,7 @@ pub unsafe fn for_switch_for_break_0(mut n: i32) -> i32 {
                     }
                 };
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return r;

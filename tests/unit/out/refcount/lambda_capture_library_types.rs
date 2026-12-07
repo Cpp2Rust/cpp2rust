@@ -66,7 +66,9 @@ fn main_0() -> i32 {
             let n: Value<i32> = Rc::new(RefCell::new((*n.borrow())));
         },
         || -> i32 {
-            return (*(*n.borrow_mut()).prefix_inc());
+            return (PrefixIncrement::prefix_increment((n.as_pointer()).bind_lvalue())
+                .as_pointer()
+                .read());
         }
     )));
     let outer: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(

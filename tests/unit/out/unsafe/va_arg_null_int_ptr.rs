@@ -21,7 +21,7 @@ pub unsafe fn first_nonnull_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
                     break 'loop_;
                 }
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     };
     return result;

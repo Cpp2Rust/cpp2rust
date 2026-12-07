@@ -8,7 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn next_0() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1)).prefix_inc());
+    return (*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_1))).bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
 }
 static mut counter_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn marker_2(mut tag: u8) -> u8 {
@@ -141,8 +144,8 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut inline_member_11)).v) == (5)));
     assert!(((local_static_12()) == (7)));
     assert!(((local_static_12()) == (7)));
-    (*Singleton::instance()).hits.postfix_inc();
-    (*Singleton::instance()).hits.postfix_inc();
+    PrefixIncrement::prefix_increment((&mut (*Singleton::instance()).hits).bind_lvalue());
+    PrefixIncrement::prefix_increment((&mut (*Singleton::instance()).hits).bind_lvalue());
     assert!((((*Singleton::instance()).hits) == (2)));
     assert!(((Singleton::instance()) == (Singleton::instance())));
     return 0;

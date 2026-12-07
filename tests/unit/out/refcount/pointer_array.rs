@@ -17,14 +17,15 @@ pub struct StackArray {
 }
 pub fn IncrementAll_0(s: Ptr<StackArray>) {
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
                 {
-                    (array_elem!(s, arr, i).read()).with_mut(|__v| *__v = *__v + 1)
+                    let __place = (array_elem!(s, arr, (*i.borrow())).read());
+                    __place.with_mut(|__v| *__v = *__v + 1)
                 };
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
 }

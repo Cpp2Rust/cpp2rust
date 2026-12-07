@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn next_0() -> i32 {
-    return (*(*counter_1.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((counter_1.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 thread_local!(
     static counter_1: Value<i32> = Rc::new(RefCell::new(0));
@@ -159,8 +161,12 @@ fn main_0() -> i32 {
     assert!(({ inline_member_11.with(|rc| *rc.borrow()).v } == 5));
     assert!((({ local_static_12() }) == 7));
     assert!((({ local_static_12() }) == 7));
-    field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
-    field!(({ Singleton::instance() }), hits).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(
+        (field_ptr!(({ Singleton::instance() }), hits)).bind_lvalue(),
+    );
+    PrefixIncrement::prefix_increment(
+        (field_ptr!(({ Singleton::instance() }), hits)).bind_lvalue(),
+    );
     assert!((({ Singleton::instance() }).with(|__s| __s.hits) == 2));
     assert!((({ Singleton::instance() }) == ({ Singleton::instance() })));
     return 0;

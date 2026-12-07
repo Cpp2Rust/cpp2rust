@@ -33,7 +33,8 @@ fn main_0() -> i32 {
     let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
         (v1.as_pointer()).bind_lvalue(),
     )));
-    let mut r2: Ptr<bool> = ({ (*it.borrow()).iter_deref() });
+    let mut r2: Ptr<bool> =
+        Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer();
     {
         r2.write(true);
         (r2).clone()
@@ -69,10 +70,17 @@ fn main_0() -> i32 {
             });
             move_constructed(&__v.as_pointer())
         }));
-        let mut i: i32 = 0;
+        let i: Value<i32> = Rc::new(RefCell::new(0));
         let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            (i.postfix_inc() as usize),
+            ({
+                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PostfixIncrement::postfix_increment(
+                    Ptr::clone(&__v.as_pointer()),
+                    (i.as_pointer()).bind_lvalue(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } as usize),
         )))
         .as_pointer(),)
         {
@@ -86,7 +94,7 @@ fn main_0() -> i32 {
             }
         }
         .read();
-        assert!((b) && (i == 1));
+        assert!(({ (b) && ((*i.borrow()) == 1) }));
     }
     return 0;
 }

@@ -42,6 +42,18 @@ impl S {
         return ((this.with(|__s| __s.v) + i) + 100);
     }
 }
+operators!(
+    S,
+    i32,
+    multiplication = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_mul_6((__lhs).clone(), (__rhs.read())) }));
+    },
+    addition = |__return, __lhs, __rhs| -> i32 {
+        __return.write(({ S::operator_add_2((__lhs).clone(), (__rhs.read())) }));
+    },
+    subscripting =
+        |__lhs, __rhs| -> i32 { ({ S::operator_index_9((__lhs).clone(), (__rhs.read()),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

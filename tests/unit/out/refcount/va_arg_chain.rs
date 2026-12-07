@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn extract_nth_0(mut n: i32, ap: Ptr<VaArg>) -> i32 {
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(ap));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < n) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < n) {
             'for_body: {
                 (*ap.borrow_mut()).arg::<i32>();
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return (*ap.borrow_mut()).arg::<i32>();

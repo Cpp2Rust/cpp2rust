@@ -9,7 +9,9 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_1(mut s: *const libc::c_char) -> Vec<libc::c_char> {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0))).bind_lvalue(),
+    );
     return {
         let mut __tmp_0 = { s };
         std::slice::from_raw_parts(

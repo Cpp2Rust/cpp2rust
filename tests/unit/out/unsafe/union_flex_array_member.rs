@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*(*n).x.bytes.as_mut_ptr().add((i) as usize)) = (((i) & (255_usize)) as u8);
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     {
@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
                         == ((((i) & (255_usize)) as u8) as i32))
                 );
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut p: *mut u8 = ((*n).x.bytes.as_mut_ptr().add((10) as usize));

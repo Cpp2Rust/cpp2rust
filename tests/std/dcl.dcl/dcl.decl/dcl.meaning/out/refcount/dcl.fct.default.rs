@@ -13,7 +13,7 @@ thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
-    (*scaled_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    PrefixIncrement::prefix_increment((scaled_calls_0.with(|v| v.as_pointer())).bind_lvalue());
     return (amount * 10);
 }
 pub fn total_3(mut base: i32) -> i32 {
@@ -34,7 +34,12 @@ thread_local!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
-    return ((*(*next_ticket_calls_5.with(Value::clone).borrow_mut()).prefix_inc()) * 100);
+    return ((PrefixIncrement::prefix_increment(
+        (next_ticket_calls_5.with(|v| v.as_pointer())).bind_lvalue(),
+    )
+    .as_pointer()
+    .read())
+        * 100);
 }
 pub fn issue_7(mut ticket: i32) -> i32 {
     return ticket;
@@ -110,7 +115,11 @@ thread_local!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
-    return (*(*defaults_evaluated_12.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment(
+        (defaults_evaluated_12.with(|v| v.as_pointer())).bind_lvalue(),
+    )
+    .as_pointer()
+    .read());
 }
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
@@ -174,9 +183,18 @@ pub fn test_17() {
     assert!((({ combine_14(2, ({ count_default_13() }),) }) == 202));
     assert!((({ combine_14(3, 9,) }) == 309));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 2));
-    let mut first: i32 = 0;
-    assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
-    assert!((first == 1));
+    let first: Value<i32> = Rc::new(RefCell::new(0));
+    assert!(
+        (({
+            combine_14(
+                (PrefixIncrement::prefix_increment((first.as_pointer()).bind_lvalue())
+                    .as_pointer()
+                    .read()),
+                ({ count_default_13() }),
+            )
+        }) == 103)
+    );
+    assert!(({ ((*first.borrow()) == 1) }));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
     object!(
         a,
@@ -257,12 +275,30 @@ pub fn test_20() {
         move_constructed(&__v.as_pointer())
     }));
     {
-        let mut __tmp_0 = { CxxVector::begin((values.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((values.as_pointer()).bind_lvalue()).iter_distance(&__tmp_0);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (values.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::end(
+            (values.as_pointer()).bind_lvalue(),
+        )));
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&__distance.as_pointer());
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x);
-            let __b = __tmp_0.iter_at(__y);
+            let __a = __at(__x);
+            let __b = __at(__y);
             if descending_19.call(__a.clone(), __b.clone()) {
                 std::cmp::Ordering::Less
             } else if descending_19.call(__b, __a) {
@@ -271,7 +307,7 @@ pub fn test_20() {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_0.iter_at(__i));
+        reorder(__order, __at);
     };
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 4));

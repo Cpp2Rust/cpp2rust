@@ -44,7 +44,7 @@ impl p1_convertible_to_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-comparisons!(
+operators!(
     p1_convertible_to_Ratio,
     is_equal = |__lhs, __rhs| {
         ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))

@@ -13,7 +13,9 @@ pub const Code_CODE_ERR: Code = 1;
 pub const Code_CODE_FATAL: Code = 2;
 pub static mut side_effect_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn observe_1(mut v: i32) -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_0))).bind_lvalue(),
+    );
     return v;
 }
 pub unsafe fn returns_one_2() -> i32 {

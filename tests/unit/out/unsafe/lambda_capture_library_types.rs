@@ -67,7 +67,8 @@ unsafe fn main_0() -> i32 {
             let n: i32 = n;
         },
         || -> i32 {
-            return (*n.prefix_inc());
+            return (*(PrefixIncrement::prefix_increment((&mut n).bind_lvalue()).as_ptr()
+                as *mut i32));
         }
     );
     let mut outer: FnPtr<fn() -> i32> = lambda!(

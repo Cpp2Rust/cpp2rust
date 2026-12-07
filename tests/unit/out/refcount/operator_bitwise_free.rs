@@ -13,6 +13,31 @@ pub struct S {
     #[offset(0)]
     pub v: u32,
 }
+operators!(
+    S,
+    bitwise_not = |__return, __lhs| -> S {
+        __return.write(({ operator_bitnot_0((__lhs).clone()) }));
+    },
+    bitwise_and = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_bitand_1((__lhs).clone(), (__rhs).clone()) }));
+    },
+    bitwise_xor = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_bitxor_2((__lhs).clone(), (__rhs).clone()) }));
+    },
+    bitwise_or = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_bitor_3((__lhs).clone(), (__rhs).clone()) }));
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_shl_4((__lhs).clone(), (__rhs.read())) }));
+    },
+    right_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_shr_5((__lhs).clone(), (__rhs.read())) }));
+    },
+);
 pub fn operator_bitnot_0(a: Ptr<S>) -> S {
     return S {
         v: !a.with(|__s| __s.v),
@@ -23,12 +48,12 @@ pub fn operator_bitand_1(a: Ptr<S>, b: Ptr<S>) -> S {
         v: ({ a.with(|__s| __s.v) } & { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_bitor_2(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_bitor_3(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } | { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_bitxor_3(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_bitxor_2(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } ^ { b.with(|__s| __s.v) }),
     };
@@ -52,8 +77,8 @@ fn main_0() -> i32 {
     let b: Value<S> = Rc::new(RefCell::new(S { v: 10_u32 }));
     assert!(({ ({ operator_bitnot_0(a.as_pointer(),) }).v } == !12_u32));
     assert!(({ ({ operator_bitand_1(a.as_pointer(), b.as_pointer(),) }).v } == 8_u32));
-    assert!(({ ({ operator_bitor_2(a.as_pointer(), b.as_pointer(),) }).v } == 14_u32));
-    assert!(({ ({ operator_bitxor_3(a.as_pointer(), b.as_pointer(),) }).v } == 6_u32));
+    assert!(({ ({ operator_bitor_3(a.as_pointer(), b.as_pointer(),) }).v } == 14_u32));
+    assert!(({ ({ operator_bitxor_2(a.as_pointer(), b.as_pointer(),) }).v } == 6_u32));
     assert!(({ ({ operator_shl_4(a.as_pointer(), 2,) }).v } == 48_u32));
     assert!(({ ({ operator_shr_5(a.as_pointer(), 2,) }).v } == 3_u32));
     return 0;

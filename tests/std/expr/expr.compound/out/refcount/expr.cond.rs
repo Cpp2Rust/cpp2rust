@@ -65,12 +65,12 @@ pub struct p7_1_class_prvalue_operands_S {
 impl p7_1_class_prvalue_operands_S {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
-        (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((constructed_2.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((constructed_2.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 pub fn make_3(__return: Ptr<p7_1_class_prvalue_operands_S>, mut v: i32) {

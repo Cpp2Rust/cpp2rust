@@ -50,7 +50,7 @@ fn main_0() -> i32 {
             let counter: Ptr<i32> = counter.as_pointer();
         },
         || {
-            counter.with_mut(|__v| __v.postfix_inc());
+            PrefixIncrement::prefix_increment(((counter).clone()).bind_lvalue());
         }
     )));
     ({ (*bump.borrow()).call() });

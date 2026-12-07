@@ -31,16 +31,16 @@ pub fn from_loop_1(mut n: i32) -> i32 {
         '__entry: {
             ret = 0;
             {
-                let mut i: i32 = 0;
-                'loop_: while (i < n) {
+                let i: Value<i32> = Rc::new(RefCell::new(0));
+                'loop_: while ((*i.borrow()) < n) {
                     'for_body: {
-                        if (i == 3) {
+                        if ((*i.borrow()) == 3) {
                             ret = 7;
                             goto!('out);
                         }
-                        ret += i;
+                        ret += (*i.borrow());
                     }
-                    i.postfix_inc();
+                    PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
                 }
             }
             ret = 999;

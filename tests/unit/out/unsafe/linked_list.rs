@@ -27,7 +27,7 @@ pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
             'for_body: {
                 curr = (*curr).next;
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return curr;

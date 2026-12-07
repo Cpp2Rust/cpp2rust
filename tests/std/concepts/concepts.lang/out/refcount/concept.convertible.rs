@@ -47,7 +47,7 @@ impl p1_convertible_to_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-comparisons!(
+operators!(
     p1_convertible_to_Ratio,
     is_equal = |__lhs, __rhs| {
         ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {

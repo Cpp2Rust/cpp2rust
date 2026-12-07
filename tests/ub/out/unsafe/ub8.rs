@@ -16,6 +16,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
     let mut p: *mut i32 = (&mut x as *mut i32);
-    return (*(*p.prefix_inc()));
+    return (*(*(PrefixIncrement::prefix_increment((&mut p).bind_lvalue()).as_ptr()
+        as *mut *mut i32)));
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -13,11 +13,11 @@ thread_local!(
     pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
 );
 pub fn size_of_2(mut i: i32) -> usize {
-    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
     return ((i * 3) as usize);
 }
 pub fn pick_3(mut i: i32) -> Ptr<i32> {
-    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
@@ -40,10 +40,10 @@ impl Bag {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
-comparisons!(
+operators!(
     Bag,
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
 );
@@ -119,26 +119,30 @@ fn main_0() -> i32 {
     let mut max: Ptr<i32> = {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
-        let mut __best = __it.borrow().clone();
+        let __best: Value<Ptr<i32>> = Rc::new(RefCell::new(__it.borrow().clone()));
         if NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            __it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 if LessThanComparable::is_less(
-                    __best.iter_deref().bind_lvalue_const(),
-                    __it.borrow().iter_deref().bind_lvalue_const(),
+                    Indirection::indirection(__best.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
                 ) {
-                    __best = __it.borrow().clone();
+                    *__best.borrow_mut() = __it.borrow().clone();
                 }
-                __it.borrow_mut().iter_inc();
+                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
         }
-        __best
+        __best.borrow().clone()
     };
     assert!(({ (max).clone() } == { values.decay().offset((1) as isize) }));
     assert!(
@@ -234,12 +238,15 @@ fn main_0() -> i32 {
     assert!((calls_0.with(|rc| *rc.borrow()) == 0));
     let mut largest: usize = 0_usize;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
                 largest = (({
                     let __tmp_15: Value<u64> = Rc::new(RefCell::new((largest as u64)));
-                    (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
+                    (match (
+                        Rc::new(RefCell::new((({ size_of_2({ (*i.borrow()) }) }) as u64)))
+                            .as_pointer(),
+                    ) {
                         (__tmp_14,) => {
                             if LessThanComparable::is_less(
                                 __tmp_15.as_pointer().clone().bind_lvalue_const(),
@@ -254,7 +261,7 @@ fn main_0() -> i32 {
                     .read())
                 }) as usize);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));

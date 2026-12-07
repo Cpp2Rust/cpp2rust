@@ -45,7 +45,7 @@ impl p1_defaulted_three_way_Version {
             && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
     }
 }
-comparisons!(
+operators!(
     p1_defaulted_three_way_Version,
     is_equal = |__lhs, __rhs| {
         ({ p1_defaulted_three_way_Version::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -161,14 +161,16 @@ impl p1_user_written_three_way_Money {
         this: Ptr<Self>,
         other: Ptr<p1_user_written_three_way_Money>,
     ) -> libcc2rs::StrongOrdering {
-        (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (three_way_calls_1.with(|v| v.as_pointer())).bind_lvalue(),
+        );
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.cents)),
             &(other.with(|__s| __s.cents)),
         ));
     }
 }
-comparisons!(
+operators!(
     p1_user_written_three_way_Money,
     is_equal = |__lhs, __rhs| {
         ({ p1_user_written_three_way_Money::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -258,7 +260,7 @@ impl p1_weaker_category_Temperature {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_weaker_category_Temperature,
     is_equal = |__lhs, __rhs| {
         ({ p1_weaker_category_Temperature::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -333,7 +335,7 @@ impl p1_three_way_without_equality_Rank {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_three_way_without_equality_Rank,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(

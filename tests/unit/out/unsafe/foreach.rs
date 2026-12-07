@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 UnsafeCxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut sum: i32 = 0;
@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut x: i32 = (*x.iter_deref());
+        let mut x: i32 = (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
         sum += x;
     }
     assert!(((sum) == (45)));

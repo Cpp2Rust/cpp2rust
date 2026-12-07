@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return 0;

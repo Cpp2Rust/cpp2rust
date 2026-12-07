@@ -42,8 +42,8 @@ unsafe fn main_0() -> i32 {
                 (&__it).bind_lvalue_const(),
                 (&__tmp_1).bind_lvalue_const(),
             ) {
-                __bytes.push(*__it.iter_deref() as u8);
-                __it.iter_inc();
+                __bytes.push(*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() as u8);
+                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }
             __out.write_all(&__bytes);
             __out.try_clone().unwrap()

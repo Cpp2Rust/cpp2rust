@@ -44,7 +44,7 @@ fn main_0() -> i32 {
             let calls: Ptr<i32> = calls.as_pointer();
         },
         |self_: Ptr<FnPtr<Generic>>, mut n: i32| -> i32 {
-            calls.with_mut(|__v| __v.postfix_inc());
+            PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
             if (n <= 2) {
                 return 1;
             }
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
             if (n == 0) {
                 return;
             }
-            depth.with_mut(|__v| __v.postfix_inc());
+            PrefixIncrement::prefix_increment(((depth).clone()).bind_lvalue());
             ({
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)

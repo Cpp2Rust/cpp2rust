@@ -43,6 +43,31 @@ impl S {
         };
     }
 }
+operators!(
+    S,
+    bitwise_not = |__return, __lhs| -> S {
+        __return.write(S::operator_bitnot(&raw const (*__lhs)));
+    },
+    bitwise_and = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_bitand(&raw const (*__lhs), __rhs));
+    },
+    bitwise_xor = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_bitxor(&raw const (*__lhs), __rhs));
+    },
+    bitwise_or = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_bitor(&raw const (*__lhs), __rhs));
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_shl(&raw const (*__lhs), (*__rhs)));
+    },
+    right_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(S::operator_shr(&raw const (*__lhs), (*__rhs)));
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

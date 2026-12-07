@@ -46,7 +46,7 @@ impl S {
         return (((*this).v) != (0));
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal =
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) == (S::to_i32(&raw const (*__rhs),))) },
@@ -60,6 +60,7 @@ comparisons!(
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) <= (S::to_i32(&raw const (*__rhs),))) },
     is_greater_equal =
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) >= (S::to_i32(&raw const (*__rhs),))) },
+    comma = |__lhs, __rhs| -> S { S::operator_comma(&raw const (*__lhs), __rhs,) },
 );
 pub fn main() {
     unsafe {

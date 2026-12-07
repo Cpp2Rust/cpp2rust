@@ -14,7 +14,7 @@ pub unsafe fn bar_1(x: *mut u32) {
     (*x) = (*x).wrapping_add(1_u32);
 }
 pub unsafe fn inc_2(x: *mut i32) {
-    (*x).postfix_inc();
+    PrefixIncrement::prefix_increment((x).bind_lvalue());
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
@@ -205,7 +205,7 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*it.iter_deref()).1
+        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if Cpp17EqualityComparable::is_equal(
@@ -215,7 +215,7 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*const_it.iter_deref()).1
+        (*Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x2) == (0_u32)));
     let mut x3: u32 = if Cpp17EqualityComparable::is_equal(
@@ -224,7 +224,7 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*it.iter_deref()).1
+        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if Cpp17EqualityComparable::is_equal(
@@ -233,7 +233,7 @@ unsafe fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*const_it.iter_deref()).1
+        (*Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x4) == (0_u32)));
     {
@@ -244,7 +244,8 @@ unsafe fn main_0() -> i32 {
         }) = 5_u32
     };
     let mut it4: UnsafeBidirectionalIterator<(i16, u32)> = m.find(&4_i16);
-    let mut p: *mut u32 = (&mut (*it4.iter_deref()).1 as *mut u32);
+    let mut p: *mut u32 =
+        (&mut (*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1 as *mut u32);
     let mut x5: u32 = (*p);
     {
         let mut __tmp_22: i16;
@@ -255,10 +256,10 @@ unsafe fn main_0() -> i32 {
             }) == (5_u32))
         )
     };
-    assert!((((*it4.iter_deref()).1) == (5_u32)));
+    assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (5_u32)));
     assert!(((*p) == (5_u32)));
     assert!(((x5) == (5_u32)));
-    (*p).prefix_inc();
+    PrefixIncrement::prefix_increment((p).bind_lvalue());
     {
         let mut __tmp_23: i16;
         assert!(
@@ -268,12 +269,14 @@ unsafe fn main_0() -> i32 {
             }) == (6_u32))
         )
     };
-    assert!((((*it4.iter_deref()).1) == (6_u32)));
+    assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (6_u32)));
     assert!(((*p) == (6_u32)));
     assert!(((x5) == (5_u32)));
     let mut const_it4: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&4_i16));
-    assert!((((*const_it4.iter_deref()).1) == (6_u32)));
+    assert!(
+        (((*Indirection::indirection((&mut const_it4).bind_lvalue_const()).as_ptr()).1) == (6_u32))
+    );
     let r: *mut UnsafeMap<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
     assert!(NotEqualComparable::is_not_equal(
@@ -342,9 +345,9 @@ unsafe fn main_0() -> i32 {
     assert!(((m.len()) == (3_usize)));
     let mut k: i32 = 0;
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (5_u32)));
-    k.prefix_inc();
+    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
-    k.prefix_inc();
+    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: UnsafeMap<i32, (i32, bool)> = UnsafeMap::new();
     assert!(((m2.len()) == (0_usize)));
@@ -363,7 +366,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
         }
     }
     {
@@ -375,7 +378,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
         }
     }
     {
@@ -387,7 +390,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
         }
     }
     {
@@ -399,13 +402,14 @@ unsafe fn main_0() -> i32 {
                     || false,
                 )) = ((i).wrapping_rem(2_u32) != 0);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((m2.len()) == (UnsafeCxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
     'loop_: for pair in IterRange::new(m2.begin(), m2.end()) {
-        let pair: *mut (i32, bool) = &mut (*pair.iter_deref());
+        let pair: *mut (i32, bool) =
+            &mut (*Indirection::indirection((&mut pair).bind_lvalue_const()).as_ptr());
         assert!((((*pair).0) > (last)));
         assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
         last = (*pair).0;
@@ -413,10 +417,15 @@ unsafe fn main_0() -> i32 {
     let mut m3: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     let mut inserted: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 2));
     assert!(((inserted.1) as bool));
-    assert!((((*inserted.0.iter_deref()).1) == (2)));
+    assert!(
+        (((*Indirection::indirection((&mut inserted.0).bind_lvalue_const()).as_ptr()).1) == (2))
+    );
     let mut not_inserted: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 3));
     assert!(!(not_inserted.1));
-    assert!((((*not_inserted.0.iter_deref()).1) == (2)));
+    assert!(
+        (((*Indirection::indirection((&mut not_inserted.0).bind_lvalue_const()).as_ptr()).1)
+            == (2))
+    );
     m3.emplace(match ((&mut { (4, 5) } as *mut (i32, i32)),) {
         (__tmp_38,) => {
             object!(__first, i32, |__this| ConstructibleFrom::construct(
@@ -456,11 +465,11 @@ unsafe fn main_0() -> i32 {
         let _ = <UnsafeBidirectionalIterator<(i32, i32)>>::from(m3.end());
         m3.emplace((6, 7)).0
     };
-    assert!((((*hinted.iter_deref()).1) == (7)));
+    assert!((((*Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr()).1) == (7)));
     let mut key1: i32 = 1;
     let mut tried: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.try_emplace(key1, || 9);
     assert!(!(tried.1));
-    assert!((((*tried.0.iter_deref()).1) == (2)));
+    assert!((((*Indirection::indirection((&mut tried.0).bind_lvalue_const()).as_ptr()).1) == (2)));
     let mut key8: i32 = 8;
     let mut tried_new: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.try_emplace(key8, || 9);
     assert!(((tried_new.1) as bool));
@@ -545,21 +554,17 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((points.len()) == (2_usize)));
     let mut mi: UnsafeBidirectionalIterator<(i32, i32)> = m3.begin();
-    let mr: *mut UnsafeBidirectionalIterator<(i32, i32)> = &mut (*{
-        mi.iter_inc();
-        &mut mi
-    });
+    let mr: *mut UnsafeBidirectionalIterator<(i32, i32)> =
+        &mut (*PrefixIncrement::prefix_increment((&mut mi).bind_lvalue()).as_ptr());
     assert!(
         ((mr) == (&mut mi as *mut UnsafeBidirectionalIterator<(i32, i32)>))
-            && (((*mi.iter_deref()).0) == (4))
+            && (((*Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr()).0) == (4))
     );
-    let md: *mut UnsafeBidirectionalIterator<(i32, i32)> = &mut (*{
-        mi.iter_dec();
-        &mut mi
-    });
+    let md: *mut UnsafeBidirectionalIterator<(i32, i32)> =
+        &mut (*PrefixDecrement::prefix_decrement((&mut mi).bind_lvalue()).as_ptr());
     assert!(
         ((md) == (&mut mi as *mut UnsafeBidirectionalIterator<(i32, i32)>))
-            && (((*mi.iter_deref()).0) == (1))
+            && (((*Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr()).0) == (1))
     );
     k = 0;
     let value_0: *const u32 = &raw const (*m.get(&(k as i16)).expect("out of range!")).1;
@@ -618,11 +623,13 @@ unsafe fn main_0() -> i32 {
         };
         {
             let mut __tmp_50: i64;
-            (*{
-                __tmp_50 = 3_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_50, |__k| cpp_move!(__k), || 0_i32))
-            })
-            .postfix_inc()
+            PrefixIncrement::prefix_increment(
+                ({
+                    __tmp_50 = 3_i64;
+                    &mut (*t.subscript_move(&mut __tmp_50, |__k| cpp_move!(__k), || 0_i32))
+                })
+                .bind_lvalue(),
+            )
         };
         let r: *mut i32 = {
             let mut __tmp_51: i64;

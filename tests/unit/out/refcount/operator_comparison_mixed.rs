@@ -33,7 +33,7 @@ impl S {
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
-comparisons!(
+operators!(
     S,
     i32,
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs.read()),) }) },
@@ -43,7 +43,7 @@ comparisons!(
     is_less_equal =
         |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
 );
-comparisons!(
+operators!(
     i32,
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs.read()), (__rhs).clone(),) }) },
@@ -53,7 +53,7 @@ comparisons!(
     is_less_equal =
         |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
 );
-comparisons!(
+operators!(
     S,
     f64,
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
@@ -64,7 +64,7 @@ comparisons!(
     is_less_equal =
         |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
 );
-comparisons!(
+operators!(
     f64,
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) },
@@ -75,7 +75,7 @@ comparisons!(
     is_less_equal =
         |__lhs, __rhs| { ({ operator_le_4(((__lhs.read()) as i64), (__rhs).clone(),) }) },
 );
-comparisons!(
+operators!(
     S,
     i64,
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
@@ -85,7 +85,7 @@ comparisons!(
     is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
     is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs.read()),) }) },
 );
-comparisons!(
+operators!(
     i64,
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone(),) }) },
@@ -95,12 +95,12 @@ comparisons!(
     is_greater = |__lhs, __rhs| { ({ operator_gt_3(((__lhs.read()) as f64), (__rhs).clone(),) }) },
     is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs.read()), (__rhs).clone(),) }) },
 );
-comparisons!(
+operators!(
     S,
     Ptr<i8>,
     is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs.read()),) }) },
 );
-comparisons!(
+operators!(
     Ptr<i8>,
     S,
     is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) },

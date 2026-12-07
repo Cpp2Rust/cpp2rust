@@ -9,8 +9,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn strlen_0(mut ptr: *mut libc::c_char) -> u32 {
     let mut count: u32 = 0_u32;
-    'loop_: while (((*ptr.postfix_inc()) as i32) != (('\0' as libc::c_char) as i32)) {
-        count.prefix_inc();
+    'loop_: while (((*{
+        let mut __v: *mut libc::c_char = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(&raw mut __v, (&mut ptr).bind_lvalue());
+        __v
+    }) as i32)
+        != (('\0' as libc::c_char) as i32))
+    {
+        PrefixIncrement::prefix_increment((&mut count).bind_lvalue());
     }
     return count;
 }

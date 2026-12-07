@@ -11,7 +11,9 @@ pub static mut scaled_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn scaled_2(mut amount: i32) -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0))).bind_lvalue(),
+    );
     return ((amount) * (10));
 }
 pub unsafe fn total_3(mut base: i32) -> i32 {
@@ -35,7 +37,10 @@ pub unsafe fn test_4() {
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn next_ticket_6() -> i32 {
-    return ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)).prefix_inc())
+    return ((*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5))).bind_lvalue(),
+    )
+    .as_ptr() as *mut i32))
         * (100));
 }
 pub unsafe fn issue_7(mut ticket: i32) -> i32 {
@@ -98,7 +103,11 @@ pub unsafe fn test_11() {
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn count_default_13() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)).prefix_inc());
+    return (*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)))
+            .bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
 }
 pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return (((first) * (100)) + (second));
@@ -157,7 +166,12 @@ pub unsafe fn test_17() {
     assert!(((combine_14(3, 9,)) == (309)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (2)));
     let mut first: i32 = 0;
-    assert!(((combine_14((*first.prefix_inc()), count_default_13(),)) == (103)));
+    assert!(
+        ((combine_14(
+            (*(PrefixIncrement::prefix_increment((&mut first).bind_lvalue()).as_ptr() as *mut i32)),
+            count_default_13(),
+        )) == (103))
+    );
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
     object!(
@@ -233,11 +247,20 @@ pub unsafe fn test_20() {
     };
     {
         let mut __tmp_0 = { UnsafeCxxVector::begin((&mut values).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut values).bind_lvalue()).iter_distance(&__tmp_0);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut values).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const _;
-            let __b = __tmp_0.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__b, __a) {
@@ -248,10 +271,10 @@ pub unsafe fn test_20() {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(((*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (5)));

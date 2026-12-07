@@ -66,8 +66,8 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     let mut w: i32 = {
         {
-            counter.postfix_inc();
-            counter.postfix_inc()
+            PrefixIncrement::prefix_increment((&mut counter).bind_lvalue());
+            PrefixIncrement::prefix_increment((&mut counter).bind_lvalue())
         };
         counter
     };

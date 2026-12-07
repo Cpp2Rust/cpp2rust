@@ -11,6 +11,12 @@ use std::rc::Rc;
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
 pub struct Probe {}
+operators!(
+    Probe,
+    prefix_increment = |__lhs| -> LvalueRef<Probe> {
+        (LvalueRef::bind(&mut (*Probe::operator_inc(&raw mut (*__lhs)))))
+    },
+);
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]

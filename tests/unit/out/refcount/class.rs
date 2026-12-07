@@ -66,19 +66,15 @@ pub struct Counter {
 }
 impl Counter {
     pub fn Get(this: Ptr<Self>) -> i32 {
-        field!(this, calls).with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        PrefixIncrement::prefix_increment((field_ptr!(this, calls)).bind_lvalue());
         return this.with(|__s| __s.v);
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
-        field!(this, calls).with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        PrefixIncrement::prefix_increment((field_ptr!(this, calls)).bind_lvalue());
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-comparisons!(
+operators!(
     Counter,
     is_equal = |__lhs, __rhs| { ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );

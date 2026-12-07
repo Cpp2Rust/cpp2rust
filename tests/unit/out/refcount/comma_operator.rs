@@ -66,8 +66,8 @@ fn main_0() -> i32 {
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     let mut w: i32 = {
         {
-            (*counter.borrow_mut()).postfix_inc();
-            (*counter.borrow_mut()).postfix_inc()
+            PrefixIncrement::prefix_increment((counter.as_pointer()).bind_lvalue());
+            PrefixIncrement::prefix_increment((counter.as_pointer()).bind_lvalue())
         };
         (*counter.borrow())
     };

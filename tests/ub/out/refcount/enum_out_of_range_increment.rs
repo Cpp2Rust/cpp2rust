@@ -15,9 +15,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut c: color = color_BLUE;
-    c.postfix_inc();
-    return if ((c as u32) == ((color_RED as i32) as u32)) {
+    let c: Value<color> = Rc::new(RefCell::new(color_BLUE));
+    PrefixIncrement::prefix_increment((c.as_pointer()).bind_lvalue());
+    return if (((*c.borrow()) as u32) == ((color_RED as i32) as u32)) {
         0
     } else {
         1

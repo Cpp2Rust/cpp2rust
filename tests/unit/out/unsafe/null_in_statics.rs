@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut pp_4)).is_null());
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut cp_explicit_null_6)).is_null());

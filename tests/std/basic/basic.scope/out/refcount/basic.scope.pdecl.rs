@@ -163,15 +163,15 @@ pub fn test_6() {
 }
 pub fn test_7() {
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([2, 5, 9])));
-    let mut steps: i32 = 0;
+    let steps: Value<i32> = Rc::new(RefCell::new(0));
     let mut sum: i32 = 0;
     'loop_: for values in IterRange::new(values.decay(), values.decay().offset((3_i64) as isize)) {
         let mut values: i32 = (values.read());
         values *= 2;
-        steps.prefix_inc();
+        PrefixIncrement::prefix_increment((steps.as_pointer()).bind_lvalue());
         sum += values;
     }
-    assert!((steps == 3));
+    assert!(({ ((*steps.borrow()) == 3) }));
     assert!((sum == 32));
     assert!(({ ((*values.borrow())[(0) as usize] == 2) }));
     assert!(({ ((*values.borrow())[(1) as usize] == 5) }));

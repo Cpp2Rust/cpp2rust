@@ -13,65 +13,105 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-pub fn operator_add_0(a: Ptr<S>, b: Ptr<S>) -> S {
+operators!(
+    S,
+    unary_plus = |__return, __lhs| -> S {
+        __return.write(({ operator_pos_0((__lhs).clone()) }));
+    },
+    unary_minus = |__return, __lhs| -> S {
+        __return.write(({ operator_neg_1((__lhs).clone()) }));
+    },
+    prefix_increment =
+        |__lhs| -> LvalueRef<S> { (LvalueRef::bind(({ operator_inc_2((__lhs).clone(),) }))) },
+    postfix_increment = |__return, __lhs| -> S {
+        __return.write(({ operator_post_inc_3((__lhs).clone(), 0) }));
+    },
+    prefix_decrement =
+        |__lhs| -> LvalueRef<S> { (LvalueRef::bind(({ operator_dec_4((__lhs).clone(),) }))) },
+    postfix_decrement = |__return, __lhs| -> S {
+        __return.write(({ operator_post_dec_5((__lhs).clone(), 0) }));
+    },
+    multiplication = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_mul_6((__lhs).clone(), (__rhs).clone()) }));
+    },
+    division = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_div_7((__lhs).clone(), (__rhs).clone()) }));
+    },
+    remainder = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_rem_8((__lhs).clone(), (__rhs).clone()) }));
+    },
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_add_9((__lhs).clone(), (__rhs).clone()) }));
+    },
+    subtraction = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_sub_10((__lhs).clone(), (__rhs).clone()) }));
+    },
+);
+operators!(
+    S,
+    i32,
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_add_11((__lhs).clone(), (__rhs.read())) }));
+    },
+);
+operators!(
+    i32,
+    S,
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(({ operator_add_12((__lhs.read()), (__rhs).clone()) }));
+    },
+);
+pub fn operator_add_9(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } + { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_sub_1(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_sub_10(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } - { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_mul_2(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_mul_6(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } * { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_div_3(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_div_7(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_rem_4(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_rem_8(a: Ptr<S>, b: Ptr<S>) -> S {
     return S {
         v: ({ a.with(|__s| __s.v) } % { b.with(|__s| __s.v) }),
     };
 }
-pub fn operator_pos_5(a: Ptr<S>) -> S {
+pub fn operator_pos_0(a: Ptr<S>) -> S {
     return S {
         v: a.with(|__s| __s.v),
     };
 }
-pub fn operator_neg_6(a: Ptr<S>) -> S {
+pub fn operator_neg_1(a: Ptr<S>) -> S {
     return S {
         v: -a.with(|__s| __s.v),
     };
 }
-pub fn operator_inc_7(a: Ptr<S>) -> Ptr<S> {
-    field!(a, v).with_mut(|__v| {
-        __v.prefix_inc();
-    });
+pub fn operator_inc_2(a: Ptr<S>) -> Ptr<S> {
+    PrefixIncrement::prefix_increment((field_ptr!(a, v)).bind_lvalue());
     return (a).clone();
 }
-pub fn operator_post_inc_8(a: Ptr<S>, mut _a1: i32) -> S {
+pub fn operator_post_inc_3(a: Ptr<S>, mut _a1: i32) -> S {
     let mut old: S = (*a.upgrade().deref());
-    field!(a, v).with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment((field_ptr!(a, v)).bind_lvalue());
     return old;
 }
-pub fn operator_dec_9(a: Ptr<S>) -> Ptr<S> {
-    field!(a, v).with_mut(|__v| {
-        __v.prefix_dec();
-    });
+pub fn operator_dec_4(a: Ptr<S>) -> Ptr<S> {
+    PrefixDecrement::prefix_decrement((field_ptr!(a, v)).bind_lvalue());
     return (a).clone();
 }
-pub fn operator_post_dec_10(a: Ptr<S>, mut _a1: i32) -> S {
+pub fn operator_post_dec_5(a: Ptr<S>, mut _a1: i32) -> S {
     let mut old: S = (*a.upgrade().deref());
-    field!(a, v).with_mut(|__v| {
-        __v.prefix_dec();
-    });
+    PrefixDecrement::prefix_decrement((field_ptr!(a, v)).bind_lvalue());
     return old;
 }
 pub fn operator_add_11(a: Ptr<S>, mut b: i32) -> S {
@@ -91,18 +131,18 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 7 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    assert!(({ ({ operator_add_0(a.as_pointer(), b.as_pointer(),) }).v } == 9));
-    assert!(({ ({ operator_sub_1(a.as_pointer(), b.as_pointer(),) }).v } == 5));
-    assert!(({ ({ operator_mul_2(a.as_pointer(), b.as_pointer(),) }).v } == 14));
-    assert!(({ ({ operator_div_3(a.as_pointer(), b.as_pointer(),) }).v } == 3));
-    assert!(({ ({ operator_rem_4(a.as_pointer(), b.as_pointer(),) }).v } == 1));
-    assert!(({ ({ operator_pos_5(a.as_pointer(),) }).v } == 7));
-    assert!(({ ({ operator_neg_6(a.as_pointer(),) }).v } == -7_i32));
-    assert!((({ operator_inc_7(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ operator_post_inc_8(a.as_pointer(), 0,) }).v } == 8));
+    assert!(({ ({ operator_add_9(a.as_pointer(), b.as_pointer(),) }).v } == 9));
+    assert!(({ ({ operator_sub_10(a.as_pointer(), b.as_pointer(),) }).v } == 5));
+    assert!(({ ({ operator_mul_6(a.as_pointer(), b.as_pointer(),) }).v } == 14));
+    assert!(({ ({ operator_div_7(a.as_pointer(), b.as_pointer(),) }).v } == 3));
+    assert!(({ ({ operator_rem_8(a.as_pointer(), b.as_pointer(),) }).v } == 1));
+    assert!(({ ({ operator_pos_0(a.as_pointer(),) }).v } == 7));
+    assert!(({ ({ operator_neg_1(a.as_pointer(),) }).v } == -7_i32));
+    assert!((({ operator_inc_2(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
+    assert!(({ ({ operator_post_inc_3(a.as_pointer(), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 9));
-    assert!((({ operator_dec_9(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
-    assert!(({ ({ operator_post_dec_10(a.as_pointer(), 0,) }).v } == 8));
+    assert!((({ operator_dec_4(a.as_pointer(),) }).with(|__s| (__s).v) == 8));
+    assert!(({ ({ operator_post_dec_5(a.as_pointer(), 0,) }).v } == 8));
     assert!(({ (*a.borrow()).v } == 7));
     assert!(({ ({ operator_add_11(a.as_pointer(), 1,) }).v } == 8));
     assert!(({ ({ operator_add_12(1, a.as_pointer(),) }).v } == 8));

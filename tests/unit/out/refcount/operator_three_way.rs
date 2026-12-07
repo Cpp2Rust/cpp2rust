@@ -27,7 +27,7 @@ impl S {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ S::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },

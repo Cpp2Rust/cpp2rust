@@ -11,62 +11,65 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut out: i32 = 0;
-    let mut i: i32 = 0;
-    'loop_: while (i < 10) {
-        if ((i % 2) == 0) {
-            i.prefix_inc();
+    let out: Value<i32> = Rc::new(RefCell::new(0));
+    let i: Value<i32> = Rc::new(RefCell::new(0));
+    'loop_: while ((*i.borrow()) < 10) {
+        if (((*i.borrow()) % 2) == 0) {
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             continue 'loop_;
         }
-        out.prefix_inc();
-        i.prefix_inc();
+        PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
+        PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
     }
     {
-        let mut j: i32 = 0;
-        'loop_: while (j < 10) {
+        let j: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*j.borrow()) < 10) {
             'for_body: {
-                if ((i % 2) == 0) {
+                if (((*i.borrow()) % 2) == 0) {
                     break 'for_body;
                 }
-                out.prefix_inc();
+                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
             }
-            j.postfix_inc();
+            PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut k1: i32 = 0;
-        'loop_: while (k1 < 5) {
+        let k1: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*k1.borrow()) < 5) {
             'for_body: {
                 {
-                    let mut k2: i32 = 0;
-                    'loop_: while (k2 < 5) {
+                    let k2: Value<i32> = Rc::new(RefCell::new(0));
+                    'loop_: while ((*k2.borrow()) < 5) {
                         'for_body: {
-                            let mut k3: i32 = 0;
-                            'loop_: while (k3 < 5) {
-                                if ((((k1 + k2) + k3) % 2) == 0) {
-                                    k3.postfix_inc();
+                            let k3: Value<i32> = Rc::new(RefCell::new(0));
+                            'loop_: while ((*k3.borrow()) < 5) {
+                                if (((((*k1.borrow()) + (*k2.borrow())) + (*k3.borrow())) % 2) == 0)
+                                {
+                                    PrefixIncrement::prefix_increment(
+                                        (k3.as_pointer()).bind_lvalue(),
+                                    );
                                     continue 'loop_;
                                 }
-                                out.prefix_inc();
-                                k3.postfix_inc();
+                                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
+                                PrefixIncrement::prefix_increment((k3.as_pointer()).bind_lvalue());
                             }
-                            if (((k1 + k2) % 2) == 0) {
+                            if ((((*k1.borrow()) + (*k2.borrow())) % 2) == 0) {
                                 break 'for_body;
                             }
-                            out.prefix_inc();
+                            PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
                         }
-                        k2.postfix_inc();
+                        PrefixIncrement::prefix_increment((k2.as_pointer()).bind_lvalue());
                     }
                 }
-                if ((k1 % 2) == 0) {
+                if (((*k1.borrow()) % 2) == 0) {
                     break 'for_body;
                 }
-                out.prefix_inc();
+                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
             }
-            k1.postfix_inc();
+            PrefixIncrement::prefix_increment((k1.as_pointer()).bind_lvalue());
         }
     }
-    assert!((out == 81));
+    assert!(({ ((*out.borrow()) == 81) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

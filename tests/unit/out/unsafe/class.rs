@@ -66,15 +66,15 @@ pub struct Counter {
 }
 impl Counter {
     pub unsafe fn Get(this: *const Self) -> i32 {
-        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(((&raw const (*this).calls).cast_mut()).bind_lvalue());
         return (*this).v;
     }
     pub unsafe fn operator_eq(this: *const Self, o: *const Counter) -> bool {
-        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(((&raw const (*this).calls).cast_mut()).bind_lvalue());
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons!(
+operators!(
     Counter,
     is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
 );

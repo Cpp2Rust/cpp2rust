@@ -10,11 +10,15 @@ use std::rc::Rc;
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
 pub unsafe fn size_of_2(mut i: i32) -> usize {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))).bind_lvalue(),
+    );
     return (((i) * (3)) as usize);
 }
 pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))).bind_lvalue(),
+    );
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
 }
 #[repr(C)]
@@ -36,10 +40,12 @@ impl Bag {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0))).bind_lvalue(),
+        );
     }
 }
-comparisons!(
+operators!(
     Bag,
     is_less = |__lhs, __rhs| {
         ({
@@ -128,18 +134,22 @@ unsafe fn main_0() -> i32 {
             (&__tmp_3).bind_lvalue_const(),
         ) {
             let mut __it = __tmp_2;
-            __it.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             while NotEqualComparable::is_not_equal(
                 (&__it).bind_lvalue_const(),
                 (&__tmp_3).bind_lvalue_const(),
             ) {
                 if LessThanComparable::is_less(
-                    __best.iter_deref().bind_lvalue_const(),
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__best).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                 ) {
                     __best = __it.clone();
                 }
-                __it.iter_inc();
+                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }
         }
         __best
@@ -247,7 +257,7 @@ unsafe fn main_0() -> i32 {
                     })
                 }) as usize);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(

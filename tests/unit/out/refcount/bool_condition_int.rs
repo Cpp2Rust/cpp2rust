@@ -41,23 +41,23 @@ fn main_0() -> i32 {
     if (ch != 0) {
         assert!(true);
     }
-    let mut loop_count: i32 = 0;
-    let mut counter: i32 = 3;
-    'loop_: while (counter != 0) {
-        counter.prefix_dec();
-        loop_count.prefix_inc();
+    let loop_count: Value<i32> = Rc::new(RefCell::new(0));
+    let counter: Value<i32> = Rc::new(RefCell::new(3));
+    'loop_: while ((*counter.borrow()) != 0) {
+        PrefixDecrement::prefix_decrement((counter.as_pointer()).bind_lvalue());
+        PrefixIncrement::prefix_increment((loop_count.as_pointer()).bind_lvalue());
     }
-    assert!((loop_count == 3));
+    assert!(({ ((*loop_count.borrow()) == 3) }));
     {
-        let mut i: i32 = 5;
-        'loop_: while (i != 0) {
+        let i: Value<i32> = Rc::new(RefCell::new(5));
+        'loop_: while ((*i.borrow()) != 0) {
             'for_body: {
-                loop_count.prefix_inc();
+                PrefixIncrement::prefix_increment((loop_count.as_pointer()).bind_lvalue());
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
         }
     }
-    assert!((loop_count == 8));
+    assert!(({ ((*loop_count.borrow()) == 8) }));
     let mut t: i32 = if (n != 0) { 100 } else { 200 };
     assert!((t == 100));
     let mut t2: i32 = if (zero != 0) { 100 } else { 200 };

@@ -9,15 +9,15 @@ use std::rc::{Rc, Weak};
 pub fn loopctl_0() -> i32 {
     let mut sum: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 5) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 5) {
             'for_body: {
                 goto_block!({
                     '__entry: {
-                        if (i == 1) {
+                        if ((*i.borrow()) == 1) {
                             break 'for_body;
                         }
-                        if (i == 4) {
+                        if ((*i.borrow()) == 4) {
                             break 'loop_;
                         }
                         goto!('add);
@@ -27,7 +27,7 @@ pub fn loopctl_0() -> i32 {
                     }
                 });
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return sum;

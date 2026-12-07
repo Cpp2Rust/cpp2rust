@@ -15,7 +15,7 @@ pub unsafe fn sum_bytes_0(mut buf: *const libc::c_char, mut len: u32) -> i32 {
             'for_body: {
                 sum += (((*buf.offset((i) as isize)) as u8) as i32);
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return sum;

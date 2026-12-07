@@ -47,11 +47,20 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut __tmp_3 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_3);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_3).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Item {
+            Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_3.iter_at(__x) as *const _;
-            let __b = __tmp_3.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__b, __a) {
@@ -62,10 +71,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_3.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_3.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (1)));
@@ -73,11 +82,20 @@ unsafe fn main_0() -> i32 {
     assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (3)));
     {
         let mut __tmp_4 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_4);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_4).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Item {
+            Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_4.iter_at(__x) as *const _;
-            let __b = __tmp_4.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool).call(__b, __a)
@@ -89,10 +107,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_4.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_4.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (3)));

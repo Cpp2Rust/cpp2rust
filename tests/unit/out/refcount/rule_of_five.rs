@@ -34,54 +34,62 @@ impl Buffer {
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(size);
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
+                    array_elem!(this, data, (*i.borrow())).write({
+                        if ((*i.borrow()) < size) {
+                            (*i.borrow())
+                        } else {
+                            -1_i32
+                        }
+                    });
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((alive_0.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_pointer();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(o.with(|__s| __s.size));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, (*i.borrow()))
+                        .write({ (array_elem!(o, data, (*i.borrow())).read()) });
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((alive_0.with(|v| v.as_pointer())).bind_lvalue());
+        PrefixIncrement::prefix_increment((copies_1.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Buffer>) {
         let o = o.as_pointer();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(o.with(|__s| __s.size));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
-                    array_elem!(o, data, i).write(-1_i32);
+                    array_elem!(this, data, (*i.borrow()))
+                        .write({ (array_elem!(o, data, (*i.borrow())).read()) });
+                    array_elem!(o, data, (*i.borrow())).write(-1_i32);
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         field!(o, size).write(0);
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
-        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((alive_0.with(|v| v.as_pointer())).bind_lvalue());
+        PrefixIncrement::prefix_increment((moves_2.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 impl Destructible for Buffer {
     fn destroy(this: Ptr<Self>) {
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
+        PrefixDecrement::prefix_decrement((alive_0.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 impl CopyAssignable for Buffer {
@@ -92,15 +100,16 @@ impl CopyAssignable for Buffer {
         }
         field!(this, size).write(o.with(|__s| __s.size));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, (*i.borrow()))
+                        .write({ (array_elem!(o, data, (*i.borrow())).read()) });
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copies_1.with(|v| v.as_pointer())).bind_lvalue());
         return (this).clone();
     }
 }
@@ -112,17 +121,18 @@ impl MoveAssignable for Buffer {
         }
         field!(this, size).write(o.with(|__s| __s.size));
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
-                    array_elem!(o, data, i).write(-1_i32);
+                    array_elem!(this, data, (*i.borrow()))
+                        .write({ (array_elem!(o, data, (*i.borrow())).read()) });
+                    array_elem!(o, data, (*i.borrow())).write(-1_i32);
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         field!(o, size).write(0);
-        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((moves_2.with(|v| v.as_pointer())).bind_lvalue());
         return (this).clone();
     }
 }

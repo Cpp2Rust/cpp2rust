@@ -15,10 +15,10 @@ pub struct Test {
 }
 impl Test {
     pub fn inc(this: Ptr<Self>) {
-        field!(this, x).with_mut(|__v| __v.postfix_inc());
+        PrefixIncrement::prefix_increment((field_ptr!(this, x)).bind_lvalue());
     }
     pub fn dec(this: Ptr<Self>) {
-        field!(this, x).with_mut(|__v| __v.postfix_dec());
+        PrefixDecrement::prefix_decrement((field_ptr!(this, x)).bind_lvalue());
     }
     pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
         return (field_ptr!(this, x));
@@ -28,13 +28,13 @@ impl Test {
     }
 }
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
-    let mut x: i32 = 1;
+    let x: Value<i32> = Rc::new(RefCell::new(1));
     let mut y: i32 = 2;
-    x.prefix_inc();
-    ({ Test::update((t).clone(), x, y) });
-    x = t.with(|__s| (__s).x);
+    PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue());
+    ({ Test::update((t).clone(), { (*x.borrow()) }, y) });
+    (*x.borrow_mut()) = t.with(|__s| (__s).x);
     y = t.with(|__s| __s.x);
-    ({ Test::update((t).clone(), x, y) });
+    ({ Test::update((t).clone(), { (*x.borrow()) }, y) });
     return t;
 }
 pub fn main() {

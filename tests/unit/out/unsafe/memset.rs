@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 sum += (*arr.offset((i) as isize));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     {

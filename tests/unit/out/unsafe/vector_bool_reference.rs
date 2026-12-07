@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(!(*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     let mut it: UnsafeRandomAccessIterator<bool> = UnsafeCxxVector::begin((&mut v1).bind_lvalue());
-    let mut r2: *mut bool = it.iter_deref();
+    let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
     {
         *r2 = true;
         r2
@@ -60,7 +60,14 @@ unsafe fn main_0() -> i32 {
         };
         let mut i: i32 = 0;
         let mut b: bool = *match ((&mut {
-            UnsafeCxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))
+            UnsafeCxxVector::element(
+                (&mut v).bind_lvalue(),
+                ({
+                    let mut __v: i32 = ZeroInitialization::zero_init();
+                    PostfixIncrement::postfix_increment(&raw mut __v, (&mut i).bind_lvalue());
+                    __v
+                } as usize),
+            )
         } as *mut *mut bool),)
         {
             (__tmp_1,) => {

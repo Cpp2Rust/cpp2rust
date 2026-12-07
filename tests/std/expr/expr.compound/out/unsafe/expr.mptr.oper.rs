@@ -52,12 +52,18 @@ pub static mut object_4: std::cell::LazyCell<p4_object_expression_sequenced_firs
     });
 pub unsafe fn select_object_5() -> *mut p4_object_expression_sequenced_first_HasValue {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut object_stamp_2)) =
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
+        (*(PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1))).bind_lvalue(),
+        )
+        .as_ptr() as *mut i32));
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut object_4));
 }
 pub unsafe fn select_member_6() -> DataMemberPointer {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) =
-        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1)).prefix_inc());
+        (*(PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut sequence_1))).bind_lvalue(),
+        )
+        .as_ptr() as *mut i32));
     return DataMemberPointer::from_offset(::std::mem::offset_of!(
         p4_object_expression_sequenced_first_HasValue,
         value
@@ -117,14 +123,18 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9))).bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_3(
         this: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10))).bind_lvalue(),
+        );
     }
 }
 #[repr(C)]

@@ -41,7 +41,7 @@ pub unsafe fn from_loop_1(mut n: i32) -> i32 {
                         }
                         ret += i;
                     }
-                    i.postfix_inc();
+                    PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
                 }
             }
             ret = 999;

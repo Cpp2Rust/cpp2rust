@@ -78,10 +78,16 @@ impl MinHeap {
                 left: Ptr::<MinHeapNode>::null(),
                 right: Ptr::<MinHeapNode>::null(),
             });
-        return (this
-            .with(|__s| __s.alloc.clone())
-            .decay()
-            .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
+        return (this.with(|__s| __s.alloc.clone()).decay().offset(
+            ({
+                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                PostfixIncrement::postfix_increment(
+                    Ptr::clone(&__v.as_pointer()),
+                    (field_ptr!(this, next)).bind_lvalue(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } as usize),
+        ));
     }
     pub fn Heapify(this: Ptr<Self>, mut idx: i32) {
         let mut smallest: i32 = idx;
@@ -143,9 +149,7 @@ impl MinHeap {
             .decay()
             .offset(0_usize)
             .read());
-        field!(this, size).with_mut(|__v| {
-            __v.prefix_dec();
-        });
+        PrefixDecrement::prefix_decrement((field_ptr!(this, size)).bind_lvalue());
         this.with(|__s| __s.arr.clone())
             .decay()
             .offset(0_usize)
@@ -160,9 +164,7 @@ impl MinHeap {
         return out;
     }
     pub fn Insert(this: Ptr<Self>, mut node: Ptr<MinHeapNode>) {
-        field!(this, size).with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        PrefixIncrement::prefix_increment((field_ptr!(this, size)).bind_lvalue());
         let mut i: i32 = (this.with(|__s| __s.size) - 1);
         'loop_: while (i != 0)
             && ({ node.with(|__s| __s.freq) } < {
@@ -198,31 +200,51 @@ impl MinHeap {
         mut n: i32,
     ) {
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < n) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < n) {
                 'for_body: {
                     let __rhs = ({
                         MinHeap::Alloc(
                             this.clone(),
-                            (({ (*data.upgrade().deref()).decay().offset((i as usize)) }).read()),
-                            (({ (*freq.upgrade().deref()).decay().offset((i as usize)) }).read()),
+                            (({
+                                (*data.upgrade().deref())
+                                    .decay()
+                                    .offset(({ ((*i.borrow()) as usize) }))
+                            })
+                            .read()),
+                            (({
+                                (*freq.upgrade().deref())
+                                    .decay()
+                                    .offset(({ ((*i.borrow()) as usize) }))
+                            })
+                            .read()),
                         )
                     });
                     this.with(|__s| __s.arr.clone())
                         .decay()
-                        .offset((field!(this, size).with_mut(|__v| __v.postfix_inc()) as usize))
+                        .offset(
+                            ({
+                                let __v: Value<i32> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                PostfixIncrement::postfix_increment(
+                                    Ptr::clone(&__v.as_pointer()),
+                                    (field_ptr!(this, size)).bind_lvalue(),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            } as usize),
+                        )
                         .write(__rhs);
                 }
-                i.prefix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         {
-            let mut i: i32 = ((this.with(|__s| __s.size) - 2) / 2);
-            'loop_: while (i >= 0) {
+            let i: Value<i32> = Rc::new(RefCell::new(((this.with(|__s| __s.size) - 2) / 2)));
+            'loop_: while ((*i.borrow()) >= 0) {
                 'for_body: {
-                    ({ MinHeap::Heapify(this.clone(), i) });
+                    ({ MinHeap::Heapify(this.clone(), { (*i.borrow()) }) });
                 }
-                i.prefix_dec();
+                PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
             }
         }
     }
@@ -288,8 +310,8 @@ pub fn CollectCode_3(
     })
     .write(0);
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < top) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < top) {
             'for_body: {
                 ({
                     (*out.upgrade().deref())
@@ -318,15 +340,20 @@ pub fn CollectCode_3(
                                 .offset(((next.read()) as usize))
                         })
                         .read())
-                    } + { (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read()) }),
+                    } + {
+                        (({
+                            (*arr.upgrade().deref())
+                                .decay()
+                                .offset(({ ((*i.borrow()) as usize) }))
+                        })
+                        .read())
+                    }),
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    next.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((next).clone()).bind_lvalue());
 }
 pub fn CollectCodes_4(
     mut root: Ptr<MinHeapNode>,
@@ -411,13 +438,23 @@ fn main_0() -> i32 {
         RefCell::new((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < size) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < size) {
             'for_body: {
-                ({ (*data.borrow()).decay().offset((i as usize)) }).write(arr1[(i) as usize]);
-                ({ (*freq.borrow()).decay().offset((i as usize)) }).write(arr2[(i) as usize]);
+                ({
+                    (*data.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write({ arr1[(*i.borrow()) as usize] });
+                ({
+                    (*freq.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write({ arr2[(*i.borrow()) as usize] });
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut out: Option<Value<Box<[i32]>>> =

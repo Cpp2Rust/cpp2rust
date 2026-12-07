@@ -29,12 +29,14 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     } else {
         (&mut b as *mut i32)
     }) = v;
-    (*if c {
-        (&mut a as *mut i32)
-    } else {
-        (&mut b as *mut i32)
-    })
-    .prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (if c {
+            (&mut a as *mut i32)
+        } else {
+            (&mut b as *mut i32)
+        })
+        .bind_lvalue(),
+    );
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
@@ -50,7 +52,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
             'for_body: {
                 (*UnsafeCxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     {
@@ -65,10 +67,12 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         (&__it).bind_lvalue_const(),
                         (&__tmp_1).bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        __it.iter_deref().bind_lvalue_const(),
+                        Indirection::indirection((&__it).bind_lvalue_const())
+                            .as_ptr()
+                            .bind_lvalue_const(),
                         (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                     ) {
-                        __it.iter_inc();
+                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
                     __it
                 };
@@ -76,15 +80,25 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     (&mut it).bind_lvalue_const(),
                     (&mut { UnsafeCxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
                 ));
-                (*code.offset((i) as isize)) = ((it
-                    .iter_distance(&UnsafeCxxVector::begin((&mut items).bind_lvalue())))
-                    as u32);
+                (*code.offset((i) as isize)) =
+                    ((match ((&mut { UnsafeCxxVector::begin((&mut items).bind_lvalue()) }
+                        as *const UnsafeRandomAccessIterator<u32>),)
+                    {
+                        (__tmp_3,) => {
+                            object!(__r, isize, |__this| Subtraction::subtraction(
+                                __this,
+                                (&mut it).bind_lvalue_const(),
+                                (__tmp_3).bind_lvalue_const()
+                            ));
+                            move_constructed(&raw mut __r)
+                        }
+                    }) as u32);
                 UnsafeCxxVector::erase(
                     (&mut items).bind_lvalue(),
                     <UnsafeRandomAccessIterator<u32>>::from((it).clone()),
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
 }
@@ -97,11 +111,9 @@ pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32>) -> i32 {
             (&mut { UnsafeCxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
         ) {
             'for_body: {
-                s += (*it.iter_deref());
+                s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             }
-            {
-                it.iter_inc();
-            };
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
     return s;

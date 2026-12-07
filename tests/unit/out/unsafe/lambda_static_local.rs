@@ -17,7 +17,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut next: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc());
+            return (*(PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))).bind_lvalue(),
+            )
+            .as_ptr() as *mut i32));
         }
     });
     assert!(((next.call()) == (1)));
@@ -27,7 +30,10 @@ unsafe fn main_0() -> i32 {
     assert!(((next.call()) == (4)));
     let mut fresh: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_1)).prefix_inc());
+            return (*(PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_1))).bind_lvalue(),
+            )
+            .as_ptr() as *mut i32));
         }
     });
     assert!(((fresh.call()) == (5)));
@@ -36,11 +42,15 @@ unsafe fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2)).postfix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2))).bind_lvalue(),
+            );
             return (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_2));
         },
         |mut x: f64| -> i32 {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3)).postfix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3))).bind_lvalue(),
+            );
             return (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_3));
         }
     );

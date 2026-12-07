@@ -48,12 +48,12 @@ thread_local!(
                 {
                     let mut s: i32 = 0;
                     {
-                        let mut i: i32 = 1;
-                        'loop_: while (i <= 4) {
+                        let i: Value<i32> = Rc::new(RefCell::new(1));
+                        'loop_: while ((*i.borrow()) <= 4) {
                             'for_body: {
-                                s += i;
+                                s += (*i.borrow());
                             }
-                            i.postfix_inc();
+                            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
                         }
                     }
                     return s;
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
                 let a: Ptr<i32> = a.as_pointer();
             },
             || -> i32 {
-                a.with_mut(|__v| __v.postfix_inc());
+                PrefixIncrement::prefix_increment(((a).clone()).bind_lvalue());
                 return ((a.read()) * 10);
             }
         )

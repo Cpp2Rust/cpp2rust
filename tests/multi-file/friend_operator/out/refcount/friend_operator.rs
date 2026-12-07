@@ -15,7 +15,7 @@ pub struct S {
     #[offset(4)]
     pub b: i32,
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },

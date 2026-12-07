@@ -36,25 +36,33 @@ impl p1_each_relation_is_an_operator_Score {
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0))).bind_lvalue(),
+        );
         return (((*this).points) > ((*other).points));
     }
     pub unsafe fn operator_le(
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)))
+                .bind_lvalue(),
+        );
         return (((*this).points) <= ((*other).points));
     }
     pub unsafe fn operator_ge(
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)))
+                .bind_lvalue(),
+        );
         return (((*this).points) >= ((*other).points));
     }
 }
-comparisons!(
+operators!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
         p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
@@ -130,7 +138,7 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
         p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs)
@@ -218,11 +226,13 @@ impl p1_operator_preferred_over_three_way_Level {
         this: *const Self,
         other: *const p1_operator_preferred_over_three_way_Level,
     ) -> bool {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5))).bind_lvalue(),
+        );
         return (((*this).depth) > ((*other).depth));
     }
 }
-comparisons!(
+operators!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
@@ -278,7 +288,7 @@ impl p1_some_relations_Deadline {
         return (((*this).day) <= ((*other).day));
     }
 }
-comparisons!(
+operators!(
     p1_some_relations_Deadline,
     is_greater =
         |__lhs, __rhs| { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs,) },
@@ -319,7 +329,7 @@ impl p1_one_direction_with_other_type_Temperature {
         return (((*this).degrees) >= (*other));
     }
 }
-comparisons!(
+operators!(
     p1_one_direction_with_other_type_Temperature,
     i32,
     is_less = |__lhs, __rhs| {

@@ -15,7 +15,7 @@ pub unsafe fn sum_0(mut p: *mut i32, mut n: i32) -> i32 {
             'for_body: {
                 total += (*p.offset((i) as isize));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return total;
@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*filled.offset((i) as isize)) = ((i) + (1));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     if ((sum_0(filled, 4)) != (10)) {

@@ -14,11 +14,11 @@ pub struct Text {
     pub value: *mut Vec<libc::c_char>,
 }
 pub unsafe fn receiver_0(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return s;
 }
 pub unsafe fn temporary_1(calls: *mut i32) -> Vec<libc::c_char> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return std::slice::from_raw_parts(
         c"hello".as_ptr(),
         (0..)
@@ -268,11 +268,13 @@ unsafe fn main_0() -> i32 {
     };
     let mut index: usize = 0_usize;
     {
-        out = match ((&mut *UnsafeCxxVector::element(
-            (&mut strings).bind_lvalue(),
-            index.postfix_inc(),
-        ) as *const Vec<libc::c_char>),)
-        {
+        out = match (
+            (&mut *UnsafeCxxVector::element((&mut strings).bind_lvalue(), {
+                let mut __v: usize = ZeroInitialization::zero_init();
+                PostfixIncrement::postfix_increment(&raw mut __v, (&mut index).bind_lvalue());
+                __v
+            }) as *const Vec<libc::c_char>),
+        ) {
             (__tmp_7,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(

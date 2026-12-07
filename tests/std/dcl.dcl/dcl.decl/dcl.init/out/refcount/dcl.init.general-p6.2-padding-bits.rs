@@ -61,12 +61,12 @@ thread_local!(
 );
 pub fn check_zero_bytes_4(mut bytes: Ptr<u8>, mut size: u64) {
     {
-        let mut i: u64 = 0_u64;
-        'loop_: while (i < size) {
+        let i: Value<u64> = Rc::new(RefCell::new(0_u64));
+        'loop_: while ((*i.borrow()) < size) {
             'for_body: {
-                assert!((((elem!(bytes, i).read()) as i32) == 0));
+                assert!(({ (((elem!(bytes, (*i.borrow())).read()) as i32) == 0) }));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
 }

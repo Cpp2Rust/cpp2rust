@@ -50,23 +50,21 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copyCount_1.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn use_(this: Ptr<Self>) {
-        field!(this, uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((field_ptr!(this, uses)).bind_lvalue());
+        PrefixIncrement::prefix_increment((useCount_3.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((dtorCount_2.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 #[derive(
@@ -86,13 +84,19 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub fn count_4() -> i32 {
-    return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((n_6.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 pub fn count_7() -> i32 {
-    return (*(*n_9.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((n_9.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 pub fn count_10() -> i32 {
-    return (*(*n_12.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((n_12.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
@@ -177,7 +181,9 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
-    return (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc());
+    return (PrefixIncrement::prefix_increment((n_20.with(|v| v.as_pointer())).bind_lvalue())
+        .as_pointer()
+        .read());
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {

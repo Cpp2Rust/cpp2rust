@@ -18,11 +18,13 @@ pub struct SafePointer {
 }
 impl SafePointer {
     pub unsafe fn inc(this: *mut Self) {
-        (*(*this)
-            .ptr
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        .prefix_inc();
+        PrefixIncrement::prefix_increment(
+            ((*this)
+                .ptr
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).ptr).write(None);
@@ -53,7 +55,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         as *mut i32);
-    (*raw_ptr1).prefix_inc();
+    PrefixIncrement::prefix_increment((raw_ptr1).bind_lvalue());
     match (
         (&mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
@@ -151,7 +153,7 @@ pub unsafe fn RndStuff_2() {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((i as usize))) = 1;
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     x2 = Some(Box::from_raw(Box::leak(
@@ -165,7 +167,7 @@ pub unsafe fn RndStuff_2() {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((i as usize))) = 2;
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut p2: *mut i32 = x2
@@ -177,7 +179,7 @@ pub unsafe fn RndStuff_2() {
             'for_body: {
                 assert!(((*p2.offset((i) as isize)) == (2)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut x3: Option<Box<[Pair]>> = Some(
@@ -193,7 +195,7 @@ pub unsafe fn RndStuff_2() {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
                     .add((i as usize))) = Pair { x: 1, y: 2 };
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut p3_0: *mut Pair = x3
@@ -215,7 +217,7 @@ pub unsafe fn RndStuff_2() {
                 assert!((((*p3_0.offset((i) as isize)).x) == (11)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (12)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     x3 = Some(Box::from_raw(Box::leak(
@@ -234,7 +236,7 @@ pub unsafe fn RndStuff_2() {
                     y: -2_i32,
                 };
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut p3_1: *mut Pair = x3
@@ -257,7 +259,7 @@ pub unsafe fn RndStuff_2() {
                 assert!((((*p3_1.offset((i) as isize)).x) == (-11_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-12_i32)));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
 }

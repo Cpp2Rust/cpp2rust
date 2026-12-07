@@ -14,7 +14,8 @@ pub unsafe fn test_0() {
             let total: i32 = ((total) + (1));
         },
         || -> i32 {
-            return (*total.prefix_inc());
+            return (*(PrefixIncrement::prefix_increment((&mut total).bind_lvalue()).as_ptr()
+                as *mut i32));
         }
     );
     assert!(((total) == (4)));

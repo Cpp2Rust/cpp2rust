@@ -24,12 +24,15 @@ fn main_0() -> i32 {
         )
         .reinterpret_cast::<i32>();
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    elem!(arr, i).write((i * 10));
+                    {
+                        let __place = elem!(arr, (*i.borrow()));
+                        __place.write({ ((*i.borrow()) * 10) })
+                    };
                 }
-                i.postfix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         assert!(((elem!(arr, 0).read()) == 0));
@@ -56,12 +59,12 @@ fn main_0() -> i32 {
         let mut zeros: Ptr<i32> = libcc2rs::calloc_refcount(4_usize, ::std::mem::size_of::<i32>())
             .reinterpret_cast::<i32>();
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    assert!(((elem!(zeros, i).read()) == 0));
+                    assert!(({ ((elem!(zeros, (*i.borrow())).read()) == 0) }));
                 }
-                i.postfix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         libcc2rs::free_refcount((zeros).to_any());
@@ -85,12 +88,15 @@ fn main_0() -> i32 {
             ({ pmalloc.call((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))) })
                 .reinterpret_cast::<i32>();
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    elem!(arr, i).write((i * 10));
+                    {
+                        let __place = elem!(arr, (*i.borrow()));
+                        __place.write({ ((*i.borrow()) * 10) })
+                    };
                 }
-                i.postfix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         assert!(((elem!(arr, 0).read()) == 0));
@@ -118,12 +124,12 @@ fn main_0() -> i32 {
         let mut zeros: Ptr<i32> =
             ({ pcalloc.call(4_usize, ::std::mem::size_of::<i32>()) }).reinterpret_cast::<i32>();
         {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
+            let i: Value<i32> = Rc::new(RefCell::new(0));
+            'loop_: while ((*i.borrow()) < 4) {
                 'for_body: {
-                    assert!(((elem!(zeros, i).read()) == 0));
+                    assert!(({ ((elem!(zeros, (*i.borrow())).read()) == 0) }));
                 }
-                i.postfix_inc();
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
             }
         }
         ({ pfree.call((zeros).to_any()) });

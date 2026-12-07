@@ -16,7 +16,9 @@ pub struct p2_non_const_conversion_function_Gauge {
 }
 impl p2_non_const_conversion_function_Gauge {
     pub fn to_i64(this: Ptr<Self>) -> i64 {
-        return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
+        return (PrefixIncrement::prefix_increment((field_ptr!(this, value)).bind_lvalue())
+            .as_pointer()
+            .read());
     }
 }
 pub fn test_0() {
@@ -44,7 +46,7 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-comparisons!(
+operators!(
     p2_implicit_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {

@@ -78,8 +78,8 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
         (*actual.borrow()).wrapping_add((1 as libc::socklen_t)),
     ];
     {
-        let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
+        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
+        'loop_: while (((*i.borrow()) as usize)
             < (::std::mem::size_of::<[libc::socklen_t; 6]>() as usize)
                 .wrapping_div((::std::mem::size_of::<libc::socklen_t>() as usize)))
         {
@@ -91,7 +91,8 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                     __tmp_3.memset((165) as u8, ::std::mem::size_of::<[u8; 136]>());
                     (__tmp_3).clone()
                 };
-                let len: Value<libc::socklen_t> = Rc::new(RefCell::new(capacities[(i) as usize]));
+                let len: Value<libc::socklen_t> =
+                    Rc::new(RefCell::new(capacities[(*i.borrow()) as usize]));
                 assert!(
                     ({
                         let mut __tmp_4 = { out.decay().reinterpret_cast::<libcc2rs::Sockaddr>() };
@@ -110,8 +111,9 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                     } == 0)
                 );
                 assert!(({ ((*len.borrow()) == (*actual.borrow())) }));
-                let mut copied: u32 = (if (capacities[(i) as usize] < (*actual.borrow())) {
-                    capacities[(i) as usize]
+                let mut copied: u32 = (if (capacities[(*i.borrow()) as usize] < (*actual.borrow()))
+                {
+                    capacities[(*i.borrow()) as usize]
                 } else {
                     (*actual.borrow())
                 } as u32);
@@ -122,16 +124,18 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                         == 0)
                 );
                 {
-                    let mut j: u32 = copied;
-                    'loop_: while ((j as usize) < ::std::mem::size_of::<[u8; 136]>()) {
+                    let j: Value<u32> = Rc::new(RefCell::new(copied));
+                    'loop_: while (((*j.borrow()) as usize) < ::std::mem::size_of::<[u8; 136]>()) {
                         'for_body: {
-                            assert!(({ (((*out.borrow())[(j) as usize] as i32) == 165) }));
+                            assert!(
+                                ({ (((*out.borrow())[(*j.borrow()) as usize] as i32) == 165) })
+                            );
                         }
-                        j.prefix_inc();
+                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
                     }
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
 }

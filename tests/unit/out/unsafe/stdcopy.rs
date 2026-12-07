@@ -37,12 +37,15 @@ unsafe fn main_0() -> i32 {
             (&__tmp_0).bind_lvalue_const(),
         ) {
             object!(__value, i32, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
+                Indirection::indirection((&__first).bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
-            __first.iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -61,12 +64,15 @@ unsafe fn main_0() -> i32 {
             (&__tmp_1).bind_lvalue_const(),
         ) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
+                Indirection::indirection((&__first).bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
-            __first.iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -102,12 +108,15 @@ unsafe fn main_0() -> i32 {
             (&__tmp_3).bind_lvalue_const(),
         ) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
+                Indirection::indirection((&__first).bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
-            __first.iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -132,12 +141,15 @@ unsafe fn main_0() -> i32 {
             (&__tmp_4).bind_lvalue_const(),
         ) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i64>::bind(__first.iter_deref()),
+                Indirection::indirection((&__first).bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
-            __first.iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                (&raw mut __value).bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };

@@ -45,6 +45,31 @@ impl S {
         };
     }
 }
+operators!(
+    S,
+    bitwise_not = |__return, __lhs| -> S {
+        __return.write(({ S::operator_bitnot((__lhs).clone()) }));
+    },
+    bitwise_and = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_bitand((__lhs).clone(), (__rhs).clone()) }));
+    },
+    bitwise_xor = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_bitxor((__lhs).clone(), (__rhs).clone()) }));
+    },
+    bitwise_or = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_bitor((__lhs).clone(), (__rhs).clone()) }));
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_shl((__lhs).clone(), (__rhs.read())) }));
+    },
+    right_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_shr((__lhs).clone(), (__rhs.read())) }));
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

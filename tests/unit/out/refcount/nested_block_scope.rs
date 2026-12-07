@@ -24,17 +24,17 @@ fn main_0() -> i32 {
     assert!((x == 1));
     let mut sum: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
-                let mut y: i32 = i;
+                let mut y: i32 = (*i.borrow());
                 {
                     let mut y: i32 = 10;
                     sum += y;
                 }
                 sum += y;
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!((sum == 33));

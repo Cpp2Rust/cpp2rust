@@ -28,7 +28,9 @@ impl Tracked {
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))).bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
@@ -39,7 +41,9 @@ impl CopyAssignable for Tracked {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))).bind_lvalue(),
+        );
         return &mut (*this);
     }
 }
@@ -50,7 +54,7 @@ impl MoveAssignable for Tracked {
         return &mut (*this);
     }
 }
-comparisons!(
+operators!(
     Tracked,
     is_less = |__lhs, __rhs| {
         ({
@@ -84,7 +88,7 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-comparisons!(
+operators!(
     MoveOnly,
     is_less = |__lhs, __rhs| {
         ({
@@ -115,7 +119,7 @@ impl Bag {
         });
     }
 }
-comparisons!(
+operators!(
     Bag,
     is_equal = |__lhs, __rhs| {
         ({
@@ -155,14 +159,20 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_0 = { arr.as_mut_ptr() };
-        let __n = arr
-            .as_mut_ptr()
-            .offset((5) as isize)
-            .iter_distance(&__tmp_0);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&arr.as_mut_ptr().offset((5) as isize)).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Tracked {
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const Tracked;
-            let __b = __tmp_0.iter_at(__y) as *const Tracked;
+            let __a = __at(__x) as *const Tracked;
+            let __b = __at(__y) as *const Tracked;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -174,10 +184,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -248,11 +258,20 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_1 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_1);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_1).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Tracked {
+            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_1.iter_at(__x) as *const Tracked;
-            let __b = __tmp_1.iter_at(__y) as *const Tracked;
+            let __a = __at(__x) as *const Tracked;
+            let __b = __at(__y) as *const Tracked;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -264,10 +283,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_1.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_1.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -279,11 +298,20 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_2 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_2);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_2).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Tracked {
+            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_2.iter_at(__x) as *const _;
-            let __b = __tmp_2.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
@@ -296,10 +324,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_2.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_2.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -309,11 +337,20 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_3 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_3);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_3).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Tracked {
+            Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_3.iter_at(__x) as *const _;
-            let __b = __tmp_3.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if FnPtr::<fn(*const Tracked, *const Tracked) -> bool>::new(
                 |a: *const Tracked, b: *const Tracked| -> bool {
                     unsafe {
@@ -340,10 +377,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_3.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_3.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -352,12 +389,33 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let mut __tmp_4 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()).iter_add(1_isize) };
-        let __n = UnsafeCxxVector::end((&mut vec_).bind_lvalue()).iter_distance(&__tmp_4);
+        let mut __tmp_4 = {
+            {
+                object!(__r, UnsafeRandomAccessIterator<Tracked>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&1_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        };
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_4).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Tracked {
+            Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_4.iter_at(__x) as *const _;
-            let __b = __tmp_4.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (greater_2 as unsafe fn(*const Tracked, *const Tracked) -> bool)
@@ -370,10 +428,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_4.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_4.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -427,14 +485,20 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_6 = { bags.as_mut_ptr() };
-        let __n = bags
-            .as_mut_ptr()
-            .offset((3) as isize)
-            .iter_distance(&__tmp_6);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&bags.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
+            (&__tmp_6).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Bag {
+            Subscripting::subscripting((&__tmp_6).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_6.iter_at(__x) as *const Bag;
-            let __b = __tmp_6.iter_at(__y) as *const Bag;
+            let __a = __at(__x) as *const Bag;
+            let __b = __at(__y) as *const Bag;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -446,10 +510,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_6.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_6.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -510,11 +574,20 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_7 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()).iter_distance(&__tmp_7);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut bag_vec).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_7).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut Bag {
+            Subscripting::subscripting((&__tmp_7).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_7.iter_at(__x) as *const Bag;
-            let __b = __tmp_7.iter_at(__y) as *const Bag;
+            let __a = __at(__x) as *const Bag;
+            let __b = __at(__y) as *const Bag;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -526,10 +599,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_7.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_7.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -558,16 +631,30 @@ unsafe fn main_0() -> i32 {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_10).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&bags[(1) as usize]).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()).iter_add(1_isize) })
+        (&mut {
+            {
+                object!(__r, UnsafeRandomAccessIterator<Bag>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&1_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        })
             .bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
@@ -581,25 +668,41 @@ unsafe fn main_0() -> i32 {
                     (&__tmp_14).bind_lvalue_const(),
                 ) {
                     let mut __it = (__tmp_13).clone();
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
                         (&__tmp_14).bind_lvalue_const(),
                     ) {
                         if LessThanComparable::is_less(
-                            __best.iter_deref().bind_lvalue_const(),
-                            __it.iter_deref().bind_lvalue_const(),
+                            Indirection::indirection((&__best).bind_lvalue_const())
+                                .as_ptr()
+                                .bind_lvalue_const(),
+                            Indirection::indirection((&__it).bind_lvalue_const())
+                                .as_ptr()
+                                .bind_lvalue_const(),
                         ) {
                             __best = __it.clone();
                         }
-                        __it.iter_inc();
+                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
                 }
                 __best
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()).iter_add(2_isize) })
+        (&mut {
+            {
+                object!(__r, UnsafeRandomAccessIterator<Bag>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&2_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        })
             .bind_lvalue_const()
     ));
     assert!(
@@ -636,7 +739,13 @@ unsafe fn main_0() -> i32 {
         |__k| cpp_move!(__k),
         || 0_i32,
     )) = 0;
-    assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
+    assert!(
+        (((*Indirection::indirection(
+            (&mut { bag_map.find(&bags[(2) as usize]) }).bind_lvalue_const()
+        )
+        .as_ptr())
+        .1) == (2))
+    );
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut { bag_map.find(&bags[(1) as usize]) }).bind_lvalue_const(),
         (&mut { bag_map.end() }).bind_lvalue_const()
@@ -689,11 +798,20 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_18 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut moves).bind_lvalue()).iter_distance(&__tmp_18);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut moves).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_18).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut MoveOnly {
+            Subscripting::subscripting((&__tmp_18).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_18.iter_at(__x) as *const MoveOnly;
-            let __b = __tmp_18.iter_at(__y) as *const MoveOnly;
+            let __a = __at(__x) as *const MoveOnly;
+            let __b = __at(__y) as *const MoveOnly;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -705,10 +823,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_18.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_18.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -718,11 +836,20 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut __tmp_19 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
-        let __n = UnsafeCxxVector::end((&mut moves).bind_lvalue()).iter_distance(&__tmp_19);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&UnsafeCxxVector::end((&mut moves).bind_lvalue())).bind_lvalue_const(),
+            (&__tmp_19).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut MoveOnly {
+            Subscripting::subscripting((&__tmp_19).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_19.iter_at(__x) as *const _;
-            let __b = __tmp_19.iter_at(__y) as *const _;
+            let __a = __at(__x) as *const _;
+            let __b = __at(__y) as *const _;
             if FnPtr::<fn(*const MoveOnly, *const MoveOnly) -> bool>::new(
                 |a: *const MoveOnly, b: *const MoveOnly| -> bool {
                     unsafe {
@@ -749,10 +876,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_19.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_19.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(

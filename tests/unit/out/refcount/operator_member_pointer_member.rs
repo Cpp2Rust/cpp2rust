@@ -54,6 +54,13 @@ impl S {
         return (array_field_ptr!(this, data).offset((0) as isize));
     }
 }
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
+        (LvalueRef::bind(({ S::operator_index_2((__lhs).clone(), (__rhs.read())) })))
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

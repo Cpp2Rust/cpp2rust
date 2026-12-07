@@ -26,7 +26,7 @@ pub unsafe fn continue_inside_switch_0(mut n: i32) -> i32 {
                 };
                 r += 1000;
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return r;

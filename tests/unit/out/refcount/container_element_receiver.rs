@@ -53,11 +53,11 @@ pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
             ),
         } {
             'for_body: {
-                total += (({ (*it.borrow()).iter_deref() }).read());
+                total += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
             }
-            {
-                (*it.borrow_mut()).iter_inc();
-            };
+            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }
     }
     return ({ total } + {
@@ -133,21 +133,25 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ((CxxVector::begin(
-            (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_3,) => {
-                    ({
-                        (*m.borrow_mut()).subscript_move(
-                            __tmp_3,
-                            |__k| cpp_move!(__k),
-                            || CxxVector::zero_init(),
-                        )
-                    })
-                }
-            })
-            .bind_lvalue()
+        ((Indirection::indirection(
+            (Rc::new(RefCell::new(CxxVector::begin(
+                (match (Rc::new(RefCell::new(1)).as_pointer(),) {
+                    (__tmp_3,) => {
+                        ({
+                            (*m.borrow_mut()).subscript_move(
+                                __tmp_3,
+                                |__k| cpp_move!(__k),
+                                || CxxVector::zero_init(),
+                            )
+                        })
+                    }
+                })
+                .bind_lvalue()
+            )))
+            .as_pointer())
+            .bind_lvalue_const()
         )
-        .iter_deref()
+        .as_pointer()
         .read())
             == 8)
     );

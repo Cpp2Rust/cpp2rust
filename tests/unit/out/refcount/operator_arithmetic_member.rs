@@ -50,32 +50,58 @@ impl S {
         };
     }
     pub fn operator_inc_8(this: Ptr<Self>) -> Ptr<S> {
-        field!(this, v).with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        PrefixIncrement::prefix_increment((field_ptr!(this, v)).bind_lvalue());
         return (this).clone();
     }
     pub fn operator_post_inc_9(this: Ptr<Self>, mut _a0: i32) -> S {
         let mut old: S = (*this.upgrade().deref());
-        field!(this, v).with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        PrefixIncrement::prefix_increment((field_ptr!(this, v)).bind_lvalue());
         return old;
     }
     pub fn operator_dec_10(this: Ptr<Self>) -> Ptr<S> {
-        field!(this, v).with_mut(|__v| {
-            __v.prefix_dec();
-        });
+        PrefixDecrement::prefix_decrement((field_ptr!(this, v)).bind_lvalue());
         return (this).clone();
     }
     pub fn operator_post_dec_11(this: Ptr<Self>, mut _a0: i32) -> S {
         let mut old: S = (*this.upgrade().deref());
-        field!(this, v).with_mut(|__v| {
-            __v.prefix_dec();
-        });
+        PrefixDecrement::prefix_decrement((field_ptr!(this, v)).bind_lvalue());
         return old;
     }
 }
+operators!(
+    S,
+    unary_plus = |__return, __lhs| -> S {
+        __return.write(({ S::operator_pos_6((__lhs).clone()) }));
+    },
+    unary_minus = |__return, __lhs| -> S {
+        __return.write(({ S::operator_neg_7((__lhs).clone()) }));
+    },
+    prefix_increment =
+        |__lhs| -> LvalueRef<S> { (LvalueRef::bind(({ S::operator_inc_8((__lhs).clone(),) }))) },
+    postfix_increment = |__return, __lhs| -> S {
+        __return.write(({ S::operator_post_inc_9((__lhs).clone(), 0) }));
+    },
+    prefix_decrement =
+        |__lhs| -> LvalueRef<S> { (LvalueRef::bind(({ S::operator_dec_10((__lhs).clone(),) }))) },
+    postfix_decrement = |__return, __lhs| -> S {
+        __return.write(({ S::operator_post_dec_11((__lhs).clone(), 0) }));
+    },
+    multiplication = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_mul((__lhs).clone(), (__rhs).clone()) }));
+    },
+    division = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_div((__lhs).clone(), (__rhs).clone()) }));
+    },
+    remainder = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_rem((__lhs).clone(), (__rhs).clone()) }));
+    },
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_add_1((__lhs).clone(), (__rhs).clone()) }));
+    },
+    subtraction = |__return, __lhs, __rhs| -> S {
+        __return.write(({ S::operator_sub_2((__lhs).clone(), (__rhs).clone()) }));
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

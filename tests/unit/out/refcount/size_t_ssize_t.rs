@@ -35,20 +35,23 @@ pub fn size_t_in_rules_3() {
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        let mut __out = (dst.decay()).reinterpret_cast::<u64>();
+        let __out: Value<Ptr<u64>> = Rc::new(RefCell::new((dst.decay()).reinterpret_cast::<u64>()));
         while NotEqualComparable::is_not_equal(
             __first.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, u64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
-            __first.borrow_mut().iter_inc();
-            __out.iter_inc();
+            MoveAssignable::move_assign(
+                Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+                __value.as_pointer().bind_rvalue(),
+            );
+            PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+            PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
         }
-        __out
+        __out.borrow().clone()
     };
     assert!(({ ((*dst.borrow())[(2) as usize] == 3_usize) }));
     let ar: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[u64]>::from([1_u64, 2_u64, 3_u64])));
@@ -125,12 +128,17 @@ pub fn size_t_in_rules_3() {
         }
     });
     assert!(
-        ((*(*m
-            .as_pointer()
-            .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| __m.begin())
-            .iter_deref()
-            .upgrade()
-            .deref())
+        ((*(*Indirection::indirection(
+            (Rc::new(RefCell::new(
+                m.as_pointer()
+                    .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| __m.begin())
+            ))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+        .as_pointer()
+        .upgrade()
+        .deref())
         .0
         .borrow())
             == 1_u64)
@@ -302,10 +310,10 @@ pub fn size_t_in_rules_3() {
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            __it.borrow()
-                .iter_deref()
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                .as_pointer()
                 .write(Clone::clone(&({ ((*k.borrow()) as u64) })));
-            __it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
     };
     Swappable::swap(
@@ -348,12 +356,20 @@ pub fn size_t_in_rules_3() {
         )
     };
     assert!(
-        (((*(*({
-            let __tmp_11: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
-            m2.as_pointer()
-                .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| __m.find(&__tmp_11.as_pointer()))
-        })
-        .iter_deref()
+        (((*(*Indirection::indirection(
+            (Rc::new(RefCell::new(
+                ({
+                    let __tmp_11: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
+                    m2.as_pointer()
+                        .with(|__m: &Map<u64, (Value<u64>, Value<u64>)>| {
+                            __m.find(&__tmp_11.as_pointer())
+                        })
+                })
+            ))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+        .as_pointer()
         .upgrade()
         .deref())
         .1
@@ -424,10 +440,12 @@ pub fn size_t_in_rules_3() {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        __it.borrow().iter_deref().bind_lvalue_const(),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                            .as_pointer()
+                            .bind_lvalue_const(),
                         __tmp_17.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        __it.borrow_mut().iter_inc();
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     __it.borrow().clone()
                 }
@@ -456,7 +474,12 @@ pub fn size_t_in_rules_3() {
     let ci: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
         <RandomAccessIterator<u64>>::from(CxxVector::begin((v.as_pointer()).bind_lvalue())),
     ));
-    assert!(((({ (*ci.borrow()).iter_deref() }).read()) == 9_u64));
+    assert!(
+        ((Indirection::indirection((ci.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 9_u64)
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -549,22 +572,22 @@ fn main_0() -> i32 {
     let mut count: usize = (::std::mem::size_of::<[i32; 8]>() as usize)
         .wrapping_div((::std::mem::size_of::<i32>() as usize));
     {
-        let mut i: usize = 0_usize;
-        'loop_: while (i < count) {
+        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
+        'loop_: while ((*i.borrow()) < count) {
             'for_body: {
-                data[(i) as usize] = (((i).wrapping_mul(2_usize)) as i32);
+                data[(*i.borrow()) as usize] = (((*i.borrow()).wrapping_mul(2_usize)) as i32);
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut total: usize = 0_usize;
     {
-        let mut i: usize = 0_usize;
-        'loop_: while (i < count) {
+        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
+        'loop_: while ((*i.borrow()) < count) {
             'for_body: {
-                total = { (total).wrapping_add((data[(i) as usize] as usize)) };
+                total = { (total).wrapping_add((data[(*i.borrow()) as usize] as usize)) };
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!((total == 56_usize));

@@ -49,7 +49,7 @@ pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
                     'for_body: {
                         s += i;
                     }
-                    i.postfix_inc();
+                    PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
                 }
             }
             return s;
@@ -84,7 +84,7 @@ unsafe fn main_0() -> i32 {
             let a: *mut i32 = &mut a;
         },
         || -> i32 {
-            (*a).postfix_inc();
+            PrefixIncrement::prefix_increment((a).bind_lvalue());
             return ((*a) * (10));
         }
     )

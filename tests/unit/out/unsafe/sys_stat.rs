@@ -46,8 +46,12 @@ pub unsafe fn test_st_mtime_access_2() {
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (8 as ::libc::time_t)));
     ((*(sp as *mut ::libc::stat)).st_mtime) -= (1 as ::libc::time_t);
     assert!((((*(sp as *mut ::libc::stat)).st_mtime) == (7 as ::libc::time_t)));
-    ((*(&mut st as *mut ::libc::stat)).st_mtime).postfix_inc();
-    ((*(sp as *mut ::libc::stat)).st_mtime).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue(),
+    );
+    PrefixIncrement::prefix_increment(
+        (&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue(),
+    );
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (9 as ::libc::time_t)));
     let mut mtime: *mut ::libc::time_t =
         (&mut ((*(&mut st as *mut ::libc::stat)).st_mtime) as *mut ::libc::time_t);

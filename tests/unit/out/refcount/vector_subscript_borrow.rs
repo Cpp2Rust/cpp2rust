@@ -13,7 +13,14 @@ pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     {
         CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).with_mut(|__v| *__v = *__v + x)
     };
-    return (*next_0.with(Value::clone).borrow_mut()).postfix_inc();
+    return {
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        PostfixIncrement::postfix_increment(
+            Ptr::clone(&__v.as_pointer()),
+            (next_0.with(|v| v.as_pointer())).bind_lvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -39,13 +46,19 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     {
-        let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < CxxVector::size((items.as_pointer()).bind_lvalue_const())) {
+        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
+        'loop_: while (((*i.borrow()) as usize)
+            < CxxVector::size((items.as_pointer()).bind_lvalue_const()))
+        {
             'for_body: {
-                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize))
-                    .write((i).wrapping_mul(2_u32));
+                let __rhs = (*i.borrow()).wrapping_mul(2_u32);
+                CxxVector::element(
+                    (items.as_pointer()).bind_lvalue(),
+                    ({ ((*i.borrow()) as usize) }),
+                )
+                .write(__rhs);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     {
@@ -57,8 +70,9 @@ fn main_0() -> i32 {
             }),
         }
     };
-    CxxVector::element((items.as_pointer()).bind_lvalue(), 2_usize)
-        .with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(
+        (CxxVector::element((items.as_pointer()).bind_lvalue(), 2_usize)).bind_lvalue(),
+    );
     assert!(
         (((CxxVector::element((items.as_pointer()).bind_lvalue(), 0_usize).read()) == 0_u32)
             && ((CxxVector::element((items.as_pointer()).bind_lvalue(), 1_usize).read()) == 7_u32))

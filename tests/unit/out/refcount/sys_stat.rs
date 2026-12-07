@@ -121,10 +121,8 @@ pub fn test_st_mtime_access_2() {
         field_ptr!(sp, st_mtime).with_mut(|__v| *__v = *__v - (1 as ::libc::time_t))
     };
     assert!(((field_ptr!(sp, st_mtime).read()) == (7 as ::libc::time_t)));
-    field_ptr!(st.as_pointer(), st_mtime).with_mut(|__v| __v.postfix_inc());
-    field_ptr!(sp, st_mtime).with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment((field_ptr!(st.as_pointer(), st_mtime)).bind_lvalue());
+    PrefixIncrement::prefix_increment((field_ptr!(sp, st_mtime)).bind_lvalue());
     assert!(((field_ptr!(st.as_pointer(), st_mtime).read()) == (9 as ::libc::time_t)));
     let mut mtime: Ptr<::libc::time_t> = (field_ptr!(st.as_pointer(), st_mtime));
     mtime.write((10 as ::libc::time_t));

@@ -52,13 +52,19 @@ thread_local!(
 );
 pub fn select_object_5() -> Ptr<p4_object_expression_sequenced_first_HasValue> {
     object_stamp_2.with(|rc| {
-        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
+        *rc.borrow_mut() =
+            (PrefixIncrement::prefix_increment((sequence_1.with(|v| v.as_pointer())).bind_lvalue())
+                .as_pointer()
+                .read())
     });
     return object_4.with(|v| v.as_pointer());
 }
 pub fn select_member_6() -> DataMemberPointer {
     member_stamp_3.with(|rc| {
-        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
+        *rc.borrow_mut() =
+            (PrefixIncrement::prefix_increment((sequence_1.with(|v| v.as_pointer())).bind_lvalue())
+                .as_pointer()
+                .read())
     });
     return DataMemberPointer::from_offset(offset_of_field!(
         p4_object_expression_sequenced_first_HasValue,
@@ -119,14 +125,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.as_pointer();
-        (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copyCount_9.with(|v| v.as_pointer())).bind_lvalue());
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_pointer();
-        (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((moveCount_10.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]

@@ -24,12 +24,12 @@ fn main_0() -> i32 {
     };
     let mut sum: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < N) {
             'for_body: {
-                sum += (elem!(arr, i).read());
+                sum += (elem!(arr, (*i.borrow())).read());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     arr.delete();

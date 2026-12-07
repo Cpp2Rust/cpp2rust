@@ -47,34 +47,34 @@ fn main_0() -> i32 {
     assert!(({ (*p_const_1.with(Value::clone).borrow()).is_null() }));
     assert!(({ (*cp_2.with(Value::clone).borrow()).is_null() }));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 4) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 4) {
             'for_body: {
                 assert!(
                     ({
-                        let __idx0 = (i) as usize;
+                        let __idx0 = (*i.borrow()) as usize;
                         arr_of_ptr_3.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!(({ (*pp_4.with(Value::clone).borrow()).is_null() }));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
                 assert!(
                     ({
-                        let __idx0 = (i) as usize;
+                        let __idx0 = (*i.borrow()) as usize;
                         const_arr_of_ptr_5.with(|rc| rc.borrow()[__idx0].clone())
                     })
                     .is_null()
                 );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!(({ (*cp_explicit_null_6.with(Value::clone).borrow()).is_null() }));

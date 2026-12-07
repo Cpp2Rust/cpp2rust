@@ -36,21 +36,29 @@ impl LifetimeTracked {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0))).bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))).bind_lvalue(),
+        );
     }
     pub unsafe fn use_(this: *const Self) {
-        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
+        PrefixIncrement::prefix_increment(((&raw const (*this).uses).cast_mut()).bind_lvalue());
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))).bind_lvalue(),
+        );
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))).bind_lvalue(),
+        );
     }
 }
 pub static mut then_runs_4: std::cell::LazyCell<i32> =
@@ -76,7 +84,9 @@ impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6))).bind_lvalue(),
+        );
     }
 }
 pub unsafe fn test_7() {
@@ -87,9 +97,13 @@ pub unsafe fn test_7() {
             Destructible::destroy(__p)
         });
         if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition) {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4))).bind_lvalue(),
+            );
         } else {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5))).bind_lvalue(),
+            );
             assert!(((condition.value) == (0)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (0)));
         }
@@ -104,11 +118,15 @@ pub unsafe fn test_7() {
             Destructible::destroy(__p)
         });
         if p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition) {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4))).bind_lvalue(),
+            );
             assert!(((condition.value) == (6)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));
         } else {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5))).bind_lvalue(),
+            );
         }
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)) == (1)));
@@ -123,10 +141,10 @@ pub unsafe fn test_8() {
         let mut index: i32 = 0;
         'loop_: while ((index) < (3)) {
             'for_body: {
-                iterations.prefix_inc();
+                PrefixIncrement::prefix_increment((&mut iterations).bind_lvalue());
                 sum += index;
             }
-            index.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut index).bind_lvalue());
         }
     }
     assert!(((iterations) == (3)));
@@ -143,7 +161,7 @@ pub unsafe fn test_9() {
             'for_body: {
                 object!(scoped, LifetimeTracked::constructor_1());
             }
-            index.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut index).bind_lvalue());
         }
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)));
@@ -206,16 +224,18 @@ pub unsafe fn test_12() {
                     let mut index: i32 = 10;
                     'loop_: while ((index) < (13)) {
                         'for_body: {
-                            inner_iterations.prefix_inc();
+                            PrefixIncrement::prefix_increment(
+                                (&mut inner_iterations).bind_lvalue(),
+                            );
                             sum += index;
                         }
-                        index.prefix_inc();
+                        PrefixIncrement::prefix_increment((&mut index).bind_lvalue());
                     }
                 }
             }
             {
-                index.prefix_inc();
-                outer_iterations.prefix_inc()
+                PrefixIncrement::prefix_increment((&mut index).bind_lvalue());
+                PrefixIncrement::prefix_increment((&mut outer_iterations).bind_lvalue())
             };
         }
     }
@@ -236,16 +256,23 @@ pub unsafe fn test_16() {
             {
                 let mut choice: i32 = 0;
                 if (choice != 0) {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_then_runs_13))
-                        .prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_then_runs_13)))
+                            .bind_lvalue(),
+                    );
                 } else {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_else_runs_14))
-                        .prefix_inc();
+                    PrefixIncrement::prefix_increment(
+                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_else_runs_14)))
+                            .bind_lvalue(),
+                    );
                     assert!(((choice) == (0)));
                 }
             }
         } else {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut outer_else_runs_15)).prefix_inc();
+            PrefixIncrement::prefix_increment(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut outer_else_runs_15)))
+                    .bind_lvalue(),
+            );
             assert!(((choice) == (0)));
         }
     }

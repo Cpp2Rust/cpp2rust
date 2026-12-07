@@ -14,7 +14,7 @@ pub unsafe fn extract_nth_0(mut n: i32, mut ap: *const VaArg) -> i32 {
             'for_body: {
                 ap.arg::<i32>();
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return ap.arg::<i32>();

@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
                 goto_block!({
                     '__entry: {}
                     'outer: {
-                        visits.postfix_inc();
+                        PrefixIncrement::prefix_increment((&mut visits).bind_lvalue());
                         {
                             goto_block!({
                                 '__entry: {}
@@ -34,11 +34,11 @@ unsafe fn main_0() -> i32 {
                                 }
                             });
                         }
-                        tail.postfix_inc();
+                        PrefixIncrement::prefix_increment((&mut tail).bind_lvalue());
                     }
                 });
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((visits) == (1)));
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
                             goto_block!({
                                 '__entry: {}
                                 'switch_outer: {
-                                    visits.postfix_inc();
+                                    PrefixIncrement::prefix_increment((&mut visits).bind_lvalue());
                                     {
                                         goto_block!({
                                             '__entry: {}
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         });
                                     }
-                                    tail.postfix_inc();
+                                    PrefixIncrement::prefix_increment((&mut tail).bind_lvalue());
                                 }
                             });
                         }
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
                     }
                 });
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     assert!(((visits) == (1)));

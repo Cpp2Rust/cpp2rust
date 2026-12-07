@@ -19,7 +19,7 @@ pub unsafe fn sum_with_copy_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 sum1 += ap.arg::<i32>();
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     };
     let mut sum2: i32 = 0;
@@ -29,7 +29,7 @@ pub unsafe fn sum_with_copy_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 sum2 += aq.arg::<i32>();
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     };
     assert!(((sum1) == (sum2)));

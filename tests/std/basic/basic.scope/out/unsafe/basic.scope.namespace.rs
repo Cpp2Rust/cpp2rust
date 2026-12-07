@@ -12,14 +12,18 @@ pub static mut global_calls_0: std::cell::LazyCell<i32> =
 pub static mut inner_calls_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn helper_2() -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_0)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_0))).bind_lvalue(),
+    );
     return 100;
 }
 pub unsafe fn run_3() -> i32 {
     return helper_4();
 }
 pub unsafe fn helper_4() -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_1)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_1))).bind_lvalue(),
+    );
     return 9;
 }
 pub unsafe fn test_5() {
@@ -32,11 +36,15 @@ pub static mut global_calls_6: std::cell::LazyCell<i32> =
 pub static mut inner_calls_7: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn base_8() -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_6)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_6))).bind_lvalue(),
+    );
     return 100;
 }
 pub unsafe fn base_9() -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_7)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_calls_7))).bind_lvalue(),
+    );
     return 7;
 }
 pub unsafe fn twice_11() -> i32 {
@@ -54,7 +62,10 @@ pub unsafe fn test_12() {
 pub static mut count_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 pub static mut count_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn next_15() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut count_13)).prefix_inc());
+    return (*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut count_13))).bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
 }
 pub unsafe fn test_16() {
     assert!(((next_15()) == (5)));

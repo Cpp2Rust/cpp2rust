@@ -15,9 +15,7 @@ pub fn test_0() {
                     let n: Ptr<i32> = n.as_pointer();
                 },
                 || {
-                    n.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
+                    PrefixIncrement::prefix_increment(((n).clone()).bind_lvalue());
                 }
             )));
             ({ (*increment.borrow()).call() });

@@ -12,14 +12,16 @@ pub unsafe fn bump_0(mut calls: *mut i32, mut delta: i32) -> i32 {
     return (*calls);
 }
 pub unsafe fn pick_1(a: *mut [i32; 1], mut calls: *mut i32) -> *mut [i32; 1] {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return a;
 }
 pub static mut global_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut global_array_3: std::cell::LazyCell<[i32; 1]> =
     std::cell::LazyCell::new(|| unsafe { std::array::from_fn::<_, 1, _>(|_| 0_i32) });
 pub unsafe fn global_pick_4() -> *mut [i32; 1] {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2)).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_calls_2))).bind_lvalue(),
+    );
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_3));
 }
 pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
@@ -28,11 +30,11 @@ pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::
     }
 });
 pub unsafe fn make_array_6(mut calls: *mut i32) -> [i32; 3] {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return [1, 2, 3];
 }
 pub unsafe fn tag_7(mut calls: *mut i32) -> *const libc::c_char {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     return c"".as_ptr();
 }
 pub unsafe fn read_calls_8(mut calls: *mut i32) -> i32 {

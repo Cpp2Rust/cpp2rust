@@ -115,10 +115,10 @@ impl VecHolder {
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
-    field!(p, v).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment((field_ptr!(p, v)).bind_lvalue());
 }
 pub fn bump_ref_1(r: Ptr<Immovable>) {
-    field!(r, v).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment((field_ptr!(r, v)).bind_lvalue());
 }
 pub fn main() {
     __cpp2rust_init_globals();

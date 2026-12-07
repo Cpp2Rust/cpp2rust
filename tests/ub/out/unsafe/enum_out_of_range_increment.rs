@@ -19,7 +19,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: color = color_BLUE;
-    c.postfix_inc();
+    PrefixIncrement::prefix_increment((&mut c).bind_lvalue());
     return if ((c as u32) == ((color_RED as i32) as u32)) {
         0
     } else {

@@ -53,7 +53,10 @@ pub unsafe fn test_14() {
 }
 pub static mut counter_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn bump_18() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)).prefix_inc());
+    return (*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17))).bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
@@ -277,7 +280,10 @@ pub unsafe fn whole_in_b_16() -> i32 {
 }
 pub static mut counter_63: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 pub unsafe fn bump_64() -> i32 {
-    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_63)).prefix_inc());
+    return (*(PrefixIncrement::prefix_increment(
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_63))).bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]

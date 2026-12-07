@@ -41,11 +41,11 @@ pub unsafe fn matalloc_0(mut n: i32, mut p: i32, mut e: i32) -> Option<Box<[Opti
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                             .add((j as usize))) = e;
                         }
-                        j.prefix_inc();
+                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
                     }
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return m.take();
@@ -93,7 +93,7 @@ pub unsafe fn matmul_1(
                                             })
                                             .add((j as usize))));
                                     }
-                                    k.prefix_inc();
+                                    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
                                 }
                             }
                             (*(*m3
@@ -106,11 +106,11 @@ pub unsafe fn matmul_1(
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                             .add((j as usize))) = sum;
                         }
-                        j.prefix_inc();
+                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
                     }
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return m3.take();

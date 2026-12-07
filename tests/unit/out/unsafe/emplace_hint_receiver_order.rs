@@ -12,7 +12,7 @@ pub unsafe fn receiver_0(
     mut v: *mut UnsafeCxxVector<i32>,
     mut calls: *mut i32,
 ) -> *mut UnsafeMap<i32, (i32, UnsafeCxxVector<i32>)> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     (*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize)) = 9;
     return m;
 }
@@ -21,7 +21,7 @@ pub unsafe fn hint_1(
     mut v: *mut UnsafeCxxVector<i32>,
     mut calls: *mut i32,
 ) -> UnsafeBidirectionalIterator<(i32, UnsafeCxxVector<i32>)> {
-    (*calls).prefix_inc();
+    PrefixIncrement::prefix_increment((calls).bind_lvalue());
     (*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize)) = 7;
     return (*m).end();
 }
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
                     (*UnsafeCxxVector::element_const((inserted).bind_lvalue_const(), 2_usize)),
                 );
             }
-            select_receiver.prefix_dec();
+            PrefixDecrement::prefix_decrement((&mut select_receiver).bind_lvalue());
         }
     }
     0

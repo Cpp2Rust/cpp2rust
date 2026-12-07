@@ -19,7 +19,7 @@ thread_local!(
 pub struct S {}
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {
-        (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
+        PrefixIncrement::prefix_increment((global_0.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 #[derive(
@@ -178,7 +178,7 @@ pub struct Copied {
 }
 impl Destructible for Copied {
     fn destroy(this: Ptr<Self>) {
-        (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
+        PrefixIncrement::prefix_increment((global_0.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 thread_local!(
@@ -201,9 +201,14 @@ pub struct Tagged {
 }
 impl Destructible for Tagged {
     fn destroy(this: Ptr<Self>) {
-        (*order_1.with(Value::clone).borrow_mut())
-            [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            this.with(|__s| __s.tag);
+        (*order_1.with(Value::clone).borrow_mut())[({
+            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                Ptr::clone(&__v.as_pointer()),
+                (order_count_2.with(|v| v.as_pointer())).bind_lvalue(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }) as usize] = this.with(|__s| __s.tag);
     }
 }
 #[derive(

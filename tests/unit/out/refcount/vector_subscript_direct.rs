@@ -59,12 +59,16 @@ pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
 pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { CxxVector::size(((v).clone()).bind_lvalue_const()) }) {
+        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
+        'loop_: while ({ (*i.borrow()) } < { CxxVector::size(((v).clone()).bind_lvalue_const()) }) {
             'for_body: {
-                s += (CxxVector::element_const(((v).clone()).bind_lvalue_const(), i).read());
+                s += (CxxVector::element_const(
+                    ((v).clone()).bind_lvalue_const(),
+                    ({ (*i.borrow()) }),
+                )
+                .read());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return s;
@@ -91,7 +95,9 @@ fn main_0() -> i32 {
     {
         CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with_mut(|__v| *__v = *__v + 5)
     };
-    CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).bind_lvalue(),
+    );
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 4)
@@ -108,10 +114,24 @@ fn main_0() -> i32 {
         .read())
             == 7)
     );
-    let mut i: i32 = 0;
-    CxxVector::element((v.as_pointer()).bind_lvalue(), (i.postfix_inc() as usize)).write(3);
+    let i: Value<i32> = Rc::new(RefCell::new(0));
+    CxxVector::element(
+        (v.as_pointer()).bind_lvalue(),
+        ({
+            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                Ptr::clone(&__v.as_pointer()),
+                (i.as_pointer()).bind_lvalue(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        } as usize),
+    )
+    .write(3);
     assert!(
-        (i == 1) && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)
+        ({
+            ((*i.borrow()) == 1)
+                && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)
+        })
     );
     assert!(
         ((CxxVector::element(

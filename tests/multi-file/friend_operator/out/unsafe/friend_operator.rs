@@ -14,7 +14,7 @@ pub struct S {
     pub a: i32,
     pub b: i32,
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({

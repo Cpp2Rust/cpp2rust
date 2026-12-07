@@ -32,10 +32,10 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 .weight)
                     <= ((*pivot).weight))
                 {
-                    count.postfix_inc();
+                    PrefixIncrement::prefix_increment((&mut count).bind_lvalue());
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     let mut pidx: i32 = ((start) + (count));
@@ -94,7 +94,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             <= ((*pivot).weight))
         {
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
         'loop_: while (((*(*arr)
             .as_deref()
@@ -103,7 +103,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             > ((*pivot).weight))
         {
-            j.prefix_dec();
+            PrefixDecrement::prefix_decrement((&mut j).bind_lvalue());
         }
         if ((i) < (pidx)) && ((j) > (pidx)) {
             tmp = Edge {
@@ -151,8 +151,8 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 v: tmp.v,
                 weight: tmp.weight,
             };
-            i.postfix_inc();
-            j.postfix_dec();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            PrefixDecrement::prefix_decrement((&mut j).bind_lvalue());
         }
     }
     return pidx;
@@ -193,7 +193,7 @@ impl DisjointSet {
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                         .add((i as usize))) = 1;
                 }
-                i.postfix_inc();
+                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
             }
         }
     }
@@ -352,7 +352,7 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     total_weight += w;
                 }
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return total_weight;

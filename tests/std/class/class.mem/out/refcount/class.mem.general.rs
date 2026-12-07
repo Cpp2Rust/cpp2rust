@@ -131,7 +131,7 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub fn scaled(this: Ptr<Self>, mut amount: i32) -> i32 {
-        (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((member_calls_7.with(|v| v.as_pointer())).bind_lvalue());
         return (amount * 10);
     }
     pub fn constructor_1(this: Ptr<Self>) {

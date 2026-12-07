@@ -15,7 +15,7 @@ thread_local!(
 pub struct p1_allocation_function_is_static_Allocates {}
 impl p1_allocation_function_is_static_Allocates {
     pub fn operator_new(mut size: usize) -> AnyPtr {
-        (*allocations_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((allocations_0.with(|v| v.as_pointer())).bind_lvalue());
         return libcc2rs::malloc_refcount(size);
     }
     pub fn operator_new_arr(mut size: usize) -> AnyPtr {
@@ -53,7 +53,7 @@ thread_local!(
 pub struct p3_deallocation_function_is_static_Deallocates {}
 impl p3_deallocation_function_is_static_Deallocates {
     pub fn operator_delete(mut ptr: AnyPtr) {
-        (*deallocations_2.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((deallocations_2.with(|v| v.as_pointer())).bind_lvalue());
         libcc2rs::free_refcount((ptr).clone());
     }
     pub fn operator_delete_arr(mut ptr: AnyPtr) {

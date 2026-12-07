@@ -23,18 +23,21 @@ unsafe fn main_0() -> i32 {
                 (*m.subscript(&i, || 0_f64)) = ((k as f64) / (2_f64));
             }
             {
-                i.prefix_inc();
-                k.prefix_dec()
+                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                PrefixDecrement::prefix_decrement((&mut k).bind_lvalue())
             };
         }
     }
     let mut sum: f64 = 0_f64;
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let i: *const (i32, f64) = &(*i.iter_deref());
+        let i: *const (i32, f64) =
+            &(*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
         sum += (*i).1;
     }
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let mut i: (i32, f64) = match ((i.iter_deref() as *const (i32, f64)),) {
+        let mut i: (i32, f64) = match (
+            (Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
+        ) {
             (__tmp_0,) => (
                 copy_constructed(&raw const (*__tmp_0).0),
                 copy_constructed(&raw const (*__tmp_0).1),
@@ -44,7 +47,9 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((sum) == (7475_f64)));
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let mut i: (i32, f64) = match ((i.iter_deref() as *const (i32, f64)),) {
+        let mut i: (i32, f64) = match (
+            (Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
+        ) {
             (__tmp_1,) => (
                 copy_constructed(&raw const (*__tmp_1).0),
                 copy_constructed(&raw const (*__tmp_1).1),
@@ -54,7 +59,8 @@ unsafe fn main_0() -> i32 {
         assert!(((i.1) == (-1_i32 as f64)));
     }
     'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let i: *const (i32, f64) = &(*i.iter_deref());
+        let i: *const (i32, f64) =
+            &(*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
         assert!((((*i).1) != (-1_i32 as f64)));
     }
     return 0;

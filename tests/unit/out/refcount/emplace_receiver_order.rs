@@ -10,9 +10,7 @@ pub fn select_rows_0(
     mut rows: Ptr<CxxVector<CxxVector<i32>>>,
     mut calls: Ptr<i32>,
 ) -> Ptr<CxxVector<CxxVector<i32>>> {
-    calls.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
     CxxVector::element(
         (CxxVector::element(((rows).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
         2_usize,
@@ -26,8 +24,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let mut bound: i32 = 0;
-        'loop_: while (bound < 2) {
+        let bound: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*bound.borrow()) < 2) {
             'for_body: {
                 let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
                     object!(
@@ -56,7 +54,7 @@ fn main_0() -> i32 {
                 }));
                 CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
                 let calls: Value<i32> = Rc::new(RefCell::new(0));
-                if (bound != 0) {
+                if ((*bound.borrow()) != 0) {
                     let mut receiver: Ptr<CxxVector<CxxVector<i32>>> =
                         ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) });
                     {
@@ -140,7 +138,7 @@ fn main_0() -> i32 {
                     (*calls.borrow())
                 );
             }
-            bound.prefix_inc();
+            PrefixIncrement::prefix_increment((bound.as_pointer()).bind_lvalue());
         }
     }
     0

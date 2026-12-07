@@ -19,11 +19,9 @@ pub struct SafePointer {
 }
 impl SafePointer {
     pub fn inc(this: Ptr<Self>) {
-        this.with(|__s| __s.ptr.clone())
-            .as_pointer()
-            .with_mut(|__v| {
-                __v.prefix_inc();
-            });
+        PrefixIncrement::prefix_increment(
+            (this.with(|__s| __s.ptr.clone()).as_pointer()).bind_lvalue(),
+        );
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write(None);
@@ -56,9 +54,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         x1 = x2.take();
     };
     let mut raw_ptr1: Ptr<i32> = (x1.as_pointer());
-    raw_ptr1.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((raw_ptr1).clone()).bind_lvalue());
     match (field_ptr!(
         ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
         ptr
@@ -116,34 +112,44 @@ pub fn RndStuff_2() {
         Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).to_owned_opt(),
     ));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 100) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 100) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) }).write(1);
+                ({
+                    (*x2.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write(1);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     x2.as_pointer().write(
         Ptr::alloc_array((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).to_owned_opt(),
     );
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 200) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 200) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) }).write(2);
+                ({
+                    (*x2.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write(2);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut p2: Ptr<i32> = ({ (*x2.borrow()).decay() });
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 200) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 200) {
             'for_body: {
-                assert!(((elem!(p2, i).read()) == 2));
+                assert!(({ ((elem!(p2, (*i.borrow())).read()) == 2) }));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let x3: Value<Option<Value<Box<[Pair]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -152,26 +158,40 @@ pub fn RndStuff_2() {
             .collect::<Box<[_]>>(),
     )))));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 10) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) }).write(Pair { x: 1, y: 2 });
+                ({
+                    (*x3.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write(Pair { x: 1, y: 2 });
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut p3_0: Ptr<Pair> = ({ (*x3.borrow()).decay() });
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 10) {
             'for_body: {
-                assert!((elem!(p3_0, i).with(|__s| __s.x) == 1));
-                assert!((elem!(p3_0, i).with(|__s| __s.y) == 2));
-                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), 10) });
-                assert!((elem!(p3_0, i).with(|__s| __s.x) == 11));
-                assert!((elem!(p3_0, i).with(|__s| __s.y) == 12));
+                assert!(({ (elem!(p3_0, (*i.borrow())).with(|__s| __s.x) == 1) }));
+                assert!(({ (elem!(p3_0, (*i.borrow())).with(|__s| __s.y) == 2) }));
+                ({
+                    Pair::inc(
+                        ({
+                            (*x3.borrow())
+                                .decay()
+                                .offset(({ ((*i.borrow()) as usize) }))
+                        }),
+                        10,
+                    )
+                });
+                assert!(({ (elem!(p3_0, (*i.borrow())).with(|__s| __s.x) == 11) }));
+                assert!(({ (elem!(p3_0, (*i.borrow())).with(|__s| __s.y) == 12) }));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     x3.as_pointer().write(
@@ -183,30 +203,44 @@ pub fn RndStuff_2() {
         .to_owned_opt(),
     );
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 50) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 50) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) }).write(Pair {
+                ({
+                    (*x3.borrow())
+                        .decay()
+                        .offset(({ ((*i.borrow()) as usize) }))
+                })
+                .write(Pair {
                     x: -1_i32,
                     y: -2_i32,
                 });
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut p3_1: Ptr<Pair> = ({ (*x3.borrow()).decay() });
     assert!(({ (p3_0).clone() } != { (p3_1).clone() }));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 50) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 50) {
             'for_body: {
-                assert!((elem!(p3_1, i).with(|__s| __s.x) == -1_i32));
-                assert!((elem!(p3_1, i).with(|__s| __s.y) == -2_i32));
-                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), -10_i32) });
-                assert!((elem!(p3_1, i).with(|__s| __s.x) == -11_i32));
-                assert!((elem!(p3_1, i).with(|__s| __s.y) == -12_i32));
+                assert!(({ (elem!(p3_1, (*i.borrow())).with(|__s| __s.x) == -1_i32) }));
+                assert!(({ (elem!(p3_1, (*i.borrow())).with(|__s| __s.y) == -2_i32) }));
+                ({
+                    Pair::inc(
+                        ({
+                            (*x3.borrow())
+                                .decay()
+                                .offset(({ ((*i.borrow()) as usize) }))
+                        }),
+                        -10_i32,
+                    )
+                });
+                assert!(({ (elem!(p3_1, (*i.borrow())).with(|__s| __s.x) == -11_i32) }));
+                assert!(({ (elem!(p3_1, (*i.borrow())).with(|__s| __s.y) == -12_i32) }));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
 }

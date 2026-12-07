@@ -55,7 +55,15 @@ pub struct Outer {
 }
 impl Outer {
     pub fn next(this: Ptr<Self>) -> i32 {
-        return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
+        return (array_elem!(this, buf, {
+            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                Ptr::clone(&__v.as_pointer()),
+                (field_ptr!(this, x)).bind_lvalue(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+        .read());
     }
     pub fn sum(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
@@ -85,7 +93,7 @@ pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
     p.write(value);
 }
 pub fn bump_1(mut o: Ptr<Outer>) -> i32 {
-    field!(o, x).with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment((field_ptr!(o, x)).bind_lvalue());
     return 1;
 }
 pub fn main() {
@@ -127,12 +135,15 @@ fn main_0() -> i32 {
     );
     let mut name: Ptr<i8> = array_field_ptr!(field_ptr!(o.as_pointer(), inner), name);
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 3) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 3) {
             'for_body: {
-                elem!(name, i).write((((('a' as i8) as i32) + i) as i8));
+                {
+                    let __place = elem!(name, (*i.borrow()));
+                    __place.write({ (((('a' as i8) as i32) + (*i.borrow())) as i8) })
+                };
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!(
@@ -149,7 +160,15 @@ fn main_0() -> i32 {
     (*o.borrow_mut()).cursor = (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize));
     { (*o.borrow()).cursor.clone() }.write(5);
     {
-        { (*o.borrow_mut()).cursor.postfix_inc() }.with_mut(|__v| *__v = *__v + 1)
+        {
+            let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                Ptr::clone(&__v.as_pointer()),
+                (field_ptr!(o.as_pointer(), cursor)).bind_lvalue(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
+        .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)

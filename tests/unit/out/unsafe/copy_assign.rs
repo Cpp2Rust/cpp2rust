@@ -37,7 +37,9 @@ impl CopyAssignable for Partial {
             return &mut (*this);
         }
         (*this).v = (*o).v;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0))).bind_lvalue(),
+        );
         return &mut (*this);
     }
 }
@@ -126,7 +128,9 @@ impl CopyCounted {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<CopyCounted>>) {
         let o = (o.as_ptr() as *const CopyCounted);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1))).bind_lvalue(),
+        );
     }
 }
 #[repr(C)]
@@ -188,7 +192,9 @@ impl Swapped {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Swapped>>) {
         let o = (o.as_ptr() as *const Swapped);
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2))).bind_lvalue(),
+        );
     }
     pub unsafe fn copy_assign(this: *mut Self, o: ParameterObject<Swapped>) -> *mut Swapped {
         let o = (o.as_ptr() as *mut Swapped);

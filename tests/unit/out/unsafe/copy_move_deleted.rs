@@ -110,10 +110,10 @@ impl VecHolder {
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
-    (*p).v.postfix_inc();
+    PrefixIncrement::prefix_increment((&mut (*p).v).bind_lvalue());
 }
 pub unsafe fn bump_ref_1(r: *mut Immovable) {
-    (*r).v.postfix_inc();
+    PrefixIncrement::prefix_increment((&mut (*r).v).bind_lvalue());
 }
 pub fn main() {
     unsafe {

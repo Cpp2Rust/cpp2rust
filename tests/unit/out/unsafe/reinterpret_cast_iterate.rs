@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!((((*words.offset((i) as isize)) as i32) == ((((i) + (1)) as u16) as i32)));
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return 0;

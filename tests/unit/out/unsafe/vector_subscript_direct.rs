@@ -57,7 +57,7 @@ pub unsafe fn sum_ref_1(v: *const UnsafeCxxVector<i32>) -> i32 {
             'for_body: {
                 s += (*UnsafeCxxVector::element_const((v).bind_lvalue_const(), i));
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return s;
@@ -81,7 +81,9 @@ unsafe fn main_0() -> i32 {
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).postfix_inc();
+    PrefixIncrement::prefix_increment(
+        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).bind_lvalue(),
+    );
     assert!(
         ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
             && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (4))
@@ -97,7 +99,14 @@ unsafe fn main_0() -> i32 {
         )) == (7))
     );
     let mut i: i32 = 0;
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))) = 3;
+    (*UnsafeCxxVector::element(
+        (&mut v).bind_lvalue(),
+        ({
+            let mut __v: i32 = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment(&raw mut __v, (&mut i).bind_lvalue());
+            __v
+        } as usize),
+    )) = 3;
     assert!(((i) == (1)) && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (3)));
     assert!(
         ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), (push_and_index_0(&mut v,) as usize)))

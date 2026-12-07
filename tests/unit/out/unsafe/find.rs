@@ -18,7 +18,7 @@ impl P {
         return (((*this).x) == ((*o).x));
     }
 }
-comparisons!(
+operators!(
     P,
     is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), __rhs,) },
 );
@@ -48,10 +48,12 @@ unsafe fn main_0() -> i32 {
             (&__it).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),
         ) && !Cpp17EqualityComparable::is_equal(
-            __it.iter_deref().bind_lvalue_const(),
+            Indirection::indirection((&__it).bind_lvalue_const())
+                .as_ptr()
+                .bind_lvalue_const(),
             (&2).bind_lvalue_const(),
         ) {
-            __it.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
         __it
     };
@@ -99,10 +101,12 @@ unsafe fn main_0() -> i32 {
                             (&__it).bind_lvalue_const(),
                             (&__tmp_10).bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            __it.iter_deref().bind_lvalue_const(),
+                            Indirection::indirection((&__it).bind_lvalue_const())
+                                .as_ptr()
+                                .bind_lvalue_const(),
                             (&2).bind_lvalue_const(),
                         ) {
-                            __it.iter_inc();
+                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                         }
                         __it
                     }
@@ -123,41 +127,79 @@ unsafe fn main_0() -> i32 {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_13 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
+                let mut __tmp_13 = {
+                    {
+                        object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                            Addition::addition(
+                                __this,
+                                (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                                    .bind_lvalue_const(),
+                                (&2_isize).bind_lvalue_const(),
+                            )
+                        });
+                        move_constructed(&raw mut __r)
+                    }
+                };
                 let mut __tmp_14 = { UnsafeCxxVector::end((&mut w).bind_lvalue()) };
                 let mut __it = (__tmp_13).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_14).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&4).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(3_isize) })
+        (&mut {
+            {
+                object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&3_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        })
             .bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_17 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
+                let mut __tmp_17 = {
+                    {
+                        object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                            Addition::addition(
+                                __this,
+                                (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                                    .bind_lvalue_const(),
+                                (&2_isize).bind_lvalue_const(),
+                            )
+                        });
+                        move_constructed(&raw mut __r)
+                    }
+                };
                 let mut __tmp_18 = { UnsafeCxxVector::end((&mut w).bind_lvalue()) };
                 let mut __it = (__tmp_17).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_18).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&1).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
@@ -168,25 +210,61 @@ unsafe fn main_0() -> i32 {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_21 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
-                let mut __tmp_22 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) };
+                let mut __tmp_21 = {
+                    {
+                        object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                            Addition::addition(
+                                __this,
+                                (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                                    .bind_lvalue_const(),
+                                (&2_isize).bind_lvalue_const(),
+                            )
+                        });
+                        move_constructed(&raw mut __r)
+                    }
+                };
+                let mut __tmp_22 = {
+                    {
+                        object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                            Addition::addition(
+                                __this,
+                                (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                                    .bind_lvalue_const(),
+                                (&4_isize).bind_lvalue_const(),
+                            )
+                        });
+                        move_constructed(&raw mut __r)
+                    }
+                };
                 let mut __it = (__tmp_21).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
                     (&__tmp_22).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&5).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) })
+        (&mut {
+            {
+                object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&4_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        })
             .bind_lvalue_const()
     ));
     let mut p: UnsafeCxxVector<P> = {
@@ -210,16 +288,30 @@ unsafe fn main_0() -> i32 {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_26).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&(P { x: 1 })).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut p).bind_lvalue()).iter_add(1_isize) })
+        (&mut {
+            {
+                object!(__r, UnsafeRandomAccessIterator<P>, |__this| {
+                    Addition::addition(
+                        __this,
+                        (&mut { UnsafeCxxVector::begin((&mut p).bind_lvalue()) })
+                            .bind_lvalue_const(),
+                        (&1_isize).bind_lvalue_const(),
+                    )
+                });
+                move_constructed(&raw mut __r)
+            }
+        })
             .bind_lvalue_const()
     ));
     return 0;

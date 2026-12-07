@@ -23,22 +23,22 @@ fn main_0() -> i32 {
     };
     elem!(array, 99).write(-1_i32);
     {
-        let mut p1: Ptr<i32> = (array).clone();
-        'loop_: while ((p1.read()) >= 0) {
+        let p1: Value<Ptr<i32>> = Rc::new(RefCell::new((array).clone()));
+        'loop_: while (((*p1.borrow()).read()) >= 0) {
             'for_body: {
-                p1.write(1);
+                (*p1.borrow()).write(1);
             }
-            p1.prefix_inc();
+            PrefixIncrement::prefix_increment((p1.as_pointer()).bind_lvalue());
         }
     }
     let mut out: i32 = 0;
     {
-        let mut p1: Ptr<i32> = (array).clone();
-        'loop_: while ((p1.read()) >= 0) {
+        let p1: Value<Ptr<i32>> = Rc::new(RefCell::new((array).clone()));
+        'loop_: while (((*p1.borrow()).read()) >= 0) {
             'for_body: {
-                out += (p1.read());
+                out += ((*p1.borrow()).read());
             }
-            p1.prefix_inc();
+            PrefixIncrement::prefix_increment((p1.as_pointer()).bind_lvalue());
         }
     }
     let mut p2: Ptr<i32> = (array).clone();

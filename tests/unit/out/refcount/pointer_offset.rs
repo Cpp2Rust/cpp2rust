@@ -14,39 +14,39 @@ fn main_0() -> i32 {
     let mut out: i32 = 0;
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 0])));
     {
-        let mut ptr: Ptr<i32> = (arr.decay().offset(0));
-        'loop_: while ((ptr.read()) != 0) {
+        let ptr: Value<Ptr<i32>> = Rc::new(RefCell::new((arr.decay().offset(0))));
+        'loop_: while (((*ptr.borrow()).read()) != 0) {
             'for_body: {
-                out += (ptr.read());
+                out += ((*ptr.borrow()).read());
             }
-            ptr.prefix_inc();
+            PrefixIncrement::prefix_increment((ptr.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut ptr: Ptr<i32> = (arr.decay().offset(1));
-        'loop_: while ((ptr.read()) != 4) {
+        let ptr: Value<Ptr<i32>> = Rc::new(RefCell::new((arr.decay().offset(1))));
+        'loop_: while (((*ptr.borrow()).read()) != 4) {
             'for_body: {
-                out += (ptr.read());
+                out += ((*ptr.borrow()).read());
             }
-            ptr.postfix_inc();
+            PrefixIncrement::prefix_increment((ptr.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut ptr: Ptr<i32> = (arr.decay().offset(4));
-        'loop_: while ((ptr.read()) != 1) {
+        let ptr: Value<Ptr<i32>> = Rc::new(RefCell::new((arr.decay().offset(4))));
+        'loop_: while (((*ptr.borrow()).read()) != 1) {
             'for_body: {
-                out += (ptr.read());
+                out += ((*ptr.borrow()).read());
             }
-            ptr.postfix_dec();
+            PrefixDecrement::prefix_decrement((ptr.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut ptr: Ptr<i32> = (arr.decay().offset(3));
-        'loop_: while ((ptr.read()) != 2) {
+        let ptr: Value<Ptr<i32>> = Rc::new(RefCell::new((arr.decay().offset(3))));
+        'loop_: while (((*ptr.borrow()).read()) != 2) {
             'for_body: {
-                out += (ptr.read());
+                out += ((*ptr.borrow()).read());
             }
-            ptr.prefix_dec();
+            PrefixDecrement::prefix_decrement((ptr.as_pointer()).bind_lvalue());
         }
     }
     {
@@ -60,12 +60,12 @@ fn main_0() -> i32 {
     }
     let mut ptr: Ptr<i32> = (arr.decay().offset(0));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 5) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 5) {
             'for_body: {
-                out += (elem!(ptr, i).read());
+                out += (elem!(ptr, (*i.borrow())).read());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!((out == 51));

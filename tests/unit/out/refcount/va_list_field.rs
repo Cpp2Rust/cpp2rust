@@ -14,12 +14,12 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     object!(guard, Guard_1::constructor_1(ap.as_pointer()));
     let mut total: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < (*n.borrow())) {
             'for_body: {
                 total += { (*guard.borrow()).ap.clone() }.with_mut(|__v| __v.arg::<i32>());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return total;
@@ -55,12 +55,12 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     let mut total: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < (*n.borrow())) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < (*n.borrow())) {
             'for_body: {
                 total += cursor.ap.with_mut(|__v| __v.arg::<i32>());
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     };
     return total;

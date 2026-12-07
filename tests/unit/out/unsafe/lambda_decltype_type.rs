@@ -26,10 +26,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
             })
         {
             (*this).items[(i) as usize] = (*this).items[((i) - (1)) as usize];
-            i.postfix_dec();
+            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
         }
         (*this).items[(i) as usize] = v;
-        (*this).size.postfix_inc();
+        PrefixIncrement::prefix_increment((&mut (*this).size).bind_lvalue());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).items).write([0_i32; 4]);
@@ -62,10 +62,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
             })
         {
             (*this).items[(i) as usize] = (*this).items[((i) - (1)) as usize];
-            i.postfix_dec();
+            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
         }
         (*this).items[(i) as usize] = v;
-        (*this).size.postfix_inc();
+        PrefixIncrement::prefix_increment((&mut (*this).size).bind_lvalue());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).items).write([0_i32; 4]);

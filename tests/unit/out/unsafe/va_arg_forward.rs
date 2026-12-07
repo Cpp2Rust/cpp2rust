@@ -15,7 +15,7 @@ pub unsafe fn inner_0(mut count: i32, mut ap: *const VaArg) -> i32 {
             'for_body: {
                 total += ap.arg::<i32>();
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
     return total;

@@ -45,12 +45,17 @@ fn main_0() -> i32 {
         }
     };
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 7) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 7) {
             'for_body: {
-                assert!(({ ((*arr.borrow())[(i) as usize] <= (*arr.borrow())[(i + 1) as usize]) }));
+                assert!(
+                    ({
+                        ((*arr.borrow())[(*i.borrow()) as usize]
+                            <= (*arr.borrow())[((*i.borrow()) + 1) as usize])
+                    })
+                );
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let key: Value<i32> = Rc::new(RefCell::new(7));

@@ -13,7 +13,7 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },
@@ -22,12 +22,12 @@ comparisons!(
     is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs).clone(), (__rhs).clone(),) }) },
     is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs).clone(), (__rhs).clone(),) }) },
 );
-comparisons!(
+operators!(
     S,
     i32,
     is_less = |__lhs, __rhs| { ({ operator_lt_6((__lhs).clone(), (__rhs.read()),) }) },
 );
-comparisons!(
+operators!(
     i32,
     S,
     is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
@@ -63,7 +63,7 @@ pub struct V {
     #[offset(0)]
     pub v: i32,
 }
-comparisons!(
+operators!(
     V,
     is_equal = |__lhs, __rhs| {
         ({

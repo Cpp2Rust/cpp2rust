@@ -21,8 +21,8 @@ pub fn sum_mixed_0(count: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut total: i32 = 0;
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < (*count.borrow())) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < (*count.borrow())) {
             'for_body: {
                 let mut tag: i32 = (*ap.borrow_mut()).arg::<i32>();
                 if (tag == 0) {
@@ -37,7 +37,7 @@ pub fn sum_mixed_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (val as i32);
                 }
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     };
     return total;

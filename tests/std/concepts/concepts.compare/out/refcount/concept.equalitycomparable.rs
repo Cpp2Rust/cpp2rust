@@ -21,11 +21,13 @@ impl p1_3_not_equal_Meters {
         return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
     pub fn operator_ne(this: Ptr<Self>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
-        (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (not_equal_calls_0.with(|v| v.as_pointer())).bind_lvalue(),
+        );
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
-comparisons!(
+operators!(
     p1_3_not_equal_Meters,
     is_equal = |__lhs, __rhs| {
         ({ p1_3_not_equal_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -60,7 +62,7 @@ impl p1_2_reversed_operands_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-comparisons!(
+operators!(
     p1_2_reversed_operands_Meters,
     i32,
     is_equal = |__lhs, __rhs| {
@@ -70,7 +72,7 @@ comparisons!(
         !({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
     },
 );
-comparisons!(
+operators!(
     i32,
     p1_2_reversed_operands_Meters,
     is_equal = |__lhs, __rhs| {
@@ -120,7 +122,7 @@ impl p1_different_types_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-comparisons!(
+operators!(
     p1_different_types_Meters,
     i32,
     is_equal = |__lhs, __rhs| {
@@ -130,7 +132,7 @@ comparisons!(
         !({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) })
     },
 );
-comparisons!(
+operators!(
     i32,
     p1_different_types_Meters,
     is_equal = |__lhs, __rhs| {
@@ -172,10 +174,12 @@ pub fn test_3() {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.borrow().iter_deref().bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
                     __tmp_0.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    __it.borrow_mut().iter_inc();
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
                 __it.borrow().clone()
             }
@@ -189,7 +193,12 @@ pub fn test_3() {
         .as_pointer())
         .bind_lvalue_const()
     ));
-    assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
+    assert!(
+        (Indirection::indirection((found.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 2)
+    );
     assert!(match (
         Rc::new(RefCell::new(
             ({
@@ -205,10 +214,12 @@ pub fn test_3() {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        __it.borrow().iter_deref().bind_lvalue_const(),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                            .as_pointer()
+                            .bind_lvalue_const(),
                         __tmp_2.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        __it.borrow_mut().iter_inc();
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
                     __it.borrow().clone()
                 }
@@ -240,7 +251,7 @@ impl p1_not_equal_only_Code {
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
-comparisons!(
+operators!(
     p1_not_equal_only_Code,
     is_not_equal = |__lhs, __rhs| {
         ({ p1_not_equal_only_Code::operator_ne((__lhs).clone(), (__rhs).clone()) })

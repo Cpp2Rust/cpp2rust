@@ -17,7 +17,7 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-comparisons!(
+operators!(
     Defaulted,
     is_equal = |__lhs, __rhs| {
         ({
@@ -54,7 +54,7 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
 pub struct DefaultedOrd {
     pub a: i32,
 }
-comparisons!(
+operators!(
     DefaultedOrd,
     is_equal = |__lhs, __rhs| {
         ({
@@ -124,7 +124,7 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
 pub struct Inline {
     pub a: i32,
 }
-comparisons!(
+operators!(
     Inline,
     is_equal = |__lhs, __rhs| {
         ({
@@ -144,6 +144,14 @@ comparisons!(
             operator_lt_4(_x, __rhs)
         })
     },
+    addition = |__return, __lhs, __rhs| -> Inline {
+        __return.write(
+            ({
+                let _x: *const Inline = __lhs;
+                operator_add_5(_x, __rhs)
+            }),
+        );
+    },
 );
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -151,7 +159,7 @@ comparisons!(
 pub struct OutOfLine {
     pub a: i32,
 }
-comparisons!(
+operators!(
     OutOfLine,
     is_equal = |__lhs, __rhs| {
         ({
@@ -190,7 +198,7 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-comparisons!(
+operators!(
     Tmpl_int_,
     is_equal = |__lhs, __rhs| {
         ({
@@ -223,7 +231,7 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-comparisons!(
+operators!(
     Tmpl_long_,
     is_equal = |__lhs, __rhs| {
         ({
@@ -256,7 +264,7 @@ pub unsafe fn operator_eq_13(
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-comparisons!(
+operators!(
     TmplDefaulted_int_,
     is_equal = |__lhs, __rhs| {
         ({

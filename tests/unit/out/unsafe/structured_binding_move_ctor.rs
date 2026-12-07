@@ -28,7 +28,9 @@ impl Movable {
         let other = (other.as_ptr() as *const Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))).bind_lvalue(),
+        );
     }
     pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable>) {
         let other = (other.as_ptr() as *mut Movable);
@@ -36,7 +38,9 @@ impl Movable {
         (&raw mut (*this).y).write((*other).y);
         (*other).x = 0;
         (*other).y = 0;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1))).bind_lvalue(),
+        );
     }
 }
 #[repr(C)]

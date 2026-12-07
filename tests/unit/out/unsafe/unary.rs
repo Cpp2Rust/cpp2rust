@@ -17,17 +17,38 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
     let mut a: [i32; 3] = [0, 1, 2];
     'loop_: while ((x) < (3)) {
-        a[(x.postfix_inc()) as usize].prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (&mut a[({
+                let mut __v: i32 = ZeroInitialization::zero_init();
+                PostfixIncrement::postfix_increment(&raw mut __v, (&mut x).bind_lvalue());
+                __v
+            }) as usize])
+                .bind_lvalue(),
+        );
     }
     let mut out: i32 = 0;
     'loop_: while (x != 0) {
-        out += a[(*x.prefix_dec()) as usize];
+        out += a[(*(PrefixDecrement::prefix_decrement((&mut x).bind_lvalue()).as_ptr() as *mut i32))
+            as usize];
     }
-    out.postfix_inc();
-    let mut x2: i32 = (*out.prefix_dec());
-    out.prefix_inc();
-    let mut x3: i32 = out.postfix_dec();
-    assert!(((((out.postfix_inc()) + (x2)) + (x3)) == (19)));
+    PrefixIncrement::prefix_increment((&mut out).bind_lvalue());
+    let mut x2: i32 =
+        (*(PrefixDecrement::prefix_decrement((&mut out).bind_lvalue()).as_ptr() as *mut i32));
+    PrefixIncrement::prefix_increment((&mut out).bind_lvalue());
+    let mut x3: i32 = {
+        let mut __v: i32 = ZeroInitialization::zero_init();
+        PostfixDecrement::postfix_decrement(&raw mut __v, (&mut out).bind_lvalue());
+        __v
+    };
+    assert!(
+        (((({
+            let mut __v: i32 = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment(&raw mut __v, (&mut out).bind_lvalue());
+            __v
+        }) + (x2))
+            + (x3))
+            == (19))
+    );
     let mut n: i32 = x2;
     let mut d: f64 = 1.5_f64;
     assert!(((n) == (x2)));
@@ -35,16 +56,26 @@ unsafe fn main_0() -> i32 {
     assert!((((n) + (n)) == ((2) * (x2))));
     assert!(((a[(0) as usize]) == (a[(0) as usize])));
     let mut wide: i128 = 5_i128;
-    let mut w1: i128 = wide.postfix_inc();
-    let mut w2: i128 = (*wide.prefix_inc());
-    let mut w3: i128 = wide.postfix_dec();
-    let mut w4: i128 = (*wide.prefix_dec());
+    let mut w1: i128 = {
+        let mut __v: i128 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(&raw mut __v, (&mut wide).bind_lvalue());
+        __v
+    };
+    let mut w2: i128 =
+        (*(PrefixIncrement::prefix_increment((&mut wide).bind_lvalue()).as_ptr() as *mut i128));
+    let mut w3: i128 = {
+        let mut __v: i128 = ZeroInitialization::zero_init();
+        PostfixDecrement::postfix_decrement(&raw mut __v, (&mut wide).bind_lvalue());
+        __v
+    };
+    let mut w4: i128 =
+        (*(PrefixDecrement::prefix_decrement((&mut wide).bind_lvalue()).as_ptr() as *mut i128));
     assert!(
         ((((w1) == (5_i128)) && ((w2) == (7_i128))) && ((w3) == (7_i128))) && ((w4) == (5_i128))
     );
     let mut uwide: u128 = 0_u128;
-    uwide.prefix_dec();
-    uwide.postfix_inc();
+    PrefixDecrement::prefix_decrement((&mut uwide).bind_lvalue());
+    PrefixIncrement::prefix_increment((&mut uwide).bind_lvalue());
     assert!(((uwide) == (0_u128)));
     return 0;
 }

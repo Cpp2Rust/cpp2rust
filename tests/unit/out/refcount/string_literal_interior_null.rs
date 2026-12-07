@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn sum_bytes_0(mut buf: Ptr<i8>, mut len: u32) -> i32 {
     let mut sum: i32 = 0;
     {
-        let mut i: u32 = 0_u32;
-        'loop_: while (i < len) {
+        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
+        'loop_: while ((*i.borrow()) < len) {
             'for_body: {
-                sum += (((elem!(buf, i).read()) as u8) as i32);
+                sum += (((elem!(buf, (*i.borrow())).read()) as u8) as i32);
             }
-            i.postfix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     return sum;

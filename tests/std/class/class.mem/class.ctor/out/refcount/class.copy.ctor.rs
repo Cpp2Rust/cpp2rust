@@ -49,7 +49,9 @@ pub fn test_1() {
 }
 pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(it));
-    return (({ (*it.borrow()).iter_deref() }).read());
+    return (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        .as_pointer()
+        .read());
 }
 pub fn test_3() {
     let source: Value<CxxInitializerList<i32>> =
@@ -74,10 +76,25 @@ pub fn test_3() {
         (values.as_pointer()).bind_lvalue(),
     )));
     assert!((({ read_by_value_2({ (*it.borrow()).clone() },) }) == 7));
-    assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
+    assert!(
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 7)
+    );
     let moved_it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*it.borrow()).clone()));
-    assert!(((({ (*moved_it.borrow()).iter_deref() }).read()) == 7));
-    assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
+    assert!(
+        ((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 7)
+    );
+    assert!(
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 7)
+    );
 }
 thread_local!(
     pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));
@@ -105,7 +122,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment((copies_4.with(|v| v.as_pointer())).bind_lvalue());
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]

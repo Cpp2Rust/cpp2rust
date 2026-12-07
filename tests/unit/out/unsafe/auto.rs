@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut elem: i32 = (*elem.iter_deref());
+        let mut elem: i32 = (*Indirection::indirection((&mut elem).bind_lvalue_const()).as_ptr());
         sum += elem;
     }
     assert!(((sum) == (3)));

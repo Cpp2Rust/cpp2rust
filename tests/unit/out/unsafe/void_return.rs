@@ -13,11 +13,20 @@ pub unsafe fn f1_0(
 ) {
     {
         let mut __tmp_0 = { (first).clone() };
-        let __n = (last).clone().iter_distance(&__tmp_0);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&(last).clone()).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const i32;
-            let __b = __tmp_0.iter_at(__y) as *const i32;
+            let __a = __at(__x) as *const i32;
+            let __b = __at(__y) as *const i32;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -29,21 +38,30 @@ pub unsafe fn f1_0(
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     return;
 }
 pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
     {
-        let __n = last.iter_distance(&first);
+        object!(__distance, isize, |__this| Subtraction::subtraction(
+            __this,
+            (&last).bind_lvalue_const(),
+            (&first).bind_lvalue_const()
+        ));
+        let __n: isize = move_constructed(&raw mut __distance);
+        let __at = |__i: isize| -> *mut i32 {
+            Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = first.iter_at(__x) as *const i32;
-            let __b = first.iter_at(__y) as *const i32;
+            let __a = __at(__x) as *const i32;
+            let __b = __at(__y) as *const i32;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -55,10 +73,10 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(first.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(first.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     return;

@@ -95,33 +95,62 @@ unsafe fn main_0() -> i32 {
     let r8: *mut i32 = &mut (*X2::get(&raw mut (*X3::get(&raw mut d.v)))).v;
     let mut x5: i32 = (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v;
     (*bar_2(&mut x1)) += 10;
-    (*bar_2(&mut x1)).postfix_inc();
+    PrefixIncrement::prefix_increment((bar_2(&mut x1)).bind_lvalue());
     let mut bar_out: i32 =
         (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
-    let mut bar_inc: i32 = (*(*bar_2(&mut x1)).prefix_inc());
-    bar_inc = (*bar_2(&mut x1)).postfix_inc();
+    let mut bar_inc: i32 =
+        (*(PrefixIncrement::prefix_increment((bar_2(&mut x1)).bind_lvalue()).as_ptr() as *mut i32));
+    bar_inc = {
+        let mut __v: i32 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(&raw mut __v, (bar_2(&mut x1)).bind_lvalue());
+        __v
+    };
     bar_inc = (((*bar_2(&mut x1)) + (foo_0(x4))) + (1));
     (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)) += 10;
-    (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)).postfix_inc();
-    let mut bar_inc2: i32 =
-        (*(*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-            .prefix_inc());
-    bar_inc2 = (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-        .postfix_inc();
-    (*ptr_1((&mut x1 as *mut i32))).prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
+            .bind_lvalue(),
+    );
+    let mut bar_inc2: i32 = (*(PrefixIncrement::prefix_increment(
+        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
+            .bind_lvalue(),
+    )
+    .as_ptr() as *mut i32));
+    bar_inc2 = {
+        let mut __v: i32 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(
+            &raw mut __v,
+            (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
+                .bind_lvalue(),
+        );
+        __v
+    };
+    PrefixIncrement::prefix_increment((ptr_1((&mut x1 as *mut i32))).bind_lvalue());
     (*ptr_1((&mut x1 as *mut i32))) += 1;
-    (*ptr_1((&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32)))
-        .prefix_inc();
+    PrefixIncrement::prefix_increment(
+        (ptr_1(
+            (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
+        ))
+        .bind_lvalue(),
+    );
     (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     )) += 1;
     (*(&mut (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     )) as *mut i32)) += 1;
-    let mut ptr1: i32 = (*ptr_1(
-        (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
-    ))
-    .postfix_inc();
+    let mut ptr1: i32 = {
+        let mut __v: i32 = ZeroInitialization::zero_init();
+        PostfixIncrement::postfix_increment(
+            &raw mut __v,
+            (ptr_1(
+                (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v
+                    as *mut i32),
+            ))
+            .bind_lvalue(),
+        );
+        __v
+    };
     let ptr2: *mut i32 = &mut (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     ));
@@ -133,8 +162,10 @@ unsafe fn main_0() -> i32 {
     ));
     let mut pref: *mut i32 =
         (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
-    (*(bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)))
-        .postfix_inc();
+    PrefixIncrement::prefix_increment(
+        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
+            .bind_lvalue(),
+    );
     assert!(
         ((((*ptr_1(
             (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d,)),)),)).v

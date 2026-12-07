@@ -13,6 +13,13 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+operators!(
+    S,
+    logical_not = |__lhs| -> bool { ({ operator_not_0((__lhs).clone(),) }) },
+    logical_and =
+        |__lhs, __rhs| -> bool { ({ operator_and_1((__lhs).clone(), (__rhs).clone(),) }) },
+    logical_or = |__lhs, __rhs| -> bool { ({ operator_or_2((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn operator_not_0(a: Ptr<S>) -> bool {
     return (a.with(|__s| __s.v) == 0);
 }

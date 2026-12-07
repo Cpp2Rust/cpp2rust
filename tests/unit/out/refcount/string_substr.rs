@@ -15,15 +15,11 @@ pub struct Text {
     pub value: Ptr<Vec<i8>>,
 }
 pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
-    calls.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
     return (s).clone();
 }
 pub fn temporary_1(calls: Ptr<i32>) -> Vec<i8> {
-    calls.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
     return {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
@@ -203,20 +199,25 @@ fn main_0() -> i32 {
         );
         move_constructed(&__v.as_pointer())
     }));
-    let mut index: usize = 0_usize;
+    let index: Value<usize> = Rc::new(RefCell::new(0_usize));
     {
-        (*out.borrow_mut()) =
-            CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()).with(
-                |__s: &Vec<i8>| {
-                    let mut __tmp1 = __s
-                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                        .to_vec();
-                    __tmp1.push(0);
-                    __tmp1
-                },
+        (*out.borrow_mut()) = CxxVector::element((strings.as_pointer()).bind_lvalue(), {
+            let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                Ptr::clone(&__v.as_pointer()),
+                (index.as_pointer()).bind_lvalue(),
             );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+        .with(|__s: &Vec<i8>| {
+            let mut __tmp1 = __s
+                [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                .to_vec();
+            __tmp1.push(0);
+            __tmp1
+        });
     };
-    printf!(b"element: %s %zu\n", out.decay(), index);
+    printf!(b"element: %s %zu\n", out.decay(), (*index.borrow()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

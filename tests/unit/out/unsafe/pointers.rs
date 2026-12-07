@@ -15,10 +15,10 @@ pub struct Test {
 }
 impl Test {
     pub unsafe fn inc(this: *mut Self) {
-        (*this).x.postfix_inc();
+        PrefixIncrement::prefix_increment((&mut (*this).x).bind_lvalue());
     }
     pub unsafe fn dec(this: *mut Self) {
-        (*this).x.postfix_dec();
+        PrefixDecrement::prefix_decrement((&mut (*this).x).bind_lvalue());
     }
     pub unsafe fn as_ptr(this: *mut Self) -> *mut i32 {
         return (&mut (*this).x as *mut i32);
@@ -30,7 +30,7 @@ impl Test {
 pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    x.prefix_inc();
+    PrefixIncrement::prefix_increment((&mut x).bind_lvalue());
     Test::update(&raw mut (*t), x, y);
     x = (*t).x;
     y = (*t).x;

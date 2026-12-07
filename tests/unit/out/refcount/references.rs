@@ -31,7 +31,7 @@ thread_local!(
     pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn make_pair_1() -> Pair {
-    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
     return Pair {
         x: 1,
         y: 2,

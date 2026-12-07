@@ -27,7 +27,9 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
     )));
     let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize);
-    ({ (*p.borrow()).iter_deref() }).write((r.read()));
+    Indirection::indirection((p.as_pointer()).bind_lvalue_const())
+        .as_pointer()
+        .write((r.read()));
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     return 0;
 }
