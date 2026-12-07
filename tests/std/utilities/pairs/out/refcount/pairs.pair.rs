@@ -143,11 +143,11 @@ pub fn test_3() {
         });
         MoveAssignable::move_assign(
             (*target.borrow()).0.as_pointer(),
-            __first.as_pointer().bind(),
+            __first.as_pointer().bind_rvalue(),
         );
         MoveAssignable::move_assign(
             (*target.borrow()).1.as_pointer(),
-            __second.as_pointer().bind(),
+            __second.as_pointer().bind_rvalue(),
         );
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
@@ -169,73 +169,73 @@ pub fn test_4() {
         Rc::new(RefCell::new(0)),
     )));
     assert!(
-        !(<i32 as Cpp17EqualityComparable>::is_equal(
-            (*a.borrow()).0.as_pointer().bind(),
-            (*b.borrow()).0.as_pointer().bind()
-        ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            (*a.borrow()).1.as_pointer().bind(),
-            (*b.borrow()).1.as_pointer().bind(),
+        !(Cpp17EqualityComparable::is_equal(
+            (*a.borrow()).0.as_pointer().bind_lvalue_const(),
+            (*b.borrow()).0.as_pointer().bind_lvalue_const(),
+        ) && Cpp17EqualityComparable::is_equal(
+            (*a.borrow()).1.as_pointer().bind_lvalue_const(),
+            (*b.borrow()).1.as_pointer().bind_lvalue_const(),
         ))
     );
     assert!(
         ({
-            !(!(<i32 as Cpp17EqualityComparable>::is_equal(
-                (*a.borrow()).0.as_pointer().bind(),
-                (*a.borrow()).0.as_pointer().bind(),
-            ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                (*a.borrow()).1.as_pointer().bind(),
-                (*a.borrow()).1.as_pointer().bind(),
+            !(!(Cpp17EqualityComparable::is_equal(
+                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
+                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
+            ) && Cpp17EqualityComparable::is_equal(
+                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
+                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
             )))
         })
     );
-    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (a.as_pointer()).bind_lvalue_const(),
         (b.as_pointer()).bind_lvalue_const()
     ));
     assert!(
-        !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        !(LessThanComparable::is_less(
             (b.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         ))
     );
-    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (b.as_pointer()).bind_lvalue_const(),
         (c.as_pointer()).bind_lvalue_const()
     ));
-    assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    assert!(!LessThanComparable::is_less(
         (a.as_pointer()).bind_lvalue_const(),
         (a.as_pointer()).bind_lvalue_const()
     ));
     assert!(
-        !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        !(!LessThanComparable::is_less(
             (b.as_pointer()).bind_lvalue_const(),
             (c.as_pointer()).bind_lvalue_const()
         ))
     );
-    assert!(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (b.as_pointer()).bind_lvalue_const(),
         (c.as_pointer()).bind_lvalue_const()
     ));
     assert!(
-        !(<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        !(LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (a.as_pointer()).bind_lvalue_const()
         ))
     );
-    assert!(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    assert!(!LessThanComparable::is_less(
         (c.as_pointer()).bind_lvalue_const(),
         (a.as_pointer()).bind_lvalue_const()
     ));
     assert!(
-        !(!<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+        !(!LessThanComparable::is_less(
             (a.as_pointer()).bind_lvalue_const(),
             (b.as_pointer()).bind_lvalue_const()
         ))
     );
-    let mut ordered: bool = (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    let mut ordered: bool = (LessThanComparable::is_less(
         (a.as_pointer()).bind_lvalue_const(),
         (b.as_pointer()).bind_lvalue_const(),
-    )) && (<(Value<i32>, Value<i32>) as LessThanComparable>::is_less(
+    )) && (LessThanComparable::is_less(
         (b.as_pointer()).bind_lvalue_const(),
         (c.as_pointer()).bind_lvalue_const(),
     ));
@@ -310,23 +310,23 @@ pub fn test_7() {
     )));
     assert!(
         ({
-            <LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-                (*to_x.borrow()).0.as_pointer().bind(),
-                (*to_y.borrow()).0.as_pointer().bind(),
-            ) && <i32 as Cpp17EqualityComparable>::is_equal(
-                (*to_x.borrow()).1.as_pointer().bind(),
-                (*to_y.borrow()).1.as_pointer().bind(),
+            Cpp17EqualityComparable::is_equal(
+                (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
+                (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
+            ) && Cpp17EqualityComparable::is_equal(
+                (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
+                (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
             )
         })
     );
     (*y.borrow_mut()) = 5;
     assert!(
-        !(<LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-            (*to_x.borrow()).0.as_pointer().bind(),
-            (*to_y.borrow()).0.as_pointer().bind()
-        ) && <i32 as Cpp17EqualityComparable>::is_equal(
-            (*to_x.borrow()).1.as_pointer().bind(),
-            (*to_y.borrow()).1.as_pointer().bind(),
+        !(Cpp17EqualityComparable::is_equal(
+            (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
+            (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
+        ) && Cpp17EqualityComparable::is_equal(
+            (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
+            (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
         ))
     );
 }

@@ -139,8 +139,8 @@ pub unsafe fn test_3() {
             RvalueRef::<Option<Box<i32>>>::bind(&raw mut source.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut target.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut target.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut target.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut target.1, (&raw mut __second).bind_rvalue());
     };
     assert!(((target.0) == (4_i64)));
     assert!(
@@ -170,64 +170,61 @@ pub unsafe fn test_4() {
     let mut b: (i32, i32) = (1, 3);
     let mut c: (i32, i32) = (2, 0);
     assert!(
-        !(<i32 as Cpp17EqualityComparable>::is_equal((&a.0).bind(), (&b.0).bind())
-            && <i32 as Cpp17EqualityComparable>::is_equal((&a.1).bind(), (&b.1).bind()))
+        !(Cpp17EqualityComparable::is_equal(
+            (&a.0).bind_lvalue_const(),
+            (&b.0).bind_lvalue_const()
+        ) && Cpp17EqualityComparable::is_equal(
+            (&a.1).bind_lvalue_const(),
+            (&b.1).bind_lvalue_const(),
+        ))
     );
     assert!(
-        !(!(<i32 as Cpp17EqualityComparable>::is_equal((&a.0).bind(), (&a.0).bind())
-            && <i32 as Cpp17EqualityComparable>::is_equal((&a.1).bind(), (&a.1).bind())))
+        !(!(Cpp17EqualityComparable::is_equal(
+            (&a.0).bind_lvalue_const(),
+            (&a.0).bind_lvalue_const()
+        ) && Cpp17EqualityComparable::is_equal(
+            (&a.1).bind_lvalue_const(),
+            (&a.1).bind_lvalue_const(),
+        )))
     );
-    assert!(<(i32, i32) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (&mut a).bind_lvalue_const(),
         (&mut b).bind_lvalue_const()
     ));
     assert!(
-        !(<(i32, i32) as LessThanComparable>::is_less(
-            (&mut b).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
-        ))
+        !(LessThanComparable::is_less((&mut b).bind_lvalue_const(), (&mut a).bind_lvalue_const()))
     );
-    assert!(<(i32, i32) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (&mut b).bind_lvalue_const(),
         (&mut c).bind_lvalue_const()
     ));
-    assert!(!<(i32, i32) as LessThanComparable>::is_less(
+    assert!(!LessThanComparable::is_less(
         (&mut a).bind_lvalue_const(),
         (&mut a).bind_lvalue_const()
     ));
     assert!(
-        !(!<(i32, i32) as LessThanComparable>::is_less(
-            (&mut b).bind_lvalue_const(),
-            (&mut c).bind_lvalue_const()
-        ))
+        !(!LessThanComparable::is_less((&mut b).bind_lvalue_const(), (&mut c).bind_lvalue_const()))
     );
-    assert!(<(i32, i32) as LessThanComparable>::is_less(
+    assert!(LessThanComparable::is_less(
         (&mut b).bind_lvalue_const(),
         (&mut c).bind_lvalue_const()
     ));
     assert!(
-        !(<(i32, i32) as LessThanComparable>::is_less(
-            (&mut a).bind_lvalue_const(),
-            (&mut a).bind_lvalue_const()
-        ))
+        !(LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut a).bind_lvalue_const()))
     );
-    assert!(!<(i32, i32) as LessThanComparable>::is_less(
+    assert!(!LessThanComparable::is_less(
         (&mut c).bind_lvalue_const(),
         (&mut a).bind_lvalue_const()
     ));
     assert!(
-        !(!<(i32, i32) as LessThanComparable>::is_less(
-            (&mut a).bind_lvalue_const(),
-            (&mut b).bind_lvalue_const()
-        ))
+        !(!LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
     );
-    let mut ordered: bool = (<(i32, i32) as LessThanComparable>::is_less(
-        (&mut a).bind_lvalue_const(),
-        (&mut b).bind_lvalue_const(),
-    )) && (<(i32, i32) as LessThanComparable>::is_less(
-        (&mut b).bind_lvalue_const(),
-        (&mut c).bind_lvalue_const(),
-    ));
+    let mut ordered: bool =
+        (LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
+            && (LessThanComparable::is_less(
+                (&mut b).bind_lvalue_const(),
+                (&mut c).bind_lvalue_const(),
+            ));
     assert!(ordered);
 }
 pub unsafe fn test_5() {
@@ -274,15 +271,23 @@ pub unsafe fn test_7() {
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
     let mut to_y: (LvalueRef<i32>, i32) = ((&mut y).bind_lvalue(), 0);
     assert!(
-        <LvalueRef<i32> as Cpp17EqualityComparable>::is_equal((&to_x.0).bind(), (&to_y.0).bind())
-            && <i32 as Cpp17EqualityComparable>::is_equal((&to_x.1).bind(), (&to_y.1).bind())
+        Cpp17EqualityComparable::is_equal(
+            (&to_x.0).bind_lvalue_const(),
+            (&to_y.0).bind_lvalue_const()
+        ) && Cpp17EqualityComparable::is_equal(
+            (&to_x.1).bind_lvalue_const(),
+            (&to_y.1).bind_lvalue_const(),
+        )
     );
     y = 5;
     assert!(
-        !(<LvalueRef<i32> as Cpp17EqualityComparable>::is_equal(
-            (&to_x.0).bind(),
-            (&to_y.0).bind()
-        ) && <i32 as Cpp17EqualityComparable>::is_equal((&to_x.1).bind(), (&to_y.1).bind()))
+        !(Cpp17EqualityComparable::is_equal(
+            (&to_x.0).bind_lvalue_const(),
+            (&to_y.0).bind_lvalue_const()
+        ) && Cpp17EqualityComparable::is_equal(
+            (&to_x.1).bind_lvalue_const(),
+            (&to_y.1).bind_lvalue_const(),
+        ))
     );
 }
 pub unsafe fn test_8() {

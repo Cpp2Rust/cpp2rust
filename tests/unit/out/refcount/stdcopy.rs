@@ -31,15 +31,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
-        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-            __first.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __first.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, i32, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -61,15 +61,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = CxxVector::begin((widened.as_pointer()).bind_lvalue());
-        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-            __first.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __first.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -105,15 +105,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = CxxVector::begin((constructed.as_pointer()).bind_lvalue());
-        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-            __first.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __first.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -144,15 +144,15 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = CxxVector::begin((floating.as_pointer()).bind_lvalue());
-        while <Ptr<i64> as NotEqualComparable>::is_not_equal(
-            __first.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __first.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i64>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }

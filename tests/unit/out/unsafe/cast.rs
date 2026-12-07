@@ -156,9 +156,10 @@ pub unsafe fn order_physical_2() {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const *mut i32;
             let __b = __tmp_0.iter_at(__y) as *const *mut i32;
-            if <*mut i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <*mut i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

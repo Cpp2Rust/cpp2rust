@@ -329,10 +329,7 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
-                __a.bind(),
-                __b.bind(),
-            ) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -345,10 +342,7 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if <weak_ordering_from_user_operator_Fraction as LessThanComparable>::is_less(
-                __b.bind(),
-                __a.bind(),
-            ) {
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a

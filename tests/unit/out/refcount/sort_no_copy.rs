@@ -462,12 +462,12 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(CxxVector::end(
                 (bag_vec.as_pointer()).bind_lvalue(),
             )));
-            while <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                __it.as_pointer().bind(),
-                __last.as_pointer().bind(),
-            ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
-                __it.borrow().iter_deref().bind(),
-                bags.decay().offset(1).clone().bind(),
+            while NotEqualComparable::is_not_equal(
+                __it.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.borrow().iter_deref().bind_lvalue_const(),
+                bags.decay().offset(1).clone().bind_lvalue_const(),
             ) {
                 __it.borrow_mut().iter_inc();
             }
@@ -495,18 +495,18 @@ fn main_0() -> i32 {
                 (bag_vec.as_pointer()).bind_lvalue(),
             )));
             let mut __best = __it.borrow().clone();
-            if <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                __it.as_pointer().bind(),
-                __last.as_pointer().bind(),
+            if NotEqualComparable::is_not_equal(
+                __it.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
             ) {
                 __it.borrow_mut().iter_inc();
-                while <RandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                    __it.as_pointer().bind(),
-                    __last.as_pointer().bind(),
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    if <Bag as LessThanComparable>::is_less(
-                        __best.iter_deref().bind(),
-                        __it.borrow().iter_deref().bind(),
+                    if LessThanComparable::is_less(
+                        __best.iter_deref().bind_lvalue_const(),
+                        __it.borrow().iter_deref().bind_lvalue_const(),
                     ) {
                         __best = __it.borrow().clone();
                     }
@@ -529,9 +529,9 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        ((if <Bag as LessThanComparable>::is_less(
-            bags.decay().offset(2).clone().bind(),
-            bags.decay().offset(0).clone().bind()
+        ((if LessThanComparable::is_less(
+            bags.decay().offset(2).clone().bind_lvalue_const(),
+            bags.decay().offset(0).clone().bind_lvalue_const(),
         ) {
             bags.decay().offset(2)
         } else {
@@ -539,9 +539,9 @@ fn main_0() -> i32 {
         }) == (bags.decay().offset(0)))
     );
     assert!(
-        ((if <Bag as LessThanComparable>::is_less(
-            bags.decay().offset(0).clone().bind(),
-            bags.decay().offset(2).clone().bind()
+        ((if LessThanComparable::is_less(
+            bags.decay().offset(0).clone().bind_lvalue_const(),
+            bags.decay().offset(2).clone().bind_lvalue_const(),
         ) {
             bags.decay().offset(2)
         } else {

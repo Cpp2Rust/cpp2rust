@@ -32,12 +32,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
-        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_0).bind()) {
+        while NotEqualComparable::is_not_equal(
+            (&__first).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
+        ) {
             object!(__value, i32, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -53,12 +56,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = UnsafeCxxVector::begin((&mut widened).bind_lvalue());
-        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_1).bind()) {
+        while NotEqualComparable::is_not_equal(
+            (&__first).bind_lvalue_const(),
+            (&__tmp_1).bind_lvalue_const(),
+        ) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -91,12 +97,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = UnsafeCxxVector::begin((&mut constructed).bind_lvalue());
-        while <*mut i32 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_3).bind()) {
+        while NotEqualComparable::is_not_equal(
+            (&__first).bind_lvalue_const(),
+            (&__tmp_3).bind_lvalue_const(),
+        ) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
             __first.iter_inc();
             __out.iter_inc();
         }
@@ -118,12 +127,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = UnsafeCxxVector::begin((&mut floating).bind_lvalue());
-        while <*mut i64 as NotEqualComparable>::is_not_equal((&__first).bind(), (&__tmp_4).bind()) {
+        while NotEqualComparable::is_not_equal(
+            (&__first).bind_lvalue_const(),
+            (&__tmp_4).bind_lvalue_const(),
+        ) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i64>::bind(__first.iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind());
+            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
             __first.iter_inc();
             __out.iter_inc();
         }

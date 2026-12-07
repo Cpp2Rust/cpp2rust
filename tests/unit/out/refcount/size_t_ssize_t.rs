@@ -36,15 +36,15 @@ pub fn size_t_in_rules_3() {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         let mut __out = (dst.decay()).reinterpret_cast::<u64>();
-        while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-            __first.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __first.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             object!(__value, u64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
                 __this
             ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind());
+            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -199,8 +199,14 @@ pub fn size_t_in_rules_3() {
             LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),
             __this
         ));
-        MoveAssignable::move_assign((*p.borrow()).0.as_pointer(), __first.as_pointer().bind());
-        MoveAssignable::move_assign((*p.borrow()).1.as_pointer(), __second.as_pointer().bind());
+        MoveAssignable::move_assign(
+            (*p.borrow()).0.as_pointer(),
+            __first.as_pointer().bind_rvalue(),
+        );
+        MoveAssignable::move_assign(
+            (*p.borrow()).1.as_pointer(),
+            __second.as_pointer().bind_rvalue(),
+        );
     };
     match (Rc::new(RefCell::new((
         Rc::new(RefCell::new(7)),
@@ -217,8 +223,14 @@ pub fn size_t_in_rules_3() {
                 RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).1.as_pointer()),
                 __this
             ));
-            MoveAssignable::move_assign((*p.borrow()).0.as_pointer(), __first.as_pointer().bind());
-            MoveAssignable::move_assign((*p.borrow()).1.as_pointer(), __second.as_pointer().bind());
+            MoveAssignable::move_assign(
+                (*p.borrow()).0.as_pointer(),
+                __first.as_pointer().bind_rvalue(),
+            );
+            MoveAssignable::move_assign(
+                (*p.borrow()).1.as_pointer(),
+                __second.as_pointer().bind_rvalue(),
+            );
         }
     };
     assert!(
@@ -286,9 +298,9 @@ pub fn size_t_in_rules_3() {
         )));
         let __last: Value<RandomAccessIterator<u64>> =
             Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
-        while <RandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
-            __it.as_pointer().bind(),
-            __last.as_pointer().bind(),
+        while NotEqualComparable::is_not_equal(
+            __it.as_pointer().bind_lvalue_const(),
+            __last.as_pointer().bind_lvalue_const(),
         ) {
             __it.borrow()
                 .iter_deref()
@@ -304,9 +316,9 @@ pub fn size_t_in_rules_3() {
         let __tmp_9: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
         (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize),) {
             (__tmp_8,) => {
-                if <u64 as LessThanComparable>::is_less(
-                    (__tmp_8).clone().clone().bind(),
-                    __tmp_9.as_pointer().clone().bind(),
+                if LessThanComparable::is_less(
+                    (__tmp_8).clone().clone().bind_lvalue_const(),
+                    __tmp_9.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     __tmp_9.as_pointer()
                 } else {
@@ -408,12 +420,12 @@ pub fn size_t_in_rules_3() {
                     let __last: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
                         CxxVector::end((v3.as_pointer()).bind_lvalue()),
                     ));
-                    while <RandomAccessIterator<u64> as NotEqualComparable>::is_not_equal(
-                        __it.as_pointer().bind(),
-                        __last.as_pointer().bind(),
-                    ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
-                        __it.borrow().iter_deref().bind(),
-                        __tmp_17.as_pointer().clone().bind(),
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        __it.borrow().iter_deref().bind_lvalue_const(),
+                        __tmp_17.as_pointer().clone().bind_lvalue_const(),
                     ) {
                         __it.borrow_mut().iter_inc();
                     }
@@ -493,9 +505,9 @@ fn main_0() -> i32 {
             (::std::mem::size_of::<i64>() as u64).wrapping_add((*ul.borrow())),
         ));
         let __tmp_20: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if <u64 as LessThanComparable>::is_less(
-            __tmp_19.as_pointer().clone().bind(),
-            __tmp_20.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_19.as_pointer().clone().bind_lvalue_const(),
+            __tmp_20.as_pointer().clone().bind_lvalue_const(),
         ) {
             __tmp_19.as_pointer()
         } else {
@@ -507,9 +519,9 @@ fn main_0() -> i32 {
         let __tmp_21: Value<u64> = Rc::new(RefCell::new(
             (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)),
         ));
-        (if <u64 as LessThanComparable>::is_less(
-            __tmp_21.as_pointer().clone().bind(),
-            ul.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_21.as_pointer().clone().bind_lvalue_const(),
+            ul.as_pointer().clone().bind_lvalue_const(),
         ) {
             ul.as_pointer()
         } else {
@@ -522,9 +534,9 @@ fn main_0() -> i32 {
     let mut bound: usize = (({
         let __tmp_22: Value<u64> = Rc::new(RefCell::new((4_usize as u64)));
         let __tmp_23: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if <u64 as LessThanComparable>::is_less(
-            __tmp_22.as_pointer().clone().bind(),
-            __tmp_23.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_22.as_pointer().clone().bind_lvalue_const(),
+            __tmp_23.as_pointer().clone().bind_lvalue_const(),
         ) {
             __tmp_22.as_pointer()
         } else {
@@ -581,9 +593,9 @@ fn main_0() -> i32 {
     let mut smin: isize = (({
         let __tmp_24: Value<i64> = Rc::new(RefCell::new((sm as i64)));
         let __tmp_25: Value<i64> = Rc::new(RefCell::new((sd as i64)));
-        (if <i64 as LessThanComparable>::is_less(
-            __tmp_24.as_pointer().clone().bind(),
-            __tmp_25.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_24.as_pointer().clone().bind_lvalue_const(),
+            __tmp_25.as_pointer().clone().bind_lvalue_const(),
         ) {
             __tmp_24.as_pointer()
         } else {
@@ -594,9 +606,9 @@ fn main_0() -> i32 {
     let mut smax: isize = (({
         let __tmp_26: Value<i64> = Rc::new(RefCell::new((sd as i64)));
         let __tmp_27: Value<i64> = Rc::new(RefCell::new((sm as i64)));
-        (if <i64 as LessThanComparable>::is_less(
-            __tmp_26.as_pointer().clone().bind(),
-            __tmp_27.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_26.as_pointer().clone().bind_lvalue_const(),
+            __tmp_27.as_pointer().clone().bind_lvalue_const(),
         ) {
             __tmp_27.as_pointer()
         } else {
@@ -624,9 +636,9 @@ fn main_0() -> i32 {
         (({
             let __tmp_28: Value<u64> = Rc::new(RefCell::new((mx as u64)));
             let __tmp_29: Value<u64> = Rc::new(RefCell::new(1_u64));
-            (if <u64 as LessThanComparable>::is_less(
-                __tmp_28.as_pointer().clone().bind(),
-                __tmp_29.as_pointer().clone().bind(),
+            (if LessThanComparable::is_less(
+                __tmp_28.as_pointer().clone().bind_lvalue_const(),
+                __tmp_29.as_pointer().clone().bind_lvalue_const(),
             ) {
                 __tmp_28.as_pointer()
             } else {
@@ -637,9 +649,9 @@ fn main_0() -> i32 {
         (({
             let __tmp_30: Value<u64> = Rc::new(RefCell::new(((mx).wrapping_sub(3_usize) as u64)));
             let __tmp_31: Value<u64> = Rc::new(RefCell::new((mx as u64)));
-            (if <u64 as LessThanComparable>::is_less(
-                __tmp_30.as_pointer().clone().bind(),
-                __tmp_31.as_pointer().clone().bind(),
+            (if LessThanComparable::is_less(
+                __tmp_30.as_pointer().clone().bind_lvalue_const(),
+                __tmp_31.as_pointer().clone().bind_lvalue_const(),
             ) {
                 __tmp_30.as_pointer()
             } else {

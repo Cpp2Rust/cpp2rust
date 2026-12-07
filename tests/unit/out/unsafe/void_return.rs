@@ -18,9 +18,10 @@ pub unsafe fn f1_0(
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const i32;
             let __b = __tmp_0.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -43,9 +44,10 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         __order.sort_by(|&__x, &__y| {
             let __a = first.iter_at(__x) as *const i32;
             let __b = first.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

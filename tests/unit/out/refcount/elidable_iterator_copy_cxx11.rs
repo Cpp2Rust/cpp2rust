@@ -38,12 +38,12 @@ fn main_0() -> i32 {
                 ));
                 let __last: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
-                while <RandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                    __it.as_pointer().bind(),
-                    __last.as_pointer().bind(),
-                ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                    __it.borrow().iter_deref().bind(),
-                    __tmp_2.as_pointer().clone().bind(),
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    __it.borrow().iter_deref().bind_lvalue_const(),
+                    __tmp_2.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     __it.borrow_mut().iter_inc();
                 }
@@ -69,9 +69,9 @@ fn main_0() -> i32 {
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            <i32 as Swappable>::swap(
-                LvalueRef::bind(__tmp_4.iter_at(__i)),
-                LvalueRef::bind(__tmp_4.iter_at(__j)),
+            Swappable::swap(
+                __tmp_4.iter_at(__i).bind_lvalue(),
+                __tmp_4.iter_at(__j).bind_lvalue(),
             );
         }
     };

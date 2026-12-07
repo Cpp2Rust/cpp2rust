@@ -61,12 +61,12 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     let mut __tmp_0 = { UnsafeCxxVector::begin((&mut items).bind_lvalue()) };
                     let mut __tmp_1 = { UnsafeCxxVector::end((&mut items).bind_lvalue()) };
                     let mut __it = (__tmp_0).clone();
-                    while <UnsafeRandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
-                        (&__it).bind(),
-                        (&__tmp_1).bind(),
-                    ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
-                        __it.iter_deref().bind(),
-                        (&(*sigma.offset((i) as isize))).bind(),
+                    while NotEqualComparable::is_not_equal(
+                        (&__it).bind_lvalue_const(),
+                        (&__tmp_1).bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        __it.iter_deref().bind_lvalue_const(),
+                        (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                     ) {
                         __it.iter_inc();
                     }

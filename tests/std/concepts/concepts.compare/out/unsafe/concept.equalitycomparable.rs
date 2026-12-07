@@ -137,7 +137,15 @@ pub unsafe fn test_3() {
         let mut __tmp_4 = { UnsafeCxxVector::begin((&mut lengths).bind_lvalue()) };
         let mut __tmp_5 = { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) };
         let mut __it = (__tmp_4).clone();
-        while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_5 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); }
+        while NotEqualComparable::is_not_equal(
+            (&__it).bind_lvalue_const(),
+            (&__tmp_5).bind_lvalue_const(),
+        ) && !Cpp17EqualityComparable::is_equal(
+            __it.iter_deref().bind_lvalue_const(),
+            (&2).bind_lvalue_const(),
+        ) {
+            __it.iter_inc();
+        }
         __it
     };
     assert!(NotEqualComparable::is_not_equal(
@@ -145,7 +153,27 @@ pub unsafe fn test_3() {
         (&mut { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
     ));
     assert!((((*found.iter_deref()).value) == (2)));
-    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_7 = { UnsafeCxxVector::begin((& mut lengths ).bind_lvalue())  };let mut __tmp_8 = { UnsafeCxxVector::end((& mut lengths ).bind_lvalue())  }; let mut __it = (__tmp_7 ).clone(); while <UnsafeRandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_8 ).bind()) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&7 ).bind()) { __it.iter_inc(); } __it }  }).bind_lvalue_const(), (&mut { UnsafeCxxVector::end((& mut lengths ).bind_lvalue())  }).bind_lvalue_const()) );
+    assert!(Cpp17EqualityComparable::is_equal(
+        (&mut {
+            {
+                let mut __tmp_7 = { UnsafeCxxVector::begin((&mut lengths).bind_lvalue()) };
+                let mut __tmp_8 = { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) };
+                let mut __it = (__tmp_7).clone();
+                while NotEqualComparable::is_not_equal(
+                    (&__it).bind_lvalue_const(),
+                    (&__tmp_8).bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    __it.iter_deref().bind_lvalue_const(),
+                    (&7).bind_lvalue_const(),
+                ) {
+                    __it.iter_inc();
+                }
+                __it
+            }
+        })
+            .bind_lvalue_const(),
+        (&mut { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
+    ));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]

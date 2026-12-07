@@ -63,8 +63,8 @@ unsafe fn main_0() -> i32 {
                 RvalueRef::<u32>::bind(&raw mut (*__tmp_2).1),
                 __this
             ));
-            MoveAssignable::move_assign(&raw mut (*__tmp_1).0, (&raw mut __first).bind());
-            MoveAssignable::move_assign(&raw mut (*__tmp_1).1, (&raw mut __second).bind());
+            MoveAssignable::move_assign(&raw mut (*__tmp_1).0, (&raw mut __first).bind_rvalue());
+            MoveAssignable::move_assign(&raw mut (*__tmp_1).1, (&raw mut __second).bind_rvalue());
         }
     };
     assert!(
@@ -116,8 +116,8 @@ unsafe fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
     };
     assert!(((*pw) == (3_i64)));
     let mut m: (i32, i32) = (5, 6);
@@ -130,8 +130,8 @@ unsafe fn main_0() -> i32 {
             RvalueRef::<i32>::bind(&raw mut m.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
     };
     assert!(((*pw) == (5_i64)));
     (*{
@@ -157,8 +157,8 @@ unsafe fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
         &mut w
     })
     .1 = 9_i64;
@@ -172,8 +172,8 @@ unsafe fn main_0() -> i32 {
             RvalueRef::<i32>::bind(&raw mut narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
         &mut w
     })
     .0 = 10_i64;

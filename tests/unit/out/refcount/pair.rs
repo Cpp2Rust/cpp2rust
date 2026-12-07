@@ -86,11 +86,11 @@ fn main_0() -> i32 {
             ));
             MoveAssignable::move_assign(
                 (*__tmp_1.upgrade().deref()).0.as_pointer(),
-                __first.as_pointer().bind(),
+                __first.as_pointer().bind_rvalue(),
             );
             MoveAssignable::move_assign(
                 (*__tmp_1.upgrade().deref()).1.as_pointer(),
-                __second.as_pointer().bind(),
+                __second.as_pointer().bind_rvalue(),
             );
         }
     };
@@ -179,8 +179,14 @@ fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind((*narrow.borrow()).1.as_pointer()),
             __this
         ));
-        MoveAssignable::move_assign((*w.borrow()).0.as_pointer(), __first.as_pointer().bind());
-        MoveAssignable::move_assign((*w.borrow()).1.as_pointer(), __second.as_pointer().bind());
+        MoveAssignable::move_assign(
+            (*w.borrow()).0.as_pointer(),
+            __first.as_pointer().bind_rvalue(),
+        );
+        MoveAssignable::move_assign(
+            (*w.borrow()).1.as_pointer(),
+            __second.as_pointer().bind_rvalue(),
+        );
     };
     assert!(((pw.read()) == 3_i64));
     let m: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
@@ -196,8 +202,14 @@ fn main_0() -> i32 {
             RvalueRef::<i32>::bind((*m.borrow()).1.as_pointer()),
             __this
         ));
-        MoveAssignable::move_assign((*w.borrow()).0.as_pointer(), __first.as_pointer().bind());
-        MoveAssignable::move_assign((*w.borrow()).1.as_pointer(), __second.as_pointer().bind());
+        MoveAssignable::move_assign(
+            (*w.borrow()).0.as_pointer(),
+            __first.as_pointer().bind_rvalue(),
+        );
+        MoveAssignable::move_assign(
+            (*w.borrow()).1.as_pointer(),
+            __second.as_pointer().bind_rvalue(),
+        );
     };
     assert!(((pw.read()) == 5_i64));
     (*(*{
@@ -229,8 +241,14 @@ fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind((*narrow.borrow()).1.as_pointer()),
             __this
         ));
-        MoveAssignable::move_assign((*w.borrow()).0.as_pointer(), __first.as_pointer().bind());
-        MoveAssignable::move_assign((*w.borrow()).1.as_pointer(), __second.as_pointer().bind());
+        MoveAssignable::move_assign(
+            (*w.borrow()).0.as_pointer(),
+            __first.as_pointer().bind_rvalue(),
+        );
+        MoveAssignable::move_assign(
+            (*w.borrow()).1.as_pointer(),
+            __second.as_pointer().bind_rvalue(),
+        );
         w.as_pointer()
     }
     .upgrade()
@@ -247,8 +265,14 @@ fn main_0() -> i32 {
             RvalueRef::<i32>::bind((*narrow.borrow()).1.as_pointer()),
             __this
         ));
-        MoveAssignable::move_assign((*w.borrow()).0.as_pointer(), __first.as_pointer().bind());
-        MoveAssignable::move_assign((*w.borrow()).1.as_pointer(), __second.as_pointer().bind());
+        MoveAssignable::move_assign(
+            (*w.borrow()).0.as_pointer(),
+            __first.as_pointer().bind_rvalue(),
+        );
+        MoveAssignable::move_assign(
+            (*w.borrow()).1.as_pointer(),
+            __second.as_pointer().bind_rvalue(),
+        );
         w.as_pointer()
     }
     .upgrade()

@@ -160,9 +160,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const Lt;
             let __b = __tmp_0.iter_at(__y) as *const Lt;
-            if <Lt as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Lt as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -200,12 +201,12 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_1 = { UnsafeCxxVector::begin((&mut eqs).bind_lvalue()) };
             let mut __tmp_2 = { UnsafeCxxVector::end((&mut eqs).bind_lvalue()) };
             let mut __it = (__tmp_1).clone();
-            while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_2).bind(),
-            ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
-                __it.iter_deref().bind(),
-                (&two).bind(),
+            while NotEqualComparable::is_not_equal(
+                (&__it).bind_lvalue_const(),
+                (&__tmp_2).bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.iter_deref().bind_lvalue_const(),
+                (&two).bind_lvalue_const(),
             ) {
                 __it.iter_inc();
             }
@@ -220,12 +221,12 @@ unsafe fn main_0() -> i32 {
                 let mut __tmp_4 = { UnsafeCxxVector::begin((&mut eqs).bind_lvalue()) };
                 let mut __tmp_5 = { UnsafeCxxVector::end((&mut eqs).bind_lvalue()) };
                 let mut __it = (__tmp_4).clone();
-                while <UnsafeRandomAccessIterator<Eq> as NotEqualComparable>::is_not_equal(
-                    (&__it).bind(),
-                    (&__tmp_5).bind(),
-                ) && !<Eq as Cpp17EqualityComparable<Eq>>::is_equal(
-                    __it.iter_deref().bind(),
-                    (&nine).bind(),
+                while NotEqualComparable::is_not_equal(
+                    (&__it).bind_lvalue_const(),
+                    (&__tmp_5).bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    __it.iter_deref().bind_lvalue_const(),
+                    (&nine).bind_lvalue_const(),
                 ) {
                     __it.iter_inc();
                 }
@@ -255,9 +256,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_7.iter_at(__x) as *const Cmp;
             let __b = __tmp_7.iter_at(__y) as *const Cmp;
-            if <Cmp as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Cmp as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -281,12 +283,12 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_8 = { UnsafeCxxVector::begin((&mut cmps).bind_lvalue()) };
             let mut __tmp_9 = { UnsafeCxxVector::end((&mut cmps).bind_lvalue()) };
             let mut __it = (__tmp_8).clone();
-            while <UnsafeRandomAccessIterator<Cmp> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_9).bind(),
-            ) && !<Cmp as Cpp17EqualityComparable<Cmp>>::is_equal(
-                __it.iter_deref().bind(),
-                (&three).bind(),
+            while NotEqualComparable::is_not_equal(
+                (&__it).bind_lvalue_const(),
+                (&__tmp_9).bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.iter_deref().bind_lvalue_const(),
+                (&three).bind_lvalue_const(),
             ) {
                 __it.iter_inc();
             }
@@ -314,9 +316,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_10.iter_at(__x) as *const Free;
             let __b = __tmp_10.iter_at(__y) as *const Free;
-            if <Free as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Free as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -337,12 +340,12 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11 = { UnsafeCxxVector::begin((&mut frees).bind_lvalue()) };
             let mut __tmp_12 = { UnsafeCxxVector::end((&mut frees).bind_lvalue()) };
             let mut __it = (__tmp_11).clone();
-            while <UnsafeRandomAccessIterator<Free> as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_12).bind(),
-            ) && !<Free as Cpp17EqualityComparable<Free>>::is_equal(
-                __it.iter_deref().bind(),
-                (&ftwo).bind(),
+            while NotEqualComparable::is_not_equal(
+                (&__it).bind_lvalue_const(),
+                (&__tmp_12).bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.iter_deref().bind_lvalue_const(),
+                (&ftwo).bind_lvalue_const(),
             ) {
                 __it.iter_inc();
             }

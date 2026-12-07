@@ -163,9 +163,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const Tracked;
             let __b = __tmp_0.iter_at(__y) as *const Tracked;
-            if <Tracked as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Tracked as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -252,9 +253,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Tracked;
             let __b = __tmp_1.iter_at(__y) as *const Tracked;
-            if <Tracked as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Tracked as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -433,9 +435,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const Bag;
             let __b = __tmp_6.iter_at(__y) as *const Bag;
-            if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -512,9 +515,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_7.iter_at(__x) as *const Bag;
             let __b = __tmp_7.iter_at(__y) as *const Bag;
-            if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -550,12 +554,12 @@ unsafe fn main_0() -> i32 {
                 let mut __tmp_9 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
                 let mut __tmp_10 = { UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()) };
                 let mut __it = (__tmp_9).clone();
-                while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                    (&__it).bind(),
-                    (&__tmp_10).bind(),
-                ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
-                    __it.iter_deref().bind(),
-                    (&bags[(1) as usize]).bind(),
+                while NotEqualComparable::is_not_equal(
+                    (&__it).bind_lvalue_const(),
+                    (&__tmp_10).bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    __it.iter_deref().bind_lvalue_const(),
+                    (&bags[(1) as usize]).bind_lvalue_const(),
                 ) {
                     __it.iter_inc();
                 }
@@ -572,19 +576,19 @@ unsafe fn main_0() -> i32 {
                 let mut __tmp_13 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
                 let mut __tmp_14 = { UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()) };
                 let mut __best = __tmp_13.clone();
-                if <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                    (&__tmp_13).bind(),
-                    (&__tmp_14).bind(),
+                if NotEqualComparable::is_not_equal(
+                    (&__tmp_13).bind_lvalue_const(),
+                    (&__tmp_14).bind_lvalue_const(),
                 ) {
                     let mut __it = (__tmp_13).clone();
                     __it.iter_inc();
-                    while <UnsafeRandomAccessIterator<Bag> as NotEqualComparable>::is_not_equal(
-                        (&__it).bind(),
-                        (&__tmp_14).bind(),
+                    while NotEqualComparable::is_not_equal(
+                        (&__it).bind_lvalue_const(),
+                        (&__tmp_14).bind_lvalue_const(),
                     ) {
-                        if <Bag as LessThanComparable>::is_less(
-                            __best.iter_deref().bind(),
-                            __it.iter_deref().bind(),
+                        if LessThanComparable::is_less(
+                            __best.iter_deref().bind_lvalue_const(),
+                            __it.iter_deref().bind_lvalue_const(),
                         ) {
                             __best = __it.clone();
                         }
@@ -602,7 +606,7 @@ unsafe fn main_0() -> i32 {
         (({
             let __a: *const _ = &mut bags[(0) as usize];
             let __b: *const _ = &mut bags[(2) as usize];
-            if <Bag as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -613,7 +617,7 @@ unsafe fn main_0() -> i32 {
         (({
             let __a: *const _ = &mut bags[(0) as usize];
             let __b: *const _ = &mut bags[(2) as usize];
-            if <Bag as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -690,9 +694,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_18.iter_at(__x) as *const MoveOnly;
             let __b = __tmp_18.iter_at(__y) as *const MoveOnly;
-            if <MoveOnly as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <MoveOnly as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
