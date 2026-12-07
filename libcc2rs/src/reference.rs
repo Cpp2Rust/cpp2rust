@@ -116,8 +116,11 @@ macro_rules! reference {
         impl<T: Cv + 'static> TriviallyDestructible for $name<T> where T::Object: ByteRepr {}
 
         impl<T: Swappable + ByteRepr> Swappable for $name<T> {
-            fn swap(this: Ptr<Self>, other: Ptr<Self>) {
-                T::swap(this.with(|r| r.0.clone()), other.with(|r| r.0.clone()));
+            fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+                T::swap(
+                    this.with(|r| r.0.clone()),
+                    LvalueRef::bind(other.as_pointer().with(|r| r.0.clone())),
+                );
             }
         }
 
@@ -350,8 +353,13 @@ macro_rules! reference_unsafe {
         impl<T> TriviallyDestructibleUnsafe for $name<T> {}
 
         impl<T: SwappableUnsafe> SwappableUnsafe for $name<T> {
-            unsafe fn swap(this: *mut Self, other: *mut Self) {
-                unsafe { T::swap((*this).as_ptr().cast::<T>(), (*other).as_ptr().cast::<T>()) }
+            unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+                unsafe {
+                    T::swap(
+                        (*this).as_ptr().cast::<T>(),
+                        LvalueRefUnsafe::bind((*other.as_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
             }
         }
 

@@ -2,8 +2,8 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef,
-    RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
+    ByteRepr, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
+    MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -58,13 +58,13 @@ impl<T> Swappable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
-        this.swap_with(&other, |p| p.with_mut(Option::take));
+    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+        this.swap_with(&other.as_pointer(), |p| p.with_mut(Option::take));
     }
 }
 
 impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
-    unsafe fn swap(this: *mut Self, other: *mut Self) {
-        unsafe { std::ptr::swap(this, other) }
+    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this, other.as_ptr()) }
     }
 }

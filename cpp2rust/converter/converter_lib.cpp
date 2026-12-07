@@ -853,7 +853,7 @@ bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
 // move_from method, or a library type that moves its contents (e.g.,
-// std::vector).
+// std::deque).
 static bool HasFieldWithMoveFrom(const clang::RecordDecl *decl) {
   return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
     auto *record =

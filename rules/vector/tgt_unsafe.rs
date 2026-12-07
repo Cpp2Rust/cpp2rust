@@ -3,8 +3,8 @@
 
 use libcc2rs::unsafe_model::*;
 
-fn t5<T1>() -> Vec<T1> {
-    Default::default()
+fn t5<T1, T2>() -> UnsafeCxxVector<T1, T2> {
+    unsafe { ZeroInitialization::zero_init() }
 }
 
 fn t9() -> usize {
@@ -15,8 +15,12 @@ fn t10<T1>() -> T1 {
     unimplemented!()
 }
 
-fn t11<T1>() -> Vec<T1> {
-    Vec::new()
+fn t11<T1>() -> UnsafeCxxVector<T1, UnsafeCxxStdAllocator<T1>> {
+    unsafe { ZeroInitialization::zero_init() }
+}
+
+fn t17<T1>() -> UnsafeCxxStdAllocator<T1> {
+    unsafe { ZeroInitialization::zero_init() }
 }
 
 fn t6<T1>() -> *mut bool {
@@ -39,8 +43,14 @@ fn t14<T1>() -> *const T1 {
     ::std::ptr::null()
 }
 
-fn f38(a0: usize, a1: bool) -> Vec<bool> {
-    Vec::from_fn(a0, |_| a1)
+unsafe fn f38(
+    a0: usize,
+    a1: LvalueRef<Const<bool>>,
+) -> UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> {
+    let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
+        ZeroInitialization::zero_init();
+    Constructor::constructor(&raw mut __v, (a0, a1));
+    __v
 }
 
 unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
@@ -51,263 +61,262 @@ unsafe fn f47(a0: *mut bool) -> bool {
     *a0
 }
 
-fn f60<T1>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>) -> UnsafeRandomAccessIterator<T1> {
-    let pos = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    a0.remove(pos);
-    a1
-}
-
-fn f61<T1>(a0: Vec<T1>) -> usize {
-    a0.len()
-}
-
-fn f62<T1>(a0: Vec<T1>) -> bool {
-    a0.is_empty()
-}
-
-fn f63<T1>() -> Vec<T1> {
-    Vec::new()
-}
-
-fn f64<T1>(a0: &mut Vec<T1>) {
-    a0.pop();
-}
-
-fn f65<T1>(a0: &mut Vec<T1>) -> *mut T1 {
-    a0.as_mut_ptr()
-}
-
-fn f66<T1>(a0: &mut Vec<T1>, a1: usize) -> &mut T1 {
-    &mut a0[a1]
-}
-
-fn f67<T1: DefaultConstructible>(a0: usize) -> Vec<T1> {
-    Vec::from_fn(a0, |_| <T1>::default_constructed())
-}
-
-fn f68<T1>(a0: &mut Vec<T1>) -> &mut T1 {
-    &mut a0[0]
-}
-
-fn f69<T1>(a0: &mut Vec<T1>) -> &mut T1 {
-    let __n = a0.len() - 1;
-    &mut a0[__n]
-}
-
-fn f70<T1>(a0: Vec<T1>) -> usize {
-    a0.capacity()
-}
-
-fn f71<T1>(a0: &mut Vec<T1>, a1: usize) {
-    if a1 > a0.capacity() as usize {
-        let len_0 = a0.len();
-        a0.reserve_exact(a1 - len_0 as usize);
-    }
-}
-
-fn f72<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
-    a0.begin()
-}
-
-unsafe fn f73<T1: MoveConstructible>(a0: &mut Vec<T1>, a1: *mut T1) {
-    a0.push_moved(a1)
-}
-
-fn f74<T1: DefaultConstructible>(a0: &mut Vec<T1>, a1: usize) {
-    a0.resize_with(a1, || <T1>::default_constructed())
-}
-
-fn f75<T1>(a0: &mut Vec<T1>) {
-    a0.clear()
-}
-
-fn f76<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
-    a0.end()
-}
-
-// The insertion may reallocate, so a1 may no longer point into a0.
-unsafe fn f77<T1: MoveConstructible>(
-    a0: &mut Vec<T1>,
+unsafe fn f60<T1: MoveAssignable + Destructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: UnsafeRandomAccessIterator<T1>,
-    a2: *mut T1,
 ) -> UnsafeRandomAccessIterator<T1> {
-    let pos = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, move_constructed(&mut *a2)))
+    UnsafeCxxVector::erase(a0, a1)
 }
 
-unsafe fn f78<T1: CopyConstructible>(a0: usize, a1: *const T1) -> Vec<T1> {
-    Vec::from_fn(a0, |_| copy_constructed(a1))
+unsafe fn f61<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> usize {
+    UnsafeCxxVector::size(a0)
 }
 
-// The insertion may reallocate, so a1 may no longer point into a0.
-unsafe fn f79<T1: CopyConstructible>(
-    a0: &mut Vec<T1>,
-    a1: UnsafeRandomAccessIterator<T1>,
-    a2: *const T1,
-) -> UnsafeRandomAccessIterator<T1> {
-    let pos = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, copy_constructed(a2)))
+unsafe fn f62<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> bool {
+    UnsafeCxxVector::empty(a0)
 }
 
-unsafe fn f80<T1: CopyConstructible>(a0: &mut Vec<T1>, a1: *const T1) {
-    a0.push_copied(a1)
-}
-
-fn f91<T1>(a0: Vec<T1>) -> Vec<T1> {
-    a0
-}
-
-unsafe fn f92<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization,
-    T2,
-    T3: UnsafeCppInputIterator<T4>,
-    T4,
->(
-    a0: T3,
-    a1: T3,
-) -> Vec<T1> {
-    let mut __v: Vec<T1> = Vec::new();
-    let mut __it = a0;
-    while <T3 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a1).bind()) {
-        __v.push(ZeroInitialization::zero_init());
-        ConstructibleFrom::construct(
-            __v.as_mut_ptr().add(__v.len() - 1),
-            (LvalueRef::<Const<T4>>::bind(__it.iter_deref()),),
-        );
-        __it.iter_inc();
-    }
+unsafe fn f63<T1, T2>() -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    DefaultConstructible::default_constructor(&raw mut __v);
     __v
 }
 
-fn f93<T1>(a0: &mut Vec<T1>) -> *const T1 {
-    a0.as_ptr()
+unsafe fn f64<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) {
+    UnsafeCxxVector::pop_back(a0)
 }
 
-fn f95<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
-    a0.begin()
+unsafe fn f65<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> *mut T1 {
+    UnsafeCxxVector::data(a0)
 }
 
-fn f96<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
-    a0.end()
+unsafe fn f66<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
+    &mut *UnsafeCxxVector::at(a0, a1)
 }
 
-fn f97<T1>(a0: &mut Vec<T1>, a1: &mut Vec<T1>) {
-    std::mem::swap(&mut *a0, &mut *a1)
+unsafe fn f67<T1: DefaultConstructible + ZeroInitialization, T2>(
+    a0: usize,
+) -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    Constructor::constructor(&raw mut __v, (a0,));
+    __v
 }
 
-fn f98<T1>(a0: &Vec<T1>, a1: usize) -> &T1 {
-    &a0[a1]
+unsafe fn f68<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> &'a mut T1 {
+    &mut *UnsafeCxxVector::front(a0)
 }
 
-fn f99<T1>(a0: &Vec<T1>) -> &T1 {
-    let __n = a0.len() - 1;
-    &a0[__n]
+unsafe fn f69<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> &'a mut T1 {
+    &mut *UnsafeCxxVector::back(a0)
 }
 
-unsafe fn f101<
-    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization,
+unsafe fn f70<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> usize {
+    UnsafeCxxVector::capacity(a0)
+}
+
+unsafe fn f71<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: usize,
+) {
+    UnsafeCxxVector::reserve(a0, a1)
+}
+
+unsafe fn f72<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::begin(a0)
+}
+
+unsafe fn f73<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: RvalueRef<T1>,
+) {
+    UnsafeCxxVector::push_back(a0, a1)
+}
+
+unsafe fn f74<
+    T1: Destructible + DefaultConstructible + MoveConstructible + ZeroInitialization,
     T2,
-    T3: UnsafeCppInputIterator<T4>,
-    T4,
 >(
-    a0: &mut Vec<T1>,
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: usize,
+) {
+    UnsafeCxxVector::resize(a0, a1)
+}
+
+unsafe fn f75<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) {
+    UnsafeCxxVector::clear(a0)
+}
+
+unsafe fn f76<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::end(a0)
+}
+
+unsafe fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: UnsafeRandomAccessIterator<T1>,
-    a2: T3,
-    a3: T3,
+    a2: RvalueRef<T1>,
 ) -> UnsafeRandomAccessIterator<T1> {
-    let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    let mut __tmp: Vec<T1> = Vec::new();
-    let mut __it = a2;
-    while <T3 as NotEqualComparable>::is_not_equal((&__it).bind(), (&a3).bind()) {
-        __tmp.push(ZeroInitialization::zero_init());
-        ConstructibleFrom::construct(
-            __tmp.as_mut_ptr().add(__tmp.len() - 1),
-            (LvalueRef::<Const<T4>>::bind(__it.iter_deref()),),
-        );
-        __it.iter_inc();
-    }
-    a0.splice(__off..__off, __tmp);
-    UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
+    UnsafeCxxVector::insert(a0, a1, a2)
 }
 
-// The value is copied before the vector grows, as a2 may point into it.
-unsafe fn f102<T1: CopyConstructible>(a0: &mut Vec<T1>, a1: usize, a2: *const T1) {
-    if a1 <= a0.len() {
-        a0.truncate(a1);
-        return;
-    }
-    let __a2: T1 = copy_constructed(a2);
-    a0.resize_with(a1 - 1, || copy_constructed(&__a2));
-    a0.push(__a2)
+unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
+    a0: usize,
+    a1: LvalueRef<Const<T1>>,
+) -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    Constructor::constructor(&raw mut __v, (a0, a1));
+    __v
 }
 
-unsafe fn f103<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = move_constructed(&mut *a1);
-    a0
+unsafe fn f79<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: UnsafeRandomAccessIterator<T1>,
+    a2: LvalueRef<Const<T1>>,
+) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::insert(a0, a1, a2)
 }
 
-fn f104<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
-    a0.end()
+unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: LvalueRef<Const<T1>>,
+) {
+    UnsafeCxxVector::push_back(a0, a1)
 }
 
-unsafe fn f105<'a, T1: CopyConstructible>(
-    a0: &'a mut Vec<T1>,
-    a1: LvalueRef<Const<Vec<T1>>>,
-) -> &'a mut Vec<T1> {
-    CopyAssignable::copy_assign(&raw mut *a0, a1);
-    a0
+unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<Const<UnsafeCxxInitializerList<T1>>>,
+) -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    Constructor::constructor(
+        &raw mut __v,
+        (ParameterObject::bind(a0.as_const_ptr().cast_mut()),),
+    );
+    __v
 }
 
-fn f106<T1>(a0: &mut Vec<T1>) {
-    a0.shrink_to_fit()
+unsafe fn f93<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> *const T1 {
+    UnsafeCxxVector::data_const(a0)
 }
 
-unsafe fn f108<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
-    move_constructed(&mut *a0)
+unsafe fn f95<T1, T2>(
+    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::begin_const(a0)
 }
 
-unsafe fn f110<T1: CopyConstructible>(a0: *const Vec<T1>) -> Vec<T1> {
-    copy_constructed(a0)
+unsafe fn f96<T1, T2>(
+    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::end_const(a0)
 }
 
-fn f114<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
-    a0.push_mut(init)
+unsafe fn f97<T1, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: LvalueRef<UnsafeCxxVector<T1, T2>>,
+) {
+    Swappable::swap(a0.as_ptr(), a1)
 }
 
-fn f122<T1>(a0: &mut Vec<T1>, init: T1) {
-    a0.push(init)
+unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
+    &*UnsafeCxxVector::at_const(a0, a1)
 }
 
-unsafe fn f115<T1: CopyConstructible>(
-    a0: &mut Vec<T1>,
+unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> &'a T1 {
+    &*UnsafeCxxVector::back_const(a0)
+}
+
+unsafe fn f102<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: usize,
+    a2: LvalueRef<Const<T1>>,
+) {
+    UnsafeCxxVector::resize_value(a0, a1, a2)
+}
+
+unsafe fn f103<'a, T1: Destructible, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: RvalueRef<UnsafeCxxVector<T1, T2>>,
+) -> &'a mut UnsafeCxxVector<T1, T2> {
+    MoveAssignable::move_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
+}
+
+unsafe fn f104<T1, T2>(
+    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+) -> UnsafeRandomAccessIterator<T1> {
+    UnsafeCxxVector::end_const(a0)
+}
+
+unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a1: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+) -> &'a mut UnsafeCxxVector<T1, T2> {
+    CopyAssignable::copy_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
+}
+
+unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+) {
+    UnsafeCxxVector::shrink_to_fit(a0)
+}
+
+unsafe fn f108<T1, T2>(a0: RvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    MoveConstructible::move_constructor(&raw mut __v, a0);
+    __v
+}
+
+unsafe fn f110<T1: CopyConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+) -> UnsafeCxxVector<T1, T2> {
+    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
+    CopyConstructible::copy_constructor(&raw mut __v, a0);
+    __v
+}
+
+unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    init: T1,
+) -> &'a mut T1 {
+    let mut __init = init;
+    let __elem = UnsafeCxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
+    Destructible::destroy(&raw mut __init);
+    &mut *__elem
+}
+
+unsafe fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    init: T1,
+) {
+    let mut __init = init;
+    UnsafeCxxVector::push_back(a0, RvalueRef::<T1>::bind(&raw mut __init));
+    Destructible::destroy(&raw mut __init);
+}
+
+unsafe fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: UnsafeRandomAccessIterator<T1>,
     a2: usize,
-    a3: *const T1,
+    a3: LvalueRef<Const<T1>>,
 ) -> UnsafeRandomAccessIterator<T1> {
-    let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    a0.splice(
-        __off..__off,
-        (0..a2).map(|_| copy_constructed(a3)).collect::<Vec<T1>>(),
-    );
-    UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
+    UnsafeCxxVector::insert_fill(a0, a1, a2, a3)
 }
 
-unsafe fn f116<T1>(
-    a0: &mut Vec<T1>,
+unsafe fn f116<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: UnsafeRandomAccessIterator<T1>,
-    a2: Vec<T1>,
+    a2: UnsafeCxxInitializerList<T1>,
 ) -> UnsafeRandomAccessIterator<T1> {
-    let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    a0.splice(__off..__off, a2);
-    UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
+    let mut __list = a2;
+    UnsafeCxxVector::insert_list(a0, a1, ParameterObject::bind(&raw mut __list))
 }
 
 fn f117(a0: *mut bool) -> *mut bool {
     a0
 }
 
-fn f118<T1>(a0: &mut Vec<bool>, a1: usize) -> *mut bool {
-    (&mut (a0)[a1] as *mut bool)
+unsafe fn f118<T1>(a0: LvalueRef<UnsafeCxxVector<bool, T1>>, a1: usize) -> *mut bool {
+    UnsafeCxxVector::element(a0, a1)
 }
 
 unsafe fn f119(a0: *mut bool, a1: bool) -> *mut bool {
@@ -323,4 +332,16 @@ unsafe fn f120(a0: *mut bool, a1: bool) -> *mut bool {
 unsafe fn f121(a0: *mut bool, a1: *mut bool) -> *mut bool {
     *a0 = *a1;
     a0
+}
+
+unsafe fn f123<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
+    &mut *UnsafeCxxVector::element(a0, a1)
+}
+
+unsafe fn f124<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
+    &*UnsafeCxxVector::element_const(a0, a1)
+}
+
+unsafe fn f125<T1>(a0: LvalueRef<Const<UnsafeCxxVector<bool, T1>>>, a1: usize) -> bool {
+    *UnsafeCxxVector::element_const(a0, a1)
 }

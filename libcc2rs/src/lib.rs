@@ -193,7 +193,6 @@ pub mod unsafe_model {
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerUnsafe as Pointer;
-    pub use crate::PushConstructedUnsafe as PushConstructed;
     pub use crate::RvalueRefUnsafe as RvalueRef;
     pub use crate::SwappableUnsafe as Swappable;
     pub use crate::ThreeWayComparableUnsafe as ThreeWayComparable;

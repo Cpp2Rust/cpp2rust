@@ -89,9 +89,9 @@ static bool IsArrayFieldPtr(clang::ASTContext &ctx, const clang::Expr *expr) {
   return type && !type->getElementType()->isArrayType();
 }
 
-// Whether `expr` is a field of an element of a std::vector reached through
-// a pointer, whose arrays and vectors are accessed through the place of the
-// element, which is never reinterpreted memory.
+// Whether `expr` is a field of an element of a Vec (e.g., std::deque)
+// reached through a pointer, whose arrays and vectors are accessed through the
+// place of the element, which is never reinterpreted memory.
 bool ConverterRefCount::IsFieldOfVectorElem(
     const clang::MemberExpr *expr) const {
   auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(

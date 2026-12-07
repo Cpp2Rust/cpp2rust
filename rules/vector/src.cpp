@@ -11,6 +11,8 @@
 template <typename T1, typename T2 = std::allocator<T1>>
 using t5 = std::vector<T1, T2>;
 
+template <typename T1> using t17 = std::allocator<T1>;
+
 template <typename T1, typename T2 = std::allocator<T1>>
 using t9 = typename std::vector<T1, T2>::size_type;
 
@@ -159,11 +161,6 @@ std::vector<T1, T2> f91(const std::initializer_list<T1> &a0) {
   return std::vector<T1, T2>(a0);
 }
 
-template <typename T1, typename T2 = std::allocator<T1>, typename T3>
-std::vector<T1, T2> f92(T3 first, T3 last) {
-  return std::vector<T1, T2>(first, last);
-}
-
 template <typename T1, typename T2 = std::allocator<T1>>
 const T1 *f93(const std::vector<T1, T2> &o) {
   return o.data();
@@ -192,13 +189,6 @@ const T1 &f98(const std::vector<T1, T2> &o, std::size_t idx) {
 template <typename T1, typename T2 = std::allocator<T1>>
 const T1 &f99(const std::vector<T1, T2> &o) {
   return o.back();
-}
-
-template <typename T1, typename T2 = std::allocator<T1>, typename T3>
-typename std::vector<T1, T2>::iterator
-f101(std::vector<T1, T2> &o, typename std::vector<T1, T2>::const_iterator pos,
-     T3 first, T3 last) {
-  return o.insert(pos, first, last);
 }
 
 template <typename T1, typename T2 = std::allocator<T1>>
@@ -282,4 +272,19 @@ typename std::vector<bool, T1>::reference &
 f121(typename std::vector<bool, T1>::reference &a0,
      const typename std::vector<bool, T1>::reference &a1) {
   return a0.operator=(a1);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+T1 &f123(std::vector<T1, T2> &o, std::size_t idx) {
+  return o.operator[](idx);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>>
+const T1 &f124(const std::vector<T1, T2> &o, std::size_t idx) {
+  return o.operator[](idx);
+}
+
+template <typename T1>
+bool f125(const std::vector<bool, T1> &a0, std::size_t a1) {
+  return a0.operator[](a1);
 }

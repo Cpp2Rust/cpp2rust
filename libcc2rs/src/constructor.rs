@@ -35,24 +35,6 @@ pub trait MoveConstructible: Constructor<(RvalueRef<Self>,)> + ByteRepr + Sized 
     fn move_constructor(this: Ptr<Self>, src: RvalueRef<Self>) {
         <Self as Constructor<(RvalueRef<Self>,)>>::constructor(this, (src,))
     }
-
-    // TODO: remove me.
-    // Pushes to the vector that v points to an element that the move
-    // constructor constructs in place from src. A type that moves by Clone, or
-    // by take, pushes the moved value.
-    fn push_moved(v: &Ptr<Vec<Self>>, src: Ptr<Self>)
-    where
-        Self: ZeroInitialization + ByteRepr,
-    {
-        let i = v.with_mut(|elems| {
-            elems.push(Self::zero_init());
-            elems.len() - 1
-        });
-        <Self as Constructor<(RvalueRef<Self>,)>>::constructor(
-            v.decay().offset(i),
-            (RvalueRef::bind(src),),
-        );
-    }
 }
 
 impl<T: Constructor<(RvalueRef<T>,)> + ByteRepr> MoveConstructible for T {}
@@ -74,24 +56,6 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
         Self: ZeroInitialization,
     {
         crate::swap::copy_constructed_in_storage(src)
-    }
-
-    // TODO: remove me.
-    // Pushes to the vector that v points to an element that the copy
-    // constructor constructs in place from src. A type with Clone pushes a
-    // clone.
-    fn push_copied(v: &Ptr<Vec<Self>>, src: Ptr<Self>)
-    where
-        Self: ZeroInitialization + ByteRepr,
-    {
-        let i = v.with_mut(|elems| {
-            elems.push(Self::zero_init());
-            elems.len() - 1
-        });
-        <Self as Constructor<(LvalueRef<Const<Self>>,)>>::constructor(
-            v.decay().offset(i),
-            (LvalueRef::bind(src),),
-        );
     }
 
     // TODO: remove me.
@@ -125,8 +89,8 @@ pub trait MoveAssignable: ByteRepr + Sized {
 
 pub trait TriviallyMoveAssignable: MoveAssignable {}
 
-pub trait Swappable: Sized {
-    fn swap(this: Ptr<Self>, other: Ptr<Self>);
+pub trait Swappable: ByteRepr + Sized {
+    fn swap(this: Ptr<Self>, other: LvalueRef<Self>);
 }
 
 pub trait TriviallyDefaultConstructible: DefaultConstructible {}
@@ -242,7 +206,7 @@ pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
 pub trait SwappableUnsafe {
     /// # Safety
     /// `other` must point to a live value.
-    unsafe fn swap(this: *mut Self, other: *mut Self);
+    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>);
 }
 
 pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
@@ -395,14 +359,14 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone + $crate::ByteRepr,
         {
-            fn swap(this: $crate::Ptr<Self>, other: $crate::Ptr<Self>) {
-                this.swap_with(&other, |p| p.with(Self::clone));
+            fn swap(this: $crate::Ptr<Self>, other: $crate::LvalueRef<Self>) {
+                this.swap_with(&other.as_pointer(), |p| p.with(Self::clone));
             }
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(this: *mut Self, other: *mut Self) {
-                unsafe { std::ptr::swap(this, other) }
+            unsafe fn swap(this: *mut Self, other: $crate::LvalueRefUnsafe<Self>) {
+                unsafe { std::ptr::swap(this, other.as_ptr()) }
             }
         }
     )*};
@@ -551,14 +515,14 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default + $crate::ByteRepr,
         {
-            fn swap(this: $crate::Ptr<Self>, other: $crate::Ptr<Self>) {
-                this.swap_with(&other, |p| p.with_mut(std::mem::take));
+            fn swap(this: $crate::Ptr<Self>, other: $crate::LvalueRef<Self>) {
+                this.swap_with(&other.as_pointer(), |p| p.with_mut(std::mem::take));
             }
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(this: *mut Self, other: *mut Self) {
-                unsafe { std::ptr::swap(this, other) }
+            unsafe fn swap(this: *mut Self, other: $crate::LvalueRefUnsafe<Self>) {
+                unsafe { std::ptr::swap(this, other.as_ptr()) }
             }
         }
     )*};
@@ -876,14 +840,14 @@ impl<T: FnSig> CopyAssignable for FnPtr<T> {
 impl<T: FnSig> TriviallyCopyAssignable for FnPtr<T> {}
 
 impl<T: FnSig> Swappable for FnPtr<T> {
-    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
-        this.swap_with(&other, |p| p.with(FnPtr::move_from));
+    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+        this.swap_with(&other.as_pointer(), |p| p.with(FnPtr::move_from));
     }
 }
 
 impl<T: FnSig> SwappableUnsafe for FnPtr<T> {
-    unsafe fn swap(this: *mut Self, other: *mut Self) {
-        unsafe { std::ptr::swap(this, other) }
+    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this, other.as_ptr()) }
     }
 }
 
@@ -1019,21 +983,22 @@ impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
 impl<T: TriviallyCopyAssignable + ByteRepr> TriviallyCopyAssignable for Box<[T]> {}
 
 impl<T: Swappable + ByteRepr> Swappable for Box<[T]> {
-    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
+    fn swap(this: Ptr<Self>, other: LvalueRef<Self>) {
+        let other = other.as_pointer();
         let len = other.with(|elems| elems.len());
         let (dst, src) = (this.decay(), other.decay());
         for i in 0..len {
-            T::swap(dst.offset(i), src.offset(i));
+            T::swap(dst.offset(i), LvalueRef::bind(src.offset(i)));
         }
     }
 }
 
 impl<T: SwappableUnsafe, const N: usize> SwappableUnsafe for [T; N] {
-    unsafe fn swap(this: *mut Self, other: *mut Self) {
-        let other = other as *mut T;
+    unsafe fn swap(this: *mut Self, other: LvalueRefUnsafe<Self>) {
+        let other = other.as_ptr() as *mut T;
         let this = this as *mut T;
         for i in 0..N {
-            unsafe { SwappableUnsafe::swap(this.add(i), other.add(i)) }
+            unsafe { SwappableUnsafe::swap(this.add(i), LvalueRefUnsafe::bind(other.add(i))) }
         }
     }
 }

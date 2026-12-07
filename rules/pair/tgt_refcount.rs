@@ -97,8 +97,8 @@ where
 }
 
 fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ZeroInitialization + MoveConstructible + Destructible,
+    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ZeroInitialization + MoveConstructible + Destructible,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -119,8 +119,14 @@ fn f23<
 }
 
 fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>
+        + ZeroInitialization
+        + MoveConstructible
+        + Destructible,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+        + ZeroInitialization
+        + MoveConstructible
+        + Destructible,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -214,8 +220,8 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ZeroInitialization + MoveConstructible + Destructible,
+    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ZeroInitialization + MoveConstructible + Destructible,
     T3: ByteRepr,
     T4: ByteRepr,
 >(

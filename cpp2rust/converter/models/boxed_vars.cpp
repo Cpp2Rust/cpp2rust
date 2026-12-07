@@ -18,13 +18,13 @@
 namespace cpp2rust {
 namespace {
 // Whether type is translated to a Vec whose elements are not in Values:
-// std::vector and std::string of scalars or user-defined structs.
+// std::string.
 bool IsFlatVec(clang::QualType type) {
   auto *record =
       clang::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
           type->getAsCXXRecordDecl());
   if (!record || !record->isInStdNamespace() ||
-      (record->getName() != "vector" && record->getName() != "basic_string")) {
+      record->getName() != "basic_string") {
     return false;
   }
   auto element = record->getTemplateArgs()[0].getAsType();
@@ -34,13 +34,13 @@ bool IsFlatVec(clang::QualType type) {
 }
 
 // Whether decl may be stored without a Value, if its address is not taken:
-// scalars, arrays of non-arrays, user-defined structs, unique_ptrs, vectors
+// scalars, arrays of non-arrays, user-defined structs, unique_ptrs, strings
 // and iterators translated to pointers, unless they have a destructor, which
 // is called with a pointer to them.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
   auto type = GetConvertedVarType(decl);
   if (IsFlatVec(type)) {
-    // Vectors are flat Vecs.
+    // Strings are flat Vecs.
   } else if (type->isConstantArrayType()) {
     if (type->getAsArrayTypeUnsafe()->getElementType()->isArrayType()) {
       return false;
@@ -719,7 +719,7 @@ bool PlacesMayAlias(
 }
 
 // Whether call only computes a place in its arguments, without accessing it,
-// like std::vector::operator[], which is translated to a Rust subscript.
+// like std::string::operator[], which is translated to a Rust subscript.
 bool ComputesPlace(clang::ASTContext &ctx, const clang::CallExpr *call) {
   if (IsTransparentStdCall(ctx, call)) {
     return true;
