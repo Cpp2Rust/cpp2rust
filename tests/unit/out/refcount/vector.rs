@@ -70,7 +70,7 @@ pub fn exchange_1(
     y: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
 ) {
     Swappable::swap(
-        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&(x).bind()),
+        LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(&((x).clone()).bind()),
         ((y).clone()).bind(),
     );
 }

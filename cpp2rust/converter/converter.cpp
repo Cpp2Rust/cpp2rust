@@ -6637,13 +6637,14 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_pointer_receiver()) {
-    // A reference marker is bound to the pointer, which is not cast.
-    auto param_type =
-        RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx)
-            ? std::string()
-            : Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
-    bool borrowed = ph_ctx.access == TranslationRule::Access::kBorrow ||
-                    ph_ctx.access == TranslationRule::Access::kBorrowMut;
+    // A reference marker is bound to the pointer, which it takes by value
+    // and does not cast.
+    bool binds = RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx);
+    auto param_type = binds ? std::string()
+                            : Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
+    bool borrowed =
+        !binds && (ph_ctx.access == TranslationRule::Access::kBorrow ||
+                   ph_ctx.access == TranslationRule::Access::kBorrowMut);
     PushExprKind push(*this, borrowed ? ExprKind::Object : ExprKind::XValue);
     return ConvertPointerReceiver(arg, param_type, ph_ctx.implicit_convert_to);
   }
