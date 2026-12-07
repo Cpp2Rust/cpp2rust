@@ -236,17 +236,11 @@ thread_local!(
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (if global_choose_13.with(|rc| *rc.borrow()) {
-            (PrefixIncrement::prefix_increment(
-                (global_a_11.with(|v| v.as_pointer())).bind_lvalue(),
-            )
-            .as_pointer()
-            .read())
+            PrefixIncrement::prefix_increment((global_a_11.with(|v| v.as_pointer())).bind_lvalue())
+                .as_pointer()
         } else {
-            (PrefixIncrement::prefix_increment(
-                (global_b_12.with(|v| v.as_pointer())).bind_lvalue(),
-            )
-            .as_pointer()
-            .read())
+            PrefixIncrement::prefix_increment((global_b_12.with(|v| v.as_pointer())).bind_lvalue())
+                .as_pointer()
         },)
         {
             (__tmp_3,) => {
@@ -405,9 +399,8 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new(
         match (
             ({ receiver_2(m.as_pointer()) }),
-            (PrefixIncrement::prefix_increment(({ place_3(counter.as_pointer()) }).bind_lvalue())
-                .as_pointer()
-                .read()),
+            PrefixIncrement::prefix_increment(({ place_3(counter.as_pointer()) }).bind_lvalue())
+                .as_pointer(),
         ) {
             (__tmp_6, __tmp_7) => {
                 let (__it, __inserted) = Map::emplace((__tmp_6).clone(), &key.as_pointer(), || {
@@ -444,11 +437,8 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match (
-            (PrefixIncrement::prefix_increment((counter.as_pointer()).bind_lvalue())
-                .as_pointer()
-                .read()),
-        ) {
+        match (PrefixIncrement::prefix_increment((counter.as_pointer()).bind_lvalue()).as_pointer(),)
+        {
             (__tmp_8,) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
                     (
@@ -578,7 +568,7 @@ fn main_0() -> i32 {
     let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
     let index: Value<i32> = Rc::new(RefCell::new(0));
     PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
-    match ((PrefixIncrement::prefix_increment(
+    match (PrefixIncrement::prefix_increment(
         (array.decay().offset({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PostfixIncrement::postfix_increment(
@@ -589,8 +579,7 @@ fn main_0() -> i32 {
         }))
         .bind_lvalue(),
     )
-    .as_pointer()
-    .read()),)
+    .as_pointer(),)
     {
         (__tmp_15,) => {
             let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -702,13 +691,9 @@ fn main_0() -> i32 {
     let b: Value<i32> = Rc::new(RefCell::new(0));
     let mut choose: bool = false;
     match (if choose {
-        (PrefixIncrement::prefix_increment((a.as_pointer()).bind_lvalue())
-            .as_pointer()
-            .read())
+        PrefixIncrement::prefix_increment((a.as_pointer()).bind_lvalue()).as_pointer()
     } else {
-        (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue())
-            .as_pointer()
-            .read())
+        PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer()
     },)
     {
         (__tmp_22,) => {
@@ -740,13 +725,9 @@ fn main_0() -> i32 {
     );
     choose = true;
     match (if choose {
-        (PrefixIncrement::prefix_increment((a.as_pointer()).bind_lvalue())
-            .as_pointer()
-            .read())
+        PrefixIncrement::prefix_increment((a.as_pointer()).bind_lvalue()).as_pointer()
     } else {
-        (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue())
-            .as_pointer()
-            .read())
+        PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer()
     },)
     {
         (__tmp_23,) => {
@@ -909,9 +890,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new(
         match ({
             Map::erase_key(changed.as_pointer(), &key.as_pointer());
-            (PrefixIncrement::prefix_increment((effects.as_pointer()).bind_lvalue())
-                .as_pointer()
-                .read())
+            PrefixIncrement::prefix_increment((effects.as_pointer()).bind_lvalue()).as_pointer()
         },)
         {
             (__tmp_31,) => {
@@ -951,9 +930,7 @@ fn main_0() -> i32 {
             PrefixIncrement::prefix_increment(
                 ({ (*changed.borrow_mut()).subscript(key.as_pointer(), || 0_i32) }).bind_lvalue(),
             );
-            (PrefixIncrement::prefix_increment((effects.as_pointer()).bind_lvalue())
-                .as_pointer()
-                .read())
+            PrefixIncrement::prefix_increment((effects.as_pointer()).bind_lvalue()).as_pointer()
         },)
         {
             (__tmp_32,) => {
@@ -1056,9 +1033,8 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new(
                     match (
-                        (PrefixIncrement::prefix_increment((moved.as_pointer()).bind_lvalue())
-                            .as_pointer()
-                            .read()),
+                        PrefixIncrement::prefix_increment((moved.as_pointer()).bind_lvalue())
+                            .as_pointer(),
                     ) {
                         (__tmp_36,) => {
                             let (__it, __inserted) =
@@ -1081,11 +1057,10 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new(
-                    match ((PrefixIncrement::prefix_increment(
+                    match (PrefixIncrement::prefix_increment(
                         (forwarded.as_pointer()).bind_lvalue(),
                     )
-                    .as_pointer()
-                    .read()),)
+                    .as_pointer(),)
                     {
                         (__tmp_37,) => {
                             let (__it, __inserted) =
@@ -1109,9 +1084,8 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new(
                     match (
-                        (PrefixIncrement::prefix_increment((xvalue.as_pointer()).bind_lvalue())
-                            .as_pointer()
-                            .read()),
+                        PrefixIncrement::prefix_increment((xvalue.as_pointer()).bind_lvalue())
+                            .as_pointer(),
                     ) {
                         (__tmp_38,) => {
                             let (__it, __inserted) =
@@ -1135,9 +1109,8 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new(
                     match (
-                        (PrefixIncrement::prefix_increment((lvalue.as_pointer()).bind_lvalue())
-                            .as_pointer()
-                            .read()),
+                        PrefixIncrement::prefix_increment((lvalue.as_pointer()).bind_lvalue())
+                            .as_pointer(),
                     ) {
                         (__tmp_39,) => {
                             let (__it, __inserted) =
@@ -1294,17 +1267,15 @@ fn main_0() -> i32 {
                                 Value<bool>,
                             )> = Rc::new(RefCell::new(
                                 match (if ((*choose.borrow()) != 0) {
-                                    (PrefixIncrement::prefix_increment(
+                                    PrefixIncrement::prefix_increment(
                                         (a.as_pointer()).bind_lvalue(),
                                     )
                                     .as_pointer()
-                                    .read())
                                 } else {
-                                    (PrefixIncrement::prefix_increment(
+                                    PrefixIncrement::prefix_increment(
                                         (b.as_pointer()).bind_lvalue(),
                                     )
                                     .as_pointer()
-                                    .read())
                                 },)
                                 {
                                     (__tmp_46,) => {

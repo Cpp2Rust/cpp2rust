@@ -108,10 +108,10 @@ pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 });
 pub static mut global_hit_10: std::cell::LazyCell<(UnsafeBidirectionalIterator<(i32, i32)>, bool)> =
     std::cell::LazyCell::new(|| unsafe {
-        match (((*(PrefixIncrement::prefix_increment(
+        match (((PrefixIncrement::prefix_increment(
             (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8))).bind_lvalue(),
         )
-        .as_ptr() as *mut i32)) as *mut i32),)
+        .as_ptr() as *mut i32) as *mut i32),)
         {
             (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
                 .try_emplace(
@@ -195,7 +195,19 @@ unsafe fn main_0() -> i32 {
                                                                     }),
                                                             }
                                                         } else {
-                                                            match ((( * (PrefixIncrement::prefix_increment((& mut counter ).bind_lvalue()).as_ptr() as *mut i32 ) )  as *mut i32 ),) { (__tmp_3,) => { m .try_emplace(key , || ( * __tmp_3 ) ) } }
+                                                            match (
+                                                                ((PrefixIncrement::prefix_increment(
+                                                                    (&mut counter).bind_lvalue(),
+                                                                )
+                                                                .as_ptr()
+                                                                    as *mut i32)
+                                                                    as *mut i32),
+                                                            ) {
+                                                                (__tmp_3,) => m
+                                                                    .try_emplace(key, || {
+                                                                        (*__tmp_3)
+                                                                    }),
+                                                            }
                                                         }
                                                     };
                                                     let mut hit: bool =

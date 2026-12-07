@@ -15,9 +15,8 @@ pub struct p1_result_is_updated_operand_Counter {
 }
 pub fn test_0() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
-    let r: Ptr<i32> = (PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue())
-        .as_pointer()
-        .read());
+    let r: Ptr<i32> =
+        PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue()).as_pointer();
     r.write(5);
     assert!(({ ((*x.borrow()) == 5) }));
     assert!(({ (r).clone() } == { (x.as_pointer()) }));
@@ -42,9 +41,8 @@ pub fn test_0() {
     assert!(({ (t == 2) && ((*x.borrow()) == 2) }));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));
-    let q: Ptr<Ptr<i32>> = (PrefixIncrement::prefix_increment((p.as_pointer()).bind_lvalue())
-        .as_pointer()
-        .read());
+    let q: Ptr<Ptr<i32>> =
+        PrefixIncrement::prefix_increment((p.as_pointer()).bind_lvalue()).as_pointer();
     assert!(({ (q).clone() } == { (p.as_pointer()) }));
     assert!((((q.read()).read()) == 2));
     assert!(
@@ -82,9 +80,8 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let counter: Value<u32> = Rc::new(RefCell::new(0_u32));
-    let pre: Ptr<u32> = (PrefixDecrement::prefix_decrement((counter.as_pointer()).bind_lvalue())
-        .as_pointer()
-        .read());
+    let pre: Ptr<u32> =
+        PrefixDecrement::prefix_decrement((counter.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ({ ({ (pre).clone() } == { (counter.as_pointer()) }) && ((*counter.borrow()) == !0_u32) })
     );

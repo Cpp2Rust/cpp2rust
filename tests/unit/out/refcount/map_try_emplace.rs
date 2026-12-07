@@ -116,11 +116,10 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
-        match ((PrefixIncrement::prefix_increment(
+        match (PrefixIncrement::prefix_increment(
             (global_counter_8.with(|v| v.as_pointer())).bind_lvalue(),
         )
-        .as_pointer()
-        .read()),)
+        .as_pointer(),)
         {
             (__tmp_0,) => {
                 let (__it, __inserted) = Map::emplace(
@@ -249,7 +248,30 @@ fn main_0() -> i32 {
                                                                 }
                                                             }
                                                         } else {
-                                                            match ((PrefixIncrement::prefix_increment((counter .as_pointer() ).bind_lvalue()).as_pointer().read()) ,) { (__tmp_3,) => { {let (__it, __inserted) = Map::emplace(m .as_pointer() , &key .as_pointer() , || { ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_3.read()) )), ) }); ( Rc::new(RefCell::new(__it)), Rc::new(RefCell::new(__inserted)), )} } }
+                                                            match (
+                                                                PrefixIncrement::prefix_increment(
+                                                                    (counter.as_pointer())
+                                                                        .bind_lvalue(),
+                                                                )
+                                                                .as_pointer(),
+                                                            ) {
+                                                                (__tmp_3,) => {
+                                                                    let (__it, __inserted) =
+                                                                        Map::emplace(
+                                                                            m.as_pointer(),
+                                                                            &key.as_pointer(),
+                                                                            || {
+                                                                                ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_3.read()) )), )
+                                                                            },
+                                                                        );
+                                                                    (
+                                                                        Rc::new(RefCell::new(__it)),
+                                                                        Rc::new(RefCell::new(
+                                                                            __inserted,
+                                                                        )),
+                                                                    )
+                                                                }
+                                                            }
                                                         }
                                                     }));
                                                     let mut hit: bool = (((*subset.borrow())
