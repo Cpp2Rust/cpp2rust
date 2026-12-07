@@ -290,6 +290,9 @@ std::string Converter::ConvertPointerReceiver(
   auto ptr = clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())
                  ? ConvertTemporaryPointer(arg, implicit_convert_to)
                  : ConvertFreshObject(arg);
+  if (param_type.empty()) {
+    return ptr;
+  }
   return std::format("({} as {})", ptr, param_type);
 }
 
@@ -6634,7 +6637,11 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_pointer_receiver()) {
-    auto param_type = Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
+    // A reference marker is bound to the pointer, which is not cast.
+    auto param_type =
+        RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx)
+            ? std::string()
+            : Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
     bool borrowed = ph_ctx.access == TranslationRule::Access::kBorrow ||
                     ph_ctx.access == TranslationRule::Access::kBorrowMut;
     PushExprKind push(*this, borrowed ? ExprKind::Object : ExprKind::XValue);

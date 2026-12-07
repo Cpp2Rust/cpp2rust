@@ -1465,8 +1465,8 @@ protected:
                       std::optional<clang::QualType> implicit_convert_to = {});
   virtual std::string ConvertFreshObject(clang::Expr *expr);
 
-  // A pointer of param_type to arg, which is converted to implicit_convert_to
-  // if it is a temporary.
+  // A pointer to arg, cast to param_type unless it is empty, which is
+  // converted to implicit_convert_to if it is a temporary.
   virtual std::string
   ConvertPointerReceiver(clang::Expr *arg, std::string_view param_type,
                          std::optional<clang::QualType> implicit_convert_to);
