@@ -12,7 +12,8 @@ namespace cpp2rust::Matcher {
 
 std::string MapBinding(Converter &converter, const Bindings &bindings,
                        unsigned n) {
-  return converter.GetTemplateArgumentAsString(bindings.at(n));
+  return std::string(
+      Trim(converter.GetTemplateArgumentAsString(bindings.at(n))));
 }
 
 // Substitutes template arguments into a target template string. Each template

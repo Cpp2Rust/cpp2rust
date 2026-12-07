@@ -31,12 +31,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut outer).bind_lvalue(),
-        ((&mut inner as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
-            .cast::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>())
-        .bind_lvalue_const(),
-    );
+    UnsafeCxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
     let mut sink: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
         (&mut *UnsafeCxxVector::back((&mut outer).bind_lvalue()));
     assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));

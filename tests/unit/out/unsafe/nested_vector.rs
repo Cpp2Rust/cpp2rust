@@ -34,12 +34,7 @@ unsafe fn main_0() -> i32 {
         );
         __v
     };
-    UnsafeCxxVector::push_back(
-        (&mut v1).bind_lvalue(),
-        ((&mut v2 as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
-            .cast::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>())
-        .bind_lvalue_const(),
-    );
+    UnsafeCxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!(
         ((*UnsafeCxxVector::at(
             (&mut *UnsafeCxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),

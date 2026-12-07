@@ -148,9 +148,7 @@ impl Buffer {
         (&raw mut (*this).arr).write([n, ((n) + (1))]);
         UnsafeCxxVector::push_back(
             (&mut (*this).rows).bind_lvalue(),
-            ((&mut (*this).data as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
-                .cast::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>())
-            .bind_lvalue_const(),
+            (&mut (*this).data).bind_lvalue_const(),
         );
     }
 }

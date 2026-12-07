@@ -110,8 +110,7 @@ fn main_0() -> i32 {
     }));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
-        ((v1.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind_rvalue(),
+        (v1.as_pointer()).bind_rvalue(),
     );
     let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
@@ -119,8 +118,7 @@ fn main_0() -> i32 {
     }));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
-        ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind_rvalue(),
+        (v2.as_pointer()).bind_rvalue(),
     );
     let v3: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
@@ -128,8 +126,7 @@ fn main_0() -> i32 {
     }));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
-        ((v3.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind_rvalue(),
+        (v3.as_pointer()).bind_rvalue(),
     );
     'loop_: for row in IterRange::new(
         CxxVector::begin((m.as_pointer()).bind_lvalue()),

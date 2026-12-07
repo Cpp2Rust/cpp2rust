@@ -31,6 +31,8 @@ class Sema;
 
 namespace cpp2rust {
 
+class Converter;
+
 bool IsBuiltinConstantP(const clang::Expr *expr);
 
 bool IsGlobalVar(const clang::VarDecl *decl);
@@ -601,7 +603,7 @@ bool NeedsImplicitScalarCast(clang::ASTContext &ctx, clang::QualType from,
 clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
                                clang::QualType to);
 
-bool NeedsImplicitPointeeCast(clang::ASTContext &ctx, const clang::Expr *from,
+bool NeedsImplicitPointeeCast(Converter &converter, const clang::Expr *from,
                               clang::QualType to);
 
 bool NeedsRefBindingTemp(clang::ASTContext &ctx, const clang::Expr *arg,

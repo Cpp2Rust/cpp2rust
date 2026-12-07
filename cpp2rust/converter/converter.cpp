@@ -1865,7 +1865,7 @@ bool Converter::Convert(clang::Expr *expr,
                         std::optional<clang::QualType> implicit_convert_to) {
   if (expr && implicit_convert_to) {
     auto to = *implicit_convert_to;
-    if (NeedsImplicitPointeeCast(ctx_, expr, to)) {
+    if (NeedsImplicitPointeeCast(*this, expr, to)) {
       // A new object is allocated of the pointee type instead, as a pointer
       // to an object of another type may not own it.
       if (auto *alloc =
@@ -6675,7 +6675,7 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
     // Rust type may differ, e.g., size_t and unsigned long.
     if (auto param_type = GetParamType(expr, ph_ctx.arg_idx);
         param_type && (*param_type)->isReferenceType() &&
-        NeedsImplicitPointeeCast(ctx_, arg, *param_type)) {
+        NeedsImplicitPointeeCast(*this, arg, *param_type)) {
       auto ptr = ConvertFreshObject(arg);
       PushExprKind push(*this, ExprKind::AddrOf);
       return ConvertPointeeCast(std::move(ptr), arg, *param_type);
@@ -7004,7 +7004,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
         ptr = MakeFresh(ConvertPointerReceiver(
             arg, ToString(ctx_.getPointerType(type)), convert_to));
       }
-      if (NeedsImplicitPointeeCast(ctx_, arg, var_type)) {
+      if (NeedsImplicitPointeeCast(*this, arg, var_type)) {
         PushExprKind push(*this, ExprKind::AddrOf);
         ptr = ConvertPointeeCast(std::move(ptr), arg, var_type);
       }

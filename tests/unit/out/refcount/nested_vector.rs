@@ -40,8 +40,7 @@ fn main_0() -> i32 {
     }));
     CxxVector::push_back(
         (v1.as_pointer()).bind_lvalue(),
-        ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind_lvalue_const(),
+        (v2.as_pointer()).bind_lvalue_const(),
     );
     assert!(
         ((CxxVector::at(

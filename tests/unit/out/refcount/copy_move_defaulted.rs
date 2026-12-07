@@ -176,8 +176,7 @@ impl Buffer {
         field!(this, arr).write(Box::new([(*n.borrow()), ((*n.borrow()) + 1)]));
         CxxVector::push_back(
             (field_ptr!(this, rows)).bind_lvalue(),
-            ((field_ptr!(this, data)).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-                .bind_lvalue_const(),
+            (field_ptr!(this, data)).bind_lvalue_const(),
         );
     }
 }

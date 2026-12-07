@@ -32,8 +32,7 @@ fn main_0() -> i32 {
     }));
     CxxVector::push_back(
         (outer.as_pointer()).bind_lvalue(),
-        ((inner.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-            .bind_lvalue_const(),
+        (inner.as_pointer()).bind_lvalue_const(),
     );
     let mut sink: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> =
         (CxxVector::back((outer.as_pointer()).bind_lvalue()));
