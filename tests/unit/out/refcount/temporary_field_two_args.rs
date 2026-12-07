@@ -67,15 +67,25 @@ impl Default for Outer {
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , inner : Inner { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , } , } ) ;
+    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , inner : Inner { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , } , } ) ;
     return;
 }
 pub fn two_1(
     a: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
     b: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>,
 ) -> i32 {
-    return ({ (CxxVector::element_const(((a).clone()).bind(), 0_usize).read()) } + {
-        (CxxVector::element_const(((b).clone()).bind(), 2_usize).read())
+    return ({
+        (CxxVector::element_const(
+            ((a).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            0_usize,
+        )
+        .read())
+    } + {
+        (CxxVector::element_const(
+            ((b).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            2_usize,
+        )
+        .read())
     });
 }
 pub fn main() {

@@ -20,7 +20,9 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    let mut bytes: *mut u16 = ((UnsafeCxxVector::data((&mut v).bind())) as *mut u16);
+    let mut bytes: *mut u16 = ((UnsafeCxxVector::data(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+    )) as *mut u16);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

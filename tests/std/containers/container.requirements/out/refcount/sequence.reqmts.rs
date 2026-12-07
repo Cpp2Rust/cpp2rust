@@ -63,14 +63,26 @@ pub fn test_0() {
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::insert_iterators(
-        (longs.as_pointer()).bind(),
-        <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind())),
+        (longs.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+        <RandomAccessIterator<i64>>::from(CxxVector::end(
+            (longs.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+        )),
         ratios.decay(),
         ratios.decay().offset((2) as isize),
     );
     assert!(
-        ((CxxVector::element((longs.as_pointer()).bind(), 0_usize).read()) == 1_i64)
-            && ((CxxVector::element((longs.as_pointer()).bind(), 1_usize).read()) == 2_i64)
+        ((CxxVector::element(
+            (longs.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+            0_usize
+        )
+        .read())
+            == 1_i64)
+            && ((CxxVector::element(
+                (longs.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+                1_usize
+            )
+            .read())
+                == 2_i64)
     );
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -101,14 +113,26 @@ pub fn test_1() {
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::insert_iterators(
-        (ints.as_pointer()).bind(),
-        <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind())),
+        (ints.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        <RandomAccessIterator<i32>>::from(CxxVector::end(
+            (ints.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        )),
         levels.decay(),
         levels.decay().offset((2) as isize),
     );
     assert!(
-        ((CxxVector::element((ints.as_pointer()).bind(), 0_usize).read()) == 3)
-            && ((CxxVector::element((ints.as_pointer()).bind(), 1_usize).read()) == 4)
+        ((CxxVector::element(
+            (ints.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            0_usize
+        )
+        .read())
+            == 3)
+            && ((CxxVector::element(
+                (ints.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                1_usize
+            )
+            .read())
+                == 4)
     );
 }
 pub fn main() {

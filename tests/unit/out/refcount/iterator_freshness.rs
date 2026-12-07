@@ -18,8 +18,9 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor(__this, (4_usize ,)));
         move_constructed(&__v.as_pointer())
     }));
-    let it: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::begin((vec_.as_pointer()).bind())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+    )));
     ({ foo_0({ (*it.borrow()).clone() }) });
     return 0;
 }

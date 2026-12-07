@@ -26,38 +26,105 @@ fn main_0() -> i32 {
         );
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::resize((v.as_pointer()).bind(), 2_usize);
     CxxVector::resize(
-        (CxxVector::element((v.as_pointer()).bind(), 0_usize)).bind(),
+        (v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>(),
         2_usize,
     );
     CxxVector::resize(
-        (CxxVector::element((v.as_pointer()).bind(), 1_usize)).bind(),
+        (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
+            0_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        2_usize,
+    );
+    CxxVector::resize(
+        (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
+            1_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         1_usize,
     );
     CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind(), 0_usize)).bind(),
+        (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
+            0_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         0_usize,
     )
     .write(1);
     CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind(), 0_usize)).bind(),
+        (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
+            0_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         1_usize,
     )
     .write(5);
     CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind(), 1_usize)).bind(),
+        (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
+            1_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         0_usize,
     )
     .write(6);
     'loop_: for v2 in IterRange::new(
-        CxxVector::begin((v.as_pointer()).bind()),
-        CxxVector::end((v.as_pointer()).bind()),
+        CxxVector::begin((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
+        CxxVector::end((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
     ) {
         let v2: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v2.iter_deref();
         'loop_: for i in IterRange::new(
-            CxxVector::begin(((v2).clone()).bind()),
-            CxxVector::end(((v2).clone()).bind()),
+            CxxVector::begin(
+                ((v2).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
+            CxxVector::end(
+                ((v2).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
         ) {
             let i: Ptr<i32> = i.iter_deref();
             i.with_mut(|__v| {
@@ -66,29 +133,57 @@ fn main_0() -> i32 {
         }
     }
     'loop_: for v2 in IterRange::new(
-        CxxVector::begin((v.as_pointer()).bind()),
-        CxxVector::end((v.as_pointer()).bind()),
+        CxxVector::begin((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
+        CxxVector::end((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
     ) {
         let v2: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v2.iter_deref();
         'loop_: for i in IterRange::new(
-            CxxVector::begin(((v2).clone()).bind()),
-            CxxVector::end(((v2).clone()).bind()),
+            CxxVector::begin(
+                ((v2).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
+            CxxVector::end(
+                ((v2).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
         ) {
             let mut i: i32 = (i.iter_deref().read());
             printf!(b"%d\n", (i + 3));
         }
     }
     'loop_: for v2 in IterRange::new(
-        CxxVector::begin((v.as_pointer()).bind()),
-        CxxVector::end((v.as_pointer()).bind()),
+        CxxVector::begin((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
+        CxxVector::end((v.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>()),
     ) {
         let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| CopyConstructible::copy_constructor( __this, (v2 .iter_deref() ).bind() ));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| CopyConstructible::copy_constructor( __this, (v2 .iter_deref() ).bind::<LvalueRef<Const<CxxVector<i32 , CxxStdAllocator<i32 > >>>>() ));
             move_constructed(&__v.as_pointer())
         }));
         'loop_: for i in IterRange::new(
-            CxxVector::begin((v2.as_pointer()).bind()),
-            CxxVector::end((v2.as_pointer()).bind()),
+            CxxVector::begin(
+                (v2.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
+            CxxVector::end(
+                (v2.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ),
         ) {
             let mut i: i32 = (i.iter_deref().read());
             printf!(b"%d\n", i);

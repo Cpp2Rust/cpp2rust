@@ -39,24 +39,42 @@ impl Default for S {
 }
 pub fn add_0(mut v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>, k: i32) {
     let k: Value<i32> = Rc::new(RefCell::new(k));
-    CxxVector::push_back(((v).clone()).bind(), (k.as_pointer()).bind());
+    CxxVector::push_back(
+        ((v).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        (k.as_pointer()).bind::<LvalueRef<Const<i32>>>(),
+    );
 }
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = (field_ptr!(h, v));
     match (Rc::new(RefCell::new(
-        ((CxxVector::size(((pv).clone()).bind())) as i32),
+        ((CxxVector::size(
+            ((pv).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+        )) as i32),
     ))
     .as_pointer(),)
     {
-        (__tmp_0,) => {
-            CxxVector::push_back_rvalue(((pv).clone()).bind(), ((__tmp_0).clone()).bind())
-        }
+        (__tmp_0,) => CxxVector::push_back_rvalue(
+            ((pv).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ((__tmp_0).clone()).bind::<RvalueRef<i32>>(),
+        ),
     };
     assert!(
-        ((CxxVector::size((field_ptr!(h, v)).bind()) == 2_usize)
-            && ((CxxVector::element((field_ptr!(h, v)).bind(), 0_usize).read()) == 7))
-            && ((CxxVector::element((field_ptr!(h, v)).bind(), 1_usize).read()) == 1)
+        ((CxxVector::size(
+            (field_ptr!(h, v)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 2_usize)
+            && ((CxxVector::element(
+                (field_ptr!(h, v)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                0_usize
+            )
+            .read())
+                == 7))
+            && ((CxxVector::element(
+                (field_ptr!(h, v)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                1_usize
+            )
+            .read())
+                == 1)
     );
     assert!((h.with(|__s| __s.tag) == 7));
 }

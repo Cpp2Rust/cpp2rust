@@ -101,13 +101,21 @@ pub fn run_0(mut o: Ptr<S>) {
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
     match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => {
-            CxxVector::push_back_rvalue((field_ptr!(o, v)).bind(), ((__tmp_0).clone()).bind())
-        }
+        (__tmp_0,) => CxxVector::push_back_rvalue(
+            (field_ptr!(o, v)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            ((__tmp_0).clone()).bind::<RvalueRef<i32>>(),
+        ),
     };
     assert!(
-        (CxxVector::size((field_ptr!(o, v)).bind()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(o, v)).bind(), 0_usize).read()) == 1)
+        (CxxVector::size(
+            (field_ptr!(o, v)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 1_usize)
+            && ((CxxVector::element(
+                (field_ptr!(o, v)).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                0_usize
+            )
+            .read())
+                == 1)
     );
     assert!((o.with(|__s| __s.tag) == 1));
 }

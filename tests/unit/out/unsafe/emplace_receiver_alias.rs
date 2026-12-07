@@ -35,33 +35,35 @@ unsafe fn main_0() -> i32 {
             UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
             UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-        > as Constructor<(
-            ParameterObject<
-                UnsafeCxxInitializerList<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
-            >,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([{
                     let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                         ZeroInitialization::zero_init();
-                    <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                        ParameterObject<UnsafeCxxInitializerList<i32>>,
-                    )>>::constructor(
+                    Constructor::constructor(
                         &raw mut __v,
-                        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+                        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
+                            .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
                     );
                     __v
                 }])
             })
-                .bind(),),
+                .bind::<ParameterObject<
+                    UnsafeCxxInitializerList<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                >>(),),
         );
         __v
     };
-    UnsafeCxxVector::reserve((&mut rows).bind(), 2_usize);
+    UnsafeCxxVector::reserve(
+        (&mut rows).bind::<LvalueRef<
+            UnsafeCxxVector<
+                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            >,
+        >>(),
+        2_usize,
+    );
     let mut calls: i32 = 0;
     let mut alias: *mut UnsafeCxxVector<
         UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
@@ -83,17 +85,44 @@ unsafe fn main_0() -> i32 {
                     &raw mut __v,
                 )),
                 UnsafeCxxVector::data(
-                    (&mut *UnsafeCxxVector::element((alias).bind(), 0_usize)).bind(),
+                    (&mut *UnsafeCxxVector::element(
+                        (alias).bind::<LvalueRef<
+                            UnsafeCxxVector<
+                                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                                UnsafeCxxStdAllocator<
+                                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                                >,
+                            >,
+                        >>(),
+                        0_usize,
+                    ))
+                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
                 ),
                 UnsafeCxxVector::data(
-                    (&mut *UnsafeCxxVector::element((alias).bind(), 0_usize)).bind(),
+                    (&mut *UnsafeCxxVector::element(
+                        (alias).bind::<LvalueRef<
+                            UnsafeCxxVector<
+                                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                                UnsafeCxxStdAllocator<
+                                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                                >,
+                            >,
+                        >>(),
+                        0_usize,
+                    ))
+                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
                 )
                 .offset((3) as isize),
             );
             __v
         };
         UnsafeCxxVector::push_back_rvalue(
-            (__tmp_0).bind(),
+            (__tmp_0).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                >,
+            >>(),
             RvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::bind(&raw mut __init),
         );
         Destructible::destroy(&raw mut __init);
@@ -101,9 +130,25 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
         (calls),
-        (UnsafeCxxVector::size((&mut rows).bind())),
+        (UnsafeCxxVector::size((&mut rows).bind::<LvalueRef<
+            Const<
+                UnsafeCxxVector<
+                    UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                    UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                >,
+            >,
+        >>())),
         (*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element((&mut rows).bind(), 1_usize)).bind(),
+            (&mut *UnsafeCxxVector::element(
+                (&mut rows).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                    >,
+                >>(),
+                1_usize,
+            ))
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
             2_usize,
         )),
     );

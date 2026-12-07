@@ -173,16 +173,32 @@ fn main_0() -> i32 {
             __tmp_1.as_pointer()
         },)
         {
-            (__tmp_0,) => {
-                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
-            }
+            (__tmp_0,) => CxxVector::push_back_rvalue(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+                ((__tmp_0).clone()).bind::<RvalueRef<MoveOnly>>(),
+            ),
         }
     };
     object!(f, MoveOnly::constructor_1(8));
-    CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), (f.as_pointer()).bind());
+    CxxVector::push_back_rvalue(
+        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+        (f.as_pointer()).bind::<RvalueRef<MoveOnly>>(),
+    );
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 7)
-            && (CxxVector::element((vec_.as_pointer()).bind(), 1_usize).with(|__s| __s.v) == 8)
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 7)
+            && (CxxVector::element(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+                1_usize
+            )
+            .with(|__s| __s.v)
+                == 8)
     );
     assert!(({ (*f.borrow()).v } == 0));
     let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
@@ -231,15 +247,35 @@ fn main_0() -> i32 {
             __tmp_3.as_pointer()
         },)
         {
-            (__tmp_2,) => {
-                CxxVector::push_back_rvalue((nv.as_pointer()).bind(), ((__tmp_2).clone()).bind())
-            }
+            (__tmp_2,) => CxxVector::push_back_rvalue(
+                (nv.as_pointer())
+                    .bind::<LvalueRef<CxxVector<NoexceptMove, CxxStdAllocator<NoexceptMove>>>>(),
+                ((__tmp_2).clone()).bind::<RvalueRef<NoexceptMove>>(),
+            ),
         }
     };
     assert!(
-        ((CxxVector::element((nv.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 4)
-            && (CxxVector::element((nv.as_pointer()).bind(), 0_usize).with(|__s| __s.moves) == 1))
-            && (CxxVector::element((nv.as_pointer()).bind(), 0_usize).with(|__s| __s.copies) == 0)
+        ((CxxVector::element(
+            (nv.as_pointer())
+                .bind::<LvalueRef<CxxVector<NoexceptMove, CxxStdAllocator<NoexceptMove>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 4)
+            && (CxxVector::element(
+                (nv.as_pointer())
+                    .bind::<LvalueRef<CxxVector<NoexceptMove, CxxStdAllocator<NoexceptMove>>>>(),
+                0_usize
+            )
+            .with(|__s| __s.moves)
+                == 1))
+            && (CxxVector::element(
+                (nv.as_pointer())
+                    .bind::<LvalueRef<CxxVector<NoexceptMove, CxxStdAllocator<NoexceptMove>>>>(),
+                0_usize
+            )
+            .with(|__s| __s.copies)
+                == 0)
     );
     return 0;
 }

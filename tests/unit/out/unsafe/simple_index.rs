@@ -17,16 +17,21 @@ unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> = {
         let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<bool>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([true]) }).bind(),),
+            ((&mut { UnsafeCxxInitializerList::new([true]) })
+                .bind::<ParameterObject<UnsafeCxxInitializerList<bool>>>(),),
         );
         __v
     };
-    assert!(*UnsafeCxxVector::element((&mut v).bind(), 0_usize));
-    let mut r: *mut bool = UnsafeCxxVector::element((&mut v).bind(), 0_usize);
+    assert!(*UnsafeCxxVector::element(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>>(),
+        0_usize
+    ));
+    let mut r: *mut bool = UnsafeCxxVector::element(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>>>(),
+        0_usize,
+    );
     let mut copy: *mut bool = r;
     assert!(*copy);
     return 0;

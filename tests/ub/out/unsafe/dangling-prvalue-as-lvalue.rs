@@ -20,16 +20,22 @@ unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<i32>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2]) })
+                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
         );
         __v
     };
-    let b: *const i32 = foo_0(&(*UnsafeCxxVector::begin((&mut v).bind()).iter_deref()));
-    UnsafeCxxVector::clear((&mut v).bind());
+    let b: *const i32 = foo_0(
+        &(*UnsafeCxxVector::begin(
+            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        )
+        .iter_deref()),
+    );
+    UnsafeCxxVector::clear(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
     return (*b);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

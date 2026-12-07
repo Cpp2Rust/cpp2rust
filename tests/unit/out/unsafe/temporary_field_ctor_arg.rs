@@ -40,11 +40,10 @@ pub unsafe fn make_0(__return: *mut Outer) {
         values: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
@@ -63,7 +62,13 @@ impl H {
         values: LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>,
     ) {
         let values = (values.as_ptr() as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>);
-        (&raw mut (*this).last).write((*UnsafeCxxVector::element_const((values).bind(), 3_usize)));
+        (&raw mut (*this).last).write(
+            (*UnsafeCxxVector::element_const(
+                (values)
+                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+                3_usize,
+            )),
+        );
     }
 }
 pub fn main() {

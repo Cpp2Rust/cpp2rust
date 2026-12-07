@@ -50,16 +50,22 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind(),
-        (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind(),
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>>(),
+        (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind::<RvalueRef<*mut i32>>(),
     );
     UnsafeCxxVector::push_back_rvalue(
-        (&mut v).bind(),
-        (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind(),
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>>(),
+        (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind::<RvalueRef<*mut i32>>(),
     );
     'loop_: for p in IterRange::new(
-        UnsafeCxxVector::begin((&mut v).bind()),
-        UnsafeCxxVector::end((&mut v).bind()),
+        UnsafeCxxVector::begin(
+            (&mut v)
+                .bind::<LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>>(),
+        ),
+        UnsafeCxxVector::end(
+            (&mut v)
+                .bind::<LvalueRef<UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>>>>(),
+        ),
     ) {
         let mut p: *mut i32 = (*p.iter_deref());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));

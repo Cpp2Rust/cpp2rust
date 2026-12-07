@@ -17,18 +17,27 @@ unsafe fn main_0() -> i32 {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<i32>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2]) })
+                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
         );
         __v
     };
-    let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind());
-    let r: *const i32 = &(*UnsafeCxxVector::element((&mut v).bind(), 1_usize));
+    let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
+    let r: *const i32 = &(*UnsafeCxxVector::element(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        1_usize,
+    ));
     (*p.iter_deref()) = (*r);
-    assert!(((*UnsafeCxxVector::element((&mut v).bind(), 0_usize)) == (2)));
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            0_usize
+        )) == (2))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -15,7 +15,7 @@ pub unsafe fn first_0(
             v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
                 as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
         }))
-        .bind(),
+        .bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
     );
 }
 pub fn main() {
@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
             v as *const UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
                 as *mut UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>
         }))
-        .bind(),
+        .bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
     );
     (*p.offset((2) as isize)) = 1_u8;
     (*first_0(&v).offset((0) as isize)) = 5_u8;

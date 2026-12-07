@@ -68,7 +68,15 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     match (
-        CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize),
+        CxxVector::element(
+            (const_ptr_pairs.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    (Value<Ptr<i32>>, Value<u64>),
+                    CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>,
+                >,
+            >>(),
+            0_usize,
+        ),
         Rc::new(RefCell::new((
             Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
             Rc::new(RefCell::new(n)),
@@ -96,16 +104,32 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize)
-                .upgrade()
-                .deref())
+            (((*(*CxxVector::element(
+                (const_ptr_pairs.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        (Value<Ptr<i32>>, Value<u64>),
+                        CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>,
+                    >,
+                >>(),
+                0_usize,
+            )
+            .upgrade()
+            .deref())
             .0
             .borrow())
             .read())
                 == 2)
-                && ((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind(), 0_usize)
-                    .upgrade()
-                    .deref())
+                && ((*(*CxxVector::element(
+                    (const_ptr_pairs.as_pointer()).bind::<LvalueRef<
+                        CxxVector<
+                            (Value<Ptr<i32>>, Value<u64>),
+                            CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>,
+                        >,
+                    >>(),
+                    0_usize,
+                )
+                .upgrade()
+                .deref())
                 .1
                 .borrow())
                     == 2_u64)

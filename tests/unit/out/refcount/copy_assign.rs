@@ -172,10 +172,10 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> Ptr<ExplicitOperatorCall> {
         let o = o.as_pointer();
         CopyAssignable::copy_assign(
-            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
-                &(field_ptr!(this, w)).bind(),
-            ),
-            (field_ptr!(o, w)).bind(),
+            (field_ptr!(this, w))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()
+                .as_pointer(),
+            (field_ptr!(o, w)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
         );
         return (this).clone();
     }
@@ -421,16 +421,28 @@ fn main_0() -> i32 {
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
         CxxVector::push_back_rvalue(
-            (field_ptr!(e1.as_pointer(), w)).bind(),
-            (__tmp_0.as_pointer()).bind(),
+            (field_ptr!(e1.as_pointer(), w))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
         )
     });
     assign!(e2 = e1);
     assert!(
-        ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind(), 0_usize).read())
+        ((CxxVector::size(
+            (field_ptr!(e2.as_pointer(), w))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 1_usize)
+            && ((CxxVector::element(
+                (field_ptr!(e2.as_pointer(), w))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                0_usize
+            )
+            .read())
                 == 5))
-            && (CxxVector::size((field_ptr!(e1.as_pointer(), w)).bind()) == 1_usize)
+            && (CxxVector::size(
+                (field_ptr!(e1.as_pointer(), w))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 1_usize)
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

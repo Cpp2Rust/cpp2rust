@@ -43,12 +43,20 @@ fn main_0() -> i32 {
                 CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
             >,
             |__this| {
-                <CxxVector<CxxVector<i32 , CxxStdAllocator<i32 > > , CxxStdAllocator<CxxVector<i32 , CxxStdAllocator<i32 > > > > as Constructor<( ParameterObject<CxxInitializerList<CxxVector<i32 , CxxStdAllocator<i32 > > >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , ] ) )).as_pointer()).bind(),))
+                Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<CxxVector<i32 , CxxStdAllocator<i32 > > >>>(),) )
             }
         );
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::reserve((rows.as_pointer()).bind(), 2_usize);
+    CxxVector::reserve(
+        (rows.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>(),
+        2_usize,
+    );
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut alias: Ptr<
         CxxVector<
@@ -63,24 +71,67 @@ fn main_0() -> i32 {
             CxxVector::insert_iterators(
                 LvalueRef::bind(__v.as_pointer()),
                 CxxVector::end(LvalueRef::bind(__v.as_pointer())),
-                CxxVector::data((CxxVector::element(((alias).clone()).bind(), 0_usize)).bind()),
-                CxxVector::data((CxxVector::element(((alias).clone()).bind(), 0_usize)).bind())
-                    .offset((3) as isize),
+                CxxVector::data(
+                    (CxxVector::element(
+                        ((alias).clone()).bind::<LvalueRef<
+                            CxxVector<
+                                CxxVector<i32, CxxStdAllocator<i32>>,
+                                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                            >,
+                        >>(),
+                        0_usize,
+                    ))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                ),
+                CxxVector::data(
+                    (CxxVector::element(
+                        ((alias).clone()).bind::<LvalueRef<
+                            CxxVector<
+                                CxxVector<i32, CxxStdAllocator<i32>>,
+                                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                            >,
+                        >>(),
+                        0_usize,
+                    ))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                )
+                .offset((3) as isize),
             );
             move_constructed(&__v.as_pointer())
         }));
         object!(@guard __init);
         CxxVector::push_back_rvalue(
-            ((__tmp_0).clone()).bind(),
+            ((__tmp_0).clone()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
             RvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::bind(__init.as_pointer()),
         )
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",
         (*calls.borrow()),
-        CxxVector::size((rows.as_pointer()).bind()),
+        CxxVector::size((rows.as_pointer()).bind::<LvalueRef<
+            Const<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >,
+        >>()),
         (CxxVector::element(
-            (CxxVector::element((rows.as_pointer()).bind(), 1_usize)).bind(),
+            (CxxVector::element(
+                (rows.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<i32, CxxStdAllocator<i32>>,
+                        CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                    >,
+                >>(),
+                1_usize
+            ))
+            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
             2_usize
         )
         .read())

@@ -27,15 +27,32 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     let v2: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
     CxxVector::push_back(
-        (v1.as_pointer()).bind(),
-        ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>()).bind(),
+        (v1.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                CxxVector<i32, CxxStdAllocator<i32>>,
+                CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+            >,
+        >>(),
+        ((v2.as_pointer()).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
     );
     assert!(
-        ((CxxVector::at((CxxVector::back((v1.as_pointer()).bind())).bind(), 0_usize).read()) == 1)
+        ((CxxVector::at(
+            (CxxVector::back((v1.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>()))
+            .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            0_usize
+        )
+        .read())
+            == 1)
     );
     return 0;
 }

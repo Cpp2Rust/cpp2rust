@@ -22,17 +22,35 @@ pub unsafe fn test_0() {
         __v
     };
     UnsafeCxxVector::insert_rvalue(
-        (&mut pairs).bind(),
+        (&mut pairs).bind::<LvalueRef<
+            UnsafeCxxVector<
+                (Option<Box<i32>>, i32),
+                UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+            >,
+        >>(),
         <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(UnsafeCxxVector::end(
-            (&mut pairs).bind(),
+            (&mut pairs).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    (Option<Box<i32>>, i32),
+                    UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+                >,
+            >>(),
         )),
-        (&mut source).bind(),
+        (&mut source).bind::<RvalueRef<(Option<Box<i32>>, i32)>>(),
     );
     assert!(
-        ((*(*UnsafeCxxVector::element((&mut pairs).bind(), 0_usize))
-            .0
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        ((*(*UnsafeCxxVector::element(
+            (&mut pairs).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    (Option<Box<i32>>, i32),
+                    UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+                >,
+            >>(),
+            0_usize
+        ))
+        .0
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (1))
     );
     assert!(source.0.is_none());
@@ -52,12 +70,28 @@ pub unsafe fn test_1() {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back_rvalue((&mut pairs).bind(), (&mut source).bind());
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut pairs).bind::<LvalueRef<
+            UnsafeCxxVector<
+                (Option<Box<i32>>, i32),
+                UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+            >,
+        >>(),
+        (&mut source).bind::<RvalueRef<(Option<Box<i32>>, i32)>>(),
+    );
     assert!(
-        ((*(*UnsafeCxxVector::element((&mut pairs).bind(), 0_usize))
-            .0
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        ((*(*UnsafeCxxVector::element(
+            (&mut pairs).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    (Option<Box<i32>>, i32),
+                    UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+                >,
+            >>(),
+            0_usize
+        ))
+        .0
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (1))
     );
     assert!(source.0.is_none());

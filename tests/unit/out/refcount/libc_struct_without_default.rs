@@ -75,7 +75,12 @@ fn main_0() -> i32 {
     let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::default()));
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
-    assert!((CxxVector::size((field_ptr!(ud.as_pointer(), v)).bind()) == 0_usize));
+    assert!(
+        (CxxVector::size(
+            (field_ptr!(ud.as_pointer(), v))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 0_usize)
+    );
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));

@@ -55,12 +55,15 @@ unsafe fn main_0() -> i32 {
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    UnsafeCxxVector::push_back((&mut o.runs).bind(), (&mut info).bind());
-    assert!(((UnsafeCxxVector::size((&mut o.runs).bind())) == (1_usize)));
-    assert!((((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize)).block_idx) == (1)));
+    UnsafeCxxVector::push_back((& mut o . runs ).bind::<LvalueRef<UnsafeCxxVector<Outer_RunInfo , UnsafeCxxStdAllocator<Outer_RunInfo > >>>(), (& mut info ).bind::<LvalueRef<Const<Outer_RunInfo >>>()) ;
     assert!(
-        (((*UnsafeCxxVector::element((&mut o.runs).bind(), 0_usize)).num_extra_zero_runs) == (2))
+        ((UnsafeCxxVector::size((&mut o.runs).bind::<LvalueRef<
+            Const<UnsafeCxxVector<Outer_RunInfo, UnsafeCxxStdAllocator<Outer_RunInfo>>>,
+        >>()))
+            == (1_usize))
     );
+    assert!(( ( (*UnsafeCxxVector::element((& mut o . runs ).bind::<LvalueRef<UnsafeCxxVector<Outer_RunInfo , UnsafeCxxStdAllocator<Outer_RunInfo > >>>(), 0_usize )) . block_idx ) == ( 1 ) ) );
+    assert!(( ( (*UnsafeCxxVector::element((& mut o . runs ).bind::<LvalueRef<UnsafeCxxVector<Outer_RunInfo , UnsafeCxxStdAllocator<Outer_RunInfo > >>>(), 0_usize )) . num_extra_zero_runs ) == ( 2 ) ) );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

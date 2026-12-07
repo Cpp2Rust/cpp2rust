@@ -35,11 +35,24 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 1).bind());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 2).bind());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 3).bind());
-    let mut v_begin: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind());
-    let mut v_end: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind());
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 1).bind::<RvalueRef<i32>>(),
+    );
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 2).bind::<RvalueRef<i32>>(),
+    );
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 3).bind::<RvalueRef<i32>>(),
+    );
+    let mut v_begin: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
+    let mut v_end: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
     let mut it: UnsafeRandomAccessIterator<i32> = {
         let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
@@ -55,8 +68,13 @@ unsafe fn main_0() -> i32 {
         __it
     };
     let mut v_result_true: bool = NotEqualComparable::is_not_equal(
-        (&mut it).bind(),
-        (&mut { UnsafeCxxVector::end((&mut v).bind()) }).bind(),
+        (&mut it).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+        (&mut {
+            UnsafeCxxVector::end(
+                (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            )
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
     );
     let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
     {
@@ -82,48 +100,37 @@ unsafe fn main_0() -> i32 {
     };
     let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();
     let mut m_end: UnsafeBidirectionalIterator<(i32, f64)> = m.end();
-    let mut m_result_true: bool =
-        NotEqualComparable::is_not_equal((&mut m_begin).bind(), (&mut m_end).bind());
-    assert!(
-        ((v_result_true) && (m_result_true))
-            && (Cpp17EqualityComparable::is_equal(
-                (&mut {
-                    {
-                        let mut __tmp_9 = { UnsafeCxxVector::begin((&mut v).bind()) };
-                        let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind()) };
-                        let mut __it = (__tmp_9).clone();
-                        while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                            (&__it).bind(),
-                            (&__tmp_10).bind(),
-                        ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                            __it.iter_deref().bind(),
-                            (&2).bind(),
-                        ) {
-                            __it.iter_inc();
-                        }
-                        __it
-                    }
-                })
-                    .bind(),
-                (&mut { UnsafeCxxVector::begin((&mut v).bind()) }).bind()
-            ))
+    let mut m_result_true: bool = NotEqualComparable::is_not_equal(
+        (&mut m_begin).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, f64)>>>>(),
+        (&mut m_end).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, f64)>>>>(),
     );
+    assert!(( ( v_result_true ) && ( m_result_true ) ) && ( Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_9 = { UnsafeCxxVector::begin((& mut v ).bind::<LvalueRef<UnsafeCxxVector<i32 , UnsafeCxxStdAllocator<i32 > >>>())  };let mut __tmp_10 = { UnsafeCxxVector::begin((& mut v ).bind::<LvalueRef<UnsafeCxxVector<i32 , UnsafeCxxStdAllocator<i32 > >>>())  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<i32 >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<i32  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); } __it }  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32 > >>>(), (&mut { UnsafeCxxVector::begin((& mut v ).bind::<LvalueRef<UnsafeCxxVector<i32 , UnsafeCxxStdAllocator<i32 > >>>())  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32 > >>>()) ) );
     let mut w: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<i32>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5]) }).bind(),),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5]) })
+                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
         );
         __v
     };
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_13 = { UnsafeCxxVector::begin((&mut w).bind()).iter_add(2_isize) };
-                let mut __tmp_14 = { UnsafeCxxVector::end((&mut w).bind()) };
+                let mut __tmp_13 = {
+                    UnsafeCxxVector::begin(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                    .iter_add(2_isize)
+                };
+                let mut __tmp_14 = {
+                    UnsafeCxxVector::end(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                };
                 let mut __it = (__tmp_13).clone();
                 while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
@@ -137,14 +144,31 @@ unsafe fn main_0() -> i32 {
                 __it
             }
         })
-            .bind(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind()).iter_add(3_isize) }).bind()
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+        (&mut {
+            UnsafeCxxVector::begin(
+                (&mut w).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            )
+            .iter_add(3_isize)
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_17 = { UnsafeCxxVector::begin((&mut w).bind()).iter_add(2_isize) };
-                let mut __tmp_18 = { UnsafeCxxVector::end((&mut w).bind()) };
+                let mut __tmp_17 = {
+                    UnsafeCxxVector::begin(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                    .iter_add(2_isize)
+                };
+                let mut __tmp_18 = {
+                    UnsafeCxxVector::end(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                };
                 let mut __it = (__tmp_17).clone();
                 while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
@@ -158,14 +182,31 @@ unsafe fn main_0() -> i32 {
                 __it
             }
         })
-            .bind(),
-        (&mut { UnsafeCxxVector::end((&mut w).bind()) }).bind()
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+        (&mut {
+            UnsafeCxxVector::end(
+                (&mut w).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            )
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_21 = { UnsafeCxxVector::begin((&mut w).bind()).iter_add(2_isize) };
-                let mut __tmp_22 = { UnsafeCxxVector::begin((&mut w).bind()).iter_add(4_isize) };
+                let mut __tmp_21 = {
+                    UnsafeCxxVector::begin(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                    .iter_add(2_isize)
+                };
+                let mut __tmp_22 = {
+                    UnsafeCxxVector::begin(
+                        (&mut w)
+                            .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    )
+                    .iter_add(4_isize)
+                };
                 let mut __it = (__tmp_21).clone();
                 while <UnsafeRandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
@@ -179,18 +220,22 @@ unsafe fn main_0() -> i32 {
                 __it
             }
         })
-            .bind(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind()).iter_add(4_isize) }).bind()
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>(),
+        (&mut {
+            UnsafeCxxVector::begin(
+                (&mut w).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            )
+            .iter_add(4_isize)
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<i32>>>>()
     ));
     let mut p: UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> = {
         let mut __v: UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<P>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             (
                 (&mut { UnsafeCxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 }]) })
-                    .bind(),
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<P>>>(),
             ),
         );
         __v
@@ -198,8 +243,16 @@ unsafe fn main_0() -> i32 {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_25 = { UnsafeCxxVector::begin((&mut p).bind()) };
-                let mut __tmp_26 = { UnsafeCxxVector::end((&mut p).bind()) };
+                let mut __tmp_25 = {
+                    UnsafeCxxVector::begin(
+                        (&mut p).bind::<LvalueRef<UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>>>>(),
+                    )
+                };
+                let mut __tmp_26 = {
+                    UnsafeCxxVector::end(
+                        (&mut p).bind::<LvalueRef<UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>>>>(),
+                    )
+                };
                 let mut __it = (__tmp_25).clone();
                 while <UnsafeRandomAccessIterator<P> as NotEqualComparable>::is_not_equal(
                     (&__it).bind(),
@@ -213,8 +266,14 @@ unsafe fn main_0() -> i32 {
                 __it
             }
         })
-            .bind(),
-        (&mut { UnsafeCxxVector::begin((&mut p).bind()).iter_add(1_isize) }).bind()
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<P>>>>(),
+        (&mut {
+            UnsafeCxxVector::begin(
+                (&mut p).bind::<LvalueRef<UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>>>>(),
+            )
+            .iter_add(1_isize)
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<P>>>>()
     ));
     return 0;
 }

@@ -92,12 +92,18 @@ pub unsafe fn run_0(mut o: *mut S) {
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
     UnsafeCxxVector::push_back_rvalue(
-        (&mut (*o).v).bind(),
-        (&mut { Counter::get(&raw const (*o).c) }).bind(),
+        (&mut (*o).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut { Counter::get(&raw const (*o).c) }).bind::<RvalueRef<i32>>(),
     );
     assert!(
-        ((UnsafeCxxVector::size((&mut (*o).v).bind())) == (1_usize))
-            && ((*UnsafeCxxVector::element((&mut (*o).v).bind(), 0_usize)) == (1))
+        ((UnsafeCxxVector::size(
+            (&mut (*o).v)
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (1_usize))
+            && ((*UnsafeCxxVector::element(
+                (&mut (*o).v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                0_usize
+            )) == (1))
     );
     assert!((((*o).tag) == (1)));
 }

@@ -60,7 +60,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
-        __return .write ( Holder { xs : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| MoveConstructible::move_constructor( __this, (field_ptr!(this , xs) ).bind() )); move_constructed(&__v.as_pointer())} , ys : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| MoveConstructible::move_constructor( __this, (field_ptr!(this , ys) ).bind() )); move_constructed(&__v.as_pointer())} , } ) ;
+        __return .write ( Holder { xs : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| MoveConstructible::move_constructor( __this, (field_ptr!(this , xs) ).bind::<RvalueRef<CxxVector<i32 , CxxStdAllocator<i32 > >>>() )); move_constructed(&__v.as_pointer())} , ys : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| MoveConstructible::move_constructor( __this, (field_ptr!(this , ys) ).bind::<RvalueRef<CxxVector<i32 , CxxStdAllocator<i32 > >>>() )); move_constructed(&__v.as_pointer())} , } ) ;
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -101,29 +101,55 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).y } == 0));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         xs: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),)));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
             move_constructed(&__v.as_pointer())
         },
         ys: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , ] ) )).as_pointer()).bind(),)));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));
     object!(__decomp_3, Holder, |__decomp_3| ({
         Holder::extract(h.as_pointer(), Ptr::clone(&__decomp_3.clone()))
     }));
-    assert!((CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind()) == 3_usize));
-    assert!((CxxVector::size((field_ptr!(__decomp_3.as_pointer(), ys)).bind()) == 2_usize));
     assert!(
-        ((CxxVector::element((field_ptr!(__decomp_3.as_pointer(), xs)).bind(), 2_usize).read())
+        (CxxVector::size(
+            (field_ptr!(__decomp_3.as_pointer(), xs))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 3_usize)
+    );
+    assert!(
+        (CxxVector::size(
+            (field_ptr!(__decomp_3.as_pointer(), ys))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 2_usize)
+    );
+    assert!(
+        ((CxxVector::element(
+            (field_ptr!(__decomp_3.as_pointer(), xs))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            2_usize
+        )
+        .read())
             == 3)
     );
     assert!(
-        ((CxxVector::element((field_ptr!(__decomp_3.as_pointer(), ys)).bind(), 0_usize).read())
+        ((CxxVector::element(
+            (field_ptr!(__decomp_3.as_pointer(), ys))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            0_usize
+        )
+        .read())
             == 4)
     );
-    assert!(CxxVector::empty((field_ptr!(h.as_pointer(), xs)).bind()));
-    assert!(CxxVector::empty((field_ptr!(h.as_pointer(), ys)).bind()));
+    assert!(CxxVector::empty(
+        (field_ptr!(h.as_pointer(), xs))
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+    ));
+    assert!(CxxVector::empty(
+        (field_ptr!(h.as_pointer(), ys))
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+    ));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

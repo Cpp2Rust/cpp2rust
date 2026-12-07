@@ -144,7 +144,7 @@ pub fn test_3() {
     let lengths: Value<
         CxxVector<p1_different_types_Meters, CxxStdAllocator<p1_different_types_Meters>>,
     > = Rc::new(RefCell::new({
-        object!(__v, CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > >, |__this| <CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > > as Constructor<( ParameterObject<CxxInitializerList<p1_different_types_Meters >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ p1_different_types_Meters { value : 1 , } , p1_different_types_Meters { value : 2 , } , p1_different_types_Meters { value : 3 , } , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ p1_different_types_Meters { value : 1 , } , p1_different_types_Meters { value : 2 , } , p1_different_types_Meters { value : 3 , } , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<p1_different_types_Meters >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
     let found: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(RefCell::new(
@@ -152,21 +152,41 @@ pub fn test_3() {
             let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
             {
                 let __it: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
-                    RefCell::new(CxxVector::begin((lengths.as_pointer()).bind())),
+                    RefCell::new(CxxVector::begin((lengths.as_pointer()).bind::<LvalueRef<
+                        CxxVector<
+                            p1_different_types_Meters,
+                            CxxStdAllocator<p1_different_types_Meters>,
+                        >,
+                    >>(
+                    ))),
                 );
-                let __last: Value<RandomAccessIterator<p1_different_types_Meters>> =
-                    Rc::new(RefCell::new(CxxVector::end((lengths.as_pointer()).bind())));
+                let __last: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(
+                    RefCell::new(CxxVector::end((lengths.as_pointer()).bind::<LvalueRef<
+                        CxxVector<
+                            p1_different_types_Meters,
+                            CxxStdAllocator<p1_different_types_Meters>,
+                        >,
+                    >>(
+                    ))),
+                );
                 while <RandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_0.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); }
                 __it.borrow().clone()
             }
         }),
     ));
     assert!(NotEqualComparable::is_not_equal(
-        (found.as_pointer()).bind(),
-        (Rc::new(RefCell::new(CxxVector::end((lengths.as_pointer()).bind()))).as_pointer()).bind()
+        (found.as_pointer())
+            .bind::<LvalueRef<Const<RandomAccessIterator<p1_different_types_Meters>>>>(),
+        (Rc::new(RefCell::new(CxxVector::end(
+            (lengths.as_pointer()).bind::<LvalueRef<
+                CxxVector<p1_different_types_Meters, CxxStdAllocator<p1_different_types_Meters>>,
+            >>()
+        )))
+        .as_pointer())
+        .bind::<LvalueRef<Const<RandomAccessIterator<p1_different_types_Meters>>>>()
     ));
     assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
-    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(CxxVector::begin((lengths .as_pointer() ).bind()) )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind()) )); while <RandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_2.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind()) )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(((__tmp_1 ).clone()).bind(), ((__tmp_3 ).clone()).bind()) } } );
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(CxxVector::begin((lengths .as_pointer() ).bind::<LvalueRef<CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > >>>()) )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind::<LvalueRef<CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > >>>()) )); while <RandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal( __it.as_pointer().bind(), __last.as_pointer().bind(), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( __it.borrow().iter_deref().bind(), __tmp_2.as_pointer().clone().bind(), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(CxxVector::end((lengths .as_pointer() ).bind::<LvalueRef<CxxVector<p1_different_types_Meters , CxxStdAllocator<p1_different_types_Meters > >>>()) )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal(((__tmp_1 ).clone()).bind::<LvalueRef<Const<RandomAccessIterator<p1_different_types_Meters > >>>(), ((__tmp_3 ).clone()).bind::<LvalueRef<Const<RandomAccessIterator<p1_different_types_Meters > >>>()) } } );
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]

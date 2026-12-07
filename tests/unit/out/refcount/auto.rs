@@ -20,16 +20,24 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+        )
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_1.as_pointer()).bind())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_1.as_pointer()).bind::<RvalueRef<i32>>(),
+        )
     });
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(
-        CxxVector::begin((v.as_pointer()).bind()),
-        CxxVector::end((v.as_pointer()).bind()),
+        CxxVector::begin(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        ),
+        CxxVector::end((v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()),
     ) {
         let mut elem: i32 = (elem.iter_deref().read());
         sum += elem;

@@ -302,8 +302,18 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<Counted , CxxStdAllocator<Counted > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back((vec_.as_pointer()).bind(), (a.as_pointer()).bind());
-    assert!((CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 1));
+    CxxVector::push_back(
+        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+        (a.as_pointer()).bind::<LvalueRef<Const<Counted>>>(),
+    );
+    assert!(
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 1)
+    );
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
@@ -354,20 +364,34 @@ fn main_0() -> i32 {
         CxxVector::insert_iterators(
             LvalueRef::bind(__v.as_pointer()),
             CxxVector::end(LvalueRef::bind(__v.as_pointer())),
-            CxxVector::begin((vec_.as_pointer()).bind()),
-            CxxVector::end((vec_.as_pointer()).bind()),
+            CxxVector::begin(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+            ),
+            CxxVector::end(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+            ),
         );
         move_constructed(&__v.as_pointer())
     }));
     assert!(
-        (CxxVector::element((range.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 1)
+        (CxxVector::element(
+            (range.as_pointer()).bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
     );
     let selfs: Value<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector<SelfPtr , CxxStdAllocator<SelfPtr > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::reserve((selfs.as_pointer()).bind(), 2_usize);
+    CxxVector::reserve(
+        (selfs.as_pointer()).bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+        2_usize,
+    );
     {
         let __tmp_1: Value<SelfPtr> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -375,27 +399,55 @@ fn main_0() -> i32 {
             __tmp_1.as_pointer()
         },)
         {
-            (__tmp_0,) => {
-                CxxVector::push_back_rvalue((selfs.as_pointer()).bind(), ((__tmp_0).clone()).bind())
-            }
+            (__tmp_0,) => CxxVector::push_back_rvalue(
+                (selfs.as_pointer())
+                    .bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+                ((__tmp_0).clone()).bind::<RvalueRef<SelfPtr>>(),
+            ),
         }
     };
     object!(self_src, SelfPtr::constructor_1());
-    CxxVector::push_back((selfs.as_pointer()).bind(), (self_src.as_pointer()).bind());
+    CxxVector::push_back(
+        (selfs.as_pointer()).bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+        (self_src.as_pointer()).bind::<LvalueRef<Const<SelfPtr>>>(),
+    );
     assert!(
         ({
-            CxxVector::element((selfs.as_pointer()).bind(), 0_usize).with(|__s| __s.self_.clone())
-        } == { (CxxVector::element((selfs.as_pointer()).bind(), 0_usize)) })
-            && ({
-                CxxVector::element((selfs.as_pointer()).bind(), 1_usize)
-                    .with(|__s| __s.self_.clone())
-            } == { (CxxVector::element((selfs.as_pointer()).bind(), 1_usize)) })
+            CxxVector::element(
+                (selfs.as_pointer())
+                    .bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+                0_usize,
+            )
+            .with(|__s| __s.self_.clone())
+        } == {
+            (CxxVector::element(
+                (selfs.as_pointer())
+                    .bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+                0_usize,
+            ))
+        }) && ({
+            CxxVector::element(
+                (selfs.as_pointer())
+                    .bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+                1_usize,
+            )
+            .with(|__s| __s.self_.clone())
+        } == {
+            (CxxVector::element(
+                (selfs.as_pointer())
+                    .bind::<LvalueRef<CxxVector<SelfPtr, CxxStdAllocator<SelfPtr>>>>(),
+                1_usize,
+            ))
+        })
     );
     let temps: Value<CxxVector<Counted, CxxStdAllocator<Counted>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector<Counted , CxxStdAllocator<Counted > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::reserve((temps.as_pointer()).bind(), 1_usize);
+    CxxVector::reserve(
+        (temps.as_pointer()).bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+        1_usize,
+    );
     {
         let __tmp_3: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -403,13 +455,20 @@ fn main_0() -> i32 {
             __tmp_3.as_pointer()
         },)
         {
-            (__tmp_2,) => {
-                CxxVector::push_back_rvalue((temps.as_pointer()).bind(), ((__tmp_2).clone()).bind())
-            }
+            (__tmp_2,) => CxxVector::push_back_rvalue(
+                (temps.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+                ((__tmp_2).clone()).bind::<RvalueRef<Counted>>(),
+            ),
         }
     };
     assert!(
-        (CxxVector::element((temps.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 30)
+        (CxxVector::element(
+            (temps.as_pointer()).bind::<LvalueRef<CxxVector<Counted, CxxStdAllocator<Counted>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 30)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3))
     );
     return 0;

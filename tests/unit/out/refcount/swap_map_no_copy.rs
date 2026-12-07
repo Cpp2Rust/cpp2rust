@@ -295,7 +295,10 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Tracked::constructor_2(1));
     object!(b, Tracked::constructor_2(2));
-    Swappable::swap((a.as_pointer()).bind(), (b.as_pointer()).bind());
+    Swappable::swap(
+        (a.as_pointer()).bind::<LvalueRef<Tracked>>(),
+        (b.as_pointer()).bind::<LvalueRef<Tracked>>(),
+    );
     assert!(({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
@@ -364,7 +367,7 @@ fn main_0() -> i32 {
                 })
             }
         })
-        .bind(),
+        .bind::<LvalueRef<Tracked>>(),
         (match (Rc::new(RefCell::new(2)).as_pointer(),) {
             (__tmp_4,) => {
                 ({
@@ -376,7 +379,7 @@ fn main_0() -> i32 {
                 })
             }
         })
-        .bind(),
+        .bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
@@ -407,7 +410,10 @@ fn main_0() -> i32 {
                 == 10)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    Swappable::swap((m1.as_pointer()).bind(), (m2.as_pointer()).bind());
+    Swappable::swap(
+        (m1.as_pointer()).bind::<LvalueRef<Map<i32, (Value<i32>, Value<Tracked>)>>>(),
+        (m2.as_pointer()).bind::<LvalueRef<Map<i32, (Value<i32>, Value<Tracked>)>>>(),
+    );
     assert!(
         ((*m1.borrow()).len() == 1_usize)
             && (match (Rc::new(RefCell::new(3)).as_pointer(),) {
@@ -463,15 +469,15 @@ fn main_0() -> i32 {
         Tracked::constructor_2(arr.as_pointer().decay().offset(2), 3);
     };
     Swappable::swap(
-        (arr.decay().offset(0)).bind(),
-        (arr.decay().offset(2)).bind(),
+        (arr.decay().offset(0)).bind::<LvalueRef<Tracked>>(),
+        (arr.decay().offset(2)).bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         ({ (*arr.borrow())[(0) as usize].v } == 3) && ({ (*arr.borrow())[(2) as usize].v } == 1)
     );
     Swappable::swap(
-        (arr.decay().offset(1)).bind(),
-        (arr.decay().offset(1)).bind(),
+        (arr.decay().offset(1)).bind::<LvalueRef<Tracked>>(),
+        (arr.decay().offset(1)).bind::<LvalueRef<Tracked>>(),
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
@@ -487,7 +493,7 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind(),
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -499,17 +505,36 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (vec_.as_pointer()).bind(),
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
     Swappable::swap(
-        (CxxVector::element((vec_.as_pointer()).bind(), 0_usize)).bind(),
-        (CxxVector::element((vec_.as_pointer()).bind(), 1_usize)).bind(),
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            0_usize,
+        ))
+        .bind::<LvalueRef<Tracked>>(),
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            1_usize,
+        ))
+        .bind::<LvalueRef<Tracked>>(),
     );
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 5)
-            && (CxxVector::element((vec_.as_pointer()).bind(), 1_usize).with(|__s| __s.v) == 4)
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 5)
+            && (CxxVector::element(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+                1_usize
+            )
+            .with(|__s| __s.v)
+                == 4)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let pairs: Value<Box<[Pair]>> = Rc::new(RefCell::new(
@@ -530,13 +555,13 @@ fn main_0() -> i32 {
         Tracked::constructor_2(field_ptr!(p.clone(), y), 11);
     });
     Swappable::swap(
-        (field_ptr!(pairs.decay().offset(0), x)).bind(),
-        (field_ptr!(p.as_pointer(), y)).bind(),
+        (field_ptr!(pairs.decay().offset(0), x)).bind::<LvalueRef<Tracked>>(),
+        (field_ptr!(p.as_pointer(), y)).bind::<LvalueRef<Tracked>>(),
     );
     assert!(({ (*pairs.borrow())[(0) as usize].x.v } == 11) && ({ (*p.borrow()).y.v } == 6));
     Swappable::swap(
-        (pairs.decay().offset(0)).bind(),
-        (pairs.decay().offset(1)).bind(),
+        (pairs.decay().offset(0)).bind::<LvalueRef<Pair>>(),
+        (pairs.decay().offset(1)).bind::<LvalueRef<Pair>>(),
     );
     assert!(
         ({ (*pairs.borrow())[(0) as usize].x.v } == 8)
@@ -544,13 +569,13 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     Swappable::swap(
-        (field_ptr!(p.as_pointer(), x)).bind(),
-        (field_ptr!(p.as_pointer(), y)).bind(),
+        (field_ptr!(p.as_pointer(), x)).bind::<LvalueRef<Tracked>>(),
+        (field_ptr!(p.as_pointer(), y)).bind::<LvalueRef<Tracked>>(),
     );
     assert!(({ (*p.borrow()).x.v } == 6) && ({ (*p.borrow()).y.v } == 10));
     Swappable::swap(
-        (field_ptr!(pairs.decay().offset(0), x)).bind(),
-        (field_ptr!(pairs.decay().offset(1), y)).bind(),
+        (field_ptr!(pairs.decay().offset(0), x)).bind::<LvalueRef<Tracked>>(),
+        (field_ptr!(pairs.decay().offset(1), y)).bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         ({ (*pairs.borrow())[(0) as usize].x.v } == 7)
@@ -561,16 +586,20 @@ fn main_0() -> i32 {
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(
-        (array_field_ptr!(arrays.as_pointer(), a).offset((0) as isize)).bind(),
-        (array_field_ptr!(arrays.as_pointer(), b).offset((1) as isize)).bind(),
+        (array_field_ptr!(arrays.as_pointer(), a).offset((0) as isize))
+            .bind::<LvalueRef<Tracked>>(),
+        (array_field_ptr!(arrays.as_pointer(), b).offset((1) as isize))
+            .bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         (array_elem!(arrays.as_pointer(), a, 0).with(|__s| __s.v) == 2)
             && (array_elem!(arrays.as_pointer(), b, 1).with(|__s| __s.v) == 1)
     );
     Swappable::swap(
-        (array_field_ptr!(arrays.as_pointer(), a).offset((0) as isize)).bind(),
-        (array_field_ptr!(arrays.as_pointer(), a).offset((1) as isize)).bind(),
+        (array_field_ptr!(arrays.as_pointer(), a).offset((0) as isize))
+            .bind::<LvalueRef<Tracked>>(),
+        (array_field_ptr!(arrays.as_pointer(), a).offset((1) as isize))
+            .bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         (array_elem!(arrays.as_pointer(), a, 0).with(|__s| __s.v) == 0)
@@ -601,7 +630,16 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                0_usize,
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -613,7 +651,16 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                0_usize,
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
@@ -625,45 +672,127 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (CxxVector::element((grid.as_pointer()).bind(), 1_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                1_usize,
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
     };
     Swappable::swap(
         (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                0_usize,
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             1_usize,
         ))
-        .bind(),
+        .bind::<LvalueRef<Tracked>>(),
         (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind(), 1_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                1_usize,
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             0_usize,
         ))
-        .bind(),
+        .bind::<LvalueRef<Tracked>>(),
     );
     assert!(
         (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                0_usize
+            ))
+            .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
             1_usize
         )
         .with(|__s| __s.v)
             == 3)
             && (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind(), 1_usize)).bind(),
+                (CxxVector::element(
+                    (grid.as_pointer()).bind::<LvalueRef<
+                        CxxVector<
+                            CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                            CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                        >,
+                    >>(),
+                    1_usize
+                ))
+                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
                 0_usize
             )
             .with(|__s| __s.v)
                 == 2)
     );
     Swappable::swap(
-        (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
-        (CxxVector::element((grid.as_pointer()).bind(), 1_usize)).bind(),
+        (CxxVector::element(
+            (grid.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                    CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                >,
+            >>(),
+            0_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
+        (CxxVector::element(
+            (grid.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                    CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                >,
+            >>(),
+            1_usize,
+        ))
+        .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
     );
     assert!(
-        (CxxVector::size((CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind())
-            == 1_usize)
+        (CxxVector::size(
+            (CxxVector::element(
+                (grid.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                        CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                    >,
+                >>(),
+                0_usize
+            ))
+            .bind::<LvalueRef<Const<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>>()
+        ) == 1_usize)
             && (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind(), 0_usize)).bind(),
+                (CxxVector::element(
+                    (grid.as_pointer()).bind::<LvalueRef<
+                        CxxVector<
+                            CxxVector<Tracked, CxxStdAllocator<Tracked>>,
+                            CxxStdAllocator<CxxVector<Tracked, CxxStdAllocator<Tracked>>>,
+                        >,
+                    >>(),
+                    0_usize
+                ))
+                .bind::<LvalueRef<CxxVector<Tracked, CxxStdAllocator<Tracked>>>>(),
                 0_usize
             )
             .with(|__s| __s.v)
@@ -710,8 +839,8 @@ fn main_0() -> i32 {
         )
     });
     Swappable::swap(
-        (maps.decay().offset(0)).bind(),
-        (maps.decay().offset(1)).bind(),
+        (maps.decay().offset(0)).bind::<LvalueRef<Map<i32, (Value<i32>, Value<Tracked>)>>>(),
+        (maps.decay().offset(1)).bind::<LvalueRef<Map<i32, (Value<i32>, Value<Tracked>)>>>(),
     );
     assert!(
         ((*maps.borrow())[(0) as usize].len() == 1_usize)
@@ -748,7 +877,10 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));
-    Swappable::swap((c1.as_pointer()).bind(), (c2.as_pointer()).bind());
+    Swappable::swap(
+        (c1.as_pointer()).bind::<LvalueRef<CopyOnly>>(),
+        (c2.as_pointer()).bind::<LvalueRef<CopyOnly>>(),
+    );
     assert!(({ (*c1.borrow()).v } == 2) && ({ (*c2.borrow()).v } == 1));
     assert!(
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 3)
@@ -759,8 +891,8 @@ fn main_0() -> i32 {
         CopyOnly::constructor_1(field_ptr!(cp.clone(), y), 4);
     });
     Swappable::swap(
-        (field_ptr!(cp.as_pointer(), x)).bind(),
-        (field_ptr!(cp.as_pointer(), y)).bind(),
+        (field_ptr!(cp.as_pointer(), x)).bind::<LvalueRef<CopyOnly>>(),
+        (field_ptr!(cp.as_pointer(), y)).bind::<LvalueRef<CopyOnly>>(),
     );
     assert!(({ (*cp.borrow()).x.v } == 4) && ({ (*cp.borrow()).y.v } == 3));
     assert!(
@@ -775,8 +907,8 @@ fn main_0() -> i32 {
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(1), 6);
     };
     Swappable::swap(
-        (carr.decay().offset(0)).bind(),
-        (carr.decay().offset(1)).bind(),
+        (carr.decay().offset(0)).bind::<LvalueRef<CopyOnly>>(),
+        (carr.decay().offset(1)).bind::<LvalueRef<CopyOnly>>(),
     );
     assert!(
         ({ (*carr.borrow())[(0) as usize].v } == 6) && ({ (*carr.borrow())[(1) as usize].v } == 5)
@@ -787,7 +919,10 @@ fn main_0() -> i32 {
     );
     object!(mv1, Moved::constructor_1(1));
     object!(mv2, Moved::constructor_1(2));
-    Swappable::swap((mv1.as_pointer()).bind(), (mv2.as_pointer()).bind());
+    Swappable::swap(
+        (mv1.as_pointer()).bind::<LvalueRef<Moved>>(),
+        (mv2.as_pointer()).bind::<LvalueRef<Moved>>(),
+    );
     assert!(({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1));
     assert!(({ swapped_once_6() }));
     object!(mp, MovedPair, |mp| {
@@ -795,8 +930,8 @@ fn main_0() -> i32 {
         Moved::constructor_1(field_ptr!(mp.clone(), y), 4);
     });
     Swappable::swap(
-        (field_ptr!(mp.as_pointer(), x)).bind(),
-        (field_ptr!(mp.as_pointer(), y)).bind(),
+        (field_ptr!(mp.as_pointer(), x)).bind::<LvalueRef<Moved>>(),
+        (field_ptr!(mp.as_pointer(), y)).bind::<LvalueRef<Moved>>(),
     );
     assert!(({ (*mp.borrow()).x.v } == 4) && ({ (*mp.borrow()).y.v } == 3));
     assert!(({ swapped_once_6() }));
@@ -808,14 +943,17 @@ fn main_0() -> i32 {
         Moved::constructor_1(marr.as_pointer().decay().offset(1), 6);
     };
     Swappable::swap(
-        (marr.decay().offset(0)).bind(),
-        (marr.decay().offset(1)).bind(),
+        (marr.decay().offset(0)).bind::<LvalueRef<Moved>>(),
+        (marr.decay().offset(1)).bind::<LvalueRef<Moved>>(),
     );
     assert!(
         ({ (*marr.borrow())[(0) as usize].v } == 6) && ({ (*marr.borrow())[(1) as usize].v } == 5)
     );
     assert!(({ swapped_once_6() }));
-    Swappable::swap((mv1.as_pointer()).bind(), (mv1.as_pointer()).bind());
+    Swappable::swap(
+        (mv1.as_pointer()).bind::<LvalueRef<Moved>>(),
+        (mv1.as_pointer()).bind::<LvalueRef<Moved>>(),
+    );
     assert!(({ (*mv1.borrow()).v } == 2));
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
@@ -825,7 +963,10 @@ fn main_0() -> i32 {
     let o2: Value<Owner> = Rc::new(RefCell::new(Owner {
         p: Some(Rc::new(RefCell::new(2))),
     }));
-    Swappable::swap((o1.as_pointer()).bind(), (o2.as_pointer()).bind());
+    Swappable::swap(
+        (o1.as_pointer()).bind::<LvalueRef<Owner>>(),
+        (o2.as_pointer()).bind::<LvalueRef<Owner>>(),
+    );
     assert!(
         (({ (*o1.borrow()).p.clone() }.as_pointer().read()) == 2)
             && (({ (*o2.borrow()).p.clone() }.as_pointer().read()) == 1)

@@ -45,10 +45,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = <S>::default();
-    UnsafeCxxVector::push_back_rvalue((&mut s.v).bind(), (&mut 1).bind());
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut s.v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 1).bind::<RvalueRef<i32>>(),
+    );
     'loop_: for e in IterRange::new(
-        UnsafeCxxVector::begin((&mut s.v).bind()),
-        UnsafeCxxVector::end((&mut s.v).bind()),
+        UnsafeCxxVector::begin(
+            (&mut s.v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        ),
+        UnsafeCxxVector::end(
+            (&mut s.v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        ),
     ) {
         let mut e: i32 = (*e.iter_deref());
         s.a.postfix_inc();

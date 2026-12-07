@@ -114,7 +114,7 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1:
 }
 
 unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    <T1 as Swappable>::swap(a0, a1)
+    Swappable::swap(a0, a1)
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(

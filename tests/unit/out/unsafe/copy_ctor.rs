@@ -276,8 +276,18 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back((&mut vec_).bind(), (&mut a).bind());
-    assert!((((*UnsafeCxxVector::element((&mut vec_).bind(), 0_usize)).v) == (1)));
+    UnsafeCxxVector::push_back(
+        (&mut vec_).bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+        (&mut a).bind::<LvalueRef<Const<Counted>>>(),
+    );
+    assert!(
+        (((*UnsafeCxxVector::element(
+            (&mut vec_)
+                .bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+            0_usize
+        ))
+        .v) == (1))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(&i1)));
@@ -326,13 +336,24 @@ unsafe fn main_0() -> i32 {
             UnsafeCxxVector::<Counted, UnsafeCxxStdAllocator<Counted>>::end(LvalueRef::bind(
                 &raw mut __v,
             )),
-            UnsafeCxxVector::begin((&mut vec_).bind()),
-            UnsafeCxxVector::end((&mut vec_).bind()),
+            UnsafeCxxVector::begin(
+                (&mut vec_)
+                    .bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+            ),
+            UnsafeCxxVector::end(
+                (&mut vec_)
+                    .bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+            ),
         );
         __v
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut range).bind(), 0_usize)).v) == (1))
+        (((*UnsafeCxxVector::element(
+            (&mut range)
+                .bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+            0_usize
+        ))
+        .v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2)))
     );
     let mut selfs: UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>> = {
@@ -341,33 +362,41 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve((&mut selfs).bind(), 2_usize);
+    UnsafeCxxVector::reserve(
+        (&mut selfs).bind::<LvalueRef<UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>>>>(),
+        2_usize,
+    );
     UnsafeCxxVector::push_back_rvalue(
-        (&mut selfs).bind(),
-        (temporary!(SelfPtr::constructor_1())).bind(),
+        (&mut selfs).bind::<LvalueRef<UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>>>>(),
+        (temporary!(SelfPtr::constructor_1())).bind::<RvalueRef<SelfPtr>>(),
     );
     object!(self_src, SelfPtr::constructor_1());
-    UnsafeCxxVector::push_back((&mut selfs).bind(), (&mut self_src).bind());
-    assert!(
-        (((*UnsafeCxxVector::element((&mut selfs).bind(), 0_usize)).self_)
-            == (&mut (*UnsafeCxxVector::element((&mut selfs).bind(), 0_usize)) as *mut SelfPtr))
-            && (((*UnsafeCxxVector::element((&mut selfs).bind(), 1_usize)).self_)
-                == (&mut (*UnsafeCxxVector::element((&mut selfs).bind(), 1_usize))
-                    as *mut SelfPtr))
+    UnsafeCxxVector::push_back(
+        (&mut selfs).bind::<LvalueRef<UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>>>>(),
+        (&mut self_src).bind::<LvalueRef<Const<SelfPtr>>>(),
     );
+    assert!(( ( ( (*UnsafeCxxVector::element((& mut selfs ).bind::<LvalueRef<UnsafeCxxVector<SelfPtr , UnsafeCxxStdAllocator<SelfPtr > >>>(), 0_usize )) . self_ ) == ( ( & mut (*UnsafeCxxVector::element((& mut selfs ).bind::<LvalueRef<UnsafeCxxVector<SelfPtr , UnsafeCxxStdAllocator<SelfPtr > >>>(), 0_usize )) as *mut SelfPtr ) ) ) ) && ( ( ( (*UnsafeCxxVector::element((& mut selfs ).bind::<LvalueRef<UnsafeCxxVector<SelfPtr , UnsafeCxxStdAllocator<SelfPtr > >>>(), 1_usize )) . self_ ) == ( ( & mut (*UnsafeCxxVector::element((& mut selfs ).bind::<LvalueRef<UnsafeCxxVector<SelfPtr , UnsafeCxxStdAllocator<SelfPtr > >>>(), 1_usize )) as *mut SelfPtr ) ) ) ) );
     let mut temps: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> = {
         let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
             ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::reserve((&mut temps).bind(), 1_usize);
+    UnsafeCxxVector::reserve(
+        (&mut temps).bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+        1_usize,
+    );
     UnsafeCxxVector::push_back_rvalue(
-        (&mut temps).bind(),
-        (temporary!(Counted::constructor_1(30))).bind(),
+        (&mut temps).bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+        (temporary!(Counted::constructor_1(30))).bind::<RvalueRef<Counted>>(),
     );
     assert!(
-        (((*UnsafeCxxVector::element((&mut temps).bind(), 0_usize)).v) == (30))
+        (((*UnsafeCxxVector::element(
+            (&mut temps)
+                .bind::<LvalueRef<UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>>>>(),
+            0_usize
+        ))
+        .v) == (30))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3)))
     );
     return 0;

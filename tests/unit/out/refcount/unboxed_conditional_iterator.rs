@@ -48,7 +48,11 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                CxxVector::element((items.as_pointer()).bind(), (i as usize)).write(i);
+                CxxVector::element(
+                    (items.as_pointer()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+                    (i as usize),
+                )
+                .write(i);
             }
             i.prefix_inc();
         }
@@ -59,9 +63,15 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
             'for_body: {
                 let it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
                     let __it: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(CxxVector::begin((items.as_pointer()).bind())));
+                        Rc::new(RefCell::new(CxxVector::begin(
+                            (items.as_pointer())
+                                .bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+                        )));
                     let __last: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(CxxVector::end((items.as_pointer()).bind())));
+                        Rc::new(RefCell::new(CxxVector::end(
+                            (items.as_pointer())
+                                .bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+                        )));
                     while <RandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
                         __it.as_pointer().bind(),
                         __last.as_pointer().bind(),
@@ -73,22 +83,25 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     }
                     __it.borrow().clone()
                 }));
-                assert!(match (
-                    Rc::new(RefCell::new(CxxVector::end((items.as_pointer()).bind()))).as_pointer(),
-                ) {
+                assert!(match (Rc::new(RefCell::new(CxxVector::end(
+                    (items.as_pointer()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>()
+                )))
+                .as_pointer(),)
+                {
                     (__tmp_0,) => {
                         NotEqualComparable::is_not_equal(
-                            (it.as_pointer()).bind(),
-                            ((__tmp_0).clone()).bind(),
+                            (it.as_pointer()).bind::<LvalueRef<Const<RandomAccessIterator<u32>>>>(),
+                            ((__tmp_0).clone())
+                                .bind::<LvalueRef<Const<RandomAccessIterator<u32>>>>(),
                         )
                     }
                 });
-                let __rhs = (((*it.borrow())
-                    .iter_distance(&CxxVector::begin((items.as_pointer()).bind())))
-                    as u32);
+                let __rhs = (((*it.borrow()).iter_distance(&CxxVector::begin(
+                    (items.as_pointer()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
+                ))) as u32);
                 elem!(code, i).write(__rhs);
                 CxxVector::erase(
-                    (items.as_pointer()).bind(),
+                    (items.as_pointer()).bind::<LvalueRef<CxxVector<u32, CxxStdAllocator<u32>>>>(),
                     <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })),
                 );
             }
@@ -99,14 +112,17 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
 pub fn sum_4(v: Ptr<CxxVector<i32, CxxStdAllocator<i32>>>) -> i32 {
     let mut s: i32 = 0;
     {
-        let it: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(CxxVector::begin(((v).clone()).bind())));
-        'loop_: while match (
-            Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind()))).as_pointer(),
-        ) {
+        let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            ((v).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        )));
+        'loop_: while match (Rc::new(RefCell::new(CxxVector::end(
+            ((v).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        )))
+        .as_pointer(),)
+        {
             (__tmp_1,) => NotEqualComparable::is_not_equal(
-                (it.as_pointer()).bind(),
-                ((__tmp_1).clone()).bind(),
+                (it.as_pointer()).bind::<LvalueRef<Const<RandomAccessIterator<i32>>>>(),
+                ((__tmp_1).clone()).bind::<LvalueRef<Const<RandomAccessIterator<i32>>>>(),
             ),
         } {
             'for_body: {
@@ -144,7 +160,7 @@ fn main_0() -> i32 {
         })
     );
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
     assert!((({ sum_4(v.as_pointer(),) }) == 6));

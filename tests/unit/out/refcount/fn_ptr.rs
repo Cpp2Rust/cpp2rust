@@ -57,8 +57,16 @@ pub fn string_size_10(mut s: Vec<i8>) -> usize {
 }
 pub fn vector_sum_11(v: CxxVector<i32, CxxStdAllocator<i32>>) -> i32 {
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new(v));
-    return ((CxxVector::element((v.as_pointer()).bind(), 0_usize).read())
-        + (CxxVector::element((v.as_pointer()).bind(), 1_usize).read()));
+    return ((CxxVector::element(
+        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        0_usize,
+    )
+    .read())
+        + (CxxVector::element(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            1_usize,
+        )
+        .read()));
 }
 pub fn is_less_12(o: libcc2rs::StrongOrdering) -> bool {
     let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(o));
@@ -119,7 +127,7 @@ fn main_0() -> i32 {
         FnPtr::<fn(CxxVector<i32, CxxStdAllocator<i32>>) -> i32>::new(vector_sum_11);
     assert!(
         (({
-            vf .call ( {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , )
+            vf .call ( {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , )
         }) == 3)
     );
     let mut of: FnPtr<fn(libcc2rs::StrongOrdering) -> bool> =

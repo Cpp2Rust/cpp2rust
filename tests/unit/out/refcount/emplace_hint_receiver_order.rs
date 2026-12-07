@@ -14,7 +14,11 @@ pub fn receiver_0(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind(), 2_usize).write(9);
+    CxxVector::element(
+        ((v).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        2_usize,
+    )
+    .write(9);
     return m;
 }
 pub fn hint_1(
@@ -25,7 +29,11 @@ pub fn hint_1(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind(), 2_usize).write(7);
+    CxxVector::element(
+        ((v).clone()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        2_usize,
+    )
+    .write(7);
     return m.with(
         |__m: &Map<i32, (Value<i32>, Value<CxxVector<i32, CxxStdAllocator<i32>>>)>| __m.end(),
     );
@@ -42,7 +50,7 @@ fn main_0() -> i32 {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32, CxxStdAllocator<i32>>>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind(),)));
+                    object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
                     move_constructed(&__v.as_pointer())
                 }));
                 let a: Value<i32> = Rc::new(RefCell::new(0));
@@ -102,8 +110,17 @@ fn main_0() -> i32 {
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),
                     (*b.borrow()),
-                    (CxxVector::element((v.as_pointer()).bind(), 2_usize).read()),
-                    (CxxVector::element_const(((inserted).clone()).bind(), 2_usize).read())
+                    (CxxVector::element(
+                        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                        2_usize
+                    )
+                    .read()),
+                    (CxxVector::element_const(
+                        ((inserted).clone())
+                            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+                        2_usize
+                    )
+                    .read())
                 );
             }
             select_receiver.prefix_dec();

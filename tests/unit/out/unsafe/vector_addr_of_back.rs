@@ -32,14 +32,29 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back(
-        (&mut outer).bind(),
+        (&mut outer).bind::<LvalueRef<
+            UnsafeCxxVector<
+                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            >,
+        >>(),
         ((&mut inner as *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>)
             .cast::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>())
-        .bind(),
+        .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
     );
     let mut sink: *mut UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-        (&mut *UnsafeCxxVector::back((&mut outer).bind()));
-    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind())) == (0_usize)));
+        (&mut *UnsafeCxxVector::back((&mut outer).bind::<LvalueRef<
+            UnsafeCxxVector<
+                UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+            >,
+        >>()));
+    assert!(
+        ((UnsafeCxxVector::size(
+            ((sink).cast_const())
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (0_usize))
+    );
     let mut p: *mut UnsafeCxxVector<
         UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
         UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
@@ -48,8 +63,18 @@ unsafe fn main_0() -> i32 {
             UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
             UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
         >);
-    sink = (&mut *UnsafeCxxVector::back((p).bind()));
-    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind())) == (0_usize)));
+    sink = (&mut *UnsafeCxxVector::back((p).bind::<LvalueRef<
+        UnsafeCxxVector<
+            UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+        >,
+    >>()));
+    assert!(
+        ((UnsafeCxxVector::size(
+            ((sink).cast_const())
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (0_usize))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

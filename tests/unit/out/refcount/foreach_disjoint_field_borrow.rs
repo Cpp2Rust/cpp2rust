@@ -46,13 +46,20 @@ fn main_0() -> i32 {
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
-            (field_ptr!(s.as_pointer(), v)).bind(),
-            (__tmp_0.as_pointer()).bind(),
+            (field_ptr!(s.as_pointer(), v))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
         )
     });
     'loop_: for e in IterRange::new(
-        CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind()),
-        CxxVector::end((field_ptr!(s.as_pointer(), v)).bind()),
+        CxxVector::begin(
+            (field_ptr!(s.as_pointer(), v))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        ),
+        CxxVector::end(
+            (field_ptr!(s.as_pointer(), v))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        ),
     ) {
         let mut e: i32 = (e.iter_deref().read());
         (*s.borrow_mut()).a.postfix_inc();

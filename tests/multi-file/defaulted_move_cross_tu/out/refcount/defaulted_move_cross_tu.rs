@@ -24,7 +24,7 @@ pub struct S {
 impl S {
     pub fn constructor_1(this: Ptr<Self>, x: i32) {
         let x: Value<i32> = Rc::new(RefCell::new(x));
-        field!(this, v).write({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (({ ( (*x.borrow()) as usize )  }), (x .as_pointer() ).bind()) )); move_constructed(&__v.as_pointer())} );
+        field!(this, v).write({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (({ ( (*x.borrow()) as usize )  }), (x .as_pointer() ).bind::<LvalueRef<Const<i32 >>>()) )); move_constructed(&__v.as_pointer())} );
         field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
@@ -41,7 +41,9 @@ pub struct T {
 }
 impl T {
     pub fn size(this: Ptr<Self>) -> i32 {
-        return ((CxxVector::size((field_ptr!(this, v)).bind())) as i32);
+        return ((CxxVector::size(
+            (field_ptr!(this, v)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+        )) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -61,9 +63,11 @@ impl Default for T {
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
-        ({ ((CxxVector::size((field_ptr!(s, v)).bind())) as i32) } + {
-            (array_elem!(s, n, 0).read())
-        })
+        ({
+            ((CxxVector::size(
+                (field_ptr!(s, v)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            )) as i32)
+        } + { (array_elem!(s, n, 0).read()) })
     } + { (array_elem!(s, n, 1).read()) });
 }
 pub fn main() {
@@ -76,7 +80,7 @@ fn main_0() -> i32 {
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
         v: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind(),)));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));
@@ -91,13 +95,19 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         b.clone(),
         RvalueRef::bind(a.as_pointer())
     ));
-    assert!(CxxVector::empty((field_ptr!(a.as_pointer(), v)).bind()));
+    assert!(CxxVector::empty(
+        (field_ptr!(a.as_pointer(), v))
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+    ));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(CxxVector::empty((field_ptr!(b.as_pointer(), v)).bind()));
+    assert!(CxxVector::empty(
+        (field_ptr!(b.as_pointer(), v))
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+    ));
     let t: Value<T> = Rc::new(RefCell::new(T {
         v: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind(),)));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));

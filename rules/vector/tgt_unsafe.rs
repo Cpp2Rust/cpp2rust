@@ -186,7 +186,7 @@ unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
     a0: ParameterObject<UnsafeCxxInitializerList<T1>>,
 ) -> UnsafeCxxVector<T1, T2> {
     let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    <UnsafeCxxVector<T1, T2> as Constructor<(ParameterObject<UnsafeCxxInitializerList<T1>>,)>>::constructor(&raw mut __v, (a0,));
+    Constructor::constructor(&raw mut __v, (a0,));
     __v
 }
 
@@ -234,7 +234,7 @@ unsafe fn f97<T1, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: LvalueRef<UnsafeCxxVector<T1, T2>>,
 ) {
-    <UnsafeCxxVector<T1, T2> as Swappable>::swap(a0, a1)
+    Swappable::swap(a0, a1)
 }
 
 unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
@@ -275,8 +275,8 @@ unsafe fn f103<'a, T1: Destructible, T2>(
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: RvalueRef<UnsafeCxxVector<T1, T2>>,
 ) -> &'a mut UnsafeCxxVector<T1, T2> {
-    MoveAssignable::move_assign(LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0), a1);
-    &mut *LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0)
+    MoveAssignable::move_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
 }
 
 unsafe fn f104<T1, T2>(
@@ -289,8 +289,8 @@ unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2
     a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
     a1: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
 ) -> &'a mut UnsafeCxxVector<T1, T2> {
-    CopyAssignable::copy_assign(LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0), a1);
-    &mut *LvalueRef::<UnsafeCxxVector<T1, T2>>::as_ptr(&a0)
+    CopyAssignable::copy_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
 }
 
 unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(

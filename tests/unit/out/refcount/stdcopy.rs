@@ -46,13 +46,15 @@ fn main_0() -> i32 {
         __out
     };
     let widened: Value<CxxVector<i64, CxxStdAllocator<i64>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0_i64 )).as_pointer()).bind()) ));
+        object!(__v, CxxVector<i64 , CxxStdAllocator<i64 > >, |__this| Constructor::constructor( __this, (3_usize , (Rc::new(RefCell::new(0_i64 )).as_pointer()).bind::<LvalueRef<Const<i64 >>>()) ));
         move_constructed(&__v.as_pointer())
     }));
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
-        let mut __out = CxxVector::begin((widened.as_pointer()).bind());
+        let mut __out = CxxVector::begin(
+            (widened.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+        );
         while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             __first.as_pointer().bind(),
             __last.as_pointer().bind(),
@@ -68,20 +70,33 @@ fn main_0() -> i32 {
         __out
     };
     assert!(
-        ((CxxVector::element((widened.as_pointer()).bind(), 0_usize).read()) == 1_i64)
-            && ((CxxVector::element((widened.as_pointer()).bind(), 2_usize).read()) == 3_i64)
+        ((CxxVector::element(
+            (widened.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+            0_usize
+        )
+        .read())
+            == 1_i64)
+            && ((CxxVector::element(
+                (widened.as_pointer()).bind::<LvalueRef<CxxVector<i64, CxxStdAllocator<i64>>>>(),
+                2_usize
+            )
+            .read())
+                == 3_i64)
     );
     let constructed: Value<CxxVector<Degrees, CxxStdAllocator<Degrees>>> = Rc::new(RefCell::new({
         let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            object!(__v, CxxVector<Degrees , CxxStdAllocator<Degrees > >, |__this| Constructor::constructor( __this, (3_usize , ({ Degrees::constructor_1(__tmp_0.as_pointer(), 0 ) ; __tmp_0.as_pointer() }).bind()) ));
+            object!(__v, CxxVector<Degrees , CxxStdAllocator<Degrees > >, |__this| Constructor::constructor( __this, (3_usize , ({ Degrees::constructor_1(__tmp_0.as_pointer(), 0 ) ; __tmp_0.as_pointer() }).bind::<LvalueRef<Const<Degrees >>>()) ));
             move_constructed(&__v.as_pointer())
         }
     }));
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
-        let mut __out = CxxVector::begin((constructed.as_pointer()).bind());
+        let mut __out = CxxVector::begin(
+            (constructed.as_pointer())
+                .bind::<LvalueRef<CxxVector<Degrees, CxxStdAllocator<Degrees>>>>(),
+        );
         while <Ptr<i32> as NotEqualComparable>::is_not_equal(
             __first.as_pointer().bind(),
             __last.as_pointer().bind(),
@@ -97,20 +112,32 @@ fn main_0() -> i32 {
         __out
     };
     assert!(
-        (CxxVector::element((constructed.as_pointer()).bind(), 0_usize).with(|__s| __s.value) == 1)
-            && (CxxVector::element((constructed.as_pointer()).bind(), 2_usize)
-                .with(|__s| __s.value)
+        (CxxVector::element(
+            (constructed.as_pointer())
+                .bind::<LvalueRef<CxxVector<Degrees, CxxStdAllocator<Degrees>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.value)
+            == 1)
+            && (CxxVector::element(
+                (constructed.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Degrees, CxxStdAllocator<Degrees>>>>(),
+                2_usize
+            )
+            .with(|__s| __s.value)
                 == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
     let floating: Value<CxxVector<f64, CxxStdAllocator<f64>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<f64 , CxxStdAllocator<f64 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(0_f64 )).as_pointer()).bind()) ));
+        object!(__v, CxxVector<f64 , CxxStdAllocator<f64 > >, |__this| Constructor::constructor( __this, (2_usize , (Rc::new(RefCell::new(0_f64 )).as_pointer()).bind::<LvalueRef<Const<f64 >>>()) ));
         move_constructed(&__v.as_pointer())
     }));
     {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
-        let mut __out = CxxVector::begin((floating.as_pointer()).bind());
+        let mut __out = CxxVector::begin(
+            (floating.as_pointer()).bind::<LvalueRef<CxxVector<f64, CxxStdAllocator<f64>>>>(),
+        );
         while <Ptr<i64> as NotEqualComparable>::is_not_equal(
             __first.as_pointer().bind(),
             __last.as_pointer().bind(),
@@ -125,7 +152,14 @@ fn main_0() -> i32 {
         }
         __out
     };
-    assert!(((CxxVector::element((floating.as_pointer()).bind(), 1_usize).read()) == 8_f64));
+    assert!(
+        ((CxxVector::element(
+            (floating.as_pointer()).bind::<LvalueRef<CxxVector<f64, CxxStdAllocator<f64>>>>(),
+            1_usize
+        )
+        .read())
+            == 8_f64)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

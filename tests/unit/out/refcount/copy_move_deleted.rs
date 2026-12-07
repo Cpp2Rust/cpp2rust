@@ -176,7 +176,12 @@ fn main_0() -> i32 {
             RvalueRef::bind(h.as_pointer()),
         )
     });
-    assert!((CxxVector::size((field_ptr!(h2.as_pointer(), items)).bind()) == 0_usize));
+    assert!(
+        (CxxVector::size(
+            (field_ptr!(h2.as_pointer(), items))
+                .bind::<LvalueRef<Const<CxxVector<NoCopy, CxxStdAllocator<NoCopy>>>>>()
+        ) == 0_usize)
+    );
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

@@ -38,12 +38,7 @@ pub unsafe fn test_0() {
             table28_equal_operator_Ticket,
             UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            table28_equal_operator_Ticket,
-            UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
-        > as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<table28_equal_operator_Ticket>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -54,35 +49,98 @@ pub unsafe fn test_0() {
                     table28_equal_operator_Ticket { number: 9 },
                 ])
             })
-                .bind(),),
+                .bind::<ParameterObject<UnsafeCxxInitializerList<table28_equal_operator_Ticket>>>(
+                ),),
         );
         __v
     };
-    assert!(( ( ( * { let mut __tmp_0 = { UnsafeCxxVector::begin((& mut tickets ).bind())  };let mut __tmp_1 = { UnsafeCxxVector::end((& mut tickets ).bind())  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 7 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
-    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_3 = { UnsafeCxxVector::begin((& mut tickets ).bind())  };let mut __tmp_4 = { UnsafeCxxVector::end((& mut tickets ).bind())  }; let mut __it = (__tmp_3 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); } __it }  }).bind(), (&mut { UnsafeCxxVector::end((& mut tickets ).bind())  }).bind()) );
+    assert!(( ( ( * { let mut __tmp_0 = { UnsafeCxxVector::begin((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_equal_operator_Ticket , UnsafeCxxStdAllocator<table28_equal_operator_Ticket > >>>())  };let mut __tmp_1 = { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_equal_operator_Ticket , UnsafeCxxStdAllocator<table28_equal_operator_Ticket > >>>())  }; let mut __it = (__tmp_0 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 7 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 7 ) ) );
+    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_3 = { UnsafeCxxVector::begin((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_equal_operator_Ticket , UnsafeCxxStdAllocator<table28_equal_operator_Ticket > >>>())  };let mut __tmp_4 = { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_equal_operator_Ticket , UnsafeCxxStdAllocator<table28_equal_operator_Ticket > >>>())  }; let mut __it = (__tmp_3 ).clone(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_4 ).bind()) && !<table28_equal_operator_Ticket  as Cpp17EqualityComparable<table28_equal_operator_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_equal_operator_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); } __it }  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>>(), (&mut { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_equal_operator_Ticket , UnsafeCxxStdAllocator<table28_equal_operator_Ticket > >>>())  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket > >>>()) );
     let mut last: UnsafeRandomAccessIterator<table28_equal_operator_Ticket> = {
-        let mut __tmp_6 = { UnsafeCxxVector::begin((&mut tickets).bind()) };
-        let mut __tmp_7 = { UnsafeCxxVector::end((&mut tickets).bind()) };
+        let mut __tmp_6 = {
+            UnsafeCxxVector::begin((&mut tickets).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table28_equal_operator_Ticket,
+                    UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                >,
+            >>())
+        };
+        let mut __tmp_7 = {
+            UnsafeCxxVector::end((&mut tickets).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table28_equal_operator_Ticket,
+                    UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                >,
+            >>())
+        };
         if <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as Cpp17EqualityComparable>::is_equal((&__tmp_6 ).bind(), (&__tmp_7 ).bind()) { (__tmp_7 ).clone() } else { let mut __write = __tmp_6 .clone(); let mut __it = (__tmp_6 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table28_equal_operator_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_7 ).bind()) { if !<table28_equal_operator_Ticket  as Cpp17EqualityComparable>::is_equal( __write.iter_deref().bind(), __it.iter_deref().bind(), ) { __write.iter_inc(); *__write.iter_deref() = (*__it.iter_deref()).clone(); } __it.iter_inc(); } __write.iter_inc(); __write }
     };
     assert!(
-        ((((*UnsafeCxxVector::element((&mut tickets).bind(), 0_usize)).number) == (4))
-            && (((*UnsafeCxxVector::element((&mut tickets).bind(), 1_usize)).number) == (7)))
-            && (((*UnsafeCxxVector::element((&mut tickets).bind(), 2_usize)).number) == (9))
+        ((((*UnsafeCxxVector::element(
+            (&mut tickets).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table28_equal_operator_Ticket,
+                    UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                >,
+            >>(),
+            0_usize
+        ))
+        .number)
+            == (4))
+            && (((*UnsafeCxxVector::element(
+                (&mut tickets).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        table28_equal_operator_Ticket,
+                        UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                    >,
+                >>(),
+                1_usize
+            ))
+            .number)
+                == (7)))
+            && (((*UnsafeCxxVector::element(
+                (&mut tickets).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        table28_equal_operator_Ticket,
+                        UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                    >,
+                >>(),
+                2_usize
+            ))
+            .number)
+                == (9))
     );
     {
         last.iter_inc();
     };
     assert!(NotEqualComparable::is_not_equal(
-        (&mut last).bind(),
-        (&mut { UnsafeCxxVector::end((&mut tickets).bind()) }).bind()
+        (&mut last)
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>>(),
+        (&mut {
+            UnsafeCxxVector::end((&mut tickets).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table28_equal_operator_Ticket,
+                    UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                >,
+            >>())
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>>()
     ));
     {
         last.iter_inc();
     };
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut last).bind(),
-        (&mut { UnsafeCxxVector::end((&mut tickets).bind()) }).bind()
+        (&mut last)
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>>(),
+        (&mut {
+            UnsafeCxxVector::end((&mut tickets).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table28_equal_operator_Ticket,
+                    UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
+                >,
+            >>())
+        })
+            .bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_equal_operator_Ticket>>>>()
     ));
 }
 #[repr(C)]
@@ -200,12 +258,7 @@ pub unsafe fn test_1() {
             table28_result_convertible_to_bool_Ticket,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            table28_result_convertible_to_bool_Ticket,
-            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
-        > as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<table28_result_convertible_to_bool_Ticket>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -214,12 +267,14 @@ pub unsafe fn test_1() {
                     table28_result_convertible_to_bool_Ticket { number: 9 },
                 ])
             })
-                .bind(),),
+                .bind::<ParameterObject<
+                    UnsafeCxxInitializerList<table28_result_convertible_to_bool_Ticket>,
+                >>(),),
         );
         __v
     };
-    assert!(( ( ( * { let mut __tmp_9 = { UnsafeCxxVector::begin((& mut tickets ).bind())  };let mut __tmp_10 = { UnsafeCxxVector::end((& mut tickets ).bind())  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 9 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
-    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_12 = { UnsafeCxxVector::begin((& mut tickets ).bind())  };let mut __tmp_13 = { UnsafeCxxVector::end((& mut tickets ).bind())  }; let mut __it = (__tmp_12 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_13 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); } __it }  }).bind(), (&mut { UnsafeCxxVector::end((& mut tickets ).bind())  }).bind()) );
+    assert!(( ( ( * { let mut __tmp_9 = { UnsafeCxxVector::begin((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Ticket , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket > >>>())  };let mut __tmp_10 = { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Ticket , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket > >>>())  }; let mut __it = (__tmp_9 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_10 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 9 , } )).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . number ) == ( 9 ) ) );
+    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_12 = { UnsafeCxxVector::begin((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Ticket , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket > >>>())  };let mut __tmp_13 = { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Ticket , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket > >>>())  }; let mut __it = (__tmp_12 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_13 ).bind()) && !<table28_result_convertible_to_bool_Ticket  as Cpp17EqualityComparable<table28_result_convertible_to_bool_Ticket >>::is_equal(__it.iter_deref().bind(), (&(table28_result_convertible_to_bool_Ticket { number : 5 , } )).bind()) { __it.iter_inc(); } __it }  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>>(), (&mut { UnsafeCxxVector::end((& mut tickets ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Ticket , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket > >>>())  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Ticket > >>>()) );
     let mut badges: UnsafeCxxVector<
         table28_result_convertible_to_bool_Badge,
         UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
@@ -228,12 +283,7 @@ pub unsafe fn test_1() {
             table28_result_convertible_to_bool_Badge,
             UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            table28_result_convertible_to_bool_Badge,
-            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
-        > as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<table28_result_convertible_to_bool_Badge>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -242,12 +292,14 @@ pub unsafe fn test_1() {
                     table28_result_convertible_to_bool_Badge { id: 3 },
                 ])
             })
-                .bind(),),
+                .bind::<ParameterObject<
+                    UnsafeCxxInitializerList<table28_result_convertible_to_bool_Badge>,
+                >>(),),
         );
         __v
     };
-    assert!(( ( ( * { let mut __tmp_15 = { UnsafeCxxVector::begin((& mut badges ).bind())  };let mut __tmp_16 = { UnsafeCxxVector::end((& mut badges ).bind())  }; let mut __it = (__tmp_15 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_16 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
-    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_18 = { UnsafeCxxVector::begin((& mut badges ).bind())  };let mut __tmp_19 = { UnsafeCxxVector::end((& mut badges ).bind())  }; let mut __it = (__tmp_18 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_19 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&8 ).bind()) { __it.iter_inc(); } __it }  }).bind(), (&mut { UnsafeCxxVector::end((& mut badges ).bind())  }).bind()) );
+    assert!(( ( ( * { let mut __tmp_15 = { UnsafeCxxVector::begin((& mut badges ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Badge , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge > >>>())  };let mut __tmp_16 = { UnsafeCxxVector::end((& mut badges ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Badge , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge > >>>())  }; let mut __it = (__tmp_15 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_16 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&2 ).bind()) { __it.iter_inc(); } __it } .iter_deref() ) . id ) == ( 2 ) ) );
+    assert!(Cpp17EqualityComparable::is_equal((&mut { { let mut __tmp_18 = { UnsafeCxxVector::begin((& mut badges ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Badge , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge > >>>())  };let mut __tmp_19 = { UnsafeCxxVector::end((& mut badges ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Badge , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge > >>>())  }; let mut __it = (__tmp_18 ).clone(); while <UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_19 ).bind()) && !<table28_result_convertible_to_bool_Badge  as Cpp17EqualityComparable<i32 >>::is_equal(__it.iter_deref().bind(), (&8 ).bind()) { __it.iter_inc(); } __it }  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>>(), (&mut { UnsafeCxxVector::end((& mut badges ).bind::<LvalueRef<UnsafeCxxVector<table28_result_convertible_to_bool_Badge , UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge > >>>())  }).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<table28_result_convertible_to_bool_Badge > >>>()) );
 }
 pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -319,12 +371,7 @@ pub unsafe fn test_3() {
             table29_member_operator_Version,
             UnsafeCxxStdAllocator<table29_member_operator_Version>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            table29_member_operator_Version,
-            UnsafeCxxStdAllocator<table29_member_operator_Version>,
-        > as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<table29_member_operator_Version>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -333,13 +380,27 @@ pub unsafe fn test_3() {
                     table29_member_operator_Version { major: 2, minor: 0 },
                 ])
             })
-                .bind(),),
+                .bind::<ParameterObject<UnsafeCxxInitializerList<table29_member_operator_Version>>>(
+                ),),
         );
         __v
     };
     {
-        let mut __tmp_21 = { UnsafeCxxVector::begin((&mut versions).bind()) };
-        let __n = UnsafeCxxVector::end((&mut versions).bind()).iter_distance(&__tmp_21);
+        let mut __tmp_21 = {
+            UnsafeCxxVector::begin((&mut versions).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_member_operator_Version,
+                    UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                >,
+            >>())
+        };
+        let __n = UnsafeCxxVector::end((&mut versions).bind::<LvalueRef<
+            UnsafeCxxVector<
+                table29_member_operator_Version,
+                UnsafeCxxStdAllocator<table29_member_operator_Version>,
+            >,
+        >>())
+        .iter_distance(&__tmp_21);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_21.iter_at(__x) as *const table29_member_operator_Version;
@@ -367,18 +428,78 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut versions).bind(), 0_usize)).major) == (1))
-            && (((*UnsafeCxxVector::element((&mut versions).bind(), 0_usize)).minor) == (9))
+        (((*UnsafeCxxVector::element(
+            (&mut versions).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_member_operator_Version,
+                    UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                >,
+            >>(),
+            0_usize
+        ))
+        .major)
+            == (1))
+            && (((*UnsafeCxxVector::element(
+                (&mut versions).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        table29_member_operator_Version,
+                        UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                    >,
+                >>(),
+                0_usize
+            ))
+            .minor)
+                == (9))
     );
     assert!(
-        (((*UnsafeCxxVector::element((&mut versions).bind(), 1_usize)).major) == (2))
-            && (((*UnsafeCxxVector::element((&mut versions).bind(), 1_usize)).minor) == (0))
+        (((*UnsafeCxxVector::element(
+            (&mut versions).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_member_operator_Version,
+                    UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                >,
+            >>(),
+            1_usize
+        ))
+        .major)
+            == (2))
+            && (((*UnsafeCxxVector::element(
+                (&mut versions).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        table29_member_operator_Version,
+                        UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                    >,
+                >>(),
+                1_usize
+            ))
+            .minor)
+                == (0))
     );
     assert!(
-        (((*UnsafeCxxVector::element((&mut versions).bind(), 2_usize)).major) == (2))
-            && (((*UnsafeCxxVector::element((&mut versions).bind(), 2_usize)).minor) == (1))
+        (((*UnsafeCxxVector::element(
+            (&mut versions).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_member_operator_Version,
+                    UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                >,
+            >>(),
+            2_usize
+        ))
+        .major)
+            == (2))
+            && (((*UnsafeCxxVector::element(
+                (&mut versions).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        table29_member_operator_Version,
+                        UnsafeCxxStdAllocator<table29_member_operator_Version>,
+                    >,
+                >>(),
+                2_usize
+            ))
+            .minor)
+                == (1))
     );
-    assert!(( ( ( * { let mut __tmp_22 = { UnsafeCxxVector::begin((& mut versions ).bind())  };let mut __tmp_23 = { UnsafeCxxVector::end((& mut versions ).bind())  }; let mut __best = __tmp_22 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparable>::is_not_equal((&__tmp_22 ).bind(), (&__tmp_23 ).bind()) { let mut __it = (__tmp_22 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_23 ).bind()) { if <table29_member_operator_Version  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
+    assert!(( ( ( * { let mut __tmp_22 = { UnsafeCxxVector::begin((& mut versions ).bind::<LvalueRef<UnsafeCxxVector<table29_member_operator_Version , UnsafeCxxStdAllocator<table29_member_operator_Version > >>>())  };let mut __tmp_23 = { UnsafeCxxVector::end((& mut versions ).bind::<LvalueRef<UnsafeCxxVector<table29_member_operator_Version , UnsafeCxxStdAllocator<table29_member_operator_Version > >>>())  }; let mut __best = __tmp_22 .clone(); if <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparable>::is_not_equal((&__tmp_22 ).bind(), (&__tmp_23 ).bind()) { let mut __it = (__tmp_22 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_member_operator_Version >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_23 ).bind()) { if <table29_member_operator_Version  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
     let mut downloads: UnsafeMap<
         table29_member_operator_Version,
         (table29_member_operator_Version, i32),
@@ -751,12 +872,7 @@ pub unsafe fn test_6() {
             table29_result_convertible_to_bool_Priority,
             UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
         > = ZeroInitialization::zero_init();
-        <UnsafeCxxVector<
-            table29_result_convertible_to_bool_Priority,
-            UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
-        > as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<table29_result_convertible_to_bool_Priority>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
             ((&mut {
                 UnsafeCxxInitializerList::new([
@@ -765,13 +881,28 @@ pub unsafe fn test_6() {
                     table29_result_convertible_to_bool_Priority { level: 3 },
                 ])
             })
-                .bind(),),
+                .bind::<ParameterObject<
+                    UnsafeCxxInitializerList<table29_result_convertible_to_bool_Priority>,
+                >>(),),
         );
         __v
     };
     {
-        let mut __tmp_36 = { UnsafeCxxVector::begin((&mut priorities).bind()) };
-        let __n = UnsafeCxxVector::end((&mut priorities).bind()).iter_distance(&__tmp_36);
+        let mut __tmp_36 = {
+            UnsafeCxxVector::begin((&mut priorities).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_result_convertible_to_bool_Priority,
+                    UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+                >,
+            >>())
+        };
+        let __n = UnsafeCxxVector::end((&mut priorities).bind::<LvalueRef<
+            UnsafeCxxVector<
+                table29_result_convertible_to_bool_Priority,
+                UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+            >,
+        >>())
+        .iter_distance(&__tmp_36);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_36.iter_at(__x) as *const table29_result_convertible_to_bool_Priority;
@@ -798,10 +929,46 @@ pub unsafe fn test_6() {
             std::ptr::write(__tmp_36.iter_at(__i), __v);
         }
     };
-    assert!((((*UnsafeCxxVector::element((&mut priorities).bind(), 0_usize)).level) == (1)));
-    assert!((((*UnsafeCxxVector::element((&mut priorities).bind(), 1_usize)).level) == (3)));
-    assert!((((*UnsafeCxxVector::element((&mut priorities).bind(), 2_usize)).level) == (5)));
-    assert!(( ( ( * { let mut __tmp_37 = { UnsafeCxxVector::begin((& mut priorities ).bind())  };let mut __tmp_38 = { UnsafeCxxVector::end((& mut priorities ).bind())  }; let mut __best = __tmp_37 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparable>::is_not_equal((&__tmp_37 ).bind(), (&__tmp_38 ).bind()) { let mut __it = (__tmp_37 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_38 ).bind()) { if <table29_result_convertible_to_bool_Priority  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
+    assert!(
+        (((*UnsafeCxxVector::element(
+            (&mut priorities).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_result_convertible_to_bool_Priority,
+                    UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+                >,
+            >>(),
+            0_usize
+        ))
+        .level)
+            == (1))
+    );
+    assert!(
+        (((*UnsafeCxxVector::element(
+            (&mut priorities).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_result_convertible_to_bool_Priority,
+                    UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+                >,
+            >>(),
+            1_usize
+        ))
+        .level)
+            == (3))
+    );
+    assert!(
+        (((*UnsafeCxxVector::element(
+            (&mut priorities).bind::<LvalueRef<
+                UnsafeCxxVector<
+                    table29_result_convertible_to_bool_Priority,
+                    UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
+                >,
+            >>(),
+            2_usize
+        ))
+        .level)
+            == (5))
+    );
+    assert!(( ( ( * { let mut __tmp_37 = { UnsafeCxxVector::begin((& mut priorities ).bind::<LvalueRef<UnsafeCxxVector<table29_result_convertible_to_bool_Priority , UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority > >>>())  };let mut __tmp_38 = { UnsafeCxxVector::end((& mut priorities ).bind::<LvalueRef<UnsafeCxxVector<table29_result_convertible_to_bool_Priority , UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority > >>>())  }; let mut __best = __tmp_37 .clone(); if <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparable>::is_not_equal((&__tmp_37 ).bind(), (&__tmp_38 ).bind()) { let mut __it = (__tmp_37 ).clone(); __it.iter_inc(); while <UnsafeRandomAccessIterator<table29_result_convertible_to_bool_Priority >  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_38 ).bind()) { if <table29_result_convertible_to_bool_Priority  as LessThanComparable>::is_less( __best.iter_deref().bind(), __it.iter_deref().bind(), ) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . level ) == ( 5 ) ) );
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -832,38 +999,41 @@ pub unsafe fn test_7() {
         ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5);
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut low).bind(),
-            (&mut high).bind()
+            (&mut low).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut high).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut high).bind(),
-            (&mut high_later).bind()
+            (&mut high).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut high_later)
+                .bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         )
     );
     assert!(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut low).bind(),
-            (&mut high_later).bind()
+            (&mut low).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut high_later)
+                .bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut high).bind(),
-            (&mut low).bind()
+            (&mut high).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut low).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         )
     );
     assert!(
         !<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut high_later).bind(),
-            (&mut high).bind()
+            (&mut high_later)
+                .bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut high).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         )
     );
     assert!(
         !(<(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparable>::is_less(
-            (&mut high).bind(),
-            (&mut low).bind()
+            (&mut high).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>(),
+            (&mut low).bind::<LvalueRef<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>>()
         ))
     );
     assert!(

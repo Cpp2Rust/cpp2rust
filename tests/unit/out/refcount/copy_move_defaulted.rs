@@ -150,7 +150,7 @@ pub struct Buffer {
 impl Buffer {
     pub fn constructor_1(this: Ptr<Self>, n: i32) {
         let n: Value<i32> = Rc::new(RefCell::new(n));
-        field!(this, data).write({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (({ ( (*n.borrow()) as usize )  }), (n .as_pointer() ).bind()) )); move_constructed(&__v.as_pointer())} );
+        field!(this, data).write({object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, (({ ( (*n.borrow()) as usize )  }), (n .as_pointer() ).bind::<LvalueRef<Const<i32 >>>()) )); move_constructed(&__v.as_pointer())} );
         field!(this, rows).write({
             object!(
                 __v,
@@ -164,9 +164,14 @@ impl Buffer {
         field!(this, n).write((*n.borrow()));
         field!(this, arr).write(Box::new([(*n.borrow()), ((*n.borrow()) + 1)]));
         CxxVector::push_back(
-            (field_ptr!(this, rows)).bind(),
+            (field_ptr!(this, rows)).bind::<LvalueRef<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >>(),
             ((field_ptr!(this, data)).reinterpret_cast::<CxxVector<i32, CxxStdAllocator<i32>>>())
-                .bind(),
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
         );
     }
 }
@@ -563,10 +568,10 @@ impl CopyAssignable for OutOfLineAssign {
         assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
         CopyAssignable::copy_assign(
-            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
-                &(field_ptr!(this, w)).bind(),
-            ),
-            (field_ptr!(_a0, w)).bind(),
+            (field_ptr!(this, w))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()
+                .as_pointer(),
+            (field_ptr!(_a0, w)).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
         );
         return (this).clone();
     }
@@ -577,10 +582,10 @@ impl MoveAssignable for OutOfLineAssign {
         assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
         MoveAssignable::move_assign(
-            LvalueRef::<CxxVector<i32, CxxStdAllocator<i32>>>::as_pointer(
-                &(field_ptr!(this, w)).bind(),
-            ),
-            (field_ptr!(_a0, w)).bind(),
+            (field_ptr!(this, w))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()
+                .as_pointer(),
+            (field_ptr!(_a0, w)).bind::<RvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         );
         return (this).clone();
     }
@@ -639,7 +644,10 @@ fn main_0() -> i32 {
         object!(__v, CxxVector<Explicit , CxxStdAllocator<Explicit > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back((vec_.as_pointer()).bind(), (b.as_pointer()).bind());
+    CxxVector::push_back(
+        (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Explicit, CxxStdAllocator<Explicit>>>>(),
+        (b.as_pointer()).bind::<LvalueRef<Const<Explicit>>>(),
+    );
     {
         let __tmp_1: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -647,14 +655,27 @@ fn main_0() -> i32 {
             __tmp_1.as_pointer()
         },)
         {
-            (__tmp_0,) => {
-                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
-            }
+            (__tmp_0,) => CxxVector::push_back_rvalue(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Explicit, CxxStdAllocator<Explicit>>>>(),
+                ((__tmp_0).clone()).bind::<RvalueRef<Explicit>>(),
+            ),
         }
     };
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind(), 1_usize).with(|__s| __s.v) == 9)
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<Explicit, CxxStdAllocator<Explicit>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 1)
+            && (CxxVector::element(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Explicit, CxxStdAllocator<Explicit>>>>(),
+                1_usize
+            )
+            .with(|__s| __s.v)
+                == 9)
     );
     object!(m, DefaultCopyUserMove::constructor_1(7));
     let m1: Value<DefaultCopyUserMove> = Rc::new(RefCell::new((*m.borrow())));
@@ -698,69 +719,131 @@ fn main_0() -> i32 {
     });
     assert!(
         ((({ (*q.borrow()).n } == 3)
-            && (CxxVector::size((field_ptr!(q.as_pointer(), data)).bind()) == 3_usize))
-            && ((CxxVector::element((field_ptr!(q.as_pointer(), data)).bind(), 2_usize).read())
+            && (CxxVector::size(
+                (field_ptr!(q.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 3_usize))
+            && ((CxxVector::element(
+                (field_ptr!(q.as_pointer(), data))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                2_usize
+            )
+            .read())
                 == 3))
-            && (CxxVector::empty((field_ptr!(p.as_pointer(), data)).bind()))
+            && (CxxVector::empty(
+                (field_ptr!(p.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ))
     );
     object!(r, Buffer::constructor_1(1));
     assign!(r = RvalueRef(q));
     assert!(
         ((({ (*r.borrow()).n } == 3)
-            && (CxxVector::size((field_ptr!(r.as_pointer(), data)).bind()) == 3_usize))
+            && (CxxVector::size(
+                (field_ptr!(r.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 3_usize))
             && ((array_elem!(r.as_pointer(), arr, 1).read()) == 4))
-            && (CxxVector::empty((field_ptr!(q.as_pointer(), data)).bind()))
+            && (CxxVector::empty(
+                (field_ptr!(q.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ))
     );
     assert!(
-        ((CxxVector::size((field_ptr!(r.as_pointer(), rows)).bind()) == 1_usize)
+        ((CxxVector::size((field_ptr!(r.as_pointer(), rows)).bind::<LvalueRef<
+            Const<
+                CxxVector<
+                    CxxVector<i32, CxxStdAllocator<i32>>,
+                    CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                >,
+            >,
+        >>())
+            == 1_usize)
             && (CxxVector::size(
-                (CxxVector::element((field_ptr!(r.as_pointer(), rows)).bind(), 0_usize)).bind()
+                (CxxVector::element(
+                    (field_ptr!(r.as_pointer(), rows)).bind::<LvalueRef<
+                        CxxVector<
+                            CxxVector<i32, CxxStdAllocator<i32>>,
+                            CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                        >,
+                    >>(),
+                    0_usize
+                ))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
             ) == 3_usize))
-            && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind()))
+            && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind::<LvalueRef<
+                Const<
+                    CxxVector<
+                        CxxVector<i32, CxxStdAllocator<i32>>,
+                        CxxStdAllocator<CxxVector<i32, CxxStdAllocator<i32>>>,
+                    >,
+                >,
+            >>()))
     );
     let bufs: Value<CxxVector<Buffer, CxxStdAllocator<Buffer>>> = Rc::new(RefCell::new({
         object!(__v, CxxVector<Buffer , CxxStdAllocator<Buffer > >);
         move_constructed(&__v.as_pointer())
     }));
-    CxxVector::push_back_rvalue((bufs.as_pointer()).bind(), (r.as_pointer()).bind());
+    CxxVector::push_back_rvalue(
+        (bufs.as_pointer()).bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
+        (r.as_pointer()).bind::<RvalueRef<Buffer>>(),
+    );
     {
         let __init: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <Buffer as MoveConstructible>::move_constructor(
                 __v.as_pointer(),
-                RvalueRef::bind(CxxVector::element((bufs.as_pointer()).bind(), 0_usize)),
+                RvalueRef::bind(CxxVector::element(
+                    (bufs.as_pointer())
+                        .bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
+                    0_usize,
+                )),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            (bufs.as_pointer()).bind(),
+            (bufs.as_pointer()).bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
             (RvalueRef::<Buffer>::bind(__init.as_pointer()),),
         )
     };
     assert!(
-        ((CxxVector::element((bufs.as_pointer()).bind(), 1_usize).with(|__s| __s.n) == 3)
+        ((CxxVector::element(
+            (bufs.as_pointer()).bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
+            1_usize
+        )
+        .with(|__s| __s.n)
+            == 3)
             && (CxxVector::size(
                 (field_ptr!(
-                    CxxVector::element((bufs.as_pointer()).bind(), 1_usize),
+                    CxxVector::element(
+                        (bufs.as_pointer())
+                            .bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
+                        1_usize
+                    ),
                     data
                 ))
-                .bind()
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
             ) == 3_usize))
             && (CxxVector::empty(
                 (field_ptr!(
-                    CxxVector::element((bufs.as_pointer()).bind(), 0_usize),
+                    CxxVector::element(
+                        (bufs.as_pointer())
+                            .bind::<LvalueRef<CxxVector<Buffer, CxxStdAllocator<Buffer>>>>(),
+                        0_usize
+                    ),
                     data
                 ))
-                .bind()
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
             ))
     );
     let o1: Value<Owner> = Rc::new(RefCell::new(<Owner>::default()));
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(5));
         CxxVector::push_back_rvalue(
-            (field_ptr!(o1.as_pointer(), data)).bind(),
-            (__tmp_2.as_pointer()).bind(),
+            (field_ptr!(o1.as_pointer(), data))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_2.as_pointer()).bind::<RvalueRef<i32>>(),
         )
     });
     (*o1.borrow_mut()).n = 5;
@@ -772,30 +855,42 @@ fn main_0() -> i32 {
     });
     assert!(
         ((({ (*o2.borrow()).n } == 5)
-            && (CxxVector::size((field_ptr!(o2.as_pointer(), data)).bind()) == 1_usize))
+            && (CxxVector::size(
+                (field_ptr!(o2.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 1_usize))
             && ((array_elem!(o2.as_pointer(), arr, 1).read()) == 6))
             && (({ (*o2.borrow()).p.clone() }.as_pointer().read()) == 7)
     );
     assert!(
-        (CxxVector::empty((field_ptr!(o1.as_pointer(), data)).bind()))
-            && (({ (*o1.borrow()).p.clone() }.as_pointer()).is_null())
+        (CxxVector::empty(
+            (field_ptr!(o1.as_pointer(), data))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        )) && (({ (*o1.borrow()).p.clone() }.as_pointer()).is_null())
     );
     let o3: Value<Owner> = Rc::new(RefCell::new(<Owner>::default()));
     assign!(o3 = RvalueRef(o2));
     assert!(
         ((({ (*o3.borrow()).n } == 5)
-            && ((CxxVector::element((field_ptr!(o3.as_pointer(), data)).bind(), 0_usize).read())
+            && ((CxxVector::element(
+                (field_ptr!(o3.as_pointer(), data))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                0_usize
+            )
+            .read())
                 == 5))
             && ((array_elem!(o3.as_pointer(), arr, 0).read()) == 5))
             && (({ (*o3.borrow()).p.clone() }.as_pointer().read()) == 7)
     );
     assert!(
-        (CxxVector::empty((field_ptr!(o2.as_pointer(), data)).bind()))
-            && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
+        (CxxVector::empty(
+            (field_ptr!(o2.as_pointer(), data))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        )) && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
     let c1: Value<Copyable> = Rc::new(RefCell::new(Copyable {
         data: {
-            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind(),)));
+            object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
             move_constructed(&__v.as_pointer())
         },
     }));
@@ -807,15 +902,33 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (CxxVector::size((field_ptr!(c2.as_pointer(), data)).bind()) == 2_usize)
-            && (CxxVector::size((field_ptr!(c3.as_pointer(), data)).bind()) == 2_usize)
+        (CxxVector::size(
+            (field_ptr!(c2.as_pointer(), data))
+                .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 2_usize)
+            && (CxxVector::size(
+                (field_ptr!(c3.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 2_usize)
     );
-    assert!(CxxVector::empty((field_ptr!(c1.as_pointer(), data)).bind()));
+    assert!(CxxVector::empty(
+        (field_ptr!(c1.as_pointer(), data))
+            .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+    ));
     let c4: Value<Copyable> = Rc::new(RefCell::new(<Copyable>::default()));
     assign!(c4 = RvalueRef(c3));
     assert!(
-        ((CxxVector::element((field_ptr!(c4.as_pointer(), data)).bind(), 1_usize).read()) == 2)
-            && (CxxVector::empty((field_ptr!(c3.as_pointer(), data)).bind()))
+        ((CxxVector::element(
+            (field_ptr!(c4.as_pointer(), data))
+                .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            1_usize
+        )
+        .read())
+            == 2)
+            && (CxxVector::empty(
+                (field_ptr!(c3.as_pointer(), data))
+                    .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ))
     );
     object!(h1, Holder::constructor_1(4));
     field_ptr!(h1.as_pointer(), p).write(Ptr::alloc(9).to_owned_opt());
@@ -928,21 +1041,31 @@ fn main_0() -> i32 {
         ({
             let __tmp_3: Value<i32> = Rc::new(RefCell::new(4));
             CxxVector::push_back_rvalue(
-                (field_ptr!(a1.as_pointer(), w)).bind(),
-                (__tmp_3.as_pointer()).bind(),
+                (field_ptr!(a1.as_pointer(), w))
+                    .bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                (__tmp_3.as_pointer()).bind::<RvalueRef<i32>>(),
             )
         });
         assign!(a2 = a1);
         assert!(
             (({ (*a2.borrow()).v } == 3)
-                && (CxxVector::size((field_ptr!(a2.as_pointer(), w)).bind()) == 1_usize))
-                && (CxxVector::size((field_ptr!(a1.as_pointer(), w)).bind()) == 1_usize)
+                && (CxxVector::size(
+                    (field_ptr!(a2.as_pointer(), w))
+                        .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+                ) == 1_usize))
+                && (CxxVector::size(
+                    (field_ptr!(a1.as_pointer(), w))
+                        .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+                ) == 1_usize)
         );
         assert!(({ { (*a2.borrow()).s.self_.clone() } } == { (field_ptr!(a2.as_pointer(), s)) }));
         assign!(a3 = RvalueRef(a2));
         assert!(
             (({ (*a3.borrow()).v } == 3)
-                && (CxxVector::size((field_ptr!(a3.as_pointer(), w)).bind()) == 1_usize))
+                && (CxxVector::size(
+                    (field_ptr!(a3.as_pointer(), w))
+                        .bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+                ) == 1_usize))
                 && ({ { (*a3.borrow()).s.self_.clone() } } == { (field_ptr!(a3.as_pointer(), s)) })
         );
         let r: Ptr<OutOfLineAssign> = (assign!(a1 = a3));

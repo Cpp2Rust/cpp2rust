@@ -53,18 +53,33 @@ fn main_0() -> i32 {
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;
     CxxVector::push_back(
-        (field_ptr!(o.as_pointer(), runs)).bind(),
-        (info.as_pointer()).bind(),
+        (field_ptr!(o.as_pointer(), runs))
+            .bind::<LvalueRef<CxxVector<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>>>(),
+        (info.as_pointer()).bind::<LvalueRef<Const<Outer_RunInfo>>>(),
     );
-    assert!((CxxVector::size((field_ptr!(o.as_pointer(), runs)).bind()) == 1_usize));
     assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind(), 0_usize)
-            .with(|__s| __s.block_idx)
+        (CxxVector::size(
+            (field_ptr!(o.as_pointer(), runs))
+                .bind::<LvalueRef<Const<CxxVector<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>>>>(
+                )
+        ) == 1_usize)
+    );
+    assert!(
+        (CxxVector::element(
+            (field_ptr!(o.as_pointer(), runs))
+                .bind::<LvalueRef<CxxVector<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.block_idx)
             == 1)
     );
     assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind(), 0_usize)
-            .with(|__s| __s.num_extra_zero_runs)
+        (CxxVector::element(
+            (field_ptr!(o.as_pointer(), runs))
+                .bind::<LvalueRef<CxxVector<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.num_extra_zero_runs)
             == 2)
     );
     return 0;

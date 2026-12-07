@@ -177,9 +177,10 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
 fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) -> CxxVector<T1, T2> {
-    object!(__v, CxxVector<T1, T2>, |__this| <CxxVector<T1, T2> as Constructor<(
-        ParameterObject<CxxInitializerList<T1>>,
-    )>>::constructor(__this, (a0,)));
+    object!(__v, CxxVector<T1, T2>, |__this| Constructor::constructor(
+        __this,
+        (a0,)
+    ));
     move_constructed(&__v.as_pointer())
 }
 
@@ -227,7 +228,7 @@ fn f97<T1: 'static, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    <CxxVector<T1, T2> as Swappable>::swap(a0, a1)
+    Swappable::swap(a0, a1)
 }
 
 fn f98<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
@@ -269,7 +270,7 @@ fn f103<T1: Destructible + 'static, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> Ptr<CxxVector<T1, T2>> {
-    MoveAssignable::move_assign(LvalueRef::<CxxVector<T1, T2>>::as_pointer(&a0), a1)
+    MoveAssignable::move_assign(a0.as_pointer(), a1)
 }
 
 fn f104<T1: 'static, T2: 'static>(
@@ -282,7 +283,7 @@ fn f105<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> Ptr<CxxVector<T1, T2>> {
-    CopyAssignable::copy_assign(LvalueRef::<CxxVector<T1, T2>>::as_pointer(&a0), a1)
+    CopyAssignable::copy_assign(a0.as_pointer(), a1)
 }
 
 fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(

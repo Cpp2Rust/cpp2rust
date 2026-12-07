@@ -22,7 +22,10 @@ impl S {
         (&raw mut (*this).v).write({
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, ((x as usize), (&mut x).bind()));
+            Constructor::constructor(
+                &raw mut __v,
+                ((x as usize), (&mut x).bind::<LvalueRef<Const<i32>>>()),
+            );
             __v
         });
         (&raw mut (*this).n).write([x, ((x) + (1))]);
@@ -39,7 +42,10 @@ pub struct T {
 }
 impl T {
     pub unsafe fn size(this: *const Self) -> i32 {
-        return ((UnsafeCxxVector::size((&(*this).v).bind())) as i32);
+        return ((UnsafeCxxVector::size(
+            (&(*this).v)
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+        )) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -60,7 +66,10 @@ impl Default for T {
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
-    return ((((UnsafeCxxVector::size((&(*s).v).bind())) as i32) + ((*s).n[(0) as usize]))
+    return ((((UnsafeCxxVector::size(
+        (&(*s).v).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+    )) as i32)
+        + ((*s).n[(0) as usize]))
         + ((*s).n[(1) as usize]));
 }
 pub fn main() {
@@ -77,11 +86,10 @@ unsafe fn main_0() -> i32 {
         v: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1, 2]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
@@ -97,19 +105,22 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         b,
         RvalueRef::bind(&mut a)
     ));
-    assert!(UnsafeCxxVector::empty((&mut a.v).bind()));
+    assert!(UnsafeCxxVector::empty((&mut a.v).bind::<LvalueRef<
+        Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    >>()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(UnsafeCxxVector::empty((&mut b.v).bind()));
+    assert!(UnsafeCxxVector::empty((&mut b.v).bind::<LvalueRef<
+        Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    >>()));
     let mut t: T = T {
         v: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },

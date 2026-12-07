@@ -12,49 +12,68 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
-    let it: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::begin((v.as_pointer()).bind())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+    )));
     {
         (*it.borrow_mut()).iter_inc();
     };
     let r: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::erase(
-        (v.as_pointer()).bind(),
+        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
         <RandomAccessIterator<i32>>::from((*it.borrow_mut()).iter_post_inc()),
     )));
     assert!(((({ (*r.borrow()).iter_deref() }).read()) == 3));
-    assert!((CxxVector::size((v.as_pointer()).bind()) == 3_usize));
-    let it2: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::begin((v.as_pointer()).bind())));
+    assert!(
+        (CxxVector::size(
+            (v.as_pointer()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+        ) == 3_usize)
+    );
+    let it2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+    )));
     {
         (*r.borrow_mut()) = ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new(9));
             CxxVector::insert_rvalue(
-                (v.as_pointer()).bind(),
+                (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
                 <RandomAccessIterator<i32>>::from((*it2.borrow_mut()).iter_post_inc()),
-                (__tmp_0.as_pointer()).bind(),
+                (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
             )
         });
     };
     assert!(
         (((({ (*r.borrow()).iter_deref() }).read()) == 9)
-            && ((CxxVector::element((v.as_pointer()).bind(), 0_usize).read()) == 9))
-            && (CxxVector::size((v.as_pointer()).bind()) == 4_usize)
+            && ((CxxVector::element(
+                (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                0_usize
+            )
+            .read())
+                == 9))
+            && (CxxVector::size(
+                (v.as_pointer()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>()
+            ) == 4_usize)
     );
     let c: Ptr<CxxVector<i32, CxxStdAllocator<i32>>> = v.as_pointer();
     let mut i: i32 = 1;
     assert!(
-        ((CxxVector::at_const(((c).clone()).bind(), (i.postfix_inc() as usize)).read()) == 1)
+        ((CxxVector::at_const(
+            ((c).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+            (i.postfix_inc() as usize)
+        )
+        .read())
+            == 1)
             && (i == 2)
     );
     let w: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 10 , 20 , 30 , 40 , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 10 , 20 , 30 , 40 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
-    let a: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind())));
+    let a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::end(
+        (w.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+    )));
     let ra: Ptr<RandomAccessIterator<i32>> = ({
         (*a.borrow_mut()).iter_add_assign(-3_isize);
         a.as_pointer()
@@ -87,8 +106,9 @@ fn main_0() -> i32 {
         ({ (rd).clone() } == { (a.as_pointer()) })
             && ((({ (*a.borrow()).iter_deref() }).read()) == 40)
     );
-    let b: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::begin((w.as_pointer()).bind())));
+    let b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (w.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+    )));
     let mut x: i32 = (({
         (*{
             (*b.borrow_mut()).iter_inc();

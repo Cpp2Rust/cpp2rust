@@ -17,12 +17,22 @@ fn main_0() -> i32 {
     }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
-        CxxVector::push_back_rvalue((v.as_pointer()).bind(), (__tmp_0.as_pointer()).bind())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            (__tmp_0.as_pointer()).bind::<RvalueRef<i32>>(),
+        )
     });
     {
-        CxxVector::front((v.as_pointer()).bind()).with_mut(|__v| *__v = *__v + 5)
+        CxxVector::front((v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>())
+            .with_mut(|__v| *__v = *__v + 5)
     };
-    assert!(((CxxVector::front((v.as_pointer()).bind()).read()) == 15));
+    assert!(
+        ((CxxVector::front(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()
+        )
+        .read())
+            == 15)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

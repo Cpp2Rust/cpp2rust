@@ -7,7 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn first_0(u: Ptr<Option<Value<CxxVector<u8, CxxStdAllocator<u8>>>>>) -> Ptr<u8> {
-    return CxxVector::data(({ (*u.upgrade().deref()).as_pointer() }).bind());
+    return CxxVector::data(
+        ({ (*u.upgrade().deref()).as_pointer() })
+            .bind::<LvalueRef<CxxVector<u8, CxxStdAllocator<u8>>>>(),
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -15,7 +18,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v : Value<Option<Value<CxxVector<u8 , CxxStdAllocator<u8 > > >> > = Rc::new(RefCell::new(Ptr::alloc( {object!(__v, CxxVector<u8 , CxxStdAllocator<u8 > >, |__this| Constructor::constructor(__this, (3_usize ,))); move_constructed(&__v.as_pointer())} ) .to_owned_opt() )) ;
-    let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind());
+    let mut p: Ptr<u8> = CxxVector::data(
+        ({ (*v.borrow()).as_pointer() }).bind::<LvalueRef<CxxVector<u8, CxxStdAllocator<u8>>>>(),
+    );
     elem!(p, 2).write(1_u8);
     elem!(({ first_0(v.as_pointer(),) }), 0).write(5_u8);
     assert!((((elem!(p, 0).read()) as i32) == 5));

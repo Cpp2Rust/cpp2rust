@@ -35,7 +35,7 @@ impl Default for Outer {
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )).as_pointer()).bind(),))); move_constructed(&__v.as_pointer())} , } ) ;
+    __return .write ( Outer { values : {object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , 4 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) )); move_constructed(&__v.as_pointer())} , } ) ;
     return;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
@@ -51,8 +51,13 @@ impl H {
         values: LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>,
     ) {
         let values = values.as_pointer();
-        field!(this, last)
-            .write((CxxVector::element_const(((values).clone()).bind(), 3_usize).read()));
+        field!(this, last).write(
+            (CxxVector::element_const(
+                ((values).clone()).bind::<LvalueRef<Const<CxxVector<i32, CxxStdAllocator<i32>>>>>(),
+                3_usize,
+            )
+            .read()),
+        );
     }
 }
 pub fn main() {

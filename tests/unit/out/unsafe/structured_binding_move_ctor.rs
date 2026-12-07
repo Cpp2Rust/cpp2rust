@@ -55,13 +55,21 @@ impl Holder {
             xs: {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).xs).bind());
+                MoveConstructible::move_constructor(
+                    &raw mut __v,
+                    (&mut (*this).xs)
+                        .bind::<RvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                );
                 __v
             },
             ys: {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).ys).bind());
+                MoveConstructible::move_constructor(
+                    &raw mut __v,
+                    (&mut (*this).ys)
+                        .bind::<RvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                );
                 __v
             },
         });
@@ -110,22 +118,20 @@ unsafe fn main_0() -> i32 {
         xs: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
         ys: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([4, 5]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
@@ -133,12 +139,38 @@ unsafe fn main_0() -> i32 {
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
-    assert!(((UnsafeCxxVector::size((&mut __decomp_3.xs).bind())) == (3_usize)));
-    assert!(((UnsafeCxxVector::size((&mut __decomp_3.ys).bind())) == (2_usize)));
-    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.xs).bind(), 2_usize)) == (3)));
-    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.ys).bind(), 0_usize)) == (4)));
-    assert!(UnsafeCxxVector::empty((&mut h.xs).bind()));
-    assert!(UnsafeCxxVector::empty((&mut h.ys).bind()));
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut __decomp_3.xs)
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (3_usize))
+    );
+    assert!(
+        ((UnsafeCxxVector::size(
+            (&mut __decomp_3.ys)
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (2_usize))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut __decomp_3.xs)
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            2_usize
+        )) == (3))
+    );
+    assert!(
+        ((*UnsafeCxxVector::element(
+            (&mut __decomp_3.ys)
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            0_usize
+        )) == (4))
+    );
+    assert!(UnsafeCxxVector::empty((&mut h.xs).bind::<LvalueRef<
+        Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    >>()));
+    assert!(UnsafeCxxVector::empty((&mut h.ys).bind::<LvalueRef<
+        Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+    >>()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

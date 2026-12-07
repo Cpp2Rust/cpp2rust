@@ -111,14 +111,28 @@ fn main_0() -> i32 {
             __tmp_1.as_pointer()
         },)
         {
-            (__tmp_0,) => {
-                CxxVector::push_back_rvalue((vec_.as_pointer()).bind(), ((__tmp_0).clone()).bind())
-            }
+            (__tmp_0,) => CxxVector::push_back_rvalue(
+                (vec_.as_pointer())
+                    .bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+                ((__tmp_0).clone()).bind::<RvalueRef<MoveOnly>>(),
+            ),
         }
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!(*CxxVector::element((vec_.as_pointer()).bind(), 0_usize) = RvalueRef(d));
-    assert!((CxxVector::element((vec_.as_pointer()).bind(), 0_usize).with(|__s| __s.v) == 8));
+    assign!(
+        *CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            0_usize
+        ) = RvalueRef(d)
+    );
+    assert!(
+        (CxxVector::element(
+            (vec_.as_pointer()).bind::<LvalueRef<CxxVector<MoveOnly, CxxStdAllocator<MoveOnly>>>>(),
+            0_usize
+        )
+        .with(|__s| __s.v)
+            == 8)
+    );
     assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));

@@ -49,20 +49,29 @@ pub unsafe fn read_by_value_2(mut it: UnsafeRandomAccessIterator<i32>) -> i32 {
 pub unsafe fn test_3() {
     let mut source: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([1, 2, 3]);
     let mut moved: UnsafeCxxInitializerList<i32> = source.clone();
-    assert!(((UnsafeCxxInitializerList::size((&mut moved).bind())) == (3_usize)));
-    assert!(((UnsafeCxxInitializerList::size((&mut source).bind())) == (3_usize)));
+    assert!(
+        ((UnsafeCxxInitializerList::size(
+            (&mut moved).bind::<LvalueRef<Const<UnsafeCxxInitializerList<i32>>>>()
+        )) == (3_usize))
+    );
+    assert!(
+        ((UnsafeCxxInitializerList::size(
+            (&mut source).bind::<LvalueRef<Const<UnsafeCxxInitializerList<i32>>>>()
+        )) == (3_usize))
+    );
     let mut values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<i32>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([7, 8]) }).bind(),),
+            ((&mut { UnsafeCxxInitializerList::new([7, 8]) })
+                .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
         );
         __v
     };
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut values).bind());
+    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
+        (&mut values).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
     assert!(((read_by_value_2(it.clone(),)) == (7)));
     assert!(((*it.iter_deref()) == (7)));
     let mut moved_it: UnsafeRandomAccessIterator<i32> = it.clone();

@@ -159,14 +159,15 @@ impl CopyAssignable for ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
             CopyAssignable::copy_assign(
-                LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
-                    &(&mut (*this).w).bind(),
-                ),
-                (&(*o).w).bind(),
+                (&mut (*this).w)
+                    .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
+                    .as_ptr(),
+                (&(*o).w)
+                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
             );
-            &mut *LvalueRef::<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>::as_ptr(
-                &(&mut (*this).w).bind(),
-            )
+            &mut *(&mut (*this).w)
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
+                .as_ptr()
         };
         return &mut (*this);
     }
@@ -403,12 +404,24 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
     let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
-    UnsafeCxxVector::push_back_rvalue((&mut e1.w).bind(), (&mut 5).bind());
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut e1.w).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 5).bind::<RvalueRef<i32>>(),
+    );
     assign!(e2 = e1);
     assert!(
-        (((UnsafeCxxVector::size((&mut e2.w).bind())) == (1_usize))
-            && ((*UnsafeCxxVector::element((&mut e2.w).bind(), 0_usize)) == (5)))
-            && ((UnsafeCxxVector::size((&mut e1.w).bind())) == (1_usize))
+        (((UnsafeCxxVector::size(
+            (&mut e2.w)
+                .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+        )) == (1_usize))
+            && ((*UnsafeCxxVector::element(
+                (&mut e2.w).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                0_usize
+            )) == (5)))
+            && ((UnsafeCxxVector::size(
+                (&mut e1.w)
+                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>()
+            )) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

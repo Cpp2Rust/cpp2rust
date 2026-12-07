@@ -124,10 +124,18 @@ pub fn test_4() {
         __bytes.push(0);
         __bytes
     }));
-    CxxVector::push_back_rvalue((strings.as_pointer()).bind(), (text.as_pointer()).bind());
+    CxxVector::push_back_rvalue(
+        (strings.as_pointer()).bind::<LvalueRef<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>(),
+        (text.as_pointer()).bind::<RvalueRef<Vec<i8>>>(),
+    );
     assert!(
         ({
-            match (CxxVector::element((strings.as_pointer()).bind(), 0_usize),) {
+            match (CxxVector::element(
+                (strings.as_pointer())
+                    .bind::<LvalueRef<CxxVector<Vec<i8>, CxxStdAllocator<Vec<i8>>>>>(),
+                0_usize,
+            ),)
+            {
                 (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
                     (*__tmp_0.upgrade().deref())
                         [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]

@@ -11,8 +11,9 @@ pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone());
     return if Cpp17EqualityComparable::is_equal(
-        (&mut cit).bind(),
-        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()) }).bind(),
+        (&mut cit).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
+        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()) })
+            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
     ) {
         (*it.iter_deref()).1
     } else {
@@ -39,15 +40,19 @@ unsafe fn main_0() -> i32 {
     let mut const_it: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it0).clone());
     let mut r: i32 = if Cpp17EqualityComparable::is_equal(
-        (&mut const_it).bind(),
-        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()) }).bind(),
+        (&mut const_it).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
+        (&mut { <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()) })
+            .bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
     ) {
         0
     } else {
         1
     };
     r += sink_0((it0).clone());
-    r += if Cpp17EqualityComparable::is_equal((&mut end).bind(), (&mut end).bind()) {
+    r += if Cpp17EqualityComparable::is_equal(
+        (&mut end).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
+        (&mut end).bind::<LvalueRef<Const<UnsafeBidirectionalIterator<(i32, i32)>>>>(),
+    ) {
         0
     } else {
         1
@@ -56,22 +61,25 @@ unsafe fn main_0() -> i32 {
     let mut values: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
-        <UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> as Constructor<(
-            ParameterObject<UnsafeCxxInitializerList<u32>>,
-        )>>::constructor(
+        Constructor::constructor(
             &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32]) }).bind(),),
+            (
+                (&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<u32>>>(),
+            ),
         );
         __v
     };
-    let mut middle: UnsafeRandomAccessIterator<u32> =
-        UnsafeCxxVector::begin((&mut values).bind()).iter_add(1_isize);
+    let mut middle: UnsafeRandomAccessIterator<u32> = UnsafeCxxVector::begin(
+        (&mut values).bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+    )
+    .iter_add(1_isize);
     let mut const_middle: UnsafeRandomAccessIterator<u32> =
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(((*const_middle.iter_deref()) == (8_u32)));
     assert!(Cpp17EqualityComparable::is_equal(
-        (&mut const_middle).bind(),
-        (&mut middle).bind()
+        (&mut const_middle).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<u32>>>>(),
+        (&mut middle).bind::<LvalueRef<Const<UnsafeRandomAccessIterator<u32>>>>()
     ));
     return 0;
 }

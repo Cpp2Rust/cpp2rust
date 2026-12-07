@@ -1144,7 +1144,10 @@ pub unsafe fn test_borrows_29() {
     let mut values: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (1_usize, (&mut 10).bind()));
+        Constructor::constructor(
+            &raw mut __v,
+            (1_usize, (&mut 10).bind::<LvalueRef<Const<i32>>>()),
+        );
         __v
     };
     libc::printf(
@@ -1152,16 +1155,22 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 99 },
-                &mut (*UnsafeCxxVector::element((&mut values).bind(), 0_usize)),
+                &mut (*UnsafeCxxVector::element(
+                    (&mut values)
+                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    0_usize,
+                )),
             ) {
                 (__tmp_97, __tmp_98) => {
                     (*__tmp_98) = __tmp_97;
                     (*__tmp_98)
                 }
             };
-            let _stored: *const i32 =
-                (&mut (*UnsafeCxxVector::element((&mut values).bind(), 0_usize)) as *mut i32)
-                    .cast_const();
+            let _stored: *const i32 = (&mut (*UnsafeCxxVector::element(
+                (&mut values).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                0_usize,
+            )) as *mut i32)
+                .cast_const();
             observe_24(_assigned, _stored)
         }),
     );
@@ -1170,16 +1179,22 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 5 },
-                &mut (*UnsafeCxxVector::element((&mut values).bind(), 0_usize)),
+                &mut (*UnsafeCxxVector::element(
+                    (&mut values)
+                        .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                    0_usize,
+                )),
             ) {
                 (__tmp_99, __tmp_100) => {
                     (*__tmp_100) = (*__tmp_100) + __tmp_99;
                     (*__tmp_100)
                 }
             };
-            let _stored: *const i32 =
-                (&mut (*UnsafeCxxVector::element((&mut values).bind(), 0_usize)) as *mut i32)
-                    .cast_const();
+            let _stored: *const i32 = (&mut (*UnsafeCxxVector::element(
+                (&mut values).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+                0_usize,
+            )) as *mut i32)
+                .cast_const();
             observe_24(_assigned, _stored)
         }),
     );
@@ -1703,12 +1718,18 @@ pub unsafe fn test_stable_containers_58() {
     let mut buf: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> = {
         let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 10_u8).bind()));
+        Constructor::constructor(
+            &raw mut __v,
+            (2_usize, (&mut 10_u8).bind::<LvalueRef<Const<u8>>>()),
+        );
         __v
     };
     match (
         { (key as i32) },
-        &mut (*UnsafeCxxVector::element((&mut buf).bind(), (k as usize))),
+        &mut (*UnsafeCxxVector::element(
+            (&mut buf).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
+            (k as usize),
+        )),
     ) {
         (__tmp_136, __tmp_137) => {
             (*__tmp_137) = (((*__tmp_137) as i32) ^ __tmp_136) as u8;
@@ -1726,18 +1747,21 @@ pub unsafe fn test_stable_containers_58() {
         counts: {
             let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<u32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([10_u32, 20_u32]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([10_u32, 20_u32]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<u32>>>(),),
             );
             __v
         },
     };
     match (
         { 1_u32 },
-        &mut (*UnsafeCxxVector::element((&mut owner.counts).bind(), (k as usize))),
+        &mut (*UnsafeCxxVector::element(
+            (&mut owner.counts)
+                .bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+            (k as usize),
+        )),
     ) {
         (__tmp_138, __tmp_139) => {
             (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
@@ -1746,19 +1770,28 @@ pub unsafe fn test_stable_containers_58() {
     let mut v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> = {
         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 10).bind()));
+        Constructor::constructor(
+            &raw mut __v,
+            (2_usize, (&mut 10).bind::<LvalueRef<Const<i32>>>()),
+        );
         __v
     };
     let mut vector_values: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = {
         let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
             ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 10_u32).bind()));
+        Constructor::constructor(
+            &raw mut __v,
+            (2_usize, (&mut 10_u32).bind::<LvalueRef<Const<u32>>>()),
+        );
         __v
     };
     let vr: *mut UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> = &mut vector_values;
     match (
         { 1_u32 },
-        &mut (*UnsafeCxxVector::element((vr).bind(), (k as usize))),
+        &mut (*UnsafeCxxVector::element(
+            (vr).bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+            (k as usize),
+        )),
     ) {
         (__tmp_140, __tmp_141) => {
             (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
@@ -1769,13 +1802,20 @@ pub unsafe fn test_stable_containers_58() {
             ZeroInitialization::zero_init();
         Constructor::constructor(
             &raw mut __v,
-            (2_usize, (&mut { Pair_60 { u: 10_u32, f: 20 } }).bind()),
+            (
+                2_usize,
+                (&mut { Pair_60 { u: 10_u32, f: 20 } }).bind::<LvalueRef<Const<Pair_60>>>(),
+            ),
         );
         __v
     };
     match (
         { 1_u32 },
-        &mut ((*UnsafeCxxVector::element((&mut ps).bind(), (k as usize))).u),
+        &mut ((*UnsafeCxxVector::element(
+            (&mut ps).bind::<LvalueRef<UnsafeCxxVector<Pair_60, UnsafeCxxStdAllocator<Pair_60>>>>(),
+            (k as usize),
+        ))
+        .u),
     ) {
         (__tmp_142, __tmp_143) => {
             (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -1783,7 +1823,10 @@ pub unsafe fn test_stable_containers_58() {
     };
     let mut compound: i32 = (match (
         { 1 },
-        &mut (*UnsafeCxxVector::element((&mut v).bind(), (k as usize))),
+        &mut (*UnsafeCxxVector::element(
+            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            (k as usize),
+        )),
     ) {
         (__tmp_144, __tmp_145) => {
             (*__tmp_145) = (*__tmp_145) + __tmp_144;
@@ -1792,7 +1835,10 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut simple: i32 = (match (
         { 2 },
-        &mut (*UnsafeCxxVector::element((&mut v).bind(), (k as usize))),
+        &mut (*UnsafeCxxVector::element(
+            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+            (k as usize),
+        )),
     ) {
         (__tmp_146, __tmp_147) => {
             (*__tmp_147) = __tmp_146;
@@ -1801,7 +1847,11 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut member: i32 = (match (
         { 4 },
-        &mut ((*UnsafeCxxVector::element((&mut ps).bind(), (k as usize))).f),
+        &mut ((*UnsafeCxxVector::element(
+            (&mut ps).bind::<LvalueRef<UnsafeCxxVector<Pair_60, UnsafeCxxStdAllocator<Pair_60>>>>(),
+            (k as usize),
+        ))
+        .f),
     ) {
         (__tmp_148, __tmp_149) => {
             (*__tmp_149) = __tmp_148;
@@ -1824,11 +1874,14 @@ pub unsafe fn test_stable_containers_58() {
                     {
                         let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                             ZeroInitialization::zero_init();
-                        Constructor::constructor(&raw mut __v, (2_usize, (&mut 10).bind()));
+                        Constructor::constructor(
+                            &raw mut __v,
+                            (2_usize, (&mut 10).bind::<LvalueRef<Const<i32>>>()),
+                        );
                         __v
                     }
                 })
-                    .bind(),
+                    .bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
             ),
         );
         __v
@@ -1836,7 +1889,16 @@ pub unsafe fn test_stable_containers_58() {
     let mut nested: i32 = (match (
         { 5 },
         &mut (*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element((&mut g).bind(), (k as usize))).bind(),
+            (&mut *UnsafeCxxVector::element(
+                (&mut g).bind::<LvalueRef<
+                    UnsafeCxxVector<
+                        UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
+                        UnsafeCxxStdAllocator<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>,
+                    >,
+                >>(),
+                (k as usize),
+            ))
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
             (k as usize),
         )),
     ) {
@@ -1856,19 +1918,35 @@ pub unsafe fn test_stable_containers_58() {
     });
     libc::printf(
         c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
-        ((*UnsafeCxxVector::element((&mut buf).bind(), (k as usize))) as u32),
+        ((*UnsafeCxxVector::element(
+            (&mut buf).bind::<LvalueRef<UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>>>>(),
+            (k as usize),
+        )) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*UnsafeCxxVector::element((&mut owner.counts).bind(), (k as usize))),
-        (*UnsafeCxxVector::element((vr).bind(), (k as usize))),
-        ((*UnsafeCxxVector::element((&mut ps).bind(), (k as usize))).u),
+        (*UnsafeCxxVector::element(
+            (&mut owner.counts)
+                .bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+            (k as usize),
+        )),
+        (*UnsafeCxxVector::element(
+            (vr).bind::<LvalueRef<UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>>>>(),
+            (k as usize),
+        )),
+        ((*UnsafeCxxVector::element(
+            (&mut ps).bind::<LvalueRef<UnsafeCxxVector<Pair_60, UnsafeCxxStdAllocator<Pair_60>>>>(),
+            (k as usize),
+        ))
+        .u),
         (compound),
         (simple),
         (member),
         (nested),
         (indirect),
     );
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind());
+    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    );
     let mut iterator_value: u32 = ((match ({ 1_u32 }, &mut (*it.iter_deref())) {
         (__tmp_152, __tmp_153) => {
             (*__tmp_153) = (((*__tmp_153) as u32).wrapping_add(__tmp_152)) as i32;

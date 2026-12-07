@@ -73,11 +73,10 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
         values: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
@@ -85,11 +84,10 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
             values: {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                    ParameterObject<UnsafeCxxInitializerList<i32>>,
-                )>>::constructor(
+                Constructor::constructor(
                     &raw mut __v,
-                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind(),),
+                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
+                        .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
                 );
                 __v
             },
@@ -101,8 +99,12 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
 pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for value in IterRange::new(
-        UnsafeCxxVector::begin_const((values).bind()),
-        UnsafeCxxVector::end_const((values).bind()),
+        UnsafeCxxVector::begin_const(
+            (values).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+        ),
+        UnsafeCxxVector::end_const(
+            (values).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+        ),
     ) {
         let mut value: i32 = (*value.iter_deref());
         total += value;
@@ -146,7 +148,7 @@ unsafe fn main_0() -> i32 {
                 &mut __tmp_2
             })
             .values)
-                .bind(),
+                .bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
             (((calls) - (2)) as usize),
         ))
     };
@@ -167,11 +169,10 @@ unsafe fn main_0() -> i32 {
             values: {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                    ParameterObject<UnsafeCxxInitializerList<i32>>,
-                )>>::constructor(
+                Constructor::constructor(
                     &raw mut __v,
-                    ((&mut { UnsafeCxxInitializerList::new([7]) }).bind(),),
+                    ((&mut { UnsafeCxxInitializerList::new([7]) })
+                        .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
                 );
                 __v
             },
@@ -179,11 +180,10 @@ unsafe fn main_0() -> i32 {
                 values: {
                     let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                         ZeroInitialization::zero_init();
-                    <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                        ParameterObject<UnsafeCxxInitializerList<i32>>,
-                    )>>::constructor(
+                    Constructor::constructor(
                         &raw mut __v,
-                        ((&mut { UnsafeCxxInitializerList::new([8, 9]) }).bind(),),
+                        ((&mut { UnsafeCxxInitializerList::new([8, 9]) })
+                            .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
                     );
                     __v
                 },

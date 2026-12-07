@@ -48,10 +48,38 @@ pub fn test_1() {
             x: 5,
             y: 6,
         }));
-    CxxVector::push_back_rvalue((points.as_pointer()).bind(), (element.as_pointer()).bind());
+    CxxVector::push_back_rvalue(
+        (points.as_pointer()).bind::<LvalueRef<
+            CxxVector<
+                p9_move_trivially_copyable_Point,
+                CxxStdAllocator<p9_move_trivially_copyable_Point>,
+            >,
+        >>(),
+        (element.as_pointer()).bind::<RvalueRef<p9_move_trivially_copyable_Point>>(),
+    );
     assert!(
-        (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.x) == 5)
-            && (CxxVector::element((points.as_pointer()).bind(), 0_usize).with(|__s| __s.y) == 6)
+        (CxxVector::element(
+            (points.as_pointer()).bind::<LvalueRef<
+                CxxVector<
+                    p9_move_trivially_copyable_Point,
+                    CxxStdAllocator<p9_move_trivially_copyable_Point>,
+                >,
+            >>(),
+            0_usize
+        )
+        .with(|__s| __s.x)
+            == 5)
+            && (CxxVector::element(
+                (points.as_pointer()).bind::<LvalueRef<
+                    CxxVector<
+                        p9_move_trivially_copyable_Point,
+                        CxxStdAllocator<p9_move_trivially_copyable_Point>,
+                    >,
+                >>(),
+                0_usize
+            )
+            .with(|__s| __s.y)
+                == 6)
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
@@ -88,8 +116,17 @@ pub fn test_2() {
             move_constructed(&__v.as_pointer())
         }));
     object!(element, p10_move_constructor_A::constructor_1(2));
-    CxxVector::push_back_rvalue((values.as_pointer()).bind(), (element.as_pointer()).bind());
-    assert!((CxxVector::element((values.as_pointer()).bind(), 0_usize).with(|__s| __s.value) == 2));
+    CxxVector::push_back_rvalue((values .as_pointer() ).bind::<LvalueRef<CxxVector<p10_move_constructor_A , CxxStdAllocator<p10_move_constructor_A > >>>(), (element .as_pointer() ).bind::<RvalueRef<p10_move_constructor_A >>()) ;
+    assert!(
+        (CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<
+                CxxVector<p10_move_constructor_A, CxxStdAllocator<p10_move_constructor_A>>,
+            >>(),
+            0_usize
+        )
+        .with(|__s| __s.value)
+            == 2)
+    );
     assert!(({ (*element.borrow()).value } == 0));
 }
 pub fn main() {

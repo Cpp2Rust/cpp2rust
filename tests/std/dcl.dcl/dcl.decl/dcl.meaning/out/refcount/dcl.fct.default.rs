@@ -244,12 +244,19 @@ pub fn test_20() {
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     let values: Value<CxxVector<i32, CxxStdAllocator<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| <CxxVector<i32 , CxxStdAllocator<i32 > > as Constructor<( ParameterObject<CxxInitializerList<i32 >>, )>>::constructor(__this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 3 , - 1_i32 , 4 , 1 , 5 , ] ) )).as_pointer()).bind(),)));
+        object!(__v, CxxVector<i32 , CxxStdAllocator<i32 > >, |__this| Constructor::constructor( __this, ((Rc::new(RefCell::new(CxxInitializerList::new([ 3 , - 1_i32 , 4 , 1 , 5 , ] ) )).as_pointer()).bind::<ParameterObject<CxxInitializerList<i32 >>>(),) ));
         move_constructed(&__v.as_pointer())
     }));
     {
-        let mut __tmp_0 = { CxxVector::begin((values.as_pointer()).bind()) };
-        let __n = CxxVector::end((values.as_pointer()).bind()).iter_distance(&__tmp_0);
+        let mut __tmp_0 = {
+            CxxVector::begin(
+                (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            )
+        };
+        let __n = CxxVector::end(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        )
+        .iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x);
@@ -264,11 +271,46 @@ pub fn test_20() {
         });
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
-    assert!(((CxxVector::element((values.as_pointer()).bind(), 0_usize).read()) == 5));
-    assert!(((CxxVector::element((values.as_pointer()).bind(), 1_usize).read()) == 4));
-    assert!(((CxxVector::element((values.as_pointer()).bind(), 2_usize).read()) == 3));
-    assert!(((CxxVector::element((values.as_pointer()).bind(), 3_usize).read()) == 1));
-    assert!(((CxxVector::element((values.as_pointer()).bind(), 4_usize).read()) == -1_i32));
+    assert!(
+        ((CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            0_usize
+        )
+        .read())
+            == 5)
+    );
+    assert!(
+        ((CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            1_usize
+        )
+        .read())
+            == 4)
+    );
+    assert!(
+        ((CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            2_usize
+        )
+        .read())
+            == 3)
+    );
+    assert!(
+        ((CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            3_usize
+        )
+        .read())
+            == 1)
+    );
+    assert!(
+        ((CxxVector::element(
+            (values.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+            4_usize
+        )
+        .read())
+            == -1_i32)
+    );
     assert!(
         ({
             let _a: Value<i32> = Rc::new(RefCell::new(1));

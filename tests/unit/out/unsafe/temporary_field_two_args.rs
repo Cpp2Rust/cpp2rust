@@ -70,11 +70,10 @@ pub unsafe fn make_0(__return: *mut Outer) {
         values: {
             let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                 ZeroInitialization::zero_init();
-            <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                ParameterObject<UnsafeCxxInitializerList<i32>>,
-            )>>::constructor(
+            Constructor::constructor(
                 &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind(),),
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
+                    .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
             );
             __v
         },
@@ -82,11 +81,10 @@ pub unsafe fn make_0(__return: *mut Outer) {
             values: {
                 let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
                     ZeroInitialization::zero_init();
-                <UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> as Constructor<(
-                    ParameterObject<UnsafeCxxInitializerList<i32>>,
-                )>>::constructor(
+                Constructor::constructor(
                     &raw mut __v,
-                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind(),),
+                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
+                        .bind::<ParameterObject<UnsafeCxxInitializerList<i32>>>(),),
                 );
                 __v
             },
@@ -98,8 +96,13 @@ pub unsafe fn two_1(
     a: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
     b: *const UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>,
 ) -> i32 {
-    return ((*UnsafeCxxVector::element_const((a).bind(), 0_usize))
-        + (*UnsafeCxxVector::element_const((b).bind(), 2_usize)));
+    return ((*UnsafeCxxVector::element_const(
+        (a).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+        0_usize,
+    )) + (*UnsafeCxxVector::element_const(
+        (b).bind::<LvalueRef<Const<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>>(),
+        2_usize,
+    )));
 }
 pub fn main() {
     unsafe {

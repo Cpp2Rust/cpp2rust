@@ -20,9 +20,18 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor(&raw mut __v);
         __v
     };
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind(), (&mut 10).bind());
-    (*UnsafeCxxVector::front((&mut v).bind())) += 5;
-    assert!(((*UnsafeCxxVector::front((&mut v).bind())) == (15)));
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+        (&mut 10).bind::<RvalueRef<i32>>(),
+    );
+    (*UnsafeCxxVector::front(
+        (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>(),
+    )) += 5;
+    assert!(
+        ((*UnsafeCxxVector::front(
+            (&mut v).bind::<LvalueRef<UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>>>>()
+        )) == (15))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

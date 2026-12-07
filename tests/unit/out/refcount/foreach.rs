@@ -19,15 +19,20 @@ fn main_0() -> i32 {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < 10) {
             'for_body: {
-                CxxVector::push_back((v.as_pointer()).bind(), (i.as_pointer()).bind());
+                CxxVector::push_back(
+                    (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+                    (i.as_pointer()).bind::<LvalueRef<Const<i32>>>(),
+                );
             }
             (*i.borrow_mut()).prefix_inc();
         }
     }
     let mut sum: i32 = 0;
     'loop_: for x in IterRange::new(
-        CxxVector::begin((v.as_pointer()).bind()),
-        CxxVector::end((v.as_pointer()).bind()),
+        CxxVector::begin(
+            (v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>(),
+        ),
+        CxxVector::end((v.as_pointer()).bind::<LvalueRef<CxxVector<i32, CxxStdAllocator<i32>>>>()),
     ) {
         let mut x: i32 = (x.iter_deref().read());
         sum += x;
