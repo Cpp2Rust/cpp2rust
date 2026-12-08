@@ -43,21 +43,20 @@ pub unsafe fn test_0() {
             denominator: 3,
         }),
     );
-    let mut converted: (p1_constructible_from_Meters, i32) = {
-        object!(__first, p1_constructible_from_Meters, |__this| {
-            ConstructibleFrom::construct(__this, (LvalueRef::<i32>::bind(&raw mut source.0),))
-        });
-        object!(__second, i32, |__this| ConstructibleFrom::construct(
-            __this,
-            (LvalueRef::<p1_constructible_from_Ratio>::bind(
-                &raw mut source.1
-            ),)
-        ));
-        (
-            move_constructed(&raw mut __first),
-            move_constructed(&raw mut __second),
-        )
-    };
+    object!(
+        converted,
+        std_pair_p1_constructible_from_Meters__int_,
+        |converted| {
+            ConstructibleFrom::construct(
+                &raw mut (*converted).0,
+                ((&raw mut source.0).bind_lvalue(),),
+            );
+            ConstructibleFrom::construct(
+                &raw mut (*converted).1,
+                ((&raw mut source.1).bind_lvalue(),),
+            );
+        }
+    );
     assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
 }
 #[repr(C)]

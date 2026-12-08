@@ -71,23 +71,18 @@ pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
 }
 pub unsafe fn ret_vec_12(mut v: UnsafeCxxVector<i32>) -> UnsafeCxxVector<i32> {
     return {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
         MoveConstructible::move_constructor(&raw mut __v, (&mut v).bind_rvalue());
         __v
     };
 }
 pub unsafe fn ret_vec_local_13() -> UnsafeCxxVector<i32> {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        DefaultConstructible::default_constructor(v)
+    });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     return {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
         MoveConstructible::move_constructor(&raw mut __v, (&mut v).bind_rvalue());
         __v
     };

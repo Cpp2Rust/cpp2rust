@@ -15,12 +15,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
-        Ptr::alloc({
-            object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
-                Constructor::constructor(__this, (3_usize,))
-            });
-            move_constructed(&__v.as_pointer())
-        })
+        {
+            let __p =
+                Ptr::alloc(<std_vector_unsigned_char__std_allocator_unsigned_char__>::zero_init());
+            Constructor::constructor(Ptr::clone(&__p.clone()), (3_usize,));
+            __p
+        }
         .to_owned_opt(),
     ));
     let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind_lvalue());

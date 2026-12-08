@@ -147,25 +147,14 @@ pub struct Buffer {
 impl Buffer {
     pub fn constructor_1(this: Ptr<Self>, n: i32) {
         let n: Value<i32> = Rc::new(RefCell::new(n));
-        field!(this, data).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        ({ ((*n.borrow()) as usize) }),
-                        (n.as_pointer()).bind_lvalue_const(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        });
-        field!(this, rows).write({
-            object!(
-                __v,
-                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-            );
-            move_constructed(&__v.as_pointer())
-        });
+        Constructor::constructor(
+            Ptr::clone(&field_ptr!(this, data)),
+            (
+                ({ ((*n.borrow()) as usize) }),
+                (n.as_pointer()).bind_lvalue_const(),
+            ),
+        );
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, rows)));
         field!(this, n).write((*n.borrow()));
         field!(this, arr).write(Box::new([(*n.borrow()), ((*n.borrow()) + 1)]));
         CxxVector::push_back(
@@ -196,10 +185,7 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, data)));
         field!(this, n).write(0_i32);
         field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, p).write(None);
@@ -218,10 +204,7 @@ pub struct Copyable {
 }
 impl Copyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, data)));
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
@@ -307,10 +290,7 @@ pub struct HasSeesThis {
 impl HasSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, s).write(<SeesThis>::default());
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
     }
 }
 #[derive(CppRecord, Destructible, Swappable, Conversions)]
@@ -364,10 +344,7 @@ pub struct HasCounted {
 impl HasCounted {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, c).write(<Counted_int_>::default());
-        field!(this, w).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, w)));
     }
 }
 #[derive(CppRecord, Destructible, Swappable, Conversions)]
@@ -433,10 +410,7 @@ pub struct HasCtorSeesThis {
 impl HasCtorSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
         CtorSeesThis::constructor_1(field_ptr!(this, x));
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
@@ -507,10 +481,7 @@ impl OutOfLineAssign {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, s).write(<SeesThis>::default());
         field!(this, v).write(1);
-        field!(this, w).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, w)));
     }
 }
 impl CopyAssignable for OutOfLineAssign {
@@ -590,10 +561,11 @@ fn main_0() -> i32 {
     };
     l = (j).clone();
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
-    let vec_: Value<CxxVector<Explicit>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Explicit, CxxStdAllocator<Explicit>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        vec_,
+        std_vector_Explicit__std_allocator_Explicit__,
+        |vec_| DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
+    );
     CxxVector::push_back(
         (vec_.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_lvalue_const(),
@@ -682,10 +654,9 @@ fn main_0() -> i32 {
             ) == 3_usize))
             && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind_lvalue_const()))
     );
-    let bufs: Value<CxxVector<Buffer>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Buffer, CxxStdAllocator<Buffer>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(bufs, std_vector_Buffer__std_allocator_Buffer__, |bufs| {
+        DefaultConstructible::default_constructor(Ptr::clone(&bufs.clone()))
+    });
     CxxVector::push_back_rvalue(
         (bufs.as_pointer()).bind_lvalue(),
         (r.as_pointer()).bind_rvalue(),
@@ -765,20 +736,15 @@ fn main_0() -> i32 {
         (CxxVector::empty((field_ptr!(o2.as_pointer(), data)).bind_lvalue_const()))
             && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
-    let c1: Value<Copyable> = Rc::new(RefCell::new(Copyable {
-        data: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(c1, Copyable, |c1| {
+        Constructor::constructor(
+            Ptr::clone(&field_ptr!(c1.clone(), data)),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+    });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
     object!(c3, Copyable, |c3| {
         <Copyable as MoveConstructible>::move_constructor(

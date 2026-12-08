@@ -29,12 +29,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        DefaultConstructible::default_constructor(v)
+    });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
@@ -111,15 +108,12 @@ unsafe fn main_0() -> i32 {
                 (&mut { UnsafeCxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const()
             ))
     );
-    let mut w: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+    object!(w, std_vector_int__std_allocator_int__, |w| {
         Constructor::constructor(
-            &raw mut __v,
+            w,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+        )
+    });
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
@@ -189,17 +183,15 @@ unsafe fn main_0() -> i32 {
         (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) })
             .bind_lvalue_const()
     ));
-    let mut p: UnsafeCxxVector<P> = {
-        let mut __v: UnsafeCxxVector<P, UnsafeCxxStdAllocator<P>> = ZeroInitialization::zero_init();
+    object!(p, std_vector_P__std_allocator_P__, |p| {
         Constructor::constructor(
-            &raw mut __v,
+            p,
             (
                 (&mut { UnsafeCxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 }]) })
                     .bind_parameter_object(),
             ),
-        );
-        __v
-    };
+        )
+    });
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {

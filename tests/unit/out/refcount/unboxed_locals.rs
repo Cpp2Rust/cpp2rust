@@ -139,18 +139,15 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    3_usize,
-                    (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
+        Constructor::constructor(
+            Ptr::clone(&vec_.clone()),
+            (
+                3_usize,
+                (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     let four: Value<i32> = Rc::new(RefCell::new(4));
     CxxVector::push_back(
         (vec_.as_pointer()).bind_lvalue(),
@@ -179,31 +176,25 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    let by_ref: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(by_ref, std_vector_int__std_allocator_int__, |by_ref| {
+        Constructor::constructor(
+            Ptr::clone(&by_ref.clone()),
+            (
+                2_usize,
+                (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    let elem_ptr: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(elem_ptr, std_vector_int__std_allocator_int__, |elem_ptr| {
+        Constructor::constructor(
+            Ptr::clone(&elem_ptr.clone()),
+            (
+                2_usize,
+                (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     ({
         set_0(
             (CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize)),
@@ -211,18 +202,15 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
-    let data: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(data, std_vector_int__std_allocator_int__, |data| {
+        Constructor::constructor(
+            Ptr::clone(&data.clone()),
+            (
+                2_usize,
+                (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     ({ set_0(CxxVector::data((data.as_pointer()).bind_lvalue()), 8) });
     assert!(((CxxVector::element((data.as_pointer()).bind_lvalue(), 0_usize).read()) == 8));
     object!(square, Square::constructor_1());

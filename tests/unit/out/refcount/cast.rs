@@ -58,10 +58,7 @@ pub struct Bag {
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0_i32);
-        field!(this, items).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, items)));
     }
 }
 pub fn adjacent_arrays_0() {
@@ -229,10 +226,9 @@ pub fn over_aligned_3() {
     h.delete();
 }
 pub fn vector_capacity_4() {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
@@ -383,33 +379,7 @@ pub fn nested_5() {
             == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
     );
     assert!(((b.as_pointer()).to_int() != ib));
-    let vv: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
-            |__this| Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new({
-                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                            Constructor::constructor(
-                                __this,
-                                (
-                                    3_usize,
-                                    (Rc::new(RefCell::new(5)).as_pointer()).bind_lvalue_const(),
-                                ),
-                            )
-                        });
-                        move_constructed(&__v.as_pointer())
-                    }))
-                    .as_pointer())
-                    .bind_lvalue_const()
-                )
-            )
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vv, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |vv| { let __tmp_7: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));Constructor::constructor(Ptr::clone(&vv.clone()), (2_usize , ({ Constructor::constructor(Ptr::clone(&__tmp_7.as_pointer()), (3_usize , (Rc::new(RefCell::new(5 )).as_pointer()).bind_lvalue_const())) ; __tmp_7.as_pointer() }).bind_lvalue_const()))  });
     let mut iv: usize = (CxxVector::element(
         (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
@@ -512,9 +482,9 @@ pub fn c_strings_8() {
     );
     let d: Value<Box<[i8]>> = Rc::new(RefCell::new((0..6).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
-        let mut __tmp_7 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
-        __tmp_7.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
-        (__tmp_7).clone()
+        let mut __tmp_8 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
+        __tmp_8.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
+        (__tmp_8).clone()
     };
     assert!(
         ((<Ptr<i8>>::from_int(d.decay().to_int()))

@@ -80,19 +80,18 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    let values: Value<CxxVector<u32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([7_u32, 8_u32, 9_u32])))
-                        .as_pointer())
-                    .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        values,
+        std_vector_unsigned_int__std_allocator_unsigned_int__,
+        |values| Constructor::constructor(
+            Ptr::clone(&values.clone()),
+            ((Rc::new(RefCell::new(CxxInitializerList::new(
+                [7_u32, 8_u32, 9_u32,]
+            )))
+            .as_pointer())
+            .bind_parameter_object(),)
+        )
+    );
     let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
         CxxVector::begin((values.as_pointer()).bind_lvalue()).iter_add(1_isize),
     ));

@@ -14,15 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: UnsafeCxxVector<bool> = {
-        let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
-            ZeroInitialization::zero_init();
+    object!(v1, std_vector_bool__std_allocator_bool__, |v1| {
         Constructor::constructor(
-            &raw mut __v,
+            v1,
             ((&mut { UnsafeCxxInitializerList::new([true]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+        )
+    });
     let mut r1: *mut bool = UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize);
     assert!((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)) && (*r1));
     {
@@ -46,18 +43,15 @@ unsafe fn main_0() -> i32 {
     };
     assert!(!(*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     {
-        let mut v: UnsafeCxxVector<bool> = {
-            let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
-                ZeroInitialization::zero_init();
+        object!(v, std_vector_bool__std_allocator_bool__, |v| {
             Constructor::constructor(
-                &raw mut __v,
+                v,
                 (
                     (&mut { UnsafeCxxInitializerList::new([false, false, false]) })
                         .bind_parameter_object(),
                 ),
-            );
-            __v
-        };
+            )
+        });
         let mut i: i32 = 0;
         let mut b: bool = *match ((&mut {
             UnsafeCxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))

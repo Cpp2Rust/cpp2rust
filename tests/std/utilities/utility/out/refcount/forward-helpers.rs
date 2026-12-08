@@ -115,10 +115,7 @@ pub fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
     assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
-    let strings: Value<CxxVector<Vec<i8>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(strings, std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____, |strings| DefaultConstructible::default_constructor(Ptr::clone(&strings.clone())) );
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
         __bytes.push(0);

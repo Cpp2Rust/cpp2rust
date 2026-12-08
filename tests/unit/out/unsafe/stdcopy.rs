@@ -46,12 +46,9 @@ unsafe fn main_0() -> i32 {
         }
         __out
     };
-    let mut widened: UnsafeCxxVector<i64> = {
-        let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (3_usize, (&mut 0_i64).bind_lvalue_const()));
-        __v
-    };
+    object!(widened, std_vector_long__std_allocator_long__, |widened| {
+        Constructor::constructor(widened, (3_usize, (&mut 0_i64).bind_lvalue_const()))
+    });
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
@@ -74,13 +71,13 @@ unsafe fn main_0() -> i32 {
         ((*UnsafeCxxVector::element((&mut widened).bind_lvalue(), 0_usize)) == (1_i64))
             && ((*UnsafeCxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
-    let mut constructed: UnsafeCxxVector<Degrees> = {
-        let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
-        {
-            let mut __v: UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>> =
-                ZeroInitialization::zero_init();
+    object!(
+        constructed,
+        std_vector_Degrees__std_allocator_Degrees__,
+        |constructed| {
+            let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
             Constructor::constructor(
-                &raw mut __v,
+                constructed,
                 (
                     3_usize,
                     ({
@@ -89,10 +86,9 @@ unsafe fn main_0() -> i32 {
                     })
                     .bind_lvalue_const(),
                 ),
-            );
-            __v
+            )
         }
-    };
+    );
     {
         let mut __tmp_3 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
@@ -117,12 +113,11 @@ unsafe fn main_0() -> i32 {
                 == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
-    let mut floating: UnsafeCxxVector<f64> = {
-        let mut __v: UnsafeCxxVector<f64, UnsafeCxxStdAllocator<f64>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 0_f64).bind_lvalue_const()));
-        __v
-    };
+    object!(
+        floating,
+        std_vector_double__std_allocator_double__,
+        |floating| Constructor::constructor(floating, (2_usize, (&mut 0_f64).bind_lvalue_const()))
+    );
     {
         let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();

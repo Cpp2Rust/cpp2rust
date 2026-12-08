@@ -100,10 +100,11 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
-    let vec_: Value<CxxVector<MoveOnly>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        vec_,
+        std_vector_MoveOnly__std_allocator_MoveOnly__,
+        |vec_| DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
+    );
     {
         let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({

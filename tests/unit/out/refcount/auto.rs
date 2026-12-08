@@ -14,10 +14,9 @@ fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(

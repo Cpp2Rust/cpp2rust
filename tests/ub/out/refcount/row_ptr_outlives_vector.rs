@@ -7,42 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
-            |__this| Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    {
-                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                            Constructor::constructor(
-                                __this,
-                                ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
-                                    .as_pointer())
-                                .bind_parameter_object(),),
-                            )
-                        });
-                        move_constructed(&__v.as_pointer())
-                    },
-                    {
-                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                            Constructor::constructor(
-                                __this,
-                                ((Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])))
-                                    .as_pointer())
-                                .bind_parameter_object(),),
-                            )
-                        });
-                        move_constructed(&__v.as_pointer())
-                    },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),)
-            )
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(rows, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |rows| Constructor::constructor(Ptr::clone(&rows.clone()), ((Rc::new(RefCell::new(CxxInitializerList::new({ let __v: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())); { Constructor::constructor(Ptr::clone(&__v.as_pointer().decay().offset(0)), ((Rc::new(RefCell::new(CxxInitializerList::new([ 1 , 2 , 3 , ] ) )).as_pointer()).bind_parameter_object(),)) ;
+Constructor::constructor(Ptr::clone(&__v.as_pointer().decay().offset(1)), ((Rc::new(RefCell::new(CxxInitializerList::new([ 4 , 5 , 6 , ] ) )).as_pointer()).bind_parameter_object(),)) ;
+} ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) )).as_pointer()).bind_parameter_object(),)) );
     return CxxVector::data(
         (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
     );

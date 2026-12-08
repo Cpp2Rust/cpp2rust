@@ -1355,7 +1355,14 @@ unsafe fn main_0() -> i32 {
     }
         as *mut Vec<libc::c_char>),)
     {
-        (__tmp_106,) => strings.try_emplace(key, || std::mem::replace(&mut (*__tmp_106), vec![0])),
+        (__tmp_106,) => strings.try_emplace(key, || {
+            let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+            MoveConstructible::move_constructor(
+                &raw mut __v,
+                (&raw mut (*__tmp_106)).bind_rvalue(),
+            );
+            __v
+        }),
     };
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (3)) && (!(string_hit.1)))
@@ -1377,7 +1384,14 @@ unsafe fn main_0() -> i32 {
     }
         as *mut Vec<libc::c_char>),)
     {
-        (__tmp_107,) => strings.try_emplace(key, || std::mem::replace(&mut (*__tmp_107), vec![0])),
+        (__tmp_107,) => strings.try_emplace(key, || {
+            let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+            MoveConstructible::move_constructor(
+                &raw mut __v,
+                (&raw mut (*__tmp_107)).bind_rvalue(),
+            );
+            __v
+        }),
     };
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (4)) && (string_new.1))

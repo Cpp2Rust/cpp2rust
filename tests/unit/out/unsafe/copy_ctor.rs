@@ -270,12 +270,9 @@ unsafe fn main_0() -> i32 {
             && ((hold2.arr[(1) as usize].v) == (10))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (9)));
-    let mut vec_: UnsafeCxxVector<Counted> = {
-        let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(vec_, std_vector_Counted__std_allocator_Counted__, |vec_| {
+        DefaultConstructible::default_constructor(vec_)
+    });
     UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut a).bind_lvalue_const());
     assert!((((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
@@ -317,30 +314,30 @@ unsafe fn main_0() -> i32 {
         ((der2.c.v) == (20))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1)))
     );
-    let mut range: UnsafeCxxVector<Counted> = {
-        let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, ());
-        UnsafeCxxVector::<Counted, UnsafeCxxStdAllocator<Counted>>::insert_iterators(
-            LvalueRef::bind(&raw mut __v),
-            UnsafeCxxVector::<Counted, UnsafeCxxStdAllocator<Counted>>::end(LvalueRef::bind(
-                &raw mut __v,
-            )),
-            UnsafeCxxVector::begin((&mut vec_).bind_lvalue()),
-            UnsafeCxxVector::end((&mut vec_).bind_lvalue()),
-        );
-        __v
-    };
+    object!(
+        range,
+        std_vector_Counted__std_allocator_Counted__,
+        |range| {
+            Constructor::constructor(range, ());
+            UnsafeCxxVector::<Counted, UnsafeCxxStdAllocator<Counted>>::insert_iterators(
+                range.bind_lvalue(),
+                UnsafeCxxVector::<Counted, UnsafeCxxStdAllocator<Counted>>::end(
+                    range.bind_lvalue(),
+                ),
+                UnsafeCxxVector::begin((&mut vec_).bind_lvalue()),
+                UnsafeCxxVector::end((&mut vec_).bind_lvalue()),
+            );
+        }
+    );
     assert!(
         (((*UnsafeCxxVector::element((&mut range).bind_lvalue(), 0_usize)).v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2)))
     );
-    let mut selfs: UnsafeCxxVector<SelfPtr> = {
-        let mut __v: UnsafeCxxVector<SelfPtr, UnsafeCxxStdAllocator<SelfPtr>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(
+        selfs,
+        std_vector_SelfPtr__std_allocator_SelfPtr__,
+        |selfs| DefaultConstructible::default_constructor(selfs)
+    );
     UnsafeCxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
     UnsafeCxxVector::push_back_rvalue(
         (&mut selfs).bind_lvalue(),
@@ -359,12 +356,11 @@ unsafe fn main_0() -> i32 {
                 == (&mut (*UnsafeCxxVector::element((&mut selfs).bind_lvalue(), 1_usize))
                     as *mut SelfPtr))
     );
-    let mut temps: UnsafeCxxVector<Counted> = {
-        let mut __v: UnsafeCxxVector<Counted, UnsafeCxxStdAllocator<Counted>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(
+        temps,
+        std_vector_Counted__std_allocator_Counted__,
+        |temps| DefaultConstructible::default_constructor(temps)
+    );
     UnsafeCxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
     UnsafeCxxVector::push_back_rvalue(
         (&mut temps).bind_lvalue(),

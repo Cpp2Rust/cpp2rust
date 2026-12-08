@@ -99,12 +99,9 @@ unsafe fn main_0() -> i32 {
     assert!(((f2.bar.w) == (20)));
     assert!(((f1.bar.w) == (10)));
     let mut N: i32 = 5;
-    let mut v1: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v1, std_vector_int__std_allocator_int__, |v1| {
+        DefaultConstructible::default_constructor(v1)
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -114,12 +111,9 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v2: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor(&raw mut __v, (&mut v1).bind_lvalue_const());
-        __v
-    };
+    object!(v2, std_vector_int__std_allocator_int__, |v2| {
+        CopyConstructible::copy_constructor(v2, (&mut v1).bind_lvalue_const())
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -155,42 +149,23 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut m1: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
-        let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-        > = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(m1, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |m1| DefaultConstructible::default_constructor(m1) );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
                 UnsafeCxxVector::push_back_rvalue(
                     (&mut m1).bind_lvalue(),
-                    (&mut {
-                        {
-                            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                                ZeroInitialization::zero_init();
-                            Constructor::constructor(&raw mut __v, (10_usize,));
-                            __v
-                        }
-                    })
-                        .bind_rvalue(),
+                    (temporary!(std_vector_int__std_allocator_int__, |__this| {
+                        Constructor::constructor(__this, (10_usize,))
+                    }))
+                    .bind_rvalue(),
                 );
             }
             i.prefix_inc();
         }
     }
-    let mut m2: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
-        let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-        > = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor(&raw mut __v, (&mut m1).bind_lvalue_const());
-        __v
-    };
+    object!(m2, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |m2| CopyConstructible::copy_constructor(m2, (& mut m1 ).bind_lvalue_const()) );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -356,8 +331,7 @@ unsafe fn main_0() -> i32 {
     assert!(((pair1.1) == (2)));
     let mut pair3: (UnsafeCxxVector<i32>, i32) = (
         {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
+            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(&raw mut __v, (0_usize,));
             __v
         },
@@ -394,12 +368,9 @@ unsafe fn main_0() -> i32 {
     b2.w.postfix_inc();
     assert!(((b1.w) == (1)));
     assert!(((b2.w) == (2)));
-    let mut v4: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v4, std_vector_int__std_allocator_int__, |v4| {
+        DefaultConstructible::default_constructor(v4)
+    });
     {
         CopyAssignable::copy_assign(
             (&mut v4).bind_lvalue().as_ptr(),

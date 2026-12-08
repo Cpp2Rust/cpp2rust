@@ -11,18 +11,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<bool>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([true]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_bool__std_allocator_bool__, |v| {
+        Constructor::constructor(
+            Ptr::clone(&v.clone()),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([true]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        )
+    });
     assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
     let mut copy: Ptr<bool> = (r).clone();

@@ -20,32 +20,29 @@ unsafe fn main_0() -> i32 {
     let mut p2: (f64, i32) = ((3 as f64), 4);
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
-    let mut p3: (f64, i32) = match ((&mut { (5, 6) } as *mut (i32, i32)),) {
-        (__tmp_0,) => {
-            object!(__first, f64, |__this| ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<i32>::bind(&raw mut (*__tmp_0).0),)
-            ));
-            object!(__second, i32, |__this| ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<i32>::bind(&raw mut (*__tmp_0).1),)
-            ));
-            (
-                move_constructed(&raw mut __first),
-                move_constructed(&raw mut __second),
-            )
+    object!(
+        p3,
+        std_pair_double__int_,
+        |p3| match ((&mut { (5, 6) } as *mut (i32, i32)),) {
+            (__tmp_0,) => {
+                {
+                    ConstructibleFrom::construct(
+                        &raw mut (*p3).0,
+                        ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        &raw mut (*p3).1,
+                        ((&raw mut (*__tmp_0).1).bind_rvalue(),),
+                    );
+                }
+            }
         }
-    };
+    );
     assert!(((p3.0) == (5_f64)));
     assert!(((p3.1) == (6)));
     let arr: [i32; 2] = [1, 2];
     let mut n: u32 = 2_u32;
-    let mut const_ptr_pairs: UnsafeCxxVector<(*const i32, u64)> = {
-        let mut __v: UnsafeCxxVector<(*const i32, u64), UnsafeCxxStdAllocator<(*const i32, u64)>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (1_usize,));
-        __v
-    };
+    object!(const_ptr_pairs, std_vector_std_pair_const_int_ptr__unsigned_long___std_allocator_std_pair_const_int_ptr__unsigned_long___, |const_ptr_pairs| Constructor::constructor(const_ptr_pairs, (1_usize ,)) );
     match (
         (&mut *UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
             as *mut (*const i32, u64)),

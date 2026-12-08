@@ -45,18 +45,15 @@ fn main_0() -> i32 {
         }
         __out
     };
-    let widened: Value<CxxVector<i64>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i64, CxxStdAllocator<i64>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    3_usize,
-                    (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(widened, std_vector_long__std_allocator_long__, |widened| {
+        Constructor::constructor(
+            Ptr::clone(&widened.clone()),
+            (
+                3_usize,
+                (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
@@ -80,27 +77,24 @@ fn main_0() -> i32 {
             && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
                 == 3_i64)
     );
-    let constructed: Value<CxxVector<Degrees>> = Rc::new(RefCell::new({
-        let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            object!(
-                __v,
-                CxxVector::<Degrees, CxxStdAllocator<Degrees>>,
-                |__this| Constructor::constructor(
-                    __this,
-                    (
-                        3_usize,
-                        ({
-                            Degrees::constructor_1(__tmp_0.as_pointer(), 0);
-                            __tmp_0.as_pointer()
-                        })
-                        .bind_lvalue_const()
-                    )
-                )
-            );
-            move_constructed(&__v.as_pointer())
+    object!(
+        constructed,
+        std_vector_Degrees__std_allocator_Degrees__,
+        |constructed| {
+            let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Constructor::constructor(
+                Ptr::clone(&constructed.clone()),
+                (
+                    3_usize,
+                    ({
+                        Degrees::constructor_1(__tmp_0.as_pointer(), 0);
+                        __tmp_0.as_pointer()
+                    })
+                    .bind_lvalue_const(),
+                ),
+            )
         }
-    }));
+    );
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
@@ -128,18 +122,17 @@ fn main_0() -> i32 {
                 == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
-    let floating: Value<CxxVector<f64>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<f64, CxxStdAllocator<f64>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const(),
-                ),
+    object!(
+        floating,
+        std_vector_double__std_allocator_double__,
+        |floating| Constructor::constructor(
+            Ptr::clone(&floating.clone()),
+            (
+                2_usize,
+                (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const()
             )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+        )
+    );
     {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));

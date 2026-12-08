@@ -142,12 +142,9 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut vec_: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (3_usize, (&mut 1).bind_lvalue_const()));
-        __v
-    };
+    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
+        Constructor::constructor(vec_, (3_usize, (&mut 1).bind_lvalue_const()))
+    });
     let mut four: i32 = 4;
     UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
     (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) =
@@ -172,30 +169,21 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    let mut by_ref: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 3).bind_lvalue_const()));
-        __v
-    };
+    object!(by_ref, std_vector_int__std_allocator_int__, |by_ref| {
+        Constructor::constructor(by_ref, (2_usize, (&mut 3).bind_lvalue_const()))
+    });
     assert!(((total_2(&by_ref,)) == (6)));
-    let mut elem_ptr: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));
-        __v
-    };
+    object!(elem_ptr, std_vector_int__std_allocator_int__, |elem_ptr| {
+        Constructor::constructor(elem_ptr, (2_usize, (&mut 0).bind_lvalue_const()))
+    });
     set_0(
         (&mut (*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) as *mut i32),
         7,
     );
     assert!(((*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
-    let mut data: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));
-        __v
-    };
+    object!(data, std_vector_int__std_allocator_int__, |data| {
+        Constructor::constructor(data, (2_usize, (&mut 0).bind_lvalue_const()))
+    });
     set_0(UnsafeCxxVector::data((&mut data).bind_lvalue()), 8);
     assert!(((*UnsafeCxxVector::element((&mut data).bind_lvalue(), 0_usize)) == (8)));
     object!(square, Square::constructor_1());

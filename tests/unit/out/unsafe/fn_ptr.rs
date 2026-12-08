@@ -116,8 +116,7 @@ unsafe fn main_0() -> i32 {
     let mut vf: Option<unsafe fn(UnsafeCxxVector<i32>) -> i32> = Some(vector_sum_11);
     assert!(
         (((vf).unwrap()({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
+            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(
                 &raw mut __v,
                 ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),

@@ -19,12 +19,7 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).data);
         (&raw mut (*this).tag).write(0);
     }
 }

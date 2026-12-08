@@ -19,18 +19,15 @@ pub fn test_2() {
     assert!(({ ((*v.borrow()) == 7) }));
     ({ take_1((cr).clone()) });
     assert!(({ ((*v.borrow()) == 8) }));
-    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
+        Constructor::constructor(
+            Ptr::clone(&vec_.clone()),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        )
+    });
     let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));

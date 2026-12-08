@@ -8,41 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
-    let mut rows: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
-        let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut {
-                UnsafeCxxInitializerList::new([
-                    {
-                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                            ZeroInitialization::zero_init();
-                        Constructor::constructor(
-                            &raw mut __v,
-                            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                                .bind_parameter_object(),),
-                        );
-                        __v
-                    },
-                    {
-                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                            ZeroInitialization::zero_init();
-                        Constructor::constructor(
-                            &raw mut __v,
-                            ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
-                                .bind_parameter_object(),),
-                        );
-                        __v
-                    },
-                ])
-            })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+    object!(rows, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |rows| Constructor::constructor(rows, ((&mut { UnsafeCxxInitializerList::new({ let mut __v: [ UnsafeCxxVector<i32> ; 2]  = ZeroInitialization::zero_init(); { Constructor::constructor(&raw mut (*&raw mut __v)[0], ((&mut { UnsafeCxxInitializerList::new([ 1 , 2 , 3 , ] )  }).bind_parameter_object(),)) ;
+Constructor::constructor(&raw mut (*&raw mut __v)[1], ((&mut { UnsafeCxxInitializerList::new([ 4 , 5 , 6 , ] )  }).bind_parameter_object(),)) ;
+} ;
+__v } )  }).bind_parameter_object(),)) );
     return UnsafeCxxVector::data(
         (&mut *UnsafeCxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
     );

@@ -65,71 +65,49 @@ pub fn test_1() {
         Rc::new(RefCell::new(3)),
         Rc::new(RefCell::new(4)),
     )));
-    let copied: Value<(
-        Value<p1_implicit_conversion_by_constructor_Meters>,
-        Value<i64>,
-    )> = Rc::new(RefCell::new({
-        object!(
-            __first,
-            p1_implicit_conversion_by_constructor_Meters,
-            |__this| ConstructibleFrom::construct(
-                __this,
-                (LvalueRef::<Const<i32>>::bind(
-                    (*source.borrow()).0.as_pointer()
-                ),)
-            )
-        );
-        object!(__second, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (LvalueRef::<Const<i32>>::bind(
-                (*source.borrow()).1.as_pointer()
-            ),)
-        ));
-        (
-            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-        )
-    }));
+    object!(
+        copied,
+        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        |copied| {
+            ConstructibleFrom::construct(
+                Ptr::clone(&copied.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            ConstructibleFrom::construct(
+                Ptr::clone(&copied.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
+        }
+    );
     assert!(
         ({
             ({ (*(*copied.borrow()).0.borrow()).value } == 3)
                 && ((*(*copied.borrow()).1.borrow()) == 4_i64)
         })
     );
-    let moved: Value<(
-        Value<p1_implicit_conversion_by_constructor_Meters>,
-        Value<i64>,
-    )> = Rc::new(RefCell::new(
-        match (Rc::new(RefCell::new((
+    object!(
+        moved,
+        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        |moved| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(6)),
-            Rc::new(RefCell::new(7)),
+            Rc::new(RefCell::new(7))
         )))
         .as_pointer(),)
         {
             (__tmp_0,) => {
-                object!(
-                    __first,
-                    p1_implicit_conversion_by_constructor_Meters,
-                    |__this| ConstructibleFrom::construct(
-                        __this,
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_0.upgrade().deref()).0.as_pointer()
-                        ),)
-                    )
-                );
-                object!(__second, i64, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    ),)
-                ));
-                (
-                    Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                    Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                )
+                {
+                    ConstructibleFrom::construct(
+                        Ptr::clone(&moved.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        Ptr::clone(&moved.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
+                }
             }
-        },
-    ));
+        }
+    );
     assert!(
         ({
             ({ (*(*moved.borrow()).0.borrow()).value } == 6)
@@ -155,36 +133,29 @@ pub fn test_2() {
     assert!(({ (*direct.borrow()).degrees } == 3));
     object!(cast, p2_explicit_constructor_Celsius::constructor_1(4));
     assert!(({ (*cast.borrow()).degrees } == 4));
-    let converted: Value<(Value<p2_explicit_constructor_Celsius>, Value<i32>)> =
-        Rc::new(RefCell::new(
-            match (Rc::new(RefCell::new((
-                Rc::new(RefCell::new(5)),
-                Rc::new(RefCell::new(6)),
-            )))
-            .as_pointer(),)
-            {
-                (__tmp_1,) => {
-                    object!(__first, p2_explicit_constructor_Celsius, |__this| {
-                        ConstructibleFrom::construct(
-                            __this,
-                            (RvalueRef::<i32>::bind(
-                                (*__tmp_1.upgrade().deref()).0.as_pointer(),
-                            ),),
-                        )
-                    });
-                    object!(__second, i32, |__this| ConstructibleFrom::construct(
-                        __this,
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_1.upgrade().deref()).1.as_pointer()
-                        ),)
-                    ));
-                    (
-                        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                    )
+    object!(
+        converted,
+        std_pair_p2_explicit_constructor_Celsius__int_,
+        |converted| match (Rc::new(RefCell::new((
+            Rc::new(RefCell::new(5)),
+            Rc::new(RefCell::new(6))
+        )))
+        .as_pointer(),)
+        {
+            (__tmp_1,) => {
+                {
+                    ConstructibleFrom::construct(
+                        Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
-            },
-        ));
+            }
+        }
+    );
     assert!(
         ({
             ({ (*(*converted.borrow()).0.borrow()).degrees } == 5)

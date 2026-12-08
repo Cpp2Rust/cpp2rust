@@ -14,12 +14,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut vec_: UnsafeCxxVector<u32> = {
-        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(
+        vec_,
+        std_vector_unsigned_int__std_allocator_unsigned_int__,
+        |vec_| DefaultConstructible::default_constructor(vec_)
+    );
     UnsafeCxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut 67305985_u32).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),

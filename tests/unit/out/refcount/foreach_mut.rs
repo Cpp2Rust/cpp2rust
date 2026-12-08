@@ -11,10 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v1, std_vector_int__std_allocator_int__, |v1| {
+        DefaultConstructible::default_constructor(Ptr::clone(&v1.clone()))
+    });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -67,10 +66,9 @@ fn main_0() -> i32 {
         let x: Ptr<i32> = x.iter_deref();
         sum += (x.read());
     }
-    let v2: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v2, std_vector_int_ptr__std_allocator_int_ptr__, |v2| {
+        DefaultConstructible::default_constructor(Ptr::clone(&v2.clone()))
+    });
     match (Rc::new(RefCell::new(
         (CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)),
     ))

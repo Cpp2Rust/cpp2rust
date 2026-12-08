@@ -59,27 +59,19 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+    object!(v, std_vector_int__std_allocator_int__, |v| {
         Constructor::constructor(
-            &raw mut __v,
+            v,
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+        )
+    });
+    object!(h, Holder, |h| {
+        (&raw mut (*h).ref_).write(&mut v);
+        Constructor::constructor(
+            &raw mut (*h).vec_,
+            ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
         );
-        __v
-    };
-    let mut h: Holder = Holder {
-        ref_: &mut v,
-        vec_: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
-            );
-            __v
-        },
-    };
+    });
     assert!(((*UnsafeCxxVector::data((h.ref_).bind_lvalue())) == (1)));
     (*UnsafeCxxVector::front((h.ref_).bind_lvalue())) = 9;
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)));

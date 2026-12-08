@@ -21,10 +21,7 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, data)));
         field!(this, tag).write(0);
     }
 }

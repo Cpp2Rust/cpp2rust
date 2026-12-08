@@ -10,14 +10,7 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
-        let mut __v: UnsafeCxxVector<
-            (Option<Box<i32>>, i32),
-            UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
-        > = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(pairs, std_vector_std_pair_std_unique_ptr_int__std_default_delete_int____int___std_allocator_std_pair_std_unique_ptr_int__std_default_delete_int____int___, |pairs| DefaultConstructible::default_constructor(pairs) );
     UnsafeCxxVector::insert_rvalue(
         (&mut pairs).bind_lvalue(),
         <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(UnsafeCxxVector::end(
@@ -38,14 +31,7 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
-        let mut __v: UnsafeCxxVector<
-            (Option<Box<i32>>, i32),
-            UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
-        > = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(pairs, std_vector_std_pair_std_unique_ptr_int__std_default_delete_int____int___std_allocator_std_pair_std_unique_ptr_int__std_default_delete_int____int___, |pairs| DefaultConstructible::default_constructor(pairs) );
     UnsafeCxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
         ((*(*UnsafeCxxVector::element((&mut pairs).bind_lvalue(), 0_usize))

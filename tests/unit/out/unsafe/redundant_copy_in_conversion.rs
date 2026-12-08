@@ -58,18 +58,17 @@ unsafe fn main_0() -> i32 {
         1
     };
     assert!(((r) == (2)));
-    let mut values: UnsafeCxxVector<u32> = {
-        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        values,
+        std_vector_unsigned_int__std_allocator_unsigned_int__,
+        |values| Constructor::constructor(
+            values,
             (
-                (&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32]) })
+                (&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32,]) })
                     .bind_parameter_object(),
-            ),
-        );
-        __v
-    };
+            )
+        )
+    );
     let mut middle: UnsafeRandomAccessIterator<u32> =
         UnsafeCxxVector::begin((&mut values).bind_lvalue()).iter_add(1_isize);
     let mut const_middle: UnsafeRandomAccessIterator<u32> =

@@ -28,13 +28,7 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, runs).write({
-            object!(
-                __v,
-                CxxVector::<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>
-            );
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, runs)));
     }
 }
 pub fn main() {

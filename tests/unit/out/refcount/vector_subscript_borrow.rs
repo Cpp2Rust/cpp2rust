@@ -20,24 +20,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    4_usize,
-                    (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
-    let items: Value<CxxVector<u32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
-            Constructor::constructor(__this, (3_usize,))
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        Constructor::constructor(
+            Ptr::clone(&v.clone()),
+            (
+                4_usize,
+                (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
+    object!(
+        items,
+        std_vector_unsigned_int__std_allocator_unsigned_int__,
+        |items| Constructor::constructor(Ptr::clone(&items.clone()), (3_usize,))
+    );
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < CxxVector::size((items.as_pointer()).bind_lvalue_const())) {

@@ -348,12 +348,9 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: UnsafeMap<i32, (i32, bool)> = UnsafeMap::new();
     assert!(((m2.len()) == (0_usize)));
-    let mut indexes: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(indexes, std_vector_int__std_allocator_int__, |indexes| {
+        DefaultConstructible::default_constructor(indexes)
+    });
     {
         let mut i: u32 = 60_u32;
         'loop_: while ((i) > (30_u32)) {
@@ -417,21 +414,21 @@ unsafe fn main_0() -> i32 {
     let mut not_inserted: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 3));
     assert!(!(not_inserted.1));
     assert!((((*not_inserted.0.iter_deref()).1) == (2)));
-    m3.emplace(match ((&mut { (4, 5) } as *mut (i32, i32)),) {
-        (__tmp_38,) => {
-            object!(__first, i32, |__this| ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<i32>::bind(&raw mut (*__tmp_38).0),)
-            ));
-            object!(__second, i32, |__this| ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<i32>::bind(&raw mut (*__tmp_38).1),)
-            ));
-            (
-                move_constructed(&raw mut __first),
-                move_constructed(&raw mut __second),
-            )
-        }
+    m3.emplace({
+        let mut __v: (i32, i32) = ZeroInitialization::zero_init();
+        match ((&mut { (4, 5) } as *mut (i32, i32)),) {
+            (__tmp_38,) => {
+                ConstructibleFrom::construct(
+                    &raw mut (*&raw mut __v).0,
+                    ((&raw mut (*__tmp_38).0).bind_rvalue(),),
+                );
+                ConstructibleFrom::construct(
+                    &raw mut (*&raw mut __v).1,
+                    ((&raw mut (*__tmp_38).1).bind_rvalue(),),
+                );
+            }
+        };
+        __v
     });
     assert!(((m3.len()) == (2_usize)));
     {

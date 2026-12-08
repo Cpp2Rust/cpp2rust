@@ -101,12 +101,7 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write({
-            let mut __v: UnsafeCxxVector<NoCopy, UnsafeCxxStdAllocator<NoCopy>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).items);
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {

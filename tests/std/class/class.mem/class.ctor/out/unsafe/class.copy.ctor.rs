@@ -51,15 +51,12 @@ pub unsafe fn test_3() {
     let mut moved: UnsafeCxxInitializerList<i32> = source.clone();
     assert!(((UnsafeCxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((UnsafeCxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    let mut values: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+    object!(values, std_vector_int__std_allocator_int__, |values| {
         Constructor::constructor(
-            &raw mut __v,
+            values,
             ((&mut { UnsafeCxxInitializerList::new([7, 8]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+        )
+    });
     let mut it: UnsafeRandomAccessIterator<i32> =
         UnsafeCxxVector::begin((&mut values).bind_lvalue());
     assert!(((read_by_value_2(it.clone(),)) == (7)));

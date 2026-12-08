@@ -19,27 +19,19 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, values).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, values)));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
-    __return.write(Outer {
-        values: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        },
-    });
+    {
+        Constructor::constructor(
+            Ptr::clone(&field_ptr!(__return.clone(), values)),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+    };
     return;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]

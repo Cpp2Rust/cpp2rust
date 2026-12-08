@@ -22,18 +22,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let vec_: Value<CxxVector<u8>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
+    object!(
+        vec_,
+        std_vector_unsigned_char__std_allocator_unsigned_char__,
+        |vec_| Constructor::constructor(
+            Ptr::clone(&vec_.clone()),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())
+                    .bind_parameter_object(),
             )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+        )
+    );
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.").to_c_bytes();

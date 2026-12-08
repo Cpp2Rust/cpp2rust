@@ -102,10 +102,7 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write({
-            object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, items)));
     }
 }
 comparisons!(
@@ -153,10 +150,9 @@ fn main_0() -> i32 {
             && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let vec_: Value<CxxVector<Tracked>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, std_vector_Tracked__std_allocator_Tracked__, |vec_| {
+        DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
+    });
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -367,12 +363,9 @@ fn main_0() -> i32 {
                 == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<CxxVector<Bag>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Bag, CxxStdAllocator<Bag>>, |__this| {
-            Constructor::constructor(__this, (3_usize,))
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(bag_vec, std_vector_Bag__std_allocator_Bag__, |bag_vec| {
+        Constructor::constructor(Ptr::clone(&bag_vec.clone()), (3_usize,))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -601,10 +594,11 @@ fn main_0() -> i32 {
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let moves: Value<CxxVector<MoveOnly>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        moves,
+        std_vector_MoveOnly__std_allocator_MoveOnly__,
+        |moves| DefaultConstructible::default_constructor(Ptr::clone(&moves.clone()))
+    );
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

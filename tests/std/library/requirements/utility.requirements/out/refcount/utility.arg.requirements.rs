@@ -28,28 +28,22 @@ comparisons!(
     },
 );
 pub fn test_0() {
-    let tickets: Value<CxxVector<table28_equal_operator_Ticket>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<
-                table28_equal_operator_Ticket,
-                CxxStdAllocator<table28_equal_operator_Ticket>,
-            >,
-            |__this| Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    table28_equal_operator_Ticket { number: 4 },
-                    table28_equal_operator_Ticket { number: 4 },
-                    table28_equal_operator_Ticket { number: 7 },
-                    table28_equal_operator_Ticket { number: 9 },
-                    table28_equal_operator_Ticket { number: 9 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),)
-            )
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        tickets,
+        std_vector_table28_equal_operator_Ticket__std_allocator_table28_equal_operator_Ticket__,
+        |tickets| Constructor::constructor(
+            Ptr::clone(&tickets.clone()),
+            ((Rc::new(RefCell::new(CxxInitializerList::new([
+                table28_equal_operator_Ticket { number: 4 },
+                table28_equal_operator_Ticket { number: 4 },
+                table28_equal_operator_Ticket { number: 7 },
+                table28_equal_operator_Ticket { number: 9 },
+                table28_equal_operator_Ticket { number: 9 },
+            ])))
+            .as_pointer())
+            .bind_parameter_object(),)
+        )
+    );
     assert!(
         (({
             let __tmp_0: Value<table28_equal_operator_Ticket> =
@@ -332,27 +326,7 @@ comparisons!(
     },
 );
 pub fn test_1() {
-    let tickets: Value<CxxVector<table28_result_convertible_to_bool_Ticket>> =
-        Rc::new(RefCell::new({
-            object!(
-                __v,
-                CxxVector::<
-                    table28_result_convertible_to_bool_Ticket,
-                    CxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
-                >,
-                |__this| Constructor::constructor(
-                    __this,
-                    ((Rc::new(RefCell::new(CxxInitializerList::new([
-                        table28_result_convertible_to_bool_Ticket { number: 4 },
-                        table28_result_convertible_to_bool_Ticket { number: 7 },
-                        table28_result_convertible_to_bool_Ticket { number: 9 },
-                    ])))
-                    .as_pointer())
-                    .bind_parameter_object(),)
-                )
-            );
-            move_constructed(&__v.as_pointer())
-        }));
+    object!(tickets, std_vector_table28_result_convertible_to_bool_Ticket__std_allocator_table28_result_convertible_to_bool_Ticket__, |tickets| Constructor::constructor(Ptr::clone(&tickets.clone()), ((Rc::new(RefCell::new(CxxInitializerList::new([ table28_result_convertible_to_bool_Ticket { number : 4 , } , table28_result_convertible_to_bool_Ticket { number : 7 , } , table28_result_convertible_to_bool_Ticket { number : 9 , } , ] ) )).as_pointer()).bind_parameter_object(),)) );
     assert!(
         (({
             let __tmp_5: Value<table28_result_convertible_to_bool_Ticket> =
@@ -428,27 +402,7 @@ pub fn test_1() {
             )
         }
     });
-    let badges: Value<CxxVector<table28_result_convertible_to_bool_Badge>> =
-        Rc::new(RefCell::new({
-            object!(
-                __v,
-                CxxVector::<
-                    table28_result_convertible_to_bool_Badge,
-                    CxxStdAllocator<table28_result_convertible_to_bool_Badge>,
-                >,
-                |__this| Constructor::constructor(
-                    __this,
-                    ((Rc::new(RefCell::new(CxxInitializerList::new([
-                        table28_result_convertible_to_bool_Badge { id: 1 },
-                        table28_result_convertible_to_bool_Badge { id: 2 },
-                        table28_result_convertible_to_bool_Badge { id: 3 },
-                    ])))
-                    .as_pointer())
-                    .bind_parameter_object(),)
-                )
-            );
-            move_constructed(&__v.as_pointer())
-        }));
+    object!(badges, std_vector_table28_result_convertible_to_bool_Badge__std_allocator_table28_result_convertible_to_bool_Badge__, |badges| Constructor::constructor(Ptr::clone(&badges.clone()), ((Rc::new(RefCell::new(CxxInitializerList::new([ table28_result_convertible_to_bool_Badge { id : 1 , } , table28_result_convertible_to_bool_Badge { id : 2 , } , table28_result_convertible_to_bool_Badge { id : 3 , } , ] ) )).as_pointer()).bind_parameter_object(),)) );
     assert!(
         (({
             let __tmp_9: Value<i32> = Rc::new(RefCell::new(2));
@@ -581,26 +535,20 @@ pub fn test_3() {
             == 1)
     );
     assert!((less_calls_2.with(|rc| *rc.borrow()) == 2));
-    let versions: Value<CxxVector<table29_member_operator_Version>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<
-                table29_member_operator_Version,
-                CxxStdAllocator<table29_member_operator_Version>,
-            >,
-            |__this| Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    table29_member_operator_Version { major: 2, minor: 1 },
-                    table29_member_operator_Version { major: 1, minor: 9 },
-                    table29_member_operator_Version { major: 2, minor: 0 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),)
-            )
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        versions,
+        std_vector_table29_member_operator_Version__std_allocator_table29_member_operator_Version__,
+        |versions| Constructor::constructor(
+            Ptr::clone(&versions.clone()),
+            ((Rc::new(RefCell::new(CxxInitializerList::new([
+                table29_member_operator_Version { major: 2, minor: 1 },
+                table29_member_operator_Version { major: 1, minor: 9 },
+                table29_member_operator_Version { major: 2, minor: 0 },
+            ])))
+            .as_pointer())
+            .bind_parameter_object(),)
+        )
+    );
     {
         let mut __tmp_13 = { CxxVector::begin((versions.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((versions.as_pointer()).bind_lvalue()).iter_distance(&__tmp_13);
@@ -1089,27 +1037,7 @@ pub fn test_6() {
             .with(|__s| __s.level)
         } == 2)
     );
-    let priorities: Value<CxxVector<table29_result_convertible_to_bool_Priority>> =
-        Rc::new(RefCell::new({
-            object!(
-                __v,
-                CxxVector::<
-                    table29_result_convertible_to_bool_Priority,
-                    CxxStdAllocator<table29_result_convertible_to_bool_Priority>,
-                >,
-                |__this| Constructor::constructor(
-                    __this,
-                    ((Rc::new(RefCell::new(CxxInitializerList::new([
-                        table29_result_convertible_to_bool_Priority { level: 5 },
-                        table29_result_convertible_to_bool_Priority { level: 1 },
-                        table29_result_convertible_to_bool_Priority { level: 3 },
-                    ])))
-                    .as_pointer())
-                    .bind_parameter_object(),)
-                )
-            );
-            move_constructed(&__v.as_pointer())
-        }));
+    object!(priorities, std_vector_table29_result_convertible_to_bool_Priority__std_allocator_table29_result_convertible_to_bool_Priority__, |priorities| Constructor::constructor(Ptr::clone(&priorities.clone()), ((Rc::new(RefCell::new(CxxInitializerList::new([ table29_result_convertible_to_bool_Priority { level : 5 , } , table29_result_convertible_to_bool_Priority { level : 1 , } , table29_result_convertible_to_bool_Priority { level : 3 , } , ] ) )).as_pointer()).bind_parameter_object(),)) );
     {
         let mut __tmp_30 = { CxxVector::begin((priorities.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((priorities.as_pointer()).bind_lvalue()).iter_distance(&__tmp_30);

@@ -14,15 +14,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut vec_: UnsafeCxxVector<u8> = {
-        let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+    object!(
+        vec_,
+        std_vector_unsigned_char__std_allocator_unsigned_char__,
+        |vec_| Constructor::constructor(
+            vec_,
+            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8,]) }).bind_parameter_object(),)
+        )
+    );
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"bar.".as_ptr(),

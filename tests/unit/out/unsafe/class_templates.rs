@@ -37,12 +37,7 @@ impl MyContainer_int_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
     }
 }
 #[repr(C)]
@@ -75,12 +70,7 @@ impl MyContainer_char_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write({
-            let mut __v: UnsafeCxxVector<libc::c_char, UnsafeCxxStdAllocator<libc::c_char>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
     }
 }
 #[repr(C)]
@@ -113,12 +103,7 @@ impl MyContainer_float_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).vec_).write({
-            let mut __v: UnsafeCxxVector<f32, UnsafeCxxStdAllocator<f32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
     }
 }
 #[repr(C)]
@@ -234,12 +219,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ev: UnsafeCxxVector<Elem> = {
-        let mut __v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(ev, std_vector_Elem__std_allocator_Elem__, |ev| {
+        DefaultConstructible::default_constructor(ev)
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut ev).bind_lvalue(),
         (&mut { Elem { i: 2 } }).bind_rvalue(),

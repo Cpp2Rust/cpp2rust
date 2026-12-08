@@ -21,29 +21,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut rows: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
-        let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut {
-                UnsafeCxxInitializerList::new([{
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    Constructor::constructor(
-                        &raw mut __v,
-                        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                            .bind_parameter_object(),),
-                    );
-                    __v
-                }])
-            })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+    object!(rows, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |rows| Constructor::constructor(rows, ((&mut { UnsafeCxxInitializerList::new({ let mut __v: [ UnsafeCxxVector<i32> ; 1]  = ZeroInitialization::zero_init(); { Constructor::constructor(&raw mut (*&raw mut __v)[0], ((&mut { UnsafeCxxInitializerList::new([ 1 , 2 , 3 , ] )  }).bind_parameter_object(),)) ;
+} ;
+__v } )  }).bind_parameter_object(),)) );
     UnsafeCxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
     let mut calls: i32 = 0;
     let mut alias: *mut UnsafeCxxVector<UnsafeCxxVector<i32>> =
@@ -51,22 +31,25 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0 = { select_rows_0(alias, (&mut calls as *mut i32)) };
         let mut __init: UnsafeCxxVector<i32> = {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, ());
-            UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::insert_iterators(
-                LvalueRef::bind(&raw mut __v),
-                UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::end(LvalueRef::bind(
-                    &raw mut __v,
-                )),
-                UnsafeCxxVector::data(
-                    (&mut *UnsafeCxxVector::element((alias).bind_lvalue(), 0_usize)).bind_lvalue(),
-                ),
-                UnsafeCxxVector::data(
-                    (&mut *UnsafeCxxVector::element((alias).bind_lvalue(), 0_usize)).bind_lvalue(),
-                )
-                .offset((3) as isize),
-            );
+            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+            {
+                Constructor::constructor(&raw mut __v, ());
+                UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::insert_iterators(
+                    &raw mut __v.bind_lvalue(),
+                    UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::end(
+                        &raw mut __v.bind_lvalue(),
+                    ),
+                    UnsafeCxxVector::data(
+                        (&mut *UnsafeCxxVector::element((alias).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                    ),
+                    UnsafeCxxVector::data(
+                        (&mut *UnsafeCxxVector::element((alias).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                    )
+                    .offset((3) as isize),
+                );
+            };
             __v
         };
         UnsafeCxxVector::push_back_rvalue(

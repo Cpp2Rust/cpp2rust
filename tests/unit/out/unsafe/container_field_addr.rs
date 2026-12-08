@@ -20,12 +20,7 @@ pub struct S {
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).v);
     }
 }
 pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32>, mut k: i32) {

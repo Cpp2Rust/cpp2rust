@@ -39,10 +39,9 @@ fn main_0() -> i32 {
         let mut c: i8 = (c.iter_deref().read());
         printf!(b"%c\n", (c as i32));
     }
-    let v: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_int_ptr__std_allocator_int_ptr__, |v| {
+        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    });
     match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
         (__tmp_0,) => CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),

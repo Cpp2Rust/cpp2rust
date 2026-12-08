@@ -11,13 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |v| DefaultConstructible::default_constructor(Ptr::clone(&v.clone())) );
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
     CxxVector::resize(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
@@ -74,12 +68,12 @@ fn main_0() -> i32 {
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                CopyConstructible::copy_constructor(__this, (v2.iter_deref()).bind_lvalue_const())
-            });
-            move_constructed(&__v.as_pointer())
-        }));
+        object!(v2, std_vector_int__std_allocator_int__, |v2| {
+            CopyConstructible::copy_constructor(
+                Ptr::clone(&v2.clone()),
+                (v2.iter_deref()).bind_lvalue_const(),
+            )
+        });
         'loop_: for i in IterRange::new(
             CxxVector::begin((v2.as_pointer()).bind_lvalue()),
             CxxVector::end((v2.as_pointer()).bind_lvalue()),

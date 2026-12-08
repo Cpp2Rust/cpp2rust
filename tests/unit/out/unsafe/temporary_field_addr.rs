@@ -18,12 +18,7 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).values);
     }
 }
 #[repr(C)]
@@ -39,41 +34,26 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).values);
         Inner::constructor_1(&raw mut (*this).inner);
         (&raw mut (*this).name).write([(0 as libc::c_char); 8]);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
-    __return.write(Outer {
-        values: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
+    {
+        Constructor::constructor(
+            &raw mut (*__return).values,
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+        );
+        {
             Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+                &raw mut (*&raw mut (*__return).inner).values,
+                ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
             );
-            __v
-        },
-        inner: Inner {
-            values: {
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                Constructor::constructor(
-                    &raw mut __v,
-                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
-                );
-                __v
-            },
-        },
-        name: std::mem::transmute(*b"abc\0\0\0\0\0"),
-    });
+        };
+        (&raw mut (*__return).name).write(std::mem::transmute(*b"abc\0\0\0\0\0"));
+    };
     return;
 }
 pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32>) -> i32 {
@@ -140,35 +120,31 @@ unsafe fn main_0() -> i32 {
             .cast_const(),
         )
     };
-    let mut aggregate: i32 =
+    let mut aggregate: i32 = {
+        let mut __tmp_4: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &Outer {
-                values: {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
+            &(*{
+                {
                     Constructor::constructor(
-                        &raw mut __v,
+                        &raw mut (*&raw mut __tmp_4).values,
                         ((&mut { UnsafeCxxInitializerList::new([7]) }).bind_parameter_object(),),
                     );
-                    __v
-                },
-                inner: Inner {
-                    values: {
-                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                            ZeroInitialization::zero_init();
+                    {
                         Constructor::constructor(
-                            &raw mut __v,
+                            &raw mut (*&raw mut (*&raw mut __tmp_4).inner).values,
                             ((&mut { UnsafeCxxInitializerList::new([8, 9]) })
                                 .bind_parameter_object(),),
                         );
-                        __v
-                    },
-                },
-                name: std::mem::transmute(*b"x\0\0\0\0\0\0\0"),
-            }
+                    };
+                    (&raw mut (*&raw mut __tmp_4).name)
+                        .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
+                };
+                &mut __tmp_4
+            })
             .inner
             .values,
-        );
+        )
+    };
     libc::printf(
         c"%d %d %d %zu %d %d\n".as_ptr() as *const libc::c_char,
         (member),

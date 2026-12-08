@@ -19,12 +19,7 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor(&raw mut (*this).data);
     }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}

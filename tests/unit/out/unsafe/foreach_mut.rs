@@ -14,12 +14,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v1: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v1, std_vector_int__std_allocator_int__, |v1| {
+        DefaultConstructible::default_constructor(v1)
+    });
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 2).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 3).bind_rvalue());
@@ -52,12 +49,9 @@ unsafe fn main_0() -> i32 {
         let x: *const i32 = &(*x.iter_deref());
         sum += (*x);
     }
-    let mut v2: UnsafeCxxVector<*mut i32> = {
-        let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v2, std_vector_int_ptr__std_allocator_int_ptr__, |v2| {
+        DefaultConstructible::default_constructor(v2)
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut v2).bind_lvalue(),
         (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)) as *mut i32) })

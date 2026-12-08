@@ -43,12 +43,9 @@ unsafe fn main_0() -> i32 {
         let mut c: libc::c_char = (*c.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
-    let mut v: UnsafeCxxVector<*mut i32> = {
-        let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, std_vector_int_ptr__std_allocator_int_ptr__, |v| {
+        DefaultConstructible::default_constructor(v)
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind_rvalue(),

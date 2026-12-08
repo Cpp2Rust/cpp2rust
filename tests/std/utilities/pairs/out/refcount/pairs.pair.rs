@@ -50,18 +50,15 @@ pub fn test_1() {
             })
         })
     );
-    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    2_usize,
-                    (Rc::new(RefCell::new(7)).as_pointer()).bind_lvalue_const(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(values, std_vector_int__std_allocator_int__, |values| {
+        Constructor::constructor(
+            Ptr::clone(&values.clone()),
+            (
+                2_usize,
+                (Rc::new(RefCell::new(7)).as_pointer()).bind_lvalue_const(),
+            ),
+        )
+    });
     let copied: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
         Rc::new(RefCell::new(3)),
@@ -96,24 +93,20 @@ pub fn test_2() {
         Rc::new(RefCell::new(Ptr::alloc(81).to_owned_opt())),
     )));
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
-    let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new({
-        object!(__first, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
-        ));
-        object!(__second, Option<Value<i32>>, |__this| {
+    object!(
+        converted,
+        std_pair_long__std_unique_ptr_int__std_default_delete_int___,
+        |converted| {
             ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<Option<Value<i32>>>::bind(
-                    (*source.borrow()).1.as_pointer(),
-                ),),
-            )
-        });
-        (
-            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-        )
-    }));
+                Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
+            );
+            ConstructibleFrom::construct(
+                Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
+            );
+        }
+    );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
     assert!(((({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) == 81));

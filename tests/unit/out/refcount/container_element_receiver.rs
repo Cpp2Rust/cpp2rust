@@ -69,33 +69,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
-    let h: Value<Holder> = Rc::new(RefCell::new(Holder {
-        ref_: v.as_pointer(),
-        vec_: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(v, std_vector_int__std_allocator_int__, |v| {
+        Constructor::constructor(
+            Ptr::clone(&v.clone()),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        )
+    });
+    object!(h, Holder, |h| {
+        (field_ptr!(h.clone(), ref_)).write(v.as_pointer());
+        Constructor::constructor(
+            Ptr::clone(&field_ptr!(h.clone(), vec_)),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+    });
     assert!(
         ((CxxVector::data((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).read()) == 1)
     );

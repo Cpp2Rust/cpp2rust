@@ -54,12 +54,9 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    let values: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 7).bind_lvalue_const()));
-        __v
-    };
+    object!(values, std_vector_int__std_allocator_int__, |values| {
+        Constructor::constructor(values, (2_usize, (&mut 7).bind_lvalue_const()))
+    });
     let mut copied: (UnsafeCxxVector<i32>, i32) = ((values).clone(), 3);
     assert!(((UnsafeCxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
@@ -83,22 +80,20 @@ pub unsafe fn test_2() {
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    let mut converted: (i64, Option<Box<i32>>) = {
-        object!(__first, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (RvalueRef::<i32>::bind(&raw mut source.0),)
-        ));
-        object!(__second, Option<Box<i32>>, |__this| {
+    object!(
+        converted,
+        std_pair_long__std_unique_ptr_int__std_default_delete_int___,
+        |converted| {
             ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<Option<Box<i32>>>::bind(&raw mut source.1),),
-            )
-        });
-        (
-            move_constructed(&raw mut __first),
-            move_constructed(&raw mut __second),
-        )
-    };
+                &raw mut (*converted).0,
+                ((&raw mut source.0).bind_rvalue(),),
+            );
+            ConstructibleFrom::construct(
+                &raw mut (*converted).1,
+                ((&raw mut source.1).bind_rvalue(),),
+            );
+        }
+    );
     assert!(((converted.0) == (0_i64)));
     assert!(
         ((converted

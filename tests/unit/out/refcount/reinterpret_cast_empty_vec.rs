@@ -11,10 +11,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<u32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        v,
+        std_vector_unsigned_int__std_allocator_unsigned_int__,
+        |v| DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    );
     let mut bytes: Ptr<u16> =
         CxxVector::data((v.as_pointer()).bind_lvalue()).reinterpret_cast::<u16>();
     return 0;

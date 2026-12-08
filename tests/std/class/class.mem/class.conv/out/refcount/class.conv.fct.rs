@@ -102,28 +102,16 @@ pub fn test_1() {
             }),
         )),
     )));
-    let converted: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new({
-        object!(__first, i32, |__this| ConstructibleFrom::construct(
-            __this,
-            (
-                LvalueRef::<Const<p2_implicit_conversion_function_Ratio>>::bind(
-                    (*source.borrow()).0.as_pointer()
-                ),
-            )
-        ));
-        object!(__second, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (
-                LvalueRef::<Const<p2_implicit_conversion_function_Ratio>>::bind(
-                    (*source.borrow()).1.as_pointer()
-                ),
-            )
-        ));
-        (
-            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-        )
-    }));
+    object!(converted, std_pair_int__long_, |converted| {
+        ConstructibleFrom::construct(
+            Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+            ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
+        );
+        ConstructibleFrom::construct(
+            Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+            ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
+        );
+    });
     assert!(
         ({
             ((*(*converted.borrow()).0.borrow()) == 4)

@@ -14,14 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
-        let mut __v: UnsafeCxxVector<
-            UnsafeCxxVector<i32>,
-            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-        > = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |v| DefaultConstructible::default_constructor(v) );
     UnsafeCxxVector::resize((&mut v).bind_lvalue(), 2_usize);
     UnsafeCxxVector::resize(
         (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
@@ -73,15 +66,9 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut v2: UnsafeCxxVector<i32> = {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            CopyConstructible::copy_constructor(
-                &raw mut __v,
-                (v2.iter_deref()).bind_lvalue_const(),
-            );
-            __v
-        };
+        object!(v2, std_vector_int__std_allocator_int__, |v2| {
+            CopyConstructible::copy_constructor(v2, (v2.iter_deref()).bind_lvalue_const())
+        });
         'loop_: for i in IterRange::new(
             UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
             UnsafeCxxVector::end((&mut v2).bind_lvalue()),
