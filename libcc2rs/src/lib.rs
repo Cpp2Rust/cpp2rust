@@ -146,13 +146,13 @@ pub use libcc2rs_macros::{
     ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
     CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, CppRecord,
     CppRecordUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
-    DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
-    MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial,
-    TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
-    TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
-    assign, assign_unsafe, comparisons, comparisons_unsafe, goto, goto_block, lambda,
-    lambda_unsafe, switch,
+    DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, IsCopyConstructible,
+    IsNothrowMoveConstructible, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
+    Swappable, SwappableUnsafe, Trivial, TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
+    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization,
+    ZeroInitializationUnsafe, assign, assign_unsafe, comparisons, comparisons_unsafe, goto,
+    goto_block, lambda, lambda_unsafe, switch,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart

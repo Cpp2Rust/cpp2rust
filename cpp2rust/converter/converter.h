@@ -989,7 +989,13 @@ protected:
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
-  void AddTypeTraits(const clang::RecordDecl *decl);
+  struct TypeTraitValue {
+    const char *derive;
+    const char *attribute;
+    bool value;
+  };
+
+  std::vector<TypeTraitValue> EvaluateTypeTraits(const clang::RecordDecl *decl);
 
   virtual void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
                                    const clang::CXXConstructorDecl *ctor);
