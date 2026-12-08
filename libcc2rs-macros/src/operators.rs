@@ -6,7 +6,7 @@ use proc_macro2::{Span, TokenStream as TokenStream2};
 use quote::{format_ident, quote};
 use syn::parse::{Parse, ParseStream};
 use syn::punctuated::Punctuated;
-use syn::{Expr, ExprClosure, Ident, Pat, ReturnType, Token, Type, parse_macro_input};
+use syn::{Expr, ExprClosure, Generics, Ident, Pat, ReturnType, Token, Type, parse_macro_input};
 
 struct Relation {
     method: &'static str,
@@ -177,7 +177,18 @@ fn parse_entry(expr: Expr) -> syn::Result<Entry> {
     })
 }
 
+fn block_contents(body: &Expr) -> TokenStream2 {
+    match body {
+        Expr::Block(block) if block.attrs.is_empty() && block.label.is_none() => {
+            let stmts = &block.block.stmts;
+            quote!(#(#stmts)*)
+        }
+        _ => quote!(#body),
+    }
+}
+
 struct Operators {
+    generics: Generics,
     lhs: Type,
     rhs: Option<Type>,
     entries: Vec<Entry>,
@@ -185,6 +196,11 @@ struct Operators {
 
 impl Parse for Operators {
     fn parse(input: ParseStream) -> syn::Result<Self> {
+        let generics = if input.peek(Token![<]) {
+            input.parse()?
+        } else {
+            Generics::default()
+        };
         let lhs = input.parse()?;
         input.parse::<Token![,]>()?;
         let rhs = if input.peek(Ident) && input.peek2(Token![=]) {
@@ -198,7 +214,12 @@ impl Parse for Operators {
             .into_iter()
             .map(parse_entry)
             .collect::<syn::Result<_>>()?;
-        Ok(Operators { lhs, rhs, entries })
+        Ok(Operators {
+            generics,
+            lhs,
+            rhs,
+            entries,
+        })
     }
 }
 
@@ -298,7 +319,7 @@ impl Expander<'_> {
         let ptr_a = self.model.pointer(a, &quote!(Self), Operand::Const);
         let ptr_b = self.model.pointer(b, rhs, Operand::Const);
         let method = &entry.method;
-        let body = &entry.body;
+        let body = block_contents(&entry.body);
         let (slot_param, output) = match (slot, &entry.result) {
             (Some(ty), _) => {
                 let slot = &entry.params[0];
@@ -426,7 +447,7 @@ impl Expander<'_> {
             (quote!(), quote!())
         };
         let method = &entry.method;
-        let body = &entry.body;
+        let body = block_contents(&entry.body);
         let result = format_ident!("{}", operator.result);
         Ok(Some(quote! {
             type #result = #ty;
@@ -472,10 +493,11 @@ impl Expander<'_> {
             }
         }
         let lhs = &self.operators.lhs;
+        let (impl_generics, _, where_clause) = self.operators.generics.split_for_impl();
         let impls = impls.into_iter().map(|(name, items)| {
             let trait_path = self.model.trait_path(name, &self.operators.rhs);
             quote! {
-                impl #trait_path for #lhs {
+                impl #impl_generics #trait_path for #lhs #where_clause {
                     #(#items)*
                 }
             }

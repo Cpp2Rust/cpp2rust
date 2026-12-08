@@ -141,6 +141,11 @@ impl<T: FnSig> FnPtr<T> {
     }
 
     #[inline]
+    pub(crate) fn address(&self) -> usize {
+        self.addr
+    }
+
+    #[inline]
     pub fn is_null(&self) -> bool {
         self.addr == 0
     }
@@ -492,6 +497,30 @@ impl<T: FnSig> PartialEq for FnPtr<T> {
 }
 
 impl<T: FnSig> Eq for FnPtr<T> {}
+
+libcc2rs_macros::operators!(
+    <T: FnSig> FnPtr<T>,
+    is_less = |a, b| a.with(|a| b.with(|b| a.address() < b.address())),
+    is_greater = |a, b| a.with(|a| b.with(|b| a.address() > b.address())),
+    is_less_equal = |a, b| a.with(|a| b.with(|b| a.address() <= b.address())),
+    is_greater_equal = |a, b| a.with(|a| b.with(|b| a.address() >= b.address())),
+    three_way = |a, b| -> crate::StrongOrdering {
+        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.address().cmp(&b.address()))))
+    },
+    logical_not = |a| -> bool { a.with(FnPtr::is_null) },
+);
+
+libcc2rs_macros::operators_unsafe!(
+    <T: FnSig> FnPtr<T>,
+    is_less = |a, b| unsafe { (*a).address() < (*b).address() },
+    is_greater = |a, b| unsafe { (*a).address() > (*b).address() },
+    is_less_equal = |a, b| unsafe { (*a).address() <= (*b).address() },
+    is_greater_equal = |a, b| unsafe { (*a).address() >= (*b).address() },
+    three_way = |a, b| -> crate::StrongOrdering {
+        unsafe { crate::StrongOrdering::from((*a).address().cmp(&(*b).address())) }
+    },
+    logical_not = |a| -> bool { unsafe { (*a).is_null() } },
+);
 
 impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {
     type EqualResult = bool;
