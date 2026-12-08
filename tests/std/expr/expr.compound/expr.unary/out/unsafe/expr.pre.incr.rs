@@ -15,7 +15,8 @@ pub struct p1_result_is_updated_operand_Counter {
 }
 pub unsafe fn test_0() {
     let mut x: i32 = 0;
-    let r: *mut i32 = &mut TrivialPrefixIncrement::prefix_increment(&mut x);
+    let r: *mut i32 =
+        &mut (*(PrefixIncrement::prefix_increment((&mut x).bind_lvalue()).as_ptr() as *mut i32));
     (*r) = 5;
     assert!(((x) == (5)));
     assert!(((r) == (&mut x as *mut i32)));
@@ -30,7 +31,8 @@ pub unsafe fn test_0() {
     assert!(((t) == (2)) && ((x) == (2)));
     let mut a: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = a.as_mut_ptr();
-    let q: *mut *mut i32 = &mut TrivialPrefixIncrement::prefix_increment(&mut p);
+    let q: *mut *mut i32 = &mut (*(PrefixIncrement::prefix_increment((&mut p).bind_lvalue())
+        .as_ptr() as *mut *mut i32));
     assert!(((q) == (&mut p as *mut *mut i32)));
     assert!(((*(*q)) == (2)));
     assert!(((*TrivialPrefixIncrement::prefix_increment(&mut p)) == (3)));
@@ -55,7 +57,8 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     let mut counter: u32 = 0_u32;
-    let pre: *mut u32 = &mut TrivialPrefixDecrement::prefix_decrement(&mut counter);
+    let pre: *mut u32 = &mut (*(PrefixDecrement::prefix_decrement((&mut counter).bind_lvalue())
+        .as_ptr() as *mut u32));
     assert!(((pre) == (&mut counter as *mut u32)) && ((counter) == (!0_u32)));
     let mut x: i32 = 5;
     let r: *mut i32 = &mut x;

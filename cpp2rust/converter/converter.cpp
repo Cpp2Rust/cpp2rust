@@ -3837,7 +3837,8 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
     return false;
   }
   auto *sub_expr = expr->getSubExpr();
-  if (sub_expr->getType()->isScalarType() && !isAddrOf() && !isLValue()) {
+  if (sub_expr->getType()->isScalarType() &&
+      (expr->isPostfix() || isVoid() || isRValue())) {
     auto call = std::format(
         "{}::{}",
         expr->isPrefix() ? (expr->isIncrementOp() ? "TrivialPrefixIncrement"
@@ -5840,7 +5841,7 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
   PushExprKind push(*this,
                     IsReferenceType(expr) || qual_type->isFunctionPointerType()
                         ? ExprKind::AddrOf
-                    : qual_type->isReferenceType() ? ExprKind::RValue
+                    : qual_type->isReferenceType() ? ExprKind::LValue
                                                    : ExprKind::FreshRValue);
   ScopedPush init_type(curr_init_type_, qual_type);
   Convert(expr, qual_type);

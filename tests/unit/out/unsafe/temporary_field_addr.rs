@@ -78,20 +78,20 @@ unsafe fn main_0() -> i32 {
     let mut member: i32 = {
         let mut __tmp_0: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 make_0(&raw mut __tmp_0, &mut calls);
                 &mut __tmp_0
-            })
+            }))
             .values,
         )
     };
     let mut nested: i32 = {
         let mut __tmp_1: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 make_0(&raw mut __tmp_1, &mut calls);
                 &mut __tmp_1
-            })
+            }))
             .inner
             .values,
         )
@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
     let mut aggregate: i32 = {
         let mut __tmp_4: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 {
                     Constructor::constructor(
                         (&raw mut (*&raw mut __tmp_4).values),
@@ -140,7 +140,7 @@ unsafe fn main_0() -> i32 {
                         .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
                 };
                 &mut __tmp_4
-            })
+            }))
             .inner
             .values,
         )

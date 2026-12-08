@@ -55,10 +55,10 @@ unsafe fn main_0() -> i32 {
         H::constructor_1(
             h,
             LvalueRef::bind(
-                &(*{
+                &(*({
                     make_0(&raw mut __tmp_0);
                     &mut __tmp_0
-                })
+                }))
                 .values,
             ),
         )
