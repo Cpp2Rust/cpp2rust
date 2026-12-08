@@ -183,8 +183,8 @@ fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
     a0.clone()
 }
 
-unsafe fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    move_constructed(&mut *a0)
+unsafe fn f28(ret: *mut Vec<libc::c_char>, a0: &mut Vec<libc::c_char>) {
+    MoveConstructible::move_constructor(ret, (&raw mut *a0).bind_rvalue())
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {

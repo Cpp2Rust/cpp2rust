@@ -55,9 +55,9 @@ fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>)
     a0.push(move_constructed(&a1))
 }
 
-fn f9<T1>(a0: Ptr<Vec<T1>>) -> Vec<T1>
+fn f9<T1>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
-    Vec<T1>: MoveConstructible + ZeroInitialization,
+    Vec<T1>: MoveConstructible,
 {
-    move_constructed(&a0)
+    MoveConstructible::move_constructor(ret, a0.bind_rvalue())
 }

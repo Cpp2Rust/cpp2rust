@@ -88,8 +88,8 @@ fn f17<T1: LessThanComparable, T2>(
     a0.find(&a1)
 }
 
-unsafe fn f24<T1, T2>(a0: &mut UnsafeMap<T1, (T1, T2)>) -> UnsafeMap<T1, (T1, T2)> {
-    move_constructed(&mut *a0)
+unsafe fn f24<T1, T2>(ret: *mut UnsafeMap<T1, (T1, T2)>, a0: &mut UnsafeMap<T1, (T1, T2)>) {
+    MoveConstructible::move_constructor(ret, (&raw mut *a0).bind_rvalue())
 }
 
 unsafe fn f25<'a, T1, T2>(

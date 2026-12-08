@@ -178,8 +178,8 @@ fn f27(a0: Vec<i8>) -> Vec<i8> {
     a0
 }
 
-fn f28(a0: Ptr<Vec<i8>>) -> Vec<i8> {
-    move_constructed(&a0)
+fn f28(ret: Ptr<Vec<i8>>, a0: Ptr<Vec<i8>>) {
+    MoveConstructible::move_constructor(ret, a0.bind_rvalue())
 }
 
 fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {

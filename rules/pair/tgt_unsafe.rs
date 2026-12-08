@@ -83,47 +83,29 @@ where
 }
 
 unsafe fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(RvalueRef<T3>,)>,
+    T2: ConstructibleFrom<(RvalueRef<T4>,)>,
     T3,
     T4,
 >(
+    ret: *mut (T1, T2),
     a0: &mut (T3, T4),
-) -> (T1, T2) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (RvalueRef::<T3>::bind(&raw mut a0.0),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (RvalueRef::<T4>::bind(&raw mut a0.1),)
-    ));
-    (
-        move_constructed(&raw mut __first),
-        move_constructed(&raw mut __second),
-    )
+) {
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>,
     T3,
     T4,
 >(
+    ret: *mut (T1, T2),
     a0: &(T3, T4),
-) -> (T1, T2) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<Const<T3>>::bind(&raw const a0.0),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<Const<T4>>::bind(&raw const a0.1),)
-    ));
-    (
-        move_constructed(&raw mut __first),
-        move_constructed(&raw mut __second),
-    )
+) {
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
 }
 
 unsafe fn f25<
@@ -238,23 +220,14 @@ unsafe fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 unsafe fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ZeroInitialization + MoveConstructible,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ZeroInitialization + MoveConstructible,
+    T1: ConstructibleFrom<(LvalueRef<T3>,)>,
+    T2: ConstructibleFrom<(LvalueRef<T4>,)>,
     T3,
     T4,
 >(
+    ret: *mut (T1, T2),
     a0: &mut (T3, T4),
-) -> (T1, T2) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<T3>::bind(&raw mut a0.0),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<T4>::bind(&raw mut a0.1),)
-    ));
-    (
-        move_constructed(&raw mut __first),
-        move_constructed(&raw mut __second),
-    )
+) {
+    ConstructibleFrom::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
+    ConstructibleFrom::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
 }

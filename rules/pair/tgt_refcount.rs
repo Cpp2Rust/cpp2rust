@@ -97,53 +97,41 @@ where
 }
 
 fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ZeroInitialization + MoveConstructible + Destructible,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ZeroInitialization + MoveConstructible + Destructible,
+    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ByteRepr,
+    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
-) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (RvalueRef::<T3>::bind(a0.0.as_pointer()),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (RvalueRef::<T4>::bind(a0.1.as_pointer()),)
-    ));
-    (
-        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-    )
+) {
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_rvalue(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_rvalue(),),
+    );
 }
 
 fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>
-        + ZeroInitialization
-        + MoveConstructible
-        + Destructible,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
-        + ZeroInitialization
-        + MoveConstructible
-        + Destructible,
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + ByteRepr,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
-) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<Const<T3>>::bind(a0.0.as_pointer()),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<Const<T4>>::bind(a0.1.as_pointer()),)
-    ));
-    (
-        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-    )
+) {
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue_const(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue_const(),),
+    );
 }
 
 fn f25<
@@ -222,25 +210,22 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ZeroInitialization + MoveConstructible + Destructible,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ZeroInitialization + MoveConstructible + Destructible,
+    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ByteRepr,
+    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
-) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<T3>::bind(a0.0.as_pointer()),)
-    ));
-    object!(__second, T2, |__this| ConstructibleFrom::construct(
-        __this,
-        (LvalueRef::<T4>::bind(a0.1.as_pointer()),)
-    ));
-    (
-        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-    )
+) {
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue(),),
+    );
+    ConstructibleFrom::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue(),),
+    );
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(

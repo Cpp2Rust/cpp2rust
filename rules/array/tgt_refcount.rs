@@ -2,8 +2,6 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use libcc2rs::*;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn t1<T1: DefaultConstructible + ZeroInitialization, const T2: usize>() -> Box<[T1]> {
     Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| {
@@ -32,16 +30,14 @@ fn f3<T1>(a0: Ptr<T1>) -> Ptr<T1> {
 }
 
 fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
+    ret: Ptr<Box<[T1]>>,
     a0: Ptr<T1>,
-) -> Box<[T1]> {
-    let __v: Value<Box<[T1]>> = Rc::new(RefCell::new(
-        (0..T2).map(|_| ZeroInitialization::zero_init()).collect(),
-    ));
-    let __p: Ptr<T1> = __v.decay();
+) {
+    ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
+    let __p: Ptr<T1> = ret.decay();
     for __i in 0..T2 {
         Constructor::constructor(__p.offset(__i), (RvalueRef::<T1>::bind(a0.offset(__i)),));
     }
-    Rc::try_unwrap(__v).ok().unwrap().into_inner()
 }
 
 fn f5<T1: MoveAssignable + ByteRepr, const T2: usize>(
