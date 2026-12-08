@@ -155,11 +155,7 @@ fn f78<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
 }
 
 fn f79<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -169,10 +165,7 @@ fn f79<
     CxxVector::insert(a0, a1, a2)
 }
 
-fn f80<
-    T1: Destructible + CopyConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
-    T2: 'static,
->(
+fn f80<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T1>>,
 ) {
@@ -264,11 +257,7 @@ fn f101<
 }
 
 fn f102<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -334,11 +323,7 @@ fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'st
 }
 
 fn f115<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -350,11 +335,7 @@ fn f115<
 }
 
 fn f116<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
