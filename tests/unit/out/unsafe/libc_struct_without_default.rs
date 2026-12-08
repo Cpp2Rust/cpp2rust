@@ -8,11 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -27,9 +25,9 @@ impl UserDefined {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }

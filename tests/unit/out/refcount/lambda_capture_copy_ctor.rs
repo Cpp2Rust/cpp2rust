@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, Destructible, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]
@@ -47,9 +45,7 @@ impl Default for Counted {
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Dropped >>)]
 #[constructor(constructor_3, RvalueRef<Dropped >)]

@@ -10,15 +10,14 @@ thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
+    TypeTraits,
     CppRecord,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -39,9 +38,8 @@ impl Counted {
     }
 }
 #[derive(
-    CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable, TypeTraits,
+    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -71,15 +69,14 @@ impl Default for NonConst {
     }
 }
 #[derive(
+    TypeTraits,
     CppRecord,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -99,8 +96,7 @@ impl Ignored {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
-#[is_copy_constructible]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct Holder {
@@ -113,9 +109,9 @@ pub struct Holder {
     pub arr: Box<[Counted]>,
 }
 impl Holder {}
-#[derive(CppRecord, DefaultInitializable, Memberwise, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -134,9 +130,9 @@ impl Box_int_ {
         field!(this, val).write(o.with(|__s| __s.val));
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[byte_size(4)]
 pub struct Owner {
@@ -146,15 +142,14 @@ pub struct Owner {
 }
 impl Owner {}
 #[derive(
+    TypeTraits,
     CppRecord,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -175,9 +170,9 @@ impl OutOfLine {
     }
 }
 impl OutOfLine {}
-#[derive(CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(
+    TypeTraits, CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[byte_size(4)]
@@ -225,9 +220,7 @@ pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
     return;
 }
-#[derive(CppRecord, Destructible, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -250,13 +243,12 @@ impl SelfPtr {
         field!(this, self_).write((this).clone());
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct EmptyBase {}
-#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
-#[is_copy_constructible]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -59,9 +59,9 @@ pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: Ptr<i32>) {
 pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     return (s).clone();
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

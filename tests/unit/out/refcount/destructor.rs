@@ -9,18 +9,11 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static global_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct S {}
@@ -29,6 +22,8 @@ impl Destructible for S {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -38,10 +33,7 @@ impl Destructible for S {
     Memberwise,
     CopyConstructible,
     Movable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Defaulted {
@@ -50,6 +42,8 @@ pub struct Defaulted {
     #[destroy]
     pub s: S,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -60,10 +54,7 @@ pub struct Defaulted {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(1)]
 pub struct Middle {
@@ -72,6 +63,8 @@ pub struct Middle {
     #[destroy]
     pub s: S,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -82,10 +75,7 @@ pub struct Middle {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct Outer {
@@ -94,6 +84,8 @@ pub struct Outer {
     #[destroy]
     pub m: Middle,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -104,10 +96,7 @@ pub struct Outer {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(3)]
 pub struct ArrayMember {
@@ -117,18 +106,11 @@ pub struct ArrayMember {
     #[destroy]
     pub items: Box<[S]>,
 }
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct EmptyBody {
@@ -141,18 +123,11 @@ impl Destructible for EmptyBody {
         Destructible::destroy(field_ptr!(this, s));
     }
 }
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Templated_char_ {
@@ -169,18 +144,11 @@ impl Destructible for Templated_char_ {
         });
     }
 }
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Templated_int_ {
@@ -197,18 +165,11 @@ impl Destructible for Templated_int_ {
         });
     }
 }
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Copied {
@@ -227,18 +188,11 @@ thread_local!(
 thread_local!(
     pub static order_count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Tagged {
@@ -252,6 +206,8 @@ impl Destructible for Tagged {
             this.with(|__s| __s.tag);
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -262,10 +218,7 @@ impl Destructible for Tagged {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(20)]
 pub struct Ordered {

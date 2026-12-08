@@ -6,18 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
 pub struct Element {

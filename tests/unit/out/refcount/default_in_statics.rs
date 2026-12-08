@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Inner {
     #[offset(0)]
@@ -17,9 +17,9 @@ pub struct Inner {
     #[byte_size(8)]
     pub name: Ptr<i8>,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(88)]
 pub struct Outer {
     #[offset(0)]
@@ -47,9 +47,9 @@ pub struct Outer {
     #[byte_size(8)]
     pub fn_: FnPtr<fn(i32) -> i32>,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Foo {
     #[offset(0)]

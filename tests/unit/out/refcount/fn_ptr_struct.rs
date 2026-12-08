@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Handler {
     #[offset(0)]
@@ -23,9 +23,9 @@ pub fn double_it_0(mut x: i32) -> i32 {
 pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct S {}
 impl S {
@@ -39,7 +39,7 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<MoveOnly >)]
 #[byte_size(4)]

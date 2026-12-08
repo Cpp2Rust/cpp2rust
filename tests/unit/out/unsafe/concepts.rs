@@ -13,9 +13,9 @@ const _: () = assert!(
     "sizeof(int) == 4"
 );
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Sized {}
 impl Sized {
     pub unsafe fn size(this: *mut Self) -> i32 {

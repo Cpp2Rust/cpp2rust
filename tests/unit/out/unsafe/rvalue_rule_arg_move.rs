@@ -10,8 +10,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
-#[is_copy_constructible]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

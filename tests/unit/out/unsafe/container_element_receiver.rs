@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     VaArg,
@@ -18,10 +20,7 @@ use std::rc::Rc;
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_constructor)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,

@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -16,10 +18,7 @@ use std::rc::{Rc, Weak};
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_constructor)]
 #[byte_size(32)]
 pub struct Holder {

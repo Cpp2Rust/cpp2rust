@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_defaulted_three_way_Version {
     #[offset(0)]
@@ -147,9 +147,9 @@ pub fn test_0() {
 thread_local!(
     pub static three_way_calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_user_written_three_way_Money {
     #[offset(0)]
@@ -239,9 +239,9 @@ pub fn test_2() {
     );
     assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_weaker_category_Temperature {
     #[offset(0)]
@@ -318,9 +318,9 @@ pub fn test_3() {
         ({ p1_weaker_category_Temperature::operator_cmp(warm.as_pointer(), cold.as_pointer(),) })
     ));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_three_way_without_equality_Rank {
     #[offset(0)]

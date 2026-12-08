@@ -8,9 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_memberwise_in_declaration_order_Date {
     pub year: i32,
     pub month: i32,
@@ -146,9 +146,9 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_common_comparison_category_Reading {
     pub sensor: i32,
     pub value: f64,
@@ -249,9 +249,9 @@ pub unsafe fn test_1() {
     ));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct weak_ordering_from_user_operator_Fraction {
     pub numerator: i32,
     pub denominator: i32,
@@ -356,9 +356,9 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct partial_ordering_from_user_operator_Interval {
     pub low: i32,
     pub high: i32,

@@ -20,9 +20,9 @@ pub unsafe fn test_0() {
     assert!(((level) == (5)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,
@@ -75,10 +75,9 @@ pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,

@@ -1177,20 +1177,17 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
 }
 
 void Converter::EmitDerives(const clang::RecordDecl *decl) {
-  bool has_type_traits = clang::isa<clang::CXXRecordDecl>(decl);
-  StrCat("#[derive(");
-  for (auto *attr : GetStructAttributes(decl)) {
-    StrCat(attr, ',');
-  }
-  if (has_type_traits) {
-    StrCat("TypeTraits,");
-  }
-  StrCat(")]");
-  if (has_type_traits) {
+  if (clang::isa<clang::CXXRecordDecl>(decl)) {
+    StrCat("#[derive(TypeTraits)]");
     for (auto *attribute : GetTrueTypeTraits(decl)) {
       StrCat(std::format("#[{}]", attribute));
     }
   }
+  StrCat("#[derive(");
+  for (auto *attr : GetStructAttributes(decl)) {
+    StrCat(attr, ',');
+  }
+  StrCat(")]");
   if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
     StrCat("#[memberwise(");
     for (auto *method : methods) {
@@ -6329,11 +6326,6 @@ Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
   if (EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
                         {type, ctx_.getRValueReferenceType(type)})) {
     attributes.push_back("is_nothrow_move_constructible");
-  }
-  if (EvaluateTypeTrait(
-          GetSema(), clang::TT_IsConstructible,
-          {type, ctx_.getLValueReferenceType(type.withConst())})) {
-    attributes.push_back("is_copy_constructible");
   }
   return attributes;
 }

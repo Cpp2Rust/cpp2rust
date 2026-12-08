@@ -8,11 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -29,11 +27,9 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -118,9 +114,7 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]

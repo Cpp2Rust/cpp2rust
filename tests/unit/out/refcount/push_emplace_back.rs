@@ -6,17 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -26,11 +26,9 @@ pub struct Writer {
     #[byte_size(4)]
     pub chunk: Chunk,
 }
-#[derive(
-    Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -156,10 +154,9 @@ pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
         (CxxVector::front(((comps).clone()).bind_lvalue())).bind_lvalue_const(),
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, i32, i32)]
@@ -360,11 +357,9 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
         )
     };
 }
-#[derive(
-    Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -413,9 +408,9 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         )
     };
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -445,10 +440,9 @@ thread_local!(
     pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct Counted {

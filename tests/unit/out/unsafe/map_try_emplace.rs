@@ -12,9 +12,7 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Item >>)]
@@ -52,10 +50,9 @@ pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     return item;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 pub struct RefItem {

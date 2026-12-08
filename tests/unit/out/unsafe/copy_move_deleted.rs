@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Swappable, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Swappable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<NoCopy >)]
 pub struct NoCopy {
@@ -33,7 +33,7 @@ impl MoveAssignable for NoCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
 pub struct PrivateCopy {
@@ -63,7 +63,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 pub struct Immovable {
     pub v: i32,
@@ -79,7 +79,7 @@ impl Default for Immovable {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 pub struct Container {
     pub inner: NoCopy,
@@ -87,8 +87,9 @@ pub struct Container {
 }
 impl Container {}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -12,18 +12,9 @@ thread_local!(
 thread_local!(
     pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -77,18 +68,9 @@ thread_local!(
 thread_local!(
     pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

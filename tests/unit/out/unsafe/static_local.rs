@@ -23,9 +23,9 @@ pub unsafe fn from_local_class_6() -> i32 {
 }
 static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_8 {}
 impl S_8 {
     pub unsafe fn get(this: *const Self) -> i32 {

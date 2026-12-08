@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 #[byte_size(4)]
@@ -24,7 +24,7 @@ impl MoveOnly {
         field!(o, v).write(0);
     }
 }
-#[derive(CppRecord, Destructible, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<ConstMove >)]
 #[constructor(constructor_3, RvalueRef<Const<ConstMove >>)]
@@ -51,9 +51,7 @@ impl Default for ConstMove {
         { ConstMove { mark: 0 } }
     }
 }
-#[derive(CppRecord, DefaultInitializable, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<ThrowingMove >)]
@@ -86,10 +84,9 @@ impl ThrowingMove {
         field!(o, v).write(0);
     }
 }
-#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<NoexceptMove >)]

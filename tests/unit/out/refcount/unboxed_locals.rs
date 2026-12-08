@@ -14,9 +14,9 @@ pub fn inc_1(r: Ptr<i32>) {
         __v.prefix_inc();
     });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -59,10 +59,9 @@ pub fn countdown_4(mut n: i32, mut step: i32) -> i32 {
 pub trait Shape {
     fn scale(&mut self, factor: i32) -> i32;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Square {

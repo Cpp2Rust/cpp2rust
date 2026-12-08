@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -17,15 +17,14 @@ pub struct Pair {
     pub second: i32,
 }
 #[derive(
+    TypeTraits,
     CppRecord,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

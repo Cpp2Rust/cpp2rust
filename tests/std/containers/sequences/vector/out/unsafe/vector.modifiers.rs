@@ -8,10 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
@@ -69,9 +68,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
@@ -137,7 +134,7 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
 pub struct p2_push_back_throwing_move_not_copyable_Element {
@@ -184,9 +181,7 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, TypeTraits)]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]

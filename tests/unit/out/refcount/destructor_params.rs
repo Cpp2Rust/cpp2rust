@@ -12,18 +12,11 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
@@ -45,10 +38,9 @@ pub fn with_default_3(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     return s.with(|__s| __s.v);
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, ParameterObject<S >)]
 #[byte_size(4)]
 pub struct Holder {

@@ -10,18 +10,11 @@ use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(
+    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+)]
 #[memberwise(copy_assign)]
 pub struct S {
     pub v: i32,
@@ -38,6 +31,8 @@ impl Destructible for S {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     VaArg,
@@ -48,10 +43,7 @@ impl Destructible for S {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    TypeTraits,
 )]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 pub struct Outer {
     #[destroy]

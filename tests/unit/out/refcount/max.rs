@@ -21,15 +21,14 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
+    TypeTraits,
     CppRecord,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    TypeTraits,
 )]
-#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

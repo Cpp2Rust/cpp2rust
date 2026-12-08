@@ -6,18 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    TypeTraits,
-)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
@@ -29,17 +20,16 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(CppRecord, DefaultInitializable, TypeTraits)]
-#[is_copy_constructible]
+#[derive(TypeTraits, CppRecord, DefaultInitializable)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
     pub v: i32,
 }
 impl M {}
-#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
 pub struct D {
@@ -53,18 +43,18 @@ impl D {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
 impl Derived {}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
