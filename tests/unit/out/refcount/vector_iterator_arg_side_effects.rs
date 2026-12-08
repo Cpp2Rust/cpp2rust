@@ -11,15 +11,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            Ptr::clone(&v.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (Ptr::clone(&v.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (v.as_pointer()).bind_lvalue(),
     )));
@@ -61,15 +59,13 @@ fn main_0() -> i32 {
             == 1)
             && (i == 2)
     );
-    object!(w, std_vector_int__std_allocator_int__, |w| {
-        Constructor::constructor(
-            Ptr::clone(&w.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([10, 20, 30, 40]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+        (Ptr::clone(&w.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([10, 20, 30, 40,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     let a: Value<RandomAccessIterator<i32>> =
         Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
     let ra: Ptr<RandomAccessIterator<i32>> = ({

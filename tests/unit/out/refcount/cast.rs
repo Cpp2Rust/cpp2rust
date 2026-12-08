@@ -58,7 +58,7 @@ pub struct Bag {
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0_i32);
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, items)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, items))));
     }
 }
 pub fn adjacent_arrays_0() {
@@ -226,8 +226,8 @@ pub fn over_aligned_3() {
     h.delete();
 }
 pub fn vector_capacity_4() {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     ({
@@ -379,7 +379,26 @@ pub fn nested_5() {
             == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
     );
     assert!(((b.as_pointer()).to_int() != ib));
-    object!(vv, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |vv| { let __tmp_7: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));Constructor::constructor(Ptr::clone(&vv.clone()), (2_usize , ({ Constructor::constructor(Ptr::clone(&__tmp_7.as_pointer()), (3_usize , (Rc::new(RefCell::new(5 )).as_pointer()).bind_lvalue_const())) ; __tmp_7.as_pointer() }).bind_lvalue_const()))  });
+    object!(vv, CxxVector<CxxVector<i32>>, |vv| {
+        let __tmp_7: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Constructor::constructor(
+            (Ptr::clone(&vv.clone())),
+            (
+                2_usize,
+                ({
+                    Constructor::constructor(
+                        (Ptr::clone(&__tmp_7.as_pointer())),
+                        (
+                            3_usize,
+                            (Rc::new(RefCell::new(5)).as_pointer()).bind_lvalue_const(),
+                        ),
+                    );
+                    __tmp_7.as_pointer()
+                })
+                .bind_lvalue_const(),
+            ),
+        )
+    });
     let mut iv: usize = (CxxVector::element(
         (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,

@@ -22,16 +22,16 @@ unsafe fn main_0() -> i32 {
     assert!(((p2.1) == (4)));
     object!(
         p3,
-        std_pair_double__int_,
+        (f64, i32),
         |p3| match ((&mut { (5, 6) } as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        &raw mut (*p3).0,
+                        &raw mut (*(p3)).0,
                         ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        &raw mut (*p3).1,
+                        &raw mut (*(p3)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
                 }
@@ -42,7 +42,11 @@ unsafe fn main_0() -> i32 {
     assert!(((p3.1) == (6)));
     let arr: [i32; 2] = [1, 2];
     let mut n: u32 = 2_u32;
-    object!(const_ptr_pairs, std_vector_std_pair_const_int_ptr__unsigned_long___std_allocator_std_pair_const_int_ptr__unsigned_long___, |const_ptr_pairs| Constructor::constructor(const_ptr_pairs, (1_usize ,)) );
+    object!(
+        const_ptr_pairs,
+        UnsafeCxxVector<(*const i32, u64)>,
+        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), (1_usize,))
+    );
     match (
         (&mut *UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
             as *mut (*const i32, u64)),

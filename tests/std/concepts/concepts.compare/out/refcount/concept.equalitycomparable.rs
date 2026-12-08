@@ -141,20 +141,18 @@ comparisons!(
     },
 );
 pub fn test_3() {
-    object!(
-        lengths,
-        std_vector_p1_different_types_Meters__std_allocator_p1_different_types_Meters__,
-        |lengths| Constructor::constructor(
-            Ptr::clone(&lengths.clone()),
+    object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+        Constructor::constructor(
+            (Ptr::clone(&lengths.clone())),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 p1_different_types_Meters { value: 1 },
                 p1_different_types_Meters { value: 2 },
                 p1_different_types_Meters { value: 3 },
             ])))
             .as_pointer())
-            .bind_parameter_object(),)
+            .bind_parameter_object(),),
         )
-    );
+    });
     let found: Value<RandomAccessIterator<p1_different_types_Meters>> = Rc::new(RefCell::new(
         ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));

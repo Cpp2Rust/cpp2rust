@@ -25,7 +25,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).runs);
+        DefaultConstructible::default_constructor((&raw mut (*this).runs));
     }
 }
 pub fn main() {

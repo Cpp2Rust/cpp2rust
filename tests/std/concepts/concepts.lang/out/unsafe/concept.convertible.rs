@@ -98,7 +98,7 @@ pub unsafe fn test_1() {
     assert!(((value) == (2)));
     object!(
         converted,
-        std_pair_p1_convertible_to_Meters__int_,
+        (p1_convertible_to_Meters, i32),
         |converted| match ((&mut {
             (
                 3,
@@ -112,11 +112,11 @@ pub unsafe fn test_1() {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        &raw mut (*converted).0,
+                        &raw mut (*(converted)).0,
                         ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        &raw mut (*converted).1,
+                        &raw mut (*(converted)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
                 }
@@ -127,29 +127,29 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
-    object!(converted, std_pair_long__int_, |converted| {
+    object!(converted, (i64, i32), |converted| {
         ConstructibleFrom::construct(
-            &raw mut (*converted).0,
+            &raw mut (*(converted)).0,
             ((&raw mut source.0).bind_lvalue(),),
         );
         ConstructibleFrom::construct(
-            &raw mut (*converted).1,
+            &raw mut (*(converted)).1,
             ((&raw mut source.1).bind_lvalue(),),
         );
     });
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(
         flags,
-        std_pair_bool__double_,
+        (bool, f64),
         |flags| match ((&mut { (3, 4) } as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 {
                     ConstructibleFrom::construct(
-                        &raw mut (*flags).0,
+                        &raw mut (*(flags)).0,
                         ((&raw mut (*__tmp_1).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        &raw mut (*flags).1,
+                        &raw mut (*(flags)).1,
                         ((&raw mut (*__tmp_1).1).bind_rvalue(),),
                     );
                 }

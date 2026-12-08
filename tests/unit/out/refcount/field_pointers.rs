@@ -73,7 +73,7 @@ impl Outer {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
@@ -98,7 +98,7 @@ fn main_0() -> i32 {
             <Inner>::default(),
             <Inner>::default(),
         ]));
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(o.clone(), v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(o.clone(), v))));
         (field_ptr!(o.clone(), cursor)).write(Ptr::<i32>::null());
         (field_ptr!(o.clone(), buf)).write(Box::new([0; 4]));
     });

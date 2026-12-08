@@ -179,7 +179,25 @@ fn main_0() -> i32 {
         out.decay(),
         { (*text.borrow()).value.clone() }.decay()
     );
-    object!(strings, std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____, |strings| Constructor::constructor(Ptr::clone(&strings.clone()), ((Rc::new(RefCell::new(CxxInitializerList::new([ {let mut __bytes = Ptr::<i8 >::from_string_literal(b"hello" ) .to_c_bytes(); __bytes.push(0); __bytes} , {let mut __bytes = Ptr::<i8 >::from_string_literal(b"world" ) .to_c_bytes(); __bytes.push(0); __bytes} , ] ) )).as_pointer()).bind_parameter_object(),)) );
+    object!(strings, CxxVector<Vec<i8>>, |strings| {
+        Constructor::constructor(
+            (Ptr::clone(&strings.clone())),
+            ((Rc::new(RefCell::new(CxxInitializerList::new([
+                {
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                },
+                {
+                    let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                    __bytes.push(0);
+                    __bytes
+                },
+            ])))
+            .as_pointer())
+            .bind_parameter_object(),),
+        )
+    });
     let mut index: usize = 0_usize;
     {
         (*out.borrow_mut()) =

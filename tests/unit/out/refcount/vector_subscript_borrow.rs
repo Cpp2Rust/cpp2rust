@@ -20,20 +20,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            Ptr::clone(&v.clone()),
-            (
-                4_usize,
-                (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (Ptr::clone(&v.clone())),
+        (
+            4_usize,
+            (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
         )
-    });
-    object!(
-        items,
-        std_vector_unsigned_int__std_allocator_unsigned_int__,
-        |items| Constructor::constructor(Ptr::clone(&items.clone()), (3_usize,))
-    );
+    ));
+    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+        (Ptr::clone(&items.clone())),
+        (3_usize,)
+    ));
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < CxxVector::size((items.as_pointer()).bind_lvalue_const())) {

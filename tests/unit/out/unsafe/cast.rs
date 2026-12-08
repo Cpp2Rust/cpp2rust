@@ -45,7 +45,7 @@ pub struct Bag {
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(0_i32);
-        DefaultConstructible::default_constructor(&raw mut (*this).items);
+        DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
 pub unsafe fn adjacent_arrays_0() {
@@ -210,8 +210,8 @@ pub unsafe fn over_aligned_3() {
     };
 }
 pub unsafe fn vector_capacity_4() {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
@@ -310,7 +310,23 @@ pub unsafe fn nested_5() {
                 as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
-    object!(vv, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |vv| { let mut __tmp_7: UnsafeCxxVector<i32>  = ZeroInitialization::zero_init();Constructor::constructor(vv, (2_usize , ({ Constructor::constructor(&raw mut __tmp_7, (3_usize , (&mut 5 ).bind_lvalue_const())) ; & mut __tmp_7 }).bind_lvalue_const()))  });
+    object!(vv, UnsafeCxxVector<UnsafeCxxVector<i32>>, |vv| {
+        let mut __tmp_7: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        Constructor::constructor(
+            (vv),
+            (
+                2_usize,
+                ({
+                    Constructor::constructor(
+                        (&raw mut __tmp_7),
+                        (3_usize, (&mut 5).bind_lvalue_const()),
+                    );
+                    &mut __tmp_7
+                })
+                .bind_lvalue_const(),
+            ),
+        )
+    });
     let mut iv: usize = ((&mut (*UnsafeCxxVector::element(
         (&mut *UnsafeCxxVector::element((&mut vv).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,

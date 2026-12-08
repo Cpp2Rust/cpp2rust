@@ -11,11 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(
-        vec_,
-        std_vector_unsigned_int__std_allocator_unsigned_int__,
-        |vec_| DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
-    );
+    object!(vec_, CxxVector<u32>, |vec_| {
+        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+    });
     ({
         let __tmp_0: Value<u32> = Rc::new(RefCell::new(67305985_u32));
         CxxVector::push_back_rvalue(

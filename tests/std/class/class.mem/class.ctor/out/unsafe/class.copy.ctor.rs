@@ -51,9 +51,9 @@ pub unsafe fn test_3() {
     let mut moved: UnsafeCxxInitializerList<i32> = source.clone();
     assert!(((UnsafeCxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((UnsafeCxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    object!(values, std_vector_int__std_allocator_int__, |values| {
+    object!(values, UnsafeCxxVector<i32>, |values| {
         Constructor::constructor(
-            values,
+            (values),
             ((&mut { UnsafeCxxInitializerList::new([7, 8]) }).bind_parameter_object(),),
         )
     });

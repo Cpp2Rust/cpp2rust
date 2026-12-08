@@ -20,7 +20,7 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, data)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, data))));
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}

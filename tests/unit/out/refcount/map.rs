@@ -583,10 +583,9 @@ fn main_0() -> i32 {
     );
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
-    let indexes: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(indexes, CxxVector<i32>, |indexes| {
+        DefaultConstructible::default_constructor((Ptr::clone(&indexes.clone())))
+    });
     {
         let mut i: u32 = 60_u32;
         'loop_: while (i > 30_u32) {
@@ -718,30 +717,27 @@ fn main_0() -> i32 {
     );
     {
         let mut __tmp_59 = {
-            match (Rc::new(RefCell::new((
-                Rc::new(RefCell::new(4)),
-                Rc::new(RefCell::new(5)),
-            )))
-            .as_pointer(),)
             {
-                (__tmp_58,) => {
-                    object!(__first, i32, |__this| ConstructibleFrom::construct(
-                        __this,
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_58.upgrade().deref()).0.as_pointer()
-                        ),)
-                    ));
-                    object!(__second, i32, |__this| ConstructibleFrom::construct(
-                        __this,
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_58.upgrade().deref()).1.as_pointer()
-                        ),)
-                    ));
-                    (
-                        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                    )
-                }
+                let __v: Value<(Value<i32>, Value<i32>)> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                match (Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(4)),
+                    Rc::new(RefCell::new(5)),
+                )))
+                .as_pointer(),)
+                {
+                    (__tmp_58,) => {
+                        ConstructibleFrom::construct(
+                            (Ptr::clone(&__v.as_pointer())).with(|__p| __p.0.as_pointer()),
+                            ((*__tmp_58.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                        );
+                        ConstructibleFrom::construct(
+                            (Ptr::clone(&__v.as_pointer())).with(|__p| __p.1.as_pointer()),
+                            ((*__tmp_58.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                        );
+                    }
+                };
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         let (__it, __inserted) =

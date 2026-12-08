@@ -114,9 +114,9 @@ comparisons!(
 pub unsafe fn test_3() {
     object!(
         lengths,
-        std_vector_p1_different_types_Meters__std_allocator_p1_different_types_Meters__,
+        UnsafeCxxVector<p1_different_types_Meters>,
         |lengths| Constructor::constructor(
-            lengths,
+            (lengths),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     p1_different_types_Meters { value: 1 },

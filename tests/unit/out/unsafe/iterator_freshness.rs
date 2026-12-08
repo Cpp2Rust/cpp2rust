@@ -15,9 +15,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
-        Constructor::constructor(vec_, (4_usize,))
-    });
+    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        (4_usize,)
+    ));
     let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut vec_).bind_lvalue());
     foo_0((it).clone());
     return 0;

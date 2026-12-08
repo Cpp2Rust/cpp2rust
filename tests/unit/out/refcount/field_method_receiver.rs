@@ -65,7 +65,7 @@ impl S {
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -111,7 +111,7 @@ fn main_0() -> i32 {
         (field_ptr!(local.clone(), tag)).write(0_i32);
         (field_ptr!(local.clone(), c)).write(<Counter>::default());
         (field_ptr!(local.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(local.clone(), v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(local.clone(), v))));
     });
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
             (field_ptr!(__p.clone(), tag)).write(0_i32);
             (field_ptr!(__p.clone(), c)).write(<Counter>::default());
             (field_ptr!(__p.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
-            DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(__p.clone(), v)));
+            DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(__p.clone(), v))));
         };
         __p
     };

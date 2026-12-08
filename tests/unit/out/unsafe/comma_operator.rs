@@ -85,15 +85,13 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, std_vector_int__std_allocator_int__, |v1| {
-        Constructor::constructor(
-            v1,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-        )
-    });
-    object!(v2, std_vector_int__std_allocator_int__, |v2| {
+    object!(v1, UnsafeCxxVector<i32>, |v1| Constructor::constructor(
+        (v1),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+    ));
+    object!(v2, UnsafeCxxVector<i32>, |v2| {
         CopyConstructible::copy_constructor(
-            v2,
+            (v2),
             ({
                 a = 5;
                 &mut v1

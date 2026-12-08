@@ -40,11 +40,10 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    object!(
-        items,
-        std_vector_unsigned_int__std_allocator_unsigned_int__,
-        |items| Constructor::constructor(Ptr::clone(&items.clone()), ((len as usize),))
-    );
+    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+        (Ptr::clone(&items.clone())),
+        ((len as usize),)
+    ));
     {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
@@ -148,15 +147,13 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            Ptr::clone(&v.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (Ptr::clone(&v.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!((({ sum_4(v.as_pointer(),) }) == 6));
     return 0;
 }

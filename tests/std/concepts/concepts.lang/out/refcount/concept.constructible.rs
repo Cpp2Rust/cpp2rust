@@ -49,14 +49,14 @@ pub fn test_0() {
     )));
     object!(
         converted,
-        std_pair_p1_constructible_from_Meters__int_,
+        (Value<p1_constructible_from_Meters>, Value<i32>),
         |converted| {
             ConstructibleFrom::construct(
-                Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+                (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue(),),
             );
             ConstructibleFrom::construct(
-                Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+                (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue(),),
             );
         }

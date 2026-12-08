@@ -420,8 +420,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(vec_, std_vector_Tracked__std_allocator_Tracked__, |vec_| {
-        DefaultConstructible::default_constructor(vec_)
+    object!(vec_, UnsafeCxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
     });
     {
         let mut __init: Tracked = {
@@ -506,7 +506,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(grid, std_vector_std_vector_Tracked__std_allocator_Tracked____std_allocator_std_vector_Tracked__std_allocator_Tracked____, |grid| Constructor::constructor(grid, (2_usize ,)) );
+    object!(grid, UnsafeCxxVector<UnsafeCxxVector<Tracked>>, |grid| {
+        Constructor::constructor((grid), (2_usize,))
+    });
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();

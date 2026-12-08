@@ -53,19 +53,19 @@ impl Holder {
     pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
         {
             MoveConstructible::move_constructor(
-                &raw mut (*__return).xs,
+                (&raw mut (*__return).xs),
                 (&mut (*this).xs).bind_rvalue(),
             );
             MoveConstructible::move_constructor(
-                &raw mut (*__return).ys,
+                (&raw mut (*__return).ys),
                 (&mut (*this).ys).bind_rvalue(),
             );
         };
         return;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).xs);
-        DefaultConstructible::default_constructor(&raw mut (*this).ys);
+        DefaultConstructible::default_constructor((&raw mut (*this).xs));
+        DefaultConstructible::default_constructor((&raw mut (*this).ys));
     }
 }
 pub fn main() {
@@ -85,11 +85,11 @@ unsafe fn main_0() -> i32 {
     assert!(((m.y) == (0)));
     object!(h, Holder, |h| {
         Constructor::constructor(
-            &raw mut (*h).xs,
+            (&raw mut (*h).xs),
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         Constructor::constructor(
-            &raw mut (*h).ys,
+            (&raw mut (*h).ys),
             ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
         );
     });

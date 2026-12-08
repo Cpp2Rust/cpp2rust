@@ -1358,7 +1358,7 @@ unsafe fn main_0() -> i32 {
         (__tmp_106,) => strings.try_emplace(key, || {
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             MoveConstructible::move_constructor(
-                &raw mut __v,
+                (&raw mut __v),
                 (&raw mut (*__tmp_106)).bind_rvalue(),
             );
             __v
@@ -1387,7 +1387,7 @@ unsafe fn main_0() -> i32 {
         (__tmp_107,) => strings.try_emplace(key, || {
             let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
             MoveConstructible::move_constructor(
-                &raw mut __v,
+                (&raw mut __v),
                 (&raw mut (*__tmp_107)).bind_rvalue(),
             );
             __v

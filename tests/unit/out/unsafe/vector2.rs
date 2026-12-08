@@ -10,8 +10,8 @@ use std::rc::Rc;
 pub unsafe fn fn_0(v: *mut UnsafeCxxVector<i32>, mut v3: UnsafeCxxVector<i32>) {
     UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 20).bind_rvalue());
     let mut x: i32 = 0_i32;
-    object!(v2, std_vector_int__std_allocator_int__, |v2| {
-        DefaultConstructible::default_constructor(v2)
+    object!(v2, UnsafeCxxVector<i32>, |v2| {
+        DefaultConstructible::default_constructor((v2))
     });
     let mut v4: *mut UnsafeCxxVector<i32> = (&mut v3 as *mut UnsafeCxxVector<i32>);
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 0).bind_rvalue());
@@ -52,11 +52,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
-    object!(v2, std_vector_int__std_allocator_int__, |v2| {
-        DefaultConstructible::default_constructor(v2)
+    object!(v2, UnsafeCxxVector<i32>, |v2| {
+        DefaultConstructible::default_constructor((v2))
     });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 5).bind_rvalue());
@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 9).bind_rvalue());
     fn_0(&mut v, {
         let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor(&raw mut __v, (&mut v2).bind_lvalue_const());
+        CopyConstructible::copy_constructor((&raw mut __v), (&mut v2).bind_lvalue_const());
         __v
     });
     return 0;

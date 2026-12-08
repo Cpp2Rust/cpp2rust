@@ -31,8 +31,8 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).values);
-        DefaultConstructible::default_constructor(&raw mut (*this).points);
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
+        DefaultConstructible::default_constructor((&raw mut (*this).points));
     }
 }
 pub unsafe fn push_and_index_0(v: *mut UnsafeCxxVector<i32>) -> i32 {
@@ -59,12 +59,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
-        )
-    });
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+    ));
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;
@@ -126,19 +124,23 @@ unsafe fn main_0() -> i32 {
     let mut q: Point = (*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
     q.x = 0;
     assert!((((*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
-    object!(grid, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |grid| DefaultConstructible::default_constructor(grid) );
+    object!(grid, UnsafeCxxVector<UnsafeCxxVector<i32>>, |grid| {
+        DefaultConstructible::default_constructor((grid))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut grid).bind_lvalue(),
-        (temporary!(std_vector_int__std_allocator_int__, |__this| {
-            Constructor::constructor(__this, (3_usize, (&mut 0).bind_lvalue_const()))
-        }))
+        (temporary!(UnsafeCxxVector<i32>, |__this| Constructor::constructor(
+            (__this),
+            (3_usize, (&mut 0).bind_lvalue_const())
+        )))
         .bind_rvalue(),
     );
     UnsafeCxxVector::push_back_rvalue(
         (&mut grid).bind_lvalue(),
-        (temporary!(std_vector_int__std_allocator_int__, |__this| {
-            Constructor::constructor(__this, (3_usize, (&mut 0).bind_lvalue_const()))
-        }))
+        (temporary!(UnsafeCxxVector<i32>, |__this| Constructor::constructor(
+            (__this),
+            (3_usize, (&mut 0).bind_lvalue_const())
+        )))
         .bind_rvalue(),
     );
     (*UnsafeCxxVector::element(

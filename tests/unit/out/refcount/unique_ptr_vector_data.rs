@@ -16,9 +16,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
         {
-            let __p =
-                Ptr::alloc(<std_vector_unsigned_char__std_allocator_unsigned_char__>::zero_init());
-            Constructor::constructor(Ptr::clone(&__p.clone()), (3_usize,));
+            let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
+            Constructor::constructor((Ptr::clone(&__p.clone())), (3_usize,));
             __p
         }
         .to_owned_opt(),

@@ -32,9 +32,9 @@ comparisons!(
 pub unsafe fn test_0() {
     object!(
         tickets,
-        std_vector_table28_equal_operator_Ticket__std_allocator_table28_equal_operator_Ticket__,
+        UnsafeCxxVector<table28_equal_operator_Ticket>,
         |tickets| Constructor::constructor(
-            tickets,
+            (tickets),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table28_equal_operator_Ticket { number: 4 },
@@ -245,7 +245,21 @@ comparisons!(
     },
 );
 pub unsafe fn test_1() {
-    object!(tickets, std_vector_table28_result_convertible_to_bool_Ticket__std_allocator_table28_result_convertible_to_bool_Ticket__, |tickets| Constructor::constructor(tickets, ((&mut { UnsafeCxxInitializerList::new([ table28_result_convertible_to_bool_Ticket { number : 4 , } , table28_result_convertible_to_bool_Ticket { number : 7 , } , table28_result_convertible_to_bool_Ticket { number : 9 , } , ] )  }).bind_parameter_object(),)) );
+    object!(
+        tickets,
+        UnsafeCxxVector<table28_result_convertible_to_bool_Ticket>,
+        |tickets| Constructor::constructor(
+            (tickets),
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    table28_result_convertible_to_bool_Ticket { number: 4 },
+                    table28_result_convertible_to_bool_Ticket { number: 7 },
+                    table28_result_convertible_to_bool_Ticket { number: 9 },
+                ])
+            })
+                .bind_parameter_object(),)
+        )
+    );
     assert!(
         (((*{
             let mut __tmp_9 = { UnsafeCxxVector::begin((&mut tickets).bind_lvalue()) };
@@ -288,7 +302,21 @@ pub unsafe fn test_1() {
             .bind_lvalue_const(),
         (&mut { UnsafeCxxVector::end((&mut tickets).bind_lvalue()) }).bind_lvalue_const()
     ));
-    object!(badges, std_vector_table28_result_convertible_to_bool_Badge__std_allocator_table28_result_convertible_to_bool_Badge__, |badges| Constructor::constructor(badges, ((&mut { UnsafeCxxInitializerList::new([ table28_result_convertible_to_bool_Badge { id : 1 , } , table28_result_convertible_to_bool_Badge { id : 2 , } , table28_result_convertible_to_bool_Badge { id : 3 , } , ] )  }).bind_parameter_object(),)) );
+    object!(
+        badges,
+        UnsafeCxxVector<table28_result_convertible_to_bool_Badge>,
+        |badges| Constructor::constructor(
+            (badges),
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    table28_result_convertible_to_bool_Badge { id: 1 },
+                    table28_result_convertible_to_bool_Badge { id: 2 },
+                    table28_result_convertible_to_bool_Badge { id: 3 },
+                ])
+            })
+                .bind_parameter_object(),)
+        )
+    );
     assert!(
         (((*{
             let mut __tmp_15 = { UnsafeCxxVector::begin((&mut badges).bind_lvalue()) };
@@ -388,9 +416,9 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)) == (2)));
     object!(
         versions,
-        std_vector_table29_member_operator_Version__std_allocator_table29_member_operator_Version__,
+        UnsafeCxxVector<table29_member_operator_Version>,
         |versions| Constructor::constructor(
-            versions,
+            (versions),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table29_member_operator_Version { major: 2, minor: 1 },
@@ -813,7 +841,21 @@ pub unsafe fn test_6() {
             .level
         }) == (2))
     );
-    object!(priorities, std_vector_table29_result_convertible_to_bool_Priority__std_allocator_table29_result_convertible_to_bool_Priority__, |priorities| Constructor::constructor(priorities, ((&mut { UnsafeCxxInitializerList::new([ table29_result_convertible_to_bool_Priority { level : 5 , } , table29_result_convertible_to_bool_Priority { level : 1 , } , table29_result_convertible_to_bool_Priority { level : 3 , } , ] )  }).bind_parameter_object(),)) );
+    object!(
+        priorities,
+        UnsafeCxxVector<table29_result_convertible_to_bool_Priority>,
+        |priorities| Constructor::constructor(
+            (priorities),
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    table29_result_convertible_to_bool_Priority { level: 5 },
+                    table29_result_convertible_to_bool_Priority { level: 1 },
+                    table29_result_convertible_to_bool_Priority { level: 3 },
+                ])
+            })
+                .bind_parameter_object(),)
+        )
+    );
     {
         let mut __tmp_36 = { UnsafeCxxVector::begin((&mut priorities).bind_lvalue()) };
         let __n = UnsafeCxxVector::end((&mut priorities).bind_lvalue()).iter_distance(&__tmp_36);

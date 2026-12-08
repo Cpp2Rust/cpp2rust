@@ -45,14 +45,14 @@ pub unsafe fn test_0() {
     );
     object!(
         converted,
-        std_pair_p1_constructible_from_Meters__int_,
+        (p1_constructible_from_Meters, i32),
         |converted| {
             ConstructibleFrom::construct(
-                &raw mut (*converted).0,
+                &raw mut (*(converted)).0,
                 ((&raw mut source.0).bind_lvalue(),),
             );
             ConstructibleFrom::construct(
-                &raw mut (*converted).1,
+                &raw mut (*(converted)).1,
                 ((&raw mut source.1).bind_lvalue(),),
             );
         }

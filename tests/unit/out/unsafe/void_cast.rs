@@ -19,7 +19,7 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).data);
+        DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}

@@ -14,12 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
-        )
-    });
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4,]) }).bind_parameter_object(),)
+    ));
     let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
     {
         it.iter_inc();
@@ -52,12 +50,10 @@ unsafe fn main_0() -> i32 {
         ((*UnsafeCxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))) == (1))
             && ((i) == (2))
     );
-    object!(w, std_vector_int__std_allocator_int__, |w| {
-        Constructor::constructor(
-            w,
-            ((&mut { UnsafeCxxInitializerList::new([10, 20, 30, 40]) }).bind_parameter_object(),),
-        )
-    });
+    object!(w, UnsafeCxxVector<i32>, |w| Constructor::constructor(
+        (w),
+        ((&mut { UnsafeCxxInitializerList::new([10, 20, 30, 40,]) }).bind_parameter_object(),)
+    ));
     let mut a: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut w).bind_lvalue());
     let ra: *mut UnsafeRandomAccessIterator<i32> = &mut (*{
         a.iter_add_assign(-3_isize);

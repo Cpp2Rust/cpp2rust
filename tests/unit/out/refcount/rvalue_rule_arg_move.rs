@@ -44,8 +44,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_Elem__std_allocator_Elem__, |v| {
-        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    object!(v, CxxVector<Elem>, |v| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));

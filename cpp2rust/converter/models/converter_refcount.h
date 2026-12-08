@@ -102,7 +102,7 @@ public:
 
   bool CanConstructVarInPlace(const clang::VarDecl *decl) const override;
 
-  const char *TakePlacementValue() const override;
+  std::string TakePlacementValue(clang::QualType type) override;
 
   std::string GetReturnSlotReceiver(std::string_view slot) const override;
 

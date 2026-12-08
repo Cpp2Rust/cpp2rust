@@ -18,7 +18,7 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).values);
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
 #[repr(C)]
@@ -33,19 +33,19 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).values);
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
         Inner::constructor_1(&raw mut (*this).inner);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
-            &raw mut (*__return).values,
+            (&raw mut (*__return).values),
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         {
             Constructor::constructor(
-                &raw mut (*&raw mut (*__return).inner).values,
+                (&raw mut (*&raw mut (*__return).inner).values),
                 ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
             );
         };

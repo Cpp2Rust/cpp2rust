@@ -32,15 +32,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            Ptr::clone(&v.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 3, 0, 2, 8, 7]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (Ptr::clone(&v.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 3, 0, 2, 8, 7,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     ({
         f1_0(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),

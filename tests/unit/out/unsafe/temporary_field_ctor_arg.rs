@@ -18,13 +18,13 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).values);
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
-            &raw mut (*__return).values,
+            (&raw mut (*__return).values),
             ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
         );
     };

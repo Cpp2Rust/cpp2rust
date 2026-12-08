@@ -148,7 +148,7 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).w);
+        DefaultConstructible::default_constructor((&raw mut (*this).w));
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {

@@ -26,14 +26,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(
-        vec_,
-        std_vector_unsigned_char__std_allocator_unsigned_char__,
-        |vec_| Constructor::constructor(
-            vec_,
-            ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8,]) }).bind_parameter_object(),)
-        )
-    );
+    object!(vec_, UnsafeCxxVector<u8>, |vec_| Constructor::constructor(
+        (vec_),
+        ((&mut { UnsafeCxxInitializerList::new([195_u8, 167_u8,]) }).bind_parameter_object(),)
+    ));
     let mut i: i32 = 27;
     let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"foo.".as_ptr(),

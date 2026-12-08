@@ -219,9 +219,9 @@ pub unsafe fn test_20() {
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
-    object!(values, std_vector_int__std_allocator_int__, |values| {
+    object!(values, UnsafeCxxVector<i32>, |values| {
         Constructor::constructor(
-            values,
+            (values),
             (
                 (&mut { UnsafeCxxInitializerList::new([3, -1_i32, 4, 1, 5]) })
                     .bind_parameter_object(),

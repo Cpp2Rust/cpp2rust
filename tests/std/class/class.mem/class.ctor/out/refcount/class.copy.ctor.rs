@@ -58,15 +58,13 @@ pub fn test_3() {
         Rc::new(RefCell::new((*source.borrow_mut()).clone()));
     assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
-    object!(values, std_vector_int__std_allocator_int__, |values| {
-        Constructor::constructor(
-            Ptr::clone(&values.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([7, 8]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (Ptr::clone(&values.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([7, 8,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (values.as_pointer()).bind_lvalue(),
     )));

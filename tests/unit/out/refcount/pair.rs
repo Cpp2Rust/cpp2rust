@@ -25,7 +25,7 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
     object!(
         p3,
-        std_pair_double__int_,
+        (Value<f64>, Value<i32>),
         |p3| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(5)),
             Rc::new(RefCell::new(6))
@@ -35,11 +35,11 @@ fn main_0() -> i32 {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        Ptr::clone(&p3.clone()).with(|__p| __p.0.as_pointer()),
+                        (Ptr::clone(&p3.clone())).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        Ptr::clone(&p3.clone()).with(|__p| __p.1.as_pointer()),
+                        (Ptr::clone(&p3.clone())).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
@@ -50,7 +50,14 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
     let mut n: u32 = 2_u32;
-    object!(const_ptr_pairs, std_vector_std_pair_const_int_ptr__unsigned_long___std_allocator_std_pair_const_int_ptr__unsigned_long___, |const_ptr_pairs| Constructor::constructor(Ptr::clone(&const_ptr_pairs.clone()), (1_usize ,)) );
+    object!(
+        const_ptr_pairs,
+        CxxVector<(Value<Ptr<i32>>, Value<u64>)>,
+        |const_ptr_pairs| Constructor::constructor(
+            (Ptr::clone(&const_ptr_pairs.clone())),
+            (1_usize,)
+        )
+    );
     match (
         CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
         Rc::new(RefCell::new((

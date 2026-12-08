@@ -18,7 +18,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -31,8 +31,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());

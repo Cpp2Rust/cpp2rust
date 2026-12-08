@@ -102,13 +102,13 @@ pub fn test_1() {
             }),
         )),
     )));
-    object!(converted, std_pair_int__long_, |converted| {
+    object!(converted, (Value<i32>, Value<i64>), |converted| {
         ConstructibleFrom::construct(
-            Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+            (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
         ConstructibleFrom::construct(
-            Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+            (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
         );
     });

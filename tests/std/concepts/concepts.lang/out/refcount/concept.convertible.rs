@@ -110,7 +110,7 @@ pub fn test_1() {
     assert!((value == 2));
     object!(
         converted,
-        std_pair_p1_convertible_to_Meters__int_,
+        (Value<p1_convertible_to_Meters>, Value<i32>),
         |converted| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(
@@ -125,11 +125,11 @@ pub fn test_1() {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+                        (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+                        (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
@@ -148,13 +148,13 @@ pub fn test_2() {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new((2 as i16))),
     )));
-    object!(converted, std_pair_long__int_, |converted| {
+    object!(converted, (Value<i64>, Value<i32>), |converted| {
         ConstructibleFrom::construct(
-            Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+            (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue(),),
         );
         ConstructibleFrom::construct(
-            Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+            (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue(),),
         );
     });
@@ -166,7 +166,7 @@ pub fn test_2() {
     );
     object!(
         flags,
-        std_pair_bool__double_,
+        (Value<bool>, Value<f64>),
         |flags| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(4))
@@ -176,11 +176,11 @@ pub fn test_2() {
             (__tmp_1,) => {
                 {
                     ConstructibleFrom::construct(
-                        Ptr::clone(&flags.clone()).with(|__p| __p.0.as_pointer()),
+                        (Ptr::clone(&flags.clone())).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        Ptr::clone(&flags.clone()).with(|__p| __p.1.as_pointer()),
+                        (Ptr::clone(&flags.clone())).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }

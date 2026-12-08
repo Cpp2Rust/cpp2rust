@@ -157,11 +157,9 @@ unsafe fn main_0() -> i32 {
         }) == (5))
     );
     assert!(((e.v) == (0)));
-    object!(
-        vec_,
-        std_vector_MoveOnly__std_allocator_MoveOnly__,
-        |vec_| DefaultConstructible::default_constructor(vec_)
-    );
+    object!(vec_, UnsafeCxxVector<MoveOnly>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
         (temporary!(MoveOnly::constructor_1(7))).bind_rvalue(),
@@ -195,11 +193,9 @@ unsafe fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
-    object!(
-        nv,
-        std_vector_NoexceptMove__std_allocator_NoexceptMove__,
-        |nv| DefaultConstructible::default_constructor(nv)
-    );
+    object!(nv, UnsafeCxxVector<NoexceptMove>, |nv| {
+        DefaultConstructible::default_constructor((nv))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut nv).bind_lvalue(),
         (temporary!(NoexceptMove::constructor_1(4))).bind_rvalue(),

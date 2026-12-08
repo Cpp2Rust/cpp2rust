@@ -26,8 +26,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_Item__std_allocator_Item__, |v| {
-        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    object!(v, CxxVector<Item>, |v| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
     });
     ({
         let __tmp_0: Value<Item> = Rc::new(RefCell::new(Item { key: 3, value: 30 }));

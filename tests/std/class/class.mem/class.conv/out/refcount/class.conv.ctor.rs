@@ -67,14 +67,17 @@ pub fn test_1() {
     )));
     object!(
         copied,
-        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        (
+            Value<p1_implicit_conversion_by_constructor_Meters>,
+            Value<i64>
+        ),
         |copied| {
             ConstructibleFrom::construct(
-                Ptr::clone(&copied.clone()).with(|__p| __p.0.as_pointer()),
+                (Ptr::clone(&copied.clone())).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
             ConstructibleFrom::construct(
-                Ptr::clone(&copied.clone()).with(|__p| __p.1.as_pointer()),
+                (Ptr::clone(&copied.clone())).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
         }
@@ -87,7 +90,10 @@ pub fn test_1() {
     );
     object!(
         moved,
-        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        (
+            Value<p1_implicit_conversion_by_constructor_Meters>,
+            Value<i64>
+        ),
         |moved| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(6)),
             Rc::new(RefCell::new(7))
@@ -97,11 +103,11 @@ pub fn test_1() {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        Ptr::clone(&moved.clone()).with(|__p| __p.0.as_pointer()),
+                        (Ptr::clone(&moved.clone())).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        Ptr::clone(&moved.clone()).with(|__p| __p.1.as_pointer()),
+                        (Ptr::clone(&moved.clone())).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
@@ -135,7 +141,7 @@ pub fn test_2() {
     assert!(({ (*cast.borrow()).degrees } == 4));
     object!(
         converted,
-        std_pair_p2_explicit_constructor_Celsius__int_,
+        (Value<p2_explicit_constructor_Celsius>, Value<i32>),
         |converted| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(5)),
             Rc::new(RefCell::new(6))
@@ -145,11 +151,11 @@ pub fn test_2() {
             (__tmp_1,) => {
                 {
                     ConstructibleFrom::construct(
-                        Ptr::clone(&converted.clone()).with(|__p| __p.0.as_pointer()),
+                        (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        Ptr::clone(&converted.clone()).with(|__p| __p.1.as_pointer()),
+                        (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }

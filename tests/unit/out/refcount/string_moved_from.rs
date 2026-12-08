@@ -25,21 +25,50 @@ pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8
     );
 }
 pub fn return_local_1() -> Vec<i8> {
-    let mut word: Vec<i8> = {
+    let word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned local").to_c_bytes();
         __bytes.push(0);
         __bytes
+    }));
+    return {
+        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&__v.as_pointer())),
+            (word.as_pointer()).bind_rvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
-    return std::mem::take(&mut (word));
 }
-pub fn return_parameter_2(mut word: Vec<i8>) -> Vec<i8> {
-    return std::mem::take(&mut word);
+pub fn return_parameter_2(word: Vec<i8>) -> Vec<i8> {
+    let word: Value<Vec<i8>> = Rc::new(RefCell::new(word));
+    return {
+        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&__v.as_pointer())),
+            word.as_pointer().bind_rvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn return_reference_3(word: Ptr<Vec<i8>>) -> Vec<i8> {
-    return word.with_mut(|__v| std::mem::replace(__v, vec![0]));
+    return {
+        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&__v.as_pointer())),
+            (word).clone().bind_rvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn return_rvalue_reference_4(word: Ptr<Vec<i8>>) -> Vec<i8> {
-    return word.with_mut(|__v| std::mem::replace(__v, vec![0]));
+    return {
+        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&__v.as_pointer())),
+            (word).clone().bind_rvalue(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -47,9 +76,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let from_empty: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({ std::mem::replace(&mut (*empty.borrow_mut()), vec![0]) }),
-    ));
+    object!(from_empty, Vec<i8>, |from_empty| {
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&from_empty.clone())),
+            empty.as_pointer().bind_rvalue(),
+        )
+    });
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct empty"),
@@ -62,9 +94,12 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let from_word: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({ std::mem::replace(&mut (*word.borrow_mut()), vec![0]) }),
-    ));
+    object!(from_word, Vec<i8>, |from_word| {
+        MoveConstructible::move_constructor(
+            (Ptr::clone(&from_word.clone())),
+            word.as_pointer().bind_rvalue(),
+        )
+    });
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct word"),

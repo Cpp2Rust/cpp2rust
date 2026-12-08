@@ -237,7 +237,32 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    object!(strings, std_vector_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____, |strings| Constructor::constructor(strings, ((&mut { UnsafeCxxInitializerList::new([ std::slice::from_raw_parts(c"hello" .as_ptr() , (0..).take_while(|&i| *c"hello" .as_ptr() .add(i) != 0).count() + 1).to_vec() , std::slice::from_raw_parts(c"world" .as_ptr() , (0..).take_while(|&i| *c"world" .as_ptr() .add(i) != 0).count() + 1).to_vec() , ] )  }).bind_parameter_object(),)) );
+    object!(strings, UnsafeCxxVector<Vec<libc::c_char>>, |strings| {
+        Constructor::constructor(
+            (strings),
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    std::slice::from_raw_parts(
+                        c"hello".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                            .count()
+                            + 1,
+                    )
+                    .to_vec(),
+                    std::slice::from_raw_parts(
+                        c"world".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                            .count()
+                            + 1,
+                    )
+                    .to_vec(),
+                ])
+            })
+                .bind_parameter_object(),),
+        )
+    });
     let mut index: usize = 0_usize;
     {
         out = match ((&mut *UnsafeCxxVector::element(

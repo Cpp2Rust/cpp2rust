@@ -476,8 +476,8 @@ fn main_0() -> i32 {
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(vec_, std_vector_Tracked__std_allocator_Tracked__, |vec_| {
-        DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
+    object!(vec_, CxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
     });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -578,7 +578,9 @@ fn main_0() -> i32 {
             && (array_elem!(arrays.as_pointer(), a, 1).with(|__s| __s.v) == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(grid, std_vector_std_vector_Tracked__std_allocator_Tracked____std_allocator_std_vector_Tracked__std_allocator_Tracked____, |grid| Constructor::constructor(Ptr::clone(&grid.clone()), (2_usize ,)) );
+    object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
+        Constructor::constructor((Ptr::clone(&grid.clone())), (2_usize,))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

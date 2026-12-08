@@ -42,8 +42,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_Elem__std_allocator_Elem__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<Elem>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));

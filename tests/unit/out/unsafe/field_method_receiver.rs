@@ -51,7 +51,7 @@ impl S {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*local).tag).write(0_i32);
         (&raw mut (*local).c).write(<Counter>::default());
         (&raw mut (*local).arr).write([<Counter>::default(); 2]);
-        DefaultConstructible::default_constructor(&raw mut (*local).v);
+        DefaultConstructible::default_constructor((&raw mut (*local).v));
     });
     local.tag = 1;
     run_0((&mut local as *mut S));
@@ -108,7 +108,7 @@ unsafe fn main_0() -> i32 {
             (&raw mut (*__p).tag).write(0_i32);
             (&raw mut (*__p).c).write(<Counter>::default());
             (&raw mut (*__p).arr).write([<Counter>::default(); 2]);
-            DefaultConstructible::default_constructor(&raw mut (*__p).v);
+            DefaultConstructible::default_constructor((&raw mut (*__p).v));
         };
         __p
     };

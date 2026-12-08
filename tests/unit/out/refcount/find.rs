@@ -27,8 +27,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(Ptr::clone(&v.clone()))
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
     });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
@@ -156,15 +156,13 @@ fn main_0() -> i32 {
                 }
             })
     );
-    object!(w, std_vector_int__std_allocator_int__, |w| {
-        Constructor::constructor(
-            Ptr::clone(&w.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4, 5]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+        (Ptr::clone(&w.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4, 5,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!(match (
         Rc::new(RefCell::new(
             ({
@@ -271,18 +269,16 @@ fn main_0() -> i32 {
             )
         }
     });
-    object!(p, std_vector_P__std_allocator_P__, |p| {
-        Constructor::constructor(
-            Ptr::clone(&p.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new([
-                P { x: 0 },
-                P { x: 1 },
-                P { x: 2 },
-            ])))
-            .as_pointer())
-            .bind_parameter_object(),),
-        )
-    });
+    object!(p, CxxVector<P>, |p| Constructor::constructor(
+        (Ptr::clone(&p.clone())),
+        ((Rc::new(RefCell::new(CxxInitializerList::new([
+            P { x: 0 },
+            P { x: 1 },
+            P { x: 2 },
+        ])))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     assert!(match (
         Rc::new(RefCell::new(
             ({

@@ -28,15 +28,13 @@ pub fn test_1() {
     let cpair: Ptr<p4_reference_const_cast_Pair> = pair.as_pointer();
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
-    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
-        Constructor::constructor(
-            Ptr::clone(&vec_.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (Ptr::clone(&vec_.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));

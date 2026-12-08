@@ -29,8 +29,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
@@ -108,12 +108,10 @@ unsafe fn main_0() -> i32 {
                 (&mut { UnsafeCxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const()
             ))
     );
-    object!(w, std_vector_int__std_allocator_int__, |w| {
-        Constructor::constructor(
-            w,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5]) }).bind_parameter_object(),),
-        )
-    });
+    object!(w, UnsafeCxxVector<i32>, |w| Constructor::constructor(
+        (w),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5,]) }).bind_parameter_object(),)
+    ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
@@ -183,15 +181,13 @@ unsafe fn main_0() -> i32 {
         (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) })
             .bind_lvalue_const()
     ));
-    object!(p, std_vector_P__std_allocator_P__, |p| {
-        Constructor::constructor(
-            p,
-            (
-                (&mut { UnsafeCxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 }]) })
-                    .bind_parameter_object(),
-            ),
+    object!(p, UnsafeCxxVector<P>, |p| Constructor::constructor(
+        (p),
+        (
+            (&mut { UnsafeCxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 },]) })
+                .bind_parameter_object(),
         )
-    });
+    ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {

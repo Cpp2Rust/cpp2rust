@@ -51,8 +51,8 @@ pub unsafe fn test_0() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    object!(longs, std_vector_long__std_allocator_long__, |longs| {
-        DefaultConstructible::default_constructor(longs)
+    object!(longs, UnsafeCxxVector<i64>, |longs| {
+        DefaultConstructible::default_constructor((longs))
     });
     UnsafeCxxVector::insert_iterators(
         (&mut longs).bind_lvalue(),
@@ -86,8 +86,8 @@ pub unsafe fn test_1() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    object!(ints, std_vector_int__std_allocator_int__, |ints| {
-        DefaultConstructible::default_constructor(ints)
+    object!(ints, UnsafeCxxVector<i32>, |ints| {
+        DefaultConstructible::default_constructor((ints))
     });
     UnsafeCxxVector::insert_iterators(
         (&mut ints).bind_lvalue(),

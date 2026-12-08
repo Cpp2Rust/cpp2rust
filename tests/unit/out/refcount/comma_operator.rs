@@ -85,25 +85,25 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    object!(v1, std_vector_int__std_allocator_int__, |v1| {
-        Constructor::constructor(
-            Ptr::clone(&v1.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
+        (Ptr::clone(&v1.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
-    object!(v2, std_vector_int__std_allocator_int__, |v2| {
-        CopyConstructible::copy_constructor(
-            Ptr::clone(&v2.clone()),
+    ));
+    object!(
+        v2,
+        CxxVector<i32>,
+        |v2| CopyConstructible::copy_constructor(
+            (Ptr::clone(&v2.clone())),
             ({
                 a = 5;
                 v1.as_pointer()
             })
-            .bind_lvalue_const(),
+            .bind_lvalue_const()
         )
-    });
+    );
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(3));
         CxxVector::push_back_rvalue(

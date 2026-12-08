@@ -117,10 +117,9 @@ fn main_0() -> i32 {
     assert!((f2.bar.w == 20));
     assert!((f1.bar.w == 10));
     let mut N: i32 = 5;
-    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v1, CxxVector<i32>, |v1| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v1.clone())))
+    });
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
@@ -133,12 +132,14 @@ fn main_0() -> i32 {
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            CopyConstructible::copy_constructor(__this, (v1.as_pointer()).bind_lvalue_const())
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        v2,
+        CxxVector<i32>,
+        |v2| CopyConstructible::copy_constructor(
+            (Ptr::clone(&v2.clone())),
+            (v1.as_pointer()).bind_lvalue_const()
+        )
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -178,44 +179,37 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let m1: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(m1, CxxVector<CxxVector<i32>>, |m1| {
+        DefaultConstructible::default_constructor((Ptr::clone(&m1.clone())))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                match (Rc::new(RefCell::new({
-                    object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                        Constructor::constructor(__this, (10_usize,))
-                    });
-                    move_constructed(&__v.as_pointer())
-                }))
-                .as_pointer(),)
                 {
-                    (__tmp_0,) => CxxVector::push_back_rvalue(
-                        (m1.as_pointer()).bind_lvalue(),
-                        ((__tmp_0).clone()).bind_rvalue(),
-                    ),
+                    let __tmp_1: Value<CxxVector<i32>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    match ({
+                        Constructor::constructor((Ptr::clone(&__tmp_1.as_pointer())), (10_usize,));
+                        __tmp_1.as_pointer()
+                    },)
+                    {
+                        (__tmp_0,) => CxxVector::push_back_rvalue(
+                            (m1.as_pointer()).bind_lvalue(),
+                            ((__tmp_0).clone()).bind_rvalue(),
+                        ),
+                    }
                 };
             }
             i.prefix_inc();
         }
     }
-    let m2: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
-            |__this| {
-                CopyConstructible::copy_constructor(__this, (m1.as_pointer()).bind_lvalue_const())
-            }
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(m2, CxxVector<CxxVector<i32>>, |m2| {
+        CopyConstructible::copy_constructor(
+            (Ptr::clone(&m2.clone())),
+            (m1.as_pointer()).bind_lvalue_const(),
+        )
+    });
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -412,10 +406,9 @@ fn main_0() -> i32 {
     assert!(({ ((*(*pair1.borrow()).1.borrow()) == 2) }));
     let pair3: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(__this, (0_usize,))
-            });
-            move_constructed(&__v.as_pointer())
+            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Constructor::constructor((Ptr::clone(&__v.as_pointer())), (0_usize,));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new(0)),
     )));
@@ -428,10 +421,10 @@ fn main_0() -> i32 {
         ))),
     )));
     ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
             ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
-            (__tmp_1.as_pointer()).bind_rvalue(),
+            (__tmp_2.as_pointer()).bind_rvalue(),
         )
     });
     (*(*pair4.borrow()).1.borrow_mut()) = 1;
@@ -464,10 +457,9 @@ fn main_0() -> i32 {
     b2.w.postfix_inc();
     assert!((b1.w == 1));
     assert!((b2.w == 2));
-    let v4: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v4, CxxVector<i32>, |v4| {
+        DefaultConstructible::default_constructor((Ptr::clone(&v4.clone())))
+    });
     CopyAssignable::copy_assign(
         (v4.as_pointer()).bind_lvalue().as_pointer(),
         (v2.as_pointer()).bind_lvalue_const(),

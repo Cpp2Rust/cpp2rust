@@ -5073,7 +5073,7 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   ConvertIntoStorage(producer, GetPlacementReceiver());
   StrCat(token::kSemiColon);
   if (!isVoid()) {
-    StrCat(TakePlacementValue());
+    StrCat(TakePlacementValue(producer->getType()));
   }
   MarkFresh();
   return true;
@@ -5159,7 +5159,7 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
   return true;
 }
 
-const char *Converter::TakePlacementValue() const { return "__v"; }
+std::string Converter::TakePlacementValue(clang::QualType) { return "__v"; }
 
 std::string Converter::GetReturnSlotReceiver(std::string_view slot) const {
   return std::string(slot);
@@ -7460,7 +7460,7 @@ std::string Converter::ConvertIRFragment(
     } else if (std::get_if<TranslationRule::RetFragment>(&frag)) {
       assert(expr && in_place_.expr == expr &&
              "ret outside the storage of the result");
-      result += GetReturnSlotArg(in_place_.receiver);
+      result += std::format("({})", GetReturnSlotArg(in_place_.receiver));
     } else if (std::get_if<TranslationRule::InitFragment>(&frag)) {
       assert(expr && "init outside an expression rule");
       result += ConvertInitFragment(expr, all_args);

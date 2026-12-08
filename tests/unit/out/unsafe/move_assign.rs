@@ -108,11 +108,9 @@ unsafe fn main_0() -> i32 {
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
-    object!(
-        vec_,
-        std_vector_MoveOnly__std_allocator_MoveOnly__,
-        |vec_| DefaultConstructible::default_constructor(vec_)
-    );
+    object!(vec_, UnsafeCxxVector<MoveOnly>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
         (temporary!(MoveOnly::constructor_1(7))).bind_rvalue(),

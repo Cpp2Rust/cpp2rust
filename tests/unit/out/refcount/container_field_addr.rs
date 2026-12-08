@@ -22,7 +22,7 @@ pub struct S {
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
     }
 }
 pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {

@@ -19,14 +19,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(v, (4_usize, (&mut 1).bind_lvalue_const()))
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (4_usize, (&mut 1).bind_lvalue_const())
+    ));
+    object!(items, UnsafeCxxVector<u32>, |items| {
+        Constructor::constructor((items), (3_usize,))
     });
-    object!(
-        items,
-        std_vector_unsigned_int__std_allocator_unsigned_int__,
-        |items| Constructor::constructor(items, (3_usize,))
-    );
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < (UnsafeCxxVector::size((&mut items).bind_lvalue_const()))) {

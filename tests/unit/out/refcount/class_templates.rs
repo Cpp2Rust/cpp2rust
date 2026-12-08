@@ -38,7 +38,7 @@ impl MyContainer_int_ {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, vec_)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, vec_))));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -73,7 +73,7 @@ impl MyContainer_char_ {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, vec_)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, vec_))));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -108,7 +108,7 @@ impl MyContainer_float_ {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, vec_)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, vec_))));
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -240,8 +240,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(ev, std_vector_Elem__std_allocator_Elem__, |ev| {
-        DefaultConstructible::default_constructor(Ptr::clone(&ev.clone()))
+    object!(ev, CxxVector<Elem>, |ev| {
+        DefaultConstructible::default_constructor((Ptr::clone(&ev.clone())))
     });
     ({
         let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));

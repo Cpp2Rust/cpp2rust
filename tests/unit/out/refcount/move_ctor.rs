@@ -162,11 +162,9 @@ fn main_0() -> i32 {
         }) == 5)
     );
     assert!(({ (*e.borrow()).v } == 0));
-    object!(
-        vec_,
-        std_vector_MoveOnly__std_allocator_MoveOnly__,
-        |vec_| DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
-    );
+    object!(vec_, CxxVector<MoveOnly>, |vec_| {
+        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+    });
     {
         let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
@@ -225,11 +223,9 @@ fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(g.as_pointer())));
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
-    object!(
-        nv,
-        std_vector_NoexceptMove__std_allocator_NoexceptMove__,
-        |nv| DefaultConstructible::default_constructor(Ptr::clone(&nv.clone()))
-    );
+    object!(nv, CxxVector<NoexceptMove>, |nv| {
+        DefaultConstructible::default_constructor((Ptr::clone(&nv.clone())))
+    });
     {
         let __tmp_3: Value<NoexceptMove> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({

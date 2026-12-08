@@ -102,7 +102,7 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, items)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, items))));
     }
 }
 comparisons!(
@@ -150,8 +150,8 @@ fn main_0() -> i32 {
             && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(vec_, std_vector_Tracked__std_allocator_Tracked__, |vec_| {
-        DefaultConstructible::default_constructor(Ptr::clone(&vec_.clone()))
+    object!(vec_, CxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
     });
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
     {
@@ -363,9 +363,10 @@ fn main_0() -> i32 {
                 == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(bag_vec, std_vector_Bag__std_allocator_Bag__, |bag_vec| {
-        Constructor::constructor(Ptr::clone(&bag_vec.clone()), (3_usize,))
-    });
+    object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
+        (Ptr::clone(&bag_vec.clone())),
+        (3_usize,)
+    ));
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -594,11 +595,9 @@ fn main_0() -> i32 {
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(
-        moves,
-        std_vector_MoveOnly__std_allocator_MoveOnly__,
-        |moves| DefaultConstructible::default_constructor(Ptr::clone(&moves.clone()))
-    );
+    object!(moves, CxxVector<MoveOnly>, |moves| {
+        DefaultConstructible::default_constructor((Ptr::clone(&moves.clone())))
+    });
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

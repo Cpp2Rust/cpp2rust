@@ -86,13 +86,13 @@ pub unsafe fn test_1() {
             denominator: 3,
         }),
     );
-    object!(converted, std_pair_int__long_, |converted| {
+    object!(converted, (i32, i64), |converted| {
         ConstructibleFrom::construct(
-            &raw mut (*converted).0,
+            &raw mut (*(converted)).0,
             ((&raw const source.0).bind_lvalue_const(),),
         );
         ConstructibleFrom::construct(
-            &raw mut (*converted).1,
+            &raw mut (*(converted)).1,
             ((&raw const source.1).bind_lvalue_const(),),
         );
     });

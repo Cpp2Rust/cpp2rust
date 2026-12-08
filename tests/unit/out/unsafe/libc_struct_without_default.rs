@@ -20,7 +20,7 @@ pub struct UserDefined {
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 #[repr(C)]

@@ -36,8 +36,8 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, values)));
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, points)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, values))));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, points))));
     }
 }
 pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
@@ -68,15 +68,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        Constructor::constructor(
-            Ptr::clone(&v.clone()),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (Ptr::clone(&v.clone())),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
+                .bind_parameter_object(),
         )
-    });
+    ));
     CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).write(10);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
     {
@@ -178,12 +176,14 @@ fn main_0() -> i32 {
             .with(|__s| __s.x)
             == 7)
     );
-    object!(grid, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |grid| DefaultConstructible::default_constructor(Ptr::clone(&grid.clone())) );
+    object!(grid, CxxVector<CxxVector<i32>>, |grid| {
+        DefaultConstructible::default_constructor((Ptr::clone(&grid.clone())))
+    });
     {
         let __tmp_3: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             Constructor::constructor(
-                Ptr::clone(&__tmp_3.as_pointer()),
+                (Ptr::clone(&__tmp_3.as_pointer())),
                 (
                     3_usize,
                     (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
@@ -202,7 +202,7 @@ fn main_0() -> i32 {
         let __tmp_5: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             Constructor::constructor(
-                Ptr::clone(&__tmp_5.as_pointer()),
+                (Ptr::clone(&__tmp_5.as_pointer())),
                 (
                     3_usize,
                     (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),

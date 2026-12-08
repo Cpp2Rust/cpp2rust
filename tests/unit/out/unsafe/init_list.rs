@@ -63,12 +63,10 @@ unsafe fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
-    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
-        Constructor::constructor(
-            vec_,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
-        )
-    });
+    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+    ));
     f_0(UnsafeCxxInitializerList::new([1, 2, 3, 4]));
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());

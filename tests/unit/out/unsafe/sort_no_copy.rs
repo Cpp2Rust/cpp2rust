@@ -107,7 +107,7 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).items);
+        DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
 comparisons!(
@@ -182,8 +182,8 @@ unsafe fn main_0() -> i32 {
             && ((arr[(4) as usize].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(vec_, std_vector_Tracked__std_allocator_Tracked__, |vec_| {
-        DefaultConstructible::default_constructor(vec_)
+    object!(vec_, UnsafeCxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
     });
     UnsafeCxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
     {
@@ -452,8 +452,8 @@ unsafe fn main_0() -> i32 {
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(bag_vec, std_vector_Bag__std_allocator_Bag__, |bag_vec| {
-        Constructor::constructor(bag_vec, (3_usize,))
+    object!(bag_vec, UnsafeCxxVector<Bag>, |bag_vec| {
+        Constructor::constructor((bag_vec), (3_usize,))
     });
     {
         let mut __init: Tracked = {
@@ -631,11 +631,9 @@ unsafe fn main_0() -> i32 {
         (&mut { bag_map.end() }).bind_lvalue_const()
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(
-        moves,
-        std_vector_MoveOnly__std_allocator_MoveOnly__,
-        |moves| DefaultConstructible::default_constructor(moves)
-    );
+    object!(moves, UnsafeCxxVector<MoveOnly>, |moves| {
+        DefaultConstructible::default_constructor((moves))
+    });
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();

@@ -101,7 +101,7 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).items);
+        DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {

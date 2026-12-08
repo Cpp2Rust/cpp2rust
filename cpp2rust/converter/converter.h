@@ -313,7 +313,7 @@ public:
   // Whether the variable can be constructed in place by its initializer.
   virtual bool CanConstructVarInPlace(const clang::VarDecl *decl) const;
 
-  virtual const char *TakePlacementValue() const;
+  virtual std::string TakePlacementValue(clang::QualType type);
 
   virtual std::string GetReturnSlotReceiver(std::string_view slot) const;
 

@@ -14,12 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_bool__std_allocator_bool__, |v| {
-        Constructor::constructor(
-            v,
-            ((&mut { UnsafeCxxInitializerList::new([true]) }).bind_parameter_object(),),
-        )
-    });
+    object!(v, UnsafeCxxVector<bool>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([true,]) }).bind_parameter_object(),)
+    ));
     assert!(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize));
     let mut r: *mut bool = UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize);
     let mut copy: *mut bool = r;

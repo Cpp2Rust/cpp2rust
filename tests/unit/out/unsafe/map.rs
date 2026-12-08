@@ -348,8 +348,8 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: UnsafeMap<i32, (i32, bool)> = UnsafeMap::new();
     assert!(((m2.len()) == (0_usize)));
-    object!(indexes, std_vector_int__std_allocator_int__, |indexes| {
-        DefaultConstructible::default_constructor(indexes)
+    object!(indexes, UnsafeCxxVector<i32>, |indexes| {
+        DefaultConstructible::default_constructor((indexes))
     });
     {
         let mut i: u32 = 60_u32;
@@ -419,11 +419,11 @@ unsafe fn main_0() -> i32 {
         match ((&mut { (4, 5) } as *mut (i32, i32)),) {
             (__tmp_38,) => {
                 ConstructibleFrom::construct(
-                    &raw mut (*&raw mut __v).0,
+                    &raw mut (*(&raw mut __v)).0,
                     ((&raw mut (*__tmp_38).0).bind_rvalue(),),
                 );
                 ConstructibleFrom::construct(
-                    &raw mut (*&raw mut __v).1,
+                    &raw mut (*(&raw mut __v)).1,
                     ((&raw mut (*__tmp_38).1).bind_rvalue(),),
                 );
             }

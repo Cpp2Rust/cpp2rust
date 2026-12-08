@@ -44,28 +44,28 @@ pub unsafe fn return_local_1() -> Vec<libc::c_char> {
     .to_vec();
     return {
         let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor(&raw mut __v, (&raw mut (word)).bind_rvalue());
+        MoveConstructible::move_constructor((&raw mut __v), (&raw mut (word)).bind_rvalue());
         __v
     };
 }
 pub unsafe fn return_parameter_2(mut word: Vec<libc::c_char>) -> Vec<libc::c_char> {
     return {
         let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor(&raw mut __v, (&raw mut word).bind_rvalue());
+        MoveConstructible::move_constructor((&raw mut __v), (&raw mut word).bind_rvalue());
         __v
     };
 }
 pub unsafe fn return_reference_3(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
     return {
         let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor(&raw mut __v, (&raw mut (*word)).bind_rvalue());
+        MoveConstructible::move_constructor((&raw mut __v), (&raw mut (*word)).bind_rvalue());
         __v
     };
 }
 pub unsafe fn return_rvalue_reference_4(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
     return {
         let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor(&raw mut __v, (&raw mut (*word)).bind_rvalue());
+        MoveConstructible::move_constructor((&raw mut __v), (&raw mut (*word)).bind_rvalue());
         __v
     };
 }
@@ -77,14 +77,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
-    object!(
-        from_empty,
-        std_basic_string_char__std_char_traits_char___std_allocator_char__,
-        |from_empty| MoveConstructible::move_constructor(
-            from_empty,
-            (&raw mut empty).bind_rvalue()
-        )
-    );
+    object!(from_empty, Vec<libc::c_char>, |from_empty| {
+        MoveConstructible::move_constructor((from_empty), (&raw mut empty).bind_rvalue())
+    });
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
     let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"hello".as_ptr(),
@@ -94,11 +89,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    object!(
-        from_word,
-        std_basic_string_char__std_char_traits_char___std_allocator_char__,
-        |from_word| MoveConstructible::move_constructor(from_word, (&raw mut word).bind_rvalue())
-    );
+    object!(from_word, Vec<libc::c_char>, |from_word| {
+        MoveConstructible::move_constructor((from_word), (&raw mut word).bind_rvalue())
+    });
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
     let mut long_word: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"a string that does not fit in place".as_ptr(),

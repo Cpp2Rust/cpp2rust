@@ -2494,9 +2494,15 @@ fn main_0() -> i32 {
                     Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new(
-                                __tmp_114.with_mut(|__v| std::mem::replace(__v, vec![0])),
-                            )),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Vec<i8>> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                MoveConstructible::move_constructor(
+                                    (Ptr::clone(&__v.as_pointer())),
+                                    (__tmp_114).clone().bind_rvalue(),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
                         )
                     });
                 (
@@ -2529,9 +2535,15 @@ fn main_0() -> i32 {
                     Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new(
-                                __tmp_115.with_mut(|__v| std::mem::replace(__v, vec![0])),
-                            )),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Vec<i8>> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                MoveConstructible::move_constructor(
+                                    (Ptr::clone(&__v.as_pointer())),
+                                    (__tmp_115).clone().bind_rvalue(),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
                         )
                     });
                 (

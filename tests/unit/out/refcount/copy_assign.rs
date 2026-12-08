@@ -162,7 +162,7 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, w)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, w))));
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {

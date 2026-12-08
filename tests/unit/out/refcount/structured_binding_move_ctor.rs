@@ -62,19 +62,19 @@ impl Holder {
     pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
         {
             MoveConstructible::move_constructor(
-                Ptr::clone(&field_ptr!(__return.clone(), xs)),
+                (Ptr::clone(&field_ptr!(__return.clone(), xs))),
                 (field_ptr!(this, xs)).bind_rvalue(),
             );
             MoveConstructible::move_constructor(
-                Ptr::clone(&field_ptr!(__return.clone(), ys)),
+                (Ptr::clone(&field_ptr!(__return.clone(), ys))),
                 (field_ptr!(this, ys)).bind_rvalue(),
             );
         };
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, xs)));
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, ys)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, xs))));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, ys))));
     }
 }
 pub fn main() {
@@ -95,14 +95,14 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).y } == 0));
     object!(h, Holder, |h| {
         Constructor::constructor(
-            Ptr::clone(&field_ptr!(h.clone(), xs)),
+            (Ptr::clone(&field_ptr!(h.clone(), xs))),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
                     .bind_parameter_object(),
             ),
         );
         Constructor::constructor(
-            Ptr::clone(&field_ptr!(h.clone(), ys)),
+            (Ptr::clone(&field_ptr!(h.clone(), ys))),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
                     .bind_parameter_object(),

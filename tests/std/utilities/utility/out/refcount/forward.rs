@@ -34,7 +34,11 @@ pub fn test_1() {
     assigned = other;
     assert!((assigned.x == 3) && (assigned.y == 4));
     assert!((other.x == 3) && (other.y == 4));
-    object!(points, std_vector_p9_move_trivially_copyable_Point__std_allocator_p9_move_trivially_copyable_Point__, |points| DefaultConstructible::default_constructor(Ptr::clone(&points.clone())) );
+    object!(
+        points,
+        CxxVector<p9_move_trivially_copyable_Point>,
+        |points| DefaultConstructible::default_constructor((Ptr::clone(&points.clone())))
+    );
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
             x: 5,
@@ -78,11 +82,9 @@ pub fn test_2() {
     );
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
-    object!(
-        values,
-        std_vector_p10_move_constructor_A__std_allocator_p10_move_constructor_A__,
-        |values| DefaultConstructible::default_constructor(Ptr::clone(&values.clone()))
-    );
+    object!(values, CxxVector<p10_move_constructor_A>, |values| {
+        DefaultConstructible::default_constructor((Ptr::clone(&values.clone())))
+    });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back_rvalue(
         (values.as_pointer()).bind_lvalue(),

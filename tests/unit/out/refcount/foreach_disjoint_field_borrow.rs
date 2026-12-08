@@ -21,7 +21,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(Ptr::clone(&field_ptr!(this, v)));
+        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
         field!(this, a).write(0_i32);
     }
 }

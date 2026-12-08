@@ -14,9 +14,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
-        Constructor::constructor(Ptr::clone(&vec_.clone()), (4_usize,))
-    });
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (Ptr::clone(&vec_.clone())),
+        (4_usize,)
+    ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (vec_.as_pointer()).bind_lvalue(),
     )));

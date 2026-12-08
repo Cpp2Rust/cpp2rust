@@ -19,7 +19,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
         (&raw mut (*this).a).write(0_i32);
     }
 }

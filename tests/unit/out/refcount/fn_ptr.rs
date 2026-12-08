@@ -120,16 +120,16 @@ fn main_0() -> i32 {
     assert!(
         (({
             vf.call({
-                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                    Constructor::constructor(
-                        __this,
-                        (
-                            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                                .bind_parameter_object(),
-                        ),
-                    )
-                });
-                move_constructed(&__v.as_pointer())
+                let __v: Value<CxxVector<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Constructor::constructor(
+                    (Ptr::clone(&__v.as_pointer())),
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
     );

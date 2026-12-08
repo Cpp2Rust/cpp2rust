@@ -11,7 +11,11 @@ pub fn test_0() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    object!(pairs, std_vector_std_pair_std_unique_ptr_int__std_default_delete_int____int___std_allocator_std_pair_std_unique_ptr_int__std_default_delete_int____int___, |pairs| DefaultConstructible::default_constructor(Ptr::clone(&pairs.clone())) );
+    object!(
+        pairs,
+        CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
+        |pairs| DefaultConstructible::default_constructor((Ptr::clone(&pairs.clone())))
+    );
     CxxVector::insert_rvalue(
         (pairs.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>::from(CxxVector::end(
@@ -39,7 +43,11 @@ pub fn test_1() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    object!(pairs, std_vector_std_pair_std_unique_ptr_int__std_default_delete_int____int___std_allocator_std_pair_std_unique_ptr_int__std_default_delete_int____int___, |pairs| DefaultConstructible::default_constructor(Ptr::clone(&pairs.clone())) );
+    object!(
+        pairs,
+        CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
+        |pairs| DefaultConstructible::default_constructor((Ptr::clone(&pairs.clone())))
+    );
     CxxVector::push_back_rvalue(
         (pairs.as_pointer()).bind_lvalue(),
         (source.as_pointer()).bind_rvalue(),

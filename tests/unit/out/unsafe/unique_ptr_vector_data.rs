@@ -23,10 +23,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Option<Box<UnsafeCxxVector<u8>>> = Some(Box::from_raw({
-        let __p: *mut std_vector_unsigned_char__std_allocator_unsigned_char__ = Box::leak(
-            Box::new(<std_vector_unsigned_char__std_allocator_unsigned_char__>::zero_init()),
-        );
-        Constructor::constructor(__p, (3_usize,));
+        let __p: *mut UnsafeCxxVector<u8> = Box::leak(Box::new(<UnsafeCxxVector<u8>>::zero_init()));
+        Constructor::constructor((__p), (3_usize,));
         __p
     }));
     let mut p: *mut u8 = UnsafeCxxVector::data(

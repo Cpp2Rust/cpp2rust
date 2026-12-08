@@ -128,10 +128,10 @@ pub struct Buffer {
 impl Buffer {
     pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
         Constructor::constructor(
-            &raw mut (*this).data,
+            (&raw mut (*this).data),
             ((n as usize), (&mut n).bind_lvalue_const()),
         );
-        DefaultConstructible::default_constructor(&raw mut (*this).rows);
+        DefaultConstructible::default_constructor((&raw mut (*this).rows));
         (&raw mut (*this).n).write(n);
         (&raw mut (*this).arr).write([n, ((n) + (1))]);
         UnsafeCxxVector::push_back(
@@ -154,7 +154,7 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).data);
+        DefaultConstructible::default_constructor((&raw mut (*this).data));
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).arr).write([0_i32; 2]);
         (&raw mut (*this).p).write(None);
@@ -171,7 +171,7 @@ pub struct Copyable {
 }
 impl Copyable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).data);
+        DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
 #[repr(C)]
@@ -244,7 +244,7 @@ pub struct HasSeesThis {
 impl HasSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).s).write(<SeesThis>::default());
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 #[repr(C)]
@@ -292,7 +292,7 @@ pub struct HasCounted {
 impl HasCounted {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).c).write(<Counted_int_>::default());
-        DefaultConstructible::default_constructor(&raw mut (*this).w);
+        DefaultConstructible::default_constructor((&raw mut (*this).w));
     }
 }
 #[repr(C)]
@@ -354,7 +354,7 @@ pub struct HasCtorSeesThis {
 impl HasCtorSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         CtorSeesThis::constructor_1(&raw mut (*this).x);
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 #[repr(C)]
@@ -413,7 +413,7 @@ impl OutOfLineAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).s).write(<SeesThis>::default());
         (&raw mut (*this).v).write(1);
-        DefaultConstructible::default_constructor(&raw mut (*this).w);
+        DefaultConstructible::default_constructor((&raw mut (*this).w));
     }
 }
 impl CopyAssignable for OutOfLineAssign {
@@ -497,11 +497,9 @@ unsafe fn main_0() -> i32 {
     };
     l = j;
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
-    object!(
-        vec_,
-        std_vector_Explicit__std_allocator_Explicit__,
-        |vec_| DefaultConstructible::default_constructor(vec_)
-    );
+    object!(vec_, UnsafeCxxVector<Explicit>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
+    });
     UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
     UnsafeCxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
@@ -560,8 +558,8 @@ unsafe fn main_0() -> i32 {
             )) == (3_usize)))
             && (UnsafeCxxVector::empty((&mut q.rows).bind_lvalue_const()))
     );
-    object!(bufs, std_vector_Buffer__std_allocator_Buffer__, |bufs| {
-        DefaultConstructible::default_constructor(bufs)
+    object!(bufs, UnsafeCxxVector<Buffer>, |bufs| {
+        DefaultConstructible::default_constructor((bufs))
     });
     UnsafeCxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
     {
@@ -649,7 +647,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(c1, Copyable, |c1| {
         Constructor::constructor(
-            &raw mut (*c1).data,
+            (&raw mut (*c1).data),
             ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
         );
     });

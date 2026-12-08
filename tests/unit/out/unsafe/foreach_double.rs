@@ -14,8 +14,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, std_vector_int__std_allocator_int__, |v| {
-        DefaultConstructible::default_constructor(v)
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
@@ -73,17 +73,19 @@ unsafe fn main_0() -> i32 {
             square += ((*e1) * (*e2));
         }
     }
-    object!(m, std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int____, |m| DefaultConstructible::default_constructor(m) );
-    object!(v1, std_vector_int__std_allocator_int__, |v1| {
-        DefaultConstructible::default_constructor(v1)
+    object!(m, UnsafeCxxVector<UnsafeCxxVector<i32>>, |m| {
+        DefaultConstructible::default_constructor((m))
+    });
+    object!(v1, UnsafeCxxVector<i32>, |v1| {
+        DefaultConstructible::default_constructor((v1))
     });
     UnsafeCxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v1).bind_rvalue());
-    object!(v2, std_vector_int__std_allocator_int__, |v2| {
-        DefaultConstructible::default_constructor(v2)
+    object!(v2, UnsafeCxxVector<i32>, |v2| {
+        DefaultConstructible::default_constructor((v2))
     });
     UnsafeCxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v2).bind_rvalue());
-    object!(v3, std_vector_int__std_allocator_int__, |v3| {
-        DefaultConstructible::default_constructor(v3)
+    object!(v3, UnsafeCxxVector<i32>, |v3| {
+        DefaultConstructible::default_constructor((v3))
     });
     UnsafeCxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v3).bind_rvalue());
     'loop_: for row in IterRange::new(

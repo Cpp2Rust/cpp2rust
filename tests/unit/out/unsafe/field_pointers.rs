@@ -52,7 +52,7 @@ impl Outer {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);
-        DefaultConstructible::default_constructor(&raw mut (*this).v);
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
         (&raw mut (*this).cursor).write(std::ptr::null_mut());
         (&raw mut (*this).buf).write([0_i32; 4]);
     }
@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*o).x).write(0_i32);
         (&raw mut (*o).inner).write(<Inner>::default());
         (&raw mut (*o).items).write([<Inner>::default(); 3]);
-        DefaultConstructible::default_constructor(&raw mut (*o).v);
+        DefaultConstructible::default_constructor((&raw mut (*o).v));
         (&raw mut (*o).cursor).write(std::ptr::null_mut());
         (&raw mut (*o).buf).write([0; 4]);
     });

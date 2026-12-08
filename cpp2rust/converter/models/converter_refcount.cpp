@@ -2086,6 +2086,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
+  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
+    return false;
+  }
+
   // An array is boxed unless it initializes an unboxed variable.
   bool boxed_array = expr->getType()->isArrayType() &&
                      getConversionKind() != ConversionKind::Unboxed;
@@ -3677,8 +3681,14 @@ bool ConverterRefCount::CanConstructVarInPlace(
   return !IsUnboxedVar(decl);
 }
 
-const char *ConverterRefCount::TakePlacementValue() const {
-  return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
+std::string ConverterRefCount::TakePlacementValue(clang::QualType type) {
+  std::string value = "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
+  if (auto *array = ctx_.getAsConstantArrayType(type);
+      array && getConversionKind() == ConversionKind::Unboxed) {
+    return std::format("*Box::<[_; {}]>::try_from({}).ok().unwrap()",
+                       array->getSize().getZExtValue(), value);
+  }
+  return value;
 }
 
 std::string

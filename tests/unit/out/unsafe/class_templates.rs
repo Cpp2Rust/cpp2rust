@@ -37,7 +37,7 @@ impl MyContainer_int_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
+        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
 }
 #[repr(C)]
@@ -70,7 +70,7 @@ impl MyContainer_char_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
+        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
 }
 #[repr(C)]
@@ -103,7 +103,7 @@ impl MyContainer_float_ {
         );
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor(&raw mut (*this).vec_);
+        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
 }
 #[repr(C)]
@@ -219,8 +219,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(ev, std_vector_Elem__std_allocator_Elem__, |ev| {
-        DefaultConstructible::default_constructor(ev)
+    object!(ev, UnsafeCxxVector<Elem>, |ev| {
+        DefaultConstructible::default_constructor((ev))
     });
     UnsafeCxxVector::push_back_rvalue(
         (&mut ev).bind_lvalue(),

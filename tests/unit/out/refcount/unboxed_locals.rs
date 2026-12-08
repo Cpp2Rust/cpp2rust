@@ -139,15 +139,13 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    object!(vec_, std_vector_int__std_allocator_int__, |vec_| {
-        Constructor::constructor(
-            Ptr::clone(&vec_.clone()),
-            (
-                3_usize,
-                (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (Ptr::clone(&vec_.clone())),
+        (
+            3_usize,
+            (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     let four: Value<i32> = Rc::new(RefCell::new(4));
     CxxVector::push_back(
         (vec_.as_pointer()).bind_lvalue(),
@@ -176,19 +174,17 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    object!(by_ref, std_vector_int__std_allocator_int__, |by_ref| {
-        Constructor::constructor(
-            Ptr::clone(&by_ref.clone()),
-            (
-                2_usize,
-                (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
+        (Ptr::clone(&by_ref.clone())),
+        (
+            2_usize,
+            (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    object!(elem_ptr, std_vector_int__std_allocator_int__, |elem_ptr| {
+    object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
         Constructor::constructor(
-            Ptr::clone(&elem_ptr.clone()),
+            (Ptr::clone(&elem_ptr.clone())),
             (
                 2_usize,
                 (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
@@ -202,15 +198,13 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
-    object!(data, std_vector_int__std_allocator_int__, |data| {
-        Constructor::constructor(
-            Ptr::clone(&data.clone()),
-            (
-                2_usize,
-                (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(data, CxxVector<i32>, |data| Constructor::constructor(
+        (Ptr::clone(&data.clone())),
+        (
+            2_usize,
+            (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     ({ set_0(CxxVector::data((data.as_pointer()).bind_lvalue()), 8) });
     assert!(((CxxVector::element((data.as_pointer()).bind_lvalue(), 0_usize).read()) == 8));
     object!(square, Square::constructor_1());

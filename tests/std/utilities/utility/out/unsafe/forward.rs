@@ -33,7 +33,11 @@ pub unsafe fn test_1() {
     assigned = other;
     assert!(((assigned.x) == (3)) && ((assigned.y) == (4)));
     assert!(((other.x) == (3)) && ((other.y) == (4)));
-    object!(points, std_vector_p9_move_trivially_copyable_Point__std_allocator_p9_move_trivially_copyable_Point__, |points| DefaultConstructible::default_constructor(points) );
+    object!(
+        points,
+        UnsafeCxxVector<p9_move_trivially_copyable_Point>,
+        |points| DefaultConstructible::default_constructor((points))
+    );
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
     UnsafeCxxVector::push_back_rvalue((&mut points).bind_lvalue(), (&mut element).bind_rvalue());
@@ -69,11 +73,9 @@ pub unsafe fn test_2() {
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
-    object!(
-        values,
-        std_vector_p10_move_constructor_A__std_allocator_p10_move_constructor_A__,
-        |values| DefaultConstructible::default_constructor(values)
-    );
+    object!(values, UnsafeCxxVector<p10_move_constructor_A>, |values| {
+        DefaultConstructible::default_constructor((values))
+    });
     object!(element, p10_move_constructor_A::constructor_1(2));
     UnsafeCxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
     assert!((((*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)).value) == (2)));

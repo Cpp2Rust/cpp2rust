@@ -61,14 +61,14 @@ pub unsafe fn test_1() {
     let mut source: (i32, i32) = (3, 4);
     object!(
         copied,
-        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        (p1_implicit_conversion_by_constructor_Meters, i64),
         |copied| {
             ConstructibleFrom::construct(
-                &raw mut (*copied).0,
+                &raw mut (*(copied)).0,
                 ((&raw const source.0).bind_lvalue_const(),),
             );
             ConstructibleFrom::construct(
-                &raw mut (*copied).1,
+                &raw mut (*(copied)).1,
                 ((&raw const source.1).bind_lvalue_const(),),
             );
         }
@@ -76,16 +76,16 @@ pub unsafe fn test_1() {
     assert!(((copied.0.value) == (3)) && ((copied.1) == (4_i64)));
     object!(
         moved,
-        std_pair_p1_implicit_conversion_by_constructor_Meters__long_,
+        (p1_implicit_conversion_by_constructor_Meters, i64),
         |moved| match ((&mut { (6, 7) } as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        &raw mut (*moved).0,
+                        &raw mut (*(moved)).0,
                         ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        &raw mut (*moved).1,
+                        &raw mut (*(moved)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
                 }
@@ -113,16 +113,16 @@ pub unsafe fn test_2() {
     assert!(((cast.degrees) == (4)));
     object!(
         converted,
-        std_pair_p2_explicit_constructor_Celsius__int_,
+        (p2_explicit_constructor_Celsius, i32),
         |converted| match ((&mut { (5, 6) } as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 {
                     ConstructibleFrom::construct(
-                        &raw mut (*converted).0,
+                        &raw mut (*(converted)).0,
                         ((&raw mut (*__tmp_1).0).bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        &raw mut (*converted).1,
+                        &raw mut (*(converted)).1,
                         ((&raw mut (*__tmp_1).1).bind_rvalue(),),
                     );
                 }

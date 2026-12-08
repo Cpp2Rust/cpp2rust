@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
         (((vf).unwrap()({
             let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(
-                &raw mut __v,
+                (&raw mut __v),
                 ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
             );
             __v
