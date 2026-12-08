@@ -150,8 +150,11 @@ fn f23<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
     GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
-fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {
-    <T1>::from(a0)
+fn f24<T1: ConstructibleFrom<(LvalueRef<Const<T2>>,)> + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<T1>,
+    a0: LvalueRef<Const<T2>>,
+) {
+    T1::construct(ret, (a0.as_pointer(),))
 }
 
 fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
