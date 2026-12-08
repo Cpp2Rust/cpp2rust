@@ -11,19 +11,35 @@ pub fn test_0() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    let pairs: Value<Vec<(Value<Option<Value<i32>>>, Value<i32>)>> =
-        Rc::new(RefCell::new(Vec::new()));
-    {
-        let mut __tmp_0 = {
-            <RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>::from(
-                pairs.decay().end(),
-            )
-        };
-        let __a2 = ({ std::mem::take(&mut (*source.borrow_mut())) });
-        (*pairs.borrow_mut()).insert(__tmp_0.index(), __a2);
-        (__tmp_0).clone()
-    };
-    assert!(((({ (*(*pairs.borrow())[0_usize].0.borrow()).as_pointer() }).read()) == 1));
+    let pairs: Value<CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<
+                (Value<Option<Value<i32>>>, Value<i32>),
+                CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
+            >
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::insert_rvalue(
+        (pairs.as_pointer()).bind_lvalue(),
+        <RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>>::from(CxxVector::end(
+            (pairs.as_pointer()).bind_lvalue(),
+        )),
+        (source.as_pointer()).bind_rvalue(),
+    );
+    assert!(
+        ((({
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                .upgrade()
+                .deref())
+            .0
+            .borrow())
+            .as_pointer()
+        })
+        .read())
+            == 1)
+    );
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
@@ -32,10 +48,32 @@ pub fn test_1() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
-    let pairs: Value<Vec<(Value<Option<Value<i32>>>, Value<i32>)>> =
-        Rc::new(RefCell::new(Vec::new()));
-    MoveConstructible::push_moved(&pairs.as_pointer(), source.as_pointer());
-    assert!(((({ (*(*pairs.borrow())[0_usize].0.borrow()).as_pointer() }).read()) == 1));
+    let pairs: Value<CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<
+                (Value<Option<Value<i32>>>, Value<i32>),
+                CxxStdAllocator<(Value<Option<Value<i32>>>, Value<i32>)>,
+            >
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back_rvalue(
+        (pairs.as_pointer()).bind_lvalue(),
+        (source.as_pointer()).bind_rvalue(),
+    );
+    assert!(
+        ((({
+            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
+                .upgrade()
+                .deref())
+            .0
+            .borrow())
+            .as_pointer()
+        })
+        .read())
+            == 1)
+    );
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }

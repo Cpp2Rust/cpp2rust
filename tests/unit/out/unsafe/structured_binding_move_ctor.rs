@@ -46,29 +46,40 @@ impl Movable {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub xs: Vec<i32>,
-    pub ys: Vec<i32>,
+    pub xs: UnsafeCxxVector<i32>,
+    pub ys: UnsafeCxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
         __return.write(Holder {
-            xs: std::mem::take(&mut (*this).xs),
-            ys: std::mem::take(&mut (*this).ys),
+            xs: {
+                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                    ZeroInitialization::zero_init();
+                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).xs).bind_rvalue());
+                __v
+            },
+            ys: {
+                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                    ZeroInitialization::zero_init();
+                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).ys).bind_rvalue());
+                __v
+            },
         });
         return;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        unsafe {
-            Holder {
-                xs: Vec::new(),
-                ys: Vec::new(),
-            }
-        }
+        (&raw mut (*this).xs).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
+        (&raw mut (*this).ys).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub fn main() {
@@ -87,18 +98,34 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     let mut h: Holder = Holder {
-        xs: Vec::from([1, 2, 3]),
-        ys: Vec::from([4, 5]),
+        xs: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            );
+            __v
+        },
+        ys: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
+            );
+            __v
+        },
     };
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
-    assert!(((__decomp_3.xs.len()) == (3_usize)));
-    assert!(((__decomp_3.ys.len()) == (2_usize)));
-    assert!(((__decomp_3.xs[(2_usize)]) == (3)));
-    assert!(((__decomp_3.ys[(0_usize)]) == (4)));
-    assert!(h.xs.is_empty());
-    assert!(h.ys.is_empty());
+    assert!(((UnsafeCxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
+    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
+    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
+    assert!(UnsafeCxxVector::empty((&mut h.xs).bind_lvalue_const()));
+    assert!(UnsafeCxxVector::empty((&mut h.ys).bind_lvalue_const()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -11,15 +11,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
     });
     {
-        v.decay().with_mut(|__v| *__v = *__v + 5)
+        CxxVector::front((v.as_pointer()).bind_lvalue()).with_mut(|__v| *__v = *__v + 5)
     };
-    assert!(((v.decay().read()) == 15));
+    assert!(((CxxVector::front((v.as_pointer()).bind_lvalue()).read()) == 15));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

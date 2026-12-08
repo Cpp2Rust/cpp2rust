@@ -51,28 +51,24 @@ pub struct S {
     pub arr: Box<[Counter]>,
     #[offset(16)]
     #[byte_size(24)]
-    pub v: Vec<i32>,
+    pub v: CxxVector<i32>,
 }
 impl S {
     pub fn bump(this: Ptr<Self>) {
         ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                tag: 0_i32,
-                c: <Counter>::default(),
-                arr: (0..2)
-                    .map(|_| <Counter>::default())
-                    .collect::<Box<[Counter]>>(),
-                v: Vec::new(),
-            }
-        }
+        field!(this, tag).write(0_i32);
+        field!(this, c).write(<Counter>::default());
+        field!(this, arr).write(
+            (0..2)
+                .map(|_| <Counter>::default())
+                .collect::<Box<[Counter]>>(),
+        );
+        field!(this, v).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -98,14 +94,14 @@ pub fn run_0(mut o: Ptr<S>) {
     ({ S::bump((o).clone()) });
     assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
     match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => {
-            MoveConstructible::push_moved(&field_ref!(o, v).as_pointer(), (__tmp_0).clone())
-        }
+        (__tmp_0,) => CxxVector::push_back_rvalue(
+            (field_ptr!(o, v)).bind_lvalue(),
+            ((__tmp_0).clone()).bind_rvalue(),
+        ),
     };
     assert!(
-        ({
-            ((*o.upgrade().deref()).v.len() == 1_usize) && ((vec_elem!(o, v, 0_usize).read()) == 1)
-        })
+        (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).read()) == 1)
     );
     assert!((o.with(|__s| __s.tag) == 1));
 }
@@ -118,7 +114,10 @@ fn main_0() -> i32 {
         tag: 0_i32,
         c: <Counter>::default(),
         arr: Box::new([<Counter>::default(); 2]),
-        v: Vec::new(),
+        v: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        },
     }));
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
@@ -126,7 +125,10 @@ fn main_0() -> i32 {
         tag: 0_i32,
         c: <Counter>::default(),
         arr: Box::new([<Counter>::default(); 2]),
-        v: Vec::new(),
+        v: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        },
     });
     field!(heap, tag).write(1);
     ({ run_0((heap).clone()) });

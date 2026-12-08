@@ -47,7 +47,7 @@ impl Cmp {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Cmp) -> bool {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
@@ -85,7 +85,7 @@ impl Both {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
 comparisons!(
@@ -118,7 +118,7 @@ impl OrdOnly {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
 comparisons!(
@@ -147,7 +147,7 @@ impl Inner {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Inner) -> bool {
         return (((*this).x) == ((*_a0).x));
@@ -193,7 +193,7 @@ impl Outer {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const Outer) -> bool {
         return ({
@@ -241,7 +241,7 @@ impl Secondary {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_lt(this: *const Self, _a0: *const Secondary) -> bool {
         return libcc2rs::is_lt(Secondary::operator_cmp(&raw const (*this), _a0));
@@ -282,7 +282,7 @@ impl PtrMember {
                 return cmp;
             }
         }
-        return libcc2rs::STRONG_ORDERING_EQUAL;
+        return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(this: *const Self, _a0: *const PtrMember) -> bool {
         return (((*this).p) == ((*_a0).p));
@@ -330,7 +330,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!({
         let __a = libcc2rs::PartialOrdering::from((Cmp::operator_cmp(&raw const c1, &c2)));
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
@@ -349,7 +349,7 @@ unsafe fn main_0() -> i32 {
     assert!(libcc2rs::is_lt(OrdOnly::operator_cmp(&raw const o1, &o2,)));
     assert!({
         let __a = libcc2rs::PartialOrdering::from((OrdOnly::operator_cmp(&raw const o2, &o1)));
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
@@ -370,7 +370,7 @@ unsafe fn main_0() -> i32 {
     assert!(Outer::operator_eq(&raw const x1, &x3,));
     assert!({
         let __a = libcc2rs::PartialOrdering::from((Outer::operator_cmp(&raw const x2, &x1)));
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
@@ -397,7 +397,7 @@ unsafe fn main_0() -> i32 {
     assert!(PtrMember::operator_eq(&raw const p1, &p3,));
     assert!({
         let __a = libcc2rs::PartialOrdering::from((PtrMember::operator_cmp(&raw const p2, &p1)));
-        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)

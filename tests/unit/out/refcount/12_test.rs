@@ -11,9 +11,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
-        (__tmp_0,) => MoveConstructible::push_moved(&v.as_pointer(), (__tmp_0).clone()),
+    let v: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    match (Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(__this, (10_usize,))
+        });
+        move_constructed(&__v.as_pointer())
+    }))
+    .as_pointer(),)
+    {
+        (__tmp_0,) => CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            ((__tmp_0).clone()).bind_rvalue(),
+        ),
     };
     return 0;
 }

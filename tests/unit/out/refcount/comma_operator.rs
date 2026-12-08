@@ -85,18 +85,41 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2])));
-    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(copy_constructed({
-        a = 5;
-        v1.as_pointer()
-    })));
+    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            CopyConstructible::copy_constructor(
+                __this,
+                ({
+                    a = 5;
+                    v1.as_pointer()
+                })
+                .bind_lvalue_const(),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(3));
-        MoveConstructible::push_moved(&v2.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v2.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
     });
     assert!((a == 5));
-    assert!(({ ((*v1.borrow()).len() == 2_usize) }));
-    assert!(({ ((*v2.borrow()).len() == 3_usize) }));
+    assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     let p1: Value<Pair> = Rc::new(RefCell::new(Pair {
         first: 1,
         second: 2,

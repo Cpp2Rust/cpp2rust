@@ -410,9 +410,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const X;
             let __b = __tmp_0.iter_at(__y) as *const X;
-            if <X as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <X as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -446,9 +447,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Mixed;
             let __b = __tmp_1.iter_at(__y) as *const Mixed;
-            if <Mixed as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Mixed as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -501,9 +503,10 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_2.iter_at(__x) as *const Boolish;
             let __b = __tmp_2.iter_at(__y) as *const Boolish;
-            if <Boolish as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <Boolish as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -531,12 +534,12 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while <*mut RefInt as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_3).bind(),
-            ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(
-                __it.iter_deref().bind(),
-                (&ri2).bind(),
+            while NotEqualComparable::is_not_equal(
+                (&__it).bind_lvalue_const(),
+                (&__tmp_3).bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.iter_deref().bind_lvalue_const(),
+                (&ri2).bind_lvalue_const(),
             ) {
                 __it.iter_inc();
             }

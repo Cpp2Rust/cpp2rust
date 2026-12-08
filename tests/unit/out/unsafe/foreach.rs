@@ -14,18 +14,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::new();
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                v.push_copied(&mut i);
+                UnsafeCxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
             i.prefix_inc();
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(v.begin(), v.end()) {
+    'loop_: for x in IterRange::new(
+        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
+        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+    ) {
         let mut x: i32 = (*x.iter_deref());
         sum += x;
     }

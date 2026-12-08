@@ -18,9 +18,10 @@ pub unsafe fn f1_0(
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const i32;
             let __b = __tmp_0.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -43,9 +44,10 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         __order.sort_by(|&__x, &__y| {
             let __a = first.iter_at(__x) as *const i32;
             let __b = first.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -68,10 +70,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::from([1, 3, 0, 2, 8, 7]);
+    let mut v: UnsafeCxxVector<i32> =
+        {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7]) })
+                    .bind_parameter_object(),),
+            );
+            __v
+        };
     ({
-        let _first: UnsafeRandomAccessIterator<i32> = v.begin();
-        let _last: UnsafeRandomAccessIterator<i32> = v.end();
+        let _first: UnsafeRandomAccessIterator<i32> =
+            UnsafeCxxVector::begin((&mut v).bind_lvalue());
+        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind_lvalue());
         f1_0(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];

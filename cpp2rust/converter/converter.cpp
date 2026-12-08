@@ -290,6 +290,9 @@ std::string Converter::ConvertPointerReceiver(
   auto ptr = clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())
                  ? ConvertTemporaryPointer(arg, implicit_convert_to)
                  : ConvertFreshObject(arg);
+  if (param_type.empty()) {
+    return ptr;
+  }
   return std::format("({} as {})", ptr, param_type);
 }
 
@@ -1862,7 +1865,7 @@ bool Converter::Convert(clang::Expr *expr,
                         std::optional<clang::QualType> implicit_convert_to) {
   if (expr && implicit_convert_to) {
     auto to = *implicit_convert_to;
-    if (NeedsImplicitPointeeCast(ctx_, expr, to)) {
+    if (NeedsImplicitPointeeCast(*this, expr, to)) {
       // A new object is allocated of the pointee type instead, as a pointer
       // to an object of another type may not own it.
       if (auto *alloc =
@@ -6634,9 +6637,14 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_pointer_receiver()) {
-    auto param_type = Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
-    bool borrowed = ph_ctx.access == TranslationRule::Access::kBorrow ||
-                    ph_ctx.access == TranslationRule::Access::kBorrowMut;
+    // A reference marker is bound to the pointer, which it takes by value
+    // and does not cast.
+    bool binds = RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx);
+    auto param_type = binds ? std::string()
+                            : Mapper::GetParamType(*this, expr, ph_ctx.arg_idx);
+    bool borrowed =
+        !binds && (ph_ctx.access == TranslationRule::Access::kBorrow ||
+                   ph_ctx.access == TranslationRule::Access::kBorrowMut);
     PushExprKind push(*this, borrowed ? ExprKind::Object : ExprKind::XValue);
     return ConvertPointerReceiver(arg, param_type, ph_ctx.implicit_convert_to);
   }
@@ -6657,14 +6665,17 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_ptr_wrap()) {
-    if (clang::isa<clang::MaterializeTemporaryExpr>(arg)) {
+    // A parameter object is initialized by a prvalue, and bound to.
+    if (clang::isa<clang::MaterializeTemporaryExpr>(arg) ||
+        (arg->isPRValue() &&
+         RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx))) {
       return ConvertTemporaryPointer(arg, ph_ctx.implicit_convert_to);
     }
     // A reference parameter binds to an object of the same C++ type, whose
     // Rust type may differ, e.g., size_t and unsigned long.
     if (auto param_type = GetParamType(expr, ph_ctx.arg_idx);
         param_type && (*param_type)->isReferenceType() &&
-        NeedsImplicitPointeeCast(ctx_, arg, *param_type)) {
+        NeedsImplicitPointeeCast(*this, arg, *param_type)) {
       auto ptr = ConvertFreshObject(arg);
       PushExprKind push(*this, ExprKind::AddrOf);
       return ConvertPointeeCast(std::move(ptr), arg, *param_type);
@@ -6993,7 +7004,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
         ptr = MakeFresh(ConvertPointerReceiver(
             arg, ToString(ctx_.getPointerType(type)), convert_to));
       }
-      if (NeedsImplicitPointeeCast(ctx_, arg, var_type)) {
+      if (NeedsImplicitPointeeCast(*this, arg, var_type)) {
         PushExprKind push(*this, ExprKind::AddrOf);
         ptr = ConvertPointeeCast(std::move(ptr), arg, var_type);
       }
@@ -7129,8 +7140,13 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
 
   // A place is reached through a reference to it, out of the match or the
   // block that computes it, so that it can be assigned.
-  if (place && (!values.empty() || !effect.empty() || !setup.empty())) {
-    result = std::format("(*{})", result);
+  if (place) {
+    result = !values.empty() || !effect.empty() || !setup.empty()
+                 ? std::format("(*{})", result)
+                 : std::format("({})", result);
+    if (auto wrap = std::exchange(autoref_mut_, std::nullopt)) {
+      result = std::format("({} {})", *wrap ? "&mut" : "&", result);
+    }
   }
 
   returned_place_ = place && base;
@@ -7426,8 +7442,10 @@ std::string Converter::ConvertIRFragment(
         value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
-      if (RuleRegistry::ParamBindsReference(ctx_, expr, arg_idx)) {
-        value = std::format("({}).bind()", value);
+      if (auto marker =
+              RuleRegistry::GetParamReferenceMarker(ctx_, expr, arg_idx)) {
+        value = std::format("({}).{}()", value,
+                            TranslationRule::GetBindMethod(*marker));
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

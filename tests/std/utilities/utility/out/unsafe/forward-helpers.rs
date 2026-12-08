@@ -107,15 +107,20 @@ pub unsafe fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(&mut source))
     );
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
-    let mut strings: Vec<Vec<libc::c_char>> = Vec::new();
+    let mut strings: UnsafeCxxVector<Vec<libc::c_char>> = {
+        let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"text".as_ptr(),
         (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    strings.push_moved(&mut text);
+    UnsafeCxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
-        strings[(0_usize)] == {
+        (*UnsafeCxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {
             std::slice::from_raw_parts(
                 c"text".as_ptr(),
                 (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,

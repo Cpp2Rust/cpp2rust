@@ -100,8 +100,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_0,) => Cpp17EqualityComparable::is_equal(
-                    (a_it.as_pointer()).bind(),
-                    ((__tmp_0).clone()).bind(),
+                    (a_it.as_pointer()).bind_lvalue_const(),
+                    ((__tmp_0).clone()).bind_lvalue_const(),
                 ),
             }) as i32))
             != 0
@@ -114,8 +114,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_1,) => Cpp17EqualityComparable::is_equal(
-                    (b_it.as_pointer()).bind(),
-                    ((__tmp_1).clone()).bind(),
+                    (b_it.as_pointer()).bind_lvalue_const(),
+                    ((__tmp_1).clone()).bind_lvalue_const(),
                 ),
             }) as i32))
             != 0
@@ -130,8 +130,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_2,) => NotEqualComparable::is_not_equal(
-                    (b_it.as_pointer()).bind(),
-                    ((__tmp_2).clone()).bind(),
+                    (b_it.as_pointer()).bind_lvalue_const(),
+                    ((__tmp_2).clone()).bind_lvalue_const(),
                 ),
             }) as i32))
             != 0
@@ -240,8 +240,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_3,) => NotEqualComparable::is_not_equal(
-                        (first_it.as_pointer()).bind(),
-                        ((__tmp_3).clone()).bind(),
+                        (first_it.as_pointer()).bind_lvalue_const(),
+                        ((__tmp_3).clone()).bind_lvalue_const(),
                     ),
                 }) as i32))
                 != 0
@@ -257,8 +257,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_4,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind(),
-                        ((__tmp_4).clone()).bind(),
+                        (first_it.as_pointer()).bind_lvalue_const(),
+                        ((__tmp_4).clone()).bind_lvalue_const(),
                     ),
                 }) as i32))
                 != 0
@@ -273,8 +273,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_5,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind(),
-                        ((__tmp_5).clone()).bind(),
+                        (first_it.as_pointer()).bind_lvalue_const(),
+                        ((__tmp_5).clone()).bind_lvalue_const(),
                     ),
                 }) as i32))
                 != 0
@@ -347,8 +347,8 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_6,) => Cpp17EqualityComparable::is_equal(
-                        (first_it.as_pointer()).bind(),
-                        ((__tmp_6).clone()).bind(),
+                        (first_it.as_pointer()).bind_lvalue_const(),
+                        ((__tmp_6).clone()).bind_lvalue_const(),
                     ),
                 }) as i32))
                 != 0
@@ -420,8 +420,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_7,) => Cpp17EqualityComparable::is_equal(
-                    (matched_it.as_pointer()).bind(),
-                    ((__tmp_7).clone()).bind(),
+                    (matched_it.as_pointer()).bind_lvalue_const(),
+                    ((__tmp_7).clone()).bind_lvalue_const(),
                 ),
             }) as i32))
             != 0
@@ -460,8 +460,8 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_8,) => Cpp17EqualityComparable::is_equal(
-                    (matched_it.as_pointer()).bind(),
-                    ((__tmp_8).clone()).bind(),
+                    (matched_it.as_pointer()).bind_lvalue_const(),
+                    ((__tmp_8).clone()).bind_lvalue_const(),
                 ),
             }) as i32))
             != 0

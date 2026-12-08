@@ -114,24 +114,14 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, ptr).write(Some(Rc::new(RefCell::new({
+            let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Temporary::constructor_1(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }))));
     }
     pub fn value(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
-    }
-}
-impl Default for Owner {
-    fn default() -> Self {
-        {
-            Owner {
-                ptr: Some(Rc::new(RefCell::new({
-                    let __v: Value<Temporary> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Temporary::constructor_1(__v.as_pointer());
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))),
-            }
-        }
     }
 }
 #[derive(CppRecord, Destructible, Conversions)]
@@ -2296,11 +2286,12 @@ fn main_0() -> i32 {
                             let owners: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
                             {
-                                let __tmp_109: Value<Owner>;
+                                let __tmp_109: Value<Owner> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 {
                                     match (({
                                         Owner::value({
-                                            __tmp_109 = Rc::new(RefCell::new(<Owner>::default()));
+                                            Owner::constructor_1(__tmp_109.as_pointer());
                                             __tmp_109.as_pointer()
                                         })
                                     }),)

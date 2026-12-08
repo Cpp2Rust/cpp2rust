@@ -24,16 +24,17 @@ pub struct Outer_RunInfo {
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub runs: Vec<Outer_RunInfo>,
+    pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        { Outer { runs: Vec::new() } }
+        field!(this, runs).write({
+            object!(
+                __v,
+                CxxVector::<Outer_RunInfo, CxxStdAllocator<Outer_RunInfo>>
+            );
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn main() {
@@ -41,17 +42,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
+    object!(o, Outer::constructor_1());
     let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;
-    CopyConstructible::push_copied(
-        &field_ref!(o.as_pointer(), runs).as_pointer(),
-        info.as_pointer(),
+    CxxVector::push_back(
+        (field_ptr!(o.as_pointer(), runs)).bind_lvalue(),
+        (info.as_pointer()).bind_lvalue_const(),
     );
-    assert!(({ ((*o.borrow()).runs.len() == 1_usize) }));
-    assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.block_idx) == 1));
-    assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.num_extra_zero_runs) == 2));
+    assert!((CxxVector::size((field_ptr!(o.as_pointer(), runs)).bind_lvalue_const()) == 1_usize));
+    assert!(
+        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
+            .with(|__s| __s.block_idx)
+            == 1)
+    );
+    assert!(
+        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), 0_usize)
+            .with(|__s| __s.num_extra_zero_runs)
+            == 2)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

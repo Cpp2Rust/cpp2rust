@@ -6,7 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn select_rows_0(mut rows: Ptr<Vec<Vec<i32>>>, mut calls: Ptr<i32>) -> Ptr<Vec<Vec<i32>>> {
+pub fn select_rows_0(
+    mut rows: Ptr<CxxVector<CxxVector<i32>>>,
+    mut calls: Ptr<i32>,
+) -> Ptr<CxxVector<CxxVector<i32>>> {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -17,47 +20,64 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let rows: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::from([Vec::from([1, 2, 3])])));
-    rows.with_mut(|__b0| {
-        if 2_usize > (*__b0).capacity() as usize {
-            let len_0 = (*__b0).len();
-            (*__b0).reserve_exact(2_usize - len_0 as usize);
-        }
-    });
+    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
+            |__this| Constructor::constructor(
+                __this,
+                ((Rc::new(RefCell::new(CxxInitializerList::new([{
+                    object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                        Constructor::constructor(
+                            __this,
+                            ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
+                                .as_pointer())
+                            .bind_parameter_object(),),
+                        )
+                    });
+                    move_constructed(&__v.as_pointer())
+                },])))
+                .as_pointer())
+                .bind_parameter_object(),)
+            )
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
     let calls: Value<i32> = Rc::new(RefCell::new(0));
-    let mut alias: Ptr<Vec<Vec<i32>>> = (rows.as_pointer());
+    let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
         let mut __tmp_0 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
-        let mut __tmp_1 = {
-            {
-                let __v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-                let __it: Value<Ptr<i32>> =
-                    Rc::new(RefCell::new((alias).decay().offset(0_usize).decay()));
-                let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
-                    (alias).decay().offset(0_usize).decay().offset((3) as isize),
-                ));
-                while <Ptr<i32> as NotEqualComparable>::is_not_equal(
-                    __it.as_pointer().bind(),
-                    __last.as_pointer().bind(),
-                ) {
-                    let __i = __v.borrow().len();
-                    __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    ConstructibleFrom::construct(
-                        __v.as_pointer().decay().offset(__i),
-                        (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
-                    );
-                    __it.borrow_mut().iter_inc();
-                }
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        __tmp_0.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_1))
+        let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            CxxVector::insert_iterators(
+                LvalueRef::bind(__v.as_pointer()),
+                CxxVector::end(LvalueRef::bind(__v.as_pointer())),
+                CxxVector::data(
+                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
+                ),
+                CxxVector::data(
+                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
+                )
+                .offset((3) as isize),
+            );
+            move_constructed(&__v.as_pointer())
+        }));
+        object!(@guard __init);
+        CxxVector::push_back_rvalue(
+            ((__tmp_0).clone()).bind_lvalue(),
+            RvalueRef::<CxxVector<i32>>::bind(__init.as_pointer()),
+        )
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",
         (*calls.borrow()),
-        (*rows.borrow()).len(),
-        (index!(elem!(rows.decay(), 1_usize), 2_usize).read())
+        CxxVector::size((rows.as_pointer()).bind_lvalue_const()),
+        (CxxVector::element(
+            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+            2_usize
+        )
+        .read())
     );
     0
 }

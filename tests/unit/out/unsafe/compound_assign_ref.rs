@@ -14,10 +14,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::new();
-    v.push_moved(&mut 10);
-    v[0] += 5;
-    assert!(((v[0]) == (15)));
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    (*UnsafeCxxVector::front((&mut v).bind_lvalue())) += 5;
+    assert!(((*UnsafeCxxVector::front((&mut v).bind_lvalue())) == (15)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -78,8 +78,8 @@ pub struct TypeInfo {
     pub elems: Option<Elems>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub is_reference_marker: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference_marker: Option<ReferenceMarker>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -87,6 +87,16 @@ pub struct Elems {
     pub kind: ElemsKind,
     #[serde(rename = "type")]
     pub ty: String,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReferenceMarker {
+    Lvalue,
+    LvalueConst,
+    Rvalue,
+    RvalueConst,
+    ParameterObject,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
@@ -181,8 +191,17 @@ pub struct TypeIr {
     pub init: Vec<BodyFragment>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub defaulted: Vec<DefaultedType>,
     #[serde(flatten)]
     pub type_info: TypeInfo,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DefaultedType {
+    pub generics: Vec<i32>,
+    #[serde(rename = "type")]
+    pub ty: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

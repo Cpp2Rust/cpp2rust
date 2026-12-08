@@ -116,8 +116,11 @@ macro_rules! reference {
         impl<T: Cv + 'static> TriviallyDestructible for $name<T> where T::Object: ByteRepr {}
 
         impl<T: Swappable + ByteRepr> Swappable for $name<T> {
-            fn swap(this: Ptr<Self>, other: Ptr<Self>) {
-                T::swap(this.with(|r| r.0.clone()), other.with(|r| r.0.clone()));
+            fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+                T::swap(
+                    LvalueRef::bind(this.as_pointer().with(|r| r.0.clone())),
+                    LvalueRef::bind(other.as_pointer().with(|r| r.0.clone())),
+                );
             }
         }
 
@@ -226,8 +229,45 @@ impl_bind!(
     RvalueRef<Const<S>>
 );
 
-pub trait BindTo<S> {
+pub trait BindTo<S>: Sized {
     fn bind<R: Bind<S>>(self) -> R;
+
+    #[inline]
+    fn bind_lvalue(self) -> LvalueRef<S>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_lvalue_const(self) -> LvalueRef<Const<S>>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue(self) -> RvalueRef<S>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue_const(self) -> RvalueRef<Const<S>>
+    where
+        S: ByteRepr,
+    {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObject<S> {
+        self.bind()
+    }
 }
 
 impl<S> BindTo<S> for Ptr<S> {
@@ -350,8 +390,13 @@ macro_rules! reference_unsafe {
         impl<T> TriviallyDestructibleUnsafe for $name<T> {}
 
         impl<T: SwappableUnsafe> SwappableUnsafe for $name<T> {
-            unsafe fn swap(this: *mut Self, other: *mut Self) {
-                unsafe { T::swap((*this).as_ptr().cast::<T>(), (*other).as_ptr().cast::<T>()) }
+            unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+                unsafe {
+                    T::swap(
+                        LvalueRefUnsafe::bind((*this.as_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*other.as_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
             }
         }
 
@@ -570,8 +615,33 @@ impl_bind_unsafe!(
     RvalueRefUnsafe<Const<S>>,
 );
 
-pub trait BindToUnsafe<S> {
+pub trait BindToUnsafe<S>: Sized {
     fn bind<R: BindUnsafe<S>>(self) -> R;
+
+    #[inline]
+    fn bind_lvalue(self) -> LvalueRefUnsafe<S> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_lvalue_const(self) -> LvalueRefUnsafe<Const<S>> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue(self) -> RvalueRefUnsafe<S> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_rvalue_const(self) -> RvalueRefUnsafe<Const<S>> {
+        self.bind()
+    }
+
+    #[inline]
+    fn bind_parameter_object(self) -> ParameterObjectUnsafe<S> {
+        self.bind()
+    }
 }
 
 macro_rules! impl_bind_to_unsafe {
@@ -663,6 +733,20 @@ impl<T> Clone for ParameterObjectUnsafe<T> {
 }
 
 impl<T> Copy for ParameterObjectUnsafe<T> {}
+
+impl<S> Bind<S> for ParameterObject<S> {
+    #[inline]
+    fn bind(ptr: Ptr<S>) -> Self {
+        Self(ptr)
+    }
+}
+
+impl<S> BindUnsafe<S> for ParameterObjectUnsafe<S> {
+    #[inline]
+    fn bind(ptr: *const S) -> Self {
+        Self(ptr.cast_mut())
+    }
+}
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {

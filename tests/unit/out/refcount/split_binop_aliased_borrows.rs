@@ -11,11 +11,24 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2])));
-    let p: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
-    let r: Ptr<i32> = v.decay().offset(1_usize);
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    let p: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind_lvalue(),
+    )));
+    let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize);
     ({ (*p.borrow()).iter_deref() }).write((r.read()));
-    assert!(({ (*v.borrow())[0_usize] } == 2));
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

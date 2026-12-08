@@ -12,8 +12,9 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::ir::{
-    Access, BodyFragment, Bound, Elems, ElemsKind, FileIr, FnIr, GenericCallInner, MethodCallInner,
-    Model, PlaceholderInner, RefExprInner, RuleIr, RulesIR, TypeInfo, TypeIr,
+    Access, BodyFragment, Bound, DefaultedType, Elems, ElemsKind, FileIr, FnIr, GenericCallInner,
+    MethodCallInner, Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR,
+    TypeInfo, TypeIr,
 };
 
 /// Classify a type AST node as refcount pointer (`Ptr<T>`), unsafe pointer
@@ -43,19 +44,81 @@ fn pointer_flags(ty: &ast::Type) -> (bool, bool) {
     flags
 }
 
-fn is_reference_marker(ty: &ast::Type) -> bool {
+fn path_segment(ty: &ast::Type) -> Option<(String, ast::PathSegment)> {
     let ast::Type::PathType(path) = ty else {
-        return false;
+        return None;
     };
-    path.path()
-        .and_then(|p| p.segment())
-        .and_then(|s| s.name_ref())
-        .is_some_and(|name| {
-            matches!(
-                name.text().as_str(),
-                "LvalueRef" | "LvalueRefUnsafe" | "RvalueRef" | "RvalueRefUnsafe"
-            )
-        })
+    let segment = path.path()?.segment()?;
+    Some((segment.name_ref()?.text().to_string(), segment))
+}
+
+fn reference_marker(ty: &ast::Type) -> Option<ReferenceMarker> {
+    let (name, segment) = path_segment(ty)?;
+    let of_const = || {
+        segment
+            .generic_arg_list()
+            .and_then(|args| args.generic_args().next())
+            .and_then(|arg| match arg {
+                ast::GenericArg::TypeArg(arg) => arg.ty(),
+                _ => None,
+            })
+            .and_then(|object| path_segment(&object))
+            .is_some_and(|(object, _)| object == "Const")
+    };
+    match name.as_str() {
+        "LvalueRef" | "LvalueRefUnsafe" if of_const() => Some(ReferenceMarker::LvalueConst),
+        "LvalueRef" | "LvalueRefUnsafe" => Some(ReferenceMarker::Lvalue),
+        "RvalueRef" | "RvalueRefUnsafe" if of_const() => Some(ReferenceMarker::RvalueConst),
+        "RvalueRef" | "RvalueRefUnsafe" => Some(ReferenceMarker::Rvalue),
+        "ParameterObject" | "ParameterObjectUnsafe" => Some(ReferenceMarker::ParameterObject),
+        _ => None,
+    }
+}
+
+fn defaulted_types(ty: &ast::Type, generic_names: &[String]) -> Vec<DefaultedType> {
+    let Some((_, segment)) = path_segment(ty) else {
+        return Vec::new();
+    };
+    let Some(list) = segment.generic_arg_list() else {
+        return Vec::new();
+    };
+    let args: Vec<ast::GenericArg> = list.generic_args().collect();
+    let generic_of = |arg: &ast::GenericArg| -> Option<i32> {
+        let ast::GenericArg::TypeArg(arg) = arg else {
+            return None;
+        };
+        let name = type_text(&arg.ty()?);
+        if !generic_names.contains(&name) {
+            return None;
+        }
+        name.strip_prefix('T')?.parse().ok()
+    };
+    let start = ty.syntax().text_range().start();
+    let list_start = usize::from(list.syntax().text_range().start() - start);
+    let text = ty.syntax().text().to_string();
+    let prefix = text[..list_start].trim_end();
+    let mut defaulted = Vec::new();
+    let mut generics = Vec::new();
+    for kept in (0..args.len()).rev() {
+        let Some(generic) = generic_of(&args[kept]) else {
+            break;
+        };
+        generics.push(generic);
+        let remaining: Vec<String> = args[..kept]
+            .iter()
+            .map(|arg| arg.syntax().text().to_string())
+            .collect();
+        let ty = if remaining.is_empty() {
+            prefix.to_string()
+        } else {
+            format!("{}<{}>", prefix, remaining.join(", "))
+        };
+        defaulted.push(DefaultedType {
+            generics: generics.clone(),
+            ty,
+        });
+    }
+    defaulted
 }
 
 /// The text of a type without its lifetimes, which only matter to rustc when
@@ -481,7 +544,7 @@ struct ParamInfo {
     is_refcount_pointer: bool,
     is_unsafe_pointer: bool,
     is_mut_ref: bool,
-    is_reference_marker: bool,
+    reference_marker: Option<ReferenceMarker>,
     is_va_args: bool,
     is_init: bool,
     cpp_type: Option<String>,
@@ -531,7 +594,7 @@ impl<'a> FnIrBuilder<'a> {
                 is_refcount_pointer,
                 is_unsafe_pointer,
                 is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
-                is_reference_marker: is_reference_marker(&ty),
+                reference_marker: reference_marker(&ty),
                 is_va_args,
                 is_init,
                 cpp_type,
@@ -564,7 +627,7 @@ impl<'a> FnIrBuilder<'a> {
                 cpp_type: None,
                 elems: None,
                 generic: None,
-                is_reference_marker: false,
+                reference_marker: None,
             })
         }
     }
@@ -913,7 +976,7 @@ impl<'a> FnIrBuilder<'a> {
                         generic: generic_names
                             .contains(&p.ty)
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
-                        is_reference_marker: p.is_reference_marker,
+                        reference_marker: p.reference_marker,
                     },
                 )
             })
@@ -1017,6 +1080,7 @@ impl<'a> TypeIrBuilder<'a> {
         TypeIr {
             init: init_ctx.finish(),
             generic,
+            defaulted: defaulted_types(&ty, &generic_names),
             type_info: TypeInfo {
                 ty: ty.syntax().text().to_string(),
                 is_refcount_pointer,
@@ -1026,7 +1090,7 @@ impl<'a> TypeIrBuilder<'a> {
                 cpp_type: None,
                 elems: elems(&ty),
                 generic: None,
-                is_reference_marker: false,
+                reference_marker: None,
             },
         }
     }

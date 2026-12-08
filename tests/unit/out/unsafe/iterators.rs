@@ -43,10 +43,24 @@ unsafe fn main_0() -> i32 {
         let mut c: libc::c_char = (*c.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
-    let mut v: Vec<*mut i32> = Vec::new();
-    v.push_moved(&mut { (Box::leak(Box::new(2)) as *mut i32) });
-    v.push_moved(&mut { (Box::leak(Box::new(3)) as *mut i32) });
-    'loop_: for p in IterRange::new(v.begin(), v.end()) {
+    let mut v: UnsafeCxxVector<*mut i32> = {
+        let mut __v: UnsafeCxxVector<*mut i32, UnsafeCxxStdAllocator<*mut i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind_rvalue(),
+    );
+    UnsafeCxxVector::push_back_rvalue(
+        (&mut v).bind_lvalue(),
+        (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind_rvalue(),
+    );
+    'loop_: for p in IterRange::new(
+        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
+        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+    ) {
         let mut p: *mut i32 = (*p.iter_deref());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
     }

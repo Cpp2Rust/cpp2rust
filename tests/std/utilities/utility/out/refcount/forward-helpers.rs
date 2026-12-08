@@ -115,16 +115,26 @@ pub fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
     assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
-    let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::new()));
+    let strings: Value<CxxVector<Vec<i8>>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
+        move_constructed(&__v.as_pointer())
+    }));
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    MoveConstructible::push_moved(&strings.as_pointer(), text.as_pointer());
+    CxxVector::push_back_rvalue(
+        (strings.as_pointer()).bind_lvalue(),
+        (text.as_pointer()).bind_rvalue(),
+    );
     assert!(
         ({
-            match (strings.decay().offset(0_usize),) {
+            match (CxxVector::element(
+                (strings.as_pointer()).bind_lvalue(),
+                0_usize,
+            ),)
+            {
                 (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
                     (*__tmp_0.upgrade().deref())
                         [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]

@@ -158,11 +158,14 @@ impl HasCopyCounted {}
 pub struct ExplicitOperatorCall {
     #[offset(0)]
     #[byte_size(24)]
-    pub w: Vec<i32>,
+    pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+        field!(this, w).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {
@@ -171,17 +174,11 @@ impl CopyAssignable for ExplicitOperatorCall {
         o: LvalueRef<Const<ExplicitOperatorCall>>,
     ) -> Ptr<ExplicitOperatorCall> {
         let o = o.as_pointer();
-        match (field_ref!(o, w).as_pointer(),) {
-            (__tmp_0,) => field!(this, w).with_mut(|__b0| {
-                (*__b0) = copy_constructed(__tmp_0);
-            }),
-        };
+        CopyAssignable::copy_assign(
+            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(o, w)).bind_lvalue_const(),
+        );
         return (this).clone();
-    }
-}
-impl Default for ExplicitOperatorCall {
-    fn default() -> Self {
-        { ExplicitOperatorCall { w: Vec::new() } }
     }
 }
 thread_local!(
@@ -408,22 +405,22 @@ fn main_0() -> i32 {
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
-    let e1: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
-    let e2: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    object!(e1, ExplicitOperatorCall::constructor_1());
+    object!(e2, ExplicitOperatorCall::constructor_1());
     ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(5));
-        MoveConstructible::push_moved(
-            &field_ref!(e1.as_pointer(), w).as_pointer(),
-            __tmp_1.as_pointer(),
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
+        CxxVector::push_back_rvalue(
+            (field_ptr!(e1.as_pointer(), w)).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
     assign!(e2 = e1);
     assert!(
-        ({
-            (((*e2.borrow()).w.len() == 1_usize)
-                && ((vec_elem!(e2.as_pointer(), w, 0_usize).read()) == 5))
-                && ((*e1.borrow()).w.len() == 1_usize)
-        })
+        ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), 0_usize)
+                .read())
+                == 5))
+            && (CxxVector::size((field_ptr!(e1.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

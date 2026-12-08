@@ -104,16 +104,14 @@ impl Container {}
 pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
-    pub items: Vec<NoCopy>,
+    pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for VecHolder {
-    fn default() -> Self {
-        { VecHolder { items: Vec::new() } }
+        field!(this, items).write({
+            object!(__v, CxxVector::<NoCopy, CxxStdAllocator<NoCopy>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -162,14 +160,14 @@ fn main_0() -> i32 {
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
-    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
+    object!(h, VecHolder::constructor_1());
     object!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructible>::move_constructor(
             h2.clone(),
             RvalueRef::bind(h.as_pointer()),
         )
     });
-    assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
+    assert!((CxxVector::size((field_ptr!(h2.as_pointer(), items)).bind_lvalue_const()) == 0_usize));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

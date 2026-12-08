@@ -11,26 +11,36 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v1: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1])));
-    CopyConstructible::push_copied(&v1.as_pointer(), v2.as_pointer());
+    let v1: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back(
+        (v1.as_pointer()).bind_lvalue(),
+        (v2.as_pointer()).bind_lvalue_const(),
+    );
     assert!(
-        ({
-            ((match ({
-                let __n = (*v1.borrow()).len() - 1;
-                v1.decay().offset((__n) as isize)
-            },)
-            {
-                (__tmp_0,) => {
-                    if 0_usize >= (*__tmp_0.upgrade().deref()).len() {
-                        panic!("out of bounds access")
-                    }
-                    __tmp_0.decay().offset((0_usize) as isize)
-                }
-            }
-            .read())
-                == 1)
-        })
+        ((CxxVector::at(
+            (CxxVector::back((v1.as_pointer()).bind_lvalue())).bind_lvalue(),
+            0_usize
+        )
+        .read())
+            == 1)
     );
     return 0;
 }

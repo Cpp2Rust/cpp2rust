@@ -42,29 +42,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<Elem> = Vec::new();
-    if 4_usize > v.capacity() as usize {
-        let len_0 = v.len();
-        v.reserve_exact(4_usize - len_0 as usize);
+    let mut v: UnsafeCxxVector<Elem> = {
+        let mut __v: UnsafeCxxVector<Elem, UnsafeCxxStdAllocator<Elem>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
+    UnsafeCxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    {
-        let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
-            .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
-            as usize;
-        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, move_constructed(&mut *&mut a)))
-    };
-    {
-        let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
-            .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
-            as usize;
-        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, copy_constructed(&mut b)))
-    };
+    UnsafeCxxVector::insert_rvalue(
+        (&mut v).bind_lvalue(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind_lvalue())),
+        (&mut a).bind_rvalue(),
+    );
+    UnsafeCxxVector::insert(
+        (&mut v).bind_lvalue(),
+        <UnsafeRandomAccessIterator<Elem>>::from(UnsafeCxxVector::end((&mut v).bind_lvalue())),
+        (&mut b).bind_lvalue_const(),
+    );
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && ((v[(0_usize)].v) == (1)))
-        && ((v[(1_usize)].v) == (2));
+        && (((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
+        && (((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,

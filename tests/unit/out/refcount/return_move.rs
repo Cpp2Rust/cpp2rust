@@ -76,16 +76,33 @@ pub fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub fn ret_struct_ref_11(p: Ptr<pair_t>) -> pair_t {
     return (*p.upgrade().deref()).clone();
 }
-pub fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
-    return std::mem::take(&mut v);
+pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
+    return {
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            MoveConstructible::move_constructor(__this, (v.as_pointer()).bind_rvalue())
+        });
+        move_constructed(&__v.as_pointer())
+    };
 }
-pub fn ret_vec_local_13() -> Vec<i32> {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+pub fn ret_vec_local_13() -> CxxVector<i32> {
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
     });
-    return ({ std::mem::take(&mut (*v.borrow_mut())) });
+    return {
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            MoveConstructible::move_constructor(__this, (v.as_pointer()).bind_rvalue())
+        });
+        move_constructed(&__v.as_pointer())
+    };
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
     'loop_: while !(n.with(|__s| __s.next.clone())).is_null() {
@@ -129,7 +146,12 @@ fn main_0() -> i32 {
     );
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
     assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
-    assert!((({ ret_vec_12(({ ret_vec_local_13() }),) }).len() == 1_usize));
+    assert!(
+        (CxxVector::size(
+            (Rc::new(RefCell::new(({ ret_vec_12(({ ret_vec_local_13() }),) }))).as_pointer())
+                .bind_lvalue_const()
+        ) == 1_usize)
+    );
     assert!((({ ret_loop_14((a.as_pointer()),) }) == (b.as_pointer())));
     return 0;
 }

@@ -18,12 +18,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        unsafe { Holder { val: None } }
+        (&raw mut (*this).val).write(None);
     }
 }
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {
@@ -45,7 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::default();
+    object!(h, Holder::constructor_1());
     {
         h.val = Some(Box::new(10)).take();
     };

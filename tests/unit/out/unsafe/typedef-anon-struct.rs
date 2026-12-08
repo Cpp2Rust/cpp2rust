@@ -21,16 +21,16 @@ pub struct Outer_RunInfo {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub runs: Vec<Outer_RunInfo>,
+    pub runs: UnsafeCxxVector<Outer_RunInfo>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        unsafe { Outer { runs: Vec::new() } }
+        (&raw mut (*this).runs).write({
+            let mut __v: UnsafeCxxVector<Outer_RunInfo, UnsafeCxxStdAllocator<Outer_RunInfo>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub fn main() {
@@ -40,14 +40,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Outer = <Outer>::default();
+    object!(o, Outer::constructor_1());
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    o.runs.push_copied(&mut info);
-    assert!(((o.runs.len()) == (1_usize)));
-    assert!(((o.runs[(0_usize)].block_idx) == (1)));
-    assert!(((o.runs[(0_usize)].num_extra_zero_runs) == (2)));
+    UnsafeCxxVector::push_back((&mut o.runs).bind_lvalue(), (&mut info).bind_lvalue_const());
+    assert!(((UnsafeCxxVector::size((&mut o.runs).bind_lvalue_const())) == (1_usize)));
+    assert!((((*UnsafeCxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).block_idx) == (1)));
+    assert!(
+        (((*UnsafeCxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).num_extra_zero_runs)
+            == (2))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

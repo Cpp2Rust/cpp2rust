@@ -40,12 +40,17 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    let items: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::from_fn((len as usize), |_| 0_u32)));
+    let items: Value<CxxVector<u32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
+            Constructor::constructor(__this, ((len as usize),))
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                (*items.borrow_mut())[(i as usize)] = i;
+                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
             }
             i.prefix_inc();
         }
@@ -55,54 +60,59 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         'loop_: while (i < len) {
             'for_body: {
                 let it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
-                    let __it: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(items.decay().begin()));
-                    let __last: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(items.decay().end()));
-                    while <RandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
-                        __it.as_pointer().bind(),
-                        __last.as_pointer().bind(),
-                    ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
-                        __it.borrow().iter_deref().bind(),
-                        sigma.offset((i) as isize).clone().bind(),
+                    let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
+                        CxxVector::begin((items.as_pointer()).bind_lvalue()),
+                    ));
+                    let __last: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
+                        CxxVector::end((items.as_pointer()).bind_lvalue()),
+                    ));
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        __it.borrow().iter_deref().bind_lvalue_const(),
+                        sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
                         __it.borrow_mut().iter_inc();
                     }
                     __it.borrow().clone()
                 }));
-                assert!(
-                    match (Rc::new(RefCell::new(items.decay().end())).as_pointer(),) {
-                        (__tmp_0,) => {
-                            NotEqualComparable::is_not_equal(
-                                (it.as_pointer()).bind(),
-                                ((__tmp_0).clone()).bind(),
-                            )
-                        }
-                    }
-                );
-                let __rhs = (((*it.borrow()).iter_distance(&items.decay().begin())) as u32);
-                elem!(code, i).write(__rhs);
+                assert!(match (Rc::new(RefCell::new(CxxVector::end(
+                    (items.as_pointer()).bind_lvalue()
+                )))
+                .as_pointer(),)
                 {
-                    let mut __tmp_1 =
-                        { <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })) };
-                    items
-                        .as_pointer()
-                        .with_mut(|__v: &mut Vec<u32>| __v.remove(__tmp_1.index()));
-                    (__tmp_1).clone()
-                };
+                    (__tmp_0,) => {
+                        NotEqualComparable::is_not_equal(
+                            (it.as_pointer()).bind_lvalue_const(),
+                            ((__tmp_0).clone()).bind_lvalue_const(),
+                        )
+                    }
+                });
+                let __rhs = (((*it.borrow())
+                    .iter_distance(&CxxVector::begin((items.as_pointer()).bind_lvalue())))
+                    as u32);
+                elem!(code, i).write(__rhs);
+                CxxVector::erase(
+                    (items.as_pointer()).bind_lvalue(),
+                    <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })),
+                );
             }
             i.prefix_inc();
         }
     }
 }
-pub fn sum_4(v: Ptr<Vec<i32>>) -> i32 {
+pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
-        let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
-        'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_2,) => NotEqualComparable::is_not_equal(
-                (it.as_pointer()).bind(),
-                ((__tmp_2).clone()).bind(),
+        let it: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(CxxVector::begin(((v).clone()).bind_lvalue())));
+        'loop_: while match (
+            Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue()))).as_pointer(),
+        ) {
+            (__tmp_1,) => NotEqualComparable::is_not_equal(
+                (it.as_pointer()).bind_lvalue_const(),
+                ((__tmp_1).clone()).bind_lvalue_const(),
             ),
         } {
             'for_body: {
@@ -139,7 +149,18 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     assert!((({ sum_4(v.as_pointer(),) }) == 6));
     return 0;
 }

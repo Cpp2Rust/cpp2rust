@@ -17,9 +17,10 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
     )>>::from(({ (*it.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_0,) => {
-            Cpp17EqualityComparable::is_equal((cit.as_pointer()).bind(), ((__tmp_0).clone()).bind())
-        }
+        (__tmp_0,) => Cpp17EqualityComparable::is_equal(
+            (cit.as_pointer()).bind_lvalue_const(),
+            ((__tmp_0).clone()).bind_lvalue_const(),
+        ),
     } {
         (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
             .1
@@ -61,8 +62,8 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_3,) => Cpp17EqualityComparable::is_equal(
-            (const_it.as_pointer()).bind(),
-            ((__tmp_3).clone()).bind(),
+            (const_it.as_pointer()).bind_lvalue_const(),
+            ((__tmp_3).clone()).bind_lvalue_const(),
         ),
     } {
         0
@@ -70,23 +71,38 @@ fn main_0() -> i32 {
         1
     };
     r += ({ sink_0({ (*it0.borrow()).clone() }) });
-    r += if Cpp17EqualityComparable::is_equal((end.as_pointer()).bind(), (end.as_pointer()).bind())
-    {
+    r += if Cpp17EqualityComparable::is_equal(
+        (end.as_pointer()).bind_lvalue_const(),
+        (end.as_pointer()).bind_lvalue_const(),
+    ) {
         0
     } else {
         1
     };
     assert!((r == 2));
-    let values: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::from([7_u32, 8_u32, 9_u32])));
-    let middle: Value<RandomAccessIterator<u32>> =
-        Rc::new(RefCell::new(values.decay().begin().iter_add(1_isize)));
+    let values: Value<CxxVector<u32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<u32, CxxStdAllocator<u32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([7_u32, 8_u32, 9_u32])))
+                        .as_pointer())
+                    .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
+        CxxVector::begin((values.as_pointer()).bind_lvalue()).iter_add(1_isize),
+    ));
     let const_middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
         <RandomAccessIterator<u32>>::from(({ (*middle.borrow()).clone() })),
     ));
     assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
     assert!(Cpp17EqualityComparable::is_equal(
-        (const_middle.as_pointer()).bind(),
-        (middle.as_pointer()).bind()
+        (const_middle.as_pointer()).bind_lvalue_const(),
+        (middle.as_pointer()).bind_lvalue_const()
     ));
     return 0;
 }

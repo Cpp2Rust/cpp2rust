@@ -25,12 +25,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        unsafe { Outer { inner: None } }
+        (&raw mut (*this).inner).write(None);
     }
 }
 pub fn main() {

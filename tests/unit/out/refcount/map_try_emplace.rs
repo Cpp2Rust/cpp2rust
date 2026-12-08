@@ -285,7 +285,7 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind(), ((__tmp_6 ).clone()).bind()) } } ;
+                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ((__tmp_6 ).clone()).bind_lvalue_const()) } } ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)

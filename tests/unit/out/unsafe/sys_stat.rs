@@ -38,26 +38,26 @@ pub unsafe fn test_fstat_1() {
 pub unsafe fn test_st_mtime_access_2() {
     let mut st: ::libc::stat = std::mem::zeroed();
     let mut sp: *mut ::libc::stat = (&mut st as *mut ::libc::stat);
-    (*(&mut st as *mut ::libc::stat)).st_mtime = (5 as ::libc::time_t);
+    ((*(&mut st as *mut ::libc::stat)).st_mtime) = (5 as ::libc::time_t);
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (5 as ::libc::time_t)));
-    (*(sp as *mut ::libc::stat)).st_mtime = (6 as ::libc::time_t);
+    ((*(sp as *mut ::libc::stat)).st_mtime) = (6 as ::libc::time_t);
     assert!((((*(sp as *mut ::libc::stat)).st_mtime) == (6 as ::libc::time_t)));
-    (*(&mut st as *mut ::libc::stat)).st_mtime += (2 as ::libc::time_t);
+    ((*(&mut st as *mut ::libc::stat)).st_mtime) += (2 as ::libc::time_t);
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (8 as ::libc::time_t)));
-    (*(sp as *mut ::libc::stat)).st_mtime -= (1 as ::libc::time_t);
+    ((*(sp as *mut ::libc::stat)).st_mtime) -= (1 as ::libc::time_t);
     assert!((((*(sp as *mut ::libc::stat)).st_mtime) == (7 as ::libc::time_t)));
-    (*(&mut st as *mut ::libc::stat)).st_mtime.postfix_inc();
-    (*(sp as *mut ::libc::stat)).st_mtime.prefix_inc();
+    ((*(&mut st as *mut ::libc::stat)).st_mtime).postfix_inc();
+    ((*(sp as *mut ::libc::stat)).st_mtime).prefix_inc();
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (9 as ::libc::time_t)));
     let mut mtime: *mut ::libc::time_t =
-        (&mut (*(&mut st as *mut ::libc::stat)).st_mtime as *mut ::libc::time_t);
+        (&mut ((*(&mut st as *mut ::libc::stat)).st_mtime) as *mut ::libc::time_t);
     (*mtime) = (10 as ::libc::time_t);
     assert!((((*(&mut st as *mut ::libc::stat)).st_mtime) == (10 as ::libc::time_t)));
     let mut mtime_via_ptr: *mut ::libc::time_t =
-        (&mut (*(sp as *mut ::libc::stat)).st_mtime as *mut ::libc::time_t);
+        (&mut ((*(sp as *mut ::libc::stat)).st_mtime) as *mut ::libc::time_t);
     (*mtime_via_ptr) = (11 as ::libc::time_t);
     assert!(((*mtime) == (11 as ::libc::time_t)));
-    let mut copy: ::libc::time_t = (*(sp as *mut ::libc::stat)).st_mtime;
+    let mut copy: ::libc::time_t = ((*(sp as *mut ::libc::stat)).st_mtime);
     assert!(((copy) == (11 as ::libc::time_t)));
 }
 pub fn main() {

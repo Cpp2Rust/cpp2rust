@@ -52,12 +52,27 @@ pub fn read_by_value_2(it: RandomAccessIterator<i32>) -> i32 {
     return (({ (*it.borrow()).iter_deref() }).read());
 }
 pub fn test_3() {
-    let source: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
-    let moved: Value<Vec<i32>> = Rc::new(RefCell::new((*source.borrow_mut()).clone()));
-    assert!(({ ((*moved.borrow()).len() == 3_usize) }));
-    assert!(({ ((*source.borrow()).len() == 3_usize) }));
-    let values: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([7, 8])));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(values.decay().begin()));
+    let source: Value<CxxInitializerList<i32>> =
+        Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+    let moved: Value<CxxInitializerList<i32>> =
+        Rc::new(RefCell::new((*source.borrow_mut()).clone()));
+    assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
+    assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
+    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([7, 8]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (values.as_pointer()).bind_lvalue(),
+    )));
     assert!((({ read_by_value_2({ (*it.borrow()).clone() },) }) == 7));
     assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
     let moved_it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*it.borrow()).clone()));

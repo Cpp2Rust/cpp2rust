@@ -541,6 +541,60 @@ Matcher::Match<TranslationRule::TypeRule> Search(clang::ASTContext &ctx,
   return {&match.rule_decl->rule, std::move(bindings)};
 }
 
+std::vector<unsigned> GetDefaultedGenerics(clang::ASTContext &ctx,
+                                           clang::QualType qual_type) {
+  auto match = findType(qual_type);
+  if (!match.rule_decl) {
+    return {};
+  }
+  if (auto generic = match.rule_decl->rule.generic) {
+    auto bindings = getBindings(match.rule_decl->decl, match.match.args);
+    return GetDefaultedGenerics(ctx, bindings.at(generic - 1).getAsType());
+  }
+  auto *alias =
+      llvm::dyn_cast<clang::TypeAliasTemplateDecl>(match.rule_decl->decl);
+  if (!alias) {
+    return {};
+  }
+  auto *pattern = alias->getTemplatedDecl()
+                      ->getUnderlyingType()
+                      ->getAs<clang::TemplateSpecializationType>();
+  if (!pattern) {
+    return {};
+  }
+  auto *tmpl = llvm::dyn_cast_or_null<clang::ClassTemplateDecl>(
+      pattern->getTemplateName().getAsTemplateDecl());
+  auto *spec = llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+      qual_type.getCanonicalType()->getAsCXXRecordDecl());
+  if (!tmpl || !spec ||
+      spec->getSpecializedTemplate()->getCanonicalDecl() !=
+          tmpl->getCanonicalDecl()) {
+    return {};
+  }
+  auto args = spec->getTemplateArgs().asArray();
+  auto *params = tmpl->getTemplateParameters();
+  std::vector<unsigned> defaulted;
+  for (auto [i, arg] : llvm::enumerate(pattern->template_arguments())) {
+    if (i >= args.size() || arg.getKind() != clang::TemplateArgument::Type) {
+      continue;
+    }
+    auto *param = arg.getAsType()->getAs<clang::TemplateTypeParmType>();
+    if (!param || !param->getDecl()) {
+      continue;
+    }
+    auto name = param->getDecl()->getName();
+    unsigned n = 0;
+    if (!name.consume_front("T") || name.getAsInteger(10, n)) {
+      continue;
+    }
+    if (clang::isSubstitutedDefaultArgument(ctx, args[i], params->getParam(i),
+                                            args, params->getDepth())) {
+      defaulted.push_back(n);
+    }
+  }
+  return defaulted;
+}
+
 const TranslationRule::ExprRule *GetExprRule(clang::ASTContext &ctx,
                                              const clang::Expr *expr) {
   return Search(ctx, expr).first;
@@ -642,15 +696,34 @@ static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
 
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index) {
+  return GetParamReferenceMarker(ctx, expr, index).has_value();
+}
+
+std::optional<TranslationRule::ReferenceMarker>
+GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
+                        unsigned index) {
+  using TranslationRule::ReferenceMarker;
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   if (index >= rule->params.size()) {
-    return false;
+    return std::nullopt;
   }
   auto &param = rule->params[index];
-  return param.is_reference_marker ||
-         (BindsGenericToReference(param, bindings) &&
-          IsReferenceToObject(bindings[param.generic - 1].getAsType()));
+  if (param.reference_marker) {
+    return param.reference_marker;
+  }
+  if (!BindsGenericToReference(param, bindings)) {
+    return std::nullopt;
+  }
+  auto type = bindings[param.generic - 1].getAsType();
+  if (!IsReferenceToObject(type)) {
+    return std::nullopt;
+  }
+  bool is_const = type->getPointeeType().isConstQualified();
+  if (type->isLValueReferenceType()) {
+    return is_const ? ReferenceMarker::kLvalueConst : ReferenceMarker::kLvalue;
+  }
+  return is_const ? ReferenceMarker::kRvalueConst : ReferenceMarker::kRvalue;
 }
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -658,7 +731,7 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   auto [rule, bindings] = Search(ctx, expr);
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
-  return param.is_pointer() || param.is_reference_marker ||
+  return param.is_pointer() || param.reference_marker.has_value() ||
          BindsGenericToReference(param, bindings);
 }
 

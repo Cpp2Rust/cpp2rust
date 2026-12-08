@@ -100,6 +100,16 @@ bool AnyFragment(llvm::ArrayRef<BodyFragment> body,
 
 enum class ElemsKind { kVec, kArray };
 
+enum class ReferenceMarker {
+  kLvalue,
+  kLvalueConst,
+  kRvalue,
+  kRvalueConst,
+  kParameterObject,
+};
+
+std::string_view GetBindMethod(ReferenceMarker marker);
+
 struct Elems {
   ElemsKind kind;
   std::string type;
@@ -114,7 +124,7 @@ struct TypeInfo {
   bool is_reference = false;
   std::optional<Elems> elems;
   unsigned generic = 0;
-  bool is_reference_marker = false;
+  std::optional<ReferenceMarker> reference_marker;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 
@@ -179,10 +189,16 @@ struct ExprRule {
                              unsigned i, const clang::Expr *arg) const;
 };
 
+struct DefaultedType {
+  std::vector<unsigned> generics;
+  std::string type;
+};
+
 struct TypeRule {
   std::vector<BodyFragment> initializer; // Rust initializer expression
   unsigned generic = 0;
   TypeInfo type_info;
+  std::vector<DefaultedType> defaulted;
 
   void dump() const;
 };

@@ -14,16 +14,16 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        unsafe { Holder { v: Vec::new() } }
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -36,24 +36,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::new();
-    v.push_moved(&mut 10);
-    v.push_moved(&mut 20);
-    let mut p: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
-    let mut a: i32 = (&mut (*p))[(0_usize)];
-    (&mut (*p))[(1_usize)] = 30;
-    let mut h: Holder = <Holder>::default();
-    h.v.push_moved(&mut 40);
-    h.v.push_moved(&mut 50);
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());
+    let mut p: *mut UnsafeCxxVector<i32> = (&mut v as *mut UnsafeCxxVector<i32>);
+    let mut a: i32 = (*UnsafeCxxVector::element((p).bind_lvalue(), 0_usize));
+    (*UnsafeCxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
+    object!(h, Holder::constructor_1());
+    UnsafeCxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 40).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 50).bind_rvalue());
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut b: i32 = (&mut (*hp)).v[(0_usize)];
-    (&mut (*hp)).v[(1_usize)] = 60;
+    let mut b: i32 = (*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 0_usize));
+    (*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) = 60;
     assert!(((a) == (10)));
-    assert!((((&mut (*p))[(1_usize)]) == (30)));
+    assert!(((*UnsafeCxxVector::element((p).bind_lvalue(), 1_usize)) == (30)));
     assert!(((b) == (40)));
-    assert!((((&mut (*hp)).v[(1_usize)]) == (60)));
-    write_through_0((&raw mut (&mut (*p))[0_usize]));
-    assert!((((&mut (*p))[(0_usize)]) == (42)));
+    assert!(((*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) == (60)));
+    write_through_0((&mut *UnsafeCxxVector::at((p).bind_lvalue(), 0_usize)));
+    assert!(((*UnsafeCxxVector::element((p).bind_lvalue(), 0_usize)) == (42)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

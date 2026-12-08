@@ -11,58 +11,124 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_1.as_pointer()).bind_rvalue(),
+        )
     });
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_2.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_2.as_pointer()).bind_rvalue(),
+        )
     });
     let mut square: i32 = 0;
-    'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for e1 in IterRange::new(
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
+    ) {
         let mut e1: i32 = (e1.iter_deref().read());
-        'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
+        'loop_: for e2 in IterRange::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
             let mut e2: i32 = (e2.iter_deref().read());
             square += (e1 * e2);
         }
     }
-    'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for e1 in IterRange::new(
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
+    ) {
         let e1: Ptr<i32> = e1.iter_deref();
-        'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
+        'loop_: for e2 in IterRange::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
             let e2: Ptr<i32> = e2.iter_deref();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for e1 in IterRange::new(
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
+    ) {
         let e1: Ptr<i32> = e1.iter_deref();
-        'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
+        'loop_: for e2 in IterRange::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
             let e2: Ptr<i32> = e2.iter_deref();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for e1 in IterRange::new(
+        CxxVector::begin((v.as_pointer()).bind_lvalue()),
+        CxxVector::end((v.as_pointer()).bind_lvalue()),
+    ) {
         let e1: Ptr<i32> = e1.iter_deref();
-        'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
+        'loop_: for e2 in IterRange::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
             let e2: Ptr<i32> = e2.iter_deref();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    let m: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    MoveConstructible::push_moved(&m.as_pointer(), v1.as_pointer());
-    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    MoveConstructible::push_moved(&m.as_pointer(), v2.as_pointer());
-    let v3: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    MoveConstructible::push_moved(&m.as_pointer(), v3.as_pointer());
-    'loop_: for row in IterRange::new(m.decay().begin(), m.decay().end()) {
-        let row: Ptr<Vec<i32>> = row.iter_deref();
-        'loop_: for col in IterRange::new(row.decay().begin(), row.decay().end()) {
+    let m: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    let v1: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back_rvalue(
+        (m.as_pointer()).bind_lvalue(),
+        (v1.as_pointer()).bind_rvalue(),
+    );
+    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back_rvalue(
+        (m.as_pointer()).bind_lvalue(),
+        (v2.as_pointer()).bind_rvalue(),
+    );
+    let v3: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::push_back_rvalue(
+        (m.as_pointer()).bind_lvalue(),
+        (v3.as_pointer()).bind_rvalue(),
+    );
+    'loop_: for row in IterRange::new(
+        CxxVector::begin((m.as_pointer()).bind_lvalue()),
+        CxxVector::end((m.as_pointer()).bind_lvalue()),
+    ) {
+        let row: Ptr<CxxVector<i32>> = row.iter_deref();
+        'loop_: for col in IterRange::new(
+            CxxVector::begin(((row).clone()).bind_lvalue()),
+            CxxVector::end(((row).clone()).bind_lvalue()),
+        ) {
             let col: Ptr<i32> = col.iter_deref();
             square += (col.read());
         }

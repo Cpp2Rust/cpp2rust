@@ -14,12 +14,17 @@ use std::rc::Rc;
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 pub struct S {
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32>,
     pub n: [i32; 2],
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write(Vec::from_fn((x as usize), |_| copy_constructed(&mut x)));
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(&raw mut __v, ((x as usize), (&mut x).bind_lvalue_const()));
+            __v
+        });
         (&raw mut (*this).n).write([x, ((x) + (1))]);
     }
 }
@@ -30,23 +35,25 @@ impl S {
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct T {
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl T {
     pub unsafe fn size(this: *const Self) -> i32 {
-        return (((*this).v.len()) as i32);
+        return ((UnsafeCxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for T {
-    fn default() -> Self {
-        unsafe { T { v: Vec::new() } }
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
-    return (((((*s).v.len()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]));
+    return ((((UnsafeCxxVector::size((&(*s).v).bind_lvalue_const())) as i32)
+        + ((*s).n[(0) as usize]))
+        + ((*s).n[(1) as usize]));
 }
 pub fn main() {
     unsafe {
@@ -59,7 +66,15 @@ unsafe fn main_0() -> i32 {
     assert!(((sum_0(&s,)) == (7)));
     assert!(((shuffle_1(3,)) == (10)));
     let mut t: T = T {
-        v: Vec::from([1, 2]),
+        v: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+            );
+            __v
+        },
     };
     assert!(((T::size(&raw const t,)) == (2)));
     return 0;
@@ -72,16 +87,26 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         b,
         RvalueRef::bind(&mut a)
     ));
-    assert!(a.v.is_empty());
+    assert!(UnsafeCxxVector::empty((&mut a.v).bind_lvalue_const()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(b.v.is_empty());
-    let mut t: T = T { v: Vec::from([1]) };
+    assert!(UnsafeCxxVector::empty((&mut b.v).bind_lvalue_const()));
+    let mut t: T = T {
+        v: {
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            Constructor::constructor(
+                &raw mut __v,
+                ((&mut { UnsafeCxxInitializerList::new([1]) }).bind_parameter_object(),),
+            );
+            __v
+        },
+    };
     object!(u, T, |u| <T as MoveConstructible>::move_constructor(
         u,
         RvalueRef::bind(&mut t)
     ));
-    let mut w: T = <T>::default();
+    object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
         (((T::size(&raw const t,)) == (0)) && ((T::size(&raw const u,)) == (0)))

@@ -14,20 +14,28 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut outer: Vec<Vec<i32>> = Vec::new();
-    let mut inner: Vec<i32> = Vec::new();
-    outer.push_copied(&mut inner);
-    let mut sink: *mut Vec<i32> = ({
-        let __n = outer.len() - 1;
-        &raw mut outer[__n]
-    });
-    assert!((((*(sink).cast_const()).len()) == (0_usize)));
-    let mut p: *mut Vec<Vec<i32>> = (&mut outer as *mut Vec<Vec<i32>>);
-    sink = ({
-        let __n = (*p).len() - 1;
-        &raw mut (&mut (*p))[__n]
-    });
-    assert!((((*(sink).cast_const()).len()) == (0_usize)));
+    let mut outer: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
+        let mut __v: UnsafeCxxVector<
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    let mut inner: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
+    let mut sink: *mut UnsafeCxxVector<i32> =
+        (&mut *UnsafeCxxVector::back((&mut outer).bind_lvalue()));
+    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
+    let mut p: *mut UnsafeCxxVector<UnsafeCxxVector<i32>> =
+        (&mut outer as *mut UnsafeCxxVector<UnsafeCxxVector<i32>>);
+    sink = (&mut *UnsafeCxxVector::back((p).bind_lvalue()));
+    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -60,208 +60,197 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
-    let mut v1: Vec<u32> = {
-        let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<u32> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_0).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v1: UnsafeCxxVector<u32> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v1.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v1).bind_lvalue_const())) == (3_usize)));
     assert!(
-        (((v1[(0_usize)]) == (1_u32)) && ((v1[(1_usize)]) == (2_u32)))
-            && ((v1[(2_usize)]) == (3_u32))
+        (((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 0_usize)) == (1_u32))
+            && ((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 1_usize)) == (2_u32)))
+            && ((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 2_usize)) == (3_u32))
     );
-    let mut v2: Vec<u64> = {
-        let mut __tmp_1 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<u64> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_1).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v2: UnsafeCxxVector<u64> = {
+        let mut __v: UnsafeCxxVector<u64, UnsafeCxxStdAllocator<u64>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u64, UnsafeCxxStdAllocator<u64>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u64, UnsafeCxxStdAllocator<u64>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v2.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     assert!(
-        (((v2[(0_usize)]) == (1_u64)) && ((v2[(1_usize)]) == (2_u64)))
-            && ((v2[(2_usize)]) == (3_u64))
+        (((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (1_u64))
+            && ((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2_u64)))
+            && ((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (3_u64))
     );
-    let mut v3: Vec<i32> = {
-        let mut __tmp_2 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<i32> = Vec::new();
-        let mut __it = src.as_mut_ptr();
-        while <*mut u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_2).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v3: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<i32, UnsafeCxxStdAllocator<i32>>::end(LvalueRef::bind(&raw mut __v)),
+            src.as_mut_ptr(),
+            src.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v3.len()) == (3_usize)));
-    assert!((((v3[(0_usize)]) == (1)) && ((v3[(1_usize)]) == (2))) && ((v3[(2_usize)]) == (3)));
+    assert!(((UnsafeCxxVector::size((&mut v3).bind_lvalue_const())) == (3_usize)));
+    assert!(
+        (((*UnsafeCxxVector::element((&mut v3).bind_lvalue(), 0_usize)) == (1))
+            && ((*UnsafeCxxVector::element((&mut v3).bind_lvalue(), 1_usize)) == (2)))
+            && ((*UnsafeCxxVector::element((&mut v3).bind_lvalue(), 2_usize)) == (3))
+    );
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
-    let mut v4: Vec<u32> = {
-        let mut __tmp_3 = { src1.as_ptr().add(src1.len()) };
-        let mut __v: Vec<u32> = Vec::new();
-        let mut __it = src1.as_ptr();
-        while <*const u32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v4: UnsafeCxxVector<u32> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u32, UnsafeCxxStdAllocator<u32>>::end(LvalueRef::bind(&raw mut __v)),
+            src1.as_ptr(),
+            src1.as_ptr().add(src1.len()),
+        );
         __v
     };
-    assert!(((v4.len()) == (3_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v4).bind_lvalue_const())) == (3_usize)));
     assert!(
-        (((v4[(0_usize)]) == (1_u32)) && ((v4[(1_usize)]) == (2_u32)))
-            && ((v4[(2_usize)]) == (3_u32))
+        (((*UnsafeCxxVector::element((&mut v4).bind_lvalue(), 0_usize)) == (1_u32))
+            && ((*UnsafeCxxVector::element((&mut v4).bind_lvalue(), 1_usize)) == (2_u32)))
+            && ((*UnsafeCxxVector::element((&mut v4).bind_lvalue(), 2_usize)) == (3_u32))
     );
     let mut lit_end: *const libc::c_char =
         match ((c"abc".as_ptr().cast::<[libc::c_char; 4]>() as *const [libc::c_char; 4]),) {
-            (__tmp_4,) => (*__tmp_4).as_ptr().add((*__tmp_4).len()),
+            (__tmp_0,) => (*__tmp_0).as_ptr().add((*__tmp_0).len()),
         };
     assert!((((*(lit_end.offset(-((1) as isize)))) as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*(lit_end.offset(-((4) as isize)))) as i32) == (('a' as libc::c_char) as i32)));
     let mut buf: [u8; 5] = [10_u8, 20_u8, 30_u8, 40_u8, 50_u8];
     let mut start: *const u8 = (buf.as_mut_ptr()).cast_const();
     let mut len: usize = 5_usize;
-    let mut v5: Vec<u8> = {
-        let mut __tmp_5 = { start.offset((len) as isize) };
-        let mut __v: Vec<u8> = Vec::new();
-        let mut __it = start;
-        while <*const u8 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_5).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<u8>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v5: UnsafeCxxVector<u8> = {
+        let mut __v: UnsafeCxxVector<u8, UnsafeCxxStdAllocator<u8>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<u8, UnsafeCxxStdAllocator<u8>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<u8, UnsafeCxxStdAllocator<u8>>::end(LvalueRef::bind(&raw mut __v)),
+            start,
+            start.offset((len) as isize),
+        );
         __v
     };
-    assert!(((v5.len()) == (5_usize)));
-    assert!(((v5[(0_usize)] as i32) == (10)) && ((v5[(4_usize)] as i32) == (50)));
+    assert!(((UnsafeCxxVector::size((&mut v5).bind_lvalue_const())) == (5_usize)));
+    assert!(
+        (((*UnsafeCxxVector::element((&mut v5).bind_lvalue(), 0_usize)) as i32) == (10))
+            && (((*UnsafeCxxVector::element((&mut v5).bind_lvalue(), 4_usize)) as i32) == (50))
+    );
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     {
-        let mut __tmp_6: i32;
+        let mut __tmp_1: i32;
         (*{
-            __tmp_6 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move!(__k), || 0_i32))
+            __tmp_1 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
         }) = 10
     };
     {
-        let mut __tmp_7: i32;
+        let mut __tmp_2: i32;
         (*{
-            __tmp_7 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_7, |__k| cpp_move!(__k), || 0_i32))
+            __tmp_2 = 2;
+            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move!(__k), || 0_i32))
         }) = 20
     };
     {
-        let mut __tmp_8: i32;
+        let mut __tmp_3: i32;
         (*{
-            __tmp_8 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_8, |__k| cpp_move!(__k), || 0_i32))
+            __tmp_3 = 3;
+            &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move!(__k), || 0_i32))
         }) = 30
     };
-    let mut v6: Vec<(i32, i32)> = {
-        let mut __tmp_9 = { m.begin() };
-        let mut __tmp_10 = { m.end() };
-        let mut __v: Vec<(i32, i32)> = Vec::new();
-        let mut __it = (__tmp_9).clone();
-        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparable>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_10).bind(),
-        ) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<(i32, i32)>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v6: UnsafeCxxVector<(i32, i32)> = {
+        let mut __v: UnsafeCxxVector<(i32, i32), UnsafeCxxStdAllocator<(i32, i32)>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<(i32, i32), UnsafeCxxStdAllocator<(i32, i32)>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<(i32, i32), UnsafeCxxStdAllocator<(i32, i32)>>::end(LvalueRef::bind(
+                &raw mut __v,
+            )),
+            m.begin(),
+            m.end(),
+        );
         __v
     };
-    assert!(((v6.len()) == (3_usize)));
-    assert!(((v6[(0_usize)].0) == (1)) && ((v6[(0_usize)].1) == (10)));
-    assert!(((v6[(2_usize)].0) == (3)) && ((v6[(2_usize)].1) == (30)));
-    {
-        let mut __tmp_11 =
-            { <UnsafeRandomAccessIterator<(i32, i32)>>::from(v6.begin().iter_add(1_isize)) };
-        let mut __tmp_12 = { m.begin() };
-        let mut __tmp_13 = { m.end() };
-        let __off =
-            __tmp_11.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
-        let mut __tmp: Vec<(i32, i32)> = Vec::new();
-        let mut __it = (__tmp_12).clone();
-        while <UnsafeBidirectionalIterator<(i32, i32)> as NotEqualComparable>::is_not_equal(
-            (&__it).bind(),
-            (&__tmp_13).bind(),
-        ) {
-            __tmp.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                (LvalueRef::<Const<(i32, i32)>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
-        v6.splice(__off..__off, __tmp);
-        UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr().add(__off))
-    };
-    assert!(((v6.len()) == (6_usize)));
+    assert!(((UnsafeCxxVector::size((&mut v6).bind_lvalue_const())) == (3_usize)));
     assert!(
-        (((v6[(1_usize)].0) == (1)) && ((v6[(3_usize)].0) == (3))) && ((v6[(4_usize)].0) == (2))
+        (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 0_usize)).0) == (1))
+            && (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 0_usize)).1) == (10))
+    );
+    assert!(
+        (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 2_usize)).0) == (3))
+            && (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
+    );
+    UnsafeCxxVector::insert_iterators(
+        (&mut v6).bind_lvalue(),
+        <UnsafeRandomAccessIterator<(i32, i32)>>::from(
+            UnsafeCxxVector::begin((&mut v6).bind_lvalue()).iter_add(1_isize),
+        ),
+        m.begin(),
+        m.end(),
+    );
+    assert!(((UnsafeCxxVector::size((&mut v6).bind_lvalue_const())) == (6_usize)));
+    assert!(
+        ((((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 1_usize)).0) == (1))
+            && (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 3_usize)).0) == (3)))
+            && (((*UnsafeCxxVector::element((&mut v6).bind_lvalue(), 4_usize)).0) == (2))
     );
     let mut ints: [i32; 3] = [4, 5, 6];
-    let mut v7: Vec<Degrees> = {
-        let mut __tmp_14 = { ints.as_mut_ptr().offset((3) as isize) };
-        let mut __v: Vec<Degrees> = Vec::new();
-        let mut __it = ints.as_mut_ptr();
-        while <*mut i32 as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_14).bind()) {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<i32>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v7: UnsafeCxxVector<Degrees> = {
+        let mut __v: UnsafeCxxVector<Degrees, UnsafeCxxStdAllocator<Degrees>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<Degrees, UnsafeCxxStdAllocator<Degrees>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<Degrees, UnsafeCxxStdAllocator<Degrees>>::end(LvalueRef::bind(
+                &raw mut __v,
+            )),
+            ints.as_mut_ptr(),
+            ints.as_mut_ptr().offset((3) as isize),
+        );
         __v
     };
-    assert!(((v7[(1_usize)].value) == (5)));
+    assert!((((*UnsafeCxxVector::element((&mut v7).bind_lvalue(), 1_usize)).value) == (5)));
     let mut readings: [Reading; 2] = [Reading { raw_: 4 }, Reading { raw_: 5 }];
-    let mut v8: Vec<i64> = {
-        let mut __tmp_15 = { readings.as_mut_ptr().offset((2) as isize) };
-        let mut __v: Vec<i64> = Vec::new();
-        let mut __it = readings.as_mut_ptr();
-        while <*mut Reading as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_15).bind())
-        {
-            __v.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRef::<Const<Reading>>::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
+    let mut v8: UnsafeCxxVector<i64> = {
+        let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ());
+        UnsafeCxxVector::<i64, UnsafeCxxStdAllocator<i64>>::insert_iterators(
+            LvalueRef::bind(&raw mut __v),
+            UnsafeCxxVector::<i64, UnsafeCxxStdAllocator<i64>>::end(LvalueRef::bind(&raw mut __v)),
+            readings.as_mut_ptr(),
+            readings.as_mut_ptr().offset((2) as isize),
+        );
         __v
     };
-    assert!(((v8[(0_usize)]) == (40_i64)) && ((v8[(1_usize)]) == (50_i64)));
+    assert!(
+        ((*UnsafeCxxVector::element((&mut v8).bind_lvalue(), 0_usize)) == (40_i64))
+            && ((*UnsafeCxxVector::element((&mut v8).bind_lvalue(), 1_usize)) == (50_i64))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

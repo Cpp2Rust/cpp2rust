@@ -38,12 +38,17 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
-    let mut items: Vec<u32> = Vec::from_fn((len as usize), |_| 0_u32);
+    let mut items: UnsafeCxxVector<u32> = {
+        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, ((len as usize),));
+        __v
+    };
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                items[(i as usize)] = i;
+                (*UnsafeCxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
             i.prefix_inc();
         }
@@ -53,45 +58,43 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         'loop_: while ((i) < (len)) {
             'for_body: {
                 let mut it: UnsafeRandomAccessIterator<u32> = {
-                    let mut __tmp_0 = { items.begin() };
-                    let mut __tmp_1 = { items.end() };
+                    let mut __tmp_0 = { UnsafeCxxVector::begin((&mut items).bind_lvalue()) };
+                    let mut __tmp_1 = { UnsafeCxxVector::end((&mut items).bind_lvalue()) };
                     let mut __it = (__tmp_0).clone();
-                    while <UnsafeRandomAccessIterator<u32> as NotEqualComparable>::is_not_equal(
-                        (&__it).bind(),
-                        (&__tmp_1).bind(),
-                    ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
-                        __it.iter_deref().bind(),
-                        (&(*sigma.offset((i) as isize))).bind(),
+                    while NotEqualComparable::is_not_equal(
+                        (&__it).bind_lvalue_const(),
+                        (&__tmp_1).bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        __it.iter_deref().bind_lvalue_const(),
+                        (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                     ) {
                         __it.iter_inc();
                     }
                     __it
                 };
                 assert!(NotEqualComparable::is_not_equal(
-                    (&mut it).bind(),
-                    (&mut { items.end() }).bind()
+                    (&mut it).bind_lvalue_const(),
+                    (&mut { UnsafeCxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
                 ));
-                (*code.offset((i) as isize)) = ((it.iter_distance(&items.begin())) as u32);
-                {
-                    let mut __tmp_3 = { <UnsafeRandomAccessIterator<u32>>::from((it).clone()) };
-                    let pos = __tmp_3
-                        .iter_distance(&UnsafeRandomAccessIterator::Vec(items.as_mut_ptr()))
-                        as usize;
-                    items.remove(pos);
-                    (__tmp_3).clone()
-                };
+                (*code.offset((i) as isize)) = ((it
+                    .iter_distance(&UnsafeCxxVector::begin((&mut items).bind_lvalue())))
+                    as u32);
+                UnsafeCxxVector::erase(
+                    (&mut items).bind_lvalue(),
+                    <UnsafeRandomAccessIterator<u32>>::from((it).clone()),
+                );
             }
             i.prefix_inc();
         }
     }
 }
-pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
+pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
+        let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((v).bind_lvalue());
         'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind(),
-            (&mut { (*v).end() }).bind(),
+            (&mut it).bind_lvalue_const(),
+            (&mut { UnsafeCxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
         ) {
             'for_body: {
                 s += (*it.iter_deref());
@@ -125,7 +128,15 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
-    let mut v: Vec<i32> = Vec::from([1, 2, 3]);
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+        );
+        __v
+    };
     assert!(((sum_4(&mut v,)) == (6)));
     return 0;
 }

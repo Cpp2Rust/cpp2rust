@@ -32,17 +32,8 @@ impl Holder {
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        unsafe {
-            Holder {
-                data: None,
-                n: 0_i32,
-            }
-        }
+        (&raw mut (*this).data).write(None);
+        (&raw mut (*this).n).write(0_i32);
     }
 }
 pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -63,7 +54,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::default();
+    object!(h, Holder::constructor_1());
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

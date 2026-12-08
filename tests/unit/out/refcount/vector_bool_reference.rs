@@ -11,22 +11,40 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v1: Value<Vec<bool>> = Rc::new(RefCell::new(Vec::from([true])));
-    let mut r1: Ptr<bool> = v1.decay().offset(0_usize as isize);
-    assert!((v1.decay().offset(0_usize as isize).read()) && (r1.read()));
+    let v1: Value<CxxVector<bool>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([true]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
+    assert!((CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()) && (r1.read()));
     {
         r1.write(false);
         (r1).clone()
     };
-    assert!(!(v1.decay().offset(0_usize as isize).read()));
-    let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(v1.decay().begin()));
+    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
+    let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v1.as_pointer()).bind_lvalue(),
+    )));
     let mut r2: Ptr<bool> = ({ (*it.borrow()).iter_deref() });
     {
         r2.write(true);
         (r2).clone()
     };
-    assert!(v1.decay().offset(0_usize as isize).read());
-    match (Rc::new(RefCell::new(v1.decay().offset(0_usize as isize))).as_pointer(),) {
+    assert!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read());
+    match (Rc::new(RefCell::new(CxxVector::element(
+        (v1.as_pointer()).bind_lvalue(),
+        0_usize,
+    )))
+    .as_pointer(),)
+    {
         (__tmp_0,) => {
             ({
                 {
@@ -36,13 +54,26 @@ fn main_0() -> i32 {
             })
         }
     };
-    assert!(!(v1.decay().offset(0_usize as isize).read()));
+    assert!(!(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize).read()));
     {
-        let v: Value<Vec<bool>> = Rc::new(RefCell::new(Vec::from([false, false, false])));
+        let v: Value<CxxVector<bool>> = Rc::new(RefCell::new({
+            object!(__v, CxxVector::<bool, CxxStdAllocator<bool>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([false, false, false])))
+                            .as_pointer())
+                        .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        }));
         let mut i: i32 = 0;
-        let mut b: bool = match (Rc::new(RefCell::new(
-            v.decay().offset((i.postfix_inc() as usize) as isize),
-        ))
+        let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
+            (v.as_pointer()).bind_lvalue(),
+            (i.postfix_inc() as usize),
+        )))
         .as_pointer(),)
         {
             (__tmp_1,) => {

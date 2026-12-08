@@ -179,30 +179,42 @@ fn main_0() -> i32 {
         out.decay(),
         { (*text.borrow()).value.clone() }.decay()
     );
-    let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::from([
-        {
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        },
-        {
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        },
-    ])));
+    let strings: Value<CxxVector<Vec<i8>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>,
+            |__this| Constructor::constructor(
+                __this,
+                ((Rc::new(RefCell::new(CxxInitializerList::new([
+                    {
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    },
+                    {
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    },
+                ])))
+                .as_pointer())
+                .bind_parameter_object(),)
+            )
+        );
+        move_constructed(&__v.as_pointer())
+    }));
     let mut index: usize = 0_usize;
     {
-        (*out.borrow_mut()) = strings
-            .decay()
-            .offset(index.postfix_inc())
-            .with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s
-                    [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            });
+        (*out.borrow_mut()) =
+            CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()).with(
+                |__s: &Vec<i8>| {
+                    let mut __tmp1 = __s
+                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                },
+            );
     };
     printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;

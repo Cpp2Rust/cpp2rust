@@ -16,16 +16,14 @@ pub fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
-    pub data: Vec<i32>,
+    pub data: CxxVector<i32>,
 }
 impl NonTrivial {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for NonTrivial {
-    fn default() -> Self {
-        { NonTrivial { data: Vec::new() } }
+        field!(this, data).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
@@ -57,12 +55,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for NonCopyable {
-    fn default() -> Self {
-        { NonCopyable { value: None } }
+        field!(this, value).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
@@ -113,7 +106,7 @@ fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let nt: Value<NonTrivial> = Rc::new(RefCell::new(<NonTrivial>::default()));
+    object!(nt, NonTrivial::constructor_1());
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {

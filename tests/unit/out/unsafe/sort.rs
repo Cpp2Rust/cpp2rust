@@ -14,27 +14,33 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = Vec::new();
-    v.push_moved(&mut 10);
-    v.push_moved(&mut 1);
-    v.push_moved(&mut 9);
-    v.push_moved(&mut 2);
-    v.push_moved(&mut 8);
-    v.push_moved(&mut 3);
-    v.push_moved(&mut 7);
-    v.push_moved(&mut 4);
-    v.push_moved(&mut 5);
-    v.push_moved(&mut 6);
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 9).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 8).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 5).bind_rvalue());
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 6).bind_rvalue());
     {
-        let mut __tmp_10 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_10);
+        let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let __n = UnsafeCxxVector::end((&mut v).bind_lvalue()).iter_distance(&__tmp_10);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_10.iter_at(__x) as *const i32;
             let __b = __tmp_10.iter_at(__y) as *const i32;
-            if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
-            } else if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -50,9 +56,17 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < ((v.len()).wrapping_sub(1_usize))) {
+        'loop_: while ((i as usize)
+            < ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
+        {
             'for_body: {
-                assert!(((v[(i as usize)]) < (v[(((i).wrapping_add(1_u32)) as usize)])));
+                assert!(
+                    ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), (i as usize)))
+                        < (*UnsafeCxxVector::element(
+                            (&mut v).bind_lvalue(),
+                            (((i).wrapping_add(1_u32)) as usize)
+                        )))
+                );
             }
             i.prefix_inc();
         }

@@ -243,10 +243,22 @@ pub fn test_20() {
         (FnPtr::<fn(i32, i32) -> i32>::new(p9_not_part_of_the_type_Scale::times));
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
-    let values: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([3, -1_i32, 4, 1, 5])));
+    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5])))
+                        .as_pointer())
+                    .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     {
-        let mut __tmp_0 = { values.decay().begin() };
-        let __n = values.decay().end().iter_distance(&__tmp_0);
+        let mut __tmp_0 = { CxxVector::begin((values.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((values.as_pointer()).bind_lvalue()).iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x);
@@ -261,11 +273,11 @@ pub fn test_20() {
         });
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
-    assert!(({ (*values.borrow())[0_usize] } == 5));
-    assert!(({ (*values.borrow())[1_usize] } == 4));
-    assert!(({ (*values.borrow())[2_usize] } == 3));
-    assert!(({ (*values.borrow())[3_usize] } == 1));
-    assert!(({ (*values.borrow())[4_usize] } == -1_i32));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 4));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
+    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
     assert!(
         ({
             let _a: Value<i32> = Rc::new(RefCell::new(1));

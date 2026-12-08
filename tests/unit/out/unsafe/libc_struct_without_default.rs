@@ -15,21 +15,17 @@ use std::rc::Rc;
 #[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32>,
 }
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for UserDefined {
-    fn default() -> Self {
-        unsafe {
-            UserDefined {
-                a: std::array::from_fn::<_, 1, _>(|_| 0_i32),
-                v: Vec::new(),
-            }
-        }
+        (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 #[repr(C)]
@@ -65,10 +61,10 @@ unsafe fn main_0() -> i32 {
     let mut st: ::libc::stat = std::mem::zeroed();
     st.st_size = (1024 as ::libc::off_t);
     assert!(((st.st_size) == (1024 as ::libc::off_t)));
-    let mut ud: UserDefined = <UserDefined>::default();
+    object!(ud, UserDefined::constructor_1());
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
-    assert!(((ud.v.len()) == (0_usize)));
+    assert!(((UnsafeCxxVector::size((&mut ud.v).bind_lvalue_const())) == (0_usize)));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));

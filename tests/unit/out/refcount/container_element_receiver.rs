@@ -24,22 +24,32 @@ use std::rc::{Rc, Weak};
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
-    pub ref_: Ptr<Vec<i32>>,
+    pub ref_: Ptr<CxxVector<i32>>,
     #[offset(8)]
     #[byte_size(24)]
-    pub vec_: Vec<i32>,
+    pub vec_: CxxVector<i32>,
 }
-pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {
+pub fn pick_0(
+    a: Ptr<CxxVector<i32>>,
+    b: Ptr<CxxVector<i32>>,
+    mut first: bool,
+) -> Ptr<CxxVector<i32>> {
     return if first { (a).clone() } else { (b).clone() };
 }
-pub fn sum_1(v: Ptr<Vec<i32>>) -> i32 {
+pub fn sum_1(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
     {
-        let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
-        'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
+        let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin_const(
+            ((v).clone()).bind_lvalue_const(),
+        )));
+        'loop_: while match (Rc::new(RefCell::new(CxxVector::end_const(
+            ((v).clone()).bind_lvalue_const(),
+        )))
+        .as_pointer(),)
+        {
             (__tmp_0,) => NotEqualComparable::is_not_equal(
-                (it.as_pointer()).bind(),
-                ((__tmp_0).clone()).bind(),
+                (it.as_pointer()).bind_lvalue_const(),
+                ((__tmp_0).clone()).bind_lvalue_const(),
             ),
         } {
             'for_body: {
@@ -51,13 +61,7 @@ pub fn sum_1(v: Ptr<Vec<i32>>) -> i32 {
         }
     }
     return ({ total } + {
-        ({
-            if 0_usize >= (*v.upgrade().deref()).len() {
-                panic!("out of bounds access")
-            }
-            v.decay().offset((0_usize) as isize)
-        }
-        .read())
+        (CxxVector::at_const(((v).clone()).bind_lvalue_const(), 0_usize).read())
     });
 }
 pub fn main() {
@@ -65,90 +69,90 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         ref_: v.as_pointer(),
-        vec_: Vec::from([4, 5]),
+        vec_: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        },
     }));
-    assert!((({ (*h.borrow()).ref_.clone() }.decay().read()) == 1));
-    { (*h.borrow()).ref_.clone() }.decay().write(9);
-    assert!(({ (*v.borrow())[0_usize] } == 9));
-    { (*h.borrow()).ref_.clone() }.decay().write(1);
     assert!(
-        ({
-            (({
-                let __n = (*h.borrow()).vec_.len() - 1;
-                field_ref!(h.as_pointer(), vec_)
-                    .decay()
-                    .offset((__n) as isize)
-            }
-            .read())
-                == 5)
-        })
+        ((CxxVector::data((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).read()) == 1)
     );
-    let mut p: Ptr<Vec<i32>> = (field_ref!(h.as_pointer(), vec_).as_pointer());
-    assert!(((p.decay().read()) == 4));
-    match (({
-        pick_0(
-            v.as_pointer(),
-            field_ref!(h.as_pointer(), vec_).as_pointer(),
-            false,
-        )
-    }),)
-    {
-        (__tmp_1,) => __tmp_1.decay(),
-    }
+    CxxVector::front((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).write(9);
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 9));
+    CxxVector::front((({ (*h.borrow()).ref_.clone() }).clone()).bind_lvalue()).write(1);
+    assert!(((CxxVector::back((field_ptr!(h.as_pointer(), vec_)).bind_lvalue()).read()) == 5));
+    let mut p: Ptr<CxxVector<i32>> = (field_ptr!(h.as_pointer(), vec_));
+    assert!(((CxxVector::data(((p).clone()).bind_lvalue()).read()) == 4));
+    CxxVector::front(
+        ({ pick_0(v.as_pointer(), field_ptr!(h.as_pointer(), vec_), false) }).bind_lvalue(),
+    )
     .write(7);
-    assert!(((vec_elem!(h.as_pointer(), vec_, 0_usize).read()) == 7));
-    let m: Value<Map<i32, (Value<i32>, Value<Vec<i32>>)>> = Rc::new(RefCell::new(Map::new()));
+    assert!(
+        ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), 0_usize).read())
+            == 7)
+    );
+    let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> = Rc::new(RefCell::new(Map::new()));
     ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(8));
-        MoveConstructible::push_moved(
-            &match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_2,) => {
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(8));
+        CxxVector::push_back_rvalue(
+            (match (Rc::new(RefCell::new(1)).as_pointer(),) {
+                (__tmp_1,) => {
                     ({
                         (*m.borrow_mut()).subscript_move(
-                            __tmp_2,
+                            __tmp_1,
                             |__k| cpp_move!(__k),
-                            || Default::default(),
+                            || CxxVector::zero_init(),
                         )
                     })
                 }
-            },
-            __tmp_3.as_pointer(),
+            })
+            .bind_lvalue(),
+            (__tmp_2.as_pointer()).bind_rvalue(),
         )
     });
     assert!(
-        ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_4,) => {
-                ({
-                    (*m.borrow_mut()).subscript_move(
-                        __tmp_4,
-                        |__k| cpp_move!(__k),
-                        || Default::default(),
-                    )
-                })
-            }
-        }
-        .decay()
-        .begin()
+        ((CxxVector::begin(
+            (match (Rc::new(RefCell::new(1)).as_pointer(),) {
+                (__tmp_3,) => {
+                    ({
+                        (*m.borrow_mut()).subscript_move(
+                            __tmp_3,
+                            |__k| cpp_move!(__k),
+                            || CxxVector::zero_init(),
+                        )
+                    })
+                }
+            })
+            .bind_lvalue()
+        )
         .iter_deref()
         .read())
             == 8)
     );
-    let c: Ptr<Vec<i32>> = v.as_pointer();
-    assert!(
-        ({
-            (({
-                if 2_usize >= (*c.upgrade().deref()).len() {
-                    panic!("out of bounds access")
-                }
-                c.decay().offset((2_usize) as isize)
-            }
-            .read())
-                == 3)
-        })
-    );
+    let c: Ptr<CxxVector<i32>> = v.as_pointer();
+    assert!(((CxxVector::at_const(((c).clone()).bind_lvalue_const(), 2_usize).read()) == 3));
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;
 }

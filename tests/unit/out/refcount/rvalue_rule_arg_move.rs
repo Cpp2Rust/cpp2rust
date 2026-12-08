@@ -44,39 +44,27 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<Elem>> = Rc::new(RefCell::new(Vec::new()));
-    v.with_mut(|__b0| {
-        if 4_usize > (*__b0).capacity() as usize {
-            let len_0 = (*__b0).len();
-            (*__b0).reserve_exact(4_usize - len_0 as usize);
-        }
-    });
+    let v: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
+        move_constructed(&__v.as_pointer())
+    }));
+    CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    {
-        let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
-        let __a2 = {
-            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Elem::constructor_3(__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        (*v.borrow_mut()).insert(__tmp_0.index(), __a2);
-        (__tmp_0).clone()
-    };
-    match (
-        { <RandomAccessIterator<Elem>>::from(v.decay().end()) },
-        b.as_pointer(),
-    ) {
-        (mut __tmp_1, __tmp_2) => {
-            let __a2 = copy_constructed(__tmp_2);
-            (*v.borrow_mut()).insert(__tmp_1.index(), __a2);
-            (__tmp_1).clone()
-        }
-    };
+    CxxVector::insert_rvalue(
+        (v.as_pointer()).bind_lvalue(),
+        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        (a.as_pointer()).bind_rvalue(),
+    );
+    CxxVector::insert(
+        (v.as_pointer()).bind_lvalue(),
+        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        (b.as_pointer()).bind_lvalue_const(),
+    );
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && ({ (*v.borrow())[0_usize].v } == 1))
-        && ({ (*v.borrow())[1_usize].v } == 2);
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1))
+        && (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.v) == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",

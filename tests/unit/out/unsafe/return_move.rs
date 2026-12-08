@@ -69,13 +69,28 @@ pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
     return (*p);
 }
-pub unsafe fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
-    return std::mem::take(&mut v);
+pub unsafe fn ret_vec_12(mut v: UnsafeCxxVector<i32>) -> UnsafeCxxVector<i32> {
+    return {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        MoveConstructible::move_constructor(&raw mut __v, (&mut v).bind_rvalue());
+        __v
+    };
 }
-pub unsafe fn ret_vec_local_13() -> Vec<i32> {
-    let mut v: Vec<i32> = Vec::new();
-    v.push_moved(&mut 1);
-    return std::mem::take(&mut v);
+pub unsafe fn ret_vec_local_13() -> UnsafeCxxVector<i32> {
+    let mut v: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    return {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        MoveConstructible::move_constructor(&raw mut __v, (&mut v).bind_rvalue());
+        __v
+    };
 }
 pub unsafe fn ret_loop_14(mut n: *mut node) -> *mut node {
     'loop_: while !((*n).next).is_null() {
@@ -119,7 +134,10 @@ unsafe fn main_0() -> i32 {
     assert!(((q.a) == (4)) && ((q.n) == (&mut a as *mut node)));
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
-    assert!(((ret_vec_12(ret_vec_local_13(),).len()) == (1_usize)));
+    assert!(
+        ((UnsafeCxxVector::size((&mut { ret_vec_12(ret_vec_local_13(),) }).bind_lvalue_const()))
+            == (1_usize))
+    );
     assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));
     return 0;
 }

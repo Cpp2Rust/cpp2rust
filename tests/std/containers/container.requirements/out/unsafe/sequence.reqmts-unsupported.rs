@@ -10,15 +10,23 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: Vec<(Option<Box<i32>>, i32)> = Vec::new();
-    {
-        let pos = <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(pairs.end())
-            .iter_distance(&UnsafeRandomAccessIterator::Vec(pairs.as_mut_ptr()))
-            as usize;
-        UnsafeRandomAccessIterator::Vec(pairs.insert_mut(pos, move_constructed(&mut *&mut source)))
+    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
+        let mut __v: UnsafeCxxVector<
+            (Option<Box<i32>>, i32),
+            UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
+    UnsafeCxxVector::insert_rvalue(
+        (&mut pairs).bind_lvalue(),
+        <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(UnsafeCxxVector::end(
+            (&mut pairs).bind_lvalue(),
+        )),
+        (&mut source).bind_rvalue(),
+    );
     assert!(
-        ((*pairs[(0_usize)]
+        ((*(*UnsafeCxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
@@ -30,10 +38,17 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut pairs: Vec<(Option<Box<i32>>, i32)> = Vec::new();
-    pairs.push_moved(&mut source);
+    let mut pairs: UnsafeCxxVector<(Option<Box<i32>>, i32)> = {
+        let mut __v: UnsafeCxxVector<
+            (Option<Box<i32>>, i32),
+            UnsafeCxxStdAllocator<(Option<Box<i32>>, i32)>,
+        > = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
+    };
+    UnsafeCxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*pairs[(0_usize)]
+        ((*(*UnsafeCxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))

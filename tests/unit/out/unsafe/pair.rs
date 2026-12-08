@@ -40,10 +40,15 @@ unsafe fn main_0() -> i32 {
     assert!(((p3.1) == (6)));
     let arr: [i32; 2] = [1, 2];
     let mut n: u32 = 2_u32;
-    let mut const_ptr_pairs: Vec<(*const i32, u64)> =
-        Vec::from_fn(1_usize, |_| (std::ptr::null(), 0_u64));
+    let mut const_ptr_pairs: UnsafeCxxVector<(*const i32, u64)> = {
+        let mut __v: UnsafeCxxVector<(*const i32, u64), UnsafeCxxStdAllocator<(*const i32, u64)>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (1_usize,));
+        __v
+    };
     match (
-        (&mut const_ptr_pairs[(0_usize)] as *mut (*const i32, u64)),
+        (&mut *UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
+            as *mut (*const i32, u64)),
         (&mut { (arr.as_ptr().offset((1) as isize), n) } as *mut (*const i32, u32)),
     ) {
         (__tmp_1, __tmp_2) => {
@@ -55,12 +60,14 @@ unsafe fn main_0() -> i32 {
                 RvalueRef::<u32>::bind(&raw mut (*__tmp_2).1),
                 __this
             ));
-            MoveAssignable::move_assign(&raw mut (*__tmp_1).0, (&raw mut __first).bind());
-            MoveAssignable::move_assign(&raw mut (*__tmp_1).1, (&raw mut __second).bind());
+            MoveAssignable::move_assign(&raw mut (*__tmp_1).0, (&raw mut __first).bind_rvalue());
+            MoveAssignable::move_assign(&raw mut (*__tmp_1).1, (&raw mut __second).bind_rvalue());
         }
     };
     assert!(
-        ((*const_ptr_pairs[(0_usize)].0) == (2)) && ((const_ptr_pairs[(0_usize)].1) == (2_u64))
+        ((*(*UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)).0) == (2))
+            && (((*UnsafeCxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)).1)
+                == (2_u64))
     );
     let mut p: (i32, i32) = (1, 2);
     let mut q: (i32, i32) = (3, 4);
@@ -106,8 +113,8 @@ unsafe fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
     };
     assert!(((*pw) == (3_i64)));
     let mut m: (i32, i32) = (5, 6);
@@ -120,8 +127,8 @@ unsafe fn main_0() -> i32 {
             RvalueRef::<i32>::bind(&raw mut m.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
     };
     assert!(((*pw) == (5_i64)));
     (*{
@@ -147,8 +154,8 @@ unsafe fn main_0() -> i32 {
             LvalueRef::<Const<i32>>::bind(&raw const narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
         &mut w
     })
     .1 = 9_i64;
@@ -162,8 +169,8 @@ unsafe fn main_0() -> i32 {
             RvalueRef::<i32>::bind(&raw mut narrow.1),
             __this
         ));
-        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind());
-        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind());
+        MoveAssignable::move_assign(&raw mut w.0, (&raw mut __first).bind_rvalue());
+        MoveAssignable::move_assign(&raw mut w.1, (&raw mut __second).bind_rvalue());
         &mut w
     })
     .0 = 10_i64;

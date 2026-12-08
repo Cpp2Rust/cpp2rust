@@ -20,9 +20,12 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn total_2(v: *const Vec<i32>) -> i32 {
+pub unsafe fn total_2(v: *const UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: for x in IterRange::new((*v).begin(), (*v).end()) {
+    'loop_: for x in IterRange::new(
+        UnsafeCxxVector::begin_const((v).bind_lvalue_const()),
+        UnsafeCxxVector::end_const((v).bind_lvalue_const()),
+    ) {
         let mut x: i32 = (*x.iter_deref());
         s += x;
     }
@@ -139,13 +142,21 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut vec_: Vec<i32> = Vec::from_fn(3_usize, |_| copy_constructed(&mut 1));
+    let mut vec_: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (3_usize, (&mut 1).bind_lvalue_const()));
+        __v
+    };
     let mut four: i32 = 4;
-    vec_.push_copied(&mut four);
-    vec_[(0_usize)] = ((vec_[(3_usize)]) + (1));
-    vec_[(1_usize)].postfix_inc();
+    UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
+    (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) =
+        ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)) + (1));
+    (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).postfix_inc();
     assert!(
-        (((vec_.len()) == (4_usize)) && ((vec_[(0_usize)]) == (5))) && ((vec_[(1_usize)]) == (2))
+        (((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (4_usize))
+            && ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) == (5)))
+            && ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) == (2))
     );
     let mut high: i32 = 3;
     let mut low: i32 = {
@@ -153,7 +164,7 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut __tmp_0;
-            if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -161,14 +172,32 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    let mut by_ref: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 3));
+    let mut by_ref: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (2_usize, (&mut 3).bind_lvalue_const()));
+        __v
+    };
     assert!(((total_2(&by_ref,)) == (6)));
-    let mut elem_ptr: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
-    set_0((&mut elem_ptr[(1_usize)] as *mut i32), 7);
-    assert!(((elem_ptr[(1_usize)]) == (7)));
-    let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed(&mut 0));
-    set_0(data.as_mut_ptr(), 8);
-    assert!(((data[(0_usize)]) == (8)));
+    let mut elem_ptr: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));
+        __v
+    };
+    set_0(
+        (&mut (*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) as *mut i32),
+        7,
+    );
+    assert!(((*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
+    let mut data: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        Constructor::constructor(&raw mut __v, (2_usize, (&mut 0).bind_lvalue_const()));
+        __v
+    };
+    set_0(UnsafeCxxVector::data((&mut data).bind_lvalue()), 8);
+    assert!(((*UnsafeCxxVector::element((&mut data).bind_lvalue(), 0_usize)) == (8)));
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);
     assert!((((*shape).scale(3,)) == (6)));

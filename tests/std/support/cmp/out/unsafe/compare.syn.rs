@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let mut less: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_LESS;
-    let mut equivalent: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_EQUIVALENT;
-    let mut greater: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_GREATER;
-    let mut unordered: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_UNORDERED;
+    let mut less: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_LESS);
+    let mut equivalent: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_EQUIVALENT);
+    let mut greater: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_GREATER);
+    let mut unordered: libcc2rs::PartialOrdering = (libcc2rs::PARTIAL_ORDERING_UNORDERED);
     assert!(
         ((libcc2rs::is_eq(equivalent)) && (!(libcc2rs::is_eq(less))))
             && (!(libcc2rs::is_eq(unordered)))
@@ -41,13 +41,13 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     assert!(libcc2rs::is_lt(libcc2rs::PartialOrdering::from(
-        libcc2rs::STRONG_ORDERING_LESS
+        (libcc2rs::STRONG_ORDERING_LESS)
     )));
     assert!(libcc2rs::is_eq(libcc2rs::PartialOrdering::from(
-        libcc2rs::STRONG_ORDERING_EQUAL
+        (libcc2rs::STRONG_ORDERING_EQUAL)
     )));
     assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
-        libcc2rs::WEAK_ORDERING_GREATER
+        (libcc2rs::WEAK_ORDERING_GREATER)
     )));
     assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))

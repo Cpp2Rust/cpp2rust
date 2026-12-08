@@ -8,8 +8,44 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
-    let mut rows: Vec<Vec<i32>> = Vec::from([Vec::from([1, 2, 3]), Vec::from([4, 5, 6])]);
-    return rows[(1_usize)].as_mut_ptr();
+    let mut rows: UnsafeCxxVector<UnsafeCxxVector<i32>> = {
+        let mut __v: UnsafeCxxVector<
+            UnsafeCxxVector<i32>,
+            UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
+        > = ZeroInitialization::zero_init();
+        Constructor::constructor(
+            &raw mut __v,
+            ((&mut {
+                UnsafeCxxInitializerList::new([
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
+                                .bind_parameter_object(),),
+                        );
+                        __v
+                    },
+                    {
+                        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                            ZeroInitialization::zero_init();
+                        Constructor::constructor(
+                            &raw mut __v,
+                            ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
+                                .bind_parameter_object(),),
+                        );
+                        __v
+                    },
+                ])
+            })
+                .bind_parameter_object(),),
+        );
+        __v
+    };
+    return UnsafeCxxVector::data(
+        (&mut *UnsafeCxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
+    );
 }
 pub fn main() {
     unsafe {

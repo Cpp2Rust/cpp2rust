@@ -23,9 +23,12 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-pub fn total_2(v: Ptr<Vec<i32>>) -> i32 {
+pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: for x in IterRange::new(v.decay().begin(), v.decay().end()) {
+    'loop_: for x in IterRange::new(
+        CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
+        CxxVector::end_const(((v).clone()).bind_lvalue_const()),
+    ) {
         let mut x: i32 = (x.iter_deref().read());
         s += x;
     }
@@ -136,27 +139,38 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    let vec_: Value<Vec<i32>> = Rc::new(RefCell::new(
-        (0..3_usize)
-            .map(|_| copy_constructed(Rc::new(RefCell::new(1)).as_pointer().clone()))
-            .collect(),
-    ));
+    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    3_usize,
+                    (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     let four: Value<i32> = Rc::new(RefCell::new(4));
-    CopyConstructible::push_copied(&vec_.as_pointer(), four.as_pointer());
-    (*vec_.borrow_mut())[0_usize] = ({ (*vec_.borrow())[3_usize] } + 1);
-    (*vec_.borrow_mut())[1_usize].postfix_inc();
+    CxxVector::push_back(
+        (vec_.as_pointer()).bind_lvalue(),
+        (four.as_pointer()).bind_lvalue_const(),
+    );
+    let __rhs = ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).read()) + 1);
+    CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).write(__rhs);
+    CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)
+        .with_mut(|__v| __v.postfix_inc());
     assert!(
-        ({
-            (((*vec_.borrow()).len() == 4_usize) && ({ (*vec_.borrow())[0_usize] } == 5))
-                && ({ (*vec_.borrow())[1_usize] } == 2)
-        })
+        ((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 4_usize)
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) == 5))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) == 2)
     );
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        (if <i32 as LessThanComparable>::is_less(
-            __tmp_0.as_pointer().clone().bind(),
-            high.as_pointer().clone().bind(),
+        (if LessThanComparable::is_less(
+            __tmp_0.as_pointer().clone().bind_lvalue_const(),
+            high.as_pointer().clone().bind_lvalue_const(),
         ) {
             __tmp_0.as_pointer()
         } else {
@@ -165,26 +179,52 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    let by_ref: Value<Vec<i32>> = Rc::new(RefCell::new(
-        (0..2_usize)
-            .map(|_| copy_constructed(Rc::new(RefCell::new(3)).as_pointer().clone()))
-            .collect(),
-    ));
+    let by_ref: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(3)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    let elem_ptr: Value<Vec<i32>> = Rc::new(RefCell::new(
-        (0..2_usize)
-            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
-            .collect(),
-    ));
-    ({ set_0((elem_ptr.decay().offset(1_usize)), 7) });
-    assert!(({ (*elem_ptr.borrow())[1_usize] } == 7));
-    let data: Value<Vec<i32>> = Rc::new(RefCell::new(
-        (0..2_usize)
-            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
-            .collect(),
-    ));
-    ({ set_0(data.decay(), 8) });
-    assert!(({ (*data.borrow())[0_usize] } == 8));
+    let elem_ptr: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    ({
+        set_0(
+            (CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize)),
+            7,
+        )
+    });
+    assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), 1_usize).read()) == 7));
+    let data: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+            Constructor::constructor(
+                __this,
+                (
+                    2_usize,
+                    (Rc::new(RefCell::new(0)).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
+        move_constructed(&__v.as_pointer())
+    }));
+    ({ set_0(CxxVector::data((data.as_pointer()).bind_lvalue()), 8) });
+    assert!(((CxxVector::element((data.as_pointer()).bind_lvalue(), 0_usize).read()) == 8));
     object!(square, Square::constructor_1());
     let mut shape: PtrDyn<dyn Shape> = (square.as_pointer()).to_dyn::<dyn Shape>(|w| w);
     assert!((({ (*shape.upgrade().deref_mut()).scale(3,) }) == 6));

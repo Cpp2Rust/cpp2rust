@@ -53,31 +53,44 @@ impl Movable {
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
-    pub xs: Vec<i32>,
+    pub xs: CxxVector<i32>,
     #[offset(24)]
     #[byte_size(24)]
-    pub ys: Vec<i32>,
+    pub ys: CxxVector<i32>,
 }
 impl Holder {
     pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
         __return.write(Holder {
-            xs: field!(this, xs).with_mut(std::mem::take),
-            ys: field!(this, ys).with_mut(std::mem::take),
+            xs: {
+                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                    MoveConstructible::move_constructor(
+                        __this,
+                        (field_ptr!(this, xs)).bind_rvalue(),
+                    )
+                });
+                move_constructed(&__v.as_pointer())
+            },
+            ys: {
+                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                    MoveConstructible::move_constructor(
+                        __this,
+                        (field_ptr!(this, ys)).bind_rvalue(),
+                    )
+                });
+                move_constructed(&__v.as_pointer())
+            },
         });
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                xs: Vec::new(),
-                ys: Vec::new(),
-            }
-        }
+        field!(this, xs).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
+        field!(this, ys).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn main() {
@@ -97,18 +110,62 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
-        xs: Vec::from([1, 2, 3]),
-        ys: Vec::from([4, 5]),
+        xs: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        },
+        ys: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        },
     }));
     object!(__decomp_3, Holder, |__decomp_3| ({
         Holder::extract(h.as_pointer(), Ptr::clone(&__decomp_3.clone()))
     }));
-    assert!(({ ((*__decomp_3.borrow()).xs.len() == 3_usize) }));
-    assert!(({ ((*__decomp_3.borrow()).ys.len() == 2_usize) }));
-    assert!(((elem!(field_ref!(__decomp_3.as_pointer(), xs).decay(), 2_usize).read()) == 3));
-    assert!(((elem!(field_ref!(__decomp_3.as_pointer(), ys).decay(), 0_usize).read()) == 4));
-    assert!(({ (*h.borrow()).xs.is_empty() }));
-    assert!(({ (*h.borrow()).ys.is_empty() }));
+    assert!(
+        (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)
+    );
+    assert!(
+        (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue_const()) == 2_usize)
+    );
+    assert!(
+        ((CxxVector::element(
+            (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
+            2_usize
+        )
+        .read())
+            == 3)
+    );
+    assert!(
+        ((CxxVector::element(
+            (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
+            0_usize
+        )
+        .read())
+            == 4)
+    );
+    assert!(CxxVector::empty(
+        (field_ptr!(h.as_pointer(), xs)).bind_lvalue_const()
+    ));
+    assert!(CxxVector::empty(
+        (field_ptr!(h.as_pointer(), ys)).bind_lvalue_const()
+    ));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

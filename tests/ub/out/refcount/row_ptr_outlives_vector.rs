@@ -7,11 +7,45 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    let rows: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::from([
-        Vec::from([1, 2, 3]),
-        Vec::from([4, 5, 6]),
-    ])));
-    return rows.decay().offset(1_usize).decay();
+    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
+        object!(
+            __v,
+            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
+            |__this| Constructor::constructor(
+                __this,
+                ((Rc::new(RefCell::new(CxxInitializerList::new([
+                    {
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
+                                    .as_pointer())
+                                .bind_parameter_object(),),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    },
+                    {
+                        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                            Constructor::constructor(
+                                __this,
+                                ((Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])))
+                                    .as_pointer())
+                                .bind_parameter_object(),),
+                            )
+                        });
+                        move_constructed(&__v.as_pointer())
+                    },
+                ])))
+                .as_pointer())
+                .bind_parameter_object(),)
+            )
+        );
+        move_constructed(&__v.as_pointer())
+    }));
+    return CxxVector::data(
+        (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

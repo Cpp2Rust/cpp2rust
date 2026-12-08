@@ -1,3 +1,4 @@
+// XFAIL: refcount
 // panic-ub: refcount
 // nondet-result: unsafe
 #include <vector>

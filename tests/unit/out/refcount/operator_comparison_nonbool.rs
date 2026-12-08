@@ -498,12 +498,12 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while <Ptr<RefInt> as NotEqualComparable>::is_not_equal(
-                __it.as_pointer().bind(),
-                __last.as_pointer().bind(),
-            ) && !<RefInt as Cpp17EqualityComparable<RefInt>>::is_equal(
-                __it.borrow().iter_deref().bind(),
-                ri2.as_pointer().clone().bind(),
+            while NotEqualComparable::is_not_equal(
+                __it.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                __it.borrow().iter_deref().bind_lvalue_const(),
+                ri2.as_pointer().clone().bind_lvalue_const(),
             ) {
                 __it.borrow_mut().iter_inc();
             }

@@ -35,6 +35,9 @@ Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
 Matcher::Match<TranslationRule::TypeRule> Search(clang::ASTContext &ctx,
                                                  clang::QualType qual_type);
 
+std::vector<unsigned> GetDefaultedGenerics(clang::ASTContext &ctx,
+                                           clang::QualType qual_type);
+
 const TranslationRule::ExprRule *GetExprRule(clang::ASTContext &ctx,
                                              const clang::Expr *expr);
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr);
@@ -62,6 +65,10 @@ clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
 clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index);
+
+std::optional<TranslationRule::ReferenceMarker>
+GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
+                        unsigned index);
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
                     unsigned index);

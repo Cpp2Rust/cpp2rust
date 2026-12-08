@@ -15,21 +15,30 @@ use std::rc::{Rc, Weak};
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
-    pub values: Vec<i32>,
+    pub values: CxxVector<i32>,
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        { Outer { values: Vec::new() } }
+        field!(this, values).write({
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+            move_constructed(&__v.as_pointer())
+        });
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     __return.write(Outer {
-        values: Vec::from([1, 2, 3, 4]),
+        values: {
+            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+                Constructor::constructor(
+                    __this,
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                )
+            });
+            move_constructed(&__v.as_pointer())
+        },
     });
     return;
 }
@@ -41,9 +50,11 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<Vec<i32>>>) {
+    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = values.as_pointer();
-        field!(this, last).write((index!(values, 3_usize).read()));
+        field!(this, last).write(
+            (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),
+        );
     }
 }
 pub fn main() {
@@ -60,7 +71,7 @@ fn main_0() -> i32 {
                     ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                     __tmp_1.as_pointer()
                 } {
-                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                    __tmp_0 => field_ptr!(__tmp_0, values),
                 }),
             ),
         )

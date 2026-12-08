@@ -11,29 +11,39 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
+        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
+        move_constructed(&__v.as_pointer())
+    }));
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(4));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
     });
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(7));
-        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_1.as_pointer()).bind_rvalue(),
+        )
     });
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
         ({
             let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
             {
-                let __it: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(v.decay().begin()));
+                let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
+                    CxxVector::begin((v.as_pointer()).bind_lvalue()),
+                ));
                 let __last: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(v.decay().end()));
-                while <RandomAccessIterator<i32> as NotEqualComparable>::is_not_equal(
-                    __it.as_pointer().bind(),
-                    __last.as_pointer().bind(),
-                ) && !<i32 as Cpp17EqualityComparable<i32>>::is_equal(
-                    __it.borrow().iter_deref().bind(),
-                    __tmp_2.as_pointer().clone().bind(),
+                    Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    __it.borrow().iter_deref().bind_lvalue_const(),
+                    __tmp_2.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     __it.borrow_mut().iter_inc();
                 }
@@ -41,35 +51,41 @@ fn main_0() -> i32 {
             }
         }),
     ));
-    assert!(
-        match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_3,) => {
-                NotEqualComparable::is_not_equal(
-                    (it.as_pointer()).bind(),
-                    ((__tmp_3).clone()).bind(),
-                )
-            }
+    assert!(match (
+        Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))).as_pointer(),
+    ) {
+        (__tmp_3,) => {
+            NotEqualComparable::is_not_equal(
+                (it.as_pointer()).bind_lvalue_const(),
+                ((__tmp_3).clone()).bind_lvalue_const(),
+            )
         }
-    );
+    });
     assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
     {
-        let mut __tmp_4 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_4);
+        let mut __tmp_4 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_4);
         let __random = std::hash::RandomState::new();
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            Swappable::swap(__tmp_4.iter_at(__i), __tmp_4.iter_at(__j));
+            Swappable::swap(
+                __tmp_4.iter_at(__i).bind_lvalue(),
+                __tmp_4.iter_at(__j).bind_lvalue(),
+            );
         }
     };
     {
-        let mut __tmp_5 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_5);
+        let mut __tmp_5 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
+        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_5);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_5.iter_at(__x), &__tmp_5.iter_at(__y)));
         reorder(__order, |__i| __tmp_5.iter_at(__i));
     };
-    assert!(({ (*v.borrow())[0_usize] } == 4) && ({ (*v.borrow())[1_usize] } == 7));
+    assert!(
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 4)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

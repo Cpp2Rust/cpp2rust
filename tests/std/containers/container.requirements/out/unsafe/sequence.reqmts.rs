@@ -51,33 +51,22 @@ pub unsafe fn test_0() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    let mut longs: Vec<i64> = Vec::new();
-    {
-        let mut __tmp_0 = { <UnsafeRandomAccessIterator<i64>>::from(longs.end()) };
-        let mut __tmp_1 = { ratios.as_mut_ptr().offset((2) as isize) };
-        let __off =
-            __tmp_0.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr())) as usize;
-        let mut __tmp: Vec<i64> = Vec::new();
-        let mut __it = ratios.as_mut_ptr();
-        while
-            <*mut p38_insert_range_by_conversion_function_Ratio as NotEqualComparable>::is_not_equal(
-                (&__it).bind(),
-                (&__tmp_1).bind(),
-            )
-        {
-            __tmp.push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                (LvalueRef::<
-                    Const<p38_insert_range_by_conversion_function_Ratio>,
-                >::bind(__it.iter_deref()),),
-            );
-            __it.iter_inc();
-        }
-        longs.splice(__off..__off, __tmp);
-        UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
+    let mut longs: UnsafeCxxVector<i64> = {
+        let mut __v: UnsafeCxxVector<i64, UnsafeCxxStdAllocator<i64>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
-    assert!(((longs[(0_usize)]) == (1_i64)) && ((longs[(1_usize)]) == (2_i64)));
+    UnsafeCxxVector::insert_iterators(
+        (&mut longs).bind_lvalue(),
+        <UnsafeRandomAccessIterator<i64>>::from(UnsafeCxxVector::end((&mut longs).bind_lvalue())),
+        ratios.as_mut_ptr(),
+        ratios.as_mut_ptr().offset((2) as isize),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 1_usize)) == (2_i64))
+    );
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -100,19 +89,22 @@ pub unsafe fn test_1() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    let mut ints: Vec<i32> = Vec::new();
-    {
-        let mut __tmp_2 = { <UnsafeRandomAccessIterator<i32>>::from(ints.end()) };
-        let mut __tmp_3 = { levels.as_mut_ptr().offset((2) as isize) };
-        let __off =
-            __tmp_2.iter_distance(&UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr())) as usize;
-        let mut __tmp: Vec<i32> = Vec::new();
-        let mut __it = levels.as_mut_ptr();
-        while <*mut p38_insert_range_best_conversion_function_Level  as NotEqualComparable>::is_not_equal((&__it).bind(), (&__tmp_3 ).bind()) { __tmp.push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRef::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
-        ints.splice(__off..__off, __tmp);
-        UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr().add(__off))
+    let mut ints: UnsafeCxxVector<i32> = {
+        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+            ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor(&raw mut __v);
+        __v
     };
-    assert!(((ints[(0_usize)]) == (3)) && ((ints[(1_usize)]) == (4)));
+    UnsafeCxxVector::insert_iterators(
+        (&mut ints).bind_lvalue(),
+        <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::end((&mut ints).bind_lvalue())),
+        levels.as_mut_ptr(),
+        levels.as_mut_ptr().offset((2) as isize),
+    );
+    assert!(
+        ((*UnsafeCxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))
+            && ((*UnsafeCxxVector::element((&mut ints).bind_lvalue(), 1_usize)) == (4))
+    );
 }
 pub fn main() {
     unsafe {

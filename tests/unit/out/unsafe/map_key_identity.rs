@@ -95,19 +95,21 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut a_it).bind(),
-            (&mut { distinct.find(&distinct_a) }).bind(),
+            (&mut a_it).bind_lvalue_const(),
+            (&mut { distinct.find(&distinct_a) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut b_it).bind(),
-            (&mut { distinct.find(&distinct_b) }).bind(),
+            (&mut b_it).bind_lvalue_const(),
+            (&mut { distinct.find(&distinct_b) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((NotEqualComparable::is_not_equal((&mut b_it).bind(), (&mut { distinct.end() }).bind()))
-            as i32))
+        & ((NotEqualComparable::is_not_equal(
+            (&mut b_it).bind_lvalue_const(),
+            (&mut { distinct.end() }).bind_lvalue_const(),
+        )) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
     ok = ((ok as i32) & ((((*a_it.iter_deref()).1.value) == (11)) as i32)) != 0;
@@ -167,21 +169,21 @@ unsafe fn main_0() -> i32 {
     if reused {
         ok = ((ok as i32)
             & ((NotEqualComparable::is_not_equal(
-                (&mut first_it).bind(),
-                (&mut { equivalent.end() }).bind(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.end() }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind(),
-                (&mut { equivalent.find(&equivalent_a) }).bind(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_a) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind(),
-                (&mut { equivalent.find(&equivalent_b) }).bind(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_b) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
@@ -222,8 +224,8 @@ unsafe fn main_0() -> i32 {
     if reused {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
-                (&mut first_it).bind(),
-                (&mut { equivalent.find(&equivalent_a) }).bind(),
+                (&mut first_it).bind_lvalue_const(),
+                (&mut { equivalent.find(&equivalent_a) }).bind_lvalue_const(),
             )) as i32))
             != 0;
         ok = ((ok as i32)
@@ -265,8 +267,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it).bind(),
-            (&mut { matching.find(&matching_b) }).bind(),
+            (&mut matched_it).bind_lvalue_const(),
+            (&mut { matching.find(&matching_b) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)
@@ -283,8 +285,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32)
         & ((Cpp17EqualityComparable::is_equal(
-            (&mut matched_it).bind(),
-            (&mut { matching.find(&matching_a) }).bind(),
+            (&mut matched_it).bind_lvalue_const(),
+            (&mut { matching.find(&matching_a) }).bind_lvalue_const(),
         )) as i32))
         != 0;
     ok = ((ok as i32)

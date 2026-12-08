@@ -27,6 +27,7 @@
 #include <ranges>
 #include <unordered_set>
 
+#include "converter/converter.h"
 #include "converter/lex.h"
 #include "converter/mapper.h"
 #include "converter/rules/decls.h"
@@ -853,7 +854,7 @@ bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
 // move_from method, or a library type that moves its contents (e.g.,
-// std::vector).
+// std::deque).
 static bool HasFieldWithMoveFrom(const clang::RecordDecl *decl) {
   return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
     auto *record =
@@ -2846,10 +2847,10 @@ static bool IsValueDefaultFieldInit(const clang::FieldDecl *field,
   }
   auto *record =
       field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
-  if (!record || !IsUserDefinedDecl(record)) {
+  if (!record) {
     return true;
   }
-  if (!HasValueDefaultConstructor(record)) {
+  if (!IsUserDefinedDecl(record) || !HasValueDefaultConstructor(record)) {
     return false;
   }
   if (!init) {
@@ -3133,8 +3134,9 @@ clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
   return {};
 }
 
-static bool PointeeMappingDiffers(clang::ASTContext &ctx, clang::QualType from,
+static bool PointeeMappingDiffers(Converter &converter, clang::QualType from,
                                   clang::QualType to) {
+  auto &ctx = converter.GetASTContext();
   while (true) {
     if ((from->isPointerType() && to->isPointerType()) ||
         (from->isReferenceType() && to->isReferenceType())) {
@@ -3152,12 +3154,12 @@ static bool PointeeMappingDiffers(clang::ASTContext &ctx, clang::QualType from,
   if (auto *from_fn = from->getAs<clang::FunctionProtoType>(),
       *to_fn = to->getAs<clang::FunctionProtoType>();
       from_fn && to_fn && from_fn->getNumParams() == to_fn->getNumParams()) {
-    if (PointeeMappingDiffers(ctx, from_fn->getReturnType(),
+    if (PointeeMappingDiffers(converter, from_fn->getReturnType(),
                               to_fn->getReturnType())) {
       return true;
     }
     for (unsigned i = 0; i < from_fn->getNumParams(); ++i) {
-      if (PointeeMappingDiffers(ctx, from_fn->getParamType(i),
+      if (PointeeMappingDiffers(converter, from_fn->getParamType(i),
                                 to_fn->getParamType(i))) {
         return true;
       }
@@ -3166,11 +3168,12 @@ static bool PointeeMappingDiffers(clang::ASTContext &ctx, clang::QualType from,
   }
   return from.getCanonicalType().getUnqualifiedType() ==
              to.getCanonicalType().getUnqualifiedType() &&
-         Mapper::Map(ctx, from) != Mapper::Map(ctx, to);
+         Mapper::Map(converter, from) != Mapper::Map(converter, to);
 }
 
-bool NeedsImplicitPointeeCast(clang::ASTContext &ctx, const clang::Expr *from,
+bool NeedsImplicitPointeeCast(Converter &converter, const clang::Expr *from,
                               clang::QualType to) {
+  auto &ctx = converter.GetASTContext();
   if (!to->isReferenceType() && !to->isPointerType()) {
     return false;
   }
@@ -3180,7 +3183,7 @@ bool NeedsImplicitPointeeCast(clang::ASTContext &ctx, const clang::Expr *from,
   }
   auto pointee = GetExprPointee(ctx, from, to);
   return !pointee.isNull() &&
-         PointeeMappingDiffers(ctx, pointee, to->getPointeeType());
+         PointeeMappingDiffers(converter, pointee, to->getPointeeType());
 }
 
 bool NeedsRefBindingTemp(clang::ASTContext &ctx, const clang::Expr *arg,

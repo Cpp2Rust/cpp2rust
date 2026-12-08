@@ -245,20 +245,11 @@ impl MinHeap {
         }
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for MinHeap {
-    fn default() -> Self {
-        unsafe {
-            MinHeap {
-                size: 0_i32,
-                capacity: 0_i32,
-                arr: None,
-                next: 0_i32,
-                alloc: None,
-            }
-        }
+        (&raw mut (*this).size).write(0_i32);
+        (&raw mut (*this).capacity).write(0_i32);
+        (&raw mut (*this).arr).write(None);
+        (&raw mut (*this).next).write(0_i32);
+        (&raw mut (*this).alloc).write(None);
     }
 }
 pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {

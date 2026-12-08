@@ -14,22 +14,18 @@ use std::rc::Rc;
 #[conversions(copy, move)]
 #[constructor(constructor_1)]
 pub struct S {
-    pub v: Vec<i32>,
+    pub v: UnsafeCxxVector<i32>,
     pub a: i32,
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            S {
-                v: Vec::new(),
-                a: 0_i32,
-            }
-        }
+        (&raw mut (*this).v).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
+        (&raw mut (*this).a).write(0_i32);
     }
 }
 pub fn main() {
@@ -39,9 +35,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::default();
-    s.v.push_moved(&mut 1);
-    'loop_: for e in IterRange::new(s.v.begin(), s.v.end()) {
+    object!(s, S::constructor_1());
+    UnsafeCxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
+    'loop_: for e in IterRange::new(
+        UnsafeCxxVector::begin((&mut s.v).bind_lvalue()),
+        UnsafeCxxVector::end((&mut s.v).bind_lvalue()),
+    ) {
         let mut e: i32 = (*e.iter_deref());
         s.a.postfix_inc();
     }

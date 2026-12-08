@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
     let mut r1: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if <i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+        if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
             __b
         } else {
             __a
@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
     let mut r2: i32 = (*{
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
-        if <i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+        if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
             __b
         } else {
             __a
@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if <*mut i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if <*mut i32 as LessThanComparable>::is_less(__b.bind(), __a.bind()) {
+            if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
-            if <*mut i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a
@@ -79,7 +79,7 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
-            if <*mut i32 as LessThanComparable>::is_less(__a.bind(), __b.bind()) {
+            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a

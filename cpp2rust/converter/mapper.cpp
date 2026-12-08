@@ -52,10 +52,23 @@ std::string Map(clang::ASTContext &ctx, clang::QualType qual_type) {
 std::string Map(Converter &converter, clang::QualType qual_type) {
   auto [rule, subs] =
       RuleRegistry::Search(converter.GetASTContext(), qual_type);
-  if (rule) {
-    return Matcher::InstantiateTgt(converter, subs, rule->type_info.type);
+  if (!rule) {
+    return {};
   }
-  return {};
+  const auto *type = &rule->type_info.type;
+  if (!rule->defaulted.empty()) {
+    auto defaulted = RuleRegistry::GetDefaultedGenerics(
+        converter.GetASTContext(), qual_type);
+    for (const auto &without : rule->defaulted) {
+      if (!llvm::all_of(without.generics, [&](unsigned n) {
+            return llvm::is_contained(defaulted, n);
+          })) {
+        break;
+      }
+      type = &without.type;
+    }
+  }
+  return Matcher::InstantiateTgt(converter, subs, *type);
 }
 
 std::optional<TranslationRule::Elems> Elems(Converter &converter,

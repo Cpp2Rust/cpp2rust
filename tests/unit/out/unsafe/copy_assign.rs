@@ -144,11 +144,16 @@ impl HasCopyCounted {}
 #[conversions(copy)]
 #[constructor(constructor_1)]
 pub struct ExplicitOperatorCall {
-    pub w: Vec<i32>,
+    pub w: UnsafeCxxVector<i32>,
 }
 impl ExplicitOperatorCall {
     pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+        (&raw mut (*this).w).write({
+            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
+                ZeroInitialization::zero_init();
+            DefaultConstructible::default_constructor(&raw mut __v);
+            __v
+        });
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {
@@ -158,14 +163,13 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> *mut ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
-            CopyAssignable::copy_assign(&raw mut (*this).w, (&(*o).w).bind());
+            CopyAssignable::copy_assign(
+                (&mut (*this).w).bind_lvalue().as_ptr(),
+                (&(*o).w).bind_lvalue_const(),
+            );
+            &mut *(&mut (*this).w).bind_lvalue().as_ptr()
         };
         return &mut (*this);
-    }
-}
-impl Default for ExplicitOperatorCall {
-    fn default() -> Self {
-        unsafe { ExplicitOperatorCall { w: Vec::new() } }
     }
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -384,12 +388,14 @@ unsafe fn main_0() -> i32 {
             && ((hc1.arr[(1) as usize].v) == (6))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
-    let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
-    let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
-    e1.w.push_moved(&mut 5);
+    object!(e1, ExplicitOperatorCall::constructor_1());
+    object!(e2, ExplicitOperatorCall::constructor_1());
+    UnsafeCxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut 5).bind_rvalue());
     assign!(e2 = e1);
     assert!(
-        (((e2.w.len()) == (1_usize)) && ((e2.w[(0_usize)]) == (5))) && ((e1.w.len()) == (1_usize))
+        (((UnsafeCxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
+            && ((*UnsafeCxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)) == (5)))
+            && ((UnsafeCxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
