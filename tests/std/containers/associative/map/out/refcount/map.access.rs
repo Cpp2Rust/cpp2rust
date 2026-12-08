@@ -32,7 +32,7 @@ pub fn test_1() {
     assert!(
         (((*match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_0,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || vec![0]) })
+                ({ (*m.borrow_mut()).subscript_move(__tmp_0, || vec![0]) })
             }
         }
         .upgrade()
@@ -44,7 +44,7 @@ pub fn test_1() {
     assert!(
         (((match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_1,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || vec![0]) })
+                ({ (*m.borrow_mut()).subscript_move(__tmp_1, || vec![0]) })
             }
         }
         .decay()

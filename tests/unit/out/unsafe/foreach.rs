@@ -14,12 +14,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, UnsafeCxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
@@ -30,11 +27,11 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut x: i32 = (*x.iter_deref());
+        let mut x: i32 = (*__begin1.iter_deref());
         sum += x;
     }
     assert!(((sum) == (45)));

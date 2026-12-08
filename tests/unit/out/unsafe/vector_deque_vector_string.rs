@@ -14,14 +14,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>> = {
-        let mut __v: UnsafeCxxVector<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>>>,
-            UnsafeCxxStdAllocator<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
-        > = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(
+        v,
+        UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
+        |v| DefaultConstructible::default_constructor((v))
+    );
     {
         let mut __init: Vec<UnsafeCxxVector<Vec<libc::c_char>>> = Vec::new();
         let __elem = UnsafeCxxVector::emplace_back(
@@ -44,12 +41,9 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
-    let mut row: UnsafeCxxVector<Vec<libc::c_char>> = {
-        let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(row, UnsafeCxxVector<Vec<libc::c_char>>, |row| {
+        DefaultConstructible::default_constructor((row))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut row).bind_lvalue(),
         (&mut {
@@ -86,9 +80,8 @@ unsafe fn main_0() -> i32 {
     );
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).push((row).clone());
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).push_mut({
-        let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
+        let mut __v: UnsafeCxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
+        DefaultConstructible::default_constructor((&raw mut __v));
         __v
     });
     UnsafeCxxVector::push_back_rvalue(
@@ -168,14 +161,11 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    let mut copy: UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>> = {
-        let mut __v: UnsafeCxxVector<
-            Vec<UnsafeCxxVector<Vec<libc::c_char>>>,
-            UnsafeCxxStdAllocator<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
-        > = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor(&raw mut __v, (&mut v).bind_lvalue_const());
-        __v
-    };
+    object!(
+        copy,
+        UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
+        |copy| CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
+    );
     match (
         (&mut *UnsafeCxxVector::element(
             (&raw mut (&mut (*UnsafeCxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])

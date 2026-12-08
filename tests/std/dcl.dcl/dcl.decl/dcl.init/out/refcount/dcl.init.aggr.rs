@@ -187,14 +187,14 @@ pub fn test_4() {
     object!(
         from_explicit,
         p4_2_elements_from_initializer_clauses_Pair,
-        |from_explicit| ({ make_explicit_1(Ptr::clone(&from_explicit.clone()), 5,) })
+        |from_explicit| ({ make_explicit_1(from_explicit.clone(), 5,) })
     );
     assert!(({ (*from_explicit.borrow()).first.value } == 5));
     assert!(({ (*from_explicit.borrow()).second.value } == 6));
     object!(
         from_braced,
         p4_2_elements_from_initializer_clauses_Pair,
-        |from_braced| ({ make_braced_2(Ptr::clone(&from_braced.clone()), 7,) })
+        |from_braced| ({ make_braced_2(from_braced.clone(), 7,) })
     );
     assert!(({ (*from_braced.borrow()).first.value } == 7));
     assert!(({ (*from_braced.borrow()).second.value } == 8));

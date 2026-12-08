@@ -11,13 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<CxxVector<i32>>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 2_usize);
     CxxVector::resize(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
@@ -42,49 +38,51 @@ fn main_0() -> i32 {
         0_usize,
     )
     .write(6);
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Ptr<CxxVector<i32>> = v2.iter_deref();
-        'loop_: for i in IterRange::new(
+        let v2: Ptr<CxxVector<i32>> = __begin1.iter_deref();
+        'loop_: for __begin2 in IterRange::new(
             CxxVector::begin(((v2).clone()).bind_lvalue()),
             CxxVector::end(((v2).clone()).bind_lvalue()),
         ) {
-            let i: Ptr<i32> = i.iter_deref();
+            let i: Ptr<i32> = __begin2.iter_deref();
             i.with_mut(|__v| {
                 __v.prefix_inc();
             });
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Ptr<CxxVector<i32>> = v2.iter_deref();
-        'loop_: for i in IterRange::new(
+        let v2: Ptr<CxxVector<i32>> = __begin1.iter_deref();
+        'loop_: for __begin2 in IterRange::new(
             CxxVector::begin(((v2).clone()).bind_lvalue()),
             CxxVector::end(((v2).clone()).bind_lvalue()),
         ) {
-            let mut i: i32 = (i.iter_deref().read());
+            let mut i: i32 = (__begin2.iter_deref().read());
             printf!(b"%d\n", (i + 3));
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                CopyConstructible::copy_constructor(__this, (v2.iter_deref()).bind_lvalue_const())
-            });
-            move_constructed(&__v.as_pointer())
-        }));
-        'loop_: for i in IterRange::new(
+        object!(
+            v2,
+            CxxVector<i32>,
+            |v2| CopyConstructible::copy_constructor(
+                (v2.clone()),
+                (__begin1.iter_deref()).bind_lvalue_const()
+            )
+        );
+        'loop_: for __begin2 in IterRange::new(
             CxxVector::begin((v2.as_pointer()).bind_lvalue()),
             CxxVector::end((v2.as_pointer()).bind_lvalue()),
         ) {
-            let mut i: i32 = (i.iter_deref().read());
+            let mut i: i32 = (__begin2.iter_deref().read());
             printf!(b"%d\n", i);
         }
     }

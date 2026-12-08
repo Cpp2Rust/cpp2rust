@@ -27,12 +27,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<Item> = {
-        let mut __v: UnsafeCxxVector<Item, UnsafeCxxStdAllocator<Item>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(v, UnsafeCxxVector<Item>, |v| {
+        DefaultConstructible::default_constructor((v))
+    });
     UnsafeCxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut { Item { key: 3, value: 30 } }).bind_rvalue(),

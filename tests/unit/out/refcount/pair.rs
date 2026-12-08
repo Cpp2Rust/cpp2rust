@@ -23,48 +23,38 @@ fn main_0() -> i32 {
     )));
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
-    let p3: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new(
-        match (Rc::new(RefCell::new((
+    object!(
+        p3,
+        (Value<f64>, Value<i32>),
+        |p3| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(5)),
-            Rc::new(RefCell::new(6)),
+            Rc::new(RefCell::new(6))
         )))
         .as_pointer(),)
         {
             (__tmp_0,) => {
-                object!(__first, f64, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_0.upgrade().deref()).0.as_pointer()
-                    ),)
-                ));
-                object!(__second, i32, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    ),)
-                ));
-                (
-                    Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                    Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                )
+                {
+                    ConstructibleFrom::construct(
+                        (p3.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        (p3.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
+                }
             }
-        },
-    ));
+        }
+    );
     assert!(({ ((*(*p3.borrow()).0.borrow()) == 5_f64) }));
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
     let mut n: u32 = 2_u32;
-    let const_ptr_pairs: Value<CxxVector<(Value<Ptr<i32>>, Value<u64>)>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<
-                (Value<Ptr<i32>>, Value<u64>),
-                CxxStdAllocator<(Value<Ptr<i32>>, Value<u64>)>,
-            >,
-            |__this| Constructor::constructor(__this, (1_usize,))
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(
+        const_ptr_pairs,
+        CxxVector<(Value<Ptr<i32>>, Value<u64>)>,
+        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
+    );
     match (
         CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
         Rc::new(RefCell::new((
@@ -134,10 +124,16 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(2)),
     )));
     let mut pa: Ptr<i32> = ((*a.borrow()).0.as_pointer());
-    let b: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(cpp_move!((*a.borrow()).0.as_pointer()))),
-        Rc::new(RefCell::new(cpp_move!((*a.borrow()).1.as_pointer()))),
-    )));
+    object!(b, (Value<i32>, Value<i32>), |b| {
+        MoveConstructible::move_constructor(
+            (b.clone()).with(|__p| __p.0.as_pointer()),
+            (*a.borrow()).0.as_pointer().bind_rvalue(),
+        );
+        MoveConstructible::move_constructor(
+            (b.clone()).with(|__p| __p.1.as_pointer()),
+            (*a.borrow()).1.as_pointer().bind_rvalue(),
+        );
+    });
     pa.write(9);
     assert!(({ ((*(*b.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*a.borrow()).0.borrow()) == 9) }));

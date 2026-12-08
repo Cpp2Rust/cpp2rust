@@ -19,10 +19,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
@@ -33,10 +30,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
         CxxVector::push_back_rvalue(

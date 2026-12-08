@@ -16,33 +16,32 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    'loop_: for c in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let c: Ptr<i8> = c.iter_deref();
+        let c: Ptr<i8> = __begin1.iter_deref();
         c.with_mut(|__v| {
             __v.prefix_inc();
         });
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let c: Ptr<i8> = c.iter_deref();
+        let c: Ptr<i8> = __begin1.iter_deref();
         printf!(b"%c\n", ((c.read()) as i32));
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let mut c: i8 = (c.iter_deref().read());
+        let mut c: i8 = (__begin1.iter_deref().read());
         printf!(b"%c\n", (c as i32));
     }
-    let v: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Ptr<i32>, CxxStdAllocator<Ptr<i32>>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<Ptr<i32>>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
         (__tmp_0,) => CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
@@ -55,11 +54,11 @@ fn main_0() -> i32 {
             ((__tmp_1).clone()).bind_rvalue(),
         ),
     };
-    'loop_: for p in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (__begin1.iter_deref().read());
         printf!(b"%d\n", (p.read()));
     }
     return 0;

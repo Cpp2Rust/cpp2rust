@@ -80,10 +80,7 @@ fn main_0() -> i32 {
     object!(moved, Tracked, |moved| ({
         let _t: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Tracked::constructor_3(_t.as_pointer(), RvalueRef::bind(b.as_pointer()));
-        copy_or_move_into_param_4(
-            Ptr::clone(&moved.clone()),
-            ParameterObject::bind(_t.as_pointer()),
-        )
+        copy_or_move_into_param_4(moved.clone(), ParameterObject::bind(_t.as_pointer()))
     }));
     assert!(({ (*moved.borrow()).v } == 6));
     assert!(({ (*moved.borrow()).copies } == 0));
@@ -93,10 +90,7 @@ fn main_0() -> i32 {
     object!(copied, Tracked, |copied| ({
         let _t: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Tracked::constructor_2(_t.as_pointer(), LvalueRef::bind(c.as_pointer()));
-        copy_or_move_into_param_4(
-            Ptr::clone(&copied.clone()),
-            ParameterObject::bind(_t.as_pointer()),
-        )
+        copy_or_move_into_param_4(copied.clone(), ParameterObject::bind(_t.as_pointer()))
     }));
     assert!(({ (*copied.borrow()).v } == 7));
     assert!(({ (*copied.borrow()).copies } == 1));

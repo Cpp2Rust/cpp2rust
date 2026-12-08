@@ -44,10 +44,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<Elem>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));

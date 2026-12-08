@@ -110,10 +110,16 @@ unsafe fn main_0() -> i32 {
         },
     );
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
-    let mut __decomp_7: (Elem, Elem) = (
-        copy_constructed(&raw const (*&mut p).0),
-        copy_constructed(&raw const (*&mut p).1),
-    );
+    object!(__decomp_7, (Elem, Elem), |__decomp_7| {
+        CopyConstructible::copy_constructor(
+            &raw mut (*(__decomp_7)).0,
+            (&raw const (*&mut p).0).bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            &raw mut (*(__decomp_7)).1,
+            (&raw const (*&mut p).1).bind_lvalue_const(),
+        );
+    });
     let x: *mut Elem = &mut *__decomp_7.get_mut::<0>();
     let y: *mut Elem = &mut *__decomp_7.get_mut::<1>();
     assert!(

@@ -108,10 +108,7 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write({
-            object!(__v, CxxVector::<NoCopy, CxxStdAllocator<NoCopy>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {

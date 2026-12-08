@@ -52,12 +52,7 @@ impl Outer {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
         (&raw mut (*this).cursor).write(std::ptr::null_mut());
         (&raw mut (*this).buf).write([0_i32; 4]);
     }
@@ -76,19 +71,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Outer = Outer {
-        x: 0_i32,
-        inner: <Inner>::default(),
-        items: [<Inner>::default(); 3],
-        v: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        },
-        cursor: std::ptr::null_mut(),
-        buf: [0; 4],
-    };
+    object!(o, Outer, |o| {
+        (&raw mut (*o).x).write(0_i32);
+        (&raw mut (*o).inner).write(<Inner>::default());
+        (&raw mut (*o).items).write([<Inner>::default(); 3]);
+        DefaultConstructible::default_constructor((&raw mut (*o).v));
+        (&raw mut (*o).cursor).write(std::ptr::null_mut());
+        (&raw mut (*o).buf).write([0; 4]);
+    });
     o.x = 1;
     let mut px: *mut i32 = (&mut o.x as *mut i32);
     (*px) = 2;

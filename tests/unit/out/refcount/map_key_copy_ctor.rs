@@ -108,38 +108,22 @@ fn main_0() -> i32 {
     {
         let __tmp_4: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            ({ make_key_3(Ptr::clone(&__tmp_4.as_pointer()), 4) });
+            ({ make_key_3(__tmp_4.as_pointer(), 4) });
             __tmp_4.as_pointer()
         },)
         {
-            (__tmp_3,) => {
-                ({
-                    (*m.borrow_mut()).subscript_move(
-                        (__tmp_3).clone(),
-                        |__k| cpp_move!(__k),
-                        || 0_i32,
-                    )
-                })
-            }
+            (__tmp_3,) => ({ (*m.borrow_mut()).subscript_move((__tmp_3).clone(), || 0_i32) }),
         }
         .write(40)
     };
     {
         let __tmp_6: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            ({ make_key_3(Ptr::clone(&__tmp_6.as_pointer()), 4) });
+            ({ make_key_3(__tmp_6.as_pointer(), 4) });
             __tmp_6.as_pointer()
         },)
         {
-            (__tmp_5,) => {
-                ({
-                    (*m.borrow_mut()).subscript_move(
-                        (__tmp_5).clone(),
-                        |__k| cpp_move!(__k),
-                        || 0_i32,
-                    )
-                })
-            }
+            (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move((__tmp_5).clone(), || 0_i32) }),
         }
         .write(41)
     };
@@ -150,15 +134,11 @@ fn main_0() -> i32 {
             != 0
     };
     match (c.as_pointer(),) {
-        (__tmp_7,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_7,) => ({ (*m.borrow_mut()).subscript_move(__tmp_7, || 0_i32) }),
     }
     .write(30);
     match (c.as_pointer(),) {
-        (__tmp_8,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_8, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_8,) => ({ (*m.borrow_mut()).subscript_move(__tmp_8, || 0_i32) }),
     }
     .write(31);
     ok = {
@@ -207,15 +187,7 @@ fn main_0() -> i32 {
             __tmp_12.as_pointer()
         },)
         {
-            (__tmp_11,) => {
-                ({
-                    (*m.borrow_mut()).subscript_move(
-                        (__tmp_11).clone(),
-                        |__k| cpp_move!(__k),
-                        || 0_i32,
-                    )
-                })
-            }
+            (__tmp_11,) => ({ (*m.borrow_mut()).subscript_move((__tmp_11).clone(), || 0_i32) }),
         }
         .write(0)
     };
@@ -233,8 +205,7 @@ fn main_0() -> i32 {
             } == { (first).clone() }) as i32))
             != 0
     };
-    let n: Value<Map<Key, (Value<Key>, Value<i32>)>> =
-        Rc::new(RefCell::new(copy_constructed(m.as_pointer())));
+    object!(n, Map<Key, (Value<Key>, Value<i32>)> , |n| CopyConstructible::copy_constructor((n.clone()), m .as_pointer() .bind_lvalue_const()) );
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     ok = {
         ((ok as i32)
@@ -283,13 +254,13 @@ fn main_0() -> i32 {
             != 0
     };
     let mut sum: i32 = 0;
-    'loop_: for entry in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         m.as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
     ) {
-        let entry: Ptr<(Value<Key>, Value<i32>)> = entry.iter_deref();
+        let entry: Ptr<(Value<Key>, Value<i32>)> = __begin1.iter_deref();
         sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
             (*(*entry.upgrade().deref()).1.borrow())
         });

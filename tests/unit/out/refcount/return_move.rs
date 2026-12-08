@@ -79,17 +79,15 @@ pub fn ret_struct_ref_11(p: Ptr<pair_t>) -> pair_t {
 pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
     let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
     return {
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            MoveConstructible::move_constructor(__this, (v.as_pointer()).bind_rvalue())
-        });
-        move_constructed(&__v.as_pointer())
+        let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn ret_vec_local_13() -> CxxVector<i32> {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -98,10 +96,9 @@ pub fn ret_vec_local_13() -> CxxVector<i32> {
         )
     });
     return {
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            MoveConstructible::move_constructor(__this, (v.as_pointer()).bind_rvalue())
-        });
-        move_constructed(&__v.as_pointer())
+        let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {

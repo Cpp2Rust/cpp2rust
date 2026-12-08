@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1: i32;
         (*{
             __tmp_1 = 0;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_i32))
         }) = 1
     };
     let mut end: UnsafeBidirectionalIterator<(i32, i32)> = m.end();
@@ -58,18 +58,15 @@ unsafe fn main_0() -> i32 {
         1
     };
     assert!(((r) == (2)));
-    let mut values: UnsafeCxxVector<u32> = {
-        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
-            ZeroInitialization::zero_init();
+    object!(values, UnsafeCxxVector<u32>, |values| {
         Constructor::constructor(
-            &raw mut __v,
+            (values),
             (
                 (&mut { UnsafeCxxInitializerList::new([7_u32, 8_u32, 9_u32]) })
                     .bind_parameter_object(),
             ),
-        );
-        __v
-    };
+        )
+    });
     let mut middle: UnsafeRandomAccessIterator<u32> =
         UnsafeCxxVector::begin((&mut values).bind_lvalue()).iter_add(1_isize);
     let mut const_middle: UnsafeRandomAccessIterator<u32> =

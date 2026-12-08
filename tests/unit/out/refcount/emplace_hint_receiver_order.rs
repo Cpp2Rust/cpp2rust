@@ -39,17 +39,13 @@ fn main_0() -> i32 {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
-                let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-                    object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                        Constructor::constructor(
-                            __this,
-                            ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
-                                .as_pointer())
-                            .bind_parameter_object(),),
-                        )
-                    });
-                    move_constructed(&__v.as_pointer())
-                }));
+                object!(v, CxxVector<i32>, |v| Constructor::constructor(
+                    (v.clone()),
+                    (
+                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
+                            .bind_parameter_object(),
+                    )
+                ));
                 let a: Value<i32> = Rc::new(RefCell::new(0));
                 let b: Value<i32> = Rc::new(RefCell::new(0));
                 if (select_receiver != 0) {

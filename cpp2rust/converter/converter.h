@@ -313,7 +313,7 @@ public:
   // Whether the variable can be constructed in place by its initializer.
   virtual bool CanConstructVarInPlace(const clang::VarDecl *decl) const;
 
-  virtual const char *TakePlacementValue() const;
+  virtual std::string TakePlacementValue(clang::QualType type);
 
   virtual std::string GetReturnSlotReceiver(std::string_view slot) const;
 
@@ -1205,9 +1205,6 @@ protected:
 
   // Whether continue exits 'for_body to run the for-loop increment.
   bool continue_for_ = false;
-  // The names of the iterators of range-based for loops.
-  std::unordered_map<const clang::ValueDecl *, std::string>
-      range_iterator_names_;
   std::vector<clang::QualType> curr_init_type_;
 
   // Breaks in a for body must leave the loop, not just the labeled body.

@@ -67,18 +67,13 @@ fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([1, 2, 3])));
-    let vec_: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     ({ f_0(CxxInitializerList::new([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());

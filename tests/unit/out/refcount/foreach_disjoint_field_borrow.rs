@@ -21,10 +21,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
         field!(this, a).write(0_i32);
     }
 }
@@ -41,11 +38,11 @@ fn main_0() -> i32 {
             (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
-    'loop_: for e in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
         CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
     ) {
-        let mut e: i32 = (e.iter_deref().read());
+        let mut e: i32 = (__begin1.iter_deref().read());
         (*s.borrow_mut()).a.postfix_inc();
     }
     return 0;

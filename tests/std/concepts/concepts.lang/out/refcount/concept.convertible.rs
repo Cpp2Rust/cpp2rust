@@ -108,40 +108,34 @@ pub fn test_1() {
     }));
     let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(ratio.as_pointer()) });
     assert!((value == 2));
-    let converted: Value<(Value<p1_convertible_to_Meters>, Value<i32>)> = Rc::new(RefCell::new(
-        match (Rc::new(RefCell::new((
+    object!(
+        converted,
+        (Value<p1_convertible_to_Meters>, Value<i32>),
+        |converted| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(
                 (p1_convertible_to_Ratio {
                     numerator: 10,
                     denominator: 5,
-                }),
-            )),
+                })
+            ))
         )))
         .as_pointer(),)
         {
             (__tmp_0,) => {
-                object!(__first, p1_convertible_to_Meters, |__this| {
+                {
                     ConstructibleFrom::construct(
-                        __this,
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_0.upgrade().deref()).0.as_pointer(),
-                        ),),
-                    )
-                });
-                object!(__second, i32, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<p1_convertible_to_Ratio>::bind(
-                        (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    ),)
-                ));
-                (
-                    Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                    Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                )
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
+                }
             }
-        },
-    ));
+        }
+    );
     assert!(
         ({
             ({ (*(*converted.borrow()).0.borrow()).value } == 3)
@@ -154,53 +148,45 @@ pub fn test_2() {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new((2 as i16))),
     )));
-    let converted: Value<(Value<i64>, Value<i32>)> = Rc::new(RefCell::new({
-        object!(__first, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (LvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
-        ));
-        object!(__second, i32, |__this| ConstructibleFrom::construct(
-            __this,
-            (LvalueRef::<i16>::bind((*source.borrow()).1.as_pointer()),)
-        ));
-        (
-            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-        )
-    }));
+    object!(converted, (Value<i64>, Value<i32>), |converted| {
+        ConstructibleFrom::construct(
+            (converted.clone()).with(|__p| __p.0.as_pointer()),
+            ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+        );
+        ConstructibleFrom::construct(
+            (converted.clone()).with(|__p| __p.1.as_pointer()),
+            ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+        );
+    });
     assert!(
         ({
             ((*(*converted.borrow()).0.borrow()) == 1_i64)
                 && ((*(*converted.borrow()).1.borrow()) == 2)
         })
     );
-    let flags: Value<(Value<bool>, Value<f64>)> = Rc::new(RefCell::new(
-        match (Rc::new(RefCell::new((
+    object!(
+        flags,
+        (Value<bool>, Value<f64>),
+        |flags| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
-            Rc::new(RefCell::new(4)),
+            Rc::new(RefCell::new(4))
         )))
         .as_pointer(),)
         {
             (__tmp_1,) => {
-                object!(__first, bool, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_1.upgrade().deref()).0.as_pointer()
-                    ),)
-                ));
-                object!(__second, f64, |__this| ConstructibleFrom::construct(
-                    __this,
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_1.upgrade().deref()).1.as_pointer()
-                    ),)
-                ));
-                (
-                    Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                    Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-                )
+                {
+                    ConstructibleFrom::construct(
+                        (flags.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    ConstructibleFrom::construct(
+                        (flags.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
+                }
             }
-        },
-    ));
+        }
+    );
     assert!(({ (*(*flags.borrow()).0.borrow()) && ((*(*flags.borrow()).1.borrow()) == 4_f64) }));
 }
 pub fn main() {

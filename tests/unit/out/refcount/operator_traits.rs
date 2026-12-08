@@ -122,21 +122,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
-    let lts: Value<CxxVector<Lt>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Lt, CxxStdAllocator<Lt>>, |__this| {
-            Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    Lt { v: 3 },
-                    Lt { v: 1 },
-                    Lt { v: 2 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(lts, CxxVector<Lt>, |lts| Constructor::constructor(
+        (lts.clone()),
+        ((Rc::new(RefCell::new(CxxInitializerList::new([
+            Lt { v: 3 },
+            Lt { v: 1 },
+            Lt { v: 2 },
+        ])))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     {
         let mut __tmp_0 = { CxxVector::begin((lts.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((lts.as_pointer()).bind_lvalue()).iter_distance(&__tmp_0);
@@ -151,21 +146,16 @@ fn main_0() -> i32 {
             && (CxxVector::element((lts.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.v)
                 == 3)
     );
-    let eqs: Value<CxxVector<Eq>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Eq, CxxStdAllocator<Eq>>, |__this| {
-            Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    Eq { v: 1 },
-                    Eq { v: 2 },
-                    Eq { v: 3 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(eqs, CxxVector<Eq>, |eqs| Constructor::constructor(
+        (eqs.clone()),
+        ((Rc::new(RefCell::new(CxxInitializerList::new([
+            Eq { v: 1 },
+            Eq { v: 2 },
+            Eq { v: 3 },
+        ])))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     let two: Value<Eq> = Rc::new(RefCell::new(Eq { v: 2 }));
     let nine: Value<Eq> = Rc::new(RefCell::new(Eq { v: 9 }));
     assert!(
@@ -223,21 +213,16 @@ fn main_0() -> i32 {
             )
         }
     });
-    let cmps: Value<CxxVector<Cmp>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Cmp, CxxStdAllocator<Cmp>>, |__this| {
-            Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    Cmp { v: 3 },
-                    Cmp { v: 1 },
-                    Cmp { v: 2 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(cmps, CxxVector<Cmp>, |cmps| Constructor::constructor(
+        (cmps.clone()),
+        ((Rc::new(RefCell::new(CxxInitializerList::new([
+            Cmp { v: 3 },
+            Cmp { v: 1 },
+            Cmp { v: 2 },
+        ])))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     {
         let mut __tmp_3 = { CxxVector::begin((cmps.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((cmps.as_pointer()).bind_lvalue()).iter_distance(&__tmp_3);
@@ -274,20 +259,15 @@ fn main_0() -> i32 {
         .with(|__s| __s.v)
             == 3)
     );
-    let frees: Value<CxxVector<Free>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Free, CxxStdAllocator<Free>>, |__this| {
-            Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([
-                    Free { v: 2 },
-                    Free { v: 1 },
-                ])))
-                .as_pointer())
-                .bind_parameter_object(),),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(frees, CxxVector<Free>, |frees| Constructor::constructor(
+        (frees.clone()),
+        ((Rc::new(RefCell::new(CxxInitializerList::new([
+            Free { v: 2 },
+            Free { v: 1 },
+        ])))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
     {
         let mut __tmp_4 = { CxxVector::begin((frees.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((frees.as_pointer()).bind_lvalue()).iter_distance(&__tmp_4);
@@ -324,15 +304,11 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<Lt, (Value<Lt>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(Lt { v: 2 })).as_pointer(),) {
-        (__tmp_5,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_i32) }),
     }
     .write(20);
     match (Rc::new(RefCell::new(Lt { v: 1 })).as_pointer(),) {
-        (__tmp_6,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_i32) }),
     }
     .write(10);
     assert!(
@@ -349,7 +325,7 @@ fn main_0() -> i32 {
     assert!(
         ((match (Rc::new(RefCell::new(Lt { v: 2 })).as_pointer(),) {
             (__tmp_7,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
+                ({ (*m.borrow_mut()).subscript_move(__tmp_7, || 0_i32) })
             }
         }
         .read())

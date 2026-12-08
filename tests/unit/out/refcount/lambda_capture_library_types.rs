@@ -11,28 +11,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                    CopyConstructible::copy_constructor(
-                        __this,
-                        (v.as_pointer()).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&__v.as_pointer())
+                let __v: Value<CxxVector<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (v.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
         || -> i32 {

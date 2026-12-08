@@ -30,13 +30,11 @@ comparisons!(
     },
 );
 pub unsafe fn test_0() {
-    let mut tickets: UnsafeCxxVector<table28_equal_operator_Ticket> = {
-        let mut __v: UnsafeCxxVector<
-            table28_equal_operator_Ticket,
-            UnsafeCxxStdAllocator<table28_equal_operator_Ticket>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        tickets,
+        UnsafeCxxVector<table28_equal_operator_Ticket>,
+        |tickets| Constructor::constructor(
+            (tickets),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table28_equal_operator_Ticket { number: 4 },
@@ -46,10 +44,9 @@ pub unsafe fn test_0() {
                     table28_equal_operator_Ticket { number: 9 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     assert!(
         (((*{
             let mut __tmp_0 = { UnsafeCxxVector::begin((&mut tickets).bind_lvalue()) };
@@ -248,13 +245,11 @@ comparisons!(
     },
 );
 pub unsafe fn test_1() {
-    let mut tickets: UnsafeCxxVector<table28_result_convertible_to_bool_Ticket> = {
-        let mut __v: UnsafeCxxVector<
-            table28_result_convertible_to_bool_Ticket,
-            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Ticket>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        tickets,
+        UnsafeCxxVector<table28_result_convertible_to_bool_Ticket>,
+        |tickets| Constructor::constructor(
+            (tickets),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table28_result_convertible_to_bool_Ticket { number: 4 },
@@ -262,10 +257,9 @@ pub unsafe fn test_1() {
                     table28_result_convertible_to_bool_Ticket { number: 9 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     assert!(
         (((*{
             let mut __tmp_9 = { UnsafeCxxVector::begin((&mut tickets).bind_lvalue()) };
@@ -308,13 +302,11 @@ pub unsafe fn test_1() {
             .bind_lvalue_const(),
         (&mut { UnsafeCxxVector::end((&mut tickets).bind_lvalue()) }).bind_lvalue_const()
     ));
-    let mut badges: UnsafeCxxVector<table28_result_convertible_to_bool_Badge> = {
-        let mut __v: UnsafeCxxVector<
-            table28_result_convertible_to_bool_Badge,
-            UnsafeCxxStdAllocator<table28_result_convertible_to_bool_Badge>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        badges,
+        UnsafeCxxVector<table28_result_convertible_to_bool_Badge>,
+        |badges| Constructor::constructor(
+            (badges),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table28_result_convertible_to_bool_Badge { id: 1 },
@@ -322,10 +314,9 @@ pub unsafe fn test_1() {
                     table28_result_convertible_to_bool_Badge { id: 3 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     assert!(
         (((*{
             let mut __tmp_15 = { UnsafeCxxVector::begin((&mut badges).bind_lvalue()) };
@@ -423,13 +414,11 @@ pub unsafe fn test_3() {
             == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)) == (2)));
-    let mut versions: UnsafeCxxVector<table29_member_operator_Version> = {
-        let mut __v: UnsafeCxxVector<
-            table29_member_operator_Version,
-            UnsafeCxxStdAllocator<table29_member_operator_Version>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        versions,
+        UnsafeCxxVector<table29_member_operator_Version>,
+        |versions| Constructor::constructor(
+            (versions),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table29_member_operator_Version { major: 2, minor: 1 },
@@ -437,10 +426,9 @@ pub unsafe fn test_3() {
                     table29_member_operator_Version { major: 2, minor: 0 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     {
         let mut __tmp_21 = { UnsafeCxxVector::begin((&mut versions).bind_lvalue()) };
         let __n = UnsafeCxxVector::end((&mut versions).bind_lvalue()).iter_distance(&__tmp_21);
@@ -853,13 +841,11 @@ pub unsafe fn test_6() {
             .level
         }) == (2))
     );
-    let mut priorities: UnsafeCxxVector<table29_result_convertible_to_bool_Priority> = {
-        let mut __v: UnsafeCxxVector<
-            table29_result_convertible_to_bool_Priority,
-            UnsafeCxxStdAllocator<table29_result_convertible_to_bool_Priority>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        priorities,
+        UnsafeCxxVector<table29_result_convertible_to_bool_Priority>,
+        |priorities| Constructor::constructor(
+            (priorities),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     table29_result_convertible_to_bool_Priority { level: 5 },
@@ -867,10 +853,9 @@ pub unsafe fn test_6() {
                     table29_result_convertible_to_bool_Priority { level: 3 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     {
         let mut __tmp_36 = { UnsafeCxxVector::begin((&mut priorities).bind_lvalue()) };
         let __n = UnsafeCxxVector::end((&mut priorities).bind_lvalue()).iter_distance(&__tmp_36);

@@ -127,20 +127,11 @@ pub struct Buffer {
 }
 impl Buffer {
     pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
-        (&raw mut (*this).data).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(&raw mut __v, ((n as usize), (&mut n).bind_lvalue_const()));
-            __v
-        });
-        (&raw mut (*this).rows).write({
-            let mut __v: UnsafeCxxVector<
-                UnsafeCxxVector<i32>,
-                UnsafeCxxStdAllocator<UnsafeCxxVector<i32>>,
-            > = ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        Constructor::constructor(
+            (&raw mut (*this).data),
+            ((n as usize), (&mut n).bind_lvalue_const()),
+        );
+        DefaultConstructible::default_constructor((&raw mut (*this).rows));
         (&raw mut (*this).n).write(n);
         (&raw mut (*this).arr).write([n, ((n) + (1))]);
         UnsafeCxxVector::push_back(
@@ -163,12 +154,7 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).data));
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).arr).write([0_i32; 2]);
         (&raw mut (*this).p).write(None);
@@ -185,12 +171,7 @@ pub struct Copyable {
 }
 impl Copyable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
 #[repr(C)]
@@ -263,12 +244,7 @@ pub struct HasSeesThis {
 impl HasSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).s).write(<SeesThis>::default());
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 #[repr(C)]
@@ -316,12 +292,7 @@ pub struct HasCounted {
 impl HasCounted {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).c).write(<Counted_int_>::default());
-        (&raw mut (*this).w).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).w));
     }
 }
 #[repr(C)]
@@ -383,12 +354,7 @@ pub struct HasCtorSeesThis {
 impl HasCtorSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         CtorSeesThis::constructor_1(&raw mut (*this).x);
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 #[repr(C)]
@@ -447,12 +413,7 @@ impl OutOfLineAssign {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).s).write(<SeesThis>::default());
         (&raw mut (*this).v).write(1);
-        (&raw mut (*this).w).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).w));
     }
 }
 impl CopyAssignable for OutOfLineAssign {
@@ -536,12 +497,9 @@ unsafe fn main_0() -> i32 {
     };
     l = j;
     assert!((((l.v) == (5)) && ((l.inner.x) == (50))) && ((l.arr[(0) as usize]) == (5)));
-    let mut vec_: UnsafeCxxVector<Explicit> = {
-        let mut __v: UnsafeCxxVector<Explicit, UnsafeCxxStdAllocator<Explicit>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(vec_, UnsafeCxxVector<Explicit>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
+    });
     UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
     UnsafeCxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
@@ -600,12 +558,9 @@ unsafe fn main_0() -> i32 {
             )) == (3_usize)))
             && (UnsafeCxxVector::empty((&mut q.rows).bind_lvalue_const()))
     );
-    let mut bufs: UnsafeCxxVector<Buffer> = {
-        let mut __v: UnsafeCxxVector<Buffer, UnsafeCxxStdAllocator<Buffer>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(bufs, UnsafeCxxVector<Buffer>, |bufs| {
+        DefaultConstructible::default_constructor((bufs))
+    });
     UnsafeCxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
     {
         let mut __init: Buffer = {
@@ -690,17 +645,12 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null())
     );
-    let mut c1: Copyable = Copyable {
-        data: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-            );
-            __v
-        },
-    };
+    object!(c1, Copyable, |c1| {
+        Constructor::constructor(
+            (&raw mut (*c1).data),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+        );
+    });
     let mut c2: Copyable = c1.clone();
     object!(c3, Copyable, |c3| {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))

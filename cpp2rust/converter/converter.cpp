@@ -1831,9 +1831,7 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   auto *begin =
       clang::cast<clang::VarDecl>(stmt->getBeginStmt()->getSingleDecl());
   auto *end = clang::cast<clang::VarDecl>(stmt->getEndStmt()->getSingleDecl());
-  // The iterator is named after the loop variable, which shadows it.
-  auto name = GetNamedDeclAsString(stmt->getLoopVariable());
-  range_iterator_names_[begin] = name;
+  auto name = GetNamedDeclAsString(begin);
   StrCat("'loop_:");
   StrCat(keyword::kFor, name, keyword::kIn, "IterRange::new(",
          ConvertFreshRValue(begin->getInit()), token::kComma,
@@ -1955,7 +1953,8 @@ std::string Converter::ConvertInlineTemporary(clang::QualType param_type,
     }
     if (!tail) {
       tail = std::format("{}, |__this| {}",
-                         GetRecordName(pointee->getAsRecordDecl()), body);
+                         GetUnboxedTypeAsString(pointee.getUnqualifiedType()),
+                         body);
     }
     return std::format("temporary!({})", *tail);
   }
@@ -2264,7 +2263,8 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
-  if (IsReturnSlotCall(expr) && ConvertInBlockStorage(expr)) {
+  if ((IsReturnSlotCall(expr) || IsSlotRuleCall(expr)) &&
+      ConvertInBlockStorage(expr)) {
     return false;
   }
   if (ConvertSpecialCall(expr)) {
@@ -2638,7 +2638,7 @@ void Converter::EmitArgList(const CallInfo &info) {
 
   if (IsReturnSlotCall(info.expr)) {
     assert(in_place_.expr == info.expr);
-    StrCat(GetReturnSlotArg(in_place_.receiver), token::kComma);
+    StrCat(in_place_.receiver, token::kComma);
   }
 
   // The move operator= is picked by an rvalue reference source.
@@ -4069,10 +4069,6 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
                        GetNamedDeclAsString(decl));
   }
 
-  if (auto it = range_iterator_names_.find(decl);
-      it != range_iterator_names_.end()) {
-    return it->second;
-  }
   return GetNamedDeclAsString(decl);
 }
 
@@ -4787,7 +4783,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     StrCat(std::format(
         "let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
         "zero_init()));",
-        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
     ConstructInPlace(expr->getInitializer(), "__p");
     StrCat("__p");
   } else if (pointee) {
@@ -5071,7 +5067,7 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   ConvertIntoStorage(producer, GetPlacementReceiver());
   StrCat(token::kSemiColon);
   if (!isVoid()) {
-    StrCat(TakePlacementValue());
+    StrCat(TakePlacementValue(producer->getType()));
   }
   MarkFresh();
   return true;
@@ -5102,7 +5098,8 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
   if (!tail) {
     tail = std::format(
         "{}, |{}| {}",
-        GetRecordName(decl->getInit()->getType()->getAsCXXRecordDecl()), name,
+        GetUnboxedTypeAsString(decl->getInit()->getType().getUnqualifiedType()),
+        name,
         declarations.empty() ? init
                              : std::format("{{ {}{} }}", declarations, init));
   }
@@ -5128,9 +5125,8 @@ const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
 std::string Converter::CreatePlacementStorage(clang::QualType type,
                                               std::string_view name) {
-  auto *record = type->getAsRecordDecl();
   return std::format("let mut {}: {} = ZeroInitialization::zero_init();", name,
-                     record ? GetRecordName(record) : ToString(type));
+                     GetUnboxedTypeAsString(type.getUnqualifiedType()));
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {
@@ -5157,7 +5153,7 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
   return true;
 }
 
-const char *Converter::TakePlacementValue() const { return "__v"; }
+std::string Converter::TakePlacementValue(clang::QualType) { return "__v"; }
 
 std::string Converter::GetReturnSlotReceiver(std::string_view slot) const {
   return std::string(slot);
@@ -5178,8 +5174,13 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     return false;
   }
 
+  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
+    return false;
+  }
+
   auto *ctor = expr->getConstructor();
-  bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial();
+  bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial() &&
+                      !RuleRegistry::ReturnsInSlot(ctx_, expr);
   if (auto str = trivial_move ? std::string()
                               : GetMappedAsString(expr, expr->getArgs(),
                                                   expr->getNumArgs());
@@ -7451,6 +7452,10 @@ std::string Converter::ConvertIRFragment(
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {
       assert(expr && "variadic arguments outside an expression rule");
       result += ConvertVariadicTail(expr, all_args);
+    } else if (std::get_if<TranslationRule::RetFragment>(&frag)) {
+      assert(expr && in_place_.expr == expr &&
+             "ret outside the storage of the result");
+      result += std::format("({})", in_place_.receiver);
     } else if (std::get_if<TranslationRule::InitFragment>(&frag)) {
       assert(expr && "init outside an expression rule");
       result += ConvertInitFragment(expr, all_args);

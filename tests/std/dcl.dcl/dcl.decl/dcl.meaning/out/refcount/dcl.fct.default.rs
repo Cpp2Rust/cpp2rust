@@ -243,19 +243,13 @@ pub fn test_20() {
         (FnPtr::<fn(i32, i32) -> i32>::new(p9_not_part_of_the_type_Scale::times));
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
-    let values: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5])))
-                        .as_pointer())
-                    .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (values.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     {
         let mut __tmp_0 = { CxxVector::begin((values.as_pointer()).bind_lvalue()) };
         let __n = CxxVector::end((values.as_pointer()).bind_lvalue()).iter_distance(&__tmp_0);

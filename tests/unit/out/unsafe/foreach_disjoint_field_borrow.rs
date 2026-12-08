@@ -19,12 +19,7 @@ pub struct S {
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
         (&raw mut (*this).a).write(0_i32);
     }
 }
@@ -37,11 +32,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
     UnsafeCxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
-    'loop_: for e in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut s.v).bind_lvalue()),
         UnsafeCxxVector::end((&mut s.v).bind_lvalue()),
     ) {
-        let mut e: i32 = (*e.iter_deref());
+        let mut e: i32 = (*__begin1.iter_deref());
         s.a.postfix_inc();
     }
     return 0;

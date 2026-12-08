@@ -237,11 +237,9 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    let mut strings: UnsafeCxxVector<Vec<libc::c_char>> = {
-        let mut __v: UnsafeCxxVector<Vec<libc::c_char>, UnsafeCxxStdAllocator<Vec<libc::c_char>>> =
-            ZeroInitialization::zero_init();
+    object!(strings, UnsafeCxxVector<Vec<libc::c_char>>, |strings| {
         Constructor::constructor(
-            &raw mut __v,
+            (strings),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     std::slice::from_raw_parts(
@@ -263,9 +261,8 @@ unsafe fn main_0() -> i32 {
                 ])
             })
                 .bind_parameter_object(),),
-        );
-        __v
-    };
+        )
+    });
     let mut index: usize = 0_usize;
     {
         out = match ((&mut *UnsafeCxxVector::element(
