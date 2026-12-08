@@ -381,6 +381,13 @@ impl<'a> FragmentCtx<'a> {
                     });
                     return;
                 }
+                if param.is_ret {
+                    self.flush_text();
+                    self.fragments.push(BodyFragment::Ret {
+                        ret: std::marker::PhantomData,
+                    });
+                    return;
+                }
                 if param.is_init {
                     self.flush_text();
                     self.fragments.push(BodyFragment::Init {
@@ -547,6 +554,7 @@ struct ParamInfo {
     reference_marker: Option<ReferenceMarker>,
     is_va_args: bool,
     is_init: bool,
+    is_ret: bool,
     cpp_type: Option<String>,
 }
 
@@ -583,6 +591,11 @@ impl<'a> FnIrBuilder<'a> {
                 "variadic argument parameter must be named `va`, found `{name}`"
             );
             let is_init = name == "init";
+            let is_ret = name == "ret";
+            assert!(
+                !is_ret || is_refcount_pointer || is_unsafe_pointer,
+                "`ret` must be a pointer to the result"
+            );
             let cpp_type = cpp_type_of(&ty);
             assert!(
                 cpp_type.is_none() || is_init,
@@ -597,6 +610,7 @@ impl<'a> FnIrBuilder<'a> {
                 reference_marker: reference_marker(&ty),
                 is_va_args,
                 is_init,
+                is_ret,
                 cpp_type,
             });
         }
@@ -607,6 +621,10 @@ impl<'a> FnIrBuilder<'a> {
         assert!(
             !(params.iter().any(|p| p.is_init) && params.iter().any(|p| p.is_va_args)),
             "`init` and `va` cannot be used together"
+        );
+        assert!(
+            params.iter().skip(1).all(|p| !p.is_ret),
+            "`ret` must be the first parameter"
         );
         params
     }

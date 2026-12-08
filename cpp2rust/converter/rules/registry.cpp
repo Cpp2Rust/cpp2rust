@@ -651,6 +651,11 @@ clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr) {
   return inner ? inner : arg;
 }
 
+bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr) {
+  auto rule = Search(ctx, expr).first;
+  return rule && rule->ret.has_value();
+}
+
 bool ReturnsReference(const clang::Expr *expr) {
   if (ExprHasUserDefinedDecl(expr)) {
     return false;

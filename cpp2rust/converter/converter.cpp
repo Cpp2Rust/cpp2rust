@@ -1955,7 +1955,8 @@ std::string Converter::ConvertInlineTemporary(clang::QualType param_type,
     }
     if (!tail) {
       tail = std::format("{}, |__this| {}",
-                         GetRecordName(pointee->getAsRecordDecl()), body);
+                         GetUnboxedTypeAsString(pointee.getUnqualifiedType()),
+                         body);
     }
     return std::format("temporary!({})", *tail);
   }
@@ -2264,7 +2265,8 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
-  if (IsReturnSlotCall(expr) && ConvertInBlockStorage(expr)) {
+  if ((IsReturnSlotCall(expr) || IsSlotRuleCall(expr)) &&
+      ConvertInBlockStorage(expr)) {
     return false;
   }
   if (ConvertSpecialCall(expr)) {
@@ -4787,7 +4789,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     StrCat(std::format(
         "let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
         "zero_init()));",
-        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
     ConstructInPlace(expr->getInitializer(), "__p");
     StrCat("__p");
   } else if (pointee) {
@@ -5102,7 +5104,8 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
   if (!tail) {
     tail = std::format(
         "{}, |{}| {}",
-        GetRecordName(decl->getInit()->getType()->getAsCXXRecordDecl()), name,
+        GetUnboxedTypeAsString(decl->getInit()->getType().getUnqualifiedType()),
+        name,
         declarations.empty() ? init
                              : std::format("{{ {}{} }}", declarations, init));
   }
@@ -5128,9 +5131,8 @@ const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
 std::string Converter::CreatePlacementStorage(clang::QualType type,
                                               std::string_view name) {
-  auto *record = type->getAsRecordDecl();
   return std::format("let mut {}: {} = ZeroInitialization::zero_init();", name,
-                     record ? GetRecordName(record) : ToString(type));
+                     GetUnboxedTypeAsString(type.getUnqualifiedType()));
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {
@@ -5175,6 +5177,10 @@ std::string Converter::GetReturnSlotParam(clang::QualType type) {
 bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
     Convert(expr->getArg(0));
+    return false;
+  }
+
+  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
     return false;
   }
 
@@ -7451,6 +7457,10 @@ std::string Converter::ConvertIRFragment(
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {
       assert(expr && "variadic arguments outside an expression rule");
       result += ConvertVariadicTail(expr, all_args);
+    } else if (std::get_if<TranslationRule::RetFragment>(&frag)) {
+      assert(expr && in_place_.expr == expr &&
+             "ret outside the storage of the result");
+      result += GetReturnSlotArg(in_place_.receiver);
     } else if (std::get_if<TranslationRule::InitFragment>(&frag)) {
       assert(expr && "init outside an expression rule");
       result += ConvertInitFragment(expr, all_args);

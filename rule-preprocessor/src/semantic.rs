@@ -168,7 +168,7 @@ impl<'tcx> FnDecl<'tcx> {
                     panic!("Argument is not a simple binding");
                 }
             })
-            .filter(|name| name != "init")
+            .filter(|name| name != "init" && name != "ret")
             .collect()
     }
 

@@ -55,13 +55,17 @@ struct InitFragment {
   void dump() const;
 };
 
+struct RetFragment {
+  void dump() const;
+};
+
 struct MethodCallFragment; // forward declaration
 struct RefExprFragment;
 struct GenericCallFragment;
 
 using BodyFragment = std::variant<
     TextFragment, PlaceholderFragment, GenericFragment, VaArgsFragment,
-    InitFragment, std::unique_ptr<MethodCallFragment>,
+    InitFragment, RetFragment, std::unique_ptr<MethodCallFragment>,
     std::unique_ptr<RefExprFragment>, std::unique_ptr<GenericCallFragment>>;
 
 struct MethodCallFragment {
@@ -134,6 +138,8 @@ struct TypeInfo {
 struct ExprRule {
   std::vector<TypeInfo> params;
   TypeInfo init;
+  // The pointer to the storage that the body constructs the result in.
+  std::optional<TypeInfo> ret;
   TypeInfo return_type;
   std::vector<std::vector<Bound>> generics; // "T1" -> [Ord, Clone]
   std::vector<BodyFragment> body;

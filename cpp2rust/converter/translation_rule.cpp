@@ -152,6 +152,8 @@ std::vector<BodyFragment> ParseBodyFragmentsJSON(const llvm::json::Array &arr) {
           ParseGenericCallFragmentJSON(*call)));
     } else if (frag_obj->get("va_args")) {
       result.push_back(VaArgsFragment{});
+    } else if (frag_obj->get("ret")) {
+      result.push_back(RetFragment{});
     } else if (frag_obj->get("init")) {
       result.push_back(
           InitFragment{frag_obj->getBoolean("conditional").value_or(false)});
@@ -217,6 +219,8 @@ void TextFragment::dump() const { log() << "  text: \"" << text << "\"\n"; }
 void VaArgsFragment::dump() const { log() << "  va_args\n"; }
 
 void InitFragment::dump() const { log() << "  init\n"; }
+
+void RetFragment::dump() const { log() << "  ret\n"; }
 
 void PlaceholderFragment::dump() const {
   log() << "  placeholder: " << n;
@@ -544,6 +548,10 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
       if (auto *param_obj = val.getAsObject()) {
         if (key == "init") {
           ir.init = ParseTypeInfoJSON(*param_obj);
+          continue;
+        }
+        if (key == "ret") {
+          ir.ret = ParseTypeInfoJSON(*param_obj);
           continue;
         }
         size_t id = atoi(llvm::StringRef(key).data() + 1);

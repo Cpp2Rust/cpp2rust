@@ -2007,7 +2007,7 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     PushBrace block(*this);
     StrCat(std::format(
         "let __p = Ptr::alloc(<{}>::zero_init());",
-        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
     ConstructInPlace(expr->getInitializer(), "__p.clone()");
     StrCat("__p");
   } else {
@@ -3623,11 +3623,9 @@ ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
 std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
                                                       std::string_view name) {
   std::string type_name;
-  if (auto *record = type->getAsRecordDecl()) {
-    type_name = GetRecordName(record);
-  } else {
+  {
     PushConversionKind push(*this, ConversionKind::Pointee);
-    type_name = ToString(type);
+    type_name = ToString(type.getUnqualifiedType());
   }
   return std::format("let {}: Value<{}> = Rc::new(RefCell::new({}));", name,
                      type_name, GetZeroStorageValue(type));
