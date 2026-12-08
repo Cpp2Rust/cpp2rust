@@ -157,7 +157,7 @@ impl AnyPtr {
     }
 }
 
-libcc2rs_macros::operators!(
+crate::operators!(
     AnyPtr,
     is_less = |a, b| a.with(|a| b.with(|b| a.order_key() < b.order_key())),
     is_greater = |a, b| a.with(|a| b.with(|b| a.order_key() > b.order_key())),

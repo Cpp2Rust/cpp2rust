@@ -498,7 +498,7 @@ impl<T: FnSig> PartialEq for FnPtr<T> {
 
 impl<T: FnSig> Eq for FnPtr<T> {}
 
-libcc2rs_macros::operators!(
+crate::operators!(
     <T: FnSig> FnPtr<T>,
     is_less = |a, b| a.with(|a| b.with(|b| a.address() < b.address())),
     is_greater = |a, b| a.with(|a| b.with(|b| a.address() > b.address())),
@@ -510,7 +510,7 @@ libcc2rs_macros::operators!(
     logical_not = |a| -> bool { a.with(FnPtr::is_null) },
 );
 
-libcc2rs_macros::operators_unsafe!(
+crate::operators_unsafe!(
     <T: FnSig> FnPtr<T>,
     is_less = |a, b| unsafe { (*a).address() < (*b).address() },
     is_greater = |a, b| unsafe { (*a).address() > (*b).address() },

@@ -10,9 +10,7 @@ use std::rc::Rc;
 use crate::{
     Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
     Destructible, DestructibleUnsafe, EqualityComparable, EqualityComparableUnsafe,
-    GreaterEqualComparable, GreaterEqualComparableUnsafe, GreaterThanComparable,
-    GreaterThanComparableUnsafe, Indirection, IndirectionUnsafe, LessEqualComparable,
-    LessEqualComparableUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
+    Indirection, IndirectionUnsafe, LvalueRef,
     LvalueRefUnsafe, MapNode, PostfixDecrement, PostfixDecrementUnsafe, PostfixIncrement,
     PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe, PrefixIncrement,
     PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
@@ -81,81 +79,60 @@ pub trait UnsafeCppRandomAccessIterator<T>:
 
 macro_rules! step_operators {
     (increment $($rest:tt)*) => {
-        step_operators!(@impl PrefixIncrement prefix_increment PrefixIncrementResult
-            PostfixIncrement postfix_increment PostfixIncrementResult $($rest)*);
+        step_operators!(@impl prefix_increment postfix_increment $($rest)*);
     };
     (decrement $($rest:tt)*) => {
-        step_operators!(@impl PrefixDecrement prefix_decrement PrefixDecrementResult
-            PostfixDecrement postfix_decrement PostfixDecrementResult $($rest)*);
+        step_operators!(@impl prefix_decrement postfix_decrement $($rest)*);
     };
-    (@impl $prefix:ident $prefix_fn:ident $prefix_result:ident
-     $postfix:ident $postfix_fn:ident $postfix_result:ident $ty:ty, |$it:ident| $step:expr) => {
-        impl<T: ByteRepr> $prefix for $ty {
-            type $prefix_result = LvalueRef<Self>;
-
-            fn $prefix_fn(this: LvalueRef<Self>) -> LvalueRef<Self> {
-                this.as_pointer().with_mut(|$it: &mut Self| $step);
-                this
-            }
-        }
-
-        impl<T: ByteRepr> $postfix for $ty {
-            type $postfix_result = Self;
-
-            fn $postfix_fn(__return: Ptr<Self>, this: LvalueRef<Self>) {
-                __return.write(this.as_pointer().with_mut(|$it: &mut Self| {
+    (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
+        crate::operators!(
+            <T: ByteRepr> $ty,
+            $prefix_fn = |this| -> LvalueRef<Self> {
+                this.with_mut(|$it: &mut Self| $step);
+                LvalueRef::bind(this)
+            },
+            $postfix_fn = |__return, this| -> Self {
+                __return.write(this.with_mut(|$it: &mut Self| {
                     let old = $it.clone();
                     $step;
                     old
                 }));
-            }
-        }
+            },
+        );
     };
 }
 
 macro_rules! step_operators_unsafe {
     (increment $($rest:tt)*) => {
-        step_operators_unsafe!(@impl PrefixIncrementUnsafe prefix_increment PrefixIncrementResult
-            PostfixIncrementUnsafe postfix_increment PostfixIncrementResult $($rest)*);
+        step_operators_unsafe!(@impl prefix_increment postfix_increment $($rest)*);
     };
     (decrement $($rest:tt)*) => {
-        step_operators_unsafe!(@impl PrefixDecrementUnsafe prefix_decrement PrefixDecrementResult
-            PostfixDecrementUnsafe postfix_decrement PostfixDecrementResult $($rest)*);
+        step_operators_unsafe!(@impl prefix_decrement postfix_decrement $($rest)*);
     };
-    (@impl $prefix:ident $prefix_fn:ident $prefix_result:ident
-     $postfix:ident $postfix_fn:ident $postfix_result:ident $ty:ty, |$it:ident| $step:expr) => {
-        impl<T> $prefix for $ty {
-            type $prefix_result = LvalueRefUnsafe<Self>;
-
-            unsafe fn $prefix_fn(this: LvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
-                let $it: &mut Self = unsafe { &mut *this.as_ptr() };
+    (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
+        crate::operators_unsafe!(
+            <T> $ty,
+            $prefix_fn = |this| -> LvalueRefUnsafe<Self> {
+                let $it: &mut Self = unsafe { &mut *this };
                 $step;
-                this
-            }
-        }
-
-        impl<T> $postfix for $ty {
-            type $postfix_result = Self;
-
-            unsafe fn $postfix_fn(__return: *mut Self, this: LvalueRefUnsafe<Self>) {
-                let $it: &mut Self = unsafe { &mut *this.as_ptr() };
+                LvalueRefUnsafe::bind(this)
+            },
+            $postfix_fn = |__return, this| -> Self {
+                let $it: &mut Self = unsafe { &mut *this };
                 let old = $it.clone();
                 $step;
                 unsafe { __return.write(old) };
-            }
-        }
+            },
+        );
     };
 }
 
 macro_rules! bidirectional_operators {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
-        impl<T: ByteRepr> Indirection for $ty {
-            type IndirectionResult = LvalueRef<T>;
-
-            fn indirection(this: LvalueRef<Const<Self>>) -> LvalueRef<T> {
-                LvalueRef::bind(this.as_pointer().with(|$it: &Self| $deref))
-            }
-        }
+        crate::operators!(
+            <T: ByteRepr> $ty,
+            indirection = |this| -> LvalueRef<T> { LvalueRef::bind(this.with(|$it: &Self| $deref)) },
+        );
 
         step_operators!(increment $ty, |$it| $next);
         step_operators!(decrement $ty, |$it| $prev);
@@ -168,14 +145,13 @@ macro_rules! bidirectional_operators {
 
 macro_rules! bidirectional_operators_unsafe {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
-        impl<T> IndirectionUnsafe for $ty {
-            type IndirectionResult = LvalueRefUnsafe<T>;
-
-            unsafe fn indirection(this: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<T> {
-                let $it: &Self = unsafe { &*this.as_const_ptr() };
+        crate::operators_unsafe!(
+            <T> $ty,
+            indirection = |this| -> LvalueRefUnsafe<T> {
+                let $it: &Self = unsafe { &*this };
                 LvalueRefUnsafe::bind($deref)
-            }
-        }
+            },
+        );
 
         step_operators_unsafe!(increment $ty, |$it| $next);
         step_operators_unsafe!(decrement $ty, |$it| $prev);
@@ -228,77 +204,17 @@ macro_rules! uninhabited_iterator {
 
         impl<T: 'static> ByteRepr for $name<T> {}
 
-        impl<T: 'static> crate::Cpp17EqualityComparable for $name<T> {
-            type EqualResult = bool;
-            fn equal(
-                __return: Ptr<bool>,
-                this: LvalueRef<Const<Self>>,
-                rhs: LvalueRef<Const<Self>>,
-            ) {
-                __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(
-                    this, rhs,
-                ));
-            }
-            fn is_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
+        crate::operators!(
+            <T: 'static> $name<T>,
+            is_equal = |this, _rhs| this.with(|it| it.never()),
+            is_not_equal = |this, _rhs| this.with(|it| it.never()),
+        );
 
-        impl<T: 'static> crate::NotEqualComparable for $name<T> {
-            type NotEqualResult = bool;
-            fn not_equal(
-                __return: Ptr<bool>,
-                this: LvalueRef<Const<Self>>,
-                rhs: LvalueRef<Const<Self>>,
-            ) {
-                __return.write(<Self as crate::NotEqualComparable>::is_not_equal(this, rhs));
-            }
-            fn is_not_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T> crate::Cpp17EqualityComparableUnsafe for $name<T> {
-            type EqualResult = bool;
-            unsafe fn equal(
-                __return: *mut bool,
-                this: LvalueRefUnsafe<Const<Self>>,
-                rhs: LvalueRefUnsafe<Const<Self>>,
-            ) {
-                unsafe {
-                    __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(
-                        this, rhs,
-                    ))
-                }
-            }
-            unsafe fn is_equal(
-                this: LvalueRefUnsafe<Const<Self>>,
-                _: LvalueRefUnsafe<Const<Self>>,
-            ) -> bool {
-                unsafe { (*this.as_const_ptr()).never() }
-            }
-        }
-
-        impl<T> crate::NotEqualComparableUnsafe for $name<T> {
-            type NotEqualResult = bool;
-            unsafe fn not_equal(
-                __return: *mut bool,
-                this: LvalueRefUnsafe<Const<Self>>,
-                rhs: LvalueRefUnsafe<Const<Self>>,
-            ) {
-                unsafe {
-                    __return.write(<Self as crate::NotEqualComparableUnsafe>::is_not_equal(
-                        this, rhs,
-                    ))
-                }
-            }
-            unsafe fn is_not_equal(
-                this: LvalueRefUnsafe<Const<Self>>,
-                _: LvalueRefUnsafe<Const<Self>>,
-            ) -> bool {
-                unsafe { (*this.as_const_ptr()).never() }
-            }
-        }
+        crate::operators_unsafe!(
+            <T> $name<T>,
+            is_equal = |this, _rhs| unsafe { (*this).never() },
+            is_not_equal = |this, _rhs| unsafe { (*this).never() },
+        );
 
         impl<T: 'static> crate::Constructor<(crate::RvalueRef<Self>,)> for $name<T> {
             fn constructor(_: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
@@ -336,29 +252,12 @@ macro_rules! uninhabited_iterator {
 
 macro_rules! uninhabited_iterator_operators {
     ($($name:ident),*) => {$(
-        impl<T: ByteRepr> Indirection for $name<T> {
-            type IndirectionResult = LvalueRef<T>;
-
-            fn indirection(this: LvalueRef<Const<Self>>) -> LvalueRef<T> {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T: ByteRepr> PrefixIncrement for $name<T> {
-            type PrefixIncrementResult = LvalueRef<Self>;
-
-            fn prefix_increment(this: LvalueRef<Self>) -> LvalueRef<Self> {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T: ByteRepr> PostfixIncrement for $name<T> {
-            type PostfixIncrementResult = Self;
-
-            fn postfix_increment(_: Ptr<Self>, this: LvalueRef<Self>) {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
+        crate::operators!(
+            <T: ByteRepr> $name<T>,
+            indirection = |this| -> LvalueRef<T> { this.with(|it| it.never()) },
+            prefix_increment = |this| -> LvalueRef<Self> { this.with(|it| it.never()) },
+            postfix_increment = |_return, this| -> Self { this.with(|it| it.never()) },
+        );
 
         impl<T: ByteRepr> CppIterator<T> for $name<T> {}
     )*};
@@ -366,29 +265,12 @@ macro_rules! uninhabited_iterator_operators {
 
 macro_rules! uninhabited_iterator_operators_unsafe {
     ($($name:ident),*) => {$(
-        impl<T> IndirectionUnsafe for $name<T> {
-            type IndirectionResult = LvalueRefUnsafe<T>;
-
-            unsafe fn indirection(this: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<T> {
-                unsafe { (*this.as_const_ptr()).never() }
-            }
-        }
-
-        impl<T> PrefixIncrementUnsafe for $name<T> {
-            type PrefixIncrementResult = LvalueRefUnsafe<Self>;
-
-            unsafe fn prefix_increment(this: LvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
-                unsafe { (*this.as_ptr()).never() }
-            }
-        }
-
-        impl<T> PostfixIncrementUnsafe for $name<T> {
-            type PostfixIncrementResult = Self;
-
-            unsafe fn postfix_increment(_: *mut Self, this: LvalueRefUnsafe<Self>) {
-                unsafe { (*this.as_ptr()).never() }
-            }
-        }
+        crate::operators_unsafe!(
+            <T> $name<T>,
+            indirection = |this| -> LvalueRefUnsafe<T> { unsafe { (*this).never() } },
+            prefix_increment = |this| -> LvalueRefUnsafe<Self> { unsafe { (*this).never() } },
+            postfix_increment = |_return, this| -> Self { unsafe { (*this).never() } },
+        );
 
         impl<T> UnsafeCppIterator<T> for $name<T> {}
     )*};
@@ -439,33 +321,19 @@ impl<T> Clone for BidirectionalIterator<T> {
 
 impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
 
-impl<T: 'static> crate::Cpp17EqualityComparable for BidirectionalIterator<T> {
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(this, rhs));
-    }
-    fn is_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
-            })
+crate::operators!(
+    <T: 'static> BidirectionalIterator<T>,
+    is_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
         })
-    }
-}
-
-impl<T: 'static> crate::NotEqualComparable for BidirectionalIterator<T> {
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(this, rhs));
-    }
-    fn is_not_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Map(a), Self::Map(b)) => !Rc::ptr_eq(a, b),
-            })
+    }),
+    is_not_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Map(a), Self::Map(b)) => !Rc::ptr_eq(a, b),
         })
-    }
-}
+    }),
+);
 
 bidirectional_operators!(
     BidirectionalIterator<T>,
@@ -504,47 +372,19 @@ impl<T> Clone for UnsafeBidirectionalIterator<T> {
     }
 }
 
-impl<T> crate::Cpp17EqualityComparableUnsafe for UnsafeBidirectionalIterator<T> {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(this, rhs)) }
-    }
-    unsafe fn is_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Map(a), Self::Map(b)) => a == b,
-            }
+crate::operators_unsafe!(
+    <T> UnsafeBidirectionalIterator<T>,
+    is_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Map(a), Self::Map(b)) => a == b,
         }
-    }
-}
-
-impl<T> crate::NotEqualComparableUnsafe for UnsafeBidirectionalIterator<T> {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(this, rhs)) }
-    }
-    unsafe fn is_not_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Map(a), Self::Map(b)) => a != b,
-            }
+    },
+    is_not_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Map(a), Self::Map(b)) => a != b,
         }
-    }
-}
+    },
+);
 
 bidirectional_operators_unsafe!(
     UnsafeBidirectionalIterator<T>,
@@ -648,79 +488,41 @@ bidirectional_operators!(
 
 impl<T: ByteRepr> CppRandomAccessIterator<T> for RandomAccessIterator<T> {}
 
-impl<T: ByteRepr> AdditionAssignment<isize> for RandomAccessIterator<T> {
-    type AdditionAssignmentResult = LvalueRef<Self>;
+crate::operators!(
+    <T: ByteRepr> RandomAccessIterator<T>,
+    isize,
+    addition_assignment = |lhs, rhs| -> LvalueRef<Self> {
+        let n = rhs.read();
+        lhs.with_mut(|it| *it = it.advanced(n));
+        LvalueRef::bind(lhs)
+    },
+    subtraction_assignment = |lhs, rhs| -> LvalueRef<Self> {
+        let n = rhs.read();
+        lhs.with_mut(|it| *it = it.advanced(-n));
+        LvalueRef::bind(lhs)
+    },
+    addition = |__return, lhs, rhs| -> Self {
+        let n = rhs.read();
+        __return.write(lhs.with(|it| it.advanced(n)));
+    },
+    subtraction = |__return, lhs, rhs| -> Self {
+        let n = rhs.read();
+        __return.write(lhs.with(|it| it.advanced(-n)));
+    },
+    subscripting = |lhs, rhs| -> LvalueRef<T> {
+        let n = rhs.read();
+        LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer()))
+    },
+);
 
-    fn addition_assignment(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<isize>>) -> LvalueRef<Self> {
-        let n = rhs.as_pointer().read();
-        lhs.as_pointer().with_mut(|it| *it = it.advanced(n));
-        lhs
-    }
-}
-
-impl<T: ByteRepr> SubtractionAssignment<isize> for RandomAccessIterator<T> {
-    type SubtractionAssignmentResult = LvalueRef<Self>;
-
-    fn subtraction_assignment(
-        lhs: LvalueRef<Self>,
-        rhs: LvalueRef<Const<isize>>,
-    ) -> LvalueRef<Self> {
-        let n = rhs.as_pointer().read();
-        lhs.as_pointer().with_mut(|it| *it = it.advanced(-n));
-        lhs
-    }
-}
-
-impl<T: ByteRepr> Addition<isize> for RandomAccessIterator<T> {
-    type AdditionResult = Self;
-
-    fn addition(__return: Ptr<Self>, lhs: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<isize>>) {
-        let n = rhs.as_pointer().read();
-        __return.write(lhs.as_pointer().with(|it| it.advanced(n)));
-    }
-}
-
-impl<T: ByteRepr> Addition<RandomAccessIterator<T>> for isize {
-    type AdditionResult = RandomAccessIterator<T>;
-
-    fn addition(
-        __return: Ptr<RandomAccessIterator<T>>,
-        lhs: LvalueRef<Const<isize>>,
-        rhs: LvalueRef<Const<RandomAccessIterator<T>>>,
-    ) {
-        let n = lhs.as_pointer().read();
-        __return.write(rhs.as_pointer().with(|it| it.advanced(n)));
-    }
-}
-
-impl<T: ByteRepr> Subtraction<isize> for RandomAccessIterator<T> {
-    type SubtractionResult = Self;
-
-    fn subtraction(__return: Ptr<Self>, lhs: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<isize>>) {
-        let n = rhs.as_pointer().read();
-        __return.write(lhs.as_pointer().with(|it| it.advanced(-n)));
-    }
-}
-
-impl<T: ByteRepr> Subtraction for RandomAccessIterator<T> {
-    type SubtractionResult = isize;
-
-    fn subtraction(__return: Ptr<isize>, lhs: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(
-            lhs.as_pointer()
-                .with(|a| rhs.as_pointer().with(|b| a.distance(b))),
-        );
-    }
-}
-
-impl<T: ByteRepr> Subscripting<isize> for RandomAccessIterator<T> {
-    type SubscriptingResult = LvalueRef<T>;
-
-    fn subscripting(lhs: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<isize>>) -> LvalueRef<T> {
-        let n = rhs.as_pointer().read();
-        LvalueRef::bind(lhs.as_pointer().with(|it| it.advanced(n).pointer()))
-    }
-}
+crate::operators!(
+    <T: ByteRepr> isize,
+    RandomAccessIterator<T>,
+    addition = |__return, lhs, rhs| -> RandomAccessIterator<T> {
+        let n = lhs.read();
+        __return.write(rhs.with(|it| it.advanced(n)));
+    },
+);
 
 bidirectional_operators_unsafe!(
     UnsafeRandomAccessIterator<T>,
@@ -731,309 +533,112 @@ bidirectional_operators_unsafe!(
 
 impl<T> UnsafeCppRandomAccessIterator<T> for UnsafeRandomAccessIterator<T> {}
 
-impl<T> AdditionAssignmentUnsafe<isize> for UnsafeRandomAccessIterator<T> {
-    type AdditionAssignmentResult = LvalueRefUnsafe<Self>;
+crate::operators_unsafe!(
+    <T> UnsafeRandomAccessIterator<T>,
+    isize,
+    addition_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+        unsafe { *lhs = (*lhs).advanced(*rhs) };
+        LvalueRefUnsafe::bind(lhs)
+    },
+    subtraction_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+        unsafe { *lhs = (*lhs).advanced(-*rhs) };
+        LvalueRefUnsafe::bind(lhs)
+    },
+    addition = |__return, lhs, rhs| -> Self { unsafe { __return.write((*lhs).advanced(*rhs)) } },
+    subtraction = |__return, lhs, rhs| -> Self {
+        unsafe { __return.write((*lhs).advanced(-*rhs)) }
+    },
+    subscripting = |lhs, rhs| -> LvalueRefUnsafe<T> {
+        LvalueRefUnsafe::bind(unsafe { (*lhs).advanced(*rhs) }.pointer())
+    },
+);
 
-    unsafe fn addition_assignment(
-        lhs: LvalueRefUnsafe<Self>,
-        rhs: LvalueRefUnsafe<Const<isize>>,
-    ) -> LvalueRefUnsafe<Self> {
-        unsafe { *lhs.as_ptr() = (*lhs.as_ptr()).advanced(*rhs.as_const_ptr()) };
-        lhs
-    }
-}
-
-impl<T> SubtractionAssignmentUnsafe<isize> for UnsafeRandomAccessIterator<T> {
-    type SubtractionAssignmentResult = LvalueRefUnsafe<Self>;
-
-    unsafe fn subtraction_assignment(
-        lhs: LvalueRefUnsafe<Self>,
-        rhs: LvalueRefUnsafe<Const<isize>>,
-    ) -> LvalueRefUnsafe<Self> {
-        unsafe { *lhs.as_ptr() = (*lhs.as_ptr()).advanced(-*rhs.as_const_ptr()) };
-        lhs
-    }
-}
-
-impl<T> AdditionUnsafe<isize> for UnsafeRandomAccessIterator<T> {
-    type AdditionResult = Self;
-
-    unsafe fn addition(
-        __return: *mut Self,
-        lhs: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<isize>>,
-    ) {
-        unsafe { __return.write((*lhs.as_const_ptr()).advanced(*rhs.as_const_ptr())) }
-    }
-}
-
-impl<T> AdditionUnsafe<UnsafeRandomAccessIterator<T>> for isize {
-    type AdditionResult = UnsafeRandomAccessIterator<T>;
-
-    unsafe fn addition(
-        __return: *mut UnsafeRandomAccessIterator<T>,
-        lhs: LvalueRefUnsafe<Const<isize>>,
-        rhs: LvalueRefUnsafe<Const<UnsafeRandomAccessIterator<T>>>,
-    ) {
-        unsafe { __return.write((*rhs.as_const_ptr()).advanced(*lhs.as_const_ptr())) }
-    }
-}
-
-impl<T> SubtractionUnsafe<isize> for UnsafeRandomAccessIterator<T> {
-    type SubtractionResult = Self;
-
-    unsafe fn subtraction(
-        __return: *mut Self,
-        lhs: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<isize>>,
-    ) {
-        unsafe { __return.write((*lhs.as_const_ptr()).advanced(-*rhs.as_const_ptr())) }
-    }
-}
-
-impl<T> SubtractionUnsafe for UnsafeRandomAccessIterator<T> {
-    type SubtractionResult = isize;
-
-    unsafe fn subtraction(
-        __return: *mut isize,
-        lhs: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write((*lhs.as_const_ptr()).distance(&*rhs.as_const_ptr())) }
-    }
-}
-
-impl<T> SubscriptingUnsafe<isize> for UnsafeRandomAccessIterator<T> {
-    type SubscriptingResult = LvalueRefUnsafe<T>;
-
-    unsafe fn subscripting(
-        lhs: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<isize>>,
-    ) -> LvalueRefUnsafe<T> {
-        LvalueRefUnsafe::bind(
-            unsafe { (*lhs.as_const_ptr()).advanced(*rhs.as_const_ptr()) }.pointer(),
-        )
-    }
-}
+crate::operators_unsafe!(
+    <T> isize,
+    UnsafeRandomAccessIterator<T>,
+    addition = |__return, lhs, rhs| -> UnsafeRandomAccessIterator<T> {
+        unsafe { __return.write((*rhs).advanced(*lhs)) }
+    },
+);
 
 crate::constructor::impl_trivial_copy_move!(
     <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
     <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
 );
 
-impl<T: ByteRepr> crate::Cpp17EqualityComparable for RandomAccessIterator<T> {
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(this, rhs));
-    }
-    fn is_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a == b,
-            })
+crate::operators!(
+    <T: ByteRepr> RandomAccessIterator<T>,
+    subtraction = |__return, this, rhs| -> isize {
+        __return.write(this.with(|a| rhs.with(|b| a.distance(b))));
+    },
+    is_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a == b,
         })
-    }
-}
-
-impl<T: ByteRepr> crate::NotEqualComparable for RandomAccessIterator<T> {
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(this, rhs));
-    }
-    fn is_not_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a != b,
-            })
+    }),
+    is_not_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a != b,
         })
-    }
-}
-
-impl<T: ByteRepr> LessThanComparable for RandomAccessIterator<T> {
-    type Result = bool;
-    fn less(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less(this, rhs));
-    }
-    fn is_less(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a < b,
-            })
+    }),
+    is_less = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a < b,
         })
-    }
-}
-
-impl<T: ByteRepr> GreaterThanComparable for RandomAccessIterator<T> {
-    type GreaterResult = bool;
-    fn greater(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_greater(this, rhs));
-    }
-    fn is_greater(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a > b,
-            })
+    }),
+    is_greater = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a > b,
         })
-    }
-}
-
-impl<T: ByteRepr> LessEqualComparable for RandomAccessIterator<T> {
-    type LessEqualResult = bool;
-    fn less_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less_equal(this, rhs));
-    }
-    fn is_less_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a <= b,
-            })
+    }),
+    is_less_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a <= b,
         })
-    }
-}
-
-impl<T: ByteRepr> GreaterEqualComparable for RandomAccessIterator<T> {
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<bool>,
-        this: LvalueRef<Const<Self>>,
-        rhs: LvalueRef<Const<Self>>,
-    ) {
-        __return.write(Self::is_greater_equal(this, rhs));
-    }
-    fn is_greater_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a >= b,
-            })
+    }),
+    is_greater_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a >= b,
         })
-    }
-}
+    }),
+);
 
-impl<T> crate::Cpp17EqualityComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(this, rhs)) }
-    }
-    unsafe fn is_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a == b,
-            }
+crate::operators_unsafe!(
+    <T> UnsafeRandomAccessIterator<T>,
+    subtraction = |__return, this, rhs| -> isize {
+        unsafe { __return.write((*this).distance(&*rhs)) }
+    },
+    is_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a == b,
         }
-    }
-}
-
-impl<T> crate::NotEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(this, rhs)) }
-    }
-    unsafe fn is_not_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a != b,
-            }
+    },
+    is_not_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a != b,
         }
-    }
-}
-
-impl<T> LessThanComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less(this, rhs)) }
-    }
-    unsafe fn is_less(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a < b,
-            }
+    },
+    is_less = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a < b,
         }
-    }
-}
-
-impl<T> GreaterThanComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_greater(this, rhs)) }
-    }
-    unsafe fn is_greater(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a > b,
-            }
+    },
+    is_greater = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a > b,
         }
-    }
-}
-
-impl<T> LessEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less_equal(this, rhs)) }
-    }
-    unsafe fn is_less_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a <= b,
-            }
+    },
+    is_less_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a <= b,
         }
-    }
-}
-
-impl<T> GreaterEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_greater_equal(this, rhs)) }
-    }
-    unsafe fn is_greater_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a >= b,
-            }
+    },
+    is_greater_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a >= b,
         }
-    }
-}
+    },
+);
 
 pub struct Iterator<I: Destructible + ByteRepr, S: Destructible + ByteRepr = I> {
     begin: Value<I>,

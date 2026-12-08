@@ -472,44 +472,23 @@ impl<T: 'static, A: 'static> Swappable for CxxVector<T, A> {
     }
 }
 
-impl<T: Cpp17EqualityComparable + 'static, A: 'static> Cpp17EqualityComparable for CxxVector<T, A> {
-    type EqualResult = bool;
-
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(a, b));
-    }
-
-    fn is_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        let (x, m) = Self::live(a);
-        let (y, n) = Self::live(b);
+crate::operators!(
+    <T: Cpp17EqualityComparable + 'static, A: 'static> CxxVector<T, A>,
+    is_equal = |a, b| {
+        let (x, m) = Self::live(LvalueRef::bind(a));
+        let (y, n) = Self::live(LvalueRef::bind(b));
         m == n
             && (0..m)
                 .all(|i| T::is_equal(LvalueRef::bind(x.offset(i)), LvalueRef::bind(y.offset(i))))
-    }
-}
+    },
+    is_not_equal = |a, b| !Self::is_equal(LvalueRef::bind(a), LvalueRef::bind(b)),
+);
 
-impl<T: Cpp17EqualityComparable + 'static, A: 'static> NotEqualComparable for CxxVector<T, A> {
-    type NotEqualResult = bool;
-
-    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(a, b));
-    }
-
-    fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        !Self::is_equal(a, b)
-    }
-}
-
-impl<T: LessThanComparable + 'static, A: 'static> LessThanComparable for CxxVector<T, A> {
-    type Result = bool;
-
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less(a, b));
-    }
-
-    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
-        let (x, m) = Self::live(a);
-        let (y, n) = Self::live(b);
+crate::operators!(
+    <T: LessThanComparable + 'static, A: 'static> CxxVector<T, A>,
+    is_less = |a, b| {
+        let (x, m) = Self::live(LvalueRef::bind(a));
+        let (y, n) = Self::live(LvalueRef::bind(b));
         for i in 0..m.min(n) {
             if T::is_less(LvalueRef::bind(x.offset(i)), LvalueRef::bind(y.offset(i))) {
                 return true;
@@ -519,8 +498,8 @@ impl<T: LessThanComparable + 'static, A: 'static> LessThanComparable for CxxVect
             }
         }
         m < n
-    }
-}
+    },
+);
 
 impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
     #[inline]
@@ -1313,84 +1292,44 @@ impl<T, A> SwappableUnsafe for UnsafeCxxVector<T, A> {
     }
 }
 
-impl<T: Cpp17EqualityComparableUnsafe, A> Cpp17EqualityComparableUnsafe for UnsafeCxxVector<T, A> {
-    type EqualResult = bool;
-
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(a, b)) }
-    }
-
-    unsafe fn is_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
-        unsafe {
-            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
-            let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
-            m == n
-                && (0..m).all(|i| {
-                    T::is_equal(
-                        LvalueRefUnsafe::bind(x.add(i)),
-                        LvalueRefUnsafe::bind(y.add(i)),
-                    )
-                })
-        }
-    }
-}
-
-impl<T: Cpp17EqualityComparableUnsafe, A> NotEqualComparableUnsafe for UnsafeCxxVector<T, A> {
-    type NotEqualResult = bool;
-
-    unsafe fn not_equal(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(a, b)) }
-    }
-
-    unsafe fn is_not_equal(
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe { !Self::is_equal(a, b) }
-    }
-}
-
-impl<T: LessThanComparableUnsafe, A> LessThanComparableUnsafe for UnsafeCxxVector<T, A> {
-    type Result = bool;
-
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less(a, b)) }
-    }
-
-    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
-        unsafe {
-            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
-            let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
-            for i in 0..m.min(n) {
-                if T::is_less(
+crate::operators_unsafe!(
+    <T: Cpp17EqualityComparableUnsafe, A> UnsafeCxxVector<T, A>,
+    is_equal = |a, b| unsafe {
+        let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
+        m == n
+            && (0..m).all(|i| {
+                T::is_equal(
                     LvalueRefUnsafe::bind(x.add(i)),
                     LvalueRefUnsafe::bind(y.add(i)),
-                ) {
-                    return true;
-                }
-                if T::is_less(
-                    LvalueRefUnsafe::bind(y.add(i)),
-                    LvalueRefUnsafe::bind(x.add(i)),
-                ) {
-                    return false;
-                }
+                )
+            })
+    },
+    is_not_equal = |a, b| unsafe {
+        !Self::is_equal(LvalueRefUnsafe::bind(a.cast_mut()), LvalueRefUnsafe::bind(b.cast_mut()))
+    },
+);
+
+crate::operators_unsafe!(
+    <T: LessThanComparableUnsafe, A> UnsafeCxxVector<T, A>,
+    is_less = |a, b| unsafe {
+        let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
+        for i in 0..m.min(n) {
+            if T::is_less(
+                LvalueRefUnsafe::bind(x.add(i)),
+                LvalueRefUnsafe::bind(y.add(i)),
+            ) {
+                return true;
             }
-            m < n
+            if T::is_less(
+                LvalueRefUnsafe::bind(y.add(i)),
+                LvalueRefUnsafe::bind(x.add(i)),
+            ) {
+                return false;
+            }
         }
-    }
-}
+        m < n
+    },
+);
 
 impl<T, A> CppRange for UnsafeCxxVector<T, A> {
     type Iter = UnsafeRandomAccessIterator<T>;
