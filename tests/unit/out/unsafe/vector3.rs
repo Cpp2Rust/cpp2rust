@@ -38,44 +38,44 @@ unsafe fn main_0() -> i32 {
         (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
     )) = 6;
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32> = &mut (*v2.iter_deref());
-        'loop_: for i in IterRange::new(
+        let v2: *mut UnsafeCxxVector<i32> = &mut (*__begin1.iter_deref());
+        'loop_: for __begin2 in IterRange::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
         ) {
-            let i: *mut i32 = &mut (*i.iter_deref());
+            let i: *mut i32 = &mut (*__begin2.iter_deref());
             (*i).prefix_inc();
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32> = &mut (*v2.iter_deref());
-        'loop_: for i in IterRange::new(
+        let v2: *mut UnsafeCxxVector<i32> = &mut (*__begin1.iter_deref());
+        'loop_: for __begin2 in IterRange::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
         ) {
-            let mut i: i32 = (*i.iter_deref());
+            let mut i: i32 = (*__begin2.iter_deref());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((i) + (3)));
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
         object!(v2, UnsafeCxxVector<i32>, |v2| {
-            CopyConstructible::copy_constructor((v2), (v2.iter_deref()).bind_lvalue_const())
+            CopyConstructible::copy_constructor((v2), (__begin1.iter_deref()).bind_lvalue_const())
         });
-        'loop_: for i in IterRange::new(
+        'loop_: for __begin2 in IterRange::new(
             UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
             UnsafeCxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let mut i: i32 = (*i.iter_deref());
+            let mut i: i32 = (*__begin2.iter_deref());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
         }
     }

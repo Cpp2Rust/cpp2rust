@@ -58,11 +58,11 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
 }
 pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for value in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin_const((values).bind_lvalue_const()),
         UnsafeCxxVector::end_const((values).bind_lvalue_const()),
     ) {
-        let mut value: i32 = (*value.iter_deref());
+        let mut value: i32 = (*__begin1.iter_deref());
         total += value;
     }
     return total;

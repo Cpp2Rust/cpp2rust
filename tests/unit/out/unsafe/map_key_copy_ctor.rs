@@ -147,8 +147,8 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32)) != 0;
     let mut sum: i32 = 0;
-    'loop_: for entry in IterRange::new(m.begin(), m.end()) {
-        let entry: *const (Key, i32) = &(*entry.iter_deref());
+    'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
+        let entry: *const (Key, i32) = &(*__begin1.iter_deref());
         sum += (((*entry).0.k) * ((*entry).1));
     }
     ok = ((ok as i32) & (((sum) == (((3) * (31)) + ((4) * (41)))) as i32)) != 0;

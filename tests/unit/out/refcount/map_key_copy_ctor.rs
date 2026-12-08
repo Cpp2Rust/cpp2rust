@@ -283,13 +283,13 @@ fn main_0() -> i32 {
             != 0
     };
     let mut sum: i32 = 0;
-    'loop_: for entry in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         m.as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
     ) {
-        let entry: Ptr<(Value<Key>, Value<i32>)> = entry.iter_deref();
+        let entry: Ptr<(Value<Key>, Value<i32>)> = __begin1.iter_deref();
         sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
             (*(*entry.upgrade().deref()).1.borrow())
         });

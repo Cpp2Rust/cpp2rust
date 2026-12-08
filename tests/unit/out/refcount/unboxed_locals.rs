@@ -25,11 +25,11 @@ pub struct Pair {
 }
 pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
         CxxVector::end_const(((v).clone()).bind_lvalue_const()),
     ) {
-        let mut x: i32 = (x.iter_deref().read());
+        let mut x: i32 = (__begin1.iter_deref().read());
         s += x;
     }
     return s;

@@ -21,32 +21,32 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 2).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 3).bind_rvalue());
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let mut x: i32 = (*x.iter_deref());
+        let mut x: i32 = (*__begin1.iter_deref());
         sum += (*x.prefix_inc());
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: i32 = (*x.iter_deref());
+        let x: i32 = (*__begin1.iter_deref());
         sum += x;
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: *mut i32 = &mut (*x.iter_deref());
+        let x: *mut i32 = &mut (*__begin1.iter_deref());
         (*x) += 10;
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: *const i32 = &(*x.iter_deref());
+        let x: *const i32 = &(*__begin1.iter_deref());
         sum += (*x);
     }
     object!(v2, UnsafeCxxVector<*mut i32>, |v2| {
@@ -67,32 +67,32 @@ unsafe fn main_0() -> i32 {
         (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 2_usize)) as *mut i32) })
             .bind_rvalue(),
     );
-    'loop_: for p in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*p.iter_deref());
+        let mut p: *mut i32 = (*__begin1.iter_deref());
         (*p) += 5;
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let p: *mut i32 = (*p.iter_deref());
+        let p: *mut i32 = (*__begin1.iter_deref());
         sum += (*p);
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*p.iter_deref());
+        let mut p: *mut i32 = (*__begin1.iter_deref());
         (*p) += 5;
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let mut p: *const i32 = (*p.iter_deref()).cast_const();
+        let mut p: *const i32 = (*__begin1.iter_deref()).cast_const();
         sum += (*p);
     }
     assert!(((sum) == (168)));

@@ -74,11 +74,11 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
 }
 pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for value in IterRange::new(
+    'loop_: for __begin1 in IterRange::new(
         CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
         CxxVector::end_const(((values).clone()).bind_lvalue_const()),
     ) {
-        let mut value: i32 = (value.iter_deref().read());
+        let mut value: i32 = (__begin1.iter_deref().read());
         total += value;
     }
     return total;
