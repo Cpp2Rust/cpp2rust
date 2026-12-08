@@ -28,6 +28,12 @@ impl Destructible for S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = (*this).v;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -45,6 +51,12 @@ pub struct Outer {
     #[destroy]
     pub inner: S,
     pub w: i32,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub unsafe fn make_2(__return: *mut S, mut v: i32) {
     __return.write(S { v: v });

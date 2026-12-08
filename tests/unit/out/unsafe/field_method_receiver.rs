@@ -27,6 +27,12 @@ impl Counter {
         (*other).n = 0;
     }
 }
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -51,6 +57,12 @@ impl S {
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub unsafe fn run_0(mut o: *mut S) {
     Counter::add(&raw mut (*o).c, 2);

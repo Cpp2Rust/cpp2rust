@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Pod {
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for Pod {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pod {
+    type Type = TrueType;
+}
 pub unsafe fn zero_0() -> *mut i32 {
     return std::ptr::null_mut();
 }

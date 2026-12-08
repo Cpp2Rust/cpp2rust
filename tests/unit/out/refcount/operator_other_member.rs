@@ -14,6 +14,12 @@ impl Static {
         return (a * b);
     }
 }
+impl IsNothrowMoveConstructible for Static {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Static {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -63,6 +69,12 @@ comparisons!(
         ({ ({ S::to_i32((__lhs).clone()) }) } >= { ({ S::to_i32((__rhs).clone()) }) })
     },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

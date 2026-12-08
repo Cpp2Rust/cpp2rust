@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Bar {
     pub w: i32,
 }
+impl IsNothrowMoveConstructible for Bar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bar {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Foo {
@@ -21,11 +27,23 @@ pub struct Foo {
     pub a: [i32; 3],
     pub bar: Bar,
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Refs {
     pub a: *mut i32,
     pub b: *mut i32,
+}
+impl IsNothrowMoveConstructible for Refs {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Refs {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

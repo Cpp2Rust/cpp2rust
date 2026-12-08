@@ -16,6 +16,12 @@ pub struct S {
     #[offset(8)]
     pub c: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn bump_0(mut s: Ptr<S>) -> i32 {
     {
         field!(s, b).with_mut(|__v| *__v = *__v + 10)

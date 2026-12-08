@@ -95,6 +95,12 @@ comparisons!(
     },
     is_equal = |__lhs, __rhs| { (S::operator_eq_3(&raw const (*__lhs), (*__rhs),) != 0) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn operator_div_2(a: *const S, b: *const S) -> i32 {
     return (((*a).v) / ((*b).v));
 }

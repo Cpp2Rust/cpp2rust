@@ -13,11 +13,23 @@ pub struct HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasTwoInts {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct AlsoHasTwoInts {
     pub first: i32,
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for AlsoHasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AlsoHasTwoInts {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

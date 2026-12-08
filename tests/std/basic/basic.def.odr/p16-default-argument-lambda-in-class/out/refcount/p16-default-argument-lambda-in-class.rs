@@ -68,6 +68,12 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -81,6 +87,12 @@ impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
+}
+impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
@@ -101,6 +113,12 @@ impl X {
             ({ p.call() });
         }
     }
+}
+impl IsNothrowMoveConstructible for X {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for X {
+    type Type = TrueType;
 }
 thread_local!(
     static local_4: Value<LifetimeTracked> = {

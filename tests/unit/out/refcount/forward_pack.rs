@@ -44,6 +44,12 @@ impl Tracked {
         field!(o, v).write(0);
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -114,6 +120,12 @@ pub struct Pair {
     pub b: Tracked,
 }
 impl Pair {}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub fn forward_pack_into_ctor_8(__return: Ptr<Pair>, args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) {
     Pair::constructor_1_1(
         __return.clone(),

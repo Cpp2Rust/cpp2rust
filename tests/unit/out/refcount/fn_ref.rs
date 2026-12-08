@@ -33,6 +33,12 @@ impl Holder {
         return ({ this.with(|__s| __s.f.clone()).call(x) });
     }
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

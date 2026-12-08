@@ -32,6 +32,12 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(
     Clone,
     CppRecord,
@@ -52,6 +58,12 @@ pub struct Outer {
     pub inner: S,
     #[offset(4)]
     pub w: i32,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub fn make_2(__return: Ptr<S>, mut v: i32) {
     __return.write(S { v: v });

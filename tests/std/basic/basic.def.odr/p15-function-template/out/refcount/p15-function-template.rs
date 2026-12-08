@@ -68,6 +68,12 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -81,6 +87,12 @@ impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
+}
+impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
 }
 pub fn count_4() -> i32 {
     return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
@@ -172,6 +184,12 @@ fn main_0() -> i32 {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct S_14 {}
+impl IsNothrowMoveConstructible for S_14 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_14 {
+    type Type = TrueType;
+}
 pub fn count_18() -> i32 {
     return (*(*n_20.with(Value::clone).borrow_mut()).prefix_inc());
 }
@@ -204,6 +222,12 @@ pub fn b_count_local_15() -> i32 {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct S_21 {}
+impl IsNothrowMoveConstructible for S_21 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_21 {
+    type Type = TrueType;
+}
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());
     let _ = copyCount_1.with(|_| ());

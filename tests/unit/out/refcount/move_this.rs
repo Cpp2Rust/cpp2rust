@@ -52,6 +52,12 @@ impl Chain {
         return (this).clone();
     }
 }
+impl IsNothrowMoveConstructible for Chain {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Chain {
+    type Type = TrueType;
+}
 pub fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = c.as_pointer();
     return c.with(|__s| __s.v);

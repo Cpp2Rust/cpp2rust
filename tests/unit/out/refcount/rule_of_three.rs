@@ -83,6 +83,12 @@ impl CopyAssignable for Buffer {
         return (this).clone();
     }
 }
+impl IsNothrowMoveConstructible for Buffer {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Buffer {
+    type Type = TrueType;
+}
 pub fn sum_2(b: Ptr<Buffer>) -> i32 {
     let mut s: i32 = 0;
     {

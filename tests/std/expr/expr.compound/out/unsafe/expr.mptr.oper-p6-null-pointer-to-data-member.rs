@@ -13,6 +13,12 @@ pub struct HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasTwoInts {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

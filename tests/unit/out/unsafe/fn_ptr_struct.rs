@@ -13,6 +13,12 @@ pub struct Handler {
     pub tag: i32,
     pub cb: Option<unsafe fn(i32) -> i32>,
 }
+impl IsNothrowMoveConstructible for Handler {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Handler {
+    type Type = TrueType;
+}
 pub unsafe fn double_it_0(mut x: i32) -> i32 {
     return ((x) * (2));
 }
@@ -33,6 +39,12 @@ impl S {
         return ((x) + (3));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -52,6 +64,12 @@ impl MoveOnly {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).data_;
     }
+}
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
 }
 pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
     MoveOnly::constructor_1(__return, 4);

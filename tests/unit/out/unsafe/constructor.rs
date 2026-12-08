@@ -37,6 +37,12 @@ impl Destructible for S {
             S::const_method((this).cast_const());
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -59,6 +65,12 @@ impl Point {
         Point::constructor_2(this, 4);
         (*this).x += 100;
     }
+}
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

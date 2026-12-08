@@ -18,12 +18,24 @@ pub struct Pair {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Nested {
     #[offset(0)]
     #[byte_size(16)]
     pub p: Pair,
+}
+impl IsNothrowMoveConstructible for Nested {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Nested {
+    type Type = TrueType;
 }
 thread_local!(
     pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));

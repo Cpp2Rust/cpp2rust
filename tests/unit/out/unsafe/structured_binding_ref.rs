@@ -14,6 +14,12 @@ pub struct Triple {
     pub b: bool,
     pub c: i32,
 }
+impl IsNothrowMoveConstructible for Triple {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Triple {
+    type Type = TrueType;
+}
 pub unsafe fn sum_0(t: *const Triple) -> i32 {
     let __decomp_1: *const Triple = t;
     return ((((*__decomp_1).a) + (if (*__decomp_1).b { 1 } else { 0 })) + ((*__decomp_1).c));

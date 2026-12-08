@@ -12,6 +12,12 @@ pub struct Pod {
     #[offset(0)]
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for Pod {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pod {
+    type Type = TrueType;
+}
 pub fn zero_0() -> Ptr<i32> {
     return Ptr::<i32>::null();
 }

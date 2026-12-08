@@ -17,10 +17,22 @@ pub struct Pair {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[repr(C, align(64))]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Wide {
     pub c: libc::c_char,
+}
+impl IsNothrowMoveConstructible for Wide {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Wide {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -28,6 +40,12 @@ pub struct Grid {
     pub h: i32,
     pub row: [i32; 3],
     pub cells: [[i32; 3]; 2],
+}
+impl IsNothrowMoveConstructible for Grid {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Grid {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -43,6 +61,12 @@ impl Bag {
         (&raw mut (*this).n).write(0_i32);
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
+}
+impl IsNothrowMoveConstructible for Bag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bag {
+    type Type = TrueType;
 }
 pub unsafe fn adjacent_arrays_0() {
     let mut a: [i32; 4] = [1, 2, 3, 4];

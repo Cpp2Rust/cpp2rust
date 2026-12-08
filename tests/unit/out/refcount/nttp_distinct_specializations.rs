@@ -19,6 +19,12 @@ impl S_2_ {
         return (this.with(|__s| __s.v) - this.with(|__s| __s.w));
     }
 }
+impl IsNothrowMoveConstructible for S_2_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_2_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S_1_ {
@@ -30,6 +36,12 @@ impl S_1_ {
         return (this.with(|__s| __s.v) * 1);
     }
 }
+impl IsNothrowMoveConstructible for S_1_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_1_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S_3_ {
@@ -40,6 +52,12 @@ impl S_3_ {
     pub fn get(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.v) * 3);
     }
+}
+impl IsNothrowMoveConstructible for S_3_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_3_ {
+    type Type = TrueType;
 }
 pub fn scale_0(mut x: i32) -> i32 {
     return (x * 1);

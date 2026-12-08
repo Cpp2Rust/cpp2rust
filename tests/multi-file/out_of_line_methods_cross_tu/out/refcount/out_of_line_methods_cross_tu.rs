@@ -18,6 +18,12 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(CppRecord, DefaultInitializable)]
 #[byte_size(4)]
 pub struct M {
@@ -25,6 +31,12 @@ pub struct M {
     pub v: i32,
 }
 impl M {}
+impl IsNothrowMoveConstructible for M {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for M {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -36,6 +48,12 @@ pub struct D {
     pub p: Ptr<i32>,
 }
 impl D {}
+impl IsNothrowMoveConstructible for D {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for D {
+    type Type = TrueType;
+}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
@@ -46,6 +64,12 @@ pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
+impl IsNothrowMoveConstructible for Derived {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Derived {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -53,6 +77,12 @@ pub struct Pair {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
 }
 pub fn pair_diff_0(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } - { p.with(|__s| __s.second) });

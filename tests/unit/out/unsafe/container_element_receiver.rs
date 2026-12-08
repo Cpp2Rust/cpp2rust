@@ -24,6 +24,12 @@ pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
     pub vec_: CxxVector<i32>,
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub unsafe fn pick_0(
     a: *mut CxxVector<i32>,
     b: *mut CxxVector<i32>,

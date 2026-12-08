@@ -13,11 +13,23 @@ pub struct node {
     pub value: i32,
     pub next: *mut node,
 }
+impl IsNothrowMoveConstructible for node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for node {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct pair_t {
     pub a: i32,
     pub n: *mut node,
+}
+impl IsNothrowMoveConstructible for pair_t {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for pair_t {
+    type Type = TrueType;
 }
 pub static mut global_node_0: std::cell::LazyCell<*mut node> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });

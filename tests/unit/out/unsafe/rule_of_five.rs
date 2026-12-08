@@ -116,6 +116,12 @@ impl MoveAssignable for Buffer {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for Buffer {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Buffer {
+    type Type = TrueType;
+}
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
     object!(b, Buffer::constructor_1(size));
     Buffer::constructor_3(__return, RvalueRef::bind(&mut b));

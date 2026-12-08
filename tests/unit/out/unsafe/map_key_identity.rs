@@ -30,6 +30,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Key {
+    type Type = TrueType;
+}
 pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
@@ -47,6 +53,12 @@ impl Mapped {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
+}
+impl IsNothrowMoveConstructible for Mapped {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Mapped {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

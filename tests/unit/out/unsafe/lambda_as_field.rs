@@ -20,6 +20,12 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         (*this).f.call();
     }
 }
+impl IsNothrowMoveConstructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
@@ -29,6 +35,12 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     unsafe fn destroy(this: *mut Self) {
         (*this).f.call();
     }
+}
+impl IsNothrowMoveConstructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Trivial)]
@@ -42,6 +54,12 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         return (*this).f.call(x);
     }
 }
+impl IsNothrowMoveConstructible for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
@@ -53,6 +71,12 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
+}
+impl IsNothrowMoveConstructible for Holder__lambda_at_lambda_as_field_cpp_51_12__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder__lambda_at_lambda_as_field_cpp_51_12__ {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Constructors)]
@@ -74,6 +98,12 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         (&raw mut (*this).f).write((*o).f.move_from());
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
+}
+impl IsNothrowMoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    type Type = FalseType;
 }
 pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     return lambda!(

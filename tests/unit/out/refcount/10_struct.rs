@@ -15,6 +15,12 @@ pub struct GraphNode {
     #[byte_size(8)]
     pub next: Ptr<GraphNode>,
 }
+impl IsNothrowMoveConstructible for GraphNode {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for GraphNode {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Graph {
@@ -35,6 +41,12 @@ impl Graph {
             next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
         }));
     }
+}
+impl IsNothrowMoveConstructible for Graph {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Graph {
+    type Type = TrueType;
 }
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -63,10 +75,22 @@ impl Default for Partial {
         }
     }
 }
+impl IsNothrowMoveConstructible for Partial {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Partial {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
 #[byte_size(1)]
 pub struct Declared {}
 impl Declared {}
+impl IsNothrowMoveConstructible for Declared {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Declared {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct S {
@@ -75,6 +99,12 @@ pub struct S {
     #[offset(8)]
     #[byte_size(8)]
     pub d: Ptr<Declared>,
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

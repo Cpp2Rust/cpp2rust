@@ -46,6 +46,12 @@ impl Default for HoldsEmpty {
         }
     }
 }
+impl IsNothrowMoveConstructible for HoldsEmpty {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HoldsEmpty {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

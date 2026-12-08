@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct S {
     pub a: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub static mut s_0: std::cell::LazyCell<*mut S> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut file_1: std::cell::LazyCell<*mut ::libc::FILE> =

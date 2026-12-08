@@ -12,6 +12,12 @@ pub struct Point {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Box_int_ {
@@ -22,6 +28,12 @@ impl Box_int_ {
     pub fn twice(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
+}
+impl IsNothrowMoveConstructible for Box_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Box_int_ {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -35,6 +47,12 @@ impl Box_Point_ {
         return this.with(|__s| __s.val);
     }
 }
+impl IsNothrowMoveConstructible for Box_Point_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Box_Point_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Deduced_int_ {
@@ -45,6 +63,12 @@ impl Deduced_int_ {
     pub fn twice(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
+}
+impl IsNothrowMoveConstructible for Deduced_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Deduced_int_ {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -57,6 +81,12 @@ impl Deduced_Point_ {
     pub fn get(this: Ptr<Self>) -> Point {
         return this.with(|__s| __s.val);
     }
+}
+impl IsNothrowMoveConstructible for Deduced_Point_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Deduced_Point_ {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

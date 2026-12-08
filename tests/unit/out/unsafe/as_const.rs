@@ -29,6 +29,12 @@ impl S {
         return &(*this).v;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn g_0(_a0: *mut S) -> Overload {
     return Overload_kMutableOverload;
 }

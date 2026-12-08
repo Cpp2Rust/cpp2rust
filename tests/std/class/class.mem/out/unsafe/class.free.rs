@@ -21,6 +21,12 @@ impl p1_allocation_function_is_static_Allocates {
         return c_malloc(size);
     }
 }
+impl IsNothrowMoveConstructible for p1_allocation_function_is_static_Allocates {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_allocation_function_is_static_Allocates {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut one: *mut i32 =
         (p1_allocation_function_is_static_Allocates::operator_new(::std::mem::size_of::<i32>())
@@ -52,6 +58,12 @@ impl p3_deallocation_function_is_static_Deallocates {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_2)) += 10;
         c_free(ptr);
     }
+}
+impl IsNothrowMoveConstructible for p3_deallocation_function_is_static_Deallocates {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_deallocation_function_is_static_Deallocates {
+    type Type = TrueType;
 }
 pub unsafe fn test_3() {
     let mut one: *mut i32 = ((c_malloc(::std::mem::size_of::<i32>())) as *mut i32);

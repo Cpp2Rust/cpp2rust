@@ -41,6 +41,12 @@ impl S {
         return ((((*this).v) + (i)) + (100));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

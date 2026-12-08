@@ -52,6 +52,12 @@ impl Destructible for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 pub static mut matching_case_runs_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut other_case_runs_5: std::cell::LazyCell<i32> =
@@ -120,6 +126,12 @@ comparisons!(
         )))
     },
 );
+impl IsNothrowMoveConstructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type Type = TrueType;
+}
 pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =

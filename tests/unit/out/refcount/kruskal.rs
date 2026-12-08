@@ -16,6 +16,12 @@ pub struct Edge {
     #[offset(8)]
     pub weight: f64,
 }
+impl IsNothrowMoveConstructible for Edge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Edge {
+    type Type = TrueType;
+}
 pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) -> i32 {
     let pivot: Ptr<Edge> = ({ (*arr.upgrade().deref()).decay().offset((start as usize)) });
     let mut count: i32 = 0;
@@ -222,6 +228,12 @@ impl DisjointSet {
         field!(this, n).write(0_i32);
     }
 }
+impl IsNothrowMoveConstructible for DisjointSet {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for DisjointSet {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -242,6 +254,12 @@ impl Graph {
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);
     }
+}
+impl IsNothrowMoveConstructible for Graph {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Graph {
+    type Type = FalseType;
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });

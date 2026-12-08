@@ -22,6 +22,12 @@ impl NonCopy {
         (&raw mut (*this).tag).write(0);
     }
 }
+impl IsNothrowMoveConstructible for NonCopy {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonCopy {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

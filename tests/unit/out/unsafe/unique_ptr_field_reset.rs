@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Data {
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for Data {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Data {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
@@ -33,6 +39,12 @@ impl Holder {
         (&raw mut (*this).data).write(None);
         (&raw mut (*this).n).write(0_i32);
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = FalseType;
 }
 pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn pick_holder_1(mut h: *mut Holder) -> *mut Holder {

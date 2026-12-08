@@ -40,6 +40,12 @@ impl Tracked {
         (*o).v = 0;
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }

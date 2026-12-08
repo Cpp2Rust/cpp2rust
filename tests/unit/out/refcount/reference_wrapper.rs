@@ -14,6 +14,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
     ref_.write(val);
 }

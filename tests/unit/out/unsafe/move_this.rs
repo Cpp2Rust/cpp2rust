@@ -48,6 +48,12 @@ impl Chain {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for Chain {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Chain {
+    type Type = TrueType;
+}
 pub unsafe fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = (c.as_ptr() as *mut Chain);
     return (*c).v;

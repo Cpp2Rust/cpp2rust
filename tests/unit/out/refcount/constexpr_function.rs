@@ -32,6 +32,12 @@ impl Flag {
         return (this.with(|__s| __s.v) != 0);
     }
 }
+impl IsNothrowMoveConstructible for Flag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Flag {
+    type Type = TrueType;
+}
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
     assert!(({ Flag::to_bool(f.as_pointer(),) }));
@@ -59,6 +65,12 @@ impl P {
     pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.v);
     }
+}
+impl IsNothrowMoveConstructible for P {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

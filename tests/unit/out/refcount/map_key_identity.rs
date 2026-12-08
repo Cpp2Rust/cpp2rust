@@ -22,6 +22,12 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Key {
+    type Type = TrueType;
+}
 pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
@@ -40,6 +46,12 @@ impl Mapped {
         field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
+}
+impl IsNothrowMoveConstructible for Mapped {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Mapped {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

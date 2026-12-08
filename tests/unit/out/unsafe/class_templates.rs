@@ -39,6 +39,12 @@ impl MyContainer_int_ {
         DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
 }
+impl IsNothrowMoveConstructible for MyContainer_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MyContainer_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -70,6 +76,12 @@ impl MyContainer_char_ {
     pub unsafe fn constructor_1(this: *mut Self) {
         DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
+}
+impl IsNothrowMoveConstructible for MyContainer_char_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MyContainer_char_ {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -103,6 +115,12 @@ impl MyContainer_float_ {
         DefaultConstructible::default_constructor((&raw mut (*this).vec_));
     }
 }
+impl IsNothrowMoveConstructible for MyContainer_float_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MyContainer_float_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_short_ {
@@ -115,6 +133,12 @@ impl Boxed_short_ {
     pub unsafe fn plus(this: *const Self, mut other: i16) -> i16 {
         return ((((*this).value as i32) + (other as i32)) as i16);
     }
+}
+impl IsNothrowMoveConstructible for Boxed_short_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boxed_short_ {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -129,6 +153,12 @@ impl Boxed_int_ {
         return (((*this).value) + (other));
     }
 }
+impl IsNothrowMoveConstructible for Boxed_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boxed_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_long_ {
@@ -142,6 +172,12 @@ impl Boxed_long_ {
         return (((*this).value) + (other));
     }
 }
+impl IsNothrowMoveConstructible for Boxed_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boxed_long_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int__Inner_int_ {
@@ -153,6 +189,12 @@ impl Outer_int__Inner_int_ {
         return (((*this).t as i32) + ((*this).u as i32));
     }
 }
+impl IsNothrowMoveConstructible for Outer_int__Inner_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_int__Inner_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int_ {
@@ -162,6 +204,12 @@ impl Outer_int_ {
     pub unsafe fn with(this: *const Self, mut n: i32) -> Outer_int__Inner_int_ {
         return Outer_int__Inner_int_ { t: (*this).v, u: n };
     }
+}
+impl IsNothrowMoveConstructible for Outer_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_int_ {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -174,6 +222,12 @@ impl Outer_long__Inner_int_ {
         return (((*this).t as i32) + ((*this).u as i32));
     }
 }
+impl IsNothrowMoveConstructible for Outer_long__Inner_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_long__Inner_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long__Inner_char_ {
@@ -185,6 +239,12 @@ impl Outer_long__Inner_char_ {
         return (((*this).t as i32) + ((*this).u as i32));
     }
 }
+impl IsNothrowMoveConstructible for Outer_long__Inner_char_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_long__Inner_char_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long_ {
@@ -195,10 +255,22 @@ impl Outer_long_ {
         return Outer_long__Inner_int_ { t: (*this).v, u: n };
     }
 }
+impl IsNothrowMoveConstructible for Outer_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_long_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Elem {
     pub i: i32,
+}
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

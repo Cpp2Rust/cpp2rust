@@ -19,6 +19,12 @@ impl S {
         (&raw mut (*this).r).write(x);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

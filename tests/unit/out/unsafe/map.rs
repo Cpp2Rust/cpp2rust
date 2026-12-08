@@ -38,6 +38,12 @@ impl Default for Point {
         unsafe { Point { x: 0, y: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

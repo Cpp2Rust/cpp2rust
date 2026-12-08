@@ -14,6 +14,12 @@ pub struct p3_arrow_star_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p3_arrow_star_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_arrow_star_HasTwoInts {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let mut pm: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(p3_arrow_star_HasTwoInts, second) as isize);
@@ -33,6 +39,12 @@ pub fn test_0() {
 pub struct p4_object_expression_sequenced_first_HasValue {
     #[offset(0)]
     pub value: i32,
+}
+impl IsNothrowMoveConstructible for p4_object_expression_sequenced_first_HasValue {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_object_expression_sequenced_first_HasValue {
+    type Type = TrueType;
 }
 thread_local!(
     pub static sequence_1: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -81,6 +93,12 @@ pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
+    type Type = TrueType;
+}
 pub fn test_8() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p6_data_member_of_lvalue_is_lvalue_HasTwoInts,
@@ -125,6 +143,12 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    type Type = TrueType;
+}
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[byte_size(1)]
@@ -134,6 +158,12 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
+impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    type Type = TrueType;
+}
 pub fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,

@@ -18,6 +18,12 @@ impl Celsius {
         (&raw mut (*this).degrees).write(d);
     }
 }
+impl IsNothrowMoveConstructible for Celsius {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Celsius {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Meters {
@@ -49,6 +55,12 @@ comparisons!(
         ((Meters::to_i32(&raw const (*__lhs))) >= (Meters::to_i32(&raw const (*__rhs))))
     },
 );
+impl IsNothrowMoveConstructible for Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Meters {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<Celsius >>)]
@@ -60,6 +72,12 @@ impl Label {
         let c = (c.as_ptr() as *const Celsius);
         (&raw mut (*this).id).write((*c).degrees);
     }
+}
+impl IsNothrowMoveConstructible for Label {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Label {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
@@ -81,6 +99,12 @@ impl Owner {
         (&raw mut (*this).copied).write(0);
     }
 }
+impl IsNothrowMoveConstructible for Owner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Owner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, Celsius)]
@@ -91,6 +115,12 @@ impl Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut c: Celsius) {
         (&raw mut (*this).value).write(c.degrees);
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
@@ -108,6 +138,12 @@ impl Constructor<()> for Fallback {
         Fallback::constructor_1(this, -1_i32);
     }
 }
+impl IsNothrowMoveConstructible for Fallback {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Fallback {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -118,6 +154,12 @@ impl Span {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).total).write(((x) + (y)));
     }
+}
+impl IsNothrowMoveConstructible for Span {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Span {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -130,10 +172,22 @@ impl Gauge {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for Gauge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Gauge {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub hits: i32,
+}
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
@@ -148,6 +202,12 @@ impl Observer {
         (*c).hits.postfix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Observer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Observer {
+    type Type = TrueType;
+}
 impl Tag {
     pub unsafe fn constructor_1_1(this: *mut Self, u: LvalueRef<Const<Celsius>>) {
         let u = (u.as_ptr() as *const Celsius);
@@ -159,6 +219,12 @@ impl Tag {
 #[constructor(constructor_1_1, LvalueRef<Const<Celsius >>)]
 pub struct Tag {
     pub code: i32,
+}
+impl IsNothrowMoveConstructible for Tag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tag {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
@@ -174,6 +240,12 @@ impl Name {
             (*this).len.prefix_inc();
         }
     }
+}
+impl IsNothrowMoveConstructible for Name {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Name {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

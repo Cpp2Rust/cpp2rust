@@ -13,6 +13,12 @@ pub struct Inner {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
@@ -25,6 +31,12 @@ impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).inner).write(None);
     }
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = FalseType;
 }
 pub fn main() {
     unsafe {

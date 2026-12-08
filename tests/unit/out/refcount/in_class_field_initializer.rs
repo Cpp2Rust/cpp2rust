@@ -25,6 +25,12 @@ impl Default for Inner {
         { Inner { x: 3, y: 4 } }
     }
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
@@ -48,6 +54,12 @@ impl S {
         field!(this, d).write(<Inner>::default());
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
@@ -62,6 +74,12 @@ impl Boxed_int_ {
         field!(this, v).write(x);
         field!(this, tag).write(t);
     }
+}
+impl IsNothrowMoveConstructible for Boxed_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boxed_int_ {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

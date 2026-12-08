@@ -26,6 +26,12 @@ impl Default for S_int_ {
         unsafe { S_int_ { x: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for S_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_int_ {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -45,6 +45,12 @@ impl anon_13 {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for anon_13 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_13 {
+    type Type = TrueType;
+}
 thread_local!(
     pub static anon_13: Value<anon_13> = Rc::new(RefCell::new(<anon_13>::default()));
 );
@@ -76,6 +82,12 @@ impl Default for Record_19 {
     fn default() -> Self {
         { Record_19 { id: 100 } }
     }
+}
+impl IsNothrowMoveConstructible for Record_19 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Record_19 {
+    type Type = TrueType;
 }
 thread_local!(
     pub static depth_20: Value<i32> = Rc::new(RefCell::new(3));
@@ -111,6 +123,12 @@ impl Tally_31 {
         return total_32.with(|rc| *rc.borrow());
     }
 }
+impl IsNothrowMoveConstructible for Tally_31 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally_31 {
+    type Type = TrueType;
+}
 thread_local!(
     pub static total_32: Value<i32> = Rc::new(RefCell::new(10));
 );
@@ -123,6 +141,12 @@ pub fn test_33() {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
+impl IsNothrowMoveConstructible for p5_members_of_class_with_external_linkage_Ledger {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p5_members_of_class_with_external_linkage_Ledger {
+    type Type = TrueType;
+}
 pub fn test_36() {
     assert!((balance_35.with(|rc| *rc.borrow()) == 50));
     balance_35.with(|rc| *rc.borrow_mut() = 60);
@@ -205,6 +229,12 @@ impl Default for Entry_52 {
         { Entry_52 { key: 1 } }
     }
 }
+impl IsNothrowMoveConstructible for Entry_52 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_52 {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
@@ -223,6 +253,12 @@ impl Default for Entry_54 {
     fn default() -> Self {
         { Entry_54 { key: 2, value: 30 } }
     }
+}
+impl IsNothrowMoveConstructible for Entry_54 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_54 {
+    type Type = TrueType;
 }
 pub fn test_58() {
     assert!(
@@ -299,6 +335,12 @@ impl anon_62 {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for anon_62 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_62 {
+    type Type = TrueType;
+}
 thread_local!(
     pub static anon_62: Value<anon_62> = Rc::new(RefCell::new(<anon_62>::default()));
 );
@@ -338,6 +380,12 @@ impl Default for Record_65 {
         }
     }
 }
+impl IsNothrowMoveConstructible for Record_65 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Record_65 {
+    type Type = TrueType;
+}
 thread_local!(
     pub static depth_66: Value<i32> = Rc::new(RefCell::new(4));
 );
@@ -372,6 +420,12 @@ impl Tally_67 {
         total_68.with(|rc| *rc.borrow_mut() += (amount * 2));
         return total_68.with(|rc| *rc.borrow());
     }
+}
+impl IsNothrowMoveConstructible for Tally_67 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally_67 {
+    type Type = TrueType;
 }
 thread_local!(
     pub static total_68: Value<i32> = Rc::new(RefCell::new(100));
@@ -428,6 +482,12 @@ impl Default for Entry_71 {
     fn default() -> Self {
         { Entry_71 { key: 400_i64 } }
     }
+}
+impl IsNothrowMoveConstructible for Entry_71 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_71 {
+    type Type = TrueType;
 }
 thread_local!(
     pub static table_57: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));

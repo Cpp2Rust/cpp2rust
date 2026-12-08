@@ -41,6 +41,12 @@ impl Destructible for S {
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, i32)]
@@ -69,6 +75,12 @@ impl Point {
             field!(this, x).with_mut(|__v| *__v = *__v + 100)
         };
     }
+}
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

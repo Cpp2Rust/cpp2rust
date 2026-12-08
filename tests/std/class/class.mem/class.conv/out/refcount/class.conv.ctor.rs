@@ -28,6 +28,12 @@ impl p1_template_constructor_from_own_type_Probe {
         field!(this, value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for p1_template_constructor_from_own_type_Probe {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_template_constructor_from_own_type_Probe {
+    type Type = TrueType;
+}
 pub fn test_0() {
     object!(
         probe,
@@ -52,6 +58,12 @@ impl p1_implicit_conversion_by_constructor_Meters {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
+}
+impl IsNothrowMoveConstructible for p1_implicit_conversion_by_constructor_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_implicit_conversion_by_constructor_Meters {
+    type Type = TrueType;
 }
 pub fn test_1() {
     object!(
@@ -149,6 +161,12 @@ impl p2_explicit_constructor_Celsius {
         field!(this, degrees).write(d);
     }
 }
+impl IsNothrowMoveConstructible for p2_explicit_constructor_Celsius {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_Celsius {
+    type Type = TrueType;
+}
 pub fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
     assert!(({ (*direct.borrow()).degrees } == 3));
@@ -199,6 +217,12 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     #[offset(0)]
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Source {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Source {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
 #[constructor(constructor_2, i32)]
@@ -218,6 +242,12 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     pub fn constructor_2(this: Ptr<Self>, mut f: i32) {
         field!(this, from).write(f);
     }
+}
+impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Target {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Target {
+    type Type = TrueType;
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
     pub fn to_p2_explicit_constructor_and_conversion_function_Target(

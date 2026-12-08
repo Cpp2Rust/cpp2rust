@@ -33,6 +33,12 @@ impl S {
         field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = FalseType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -50,6 +56,12 @@ impl T {
     pub fn constructor_1(this: Ptr<Self>) {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
+}
+impl IsNothrowMoveConstructible for T {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for T {
+    type Type = TrueType;
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({

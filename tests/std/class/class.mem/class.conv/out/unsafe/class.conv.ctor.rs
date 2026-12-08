@@ -28,6 +28,12 @@ impl p1_template_constructor_from_own_type_Probe {
         (&raw mut (*this).value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for p1_template_constructor_from_own_type_Probe {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_template_constructor_from_own_type_Probe {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     object!(
         probe,
@@ -49,6 +55,12 @@ impl p1_implicit_conversion_by_constructor_Meters {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
+}
+impl IsNothrowMoveConstructible for p1_implicit_conversion_by_constructor_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_implicit_conversion_by_constructor_Meters {
+    type Type = TrueType;
 }
 pub unsafe fn test_1() {
     object!(
@@ -108,6 +120,12 @@ impl p2_explicit_constructor_Celsius {
         (&raw mut (*this).degrees).write(d);
     }
 }
+impl IsNothrowMoveConstructible for p2_explicit_constructor_Celsius {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_Celsius {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
     assert!(((direct.degrees) == (3)));
@@ -140,6 +158,12 @@ pub unsafe fn test_2() {
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Source {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Source {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
@@ -158,6 +182,12 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     pub unsafe fn constructor_2(this: *mut Self, mut f: i32) {
         (&raw mut (*this).from).write(f);
     }
+}
+impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Target {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Target {
+    type Type = TrueType;
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
     pub unsafe fn to_p2_explicit_constructor_and_conversion_function_Target(

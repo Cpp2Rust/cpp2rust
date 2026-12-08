@@ -12,6 +12,12 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn operator_not_0(a: Ptr<S>) -> bool {
     return (a.with(|__s| __s.v) == 0);
 }

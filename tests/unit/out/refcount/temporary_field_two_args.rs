@@ -21,6 +21,12 @@ impl Inner {
         DefaultConstructible::default_constructor((field_ptr!(this, values)));
     }
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -39,6 +45,12 @@ impl Outer {
         DefaultConstructible::default_constructor((field_ptr!(this, values)));
         Inner::constructor_1(field_ptr!(this, inner));
     }
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {

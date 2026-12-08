@@ -13,6 +13,12 @@ pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
+    type Type = TrueType;
+}
 pub unsafe fn second_or_null_0(mut choose_second: bool) -> DataMemberPointer {
     return if choose_second {
         DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -70,6 +76,12 @@ impl p7_1_class_prvalue_operands_S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_S {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_1_class_prvalue_operands_S {
+    type Type = TrueType;
+}
 pub unsafe fn make_3(__return: *mut p7_1_class_prvalue_operands_S, mut v: i32) {
     p7_1_class_prvalue_operands_S::constructor_1(__return, v);
     return;
@@ -101,6 +113,12 @@ impl p7_1_class_prvalue_operands_Holder {
             p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*this).held, 4);
         };
     }
+}
+impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_Holder {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_1_class_prvalue_operands_Holder {
+    type Type = TrueType;
 }
 pub unsafe fn test_6() {
     let mut yes: bool = true;

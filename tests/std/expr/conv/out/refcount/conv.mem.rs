@@ -14,6 +14,12 @@ pub struct p1_null_distinct_from_first_member_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p1_null_distinct_from_first_member_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_null_distinct_from_first_member_HasTwoInts {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

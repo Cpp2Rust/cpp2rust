@@ -24,6 +24,12 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
+impl IsNothrowMoveConstructible for p1_default_member_initializer_names_object_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_default_member_initializer_names_object_Holder {
+    type Type = TrueType;
+}
 pub fn test_0() {
     object!(
         holder,
@@ -52,6 +58,12 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((this.with(|__s| __s.value) == (value + 1)));
     }
 }
+impl IsNothrowMoveConstructible for p1_mem_initializer_names_object_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_mem_initializer_names_object_Holder {
+    type Type = TrueType;
+}
 pub fn test_1() {
     object!(
         holder,
@@ -76,6 +88,12 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         cursor.write(this.with(|__s| __s.next.clone()));
         return this.with(|__s| __s.value);
     }
+}
+impl IsNothrowMoveConstructible for p1_this_is_a_copy_of_the_pointer_Node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_this_is_a_copy_of_the_pointer_Node {
+    type Type = TrueType;
 }
 pub fn test_2() {
     let second: Value<p1_this_is_a_copy_of_the_pointer_Node> =

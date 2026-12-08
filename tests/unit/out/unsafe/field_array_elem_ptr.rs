@@ -13,6 +13,12 @@ pub struct Point {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Shape {
@@ -20,6 +26,12 @@ pub struct Shape {
     pub coords: [i32; 4],
     pub points: [Point; 3],
     pub tail: i32,
+}
+impl IsNothrowMoveConstructible for Shape {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Shape {
+    type Type = TrueType;
 }
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
     let mut s: i32 = 0;

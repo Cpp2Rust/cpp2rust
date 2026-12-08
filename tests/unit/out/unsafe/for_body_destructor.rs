@@ -25,6 +25,12 @@ impl Destructible for Guard {
         libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
+impl IsNothrowMoveConstructible for Guard {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Guard {
+    type Type = TrueType;
+}
 pub unsafe fn step_0(i: *mut i32) {
     libc::printf(c"9 ".as_ptr() as *const libc::c_char);
     (*i).prefix_inc();

@@ -43,6 +43,12 @@ impl Movable {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Movable {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Movable {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -74,6 +80,12 @@ impl Holder {
         DefaultConstructible::default_constructor((field_ptr!(this, xs)));
         DefaultConstructible::default_constructor((field_ptr!(this, ys)));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -12,6 +12,12 @@ pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct S {
@@ -22,6 +28,12 @@ pub struct S {
     #[offset(12)]
     #[byte_size(4)]
     pub inner: Inner,
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn operator_deref_0(s: Ptr<S>) -> Ptr<Inner> {
     return field_ptr!(s, inner);

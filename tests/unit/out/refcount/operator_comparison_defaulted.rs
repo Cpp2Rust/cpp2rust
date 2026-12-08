@@ -25,6 +25,12 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Eq {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Eq {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Cmp {
@@ -80,6 +86,12 @@ comparisons!(
         ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for Cmp {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Cmp {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Both {
@@ -123,6 +135,12 @@ comparisons!(
         ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for Both {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Both {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct OrdOnly {
@@ -158,6 +176,12 @@ comparisons!(
         libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
     },
 );
+impl IsNothrowMoveConstructible for OrdOnly {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for OrdOnly {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inner {
@@ -201,6 +225,12 @@ comparisons!(
         ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer {
@@ -256,6 +286,12 @@ comparisons!(
         ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Secondary {
@@ -306,6 +342,12 @@ comparisons!(
         ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for Secondary {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Secondary {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PtrMember {
@@ -353,6 +395,12 @@ comparisons!(
         ({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for PtrMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for PtrMember {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

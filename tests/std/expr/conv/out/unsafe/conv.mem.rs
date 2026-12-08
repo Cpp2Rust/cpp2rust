@@ -13,6 +13,12 @@ pub struct p1_null_distinct_from_first_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p1_null_distinct_from_first_member_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_null_distinct_from_first_member_HasTwoInts {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(

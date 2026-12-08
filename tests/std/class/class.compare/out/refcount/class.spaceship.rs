@@ -112,6 +112,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for p1_memberwise_in_declaration_order_Date {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_memberwise_in_declaration_order_Date {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let earlier: Value<p1_memberwise_in_declaration_order_Date> =
         Rc::new(RefCell::new(p1_memberwise_in_declaration_order_Date {
@@ -301,6 +307,12 @@ comparisons!(
         ({ p2_common_comparison_category_Reading::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for p2_common_comparison_category_Reading {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_common_comparison_category_Reading {
+    type Type = TrueType;
+}
 pub fn test_1() {
     let low: Value<p2_common_comparison_category_Reading> =
         Rc::new(RefCell::new(p2_common_comparison_category_Reading {
@@ -401,6 +413,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for weak_ordering_from_user_operator_Fraction {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for weak_ordering_from_user_operator_Fraction {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let half: Value<weak_ordering_from_user_operator_Fraction> =
         Rc::new(RefCell::new(weak_ordering_from_user_operator_Fraction {
@@ -560,6 +578,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for partial_ordering_from_user_operator_Interval {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for partial_ordering_from_user_operator_Interval {
+    type Type = TrueType;
+}
 pub fn test_3() {
     let early: Value<partial_ordering_from_user_operator_Interval> =
         Rc::new(RefCell::new(partial_ordering_from_user_operator_Interval {

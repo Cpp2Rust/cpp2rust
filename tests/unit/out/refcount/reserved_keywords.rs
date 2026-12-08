@@ -86,11 +86,23 @@ pub struct S {
     #[offset(148)]
     pub vec_: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct type_ {
     #[offset(0)]
     pub v: i32,
+}
+impl IsNothrowMoveConstructible for type_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for type_ {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -98,6 +110,12 @@ pub struct loop_ {
     #[offset(0)]
     #[byte_size(4)]
     pub t: type_,
+}
+impl IsNothrowMoveConstructible for loop_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for loop_ {
+    type Type = TrueType;
 }
 pub fn foo_0(
     mut as_: i32,

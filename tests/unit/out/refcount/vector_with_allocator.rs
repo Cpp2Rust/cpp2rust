@@ -17,6 +17,12 @@ impl TestAllocator_int_ {
         p.delete();
     }
 }
+impl IsNothrowMoveConstructible for TestAllocator_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TestAllocator_int_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
@@ -27,6 +33,12 @@ impl TestAllocator_double_ {
     pub fn deallocate(this: Ptr<Self>, mut p: Ptr<f64>, mut _a1: usize) {
         p.delete();
     }
+}
+impl IsNothrowMoveConstructible for TestAllocator_double_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TestAllocator_double_ {
+    type Type = TrueType;
 }
 pub fn copy_0(copy_vector: CxxVector<i32, TestAllocator_int_>) {
     let copy_vector: Value<CxxVector<i32, TestAllocator_int_>> = Rc::new(RefCell::new(copy_vector));

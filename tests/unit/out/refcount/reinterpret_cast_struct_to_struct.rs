@@ -14,6 +14,12 @@ pub struct Point {
     #[offset(4)]
     pub y: u32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -21,6 +27,12 @@ pub struct Pair {
     pub first: u32,
     #[offset(4)]
     pub second: u32,
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

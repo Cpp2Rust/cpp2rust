@@ -12,10 +12,22 @@ use std::rc::Rc;
 pub struct Inner {
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer {
     pub p: *mut Inner,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub static mut alpha_0: std::cell::LazyCell<Inner> =
     std::cell::LazyCell::new(|| unsafe { Inner { value: 1 } });

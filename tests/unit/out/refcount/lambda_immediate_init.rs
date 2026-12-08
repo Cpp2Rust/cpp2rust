@@ -40,6 +40,12 @@ impl Default for S {
         }
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 thread_local!(
     pub static g_1: Value<i32> = Rc::new(RefCell::new(
         ({

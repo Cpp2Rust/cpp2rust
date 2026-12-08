@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Val {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Val {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Val {
+    type Type = TrueType;
+}
 pub unsafe fn sum_0(mut a: Val, mut b: Val) -> i32 {
     return ((a.x) + (b.x));
 }

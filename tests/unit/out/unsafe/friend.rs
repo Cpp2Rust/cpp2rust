@@ -33,6 +33,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for V {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for V {
+    type Type = TrueType;
+}
 pub unsafe fn get_4(w: *const W_int_) -> i32 {
     return (*w).x;
 }
@@ -40,6 +46,12 @@ pub unsafe fn get_4(w: *const W_int_) -> i32 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct W_int_ {
     pub x: i32,
+}
+impl IsNothrowMoveConstructible for W_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for W_int_ {
+    type Type = TrueType;
 }
 pub unsafe fn get_5(w: *const W_long_) -> i64 {
     return (*w).x;
@@ -49,10 +61,22 @@ pub unsafe fn get_5(w: *const W_long_) -> i64 {
 pub struct W_long_ {
     pub x: i64,
 }
+impl IsNothrowMoveConstructible for W_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for W_long_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct D {
     pub x: i32,
+}
+impl IsNothrowMoveConstructible for D {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for D {
+    type Type = TrueType;
 }
 pub unsafe fn declared_then_defined_6(d: *const D) -> i32 {
     return (((*d).x) + (1));

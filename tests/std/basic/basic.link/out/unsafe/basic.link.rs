@@ -43,6 +43,12 @@ pub union anon_13 {
     pub whole: i32,
     pub fraction: f32,
 }
+impl IsNothrowMoveConstructible for anon_13 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_13 {
+    type Type = TrueType;
+}
 pub static mut anon_13: std::cell::LazyCell<anon_13> =
     std::cell::LazyCell::new(|| unsafe { <anon_13>::default() });
 pub unsafe fn test_14() {
@@ -70,6 +76,12 @@ impl Default for Record_19 {
     fn default() -> Self {
         unsafe { Record_19 { id: 100 } }
     }
+}
+impl IsNothrowMoveConstructible for Record_19 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Record_19 {
+    type Type = TrueType;
 }
 pub static mut depth_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 pub unsafe fn test_21() {
@@ -103,6 +115,12 @@ impl Tally_31 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_32));
     }
 }
+impl IsNothrowMoveConstructible for Tally_31 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally_31 {
+    type Type = TrueType;
+}
 pub static mut total_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn test_33() {
     let mut tally: Tally_31 = <Tally_31>::default();
@@ -113,6 +131,12 @@ pub unsafe fn test_33() {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
+impl IsNothrowMoveConstructible for p5_members_of_class_with_external_linkage_Ledger {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p5_members_of_class_with_external_linkage_Ledger {
+    type Type = TrueType;
+}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) = 60;
@@ -188,6 +212,12 @@ impl Default for Entry_52 {
         unsafe { Entry_52 { key: 1 } }
     }
 }
+impl IsNothrowMoveConstructible for Entry_52 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_52 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -204,6 +234,12 @@ impl Default for Entry_54 {
     fn default() -> Self {
         unsafe { Entry_54 { key: 2, value: 30 } }
     }
+}
+impl IsNothrowMoveConstructible for Entry_54 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_54 {
+    type Type = TrueType;
 }
 pub unsafe fn test_58() {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_57))[(1) as usize]) == (2)));
@@ -262,6 +298,12 @@ pub union anon_62 {
     pub whole: i32,
     pub fraction: f32,
 }
+impl IsNothrowMoveConstructible for anon_62 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_62 {
+    type Type = TrueType;
+}
 pub static mut anon_62: std::cell::LazyCell<anon_62> =
     std::cell::LazyCell::new(|| unsafe { <anon_62>::default() });
 pub unsafe fn set_whole_in_b_15(mut value: i32) {
@@ -296,6 +338,12 @@ impl Default for Record_65 {
         }
     }
 }
+impl IsNothrowMoveConstructible for Record_65 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Record_65 {
+    type Type = TrueType;
+}
 pub static mut depth_66: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 pub unsafe fn bump_in_b_22() -> i32 {
     return bump_64();
@@ -325,6 +373,12 @@ impl Tally_67 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68)) += ((amount) * (2));
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68));
     }
+}
+impl IsNothrowMoveConstructible for Tally_67 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally_67 {
+    type Type = TrueType;
 }
 pub static mut total_68: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn add_in_b_34(mut amount: i32) -> i32 {
@@ -370,6 +424,12 @@ impl Default for Entry_71 {
     fn default() -> Self {
         unsafe { Entry_71 { key: 400_i64 } }
     }
+}
+impl IsNothrowMoveConstructible for Entry_71 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry_71 {
+    type Type = TrueType;
 }
 pub static mut table_57: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [1, 2, 3] });

@@ -23,6 +23,12 @@ impl PtrCtor_unsigned_long_ {
         field!(this, v).write((elem!(p, 1).read()));
     }
 }
+impl IsNothrowMoveConstructible for PtrCtor_unsigned_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for PtrCtor_unsigned_long_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<u64 >>)]
 #[byte_size(8)]
@@ -35,6 +41,12 @@ impl RefCtor_unsigned_long_ {
         let x = x.as_pointer();
         field!(this, v).write((x.read()).wrapping_add(1_u64));
     }
+}
+impl IsNothrowMoveConstructible for RefCtor_unsigned_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefCtor_unsigned_long_ {
+    type Type = TrueType;
 }
 pub fn neg_ll_1() -> i64 {
     return -9000000_i64;

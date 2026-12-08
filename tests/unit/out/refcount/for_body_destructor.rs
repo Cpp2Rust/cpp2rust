@@ -25,6 +25,12 @@ impl Destructible for Guard {
         printf!(b"%d ", this.with(|__s| __s.digit));
     }
 }
+impl IsNothrowMoveConstructible for Guard {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Guard {
+    type Type = TrueType;
+}
 pub fn step_0(i: Ptr<i32>) {
     printf!(b"9 ");
     i.with_mut(|__v| {

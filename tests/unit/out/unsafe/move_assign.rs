@@ -35,6 +35,12 @@ impl MoveAssignable for MoveOnly {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
@@ -64,6 +70,12 @@ impl Default for ConstMoveAssign {
     fn default() -> Self {
         unsafe { ConstMoveAssign { mark: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for ConstMoveAssign {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ConstMoveAssign {
+    type Type = FalseType;
 }
 pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));

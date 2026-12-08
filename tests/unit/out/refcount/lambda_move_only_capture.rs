@@ -44,6 +44,12 @@ impl Destructible for Owner {
         this.with(|__s| __s.p.clone()).delete();
     }
 }
+impl IsNothrowMoveConstructible for Owner {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Owner {
+    type Type = FalseType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

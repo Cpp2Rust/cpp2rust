@@ -36,6 +36,12 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
         { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
     }
 }
+impl IsNothrowMoveConstructible for p1_member_hides_namespace_variable_HasBalance {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_member_hides_namespace_variable_HasBalance {
+    type Type = TrueType;
+}
 pub fn test_1() {
     let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
         <p1_member_hides_namespace_variable_HasBalance>::default(),
@@ -73,6 +79,12 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
+}
+impl IsNothrowMoveConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    type Type = TrueType;
 }
 thread_local!(
     pub static initial_3: Value<i32> = Rc::new(RefCell::new(6));

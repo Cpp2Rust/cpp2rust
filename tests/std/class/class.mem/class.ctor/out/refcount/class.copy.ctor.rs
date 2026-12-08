@@ -20,6 +20,12 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
         field!(this, value).write(value);
     }
 }
+impl IsNothrowMoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    type Type = FalseType;
+}
 pub fn pass_0(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -101,6 +107,12 @@ impl p14_array_member_copied_elementwise_S {
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_S {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p14_array_member_copied_elementwise_S {
+    type Type = TrueType;
+}
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(8)]
@@ -111,6 +123,12 @@ pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: Box<[p14_array_member_copied_elementwise_S]>,
 }
 impl p14_array_member_copied_elementwise_WithArray {}
+impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithArray {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p14_array_member_copied_elementwise_WithArray {
+    type Type = TrueType;
+}
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(16)]
@@ -121,6 +139,12 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: Box<[Box<[p14_array_member_copied_elementwise_S]>]>,
 }
 impl p14_array_member_copied_elementwise_WithGrid {}
+impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithGrid {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p14_array_member_copied_elementwise_WithGrid {
+    type Type = TrueType;
+}
 pub fn pass_through_5(
     __return: Ptr<p14_array_member_copied_elementwise_WithArray>,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,

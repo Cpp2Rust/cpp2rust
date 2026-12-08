@@ -33,6 +33,12 @@ impl StructWithCtor {
         return field_ptr!(this, x2_);
     }
 }
+impl IsNothrowMoveConstructible for StructWithCtor {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for StructWithCtor {
+    type Type = TrueType;
+}
 pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     return (x).clone();
 }
@@ -47,6 +53,12 @@ impl Value_ {
     pub fn constructor_1(this: Ptr<Self>, mut u: i32) {
         field!(this, v).write(u);
     }
+}
+impl IsNothrowMoveConstructible for Value_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Value_ {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -64,6 +76,12 @@ impl Ptr_ {
         Value_::constructor_1(field_ptr!(this, v1), 11);
         Value_::constructor_1(field_ptr!(this, v2), 22);
     }
+}
+impl IsNothrowMoveConstructible for Ptr_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Ptr_ {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct S {
     pub v: u32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn operator_add_assign_0(a: *mut S, b: *const S) -> *mut S {
     (*a).v = ((*a).v).wrapping_add((*b).v);
     return a;

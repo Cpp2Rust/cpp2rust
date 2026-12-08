@@ -35,6 +35,12 @@ impl Counted {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 pub fn make_counted_1(__return: Ptr<Counted>) {
     Counted::constructor_1(__return.clone(), 5, 6);
     return;

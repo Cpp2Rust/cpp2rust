@@ -13,6 +13,12 @@ pub struct pair {
     pub a: i32,
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for pair {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -32,6 +32,12 @@ impl Holder {
         return ((*this).f).unwrap()(x);
     }
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

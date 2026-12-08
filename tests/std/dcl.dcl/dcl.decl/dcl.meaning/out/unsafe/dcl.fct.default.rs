@@ -72,6 +72,12 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
         unsafe { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
     }
 }
+impl IsNothrowMoveConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {
+    type Type = TrueType;
+}
 pub unsafe fn test_11() {
     let mut object: p9_static_member_hides_namespace_variable_HasStaticStep =
         <p9_static_member_hides_namespace_variable_HasStaticStep>::default();
@@ -118,6 +124,12 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
         p9_evaluated_each_time_called_Widget::constructor_1(this, count_default_13());
     }
 }
+impl IsNothrowMoveConstructible for p9_evaluated_each_time_called_Widget {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_evaluated_each_time_called_Widget {
+    type Type = TrueType;
+}
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
@@ -146,6 +158,12 @@ impl Default for p9_evaluated_each_time_called_Account {
     fn default() -> Self {
         unsafe { p9_evaluated_each_time_called_Account { balance: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for p9_evaluated_each_time_called_Account {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_evaluated_each_time_called_Account {
+    type Type = TrueType;
 }
 pub unsafe fn test_17() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) = 0;
@@ -201,6 +219,12 @@ impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {
         return ((a) * (b));
     }
+}
+impl IsNothrowMoveConstructible for p9_not_part_of_the_type_Scale {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_not_part_of_the_type_Scale {
+    type Type = TrueType;
 }
 pub unsafe fn descending_19(a: *const i32, b: *const i32) -> bool {
     return ((*a) > (*b));

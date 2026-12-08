@@ -26,6 +26,12 @@ impl Destructible for Tracker {
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
+impl IsNothrowMoveConstructible for Tracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracker {
+    type Type = TrueType;
+}
 thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({

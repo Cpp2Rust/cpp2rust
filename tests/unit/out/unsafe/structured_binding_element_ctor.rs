@@ -33,6 +33,12 @@ impl Elem {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
@@ -41,6 +47,12 @@ pub struct Two {
     pub b: Elem,
 }
 impl Two {}
+impl IsNothrowMoveConstructible for Two {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Two {
+    type Type = TrueType;
+}
 pub unsafe fn make_two_2(__return: *mut Two) {
     {
         Elem::constructor_1(&raw mut (*__return).a, 1);

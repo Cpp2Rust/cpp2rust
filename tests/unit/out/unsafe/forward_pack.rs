@@ -42,6 +42,12 @@ impl Tracked {
         (*o).v = 0;
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -106,6 +112,12 @@ pub struct Pair {
     pub b: Tracked,
 }
 impl Pair {}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub unsafe fn forward_pack_into_ctor_8(
     __return: *mut Pair,
     args_0: *mut Tracked,

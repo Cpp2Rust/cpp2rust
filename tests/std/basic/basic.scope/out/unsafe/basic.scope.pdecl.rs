@@ -25,6 +25,12 @@ pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for p1_own_address_in_initializer_SelfLinked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_own_address_in_initializer_SelfLinked {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut node: p1_own_address_in_initializer_SelfLinked =
         p1_own_address_in_initializer_SelfLinked {
@@ -83,6 +89,12 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
         (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
         assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
     }
+}
+impl IsNothrowMoveConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
+    type Type = TrueType;
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {
     return c"plain_function".as_ptr();

@@ -32,6 +32,12 @@ impl Destructible for Tracker {
         );
     }
 }
+impl IsNothrowMoveConstructible for Tracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracker {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -48,10 +54,22 @@ pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
+impl IsNothrowMoveConstructible for HoldsTracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HoldsTracker {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TriviallyDestructible {
     pub value: i32,
+}
+impl IsNothrowMoveConstructible for TriviallyDestructible {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TriviallyDestructible {
+    type Type = TrueType;
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -142,6 +160,12 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
+impl IsNothrowMoveConstructible for p3_reverse_completion_order_WithStaticMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_reverse_completion_order_WithStaticMember {
+    type Type = TrueType;
+}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {

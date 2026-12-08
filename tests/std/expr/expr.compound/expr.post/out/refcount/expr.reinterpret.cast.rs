@@ -24,11 +24,23 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p10_null_converts_to_null_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p10_null_converts_to_null_HasTwoInts {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p10_null_converts_to_null_HasChar {
     #[offset(0)]
     pub character: i8,
+}
+impl IsNothrowMoveConstructible for p10_null_converts_to_null_HasChar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p10_null_converts_to_null_HasChar {
+    type Type = TrueType;
 }
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::null();
@@ -43,11 +55,23 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p10_2_data_member_round_trip_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p10_2_data_member_round_trip_HasTwoInts {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p10_2_data_member_round_trip_HasChar {
     #[offset(0)]
     pub character: i8,
+}
+impl IsNothrowMoveConstructible for p10_2_data_member_round_trip_HasChar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p10_2_data_member_round_trip_HasChar {
+    type Type = TrueType;
 }
 pub fn test_2() {
     let mut converted: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

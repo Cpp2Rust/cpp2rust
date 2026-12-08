@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct StackArray {
     pub arr: [*mut i32; 3],
 }
+impl IsNothrowMoveConstructible for StackArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for StackArray {
+    type Type = TrueType;
+}
 pub unsafe fn IncrementAll_0(s: *mut StackArray) {
     {
         let mut i: i32 = 0;

@@ -21,6 +21,12 @@ impl p13_3_member_reads_earlier_member_Pair {
         field!(this, second).write((this.with(|__s| __s.first) + 1));
     }
 }
+impl IsNothrowMoveConstructible for p13_3_member_reads_earlier_member_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p13_3_member_reads_earlier_member_Pair {
+    type Type = TrueType;
+}
 pub fn test_0() {
     object!(
         pair,

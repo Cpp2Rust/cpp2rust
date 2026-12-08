@@ -25,6 +25,12 @@ impl S {
         (&raw mut (*this).n).write([x, ((x) + (1))]);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -40,6 +46,12 @@ impl T {
     pub unsafe fn constructor_1(this: *mut Self) {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
+}
+impl IsNothrowMoveConstructible for T {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for T {
+    type Type = TrueType;
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
     return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32) + ((*s).n[(0) as usize]))

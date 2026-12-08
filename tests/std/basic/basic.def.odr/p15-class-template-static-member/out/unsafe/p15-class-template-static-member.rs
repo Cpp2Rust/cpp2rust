@@ -52,6 +52,12 @@ impl Destructible for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -69,6 +75,12 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct HasStaticMember_int_ {}
+impl IsNothrowMoveConstructible for HasStaticMember_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasStaticMember_int_ {
+    type Type = TrueType;
+}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -86,6 +98,12 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct HasStaticMember_long_ {}
+impl IsNothrowMoveConstructible for HasStaticMember_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasStaticMember_long_ {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

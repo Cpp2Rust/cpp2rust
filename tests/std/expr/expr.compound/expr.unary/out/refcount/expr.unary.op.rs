@@ -20,6 +20,12 @@ impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
         (*calls_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let mut object_pointer: Ptr<i32> = (shared_0.with(|v| v.as_pointer()));
     assert!(((object_pointer.read()) == 3));
@@ -43,6 +49,16 @@ impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     ) -> i32 {
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
+}
+impl IsNothrowMoveConstructible
+    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
+{
+    type Type = TrueType;
 }
 pub fn test_3() {
     let mut function_pointer: FnPtr<
@@ -77,6 +93,16 @@ impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     pub fn unqualified(this: Ptr<Self>) -> Ptr<i32> {
         return (field_ptr!(this, value));
     }
+}
+impl IsNothrowMoveConstructible
+    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
+{
+    type Type = TrueType;
 }
 pub fn test_4() {
     let first: Value<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember> =

@@ -34,6 +34,12 @@ impl Elem {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

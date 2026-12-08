@@ -18,6 +18,12 @@ impl S {
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

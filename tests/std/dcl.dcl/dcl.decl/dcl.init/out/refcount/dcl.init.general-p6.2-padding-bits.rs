@@ -14,6 +14,12 @@ pub struct p6_2_zero_initialized_padding_Padded {
     #[offset(4)]
     pub number: i32,
 }
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_Padded {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_padding_Padded {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
@@ -21,6 +27,12 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     pub number: i32,
     #[offset(4)]
     pub letter: i8,
+}
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_TailPadded {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_padding_TailPadded {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
@@ -32,6 +44,12 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub inner: p6_2_zero_initialized_padding_Padded,
     #[offset(12)]
     pub small: i16,
+}
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_HoldsPadded {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_padding_HoldsPadded {
+    type Type = TrueType;
 }
 thread_local!(
     pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(

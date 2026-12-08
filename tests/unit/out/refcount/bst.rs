@@ -18,6 +18,12 @@ pub struct node_t {
     #[offset(16)]
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for node_t {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for node_t {
+    type Type = TrueType;
+}
 pub fn find_0(mut node: Ptr<node_t>, mut value: i32) -> Ptr<node_t> {
     if ({ value } < { node.with(|__s| __s.value) })
         && (!((node.with(|__s| __s.left.clone())).is_null()))

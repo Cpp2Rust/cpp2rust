@@ -36,6 +36,12 @@ impl Access_S_ {
         return (r.with(|__s| __s.base) + 3);
     }
 }
+impl IsNothrowMoveConstructible for Access_S_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Access_S_ {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -119,11 +125,23 @@ impl S {
         return ((this.with(|__s| __s.base) + x) + (2 as i32));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Box_ {
     #[offset(0)]
     pub v: i32,
+}
+impl IsNothrowMoveConstructible for Box_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Box_ {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

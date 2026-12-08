@@ -21,6 +21,12 @@ impl Pair {
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

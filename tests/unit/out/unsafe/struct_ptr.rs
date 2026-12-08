@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct XX {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for XX {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for XX {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

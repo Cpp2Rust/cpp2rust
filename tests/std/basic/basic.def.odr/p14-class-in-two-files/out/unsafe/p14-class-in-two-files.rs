@@ -52,6 +52,12 @@ impl Destructible for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -66,6 +72,12 @@ impl Destructible for AssertsDtorCountAtExit {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
         );
     }
+}
+impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
 }
 pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
     std::cell::LazyCell::new(|| unsafe {
@@ -98,6 +110,12 @@ impl HasInlineMembers {
     pub unsafe fn instance() -> *mut LifetimeTracked {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_6));
     }
+}
+impl IsNothrowMoveConstructible for HasInlineMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasInlineMembers {
+    type Type = TrueType;
 }
 static mut local_6: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {

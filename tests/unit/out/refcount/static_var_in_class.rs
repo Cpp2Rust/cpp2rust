@@ -17,6 +17,12 @@ impl C {
         return inner_const_0.with(|rc| *rc.borrow());
     }
 }
+impl IsNothrowMoveConstructible for C {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for C {
+    type Type = TrueType;
+}
 thread_local!(
     pub static inner_const_1: Value<i32> = Rc::new(RefCell::new(2));
 );
@@ -29,6 +35,12 @@ impl S {
     pub fn f() -> i32 {
         return counter_2.with(|rc| *rc.borrow());
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(10));

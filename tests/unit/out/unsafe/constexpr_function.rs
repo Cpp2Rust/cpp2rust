@@ -32,6 +32,12 @@ impl Flag {
         return (((*this).v) != (0));
     }
 }
+impl IsNothrowMoveConstructible for Flag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Flag {
+    type Type = TrueType;
+}
 pub unsafe fn use_4(mut f: Flag) -> i32 {
     assert!(Flag::to_bool(&raw const f,));
     return f.v;
@@ -57,6 +63,12 @@ impl P {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).v;
     }
+}
+impl IsNothrowMoveConstructible for P {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

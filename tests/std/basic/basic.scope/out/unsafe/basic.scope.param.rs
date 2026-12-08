@@ -24,6 +24,16 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
         return (((*this).amount) + (amount));
     }
 }
+impl IsNothrowMoveConstructible
+    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
+{
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     object!(
         object,

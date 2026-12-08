@@ -17,6 +17,12 @@ impl p2_non_const_conversion_function_Gauge {
         return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
+impl IsNothrowMoveConstructible for p2_non_const_conversion_function_Gauge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_non_const_conversion_function_Gauge {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let gauge: Value<p2_non_const_conversion_function_Gauge> =
         Rc::new(RefCell::new(p2_non_const_conversion_function_Gauge {
@@ -73,6 +79,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for p2_implicit_conversion_function_Ratio {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_implicit_conversion_function_Ratio {
+    type Type = TrueType;
+}
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {
@@ -134,6 +146,12 @@ impl p2_explicit_conversion_function_Flag {
         return (this.with(|__s| __s.value) != 0);
     }
 }
+impl IsNothrowMoveConstructible for p2_explicit_conversion_function_Flag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_conversion_function_Flag {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let on: Value<p2_explicit_conversion_function_Flag> =
         Rc::new(RefCell::new(p2_explicit_conversion_function_Flag {
@@ -172,6 +190,12 @@ impl p2_conversion_function_to_class_Celsius {
         field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
+impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Celsius {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p2_conversion_function_to_class_Celsius {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_conversion_function_to_class_Kelvin {
@@ -189,6 +213,12 @@ impl p2_conversion_function_to_class_Kelvin {
         );
         return;
     }
+}
+impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Kelvin {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_conversion_function_to_class_Kelvin {
+    type Type = TrueType;
 }
 pub fn test_3() {
     let kelvin: Value<p2_conversion_function_to_class_Kelvin> =
@@ -217,6 +247,12 @@ impl p1_conversion_function_to_reference_Holder {
     pub fn to_pmuti32(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this, value);
     }
+}
+impl IsNothrowMoveConstructible for p1_conversion_function_to_reference_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_conversion_function_to_reference_Holder {
+    type Type = TrueType;
 }
 pub fn test_4() {
     let holder: Value<p1_conversion_function_to_reference_Holder> =

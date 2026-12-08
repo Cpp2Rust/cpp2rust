@@ -40,6 +40,12 @@ comparisons!(
     Key,
     is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
+impl IsNothrowMoveConstructible for Key {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Key {
+    type Type = TrueType;
+}
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::constructor_1(__return, k);

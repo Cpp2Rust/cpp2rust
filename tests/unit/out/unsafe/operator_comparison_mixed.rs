@@ -176,6 +176,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_0(mut a: i32, b: *const S) -> bool {
     return ((a) == ((*b).v));
 }

@@ -29,6 +29,12 @@ impl Destructible for Tracker {
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
+impl IsNothrowMoveConstructible for Tracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracker {
+    type Type = TrueType;
+}
 #[derive(
     Clone,
     CppRecord,
@@ -47,11 +53,23 @@ pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
+impl IsNothrowMoveConstructible for HoldsTracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HoldsTracker {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
     pub value: i32,
+}
+impl IsNothrowMoveConstructible for TriviallyDestructible {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TriviallyDestructible {
+    type Type = TrueType;
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
@@ -139,6 +157,12 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
+impl IsNothrowMoveConstructible for p3_reverse_completion_order_WithStaticMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_reverse_completion_order_WithStaticMember {
+    type Type = TrueType;
+}
 thread_local!(
     pub static member_10: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({

@@ -33,6 +33,12 @@ impl Access_S_ {
         return (((*r).base) + (3));
     }
 }
+impl IsNothrowMoveConstructible for Access_S_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Access_S_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
@@ -118,10 +124,22 @@ impl S {
         return ((((*this).base) + (x)) + (2 as i32));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Box_ {
     pub v: i32,
+}
+impl IsNothrowMoveConstructible for Box_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Box_ {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -13,10 +13,22 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: DataMemberPointer,
+}
+impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
+    type Type = TrueType;
 }
 pub static mut static_pm_0: std::cell::LazyCell<DataMemberPointer> =
     std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
@@ -115,6 +127,12 @@ pub struct p6_2_zero_initialized_class_Inner {
     pub real: f64,
     pub pointer: *mut i32,
 }
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_class_Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_2_zero_initialized_class_Outer {
@@ -122,6 +140,12 @@ pub struct p6_2_zero_initialized_class_Outer {
     pub inner: p6_2_zero_initialized_class_Inner,
     pub numbers: [i32; 3],
     pub inners: [p6_2_zero_initialized_class_Inner; 2],
+}
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_class_Outer {
+    type Type = TrueType;
 }
 pub static mut static_outer_13: std::cell::LazyCell<p6_2_zero_initialized_class_Outer> =
     std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_class_Outer>::default() });
@@ -173,6 +197,12 @@ pub union p6_3_zero_initialized_union_Number {
     pub integer: i32,
     pub bytes: [libc::c_char; 8],
 }
+impl IsNothrowMoveConstructible for p6_3_zero_initialized_union_Number {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_3_zero_initialized_union_Number {
+    type Type = TrueType;
+}
 pub static mut static_number_16: std::cell::LazyCell<p6_3_zero_initialized_union_Number> =
     std::cell::LazyCell::new(|| unsafe { <p6_3_zero_initialized_union_Number>::default() });
 pub unsafe fn test_17() {
@@ -186,6 +216,12 @@ pub unsafe fn test_17() {
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p6_4_zero_initialized_array_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_4_zero_initialized_array_Pair {
+    type Type = TrueType;
 }
 pub static mut static_numbers_18: std::cell::LazyCell<[i32; 4]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 4] });
@@ -295,6 +331,12 @@ impl p7_2_default_initialized_array_S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p7_2_default_initialized_array_S {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_2_default_initialized_array_S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
@@ -311,6 +353,12 @@ impl p7_2_default_initialized_array_WithArray {
             );
         }
     }
+}
+impl IsNothrowMoveConstructible for p7_2_default_initialized_array_WithArray {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_2_default_initialized_array_WithArray {
+    type Type = TrueType;
 }
 pub unsafe fn test_23() {
     let mut items: [p7_2_default_initialized_array_S; 3] = ZeroInitialization::zero_init();
@@ -382,6 +430,12 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -397,6 +451,12 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
         unsafe { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
+}
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
@@ -419,6 +479,12 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    type Type = TrueType;
 }
 pub unsafe fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =

@@ -12,6 +12,12 @@ pub struct p4_reference_const_cast_Pair {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for p4_reference_const_cast_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_reference_const_cast_Pair {
+    type Type = TrueType;
+}
 pub fn take_0(r: Ptr<i32>) {
     r.write(8);
 }

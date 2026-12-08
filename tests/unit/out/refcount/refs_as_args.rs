@@ -36,6 +36,12 @@ pub struct Val {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Val {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Val {
+    type Type = TrueType;
+}
 pub fn sum_1(mut a: Val, mut b: Val) -> i32 {
     return (a.x + b.x);
 }

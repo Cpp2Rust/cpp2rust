@@ -12,6 +12,12 @@ pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
+impl IsNothrowMoveConstructible for Chunk {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Chunk {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Writer {
@@ -21,6 +27,12 @@ pub struct Writer {
     #[offset(8)]
     #[byte_size(4)]
     pub chunk: Chunk,
+}
+impl IsNothrowMoveConstructible for Writer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Writer {
+    type Type = TrueType;
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -40,6 +52,12 @@ impl JPEGData {
         DefaultConstructible::default_constructor((field_ptr!(this, com_data)));
         DefaultConstructible::default_constructor((field_ptr!(this, app_data)));
     }
+}
+impl IsNothrowMoveConstructible for JPEGData {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for JPEGData {
+    type Type = TrueType;
 }
 pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
     {
@@ -181,6 +199,12 @@ impl Default for Pair {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
     {
@@ -369,6 +393,12 @@ impl Bytes {
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
+impl IsNothrowMoveConstructible for Bytes {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bytes {
+    type Type = TrueType;
+}
 pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(CxxVector::data(
         (CxxVector::element(((v).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
@@ -408,6 +438,12 @@ pub struct Plain {
     #[array_len(2)]
     pub b: Box<[f64]>,
 }
+impl IsNothrowMoveConstructible for Plain {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Plain {
+    type Type = TrueType;
+}
 pub fn emplace_plain_15(mut v: Ptr<CxxVector<Plain>>) {
     let p: Value<Plain> = Rc::new(RefCell::new(Plain {
         a: 1,
@@ -441,6 +477,12 @@ impl Counted {
             ({ (*all_counted_16.with(Value::clone).borrow()).clone() }).bind_lvalue_const(),
         ));
     }
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<CxxVector<Counted>>) {

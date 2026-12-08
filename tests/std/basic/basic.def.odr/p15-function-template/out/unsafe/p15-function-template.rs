@@ -52,6 +52,12 @@ impl Destructible for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -66,6 +72,12 @@ impl Destructible for AssertsDtorCountAtExit {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
         );
     }
+}
+impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AssertsDtorCountAtExit {
+    type Type = TrueType;
 }
 pub unsafe fn count_4() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)).prefix_inc());
@@ -151,6 +163,12 @@ unsafe fn main_0() -> i32 {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_14 {}
+impl IsNothrowMoveConstructible for S_14 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_14 {
+    type Type = TrueType;
+}
 pub unsafe fn count_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
 }
@@ -180,6 +198,12 @@ pub unsafe fn b_count_local_15() -> i32 {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_21 {}
+impl IsNothrowMoveConstructible for S_21 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_21 {
+    type Type = TrueType;
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);
     std::cell::LazyCell::force(&*&raw const copyCount_1);

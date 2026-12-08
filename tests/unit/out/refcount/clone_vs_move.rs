@@ -12,6 +12,12 @@ pub struct Bar {
     #[offset(0)]
     pub w: i32,
 }
+impl IsNothrowMoveConstructible for Bar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bar {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Foo {
@@ -31,6 +37,12 @@ pub struct Foo {
     #[byte_size(4)]
     pub bar: Bar,
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Refs {
@@ -40,6 +52,12 @@ pub struct Refs {
     #[offset(8)]
     #[byte_size(8)]
     pub b: Ptr<i32>,
+}
+impl IsNothrowMoveConstructible for Refs {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Refs {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

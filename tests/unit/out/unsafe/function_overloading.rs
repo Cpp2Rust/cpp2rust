@@ -33,6 +33,12 @@ impl Foo {
     pub unsafe fn method2_5(this: *const Self, mut x: i32, mut y: i32) {}
     pub unsafe fn method2_6(this: *const Self, mut x: f64, mut y: f64) {}
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 pub unsafe fn func_5(mut x: i32) -> i32 {
     return 1;
 }

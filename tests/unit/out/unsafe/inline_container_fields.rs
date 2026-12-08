@@ -24,6 +24,12 @@ impl Elem {
         DefaultConstructible::default_constructor((&raw mut (*this).coeffs));
     }
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -44,6 +50,12 @@ impl State {
         DefaultConstructible::default_constructor((&raw mut (*this).elems));
         DefaultConstructible::default_constructor((&raw mut (*this).rows));
     }
+}
+impl IsNothrowMoveConstructible for State {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for State {
+    type Type = TrueType;
 }
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
     let mut s: i32 = 0;
@@ -154,6 +166,12 @@ impl Default for Counted {
     fn default() -> Self {
         unsafe { Counted { v: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -46,6 +46,12 @@ comparisons!(
     Bag,
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Bag {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Bag {
+    type Type = TrueType;
+}
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }

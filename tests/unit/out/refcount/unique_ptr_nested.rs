@@ -14,6 +14,12 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -28,6 +34,12 @@ impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, inner).write(None);
     }
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = FalseType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

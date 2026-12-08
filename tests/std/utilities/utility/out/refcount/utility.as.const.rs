@@ -20,6 +20,12 @@ impl p1_as_const_Counter {
         return this.with(|__s| __s.value);
     }
 }
+impl IsNothrowMoveConstructible for p1_as_const_Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_as_const_Counter {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let number: Value<i32> = Rc::new(RefCell::new(3));
     let ref_: Ptr<i32> = number.as_pointer();

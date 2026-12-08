@@ -14,6 +14,12 @@ pub struct S {
     #[offset(8)]
     pub x: i64,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn pack_size_0() -> u64 {
     return ((0 as usize).wrapping_add((0 as usize)) as u64);
 }

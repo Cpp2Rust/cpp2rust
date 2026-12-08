@@ -20,6 +20,12 @@ pub struct p5_3_reference_to_rvalue_Counter {
     #[offset(0)]
     pub count: i32,
 }
+impl IsNothrowMoveConstructible for p5_3_reference_to_rvalue_Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p5_3_reference_to_rvalue_Counter {
+    type Type = TrueType;
+}
 pub fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
     return p5_3_reference_to_rvalue_Counter { count: count };
 }

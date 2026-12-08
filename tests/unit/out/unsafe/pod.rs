@@ -14,6 +14,12 @@ pub struct POD {
     pub x2: i32,
     pub x3: i32,
 }
+impl IsNothrowMoveConstructible for POD {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for POD {
+    type Type = TrueType;
+}
 pub unsafe fn PODIncrement_0(pod: *mut POD) {
     (*pod).x1 += 1;
     (*pod).x2 += 2;

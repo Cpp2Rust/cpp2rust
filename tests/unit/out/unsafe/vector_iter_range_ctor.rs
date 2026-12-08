@@ -18,6 +18,12 @@ impl Degrees {
         (&raw mut (*this).value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for Degrees {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Degrees {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Reading {
@@ -49,6 +55,12 @@ comparisons!(
         ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
     },
 );
+impl IsNothrowMoveConstructible for Reading {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Reading {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -16,6 +16,12 @@ impl C {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0));
     }
 }
+impl IsNothrowMoveConstructible for C {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for C {
+    type Type = TrueType;
+}
 pub static mut inner_const_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
 pub type anon_3 = u32;
 pub const anon_3_kValue: anon_3 = 3;
@@ -26,6 +32,12 @@ impl S {
     pub unsafe fn f() -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2));
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub fn main() {

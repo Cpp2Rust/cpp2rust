@@ -23,6 +23,12 @@ impl PtrCtor_unsigned_long_ {
         (&raw mut (*this).v).write((*p.offset((1) as isize)));
     }
 }
+impl IsNothrowMoveConstructible for PtrCtor_unsigned_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for PtrCtor_unsigned_long_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<u64 >>)]
@@ -34,6 +40,12 @@ impl RefCtor_unsigned_long_ {
         let x = (x.as_ptr() as *const u64);
         (&raw mut (*this).v).write((*x).wrapping_add(1_u64));
     }
+}
+impl IsNothrowMoveConstructible for RefCtor_unsigned_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefCtor_unsigned_long_ {
+    type Type = TrueType;
 }
 pub unsafe fn neg_ll_1() -> i64 {
     return -9000000_i64;

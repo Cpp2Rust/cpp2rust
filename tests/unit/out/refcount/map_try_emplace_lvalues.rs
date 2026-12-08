@@ -40,6 +40,12 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub fn receiver_2(
     m: Ptr<Map<i32, (Value<i32>, Value<Item>)>>,
 ) -> Ptr<Map<i32, (Value<i32>, Value<Item>)>> {
@@ -71,6 +77,12 @@ impl Temporary {
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Temporary {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Temporary {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
@@ -83,6 +95,12 @@ impl Nested {
     pub fn constructor_1(this: Ptr<Self>) {
         Temporary::constructor_1(field_ptr!(this, inner));
     }
+}
+impl IsNothrowMoveConstructible for Nested {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Nested {
+    type Type = TrueType;
 }
 pub fn make_temporary_5() -> Temporary {
     return {
@@ -120,6 +138,12 @@ impl Owner {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
 }
+impl IsNothrowMoveConstructible for Owner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Owner {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -136,6 +160,12 @@ impl Default for Noncopy {
     fn default() -> Self {
         { Noncopy { n: 5 } }
     }
+}
+impl IsNothrowMoveConstructible for Noncopy {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Noncopy {
+    type Type = FalseType;
 }
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -166,6 +196,12 @@ impl Default for Held {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for Held {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Held {
+    type Type = TrueType;
 }
 thread_local!(
     pub static global_values_7: Value<Map<i32, (Value<i32>, Value<i32>)>> =

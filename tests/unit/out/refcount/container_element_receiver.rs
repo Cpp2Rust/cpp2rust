@@ -27,6 +27,12 @@ pub struct Holder {
     #[byte_size(24)]
     pub vec_: CxxVector<i32>,
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub fn pick_0(
     a: Ptr<CxxVector<i32>>,
     b: Ptr<CxxVector<i32>>,

@@ -13,6 +13,12 @@ pub struct Inner {
     pub a: i32,
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Cookie {
@@ -21,6 +27,12 @@ pub struct Cookie {
     pub in_: *const i32,
     pub inner: Inner,
     pub arr: [i32; 4],
+}
+impl IsNothrowMoveConstructible for Cookie {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Cookie {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
@@ -40,6 +52,12 @@ impl Default for Counter {
     fn default() -> Self {
         unsafe { Counter { n: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
 }
 pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
     (*p) = v;

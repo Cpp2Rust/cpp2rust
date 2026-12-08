@@ -13,6 +13,12 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
@@ -32,6 +38,12 @@ impl Counted {
         let other = (other.as_ptr() as *const Counted);
         (&raw mut (*this).value).write((((*other).value) + (100)));
     }
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 pub unsafe fn twice_0(v: *const i64) -> i64 {
     return ((*v) * (2_i64));

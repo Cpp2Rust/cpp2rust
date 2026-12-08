@@ -13,16 +13,34 @@ pub union basic {
     pub i: i32,
     pub f: f32,
 }
+impl IsNothrowMoveConstructible for basic {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for basic {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union empty {
     __empty: u8,
+}
+impl IsNothrowMoveConstructible for empty {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for empty {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union underscores {
     pub __: i32,
     pub ___: f64,
+}
+impl IsNothrowMoveConstructible for underscores {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for underscores {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {
@@ -81,5 +99,11 @@ unsafe fn main_0() -> i32 {
 pub union anon_0 {
     pub ai: i32,
     pub af: f32,
+}
+impl IsNothrowMoveConstructible for anon_0 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_0 {
+    type Type = TrueType;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -42,6 +42,12 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         ));
     }
 }
+impl IsNothrowMoveConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -76,6 +82,12 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
             },
         ));
     }
+}
+impl IsNothrowMoveConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

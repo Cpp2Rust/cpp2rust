@@ -12,6 +12,12 @@ pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Table {}
@@ -19,6 +25,12 @@ impl Table {
     pub fn operator_index(mut i: i32) -> Ptr<i32> {
         return table_0.with(|v| v.decay()).offset(i);
     }
+}
+impl IsNothrowMoveConstructible for Table {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Table {
+    type Type = TrueType;
 }
 thread_local!(
     pub static table_0: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([7, 8, 9])));
@@ -50,6 +62,12 @@ impl S {
     pub fn operator_addr(this: Ptr<Self>) -> Ptr<i32> {
         return (array_field_ptr!(this, data).offset((0) as isize));
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

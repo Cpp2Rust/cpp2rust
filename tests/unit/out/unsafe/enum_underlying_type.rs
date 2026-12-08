@@ -42,6 +42,12 @@ impl Default for HoldsEmpty {
         unsafe { HoldsEmpty { e: false } }
     }
 }
+impl IsNothrowMoveConstructible for HoldsEmpty {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HoldsEmpty {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

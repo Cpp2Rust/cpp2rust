@@ -42,6 +42,12 @@ impl Tracked {
         field!(o, v).write(0);
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -72,6 +78,12 @@ pub struct Holder {
     pub t: Tracked,
 }
 impl Holder {}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub fn forward_once_2(x: Ptr<Tracked>) -> Overload {
     return ({ chosen_overload_0((x).clone()) });
 }

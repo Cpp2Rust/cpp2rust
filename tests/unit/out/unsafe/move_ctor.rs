@@ -24,6 +24,12 @@ impl MoveOnly {
         (*o).v = 0;
     }
 }
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
@@ -49,6 +55,12 @@ impl Default for ConstMove {
     fn default() -> Self {
         unsafe { ConstMove { mark: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for ConstMove {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ConstMove {
+    type Type = FalseType;
 }
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Constructors)]
@@ -80,6 +92,12 @@ impl ThrowingMove {
         (*o).v = 0;
     }
 }
+impl IsNothrowMoveConstructible for ThrowingMove {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ThrowingMove {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -109,6 +127,12 @@ impl NoexceptMove {
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
+}
+impl IsNothrowMoveConstructible for NoexceptMove {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NoexceptMove {
+    type Type = TrueType;
 }
 pub unsafe fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
     let m = (m.as_ptr() as *mut MoveOnly);

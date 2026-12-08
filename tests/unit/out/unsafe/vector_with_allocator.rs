@@ -27,6 +27,12 @@ impl TestAllocator_int_ {
         };
     }
 }
+impl IsNothrowMoveConstructible for TestAllocator_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TestAllocator_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TestAllocator_double_ {}
@@ -46,6 +52,12 @@ impl TestAllocator_double_ {
             }
         };
     }
+}
+impl IsNothrowMoveConstructible for TestAllocator_double_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TestAllocator_double_ {
+    type Type = TrueType;
 }
 pub unsafe fn copy_0(mut copy_vector: CxxVector<i32, TestAllocator_int_>) {}
 pub unsafe fn fn_1(

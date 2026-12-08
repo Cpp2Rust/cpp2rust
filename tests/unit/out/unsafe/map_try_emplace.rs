@@ -45,6 +45,12 @@ impl Default for Item {
         unsafe { Item { value: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return item;
@@ -73,6 +79,12 @@ impl Default for RefItem {
     fn default() -> Self {
         unsafe { RefItem { value: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for RefItem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefItem {
+    type Type = TrueType;
 }
 pub unsafe fn reference_5(counter: *mut i32) -> *mut i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();

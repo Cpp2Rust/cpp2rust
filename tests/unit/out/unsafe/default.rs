@@ -16,6 +16,12 @@ pub struct Pointers {
     pub x4: [*const i32; 10],
     pub x5: i32,
 }
+impl IsNothrowMoveConstructible for Pointers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pointers {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct SmallArrays {
@@ -24,10 +30,22 @@ pub struct SmallArrays {
     pub fs: [Option<unsafe fn(i32) -> i32>; 2],
     pub p: [Pointers; 2],
 }
+impl IsNothrowMoveConstructible for SmallArrays {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for SmallArrays {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct BigArray {
     pub a: [i32; 33],
+}
+impl IsNothrowMoveConstructible for BigArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for BigArray {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

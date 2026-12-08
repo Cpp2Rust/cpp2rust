@@ -14,6 +14,12 @@ pub struct StackArray {
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
 }
+impl IsNothrowMoveConstructible for StackArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for StackArray {
+    type Type = TrueType;
+}
 pub fn IncrementAll_0(s: Ptr<StackArray>) {
     {
         let mut i: i32 = 0;

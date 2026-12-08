@@ -21,6 +21,12 @@ impl Holder {
         field!(this, val).write(None);
     }
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = FalseType;
+}
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
     return (h.with(|__s| __s.val.clone()).as_pointer().read());
 }

@@ -35,6 +35,12 @@ impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBoo
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
@@ -88,6 +94,12 @@ impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
+}
+impl IsNothrowMoveConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
+    type Type = TrueType;
 }
 pub fn test_5() {
     let mut remaining: i32 = 3;

@@ -32,6 +32,12 @@ impl MoveAssignable for NoCopy {
         return (this).clone();
     }
 }
+impl IsNothrowMoveConstructible for NoCopy {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for NoCopy {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
@@ -63,6 +69,12 @@ impl Default for PrivateCopy {
         { PrivateCopy { v: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for PrivateCopy {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for PrivateCopy {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -80,6 +92,12 @@ impl Default for Immovable {
         { Immovable { v: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Immovable {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Immovable {
+    type Type = FalseType;
+}
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
@@ -91,6 +109,12 @@ pub struct Container {
     pub tag: i32,
 }
 impl Container {}
+impl IsNothrowMoveConstructible for Container {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Container {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -105,6 +129,12 @@ impl VecHolder {
     pub fn constructor_1(this: Ptr<Self>) {
         DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
+}
+impl IsNothrowMoveConstructible for VecHolder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for VecHolder {
+    type Type = FalseType;
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());

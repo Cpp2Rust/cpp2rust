@@ -39,6 +39,12 @@ comparisons!(
     three_way =
         |__lhs, __rhs| -> libcc2rs::StrongOrdering { S::operator_cmp(&raw const (*__lhs), __rhs,) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

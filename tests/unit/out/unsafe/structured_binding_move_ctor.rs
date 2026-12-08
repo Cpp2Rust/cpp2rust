@@ -38,6 +38,12 @@ impl Movable {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Movable {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Movable {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -65,6 +71,12 @@ impl Holder {
         DefaultConstructible::default_constructor((&raw mut (*this).xs));
         DefaultConstructible::default_constructor((&raw mut (*this).ys));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

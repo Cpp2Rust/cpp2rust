@@ -22,6 +22,12 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
 pub struct Row {
     pub a: [i32; 3],
 }
+impl IsNothrowMoveConstructible for Row {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Row {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

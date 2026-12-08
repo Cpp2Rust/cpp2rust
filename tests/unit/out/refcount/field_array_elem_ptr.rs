@@ -14,6 +14,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(48)]
 pub struct Shape {
@@ -29,6 +35,12 @@ pub struct Shape {
     pub points: Box<[Point]>,
     #[offset(44)]
     pub tail: i32,
+}
+impl IsNothrowMoveConstructible for Shape {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Shape {
+    type Type = TrueType;
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;

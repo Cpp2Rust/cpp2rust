@@ -85,6 +85,12 @@ comparisons!(
     },
     is_equal = |__lhs, __rhs| { (({ S::operator_eq_3((__lhs).clone(), (__rhs.read()),) }) != 0) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn operator_div_2(a: Ptr<S>, b: Ptr<S>) -> i32 {
     return ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) });
 }

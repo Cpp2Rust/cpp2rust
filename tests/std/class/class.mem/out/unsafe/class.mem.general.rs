@@ -40,6 +40,12 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
         unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
     }
 }
+impl IsNothrowMoveConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
+    type Type = TrueType;
+}
 pub unsafe fn test_3() {
     let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
         <p7_1_function_body_names_later_member_HasLaterMembers>::default();
@@ -71,6 +77,12 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
+}
+impl IsNothrowMoveConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    type Type = TrueType;
 }
 pub unsafe fn test_6() {
     let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
@@ -113,6 +125,16 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
             .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
         (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
     }
+}
+impl IsNothrowMoveConstructible
+    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
+{
+    type Type = TrueType;
 }
 pub unsafe fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());

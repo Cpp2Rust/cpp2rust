@@ -14,6 +14,12 @@ pub struct p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
         offset_of_field!(
@@ -89,6 +95,14 @@ pub struct p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible
+    for p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
+    type Type = TrueType;
 }
 pub fn test_1() {
     let source: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(

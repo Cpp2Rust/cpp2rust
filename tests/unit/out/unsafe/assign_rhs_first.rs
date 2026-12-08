@@ -18,6 +18,12 @@ pub unsafe fn advance_1() -> i32 {
 pub struct S {
     pub ptr: *mut i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn by_ref_2(r: *mut *mut i32) {
     (*(*r).offset((1) as isize)) += advance_1();
 }

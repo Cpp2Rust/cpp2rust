@@ -27,11 +27,23 @@ impl SafePointer {
         (&raw mut (*this).ptr).write(None);
     }
 }
+impl IsNothrowMoveConstructible for SafePointer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for SafePointer {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
 }
 impl Pair {
     pub unsafe fn inc(this: *mut Self, mut k: i32) {

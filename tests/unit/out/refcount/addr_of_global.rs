@@ -12,12 +12,24 @@ pub struct Inner {
     #[offset(0)]
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Ptr<Inner>,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 thread_local!(
     pub static alpha_0: Value<Inner> = Rc::new(RefCell::new(Inner { value: 1 }));

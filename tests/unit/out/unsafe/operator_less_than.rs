@@ -19,6 +19,12 @@ impl Pair {
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

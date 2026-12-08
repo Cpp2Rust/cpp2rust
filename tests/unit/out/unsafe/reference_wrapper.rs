@@ -13,6 +13,12 @@ pub struct Point {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 pub unsafe fn set_0(mut ref_: *mut i32, mut val: i32) {
     (*ref_) = val;
 }

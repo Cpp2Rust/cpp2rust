@@ -53,6 +53,12 @@ impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
             * (p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32));
     }
 }
+impl IsNothrowMoveConstructible for p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
+    type Type = TrueType;
+}
 pub fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_Direction_north as i32) == 4));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_Direction_north as i32) == 4));
@@ -83,6 +89,12 @@ impl p2_12_class_name_in_own_scope_HasStaticCounter {
         (*count_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p2_12_class_name_in_own_scope_HasStaticCounter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_12_class_name_in_own_scope_HasStaticCounter {
+    type Type = TrueType;
+}
 pub fn test_7() {
     ({ p2_12_class_name_in_own_scope_HasStaticCounter::bump() });
     assert!((count_6.with(|rc| *rc.borrow()) == 1));
@@ -107,6 +119,12 @@ impl anon_8 {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for anon_8 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_8 {
+    type Type = TrueType;
+}
 thread_local!(
     pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
@@ -126,6 +144,12 @@ impl anon_9 {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for anon_9 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_9 {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
@@ -139,6 +163,14 @@ impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub fn read_count(this: Ptr<Self>) -> i32 {
         return (anon_9::member_count(field_ptr!(this, anon_9)).read());
     }
+}
+impl IsNothrowMoveConstructible
+    for p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
+    type Type = TrueType;
 }
 pub fn test_10() {
     anon_8::namespace_count(anon_8.with(|v| v.as_pointer())).write(4);
@@ -183,6 +215,12 @@ impl anon_11 {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for anon_11 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_11 {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
@@ -218,6 +256,12 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {
+    type Type = TrueType;
 }
 pub fn test_12() {
     let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
@@ -276,6 +320,16 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
         }
     }
 }
+impl IsNothrowMoveConstructible
+    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
+{
+    type Type = TrueType;
+}
 pub fn test_15() {
     let object: Value<
         p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
@@ -318,6 +372,14 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
         (*rvalue_calls_17.with(Value::clone).borrow_mut()).prefix_inc();
         return 4;
     }
+}
+impl IsNothrowMoveConstructible
+    for p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
+    type Type = TrueType;
 }
 pub fn test_18() {
     let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> = Rc::new(
@@ -390,6 +452,16 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
         }
     }
 }
+impl IsNothrowMoveConstructible
+    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
+{
+    type Type = TrueType;
+}
 pub fn test_19() {
     let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         Rc::new(RefCell::new(
@@ -438,6 +510,16 @@ impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOve
         return (value + 4);
     }
 }
+impl IsNothrowMoveConstructible
+    for p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads
+{
+    type Type = TrueType;
+}
 pub fn test_22() {
     let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
     assert!(
@@ -468,6 +550,16 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
+impl IsNothrowMoveConstructible
+    for p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend
+{
+    type Type = TrueType;
+}
 pub fn shared_friend_24() -> i32 {
     (*friend_calls_23.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
@@ -475,6 +567,14 @@ pub fn shared_friend_24() -> i32 {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
+impl IsNothrowMoveConstructible
+    for p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {
+    type Type = TrueType;
+}
 pub fn test_25() {
     assert!((({ shared_friend_24() }) == 7));
     assert!((friend_calls_23.with(|rc| *rc.borrow()) == 1));
@@ -510,6 +610,12 @@ pub struct p4_2_class_and_function_share_name_Reading {
     #[offset(0)]
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for p4_2_class_and_function_share_name_Reading {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_2_class_and_function_share_name_Reading {
+    type Type = TrueType;
+}
 pub fn Reading_32(mut raw_: i32) -> i32 {
     (*function_calls_31.with(Value::clone).borrow_mut()).prefix_inc();
     return (raw_ + 1);
@@ -527,6 +633,12 @@ pub fn test_33() {
 pub struct p4_2_class_and_variable_share_name_Limit {
     #[offset(0)]
     pub value: i32,
+}
+impl IsNothrowMoveConstructible for p4_2_class_and_variable_share_name_Limit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_2_class_and_variable_share_name_Limit {
+    type Type = TrueType;
 }
 thread_local!(
     pub static Limit_34: Value<i32> = Rc::new(RefCell::new(12));

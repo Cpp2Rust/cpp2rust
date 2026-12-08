@@ -28,6 +28,12 @@ comparisons!(
         !(table28_equal_operator_Ticket::operator_eq(&raw const (*__lhs), __rhs))
     },
 );
+impl IsNothrowMoveConstructible for table28_equal_operator_Ticket {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_equal_operator_Ticket {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     object!(
         tickets,
@@ -179,6 +185,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Truth {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_result_convertible_to_bool_Truth {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Ticket {
@@ -208,6 +220,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Ticket {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_result_convertible_to_bool_Ticket {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Badge {
@@ -238,6 +256,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Badge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_result_convertible_to_bool_Badge {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     object!(
         tickets,
@@ -375,6 +399,12 @@ comparisons!(
         table29_member_operator_Version::operator_lt(&raw const (*__lhs), __rhs)
     },
 );
+impl IsNothrowMoveConstructible for table29_member_operator_Version {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_member_operator_Version {
+    type Type = TrueType;
+}
 pub unsafe fn test_3() {
     let mut old_version: table29_member_operator_Version =
         table29_member_operator_Version { major: 1, minor: 4 };
@@ -518,6 +548,12 @@ comparisons!(
         table29_other_operator_shapes_Weight::operator_lt(&raw const (*__lhs), (*__rhs))
     },
 );
+impl IsNothrowMoveConstructible for table29_other_operator_shapes_Weight {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_other_operator_shapes_Weight {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Height {
@@ -532,6 +568,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for table29_other_operator_shapes_Height {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_other_operator_shapes_Height {
+    type Type = TrueType;
+}
 pub unsafe fn operator_lt_4(
     lhs: *const table29_other_operator_shapes_Height,
     rhs: *const table29_other_operator_shapes_Height,
@@ -581,6 +623,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for table29_other_operator_shapes_Depth {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_other_operator_shapes_Depth {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Length {
@@ -644,6 +692,12 @@ comparisons!(
         table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
+impl IsNothrowMoveConstructible for table29_other_operator_shapes_Length {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_other_operator_shapes_Length {
+    type Type = TrueType;
+}
 pub unsafe fn test_5() {
     assert!(
         (({
@@ -761,6 +815,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for table29_result_convertible_to_bool_Truth {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_result_convertible_to_bool_Truth {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_result_convertible_to_bool_Priority {
@@ -790,6 +850,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for table29_result_convertible_to_bool_Priority {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_result_convertible_to_bool_Priority {
+    type Type = TrueType;
+}
 pub unsafe fn test_6() {
     assert!(
         (({
@@ -919,6 +985,12 @@ comparisons!(
         pairs_spec_p3_members_order_pairs_Rank::operator_lt(&raw const (*__lhs), __rhs)
     },
 );
+impl IsNothrowMoveConstructible for pairs_spec_p3_members_order_pairs_Rank {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for pairs_spec_p3_members_order_pairs_Rank {
+    type Type = TrueType;
+}
 pub unsafe fn test_7() {
     let mut low: (pairs_spec_p3_members_order_pairs_Rank, i32) =
         ((pairs_spec_p3_members_order_pairs_Rank { value: 1 }), 9);

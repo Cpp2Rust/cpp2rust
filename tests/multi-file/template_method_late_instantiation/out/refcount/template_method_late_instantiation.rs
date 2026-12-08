@@ -26,6 +26,12 @@ impl Default for S_int_ {
         { S_int_ { x: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for S_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_int_ {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

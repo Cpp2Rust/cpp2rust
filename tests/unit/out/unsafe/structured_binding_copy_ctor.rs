@@ -32,6 +32,12 @@ impl Counted {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 pub unsafe fn make_counted_1(__return: *mut Counted) {
     Counted::constructor_1(__return, 5, 6);
     return;

@@ -14,6 +14,12 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     pub second: i32,
     pub third: i32,
 }
+impl IsNothrowMoveConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut members: [DataMemberPointer; 3] = [
         DataMemberPointer::from_offset(::std::mem::offset_of!(

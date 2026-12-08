@@ -12,6 +12,12 @@ pub struct XX {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for XX {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for XX {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

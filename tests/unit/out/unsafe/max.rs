@@ -47,6 +47,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Bag {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Bag {
+    type Type = TrueType;
+}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }

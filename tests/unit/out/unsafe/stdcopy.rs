@@ -18,6 +18,12 @@ impl Degrees {
         (&raw mut (*this).value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for Degrees {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Degrees {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -29,6 +29,12 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs,) },
 );
+impl IsNothrowMoveConstructible for p1_3_not_equal_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_3_not_equal_Meters {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
@@ -69,6 +75,12 @@ comparisons!(
         !(p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs))
     },
 );
+impl IsNothrowMoveConstructible for p1_2_reversed_operands_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_2_reversed_operands_Meters {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     assert!(p1_2_reversed_operands_Meters::operator_eq(
@@ -108,6 +120,12 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
+impl IsNothrowMoveConstructible for p1_different_types_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_different_types_Meters {
+    type Type = TrueType;
+}
 pub unsafe fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
         Constructor::constructor(
@@ -179,6 +197,12 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs,) },
 );
+impl IsNothrowMoveConstructible for p1_not_equal_only_Code {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_not_equal_only_Code {
+    type Type = TrueType;
+}
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };

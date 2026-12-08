@@ -20,6 +20,12 @@ impl Outer {
         DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
+}
 pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
@@ -40,6 +46,12 @@ impl H {
         (&raw mut (*this).last)
             .write((*CxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
     }
+}
+impl IsNothrowMoveConstructible for H {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for H {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

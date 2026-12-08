@@ -13,11 +13,23 @@ pub struct Outer_Named {
     pub a: i32,
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for Outer_Named {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_Named {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_0 {
     pub c: i32,
     pub d: i32,
+}
+impl IsNothrowMoveConstructible for anon_0 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_0 {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -25,21 +37,45 @@ pub struct anon_1 {
     pub g: i32,
     pub h: i32,
 }
+impl IsNothrowMoveConstructible for anon_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_1 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_2 {
     pub e: i32,
     pub f: i32,
 }
+impl IsNothrowMoveConstructible for anon_2 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_2 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_4 {
     pub j: i32,
 }
+impl IsNothrowMoveConstructible for anon_4 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_4 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct anon_5 {
     pub k: i32,
+}
+impl IsNothrowMoveConstructible for anon_5 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_5 {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -47,6 +83,12 @@ pub struct anon_3 {
     pub i: i32,
     pub inner_named: anon_4,
     pub anon_5: anon_5,
+}
+impl IsNothrowMoveConstructible for anon_3 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_3 {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -56,6 +98,12 @@ pub struct Outer {
     pub anonymous_named_1: anon_1,
     pub anon_2: anon_2,
     pub anon_3: anon_3,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {
@@ -109,5 +157,11 @@ unsafe fn main_0() -> i32 {
 pub struct anon_6 {
     pub x: i32,
     pub z: i32,
+}
+impl IsNothrowMoveConstructible for anon_6 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_6 {
+    type Type = TrueType;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

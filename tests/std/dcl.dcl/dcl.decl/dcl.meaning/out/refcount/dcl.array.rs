@@ -16,6 +16,12 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     #[offset(8)]
     pub third: i32,
 }
+impl IsNothrowMoveConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let members: Value<Box<[DataMemberPointer]>> = Rc::new(RefCell::new(Box::new([
         DataMemberPointer::from_offset(offset_of_field!(

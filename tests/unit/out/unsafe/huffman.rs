@@ -20,6 +20,12 @@ impl MinHeapNode {
         return (((*this).left).is_null()) && (((*this).right).is_null());
     }
 }
+impl IsNothrowMoveConstructible for MinHeapNode {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MinHeapNode {
+    type Type = TrueType;
+}
 pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
     let mut t: MinHeapNode = MinHeapNode {
         data: (*a).data,
@@ -249,6 +255,12 @@ impl MinHeap {
         (&raw mut (*this).next).write(0_i32);
         (&raw mut (*this).alloc).write(None);
     }
+}
+impl IsNothrowMoveConstructible for MinHeap {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MinHeap {
+    type Type = FalseType;
 }
 pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
     let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {

@@ -22,6 +22,12 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for __begin1 in IterRange::new(
@@ -68,6 +74,12 @@ impl Square {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, side).write(2);
     }
+}
+impl IsNothrowMoveConstructible for Square {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Square {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -32,6 +32,12 @@ impl Counter {
         field!(other, n).write(0);
     }
 }
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -65,6 +71,12 @@ impl S {
         );
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn run_0(mut o: Ptr<S>) {
     ({ Counter::add(field_ptr!(o, c), 2) });

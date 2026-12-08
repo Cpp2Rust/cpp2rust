@@ -34,6 +34,12 @@ impl HasConstexprCtor {
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for HasConstexprCtor {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for HasConstexprCtor {
+    type Type = TrueType;
+}
 thread_local!(
     pub static ctorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -95,6 +101,12 @@ impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
+}
+impl IsNothrowMoveConstructible for LifetimeTracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for LifetimeTracked {
+    type Type = TrueType;
 }
 pub fn test_5() {
     ({ HasConstexprCtor::reset() });
@@ -224,6 +236,12 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
     pub fn constructor_1(this: Ptr<Self>) {}
+}
+impl IsNothrowMoveConstructible for p4_1_pure_virtual_without_definition_OverridesPureVirtual {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_1_pure_virtual_without_definition_OverridesPureVirtual {
+    type Type = TrueType;
 }
 pub fn test_11() {
     object!(
@@ -365,6 +383,12 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
+    type Type = TrueType;
+}
 pub fn test_19() {
     object!(
         k,
@@ -411,6 +435,12 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
         LifetimeTracked::constructor_1(field_ptr!(this, a));
         LifetimeTracked::constructor_1(field_ptr!(this, b));
     }
+}
+impl IsNothrowMoveConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    type Type = TrueType;
 }
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
@@ -465,6 +495,12 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         field!(this, n).write(1);
     }
 }
+impl IsNothrowMoveConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {
+    type Type = TrueType;
+}
 pub fn test_22() {
     ({ LifetimeTracked::reset() });
     object!(
@@ -504,6 +540,12 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub fn constructor_1(this: Ptr<Self>) {
         LifetimeTracked::constructor_1(field_ptr!(this, x));
     }
+}
+impl IsNothrowMoveConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    type Type = TrueType;
 }
 pub fn test_23() {
     ({ LifetimeTracked::reset() });
@@ -552,6 +594,12 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
         (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    type Type = TrueType;
+}
 pub fn test_28() {
     let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = {
         let __p =
@@ -580,6 +628,12 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    type Type = TrueType;
+}
 pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
     return object.with(|__s| __s.value);
 }
@@ -603,6 +657,12 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(1)]
@@ -617,6 +677,14 @@ impl p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
             this, m
         ));
     }
+}
+impl IsNothrowMoveConstructible
+    for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
+    type Type = TrueType;
 }
 pub fn test_33() {
     object!(

@@ -24,12 +24,24 @@ impl Default for S {
         unsafe { S { a: 11, b: true } }
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Declared {
     pub v: i32,
 }
 impl Declared {}
+impl IsNothrowMoveConstructible for Declared {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Declared {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -49,6 +61,12 @@ impl Default for Holder {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
@@ -70,6 +88,12 @@ impl Default for FromStatic {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for FromStatic {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FromStatic {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -15,6 +15,12 @@ impl Static {
         return ((a) * (b));
     }
 }
+impl IsNothrowMoveConstructible for Static {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Static {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
@@ -57,6 +63,12 @@ comparisons!(
     is_greater_equal =
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) >= (S::to_i32(&raw const (*__rhs),))) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

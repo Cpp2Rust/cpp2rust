@@ -35,11 +35,23 @@ pub struct Local_5 {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Local_5 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Local_5 {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Local_7 {
     #[offset(0)]
     pub x: i64,
+}
+impl IsNothrowMoveConstructible for Local_7 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Local_7 {
+    type Type = TrueType;
 }
 pub fn other_11() -> i32 {
     let mut l: Local_1 = Local_1 { x: 3_i64, y: 4_i64 };
@@ -52,6 +64,12 @@ pub struct Local_1 {
     pub x: i64,
     #[offset(8)]
     pub y: i64,
+}
+impl IsNothrowMoveConstructible for Local_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Local_1 {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -71,5 +89,11 @@ fn main_0() -> i32 {
 pub struct Local_3 {
     #[offset(0)]
     pub x: i32,
+}
+impl IsNothrowMoveConstructible for Local_3 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Local_3 {
+    type Type = TrueType;
 }
 pub fn __cpp2rust_init_globals() {}

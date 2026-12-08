@@ -31,6 +31,12 @@ comparisons!(
     S,
     is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn operator_eq_0(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
@@ -92,6 +98,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for V {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for V {
+    type Type = TrueType;
+}
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);
 }

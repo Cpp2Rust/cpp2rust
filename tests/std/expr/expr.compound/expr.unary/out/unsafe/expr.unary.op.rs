@@ -17,6 +17,12 @@ impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     let mut object_pointer: *mut i32 =
         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_0)) as *mut i32);
@@ -40,6 +46,16 @@ impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     ) -> i32 {
         return (((*self_).base) + (amount));
     }
+}
+impl IsNothrowMoveConstructible
+    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
+{
+    type Type = TrueType;
 }
 pub unsafe fn test_3() {
     let mut function_pointer: Option<
@@ -66,6 +82,16 @@ impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     pub unsafe fn unqualified(this: *mut Self) -> *mut i32 {
         return (&mut (*this).value as *mut i32);
     }
+}
+impl IsNothrowMoveConstructible
+    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
+{
+    type Type = TrueType;
 }
 pub unsafe fn test_4() {
     let mut first: p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember =

@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn operator_comma_0(a: *const S, b: *const S) -> S {
     return S {
         v: ((((*a).v) * (10)) + ((*b).v)),

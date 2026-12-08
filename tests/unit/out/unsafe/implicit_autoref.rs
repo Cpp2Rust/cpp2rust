@@ -20,6 +20,12 @@ impl Holder {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub unsafe fn write_through_0(mut p: *mut i32) {
     (*p) = 42;
 }

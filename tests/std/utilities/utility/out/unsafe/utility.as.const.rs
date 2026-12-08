@@ -20,6 +20,12 @@ impl p1_as_const_Counter {
         return (*this).value;
     }
 }
+impl IsNothrowMoveConstructible for p1_as_const_Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_as_const_Counter {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut number: i32 = 3;
     let ref_: *const i32 = &number;

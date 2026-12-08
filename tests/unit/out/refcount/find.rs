@@ -21,6 +21,12 @@ comparisons!(
     P,
     is_equal = |__lhs, __rhs| { ({ P::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for P {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

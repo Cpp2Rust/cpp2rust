@@ -12,11 +12,23 @@ use std::rc::Rc;
 pub struct Inner {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub data: [i32; 3],
     pub inner: Inner,
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub unsafe fn operator_deref_0(s: *mut S) -> *mut Inner {
     return &mut (*s).inner;

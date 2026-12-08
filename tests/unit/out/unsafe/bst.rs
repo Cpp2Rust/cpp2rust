@@ -14,6 +14,12 @@ pub struct node_t {
     pub right: *mut node_t,
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for node_t {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for node_t {
+    type Type = TrueType;
+}
 pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
     if ((value) < ((*node).value)) && (!(((*node).left).is_null())) {
         return find_0((*node).left, value);

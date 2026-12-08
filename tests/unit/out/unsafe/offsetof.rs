@@ -14,11 +14,23 @@ pub struct Layout {
     pub b: u32,
     pub c: u16,
 }
+impl IsNothrowMoveConstructible for Layout {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Layout {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Frame {
     pub tag: u16,
     pub body: [libc::c_char; 64],
+}
+impl IsNothrowMoveConstructible for Frame {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Frame {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

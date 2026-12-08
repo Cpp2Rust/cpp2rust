@@ -46,6 +46,12 @@ comparisons!(
     Key,
     is_less = |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Key {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Key {
+    type Type = TrueType;
+}
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     Key::constructor_1(__return.clone(), k);

@@ -24,6 +24,12 @@ impl Default for Inner {
         unsafe { Inner { x: 3, y: 4 } }
     }
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -41,6 +47,12 @@ impl S {
         (&raw mut (*this).d).write(<Inner>::default());
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -53,6 +65,12 @@ impl Boxed_int_ {
         (&raw mut (*this).v).write(x);
         (&raw mut (*this).tag).write(t);
     }
+}
+impl IsNothrowMoveConstructible for Boxed_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boxed_int_ {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

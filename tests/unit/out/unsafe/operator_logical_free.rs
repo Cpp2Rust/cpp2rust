@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn operator_not_0(a: *const S) -> bool {
     return (((*a).v) == (0));
 }

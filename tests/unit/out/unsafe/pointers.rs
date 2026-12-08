@@ -26,6 +26,12 @@ impl Test {
         (*this).x = ((x) + (y));
     }
 }
+impl IsNothrowMoveConstructible for Test {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Test {
+    type Type = TrueType;
+}
 pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;

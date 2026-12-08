@@ -17,6 +17,12 @@ pub struct Pair {
     #[offset(4)]
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
@@ -33,6 +39,12 @@ impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
@@ -53,6 +65,12 @@ impl Default for Seven {
     fn default() -> Self {
         { Seven { v: 7 } }
     }
+}
+impl IsNothrowMoveConstructible for Seven {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Seven {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

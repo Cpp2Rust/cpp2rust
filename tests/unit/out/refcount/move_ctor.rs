@@ -24,6 +24,12 @@ impl MoveOnly {
         field!(o, v).write(0);
     }
 }
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<ConstMove >)]
@@ -50,6 +56,12 @@ impl Default for ConstMove {
     fn default() -> Self {
         { ConstMove { mark: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for ConstMove {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ConstMove {
+    type Type = FalseType;
 }
 #[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -84,6 +96,12 @@ impl ThrowingMove {
         field!(o, v).write(0);
     }
 }
+impl IsNothrowMoveConstructible for ThrowingMove {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ThrowingMove {
+    type Type = TrueType;
+}
 #[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
@@ -116,6 +134,12 @@ impl NoexceptMove {
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
+}
+impl IsNothrowMoveConstructible for NoexceptMove {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NoexceptMove {
+    type Type = TrueType;
 }
 pub fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
     let m = m.as_pointer();

@@ -74,6 +74,12 @@ pub struct P_4 {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for P_4 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P_4 {
+    type Type = TrueType;
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const a_0);
 }

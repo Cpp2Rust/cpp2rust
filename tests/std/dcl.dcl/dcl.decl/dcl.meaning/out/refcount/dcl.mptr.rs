@@ -16,6 +16,12 @@ pub struct p2_pointer_to_array_member_HasIntArray {
     #[array_len(3)]
     pub elements: Box<[i32]>,
 }
+impl IsNothrowMoveConstructible for p2_pointer_to_array_member_HasIntArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_array_member_HasIntArray {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p2_pointer_to_array_member_HasIntArray,
@@ -39,6 +45,12 @@ pub struct p2_pointer_to_data_member_HasTwoInts {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p2_pointer_to_data_member_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_data_member_HasTwoInts {
+    type Type = TrueType;
 }
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
@@ -74,6 +86,12 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p2_pointer_to_member_of_incomplete_class_CompletedLater {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_member_of_incomplete_class_CompletedLater {
+    type Type = TrueType;
+}
 pub fn test_3() {
     assert!((pm_2.with(|rc| *rc.borrow())).is_null());
     pm_2.with(|rc| {
@@ -103,12 +121,24 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub selector: DataMemberPointer,
+}
+impl IsNothrowMoveConstructible for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
+    type Type = TrueType;
 }
 pub fn test_4() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

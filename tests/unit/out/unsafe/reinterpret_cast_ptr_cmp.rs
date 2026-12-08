@@ -13,17 +13,35 @@ pub struct S {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct W {
     pub h: i32,
     pub arr: [S; 3],
 }
+impl IsNothrowMoveConstructible for W {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for W {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P {
     pub a: *mut i32,
     pub arr: [*mut i32; 3],
+}
+impl IsNothrowMoveConstructible for P {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P {
+    type Type = TrueType;
 }
 pub unsafe fn typed_0() {
     let mut w: W = <W>::default();

@@ -18,6 +18,12 @@ impl p1_convertible_to_Meters {
         field!(this, value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for p1_convertible_to_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_convertible_to_Meters {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
@@ -29,6 +35,12 @@ impl p1_convertible_to_Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
         field!(this, degrees).write(d);
     }
+}
+impl IsNothrowMoveConstructible for p1_convertible_to_Celsius {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_convertible_to_Celsius {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -82,6 +94,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for p1_convertible_to_Ratio {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_convertible_to_Ratio {
+    type Type = TrueType;
+}
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

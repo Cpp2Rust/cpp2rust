@@ -14,6 +14,12 @@ pub struct Edge {
     pub v: i32,
     pub weight: f64,
 }
+impl IsNothrowMoveConstructible for Edge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Edge {
+    type Type = TrueType;
+}
 pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) -> i32 {
     let pivot: *mut Edge = &mut (*(*arr)
         .as_deref()
@@ -284,6 +290,12 @@ impl DisjointSet {
         (&raw mut (*this).n).write(0_i32);
     }
 }
+impl IsNothrowMoveConstructible for DisjointSet {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for DisjointSet {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
@@ -300,6 +312,12 @@ impl Graph {
         (&raw mut (*this).V).write(0_i32);
         (&raw mut (*this).E).write(0_i32);
     }
+}
+impl IsNothrowMoveConstructible for Graph {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Graph {
+    type Type = FalseType;
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     ({

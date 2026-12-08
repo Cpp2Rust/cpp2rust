@@ -18,6 +18,12 @@ impl Degrees {
         field!(this, value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for Degrees {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Degrees {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Reading {
@@ -50,6 +56,12 @@ comparisons!(
         ({ ({ Reading::to_i64((__lhs).clone()) }) } >= { ({ Reading::to_i64((__rhs).clone()) }) })
     },
 );
+impl IsNothrowMoveConstructible for Reading {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Reading {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

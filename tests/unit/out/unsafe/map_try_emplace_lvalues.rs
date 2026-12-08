@@ -34,6 +34,12 @@ impl Default for Item {
         unsafe { Item { value: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub unsafe fn receiver_2(m: *mut Map<i32, (i32, Item)>) -> *mut Map<i32, (i32, Item)> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
     return m;
@@ -58,6 +64,12 @@ impl Temporary {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Temporary {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Temporary {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -68,6 +80,12 @@ impl Nested {
     pub unsafe fn constructor_1(this: *mut Self) {
         Temporary::constructor_1(&raw mut (*this).inner);
     }
+}
+impl IsNothrowMoveConstructible for Nested {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Nested {
+    type Type = TrueType;
 }
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
@@ -106,6 +124,12 @@ impl Owner {
         .n;
     }
 }
+impl IsNothrowMoveConstructible for Owner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Owner {
+    type Type = FalseType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
@@ -121,6 +145,12 @@ impl Default for Noncopy {
     fn default() -> Self {
         unsafe { Noncopy { n: 5 } }
     }
+}
+impl IsNothrowMoveConstructible for Noncopy {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Noncopy {
+    type Type = FalseType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
@@ -149,6 +179,12 @@ impl Default for Held {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for Held {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Held {
+    type Type = TrueType;
 }
 pub static mut global_values_7: std::cell::LazyCell<Map<i32, (i32, i32)>> =
     std::cell::LazyCell::new(|| unsafe { Map::new() });

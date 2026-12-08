@@ -31,6 +31,12 @@ pub struct Command {
     #[byte_size(8)]
     pub data: AnyPtr,
 }
+impl IsNothrowMoveConstructible for Command {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Command {
+    type Type = TrueType;
+}
 pub fn test_void_ptr_to_fn_3() {
     let mut cmd: Command = <Command>::default();
     cmd.data = FnPtr::<fn(i32) -> i32>::new(double_it_0).to_any();

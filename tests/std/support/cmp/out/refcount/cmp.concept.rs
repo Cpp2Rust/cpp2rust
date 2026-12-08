@@ -76,6 +76,12 @@ comparisons!(
         ({ p1_defaulted_three_way_Version::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for p1_defaulted_three_way_Version {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_defaulted_three_way_Version {
+    type Type = TrueType;
+}
 const _: () = assert!(true, "std::three_way_comparable<Version>");
 const _: () = assert!(
     true,
@@ -198,6 +204,12 @@ comparisons!(
         ({ p1_user_written_three_way_Money::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for p1_user_written_three_way_Money {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_user_written_three_way_Money {
+    type Type = TrueType;
+}
 const _: () = assert!(true, "std::three_way_comparable<Money>");
 pub fn test_2() {
     let small: Value<p1_user_written_three_way_Money> =
@@ -287,6 +299,12 @@ comparisons!(
         ({ p1_weaker_category_Temperature::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for p1_weaker_category_Temperature {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_weaker_category_Temperature {
+    type Type = TrueType;
+}
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
 const _: () = assert!(
     !(false),
@@ -360,6 +378,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for p1_three_way_without_equality_Rank {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_three_way_without_equality_Rank {
+    type Type = TrueType;
+}
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");
 pub fn test_4() {
     let low: Value<p1_three_way_without_equality_Rank> =

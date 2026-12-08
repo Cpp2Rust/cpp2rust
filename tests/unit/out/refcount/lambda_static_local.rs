@@ -86,6 +86,12 @@ pub struct P_4 {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for P_4 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P_4 {
+    type Type = TrueType;
+}
 pub fn __cpp2rust_init_globals() {
     let _ = a_0.with(|_| ());
 }

@@ -14,6 +14,12 @@ pub struct p4_1_both_null_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p4_1_both_null_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_1_both_null_HasTwoInts {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let mut first_null: DataMemberPointer = DataMemberPointer::null();
     let mut second_null: DataMemberPointer = DataMemberPointer::null();
@@ -27,6 +33,12 @@ pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p4_2_one_null_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_2_one_null_HasTwoInts {
+    type Type = TrueType;
 }
 pub fn test_1() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
@@ -53,6 +65,12 @@ impl p4_5_members_of_same_union_HasTwoIntMembers {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
@@ -66,6 +84,12 @@ pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p4_6_data_members_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_6_data_members_HasTwoInts {
+    type Type = TrueType;
 }
 pub fn test_3() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

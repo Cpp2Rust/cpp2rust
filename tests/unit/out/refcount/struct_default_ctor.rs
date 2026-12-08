@@ -25,6 +25,12 @@ impl Default for S {
         { S { a: 11, b: true } }
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Declared {
@@ -32,6 +38,12 @@ pub struct Declared {
     pub v: i32,
 }
 impl Declared {}
+impl IsNothrowMoveConstructible for Declared {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Declared {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
@@ -54,6 +66,12 @@ impl Default for Holder {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 thread_local!(
     pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
@@ -78,6 +96,12 @@ impl Default for FromStatic {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for FromStatic {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FromStatic {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

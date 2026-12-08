@@ -29,6 +29,12 @@ impl Elem {
         DefaultConstructible::default_constructor((field_ptr!(this, coeffs)));
     }
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -66,6 +72,12 @@ impl State {
         DefaultConstructible::default_constructor((field_ptr!(this, elems)));
         DefaultConstructible::default_constructor((field_ptr!(this, rows)));
     }
+}
+impl IsNothrowMoveConstructible for State {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for State {
+    type Type = TrueType;
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
@@ -209,6 +221,12 @@ impl Default for Counted {
     fn default() -> Self {
         { Counted { v: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

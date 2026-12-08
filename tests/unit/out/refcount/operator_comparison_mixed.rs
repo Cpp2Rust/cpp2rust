@@ -104,6 +104,12 @@ comparisons!(
     S,
     is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });
 }

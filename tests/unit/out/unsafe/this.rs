@@ -102,6 +102,12 @@ impl S {
         return true;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn bump_0(mut p: *mut S) {
     (*p).a_.postfix_inc();
 }
@@ -116,6 +122,12 @@ impl D {
         (&raw mut (*this).a_).write(a);
         (*this).a_ *= 2;
     }
+}
+impl IsNothrowMoveConstructible for D {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for D {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

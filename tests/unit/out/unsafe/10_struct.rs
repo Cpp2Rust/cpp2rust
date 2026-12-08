@@ -13,6 +13,12 @@ pub struct GraphNode {
     pub dst: u32,
     pub next: *mut GraphNode,
 }
+impl IsNothrowMoveConstructible for GraphNode {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for GraphNode {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Graph {
@@ -30,6 +36,12 @@ impl Graph {
             next: (*(*this).adj.offset((dst) as isize)),
         })) as *mut GraphNode);
     }
+}
+impl IsNothrowMoveConstructible for Graph {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Graph {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
@@ -56,15 +68,33 @@ impl Default for Partial {
         }
     }
 }
+impl IsNothrowMoveConstructible for Partial {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Partial {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct Declared {}
 impl Declared {}
+impl IsNothrowMoveConstructible for Declared {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Declared {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub i: i32,
     pub d: *mut Declared,
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

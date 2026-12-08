@@ -29,6 +29,12 @@ impl S {
         return field_ptr!(this, v);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn g_0(_a0: Ptr<S>) -> Overload {
     return Overload_kMutableOverload;
 }

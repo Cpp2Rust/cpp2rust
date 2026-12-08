@@ -42,6 +42,12 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
         { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
     }
 }
+impl IsNothrowMoveConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
+    type Type = TrueType;
+}
 pub fn test_3() {
     let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
         RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
@@ -82,6 +88,12 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
+}
+impl IsNothrowMoveConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    type Type = TrueType;
 }
 pub fn test_6() {
     let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
@@ -135,6 +147,16 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
         field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
         field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( this.clone() , this .with(|__s| __s . first ) , ) } ) );
     }
+}
+impl IsNothrowMoveConstructible
+    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
+{
+    type Type = TrueType;
 }
 pub fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());

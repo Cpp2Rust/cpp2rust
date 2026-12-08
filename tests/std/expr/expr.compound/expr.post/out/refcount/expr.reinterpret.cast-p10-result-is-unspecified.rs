@@ -14,6 +14,12 @@ pub struct HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HasTwoInts {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct AlsoHasTwoInts {
@@ -21,6 +27,12 @@ pub struct AlsoHasTwoInts {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for AlsoHasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for AlsoHasTwoInts {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

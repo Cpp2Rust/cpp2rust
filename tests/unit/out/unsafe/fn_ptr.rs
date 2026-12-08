@@ -46,6 +46,12 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         (&raw mut (*this).h).write((*h));
     }
 }
+impl IsNothrowMoveConstructible for HashHolder_unsigned_long__ptr__bool__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HashHolder_unsigned_long__ptr__bool__ {
+    type Type = TrueType;
+}
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn add_to_total_8(mut x: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) += x;

@@ -21,6 +21,12 @@ impl Outer {
         DefaultConstructible::default_constructor((field_ptr!(this, values)));
     }
 }
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
+}
 pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
@@ -46,6 +52,12 @@ impl H {
             (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),
         );
     }
+}
+impl IsNothrowMoveConstructible for H {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for H {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

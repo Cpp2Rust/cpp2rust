@@ -18,6 +18,12 @@ impl Node {
         (*this).next = next;
     }
 }
+impl IsNothrowMoveConstructible for Node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Node {
+    type Type = TrueType;
+}
 pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
     let mut curr: *mut Node = head;
     {

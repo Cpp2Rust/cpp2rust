@@ -18,12 +18,24 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
     #[offset(0)]
     pub c: i8,
+}
+impl IsNothrowMoveConstructible for Wide {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Wide {
+    type Type = TrueType;
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
@@ -38,6 +50,12 @@ pub struct Grid {
     #[byte_size(24)]
     #[array_len(2, 3)]
     pub cells: Box<[Box<[i32]>]>,
+}
+impl IsNothrowMoveConstructible for Grid {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Grid {
+    type Type = TrueType;
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -56,6 +74,12 @@ impl Bag {
         field!(this, n).write(0_i32);
         DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
+}
+impl IsNothrowMoveConstructible for Bag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bag {
+    type Type = TrueType;
 }
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));

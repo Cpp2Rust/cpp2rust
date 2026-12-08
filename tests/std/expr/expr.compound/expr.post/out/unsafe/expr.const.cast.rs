@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for p4_reference_const_cast_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_reference_const_cast_Pair {
+    type Type = TrueType;
+}
 pub unsafe fn take_0(r: *mut i32) {
     (*r) = 8;
 }

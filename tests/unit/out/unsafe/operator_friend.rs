@@ -31,6 +31,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Defaulted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Defaulted {
+    type Type = TrueType;
+}
 pub unsafe fn operator_cmp_1(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -105,6 +111,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for DefaultedOrd {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for DefaultedOrd {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -142,6 +154,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Inline {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inline {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct OutOfLine {
@@ -162,6 +180,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for OutOfLine {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for OutOfLine {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -206,6 +230,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Tmpl_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tmpl_int_ {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
     return (((*x).v) == ((*y).v));
 }
@@ -238,6 +268,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Tmpl_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tmpl_long_ {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_13(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
@@ -264,6 +300,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for TmplDefaulted_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TmplDefaulted_int_ {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -13,6 +13,12 @@ pub struct S {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn read_0(v: *const i32) -> i32 {
     return (*v);
 }

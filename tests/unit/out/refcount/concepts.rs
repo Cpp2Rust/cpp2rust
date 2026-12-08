@@ -19,6 +19,12 @@ impl Sized {
         return 4;
     }
 }
+impl IsNothrowMoveConstructible for Sized {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Sized {
+    type Type = TrueType;
+}
 pub fn is_small_0() -> bool {
     return true;
 }

@@ -14,10 +14,22 @@ pub struct Pair {
     pub y: i32,
     pub arr: [i32; 2],
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Nested {
     pub p: Pair,
+}
+impl IsNothrowMoveConstructible for Nested {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Nested {
+    type Type = TrueType;
 }
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_pair_1() -> Pair {

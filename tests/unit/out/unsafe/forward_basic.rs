@@ -40,6 +40,12 @@ impl Tracked {
         (*o).v = 0;
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -68,6 +74,12 @@ pub struct Holder {
     pub t: Tracked,
 }
 impl Holder {}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub unsafe fn forward_once_2(x: *mut Tracked) -> Overload {
     return chosen_overload_0(x);
 }

@@ -9,6 +9,16 @@ use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
+impl IsNothrowMoveConstructible
+    for p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__
+{
+    type Type = TrueType;
+}
+impl IsCopyConstructible
+    for p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__
+{
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -30,6 +40,12 @@ impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    type Type = TrueType;
 }
 pub fn operator_eq_0(
     a: Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>,
@@ -62,6 +78,12 @@ pub fn test_1() {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
+impl IsNothrowMoveConstructible for p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {
+    type Type = TrueType;
+}
 pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {

@@ -42,6 +42,12 @@ impl Pair {
             }));
     }
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Route {
@@ -54,6 +60,12 @@ impl Route {
         (*this).cost = new_cost;
         return old_cost;
     }
+}
+impl IsNothrowMoveConstructible for Route {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Route {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -75,6 +87,12 @@ comparisons!(
     Counter,
     is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
 );
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally {
@@ -89,6 +107,12 @@ impl Tally {
         (*(&raw const (*this).calls).cast_mut()) += 10;
         return 2;
     }
+}
+impl IsNothrowMoveConstructible for Tally {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally {
+    type Type = TrueType;
 }
 pub unsafe fn RandomRoute_0(route: *mut Route) -> i32 {
     if ((((*route).path.first) % (2)) != 0) {

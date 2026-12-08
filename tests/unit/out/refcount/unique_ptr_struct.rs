@@ -14,6 +14,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 pub fn sum_0(mut p: Point) -> i32 {
     return (p.x + p.y);
 }

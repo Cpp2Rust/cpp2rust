@@ -20,6 +20,12 @@ impl Inner {
         DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -34,6 +40,12 @@ impl Outer {
         DefaultConstructible::default_constructor((&raw mut (*this).values));
         Inner::constructor_1(&raw mut (*this).inner);
     }
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {

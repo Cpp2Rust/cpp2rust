@@ -49,15 +49,33 @@ pub struct S {
     pub safe_: i32,
     pub vec_: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct type_ {
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for type_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for type_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct loop_ {
     pub t: type_,
+}
+impl IsNothrowMoveConstructible for loop_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for loop_ {
+    type Type = TrueType;
 }
 pub unsafe fn foo_0(
     mut as_: i32,

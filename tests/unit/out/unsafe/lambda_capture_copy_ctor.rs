@@ -41,6 +41,12 @@ impl Default for Counted {
         }
     }
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(CppRecord, Constructors)]
@@ -68,6 +74,12 @@ impl Default for Dropped {
     fn default() -> Self {
         unsafe { Dropped {} }
     }
+}
+impl IsNothrowMoveConstructible for Dropped {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Dropped {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

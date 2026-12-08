@@ -17,6 +17,12 @@ impl S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: S = ZeroInitialization::zero_init();

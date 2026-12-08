@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct X {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for X {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for X {
+    type Type = TrueType;
+}
 pub unsafe fn func_0() -> i32 {
     return 42;
 }

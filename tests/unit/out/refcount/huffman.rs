@@ -26,6 +26,12 @@ impl MinHeapNode {
             && ((this.with(|__s| __s.right.clone())).is_null());
     }
 }
+impl IsNothrowMoveConstructible for MinHeapNode {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MinHeapNode {
+    type Type = TrueType;
+}
 pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
     let mut t: MinHeapNode = MinHeapNode {
         data: a.with(|__s| __s.data),
@@ -231,6 +237,12 @@ impl MinHeap {
         field!(this, next).write(0_i32);
         field!(this, alloc).write(None);
     }
+}
+impl IsNothrowMoveConstructible for MinHeap {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MinHeap {
+    type Type = FalseType;
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {

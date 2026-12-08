@@ -13,6 +13,12 @@ pub struct Text {
     #[byte_size(8)]
     pub value: Ptr<Vec<i8>>,
 }
+impl IsNothrowMoveConstructible for Text {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Text {
+    type Type = TrueType;
+}
 pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
     calls.with_mut(|__v| {
         __v.prefix_inc();

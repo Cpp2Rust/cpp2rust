@@ -37,6 +37,12 @@ impl Elem {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[byte_size(8)]
@@ -49,6 +55,12 @@ pub struct Two {
     pub b: Elem,
 }
 impl Two {}
+impl IsNothrowMoveConstructible for Two {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Two {
+    type Type = TrueType;
+}
 pub fn make_two_2(__return: Ptr<Two>) {
     {
         Elem::constructor_1(field_ptr!(__return.clone(), a), 1);

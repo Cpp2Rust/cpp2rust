@@ -14,6 +14,12 @@ pub struct S {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn read_0(v: Ptr<i32>) -> i32 {
     return (v.read());
 }

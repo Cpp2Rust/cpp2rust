@@ -37,6 +37,12 @@ impl Pair {
             + ({ Pair::Set(this.clone(), field_ptr!(this, second), new_second) }));
     }
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Route {
@@ -52,6 +58,12 @@ impl Route {
         field!(this, cost).write(new_cost);
         return old_cost;
     }
+}
+impl IsNothrowMoveConstructible for Route {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Route {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -79,6 +91,12 @@ comparisons!(
     Counter,
     is_equal = |__lhs, __rhs| { ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counter {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Tally {
@@ -98,6 +116,12 @@ impl Tally {
         };
         return 2;
     }
+}
+impl IsNothrowMoveConstructible for Tally {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tally {
+    type Type = TrueType;
 }
 pub fn RandomRoute_0(route: Ptr<Route>) -> i32 {
     if ((route.with(|__s| __s.path.first) % 2) != 0) {

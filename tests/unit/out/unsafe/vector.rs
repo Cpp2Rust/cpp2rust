@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct S {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn copy_0(mut copy_vector: CxxVector<i32>) {}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -28,6 +34,12 @@ impl Foo {
         DefaultConstructible::default_constructor((&raw mut (*this).b));
     }
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -38,6 +50,12 @@ impl Wrapped {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
+}
+impl IsNothrowMoveConstructible for Wrapped {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Wrapped {
+    type Type = TrueType;
 }
 pub unsafe fn exchange_1(x: *mut CxxVector<i32>, y: *mut CxxVector<i32>) {
     Swappable::swap((x).bind_lvalue(), (y).bind_lvalue());

@@ -12,21 +12,45 @@ use std::rc::Rc;
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     pub x1: i32,
 }
+impl IsNothrowMoveConstructible for Level0_Level1_1_Level2_1_Level3_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0_Level1_1_Level2_1_Level3_1 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     pub x1: i32,
     pub x2: i32,
 }
+impl IsNothrowMoveConstructible for Level0_Level1_1_Level2_1_Level3_2 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0_Level1_1_Level2_1_Level3_2 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Level0_Level1_1_Level2_1 {
     pub x1: i32,
 }
+impl IsNothrowMoveConstructible for Level0_Level1_1_Level2_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0_Level1_1_Level2_1 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Level0_Level1_1 {
     pub x1: i32,
+}
+impl IsNothrowMoveConstructible for Level0_Level1_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0_Level1_1 {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -34,9 +58,21 @@ pub struct Level0_Level1_2 {
     pub x1: i32,
     pub x2: i32,
 }
+impl IsNothrowMoveConstructible for Level0_Level1_2 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0_Level1_2 {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Level0 {}
+impl IsNothrowMoveConstructible for Level0 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Level0 {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

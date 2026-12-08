@@ -21,6 +21,12 @@ impl Holder {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub fn write_through_0(mut p: Ptr<i32>) {
     p.write(42);
 }

@@ -22,6 +22,12 @@ pub struct S {
     #[byte_size(8)]
     pub ptr: Ptr<i32>,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn by_ref_2(r: Ptr<Ptr<i32>>) {
     let __rhs = ({ advance_1() });
     {

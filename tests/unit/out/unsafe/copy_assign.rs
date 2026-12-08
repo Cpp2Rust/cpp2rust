@@ -40,6 +40,12 @@ impl CopyAssignable for Partial {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for Partial {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Partial {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
@@ -70,6 +76,12 @@ impl Default for NonConstAssign {
         unsafe { NonConstAssign { mark: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for NonConstAssign {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonConstAssign {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors)]
 #[constructor(constructor_1)]
@@ -93,6 +105,12 @@ impl Default for RefQualified {
         unsafe { RefQualified { mark: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for RefQualified {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefQualified {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
@@ -101,6 +119,12 @@ pub struct Holder {
     pub arr: [Partial; 2],
 }
 impl Holder {}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
@@ -123,6 +147,12 @@ impl CopyCounted {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for CopyCounted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for CopyCounted {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
@@ -131,6 +161,12 @@ pub struct HasCopyCounted {
     pub arr: [CopyCounted; 2],
 }
 impl HasCopyCounted {}
+impl IsNothrowMoveConstructible for HasCopyCounted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for HasCopyCounted {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors)]
 #[constructor(constructor_1)]
@@ -157,6 +193,12 @@ impl CopyAssignable for ExplicitOperatorCall {
         };
         return &mut (*this);
     }
+}
+impl IsNothrowMoveConstructible for ExplicitOperatorCall {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for ExplicitOperatorCall {
+    type Type = TrueType;
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -205,6 +247,12 @@ impl MoveAssignable for Swapped {
         this
     }
 }
+impl IsNothrowMoveConstructible for Swapped {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Swapped {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
@@ -212,6 +260,12 @@ pub struct HoldsSwapped {
     pub s: Swapped,
 }
 impl HoldsSwapped {}
+impl IsNothrowMoveConstructible for HoldsSwapped {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for HoldsSwapped {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -253,6 +307,12 @@ impl Default for VoidAssign {
         unsafe { VoidAssign { x: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for VoidAssign {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for VoidAssign {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
@@ -274,6 +334,12 @@ impl Default for HoldsVoidAssign {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for HoldsVoidAssign {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HoldsVoidAssign {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

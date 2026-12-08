@@ -20,6 +20,12 @@ impl S {
         return ((((*this).v) + (1)) as u8);
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct T {
@@ -32,6 +38,12 @@ impl T {
     pub unsafe fn to_i64_2(this: *const Self) -> i64 {
         return ((((*this).v) + (1)) as i64);
     }
+}
+impl IsNothrowMoveConstructible for T {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for T {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

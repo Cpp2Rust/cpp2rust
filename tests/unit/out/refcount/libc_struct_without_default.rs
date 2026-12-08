@@ -28,12 +28,24 @@ impl UserDefined {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
+impl IsNothrowMoveConstructible for UserDefined {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for UserDefined {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]
     #[byte_size(16)]
     pub addr: libcc2rs::Sockaddr,
+}
+impl IsNothrowMoveConstructible for FieldIsLibcType {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FieldIsLibcType {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

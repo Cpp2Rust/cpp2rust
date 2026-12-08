@@ -41,6 +41,12 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         field!(this, h).write((h.read()));
     }
 }
+impl IsNothrowMoveConstructible for HashHolder_unsigned_long__ptr__bool__ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for HashHolder_unsigned_long__ptr__bool__ {
+    type Type = TrueType;
+}
 thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );

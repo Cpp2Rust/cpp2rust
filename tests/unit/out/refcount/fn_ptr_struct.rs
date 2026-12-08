@@ -15,6 +15,12 @@ pub struct Handler {
     #[byte_size(8)]
     pub cb: FnPtr<fn(i32) -> i32>,
 }
+impl IsNothrowMoveConstructible for Handler {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Handler {
+    type Type = TrueType;
+}
 pub fn double_it_0(mut x: i32) -> i32 {
     return (x * 2);
 }
@@ -34,6 +40,12 @@ impl S {
     pub fn solo(mut x: i32) -> i32 {
         return (x + 3);
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 #[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -55,6 +67,12 @@ impl MoveOnly {
     pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.data_);
     }
+}
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
 }
 pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
     MoveOnly::constructor_1(__return.clone(), 4);

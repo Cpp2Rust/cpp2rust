@@ -26,6 +26,12 @@ impl Test {
         field!(this, x).write((x + y));
     }
 }
+impl IsNothrowMoveConstructible for Test {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Test {
+    type Type = TrueType;
+}
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;

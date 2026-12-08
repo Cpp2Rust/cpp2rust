@@ -24,6 +24,12 @@ impl S {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {
     let k: Value<i32> = Rc::new(RefCell::new(k));
     CxxVector::push_back(

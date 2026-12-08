@@ -42,6 +42,12 @@ impl Default for Counted {
         }
     }
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -71,6 +77,12 @@ impl Default for Dropped {
     fn default() -> Self {
         { Dropped {} }
     }
+}
+impl IsNothrowMoveConstructible for Dropped {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Dropped {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

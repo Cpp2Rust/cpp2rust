@@ -12,6 +12,12 @@ pub struct p1_result_is_updated_operand_Counter {
     #[offset(0)]
     pub n: i32,
 }
+impl IsNothrowMoveConstructible for p1_result_is_updated_operand_Counter {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_result_is_updated_operand_Counter {
+    type Type = TrueType;
+}
 pub fn test_0() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     let r: Ptr<i32> = {

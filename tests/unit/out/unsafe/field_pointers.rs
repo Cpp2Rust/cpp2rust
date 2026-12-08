@@ -13,11 +13,23 @@ pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,
+}
+impl IsNothrowMoveConstructible for Header {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Header {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -53,6 +65,12 @@ impl Outer {
         (&raw mut (*this).cursor).write(std::ptr::null_mut());
         (&raw mut (*this).buf).write([0_i32; 4]);
     }
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
     (*p) = value;

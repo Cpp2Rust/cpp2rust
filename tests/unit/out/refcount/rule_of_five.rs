@@ -125,6 +125,12 @@ impl MoveAssignable for Buffer {
         return (this).clone();
     }
 }
+impl IsNothrowMoveConstructible for Buffer {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Buffer {
+    type Type = TrueType;
+}
 pub fn make_3(__return: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer::constructor_1(size));
     Buffer::constructor_3(__return.clone(), RvalueRef::bind(b.as_pointer()));

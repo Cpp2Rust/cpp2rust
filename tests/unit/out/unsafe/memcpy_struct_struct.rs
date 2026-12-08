@@ -13,6 +13,12 @@ pub struct Entry {
     pub bits: u8,
     pub value: u16,
 }
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

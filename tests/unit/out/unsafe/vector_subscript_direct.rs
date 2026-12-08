@@ -18,6 +18,12 @@ impl Point {
         return (((*this).x) + ((*this).y));
     }
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -32,6 +38,12 @@ impl Holder {
         DefaultConstructible::default_constructor((&raw mut (*this).values));
         DefaultConstructible::default_constructor((&raw mut (*this).points));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub unsafe fn push_and_index_0(v: *mut CxxVector<i32>) -> i32 {
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 42).bind_rvalue());

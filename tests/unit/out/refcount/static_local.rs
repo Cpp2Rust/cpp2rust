@@ -41,6 +41,12 @@ impl S_8 {
         return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
     }
 }
+impl IsNothrowMoveConstructible for S_8 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_8 {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

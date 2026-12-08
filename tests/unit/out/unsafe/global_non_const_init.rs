@@ -43,6 +43,12 @@ impl Default for Ctor {
         unsafe { Ctor { v: next_0() } }
     }
 }
+impl IsNothrowMoveConstructible for Ctor {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Ctor {
+    type Type = TrueType;
+}
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> =
     std::cell::LazyCell::new(|| unsafe { <Ctor>::default() });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
@@ -70,6 +76,12 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder {}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub unsafe fn local_static_12() -> i32 {
@@ -102,6 +114,12 @@ impl Default for Singleton {
     fn default() -> Self {
         unsafe { Singleton { hits: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for Singleton {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Singleton {
+    type Type = TrueType;
 }
 static mut s_15: std::cell::LazyCell<Singleton> =
     std::cell::LazyCell::new(|| unsafe { <Singleton>::default() });

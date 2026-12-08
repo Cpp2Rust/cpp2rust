@@ -13,6 +13,12 @@ pub struct list_head {
     #[byte_size(8)]
     pub next: Ptr<list_head>,
 }
+impl IsNothrowMoveConstructible for list_head {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for list_head {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct node {
@@ -21,6 +27,12 @@ pub struct node {
     #[offset(8)]
     #[byte_size(8)]
     pub value_ptr: Ptr<i32>,
+}
+impl IsNothrowMoveConstructible for node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for node {
+    type Type = TrueType;
 }
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -46,6 +58,12 @@ impl Default for node_with_defaults {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for node_with_defaults {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for node_with_defaults {
+    type Type = TrueType;
 }
 pub fn init_0(mut l: Ptr<list_head>) -> Ptr<list_head> {
     field!(l, next).write(Ptr::<list_head>::null());

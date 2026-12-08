@@ -19,6 +19,12 @@ impl Point {
         return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -37,6 +43,12 @@ impl Holder {
         DefaultConstructible::default_constructor((field_ptr!(this, values)));
         DefaultConstructible::default_constructor((field_ptr!(this, points)));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn push_and_index_0(v: Ptr<CxxVector<i32>>) -> i32 {
     ({

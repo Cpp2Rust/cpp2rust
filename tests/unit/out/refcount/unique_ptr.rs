@@ -28,6 +28,12 @@ impl SafePointer {
         field!(this, ptr).write(None);
     }
 }
+impl IsNothrowMoveConstructible for SafePointer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for SafePointer {
+    type Type = FalseType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -35,6 +41,12 @@ pub struct Pair {
     pub x: i32,
     #[offset(4)]
     pub y: i32,
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
 }
 impl Pair {
     pub fn inc(this: Ptr<Self>, mut k: i32) {

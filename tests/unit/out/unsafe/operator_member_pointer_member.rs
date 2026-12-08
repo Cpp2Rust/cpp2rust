@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Inner {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Table {}
@@ -19,6 +25,12 @@ impl Table {
     pub unsafe fn operator_index(mut i: i32) -> *mut i32 {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(i) as usize];
     }
+}
+impl IsNothrowMoveConstructible for Table {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Table {
+    type Type = TrueType;
 }
 pub static mut table_0: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [7, 8, 9] });
@@ -44,6 +56,12 @@ impl S {
     pub unsafe fn operator_addr(this: *mut Self) -> *mut i32 {
         return (&mut (*this).data[(0) as usize] as *mut i32);
     }
+}
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

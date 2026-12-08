@@ -87,6 +87,12 @@ comparisons!(
         p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
+impl IsNothrowMoveConstructible for p1_memberwise_in_declaration_order_Date {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_memberwise_in_declaration_order_Date {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut earlier: p1_memberwise_in_declaration_order_Date =
         p1_memberwise_in_declaration_order_Date {
@@ -216,6 +222,12 @@ comparisons!(
         p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
+impl IsNothrowMoveConstructible for p2_common_comparison_category_Reading {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_common_comparison_category_Reading {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut low: p2_common_comparison_category_Reading = p2_common_comparison_category_Reading {
         sensor: 1,
@@ -288,6 +300,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for weak_ordering_from_user_operator_Fraction {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for weak_ordering_from_user_operator_Fraction {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     let mut half: weak_ordering_from_user_operator_Fraction =
         weak_ordering_from_user_operator_Fraction {
@@ -399,6 +417,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for partial_ordering_from_user_operator_Interval {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for partial_ordering_from_user_operator_Interval {
+    type Type = TrueType;
+}
 pub unsafe fn test_3() {
     let mut early: partial_ordering_from_user_operator_Interval =
         partial_ordering_from_user_operator_Interval { low: 1, high: 3 };

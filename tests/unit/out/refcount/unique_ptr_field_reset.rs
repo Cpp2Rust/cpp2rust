@@ -12,6 +12,12 @@ pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
+impl IsNothrowMoveConstructible for Data {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Data {
+    type Type = TrueType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -32,6 +38,12 @@ impl Holder {
         field!(this, data).write(None);
         field!(this, n).write(0_i32);
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = FalseType;
 }
 thread_local!(
     pub static trace_0: Value<i32> = Rc::new(RefCell::new(0));

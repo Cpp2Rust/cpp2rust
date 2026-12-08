@@ -30,6 +30,12 @@ impl S_8 {
         return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)).prefix_inc());
     }
 }
+impl IsNothrowMoveConstructible for S_8 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_8 {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

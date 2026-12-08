@@ -32,6 +32,12 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
         unsafe { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
     }
 }
+impl IsNothrowMoveConstructible for p1_member_hides_namespace_variable_HasBalance {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_member_hides_namespace_variable_HasBalance {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut object: p1_member_hides_namespace_variable_HasBalance =
         <p1_member_hides_namespace_variable_HasBalance>::default();
@@ -63,6 +69,12 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         unsafe { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
+}
+impl IsNothrowMoveConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    type Type = TrueType;
 }
 pub static mut initial_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 });
 pub static mut total_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {

@@ -24,6 +24,12 @@ pub struct Row {
     #[array_len(3)]
     pub a: Box<[i32]>,
 }
+impl IsNothrowMoveConstructible for Row {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Row {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

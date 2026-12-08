@@ -12,6 +12,12 @@ pub struct X {
     #[offset(0)]
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for X {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for X {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Y {
@@ -29,6 +35,12 @@ impl Y {
     pub fn ptr(this: Ptr<Self>) -> Ptr<X> {
         return (field_ptr!(this, x));
     }
+}
+impl IsNothrowMoveConstructible for Y {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Y {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

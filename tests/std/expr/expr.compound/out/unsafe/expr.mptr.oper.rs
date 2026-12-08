@@ -13,6 +13,12 @@ pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p3_arrow_star_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p3_arrow_star_HasTwoInts {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p3_arrow_star_HasTwoInts,
@@ -38,6 +44,12 @@ pub unsafe fn test_0() {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
+}
+impl IsNothrowMoveConstructible for p4_object_expression_sequenced_first_HasValue {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_object_expression_sequenced_first_HasValue {
+    type Type = TrueType;
 }
 pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut object_stamp_2: std::cell::LazyCell<i32> =
@@ -76,6 +88,12 @@ pub unsafe fn test_7() {
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
+    type Type = TrueType;
 }
 pub unsafe fn test_8() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -123,6 +141,12 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
@@ -130,6 +154,12 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
+impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    type Type = TrueType;
+}
 pub unsafe fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,

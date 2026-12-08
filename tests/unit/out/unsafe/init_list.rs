@@ -14,6 +14,12 @@ pub struct Pair {
     pub a: i32,
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -28,6 +34,12 @@ impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub unsafe fn sum_1(p: *const Pair) -> i32 {
     return (((*p).a) + ((*p).b));
@@ -47,6 +59,12 @@ impl Default for Seven {
     fn default() -> Self {
         unsafe { Seven { v: 7 } }
     }
+}
+impl IsNothrowMoveConstructible for Seven {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Seven {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

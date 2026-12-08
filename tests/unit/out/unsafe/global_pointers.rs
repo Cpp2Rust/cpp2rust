@@ -13,6 +13,12 @@ pub struct Entry {
     pub name: *const libc::c_char,
     pub p: *mut i32,
 }
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
+}
 pub static mut single_entry_0: std::cell::LazyCell<Entry> = std::cell::LazyCell::new(|| unsafe {
     Entry {
         name: c"alone".as_ptr(),

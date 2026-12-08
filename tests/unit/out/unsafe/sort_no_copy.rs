@@ -63,6 +63,12 @@ impl Default for Tracked {
         unsafe { Tracked { v: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 pub unsafe fn operator_lt_1(a: *const Tracked, b: *const Tracked) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -91,6 +97,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -122,6 +134,12 @@ comparisons!(
         })
     },
 );
+impl IsNothrowMoveConstructible for Bag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bag {
+    type Type = TrueType;
+}
 pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));

@@ -29,6 +29,12 @@ impl Constructor<()> for Bar {
         Bar::constructor_1(this.clone(), 1);
     }
 }
+impl IsNothrowMoveConstructible for Bar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bar {
+    type Type = TrueType;
+}
 thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -68,6 +74,12 @@ impl Holder_int_ {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
+}
+impl IsNothrowMoveConstructible for Holder_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder_int_ {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

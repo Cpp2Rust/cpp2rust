@@ -26,6 +26,12 @@ pub struct Pointers {
     #[offset(136)]
     pub x5: i32,
 }
+impl IsNothrowMoveConstructible for Pointers {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pointers {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(440)]
 pub struct SmallArrays {
@@ -45,6 +51,12 @@ pub struct SmallArrays {
     #[array_len(2)]
     pub p: Box<[Pointers]>,
 }
+impl IsNothrowMoveConstructible for SmallArrays {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for SmallArrays {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(132)]
 pub struct BigArray {
@@ -52,6 +64,12 @@ pub struct BigArray {
     #[byte_size(132)]
     #[array_len(33)]
     pub a: Box<[i32]>,
+}
+impl IsNothrowMoveConstructible for BigArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for BigArray {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

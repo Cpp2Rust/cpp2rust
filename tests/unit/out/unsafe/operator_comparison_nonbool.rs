@@ -99,6 +99,12 @@ comparisons!(
         }) != 0)
     },
 );
+impl IsNothrowMoveConstructible for X {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for X {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
@@ -122,6 +128,12 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 pub struct Result {
     pub r: i32,
 }
+impl IsNothrowMoveConstructible for Result {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Result {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Custom {
@@ -133,6 +145,12 @@ impl Custom {
             r: (((*this).v) - ((*o).v)),
         };
     }
+}
+impl IsNothrowMoveConstructible for Custom {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Custom {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -163,6 +181,12 @@ comparisons!(
     },
     is_less = |__lhs, __rhs| { (Mixed::operator_lt(&raw const (*__lhs), __rhs,) != 0) },
 );
+impl IsNothrowMoveConstructible for Mixed {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Mixed {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, bool)]
@@ -210,6 +234,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for MyBool {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MyBool {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boolish {
@@ -250,6 +280,12 @@ comparisons!(
         )
     },
 );
+impl IsNothrowMoveConstructible for Boolish {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Boolish {
+    type Type = TrueType;
+}
 pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
@@ -313,6 +349,12 @@ comparisons!(
         ))
     },
 );
+impl IsNothrowMoveConstructible for RefBool {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for RefBool {
+    type Type = FalseType;
+}
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = ZeroInitialization::zero_init();
@@ -341,6 +383,12 @@ comparisons!(
         RefBool::to_bool(&raw const (*RefInt::operator_eq(&raw const (*__lhs), __rhs)))
     },
 );
+impl IsNothrowMoveConstructible for RefInt {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefInt {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -13,6 +13,12 @@ pub struct Foo {
     pub x1: i32,
     pub x2: i32,
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

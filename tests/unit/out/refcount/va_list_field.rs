@@ -44,6 +44,12 @@ impl Destructible for Guard_1 {
         if this.with(|__s| __s.active) {}
     }
 }
+impl IsNothrowMoveConstructible for Guard_1 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Guard_1 {
+    type Type = TrueType;
+}
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let n: Value<i32> = Rc::new(RefCell::new(n));
@@ -70,6 +76,12 @@ pub struct Cursor_3 {
     #[offset(0)]
     #[byte_size(8)]
     pub ap: Ptr<Ptr<VaArg>>,
+}
+impl IsNothrowMoveConstructible for Cursor_3 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Cursor_3 {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -27,6 +27,12 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn by_value_2(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
@@ -52,6 +58,12 @@ impl Holder {
         let s = s.as_pointer();
         return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

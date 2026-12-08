@@ -14,6 +14,12 @@ pub struct S {
     pub b: i32,
     pub c: i32,
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn bump_0(mut s: *mut S) -> i32 {
     (*s).b += 10;
     return (*s).b;

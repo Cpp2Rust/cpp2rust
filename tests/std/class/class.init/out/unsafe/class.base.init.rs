@@ -20,6 +20,12 @@ impl p13_3_member_reads_earlier_member_Pair {
         (&raw mut (*this).second).write((((*this).first) + (1)));
     }
 }
+impl IsNothrowMoveConstructible for p13_3_member_reads_earlier_member_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p13_3_member_reads_earlier_member_Pair {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     object!(
         pair,

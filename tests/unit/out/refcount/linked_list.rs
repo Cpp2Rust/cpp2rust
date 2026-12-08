@@ -20,6 +20,12 @@ impl Node {
         field!(this, next).write((next).clone());
     }
 }
+impl IsNothrowMoveConstructible for Node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Node {
+    type Type = TrueType;
+}
 pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {

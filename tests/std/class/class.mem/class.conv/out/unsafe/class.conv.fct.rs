@@ -17,6 +17,12 @@ impl p2_non_const_conversion_function_Gauge {
         return (*(*this).value.prefix_inc());
     }
 }
+impl IsNothrowMoveConstructible for p2_non_const_conversion_function_Gauge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_non_const_conversion_function_Gauge {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
@@ -62,6 +68,12 @@ comparisons!(
             >= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
+impl IsNothrowMoveConstructible for p2_implicit_conversion_function_Ratio {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_implicit_conversion_function_Ratio {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,
@@ -108,6 +120,12 @@ impl p2_explicit_conversion_function_Flag {
         return (((*this).value) != (0));
     }
 }
+impl IsNothrowMoveConstructible for p2_explicit_conversion_function_Flag {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_explicit_conversion_function_Flag {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     let mut on: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 1 };
@@ -141,6 +159,12 @@ impl p2_conversion_function_to_class_Celsius {
         (&raw mut (*this).degrees).write((((*other).degrees) + (100)));
     }
 }
+impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Celsius {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p2_conversion_function_to_class_Celsius {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_conversion_function_to_class_Kelvin {
@@ -157,6 +181,12 @@ impl p2_conversion_function_to_class_Kelvin {
         );
         return;
     }
+}
+impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Kelvin {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_conversion_function_to_class_Kelvin {
+    type Type = TrueType;
 }
 pub unsafe fn test_3() {
     let mut kelvin: p2_conversion_function_to_class_Kelvin =
@@ -182,6 +212,12 @@ impl p1_conversion_function_to_reference_Holder {
     pub unsafe fn to_pmuti32(this: *mut Self) -> *mut i32 {
         return &mut (*this).value;
     }
+}
+impl IsNothrowMoveConstructible for p1_conversion_function_to_reference_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_conversion_function_to_reference_Holder {
+    type Type = TrueType;
 }
 pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =

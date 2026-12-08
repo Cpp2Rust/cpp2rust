@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Item {
     pub flags: u8,
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -27,6 +27,12 @@ pub struct p1_own_address_in_initializer_SelfLinked {
     #[offset(8)]
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for p1_own_address_in_initializer_SelfLinked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_own_address_in_initializer_SelfLinked {
+    type Type = TrueType;
+}
 pub fn test_1() {
     let node: Value<p1_own_address_in_initializer_SelfLinked> =
         Rc::new(RefCell::new(p1_own_address_in_initializer_SelfLinked {
@@ -89,6 +95,12 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }
+}
+impl IsNothrowMoveConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
+    type Type = TrueType;
 }
 pub fn plain_function_5() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"plain_function");

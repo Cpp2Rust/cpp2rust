@@ -31,6 +31,12 @@ impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBoo
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    type Type = TrueType;
+}
 pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
@@ -79,6 +85,12 @@ impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
+}
+impl IsNothrowMoveConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
+    type Type = TrueType;
 }
 pub unsafe fn test_5() {
     let mut remaining: i32 = 3;

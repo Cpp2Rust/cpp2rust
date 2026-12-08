@@ -16,6 +16,12 @@ pub struct POD {
     #[offset(8)]
     pub x3: i32,
 }
+impl IsNothrowMoveConstructible for POD {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for POD {
+    type Type = TrueType;
+}
 pub fn PODIncrement_0(pod: Ptr<POD>) {
     {
         field!(pod, x1).with_mut(|__v| *__v = *__v + 1)

@@ -31,6 +31,12 @@ impl Default for p2_reference_does_not_instantiate_Member {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
+impl IsNothrowMoveConstructible for p2_reference_does_not_instantiate_Member {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_reference_does_not_instantiate_Member {
+    type Type = TrueType;
+}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
@@ -54,6 +60,12 @@ impl Default for p2_reference_does_not_instantiate_Holder {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for p2_reference_does_not_instantiate_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_reference_does_not_instantiate_Holder {
+    type Type = FalseType;
 }
 pub fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =

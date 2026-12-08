@@ -19,6 +19,12 @@ impl Destructible for S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -34,6 +40,12 @@ impl Destructible for S {
 pub struct Defaulted {
     #[destroy]
     pub s: S,
+}
+impl IsNothrowMoveConstructible for Defaulted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Defaulted {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(
@@ -52,6 +64,12 @@ pub struct Middle {
     #[destroy]
     pub s: S,
 }
+impl IsNothrowMoveConstructible for Middle {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Middle {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -68,6 +86,12 @@ pub struct Middle {
 pub struct Outer {
     #[destroy]
     pub m: Middle,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(
@@ -86,6 +110,12 @@ pub struct ArrayMember {
     #[destroy]
     pub items: [S; 3],
 }
+impl IsNothrowMoveConstructible for ArrayMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for ArrayMember {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -98,6 +128,12 @@ impl Destructible for EmptyBody {
     unsafe fn destroy(this: *mut Self) {
         Destructible::destroy(&raw mut (*this).s);
     }
+}
+impl IsNothrowMoveConstructible for EmptyBody {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for EmptyBody {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(
@@ -114,6 +150,12 @@ impl Destructible for Templated_char_ {
                 .wrapping_add((::std::mem::size_of::<libc::c_char>() as usize))) as i32;
     }
 }
+impl IsNothrowMoveConstructible for Templated_char_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Templated_char_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -129,6 +171,12 @@ impl Destructible for Templated_int_ {
                 .wrapping_add((::std::mem::size_of::<i32>() as usize))) as i32;
     }
 }
+impl IsNothrowMoveConstructible for Templated_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Templated_int_ {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -141,6 +189,12 @@ impl Destructible for Copied {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
+}
+impl IsNothrowMoveConstructible for Copied {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Copied {
+    type Type = TrueType;
 }
 pub static mut order_1: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 3] });
@@ -159,6 +213,12 @@ impl Destructible for Tagged {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)).postfix_inc())
                 as usize] = (*this).tag;
     }
+}
+impl IsNothrowMoveConstructible for Tagged {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tagged {
+    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(
@@ -182,6 +242,12 @@ pub struct Ordered {
     pub dummy2: i32,
     #[destroy]
     pub third: Tagged,
+}
+impl IsNothrowMoveConstructible for Ordered {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Ordered {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

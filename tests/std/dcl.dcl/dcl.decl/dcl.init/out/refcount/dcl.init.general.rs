@@ -14,12 +14,24 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub selector: DataMemberPointer,
+}
+impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
+    type Type = TrueType;
 }
 thread_local!(
     pub static static_pm_0: Value<DataMemberPointer> =
@@ -124,6 +136,12 @@ pub struct p6_2_zero_initialized_class_Inner {
     #[byte_size(8)]
     pub pointer: Ptr<i32>,
 }
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_class_Inner {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
@@ -140,6 +158,12 @@ pub struct p6_2_zero_initialized_class_Outer {
     #[byte_size(48)]
     #[array_len(2)]
     pub inners: Box<[p6_2_zero_initialized_class_Inner]>,
+}
+impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_2_zero_initialized_class_Outer {
+    type Type = TrueType;
 }
 thread_local!(
     pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
@@ -197,6 +221,12 @@ impl p6_3_zero_initialized_union_Number {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for p6_3_zero_initialized_union_Number {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_3_zero_initialized_union_Number {
+    type Type = TrueType;
+}
 thread_local!(
     pub static static_number_16: Value<p6_3_zero_initialized_union_Number> =
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
@@ -218,6 +248,12 @@ pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl IsNothrowMoveConstructible for p6_4_zero_initialized_array_Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_4_zero_initialized_array_Pair {
+    type Type = TrueType;
 }
 thread_local!(
     pub static static_numbers_18: Value<Box<[i32]>> =
@@ -342,6 +378,12 @@ impl p7_2_default_initialized_array_S {
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl IsNothrowMoveConstructible for p7_2_default_initialized_array_S {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_2_default_initialized_array_S {
+    type Type = TrueType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
@@ -361,6 +403,12 @@ impl p7_2_default_initialized_array_WithArray {
             );
         }
     }
+}
+impl IsNothrowMoveConstructible for p7_2_default_initialized_array_WithArray {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p7_2_default_initialized_array_WithArray {
+    type Type = TrueType;
 }
 pub fn test_23() {
     let items: Value<Box<[p7_2_default_initialized_array_S]>> = Rc::new(RefCell::new(
@@ -434,6 +482,12 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -450,6 +504,12 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
         { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
+}
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    type Type = TrueType;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -475,6 +535,12 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
             }
         }
     }
+}
+impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    type Type = TrueType;
 }
 pub fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =

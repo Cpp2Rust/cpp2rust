@@ -25,6 +25,12 @@ impl Destructible for Element {
         );
     }
 }
+impl IsNothrowMoveConstructible for Element {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Element {
+    type Type = TrueType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

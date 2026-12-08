@@ -15,6 +15,12 @@ pub struct Inner {
     #[byte_size(8)]
     pub name: Ptr<i8>,
 }
+impl IsNothrowMoveConstructible for Inner {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inner {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(88)]
 pub struct Outer {
@@ -43,6 +49,12 @@ pub struct Outer {
     #[byte_size(8)]
     pub fn_: FnPtr<fn(i32) -> i32>,
 }
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
+}
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Foo {
@@ -60,6 +72,12 @@ pub struct Foo {
     pub fn2: FnPtr<fn(i32) -> i32>,
     #[offset(32)]
     pub n: i32,
+}
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
 }
 thread_local!(
     pub static static_fn_0: Value<FnPtr<fn(i32) -> i32>> =

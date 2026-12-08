@@ -19,6 +19,12 @@ pub struct Vtable {
     #[byte_size(8)]
     pub destroy: FnPtr<fn(AnyPtr)>,
 }
+impl IsNothrowMoveConstructible for Vtable {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Vtable {
+    type Type = TrueType;
+}
 thread_local!(
     pub static storage_0: Value<i32> = Rc::new(RefCell::new(0_i32));
 );

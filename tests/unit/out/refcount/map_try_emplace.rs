@@ -53,6 +53,12 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
@@ -84,6 +90,12 @@ impl Default for RefItem {
     fn default() -> Self {
         { RefItem { value: 0 } }
     }
+}
+impl IsNothrowMoveConstructible for RefItem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for RefItem {
+    type Type = TrueType;
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();

@@ -12,18 +12,36 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Static_int_ {}
+impl IsNothrowMoveConstructible for Static_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Static_int_ {
+    type Type = TrueType;
+}
 thread_local!(
     pub static s_1: Value<i8> = Rc::new(RefCell::new(55_i8));
 );
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Static_char_ {}
+impl IsNothrowMoveConstructible for Static_char_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Static_char_ {
+    type Type = TrueType;
+}
 thread_local!(
     pub static s_2: Value<i64> = Rc::new(RefCell::new(55_i64));
 );
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Static_long_ {}
+impl IsNothrowMoveConstructible for Static_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Static_long_ {
+    type Type = TrueType;
+}
 thread_local!(
     pub static lo_3: Value<i32> = Rc::new(RefCell::new(-1_i32));
 );
@@ -33,6 +51,12 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Range_int_ {}
+impl IsNothrowMoveConstructible for Range_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Range_int_ {
+    type Type = TrueType;
+}
 thread_local!(
     pub static lo_5: Value<i64> = Rc::new(RefCell::new((-2_i32 as i64)));
 );
@@ -42,6 +66,12 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Range_long_ {}
+impl IsNothrowMoveConstructible for Range_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Range_long_ {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

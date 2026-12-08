@@ -21,6 +21,12 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
+impl IsNothrowMoveConstructible for NonTrivial {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonTrivial {
+    type Type = TrueType;
+}
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
@@ -34,6 +40,12 @@ pub unsafe fn bump_and_return_4() -> i32 {
 pub struct Holder {
     pub field: i32,
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
@@ -46,6 +58,12 @@ impl NonCopyable {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(None);
     }
+}
+impl IsNothrowMoveConstructible for NonCopyable {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonCopyable {
+    type Type = FalseType;
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
 pub fn main() {

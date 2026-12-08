@@ -48,6 +48,12 @@ impl Destructible for Owner {
         };
     }
 }
+impl IsNothrowMoveConstructible for Owner {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Owner {
+    type Type = FalseType;
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

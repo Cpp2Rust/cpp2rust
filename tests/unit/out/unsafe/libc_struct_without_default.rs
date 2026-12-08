@@ -22,10 +22,22 @@ impl UserDefined {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
+impl IsNothrowMoveConstructible for UserDefined {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for UserDefined {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
+}
+impl IsNothrowMoveConstructible for FieldIsLibcType {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FieldIsLibcType {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

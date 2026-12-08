@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct X {
     pub x: i32,
 }
+impl IsNothrowMoveConstructible for X {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for X {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Y {
@@ -25,6 +31,12 @@ impl Y {
     pub unsafe fn ptr(this: *mut Self) -> *mut X {
         return (&mut (*this).x as *mut X);
     }
+}
+impl IsNothrowMoveConstructible for Y {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Y {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

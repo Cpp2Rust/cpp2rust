@@ -29,6 +29,12 @@ impl Constructor<()> for Bar {
         Bar::constructor_1(this, 1);
     }
 }
+impl IsNothrowMoveConstructible for Bar {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Bar {
+    type Type = TrueType;
+}
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_3() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)).prefix_inc());
@@ -65,6 +71,12 @@ impl Holder_int_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
+}
+impl IsNothrowMoveConstructible for Holder_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder_int_ {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

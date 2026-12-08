@@ -67,6 +67,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 pub fn sum_points_11(p: Ptr<Point>) -> i32 {
     return ({
         ({ ({ elem!(p, 0).with(|__s| __s.x) } + { elem!(p, 0).with(|__s| __s.y) }) } + {

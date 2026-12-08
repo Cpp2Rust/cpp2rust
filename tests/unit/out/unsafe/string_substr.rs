@@ -12,6 +12,12 @@ use std::rc::Rc;
 pub struct Text {
     pub value: *mut Vec<libc::c_char>,
 }
+impl IsNothrowMoveConstructible for Text {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Text {
+    type Type = TrueType;
+}
 pub unsafe fn receiver_0(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
     (*calls).prefix_inc();
     return s;

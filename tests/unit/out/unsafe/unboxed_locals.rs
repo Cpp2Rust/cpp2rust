@@ -19,6 +19,12 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
 pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for __begin1 in IterRange::new(
@@ -64,6 +70,12 @@ impl Square {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).side).write(2);
     }
+}
+impl IsNothrowMoveConstructible for Square {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Square {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

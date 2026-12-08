@@ -30,6 +30,12 @@ pub struct Entry {
     #[offset(12)]
     pub opt: Option,
 }
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
+}
 thread_local!(
     pub static global_color_0: Value<Color> = Rc::new(RefCell::new(Color_GREEN));
 );

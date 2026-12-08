@@ -22,6 +22,12 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
     }
 }
+impl IsNothrowMoveConstructible for NonTrivial {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonTrivial {
+    type Type = TrueType;
+}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -37,6 +43,12 @@ pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
+}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -51,6 +63,12 @@ impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(None);
     }
+}
+impl IsNothrowMoveConstructible for NonCopyable {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NonCopyable {
+    type Type = FalseType;
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {

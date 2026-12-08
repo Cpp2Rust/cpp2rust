@@ -29,6 +29,12 @@ impl Destructible for Tracker {
         );
     }
 }
+impl IsNothrowMoveConstructible for Tracker {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracker {
+    type Type = TrueType;
+}
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {

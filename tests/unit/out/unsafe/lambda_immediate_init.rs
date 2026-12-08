@@ -38,6 +38,12 @@ impl Default for S {
         }
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {

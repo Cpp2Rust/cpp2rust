@@ -44,6 +44,12 @@ comparisons!(
             >= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
+impl IsNothrowMoveConstructible for p38_insert_range_by_conversion_function_Ratio {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p38_insert_range_by_conversion_function_Ratio {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
@@ -82,6 +88,12 @@ impl p38_insert_range_best_conversion_function_Level {
     pub unsafe fn to_i64(this: *const Self) -> i64 {
         return (((*this).raw_ as i64) * (100_i64));
     }
+}
+impl IsNothrowMoveConstructible for p38_insert_range_best_conversion_function_Level {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p38_insert_range_best_conversion_function_Level {
+    type Type = TrueType;
 }
 pub unsafe fn test_1() {
     let mut levels: [p38_insert_range_best_conversion_function_Level; 2] = [

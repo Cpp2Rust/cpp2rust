@@ -19,6 +19,12 @@ pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
 }
+impl IsNothrowMoveConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
@@ -62,6 +68,12 @@ impl p10_move_constructor_A {
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
+}
+impl IsNothrowMoveConstructible for p10_move_constructor_A {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p10_move_constructor_A {
+    type Type = FalseType;
 }
 pub unsafe fn test_2() {
     object!(source, p10_move_constructor_A::constructor_1(1));

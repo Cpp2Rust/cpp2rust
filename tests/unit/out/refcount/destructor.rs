@@ -20,6 +20,12 @@ impl Destructible for S {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 #[derive(
     Clone,
     CppRecord,
@@ -37,6 +43,12 @@ pub struct Defaulted {
     #[byte_size(1)]
     #[destroy]
     pub s: S,
+}
+impl IsNothrowMoveConstructible for Defaulted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Defaulted {
+    type Type = TrueType;
 }
 #[derive(
     Clone,
@@ -57,6 +69,12 @@ pub struct Middle {
     #[destroy]
     pub s: S,
 }
+impl IsNothrowMoveConstructible for Middle {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Middle {
+    type Type = TrueType;
+}
 #[derive(
     Clone,
     CppRecord,
@@ -75,6 +93,12 @@ pub struct Outer {
     #[byte_size(1)]
     #[destroy]
     pub m: Middle,
+}
+impl IsNothrowMoveConstructible for Outer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer {
+    type Type = TrueType;
 }
 #[derive(
     Clone,
@@ -96,6 +120,12 @@ pub struct ArrayMember {
     #[destroy]
     pub items: Box<[S]>,
 }
+impl IsNothrowMoveConstructible for ArrayMember {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for ArrayMember {
+    type Type = TrueType;
+}
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -110,6 +140,12 @@ impl Destructible for EmptyBody {
     fn destroy(this: Ptr<Self>) {
         Destructible::destroy(field_ptr!(this, s));
     }
+}
+impl IsNothrowMoveConstructible for EmptyBody {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for EmptyBody {
+    type Type = TrueType;
 }
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
@@ -130,6 +166,12 @@ impl Destructible for Templated_char_ {
         });
     }
 }
+impl IsNothrowMoveConstructible for Templated_char_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Templated_char_ {
+    type Type = TrueType;
+}
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -149,6 +191,12 @@ impl Destructible for Templated_int_ {
         });
     }
 }
+impl IsNothrowMoveConstructible for Templated_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Templated_int_ {
+    type Type = TrueType;
+}
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -162,6 +210,12 @@ impl Destructible for Copied {
     fn destroy(this: Ptr<Self>) {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
+}
+impl IsNothrowMoveConstructible for Copied {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Copied {
+    type Type = TrueType;
 }
 thread_local!(
     pub static order_1: Value<Box<[i32]>> =
@@ -185,6 +239,12 @@ impl Destructible for Tagged {
             [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.tag);
     }
+}
+impl IsNothrowMoveConstructible for Tagged {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tagged {
+    type Type = TrueType;
 }
 #[derive(
     Clone,
@@ -216,6 +276,12 @@ pub struct Ordered {
     #[byte_size(4)]
     #[destroy]
     pub third: Tagged,
+}
+impl IsNothrowMoveConstructible for Ordered {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Ordered {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

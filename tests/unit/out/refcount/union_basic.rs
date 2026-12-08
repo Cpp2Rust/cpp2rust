@@ -22,6 +22,12 @@ impl basic {
         this.reinterpret_cast()
     }
 }
+impl IsNothrowMoveConstructible for basic {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for basic {
+    type Type = TrueType;
+}
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(1)]
 pub struct empty {
@@ -31,6 +37,12 @@ pub struct empty {
     __bytes: Box<[u8]>,
 }
 impl empty {}
+impl IsNothrowMoveConstructible for empty {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for empty {
+    type Type = TrueType;
+}
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct underscores {
@@ -46,6 +58,12 @@ impl underscores {
     pub fn ___(this: Ptr<Self>) -> Ptr<f64> {
         this.reinterpret_cast()
     }
+}
+impl IsNothrowMoveConstructible for underscores {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for underscores {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -117,5 +135,11 @@ impl anon_0 {
     pub fn af(this: Ptr<Self>) -> Ptr<f32> {
         this.reinterpret_cast()
     }
+}
+impl IsNothrowMoveConstructible for anon_0 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for anon_0 {
+    type Type = TrueType;
 }
 pub fn __cpp2rust_init_globals() {}

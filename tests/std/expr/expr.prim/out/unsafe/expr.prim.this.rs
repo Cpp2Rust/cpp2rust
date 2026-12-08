@@ -22,6 +22,12 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!((((*(*this).self_).value) == (value)));
     }
 }
+impl IsNothrowMoveConstructible for p1_default_member_initializer_names_object_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_default_member_initializer_names_object_Holder {
+    type Type = TrueType;
+}
 pub unsafe fn test_0() {
     object!(
         holder,
@@ -45,6 +51,12 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((((*this).value) == ((value) + (1))));
     }
 }
+impl IsNothrowMoveConstructible for p1_mem_initializer_names_object_Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_mem_initializer_names_object_Holder {
+    type Type = TrueType;
+}
 pub unsafe fn test_1() {
     object!(
         holder,
@@ -66,6 +78,12 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         (*cursor) = (*this).next;
         return (*this).value;
     }
+}
+impl IsNothrowMoveConstructible for p1_this_is_a_copy_of_the_pointer_Node {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_this_is_a_copy_of_the_pointer_Node {
+    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut second: p1_this_is_a_copy_of_the_pointer_Node = p1_this_is_a_copy_of_the_pointer_Node {

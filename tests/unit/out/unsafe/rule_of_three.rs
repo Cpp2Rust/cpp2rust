@@ -76,6 +76,12 @@ impl CopyAssignable for Buffer {
         return &mut (*this);
     }
 }
+impl IsNothrowMoveConstructible for Buffer {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Buffer {
+    type Type = TrueType;
+}
 pub unsafe fn sum_2(b: *const Buffer) -> i32 {
     let mut s: i32 = 0;
     {

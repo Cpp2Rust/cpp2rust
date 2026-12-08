@@ -14,6 +14,12 @@ pub struct pair {
     #[offset(4)]
     pub b: i32,
 }
+impl IsNothrowMoveConstructible for pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for pair {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

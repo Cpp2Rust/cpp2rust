@@ -23,6 +23,12 @@ impl Destructible for S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = (*this).v;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub unsafe fn by_value_2(s: ParameterObject<S>) -> i32 {
     let s = (s.as_ptr() as *mut S);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
@@ -47,6 +53,12 @@ impl Holder {
         let s = (s.as_ptr() as *mut S);
         return (((*this).v) + ((*s).v));
     }
+}
+impl IsNothrowMoveConstructible for Holder {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Holder {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -23,6 +23,12 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Defaulted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Defaulted {
+    type Type = TrueType;
+}
 pub fn operator_cmp_1(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
@@ -62,6 +68,12 @@ comparisons!(
         ({ operator_cmp_1((__lhs).clone(), (__rhs).clone()) })
     },
 );
+impl IsNothrowMoveConstructible for DefaultedOrd {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for DefaultedOrd {
+    type Type = TrueType;
+}
 pub fn operator_eq_3(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -85,6 +97,12 @@ comparisons!(
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Inline {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Inline {
+    type Type = TrueType;
+}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct OutOfLine {
@@ -96,6 +114,12 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for OutOfLine {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for OutOfLine {
+    type Type = TrueType;
+}
 pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
@@ -123,6 +147,12 @@ comparisons!(
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_9((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Tmpl_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tmpl_int_ {
+    type Type = TrueType;
+}
 pub fn operator_eq_11(x: Ptr<Tmpl_long_>, y: Ptr<Tmpl_long_>) -> bool {
     return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
 }
@@ -141,6 +171,12 @@ comparisons!(
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_12((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for Tmpl_long_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tmpl_long_ {
+    type Type = TrueType;
+}
 pub fn operator_eq_13(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
     return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
@@ -155,6 +191,12 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
 );
+impl IsNothrowMoveConstructible for TmplDefaulted_int_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for TmplDefaulted_int_ {
+    type Type = TrueType;
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

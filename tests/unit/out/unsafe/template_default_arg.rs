@@ -27,6 +27,12 @@ impl Default for A {
         unsafe { A { v: 1 } }
     }
 }
+impl IsNothrowMoveConstructible for A {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for A {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -43,6 +49,12 @@ impl Default for B {
         unsafe { B { v: 2 } }
     }
 }
+impl IsNothrowMoveConstructible for B {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for B {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -53,6 +65,12 @@ impl NoDefault {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
+}
+impl IsNothrowMoveConstructible for NoDefault {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NoDefault {
+    type Type = TrueType;
 }
 pub unsafe fn used_0(mut x: A) -> i32 {
     return x.v;
@@ -79,6 +97,12 @@ impl S_NoDefault_ {
     pub unsafe fn get(this: *const Self, mut t: NoDefault) -> i32 {
         return (((*this).v) + (t.v));
     }
+}
+impl IsNothrowMoveConstructible for S_NoDefault_ {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S_NoDefault_ {
+    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

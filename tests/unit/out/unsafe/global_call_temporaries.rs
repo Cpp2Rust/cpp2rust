@@ -88,6 +88,12 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
 pub struct Item {
     pub value: i32,
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 pub unsafe fn read_array_7(value: *const [i32; 1]) -> i32 {
     return (*value)[(0) as usize];
 }

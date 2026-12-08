@@ -100,6 +100,12 @@ impl S {
         return true;
     }
 }
+impl IsNothrowMoveConstructible for S {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for S {
+    type Type = TrueType;
+}
 pub fn bump_0(mut p: Ptr<S>) {
     field!(p, a_).with_mut(|__v| __v.postfix_inc());
 }
@@ -117,6 +123,12 @@ impl D {
             field!(this, a_).with_mut(|__v| *__v = *__v * 2)
         };
     }
+}
+impl IsNothrowMoveConstructible for D {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for D {
+    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

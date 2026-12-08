@@ -18,6 +18,12 @@ impl p1_constructible_from_Meters {
         (&raw mut (*this).value).write(v);
     }
 }
+impl IsNothrowMoveConstructible for p1_constructible_from_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_constructible_from_Meters {
+    type Type = TrueType;
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_constructible_from_Ratio {
@@ -28,6 +34,12 @@ impl p1_constructible_from_Ratio {
     pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (((*this).numerator) / ((*this).denominator));
     }
+}
+impl IsNothrowMoveConstructible for p1_constructible_from_Ratio {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_constructible_from_Ratio {
+    type Type = TrueType;
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
 const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
@@ -76,6 +88,12 @@ impl p1_copy_constructible_NonConstCopy {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
         (&raw mut (*this).value).write((((*other).value) + (1)));
     }
+}
+impl IsNothrowMoveConstructible for p1_copy_constructible_NonConstCopy {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p1_copy_constructible_NonConstCopy {
+    type Type = FalseType;
 }
 const _: () = assert!(
     true,

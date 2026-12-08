@@ -27,6 +27,12 @@ pub struct Entry {
     pub color: Color,
     pub opt: Option,
 }
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
+}
 pub static mut global_color_0: std::cell::LazyCell<Color> =
     std::cell::LazyCell::new(|| unsafe { Color_GREEN });
 pub static mut global_opt_1: std::cell::LazyCell<Option> =
