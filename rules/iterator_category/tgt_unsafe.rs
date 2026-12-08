@@ -27,18 +27,19 @@ unsafe fn f1<T1: UnsafeCppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-fn f2<T1: UnsafeCppIterator<T2>, T2>(a0: T1) -> T1 {
-    a0
+unsafe fn f2<T1: UnsafeCppIterator<T2>, T2>(ret: *mut T1, a0: RvalueRef<T1>) {
+    MoveConstructible::move_constructor(ret, a0)
 }
 
-fn f3<T1: UnsafeCppIterator<T2>, T2>(a0: &mut T1, a1: T1) -> &mut T1 {
-    *a0 = a1;
-    a0
+unsafe fn f3<'a, T1: UnsafeCppIterator<T2>, T2>(
+    a0: LvalueRef<T1>,
+    a1: LvalueRef<Const<T1>>,
+) -> &'a mut T1 {
+    &mut *CopyAssignable::copy_assign(a0.as_ptr(), a1)
 }
 
-fn f4<T1: UnsafeCppIterator<T2>, T2>(a0: &mut T1, a1: T1) -> &mut T1 {
-    *a0 = a1;
-    a0
+unsafe fn f4<'a, T1: UnsafeCppIterator<T2>, T2>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> &'a mut T1 {
+    &mut *MoveAssignable::move_assign(a0.as_ptr(), a1)
 }
 
 unsafe fn f5<T1: UnsafeCppIterator<T2>, T2>(a0: LvalueRef<Const<T1>>) -> *mut T2 {

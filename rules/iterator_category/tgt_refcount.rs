@@ -29,18 +29,16 @@ fn f1<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<Const<T1>>)
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-fn f2<T1: CppIterator<T2>, T2: ByteRepr>(a0: T1) -> T1 {
-    a0
+fn f2<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: RvalueRef<T1>) {
+    MoveConstructible::move_constructor(ret, a0)
 }
 
-fn f3<T1: CppIterator<T2>, T2: ByteRepr>(a0: &mut T1, a1: T1) -> &mut T1 {
-    *a0 = a1;
-    a0
+fn f3<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: LvalueRef<Const<T1>>) -> Ptr<T1> {
+    CopyAssignable::copy_assign(a0.as_pointer(), a1)
 }
 
-fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: &mut T1, a1: T1) -> &mut T1 {
-    *a0 = a1;
-    a0
+fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> Ptr<T1> {
+    MoveAssignable::move_assign(a0.as_pointer(), a1)
 }
 
 fn f5<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {
