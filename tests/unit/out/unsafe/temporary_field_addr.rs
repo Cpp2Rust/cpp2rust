@@ -111,10 +111,10 @@ unsafe fn main_0() -> i32 {
     let mut length: usize = {
         let mut __tmp_3: Outer = ZeroInitialization::zero_init();
         libc::strlen(
-            ((*{
+            ((*({
                 make_0(&raw mut __tmp_3, &mut calls);
                 &mut __tmp_3
-            })
+            }))
             .name
             .as_mut_ptr())
             .cast_const(),

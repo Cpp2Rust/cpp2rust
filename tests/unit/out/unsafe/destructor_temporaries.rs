@@ -111,10 +111,10 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_1: S = ZeroInitialization::zero_init();
         x = S::get(
-            &(*{
+            &(*({
                 make_2(&raw mut __tmp_1, 4);
                 &mut __tmp_1
-            }),
+            })),
         )
     };
     assert!(

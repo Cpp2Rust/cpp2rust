@@ -15,13 +15,11 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn set_0(ref_: ParameterObject<Ptr<i32>>, mut val: i32) {
-    let ref_ = ref_.as_pointer();
-    ({ (*ref_.upgrade().deref()) }).write(val);
+pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
+    ref_.write(val);
 }
-pub fn read_1(ref_: ParameterObject<Ptr<i32>>) -> i32 {
-    let ref_ = ref_.as_pointer();
-    let r: Ptr<i32> = ({ (*ref_.upgrade().deref()) }).clone();
+pub fn read_1(mut ref_: Ptr<i32>) -> i32 {
+    let r: Ptr<i32> = (ref_).clone();
     return (r.read());
 }
 pub fn main() {
@@ -48,18 +46,12 @@ fn main_0() -> i32 {
         (*i3.borrow()),
         (*i4.borrow()),
     );
-    ({
-        let _ref_: Value<Ptr<i32>> = Rc::new(RefCell::new((ref_1).clone()));
-        set_0(ParameterObject::bind(_ref_.as_pointer()), 99)
-    });
+    ({ set_0((ref_1).clone(), 99) });
     write!(
         libcc2rs::cout(),
         "{:} {:}\n",
         (*i1.borrow()),
-        ({
-            let _ref_: Value<Ptr<i32>> = Rc::new(RefCell::new((ref_1).clone()));
-            read_1(ParameterObject::bind(_ref_.as_pointer()))
-        }),
+        ({ read_1((ref_1).clone(),) }),
     );
     let point: Value<Point> = Rc::new(RefCell::new(Point { x: 3, y: 4 }));
     let mut point_ref: Ptr<Point> = point.as_pointer();

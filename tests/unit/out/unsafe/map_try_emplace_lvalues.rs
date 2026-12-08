@@ -1316,10 +1316,10 @@ unsafe fn main_0() -> i32 {
                                 let mut __tmp_84: Owner = ZeroInitialization::zero_init();
                                 {
                                     match ((Owner::value(
-                                        &mut (*{
+                                        &mut (*({
                                             Owner::constructor_1(&raw mut __tmp_84);
                                             &mut __tmp_84
-                                        }),
+                                        })),
                                     ) as *const i32),)
                                     {
                                         (__tmp_83,) => owners.try_emplace(key, || {

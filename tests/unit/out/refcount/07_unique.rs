@@ -30,16 +30,14 @@ fn main_0() -> i32 {
         let __tmp_0: Value<Option<Value<i32>>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
-            f = (*{
+            f = ({
                 ({
                     let _u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(f.take()));
                     fn_0(__tmp_0.as_pointer(), ParameterObject::bind(_u.as_pointer()))
                 });
                 __tmp_0.as_pointer()
-            }
-            .upgrade()
-            .deref())
-            .take();
+            })
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     assert!(((f.as_pointer().read()) == 10));

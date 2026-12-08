@@ -2011,6 +2011,11 @@ bool Converter::VisitMaterializeTemporaryExpr(
   bool pointer = isAddrOf();
   if (!pointer &&
       GetTemporaryPlacementInitializer(ctx_, expr, expr->getType())) {
+    if (isLValue()) {
+      EmitPointee(std::format("({})", ConvertFreshPointer(expr)),
+                  expr->getType(), /*fresh=*/true);
+      return false;
+    }
     StrCat(DerefPtrExpr(ConvertFreshPointer(expr), expr->getType()));
     SetValueFreshness(expr->getType());
     return false;
