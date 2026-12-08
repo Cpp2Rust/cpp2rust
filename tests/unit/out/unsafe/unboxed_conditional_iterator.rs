@@ -82,12 +82,13 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         as *const UnsafeRandomAccessIterator<u32>),)
                     {
                         (__tmp_3,) => {
-                            object!(__r, isize, |__this| Subtraction::subtraction(
-                                __this,
+                            let mut __r: isize = 0;
+                            Subtraction::subtraction(
+                                &raw mut __r,
                                 (&mut it).bind_lvalue_const(),
-                                (__tmp_3).bind_lvalue_const()
-                            ));
-                            move_constructed(&raw mut __r)
+                                (__tmp_3).bind_lvalue_const(),
+                            );
+                            __r
                         }
                     }) as u32);
                 UnsafeCxxVector::erase(

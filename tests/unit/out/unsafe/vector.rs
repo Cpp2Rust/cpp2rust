@@ -107,14 +107,13 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::insert(
         (&mut v2).bind_lvalue(),
         <UnsafeRandomAccessIterator<i32>>::from({
-            object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                Addition::addition(
-                    __this,
-                    (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) }).bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const(),
-                )
-            });
-            move_constructed(&raw mut __r)
+            let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            Addition::addition(
+                (&raw mut __v),
+                (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) }).bind_lvalue_const(),
+                (&1_isize).bind_lvalue_const(),
+            );
+            __v
         }),
         (&mut x).bind_lvalue_const(),
     );
@@ -137,14 +136,13 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::insert_list(
         (&mut v2).bind_lvalue(),
         <UnsafeRandomAccessIterator<i32>>::from({
-            object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                Addition::addition(
-                    __this,
-                    (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) }).bind_lvalue_const(),
-                    (&2_isize).bind_lvalue_const(),
-                )
-            });
-            move_constructed(&raw mut __r)
+            let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            Addition::addition(
+                (&raw mut __v),
+                (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) }).bind_lvalue_const(),
+                (&2_isize).bind_lvalue_const(),
+            );
+            __v
         }),
         (&mut { UnsafeCxxInitializerList::new([11, 12, 13]) }).bind_parameter_object(),
     );
@@ -184,15 +182,15 @@ unsafe fn main_0() -> i32 {
                 UnsafeCxxVector::erase(
                     (&mut v2).bind_lvalue(),
                     <UnsafeRandomAccessIterator<i32>>::from({
-                        object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                            Addition::addition(
-                                __this,
-                                (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) })
-                                    .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const(),
-                            )
-                        });
-                        move_constructed(&raw mut __r)
+                        let mut __v: UnsafeRandomAccessIterator<i32> =
+                            ZeroInitialization::zero_init();
+                        Addition::addition(
+                            (&raw mut __v),
+                            (&mut { UnsafeCxxVector::begin((&mut v2).bind_lvalue()) })
+                                .bind_lvalue_const(),
+                            (&1_isize).bind_lvalue_const(),
+                        );
+                        __v
                     }),
                 );
             }
@@ -464,15 +462,13 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::insert_rvalue(
             (&mut v16).bind_lvalue(),
             <UnsafeRandomAccessIterator<i32>>::from({
-                object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                    Addition::addition(
-                        __this,
-                        (&mut { UnsafeCxxVector::begin((&mut v16).bind_lvalue()) })
-                            .bind_lvalue_const(),
-                        (&1_isize).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&raw mut __r)
+                let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                Addition::addition(
+                    (&raw mut __v),
+                    (&mut { UnsafeCxxVector::begin((&mut v16).bind_lvalue()) }).bind_lvalue_const(),
+                    (&1_isize).bind_lvalue_const(),
+                );
+                __v
             }),
             (&mut __tmp_11).bind_rvalue(),
         )
@@ -502,15 +498,14 @@ unsafe fn main_0() -> i32 {
         let mut pos: UnsafeRandomAccessIterator<i64> = UnsafeCxxVector::insert_iterators(
             (&mut longs).bind_lvalue(),
             <UnsafeRandomAccessIterator<i64>>::from({
-                object!(__r, UnsafeRandomAccessIterator<i64>, |__this| {
-                    Addition::addition(
-                        __this,
-                        (&mut { UnsafeCxxVector::begin((&mut longs).bind_lvalue()) })
-                            .bind_lvalue_const(),
-                        (&1_isize).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&raw mut __r)
+                let mut __v: UnsafeRandomAccessIterator<i64> = ZeroInitialization::zero_init();
+                Addition::addition(
+                    (&raw mut __v),
+                    (&mut { UnsafeCxxVector::begin((&mut longs).bind_lvalue()) })
+                        .bind_lvalue_const(),
+                    (&1_isize).bind_lvalue_const(),
+                );
+                __v
             }),
             ints.as_mut_ptr(),
             ints.as_mut_ptr().offset((3) as isize),

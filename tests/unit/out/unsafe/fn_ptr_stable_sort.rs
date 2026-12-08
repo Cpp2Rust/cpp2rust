@@ -44,12 +44,12 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut __tmp_3 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_3).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_3).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Item {
             Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -79,12 +79,12 @@ unsafe fn main_0() -> i32 {
     assert!((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).key) == (3)));
     {
         let mut __tmp_4 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_4).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_4).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Item {
             Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

@@ -9,12 +9,13 @@ use std::rc::Rc;
 fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(a0: T1, a1: T1) {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
         __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&__distance.as_pointer());
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T2> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
         Subscripting::subscripting(
@@ -90,12 +91,13 @@ where
 {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
         __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&__distance.as_pointer());
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T3> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
         Subscripting::subscripting(
@@ -234,12 +236,13 @@ where
 {
     let __first: Value<Ptr<T1>> = Rc::new(RefCell::new(a0));
     let __last: Value<Ptr<T1>> = Rc::new(RefCell::new(a1));
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
         __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&__distance.as_pointer());
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> Ptr<T1> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
         Subscripting::subscripting(
@@ -288,12 +291,13 @@ fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
 fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
         __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&__distance.as_pointer());
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
     let __at = |__i: isize| -> LvalueRef<T2> {
         let __index: Value<isize> = Rc::new(RefCell::new(__i));
         Subscripting::subscripting(

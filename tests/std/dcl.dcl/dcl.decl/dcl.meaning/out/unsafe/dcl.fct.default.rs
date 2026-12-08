@@ -244,12 +244,12 @@ pub unsafe fn test_20() {
     });
     {
         let mut __tmp_0 = { UnsafeCxxVector::begin((&mut values).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut values).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut i32 {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

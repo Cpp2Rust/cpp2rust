@@ -405,12 +405,12 @@ unsafe fn main_0() -> i32 {
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
     {
         let mut __tmp_0 = { xs.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&xs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut X {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -451,12 +451,12 @@ unsafe fn main_0() -> i32 {
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
         let mut __tmp_1 = { ms.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&ms.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_1).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_1).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Mixed {
             Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -516,12 +516,12 @@ unsafe fn main_0() -> i32 {
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
         let mut __tmp_2 = { bs.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&bs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_2).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_2).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Boolish {
             Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

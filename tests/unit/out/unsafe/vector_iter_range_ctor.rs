@@ -189,14 +189,13 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::insert_iterators(
         (&mut v6).bind_lvalue(),
         <UnsafeRandomAccessIterator<(i32, i32)>>::from({
-            object!(__r, UnsafeRandomAccessIterator<(i32, i32)>, |__this| {
-                Addition::addition(
-                    __this,
-                    (&mut { UnsafeCxxVector::begin((&mut v6).bind_lvalue()) }).bind_lvalue_const(),
-                    (&1_isize).bind_lvalue_const(),
-                )
-            });
-            move_constructed(&raw mut __r)
+            let mut __v: UnsafeRandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
+            Addition::addition(
+                (&raw mut __v),
+                (&mut { UnsafeCxxVector::begin((&mut v6).bind_lvalue()) }).bind_lvalue_const(),
+                (&1_isize).bind_lvalue_const(),
+            );
+            __v
         }),
         m.begin(),
         m.end(),

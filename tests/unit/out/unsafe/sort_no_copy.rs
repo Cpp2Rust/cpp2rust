@@ -154,12 +154,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_0 = { arr.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&arr.as_mut_ptr().offset((5) as isize)).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Tracked {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -250,12 +250,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_1 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_1).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_1).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Tracked {
             Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -290,12 +290,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_2 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_2).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_2).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Tracked {
             Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -329,12 +329,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let mut __tmp_3 = { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_3).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_3).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Tracked {
             Subscripting::subscripting((&__tmp_3).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -383,23 +383,22 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_4 = {
             {
-                object!(__r, UnsafeRandomAccessIterator<Tracked>, |__this| {
-                    Addition::addition(
-                        __this,
-                        (&mut { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) })
-                            .bind_lvalue_const(),
-                        (&1_isize).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&raw mut __r)
+                let mut __v: UnsafeRandomAccessIterator<Tracked> = ZeroInitialization::zero_init();
+                Addition::addition(
+                    (&raw mut __v),
+                    (&mut { UnsafeCxxVector::begin((&mut vec_).bind_lvalue()) })
+                        .bind_lvalue_const(),
+                    (&1_isize).bind_lvalue_const(),
+                );
+                __v
             }
         };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut vec_).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_4).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_4).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Tracked {
             Subscripting::subscripting((&__tmp_4).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -477,12 +476,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_6 = { bags.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&bags.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
-            (&__tmp_6).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_6).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Bag {
             Subscripting::subscripting((&__tmp_6).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -563,12 +562,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_7 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut bag_vec).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_7).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_7).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Bag {
             Subscripting::subscripting((&__tmp_7).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -631,20 +630,15 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut {
-            {
-                object!(__r, UnsafeRandomAccessIterator<Bag>, |__this| {
-                    Addition::addition(
-                        __this,
-                        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) })
-                            .bind_lvalue_const(),
-                        (&1_isize).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&raw mut __r)
-            }
-        })
-            .bind_lvalue_const()
+        (temporary!(
+            UnsafeRandomAccessIterator<Bag>,
+            |__this| Addition::addition(
+                (__this),
+                (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) }).bind_lvalue_const(),
+                (&1_isize).bind_lvalue_const()
+            )
+        ))
+        .bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
@@ -679,20 +673,15 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut {
-            {
-                object!(__r, UnsafeRandomAccessIterator<Bag>, |__this| {
-                    Addition::addition(
-                        __this,
-                        (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) })
-                            .bind_lvalue_const(),
-                        (&2_isize).bind_lvalue_const(),
-                    )
-                });
-                move_constructed(&raw mut __r)
-            }
-        })
-            .bind_lvalue_const()
+        (temporary!(
+            UnsafeRandomAccessIterator<Bag>,
+            |__this| Addition::addition(
+                (__this),
+                (&mut { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) }).bind_lvalue_const(),
+                (&2_isize).bind_lvalue_const()
+            )
+        ))
+        .bind_lvalue_const()
     ));
     assert!(
         (({
@@ -782,12 +771,12 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut __tmp_18 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut moves).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_18).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_18).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut MoveOnly {
             Subscripting::subscripting((&__tmp_18).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -820,12 +809,12 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut __tmp_19 = { UnsafeCxxVector::begin((&mut moves).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut moves).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_19).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_19).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut MoveOnly {
             Subscripting::subscripting((&__tmp_19).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

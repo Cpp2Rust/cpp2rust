@@ -202,21 +202,21 @@ fn main_0() -> i32 {
     CxxVector::insert_iterators(
         (v6.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<(Value<i32>, Value<i32>)>>::from({
-            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
-            object!(
-                __r,
-                RandomAccessIterator<(Value<i32>, Value<i32>)>,
-                |__this| Addition::addition(
-                    __this,
+            let __v: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                Addition::addition(
+                    (__v.as_pointer()),
                     (Rc::new(RefCell::new(CxxVector::begin(
-                        (v6.as_pointer()).bind_lvalue()
+                        (v6.as_pointer()).bind_lvalue(),
                     )))
                     .as_pointer())
                     .bind_lvalue_const(),
-                    __n.as_pointer().bind_lvalue_const()
+                    __n.as_pointer().bind_lvalue_const(),
                 )
-            );
-            move_constructed(&__r.as_pointer())
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),

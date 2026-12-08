@@ -150,12 +150,12 @@ unsafe fn main_0() -> i32 {
     ));
     {
         let mut __tmp_0 = { UnsafeCxxVector::begin((&mut lts).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut lts).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Lt {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -253,12 +253,12 @@ unsafe fn main_0() -> i32 {
     ));
     {
         let mut __tmp_7 = { UnsafeCxxVector::begin((&mut cmps).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut cmps).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_7).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_7).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Cmp {
             Subscripting::subscripting((&__tmp_7).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -326,12 +326,12 @@ unsafe fn main_0() -> i32 {
     });
     {
         let mut __tmp_10 = { UnsafeCxxVector::begin((&mut frees).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut frees).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_10).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_10).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut Free {
             Subscripting::subscripting((&__tmp_10).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

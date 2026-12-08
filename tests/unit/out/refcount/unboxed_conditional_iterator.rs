@@ -102,12 +102,13 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 .as_pointer(),)
                 {
                     (__tmp_1,) => {
-                        object!(__r, isize, |__this| Subtraction::subtraction(
-                            __this,
+                        let __r: Value<isize> = Rc::new(RefCell::new(0));
+                        Subtraction::subtraction(
+                            __r.as_pointer(),
                             (it.as_pointer()).bind_lvalue_const(),
-                            ((__tmp_1).clone()).bind_lvalue_const()
-                        ));
-                        move_constructed(&__r.as_pointer())
+                            ((__tmp_1).clone()).bind_lvalue_const(),
+                        );
+                        __r.as_pointer().read()
                     }
                 }) as u32);
                 {

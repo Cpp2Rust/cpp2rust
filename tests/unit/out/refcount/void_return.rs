@@ -14,12 +14,13 @@ pub fn f1_0(first: RandomAccessIterator<i32>, last: RandomAccessIterator<i32>) {
             Rc::new(RefCell::new(({ (*first.borrow()).clone() })));
         let __last: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(({ (*last.borrow()).clone() })));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(
@@ -38,12 +39,13 @@ pub fn f1_1(mut first: Ptr<i32>, mut last: Ptr<i32>) {
     {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(first));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(last));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<i32> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(

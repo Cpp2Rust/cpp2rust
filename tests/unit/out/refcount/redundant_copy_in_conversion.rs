@@ -89,19 +89,18 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
+    object!(middle, RandomAccessIterator<u32>, |middle| {
         let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
-        object!(__r, RandomAccessIterator<u32>, |__this| Addition::addition(
-            __this,
+        Addition::addition(
+            (middle.clone()),
             (Rc::new(RefCell::new(CxxVector::begin(
-                (values.as_pointer()).bind_lvalue()
+                (values.as_pointer()).bind_lvalue(),
             )))
             .as_pointer())
             .bind_lvalue_const(),
-            __n.as_pointer().bind_lvalue_const()
-        ));
-        move_constructed(&__r.as_pointer())
-    }));
+            __n.as_pointer().bind_lvalue_const(),
+        )
+    });
     let const_middle: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
         <RandomAccessIterator<u32>>::from(({ (*middle.borrow()).clone() })),
     ));

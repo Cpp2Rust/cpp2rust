@@ -423,12 +423,13 @@ fn main_0() -> i32 {
     {
         let __first: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay()));
         let __last: Value<Ptr<X>> = Rc::new(RefCell::new(xs.decay().offset((3) as isize)));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<X> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(
@@ -461,12 +462,13 @@ fn main_0() -> i32 {
     {
         let __first: Value<Ptr<Mixed>> = Rc::new(RefCell::new(ms.decay()));
         let __last: Value<Ptr<Mixed>> = Rc::new(RefCell::new(ms.decay().offset((3) as isize)));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<Mixed> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(
@@ -506,12 +508,13 @@ fn main_0() -> i32 {
     {
         let __first: Value<Ptr<Boolish>> = Rc::new(RefCell::new(bs.decay()));
         let __last: Value<Ptr<Boolish>> = Rc::new(RefCell::new(bs.decay().offset((3) as isize)));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<Boolish> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(

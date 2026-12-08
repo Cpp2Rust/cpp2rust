@@ -190,12 +190,13 @@ pub fn order_physical_2() {
     {
         let __first: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay()));
         let __last: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay().offset((4) as isize)));
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
             __last.as_pointer().bind_lvalue_const(),
-            __first.as_pointer().bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&__distance.as_pointer());
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
         let __at = |__i: isize| -> Ptr<Ptr<i32>> {
             let __index: Value<isize> = Rc::new(RefCell::new(__i));
             Subscripting::subscripting(

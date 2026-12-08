@@ -146,12 +146,12 @@ pub unsafe fn order_physical_2() {
     let mut ps: [*mut i32; 4] = [py, qx, px, qy];
     {
         let mut __tmp_0 = { ps.as_mut_ptr() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&ps.as_mut_ptr().offset((4) as isize)).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut *mut i32 {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

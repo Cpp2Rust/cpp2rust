@@ -67,16 +67,13 @@ unsafe fn main_0() -> i32 {
             ),
         )
     });
-    let mut middle: UnsafeRandomAccessIterator<u32> = {
-        object!(__r, UnsafeRandomAccessIterator<u32>, |__this| {
-            Addition::addition(
-                __this,
-                (&mut { UnsafeCxxVector::begin((&mut values).bind_lvalue()) }).bind_lvalue_const(),
-                (&1_isize).bind_lvalue_const(),
-            )
-        });
-        move_constructed(&raw mut __r)
-    };
+    object!(middle, UnsafeRandomAccessIterator<u32>, |middle| {
+        Addition::addition(
+            (middle),
+            (&mut { UnsafeCxxVector::begin((&mut values).bind_lvalue()) }).bind_lvalue_const(),
+            (&1_isize).bind_lvalue_const(),
+        )
+    });
     let mut const_middle: UnsafeRandomAccessIterator<u32> =
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(

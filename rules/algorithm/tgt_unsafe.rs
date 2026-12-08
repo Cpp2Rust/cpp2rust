@@ -5,12 +5,12 @@ use libcc2rs::unsafe_model::*;
 use std::io::{Seek, Write};
 
 unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) {
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let mut __n: isize = 0;
+    Subtraction::subtraction(
+        &raw mut __n,
         (&a1).bind_lvalue_const(),
-        (&a0).bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&raw mut __distance);
+        (&a0).bind_lvalue_const(),
+    );
     let __at = |__i: isize| -> *mut T2 {
         Subscripting::subscripting((&a0).bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
     };
@@ -92,12 +92,12 @@ unsafe fn f6<T1: UnsafeCppRandomAccessIterator<T3>, T2, T3>(a0: T1, a1: T1, a2: 
 where
     T2: Callable2<*const T3, *const T3, bool>,
 {
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let mut __n: isize = 0;
+    Subtraction::subtraction(
+        &raw mut __n,
         (&a1).bind_lvalue_const(),
-        (&a0).bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&raw mut __distance);
+        (&a0).bind_lvalue_const(),
+    );
     let __at = |__i: isize| -> *mut T3 {
         Subscripting::subscripting((&a0).bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
     };
@@ -245,12 +245,12 @@ unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1
 }
 
 unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
-    object!(__distance, isize, |__this| Subtraction::subtraction(
-        __this,
+    let mut __n: isize = 0;
+    Subtraction::subtraction(
+        &raw mut __n,
         (&a1).bind_lvalue_const(),
-        (&a0).bind_lvalue_const()
-    ));
-    let __n: isize = move_constructed(&raw mut __distance);
+        (&a0).bind_lvalue_const(),
+    );
     let __at = |__i: isize| -> LvalueRef<T2> {
         Subscripting::subscripting((&a0).bind_lvalue_const(), (&__i).bind_lvalue_const())
     };

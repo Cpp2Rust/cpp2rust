@@ -13,12 +13,12 @@ pub unsafe fn f1_0(
 ) {
     {
         let mut __tmp_0 = { (first).clone() };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&(last).clone()).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_0).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut i32 {
             Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -48,12 +48,12 @@ pub unsafe fn f1_0(
 }
 pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
     {
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&last).bind_lvalue_const(),
-            (&first).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&first).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut i32 {
             Subscripting::subscripting((&first).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

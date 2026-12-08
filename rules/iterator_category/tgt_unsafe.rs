@@ -49,13 +49,8 @@ unsafe fn f6<T1: UnsafeCppIterator<T2>, T2>(a0: LvalueRef<T1>) -> *mut T1 {
     PrefixIncrement::prefix_increment(a0).as_ptr()
 }
 
-unsafe fn f7<T1: UnsafeCppIterator<T2> + ZeroInitialization + MoveConstructible, T2>(
-    a0: LvalueRef<T1>,
-) -> T1 {
-    object!(__r, T1, |__this| PostfixIncrement::postfix_increment(
-        __this, a0
-    ));
-    move_constructed(&raw mut __r)
+unsafe fn f7<T1: UnsafeCppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
+    PostfixIncrement::postfix_increment(ret, a0)
 }
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: LvalueRef<Const<T1>>) -> *mut T2 {
@@ -80,16 +75,8 @@ unsafe fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: LvalueRef<T1>) -> 
     PrefixDecrement::prefix_decrement(a0).as_ptr()
 }
 
-unsafe fn f12<
-    T1: UnsafeCppBidirectionalIterator<T2> + ZeroInitialization + MoveConstructible,
-    T2,
->(
-    a0: LvalueRef<T1>,
-) -> T1 {
-    object!(__r, T1, |__this| PostfixDecrement::postfix_decrement(
-        __this, a0
-    ));
-    move_constructed(&raw mut __r)
+unsafe fn f12<T1: UnsafeCppBidirectionalIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
+    PostfixDecrement::postfix_decrement(ret, a0)
 }
 
 unsafe fn f13<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: isize) -> *mut T1 {
@@ -100,59 +87,37 @@ unsafe fn f14<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: LvalueRef<T1>, a1: 
     SubtractionAssignment::subtraction_assignment(a0, (&a1).bind_lvalue_const()).as_ptr()
 }
 
-unsafe fn f15<
-    T1: UnsafeCppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible,
-    T2,
->(
+unsafe fn f15<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    ret: *mut T1,
     a0: LvalueRef<Const<T1>>,
     a1: isize,
-) -> T1 {
-    object!(__r, T1, |__this| Addition::addition(
-        __this,
-        a0,
-        (&a1).bind_lvalue_const()
-    ));
-    move_constructed(&raw mut __r)
+) {
+    Addition::addition(ret, a0, (&a1).bind_lvalue_const())
 }
 
-unsafe fn f16<
-    T1: UnsafeCppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible,
-    T2,
->(
+unsafe fn f16<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    ret: *mut T1,
     a0: isize,
     a1: LvalueRef<Const<T1>>,
-) -> T1 {
-    object!(__r, T1, |__this| Addition::addition(
-        __this,
-        a1,
-        (&a0).bind_lvalue_const()
-    ));
-    move_constructed(&raw mut __r)
+) {
+    Addition::addition(ret, a1, (&a0).bind_lvalue_const())
 }
 
-unsafe fn f17<
-    T1: UnsafeCppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible,
-    T2,
->(
+unsafe fn f17<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
+    ret: *mut T1,
     a0: LvalueRef<Const<T1>>,
     a1: isize,
-) -> T1 {
-    object!(__r, T1, |__this| Subtraction::subtraction(
-        __this,
-        a0,
-        (&a1).bind_lvalue_const()
-    ));
-    move_constructed(&raw mut __r)
+) {
+    Subtraction::subtraction(ret, a0, (&a1).bind_lvalue_const())
 }
 
 unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2>(
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
 ) -> isize {
-    object!(__r, isize, |__this| Subtraction::subtraction(
-        __this, a0, a1
-    ));
-    move_constructed(&raw mut __r)
+    let mut __r: isize = 0;
+    Subtraction::subtraction(&raw mut __r, a0, a1);
+    __r
 }
 
 unsafe fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(

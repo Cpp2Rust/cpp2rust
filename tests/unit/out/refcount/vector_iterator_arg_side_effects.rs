@@ -25,10 +25,13 @@ fn main_0() -> i32 {
     let r: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::erase(
         (v.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<i32>>::from({
-            object!(__r, RandomAccessIterator<i32>, |__this| {
-                PostfixIncrement::postfix_increment(__this, (it.as_pointer()).bind_lvalue())
-            });
-            move_constructed(&__r.as_pointer())
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            PostfixIncrement::postfix_increment(
+                (__v.as_pointer()),
+                (it.as_pointer()).bind_lvalue(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));
     assert!(
@@ -47,13 +50,13 @@ fn main_0() -> i32 {
             CxxVector::insert_rvalue(
                 (v.as_pointer()).bind_lvalue(),
                 <RandomAccessIterator<i32>>::from({
-                    object!(__r, RandomAccessIterator<i32>, |__this| {
-                        PostfixIncrement::postfix_increment(
-                            __this,
-                            (it2.as_pointer()).bind_lvalue(),
-                        )
-                    });
-                    move_constructed(&__r.as_pointer())
+                    let __v: Value<RandomAccessIterator<i32>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    PostfixIncrement::postfix_increment(
+                        (__v.as_pointer()),
+                        (it2.as_pointer()).bind_lvalue(),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
                 (__tmp_0.as_pointer()).bind_rvalue(),
             )

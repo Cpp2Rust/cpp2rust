@@ -462,12 +462,12 @@ pub unsafe fn test_3() {
     );
     {
         let mut __tmp_21 = { UnsafeCxxVector::begin((&mut versions).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut versions).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_21).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_21).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut table29_member_operator_Version {
             Subscripting::subscripting((&__tmp_21).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()
@@ -911,12 +911,12 @@ pub unsafe fn test_6() {
     );
     {
         let mut __tmp_36 = { UnsafeCxxVector::begin((&mut priorities).bind_lvalue()) };
-        object!(__distance, isize, |__this| Subtraction::subtraction(
-            __this,
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
             (&UnsafeCxxVector::end((&mut priorities).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_36).bind_lvalue_const()
-        ));
-        let __n: isize = move_constructed(&raw mut __distance);
+            (&__tmp_36).bind_lvalue_const(),
+        );
         let __at = |__i: isize| -> *mut table29_result_convertible_to_bool_Priority {
             Subscripting::subscripting((&__tmp_36).bind_lvalue_const(), (&__i).bind_lvalue_const())
                 .as_ptr()

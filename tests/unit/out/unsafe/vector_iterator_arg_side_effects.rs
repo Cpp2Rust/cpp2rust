@@ -23,10 +23,9 @@ unsafe fn main_0() -> i32 {
     let mut r: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::erase(
         (&mut v).bind_lvalue(),
         <UnsafeRandomAccessIterator<i32>>::from({
-            object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                PostfixIncrement::postfix_increment(__this, (&mut it).bind_lvalue())
-            });
-            move_constructed(&raw mut __r)
+            let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            PostfixIncrement::postfix_increment((&raw mut __v), (&mut it).bind_lvalue());
+            __v
         }),
     );
     assert!(((*Indirection::indirection((&mut r).bind_lvalue_const()).as_ptr()) == (3)));
@@ -38,10 +37,9 @@ unsafe fn main_0() -> i32 {
             UnsafeCxxVector::insert_rvalue(
                 (&mut v).bind_lvalue(),
                 <UnsafeRandomAccessIterator<i32>>::from({
-                    object!(__r, UnsafeRandomAccessIterator<i32>, |__this| {
-                        PostfixIncrement::postfix_increment(__this, (&mut it2).bind_lvalue())
-                    });
-                    move_constructed(&raw mut __r)
+                    let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                    PostfixIncrement::postfix_increment((&raw mut __v), (&mut it2).bind_lvalue());
+                    __v
                 }),
                 (&mut __tmp_0).bind_rvalue(),
             )

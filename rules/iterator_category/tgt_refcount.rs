@@ -51,13 +51,8 @@ fn f6<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
     PrefixIncrement::prefix_increment(a0).as_pointer()
 }
 
-fn f7<T1: CppIterator<T2> + ZeroInitialization + MoveConstructible, T2: ByteRepr>(
-    a0: LvalueRef<T1>,
-) -> T1 {
-    object!(__r, T1, |__this| PostfixIncrement::postfix_increment(
-        __this, a0
-    ));
-    move_constructed(&__r.as_pointer())
+fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
+    PostfixIncrement::postfix_increment(ret, a0)
 }
 
 fn f8<T1: CppInputIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {
@@ -82,13 +77,8 @@ fn f11<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr
     PrefixDecrement::prefix_decrement(a0).as_pointer()
 }
 
-fn f12<T1: CppBidirectionalIterator<T2> + ZeroInitialization + MoveConstructible, T2: ByteRepr>(
-    a0: LvalueRef<T1>,
-) -> T1 {
-    object!(__r, T1, |__this| PostfixDecrement::postfix_decrement(
-        __this, a0
-    ));
-    move_constructed(&__r.as_pointer())
+fn f12<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
+    PostfixDecrement::postfix_decrement(ret, a0)
 }
 
 fn f13<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
@@ -102,53 +92,40 @@ fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isi
         .as_pointer()
 }
 
-fn f15<T1: CppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible, T2: ByteRepr>(
+fn f15<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    ret: Ptr<T1>,
     a0: LvalueRef<Const<T1>>,
     a1: isize,
-) -> T1 {
+) {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    object!(__r, T1, |__this| Addition::addition(
-        __this,
-        a0,
-        __n.as_pointer().bind_lvalue_const()
-    ));
-    move_constructed(&__r.as_pointer())
+    Addition::addition(ret, a0, __n.as_pointer().bind_lvalue_const())
 }
 
-fn f16<T1: CppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible, T2: ByteRepr>(
+fn f16<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    ret: Ptr<T1>,
     a0: isize,
     a1: LvalueRef<Const<T1>>,
-) -> T1 {
+) {
     let __n: Value<isize> = Rc::new(RefCell::new(a0));
-    object!(__r, T1, |__this| Addition::addition(
-        __this,
-        a1,
-        __n.as_pointer().bind_lvalue_const()
-    ));
-    move_constructed(&__r.as_pointer())
+    Addition::addition(ret, a1, __n.as_pointer().bind_lvalue_const())
 }
 
-fn f17<T1: CppRandomAccessIterator<T2> + ZeroInitialization + MoveConstructible, T2: ByteRepr>(
+fn f17<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    ret: Ptr<T1>,
     a0: LvalueRef<Const<T1>>,
     a1: isize,
-) -> T1 {
+) {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    object!(__r, T1, |__this| Subtraction::subtraction(
-        __this,
-        a0,
-        __n.as_pointer().bind_lvalue_const()
-    ));
-    move_constructed(&__r.as_pointer())
+    Subtraction::subtraction(ret, a0, __n.as_pointer().bind_lvalue_const())
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
 ) -> isize {
-    object!(__r, isize, |__this| Subtraction::subtraction(
-        __this, a0, a1
-    ));
-    move_constructed(&__r.as_pointer())
+    let __r: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(__r.as_pointer(), a0, a1);
+    __r.as_pointer().read()
 }
 
 fn f19<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
