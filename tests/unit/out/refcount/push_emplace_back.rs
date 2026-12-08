@@ -71,10 +71,10 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         let __tmp_3: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             {
-                DefaultConstructible::default_constructor((__tmp_3.as_pointer()).clone());
+                DefaultConstructible::default_constructor((__tmp_3.as_pointer()));
                 CxxVector::insert_iterators(
-                    (__tmp_3.as_pointer()).clone().bind_lvalue(),
-                    CxxVector::end((__tmp_3.as_pointer()).clone().bind_lvalue()),
+                    (__tmp_3.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__tmp_3.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
                 );
@@ -110,10 +110,10 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()));
                 CxxVector::insert_iterators(
-                    (__v.as_pointer()).clone().bind_lvalue(),
-                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
+                    (__v.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
                 );
@@ -374,10 +374,10 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()));
                 CxxVector::insert_iterators(
-                    (__v.as_pointer()).clone().bind_lvalue(),
-                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
+                    (__v.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
                 );
@@ -459,10 +459,10 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()));
                 CxxVector::insert_iterators(
-                    (__v.as_pointer()).clone().bind_lvalue(),
-                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
+                    (__v.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
                 );

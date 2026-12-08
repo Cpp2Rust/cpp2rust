@@ -308,10 +308,10 @@ fn main_0() -> i32 {
     });
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     object!(v9, CxxVector<u32>, |v9| {
-        DefaultConstructible::default_constructor((v9.clone()).clone());
+        DefaultConstructible::default_constructor((v9.clone()));
         CxxVector::insert_iterators(
-            (v9.clone()).clone().bind_lvalue(),
-            CxxVector::end((v9.clone()).clone().bind_lvalue()),
+            (v9.clone()).bind_lvalue(),
+            CxxVector::end((v9.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
         );
@@ -323,10 +323,10 @@ fn main_0() -> i32 {
             && ((CxxVector::element((v9.as_pointer()).bind_lvalue(), 2_usize).read()) == 3_u32)
     );
     object!(v10, CxxVector<u64>, |v10| {
-        DefaultConstructible::default_constructor((v10.clone()).clone());
+        DefaultConstructible::default_constructor((v10.clone()));
         CxxVector::insert_iterators(
-            (v10.clone()).clone().bind_lvalue(),
-            CxxVector::end((v10.clone()).clone().bind_lvalue()),
+            (v10.clone()).bind_lvalue(),
+            CxxVector::end((v10.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
         );
@@ -338,10 +338,10 @@ fn main_0() -> i32 {
             && ((CxxVector::element((v10.as_pointer()).bind_lvalue(), 2_usize).read()) == 3_u64)
     );
     object!(v11, CxxVector<i32>, |v11| {
-        DefaultConstructible::default_constructor((v11.clone()).clone());
+        DefaultConstructible::default_constructor((v11.clone()));
         CxxVector::insert_iterators(
-            (v11.clone()).clone().bind_lvalue(),
-            CxxVector::end((v11.clone()).clone().bind_lvalue()),
+            (v11.clone()).bind_lvalue(),
+            CxxVector::end((v11.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
         );
@@ -354,10 +354,10 @@ fn main_0() -> i32 {
     );
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     object!(v12, CxxVector<u32>, |v12| {
-        DefaultConstructible::default_constructor((v12.clone()).clone());
+        DefaultConstructible::default_constructor((v12.clone()));
         CxxVector::insert_iterators(
-            (v12.clone()).clone().bind_lvalue(),
-            CxxVector::end((v12.clone()).clone().bind_lvalue()),
+            (v12.clone()).bind_lvalue(),
+            CxxVector::end((v12.clone()).bind_lvalue()),
             src1.decay(),
             src1.decay().to_end(),
         );
@@ -373,10 +373,10 @@ fn main_0() -> i32 {
     let mut start: Ptr<u8> = buf.decay();
     let mut len: usize = 5_usize;
     object!(v13, CxxVector<u8>, |v13| {
-        DefaultConstructible::default_constructor((v13.clone()).clone());
+        DefaultConstructible::default_constructor((v13.clone()));
         CxxVector::insert_iterators(
-            (v13.clone()).clone().bind_lvalue(),
-            CxxVector::end((v13.clone()).clone().bind_lvalue()),
+            (v13.clone()).bind_lvalue(),
+            CxxVector::end((v13.clone()).bind_lvalue()),
             (start).clone(),
             start.offset((len) as isize),
         );

@@ -245,10 +245,10 @@ pub fn size_t_in_rules_3() {
         <RandomAccessIterator<u64>>::from(CxxVector::begin((v.as_pointer()).bind_lvalue())),
     );
     object!(v2, CxxVector<u64>, |v2| {
-        DefaultConstructible::default_constructor((v2.clone()).clone());
+        DefaultConstructible::default_constructor((v2.clone()));
         CxxVector::insert_iterators(
-            (v2.clone()).clone().bind_lvalue(),
-            CxxVector::end((v2.clone()).clone().bind_lvalue()),
+            (v2.clone()).bind_lvalue(),
+            CxxVector::end((v2.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
         );

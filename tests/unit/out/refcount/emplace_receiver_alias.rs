@@ -53,10 +53,10 @@ fn main_0() -> i32 {
         let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()));
                 CxxVector::insert_iterators(
-                    (__v.as_pointer()).clone().bind_lvalue(),
-                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
+                    (__v.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     CxxVector::data(
                         (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
                             .bind_lvalue(),

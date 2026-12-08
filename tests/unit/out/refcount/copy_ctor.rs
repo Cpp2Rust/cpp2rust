@@ -354,10 +354,10 @@ fn main_0() -> i32 {
     });
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
     object!(range, CxxVector<Counted>, |range| {
-        DefaultConstructible::default_constructor((range.clone()).clone());
+        DefaultConstructible::default_constructor((range.clone()));
         CxxVector::insert_iterators(
-            (range.clone()).clone().bind_lvalue(),
-            CxxVector::end((range.clone()).clone().bind_lvalue()),
+            (range.clone()).bind_lvalue(),
+            CxxVector::end((range.clone()).bind_lvalue()),
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
             CxxVector::end((vec_.as_pointer()).bind_lvalue()),
         );

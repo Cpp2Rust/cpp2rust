@@ -341,6 +341,13 @@ impl<'a> FragmentCtx<'a> {
             ra_ap_syntax::NodeOrToken::Token(token) => self.visit_token(&token),
             ra_ap_syntax::NodeOrToken::Node(node) => {
                 if let Some(call) = ast::MethodCallExpr::cast(node.clone()) {
+                    if self.is_ret_clone(&call) {
+                        self.flush_text();
+                        self.fragments.push(BodyFragment::Ret {
+                            ret: std::marker::PhantomData,
+                        });
+                        return;
+                    }
                     self.emit_method_call(&call);
                     return;
                 }
@@ -514,6 +521,19 @@ impl<'a> FragmentCtx<'a> {
             method,
             args,
         })
+    }
+
+    // Every use of ret is a fresh pointer, so cloning it is ret itself.
+    fn is_ret_clone(&self, call: &ast::MethodCallExpr) -> bool {
+        call.name_ref().is_some_and(|name| name.text() == "clone")
+            && call
+                .arg_list()
+                .is_some_and(|args| args.args().next().is_none())
+            && call.receiver().is_some_and(|receiver| {
+                self.params
+                    .iter()
+                    .any(|p| p.is_ret && receiver.syntax().text() == p.name.as_str())
+            })
     }
 
     fn emit_method_call(&mut self, call: &ast::MethodCallExpr) {
