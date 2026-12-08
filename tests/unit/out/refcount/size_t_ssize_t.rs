@@ -259,10 +259,19 @@ pub fn size_t_in_rules_3() {
         (3_usize,)
     ));
     CxxVector::resize((v.as_pointer()).bind_lvalue(), 5_usize);
-    CxxVector::erase(
-        (v.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<u64>>::from(CxxVector::begin((v.as_pointer()).bind_lvalue())),
-    );
+    CxxVector::erase((v.as_pointer()).bind_lvalue(), {
+        let __v: Value<RandomAccessIterator<u64>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (__v.as_pointer()),
+            (Rc::new(RefCell::new(CxxVector::begin(
+                (v.as_pointer()).bind_lvalue(),
+            )))
+            .as_pointer())
+            .bind_lvalue_const(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     object!(v2, CxxVector<u64>, |v2| {
         DefaultConstructible::default_constructor((v2.clone()));
         CxxVector::insert_iterators(
@@ -406,7 +415,19 @@ pub fn size_t_in_rules_3() {
         let __tmp_14: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
         CxxVector::insert(
             (v3.as_pointer()).bind_lvalue(),
-            <RandomAccessIterator<u64>>::from(CxxVector::begin((v3.as_pointer()).bind_lvalue())),
+            {
+                let __v: Value<RandomAccessIterator<u64>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (Rc::new(RefCell::new(CxxVector::begin(
+                        (v3.as_pointer()).bind_lvalue(),
+                    )))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
             (__tmp_14.as_pointer()).bind_lvalue_const(),
         )
     });
@@ -471,9 +492,16 @@ pub fn size_t_in_rules_3() {
                 && (((*(*pk.borrow()).1.borrow()) as usize) == (*k.borrow()))
         })
     );
-    let ci: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(
-        <RandomAccessIterator<u64>>::from(CxxVector::begin((v.as_pointer()).bind_lvalue())),
-    ));
+    object!(ci, RandomAccessIterator<u64>, |ci| {
+        CopyConstructible::copy_constructor(
+            (ci.clone()),
+            (Rc::new(RefCell::new(CxxVector::begin(
+                (v.as_pointer()).bind_lvalue(),
+            )))
+            .as_pointer())
+            .bind_lvalue_const(),
+        )
+    });
     assert!(
         ((Indirection::indirection((ci.as_pointer()).bind_lvalue_const())
             .as_pointer()

@@ -185,17 +185,24 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_18.as_pointer()))
         }),
     ));
-    let const_it: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(
-        <BidirectionalIterator<(Value<i16>, Value<u32>)>>::from(
-            ({
-                let __tmp_19: Value<i16> = Rc::new(RefCell::new(10_i16));
-                m.as_pointer()
-                    .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_19.as_pointer())
-                    })
-            }),
-        ),
-    ));
+    object!(
+        const_it,
+        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        |const_it| CopyConstructible::copy_constructor(
+            (const_it.clone()),
+            (Rc::new(RefCell::new(
+                ({
+                    let __tmp_19: Value<i16> = Rc::new(RefCell::new(10_i16));
+                    m.as_pointer()
+                        .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
+                            __m.find(&__tmp_19.as_pointer())
+                        })
+                })
+            ))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+    );
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
         (it.as_pointer()).bind_lvalue_const(),
         (end.as_pointer()).bind_lvalue_const(),
@@ -210,16 +217,22 @@ fn main_0() -> i32 {
         .borrow())
     };
     assert!((x1 == 4_u32));
-    let mut x2: u32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
-        Value<i16>,
-        Value<u32>,
-    )>>::from(({ (*end.borrow()).clone() }))))
-    .as_pointer(),)
-    {
-        (__tmp_20,) => Cpp17EqualityComparable::is_equal(
-            (const_it.as_pointer()).bind_lvalue_const(),
-            ((__tmp_20).clone()).bind_lvalue_const(),
-        ),
+    let mut x2: u32 = if {
+        let __tmp_21: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        match ({
+            CopyConstructible::copy_constructor(
+                (__tmp_21.as_pointer()),
+                (end.as_pointer()).bind_lvalue_const(),
+            );
+            __tmp_21.as_pointer()
+        },)
+        {
+            (__tmp_20,) => Cpp17EqualityComparable::is_equal(
+                (const_it.as_pointer()).bind_lvalue_const(),
+                ((__tmp_20).clone()).bind_lvalue_const(),
+            ),
+        }
     } {
         0_u32
     } else {
@@ -237,9 +250,9 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_21,) => Cpp17EqualityComparable::is_equal(
+        (__tmp_22,) => Cpp17EqualityComparable::is_equal(
             (it.as_pointer()).bind_lvalue_const(),
-            ((__tmp_21).clone()).bind_lvalue_const(),
+            ((__tmp_22).clone()).bind_lvalue_const(),
         ),
     } {
         0_u32
@@ -252,19 +265,27 @@ fn main_0() -> i32 {
         .borrow())
     };
     assert!((x3 == 4_u32));
-    let mut x4: u32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
-        Value<i16>,
-        Value<u32>,
-    )>>::from(
-        m.as_pointer()
-            .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.end()),
-    )))
-    .as_pointer(),)
-    {
-        (__tmp_22,) => Cpp17EqualityComparable::is_equal(
-            (const_it.as_pointer()).bind_lvalue_const(),
-            ((__tmp_22).clone()).bind_lvalue_const(),
-        ),
+    let mut x4: u32 = if {
+        let __tmp_24: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        match ({
+            CopyConstructible::copy_constructor(
+                (__tmp_24.as_pointer()),
+                (Rc::new(RefCell::new(
+                    m.as_pointer()
+                        .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.end()),
+                ))
+                .as_pointer())
+                .bind_lvalue_const(),
+            );
+            __tmp_24.as_pointer()
+        },)
+        {
+            (__tmp_23,) => Cpp17EqualityComparable::is_equal(
+                (const_it.as_pointer()).bind_lvalue_const(),
+                ((__tmp_23).clone()).bind_lvalue_const(),
+            ),
+        }
     } {
         0_u32
     } else {
@@ -277,14 +298,14 @@ fn main_0() -> i32 {
     };
     assert!((x4 == 0_u32));
     match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
-        (__tmp_23,) => ({ (*m.borrow_mut()).subscript_move(__tmp_23, || 0_u32) }),
+        (__tmp_25,) => ({ (*m.borrow_mut()).subscript_move(__tmp_25, || 0_u32) }),
     }
     .write(5_u32);
     let it4: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(
         ({
-            let __tmp_24: Value<i16> = Rc::new(RefCell::new(4_i16));
+            let __tmp_26: Value<i16> = Rc::new(RefCell::new(4_i16));
             m.as_pointer()
-                .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_24.as_pointer()))
+                .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_26.as_pointer()))
         }),
     ));
     let mut p: Ptr<u32> = ((*Indirection::indirection((it4.as_pointer()).bind_lvalue_const())
@@ -296,8 +317,8 @@ fn main_0() -> i32 {
     let mut x5: u32 = (p.read());
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
-            (__tmp_25,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_25, || 0_u32) })
+            (__tmp_27,) => {
+                ({ (*m.borrow_mut()).subscript_move(__tmp_27, || 0_u32) })
             }
         }
         .read())
@@ -321,8 +342,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
-            (__tmp_26,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_26, || 0_u32) })
+            (__tmp_28,) => {
+                ({ (*m.borrow_mut()).subscript_move(__tmp_28, || 0_u32) })
             }
         }
         .read())
@@ -341,17 +362,24 @@ fn main_0() -> i32 {
     );
     assert!(((p.read()) == 6_u32));
     assert!((x5 == 5_u32));
-    let const_it4: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(
-        <BidirectionalIterator<(Value<i16>, Value<u32>)>>::from(
-            ({
-                let __tmp_27: Value<i16> = Rc::new(RefCell::new(4_i16));
-                m.as_pointer()
-                    .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_27.as_pointer())
-                    })
-            }),
-        ),
-    ));
+    object!(
+        const_it4,
+        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        |const_it4| CopyConstructible::copy_constructor(
+            (const_it4.clone()),
+            (Rc::new(RefCell::new(
+                ({
+                    let __tmp_29: Value<i16> = Rc::new(RefCell::new(4_i16));
+                    m.as_pointer()
+                        .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
+                            __m.find(&__tmp_29.as_pointer())
+                        })
+                })
+            ))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+    );
     assert!(
         ({
             ((*(*Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const())
@@ -368,10 +396,10 @@ fn main_0() -> i32 {
     assert!(match (
         Rc::new(RefCell::new(
             ({
-                let __tmp_29: Value<i16> = Rc::new(RefCell::new(4_i16));
+                let __tmp_31: Value<i16> = Rc::new(RefCell::new(4_i16));
                 m.as_pointer()
                     .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_29.as_pointer())
+                        __m.find(&__tmp_31.as_pointer())
                     })
             })
         ))
@@ -382,10 +410,10 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_28, __tmp_30) => {
+        (__tmp_30, __tmp_32) => {
             NotEqualComparable::is_not_equal(
-                ((__tmp_28).clone()).bind_lvalue_const(),
                 ((__tmp_30).clone()).bind_lvalue_const(),
+                ((__tmp_32).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -402,10 +430,10 @@ fn main_0() -> i32 {
     assert!(match (
         Rc::new(RefCell::new(
             ({
-                let __tmp_32: Value<i16> = Rc::new(RefCell::new(4_i16));
+                let __tmp_34: Value<i16> = Rc::new(RefCell::new(4_i16));
                 m.as_pointer()
                     .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_32.as_pointer())
+                        __m.find(&__tmp_34.as_pointer())
                     })
             })
         ))
@@ -416,51 +444,58 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_31, __tmp_33) => {
+        (__tmp_33, __tmp_35) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_31).clone()).bind_lvalue_const(),
                 ((__tmp_33).clone()).bind_lvalue_const(),
+                ((__tmp_35).clone()).bind_lvalue_const(),
             )
         }
     });
     match (Rc::new(RefCell::new(7_i16)).as_pointer(),) {
-        (__tmp_34,) => ({ (*m.borrow_mut()).subscript_move(__tmp_34, || 0_u32) }),
+        (__tmp_36,) => ({ (*m.borrow_mut()).subscript_move(__tmp_36, || 0_u32) }),
     }
     .write(7_u32);
     match (Rc::new(RefCell::new(8_i16)).as_pointer(),) {
-        (__tmp_35,) => ({ (*m.borrow_mut()).subscript_move(__tmp_35, || 0_u32) }),
+        (__tmp_37,) => ({ (*m.borrow_mut()).subscript_move(__tmp_37, || 0_u32) }),
     }
     .write(8_u32);
     match (Rc::new(RefCell::new(9_i16)).as_pointer(),) {
-        (__tmp_36,) => ({ (*m.borrow_mut()).subscript_move(__tmp_36, || 0_u32) }),
+        (__tmp_38,) => ({ (*m.borrow_mut()).subscript_move(__tmp_38, || 0_u32) }),
     }
     .write(9_u32);
     assert!(({ ((*r.upgrade().deref()).len() == 6_usize) }));
     assert!(
         (({
-            let __tmp_37: Value<i16> = Rc::new(RefCell::new(10_i16));
-            Map::erase_key(m.as_pointer(), &__tmp_37.as_pointer())
+            let __tmp_39: Value<i16> = Rc::new(RefCell::new(10_i16));
+            Map::erase_key(m.as_pointer(), &__tmp_39.as_pointer())
         }) == 0_usize)
     );
     let mut key9: i32 = 9;
     assert!(
         (({
-            let __tmp_38: Value<i16> = Rc::new(RefCell::new((key9 as i16)));
-            Map::erase_key(m.as_pointer(), &__tmp_38.as_pointer())
+            let __tmp_40: Value<i16> = Rc::new(RefCell::new((key9 as i16)));
+            Map::erase_key(m.as_pointer(), &__tmp_40.as_pointer())
         }) == 1_usize)
     );
     assert!(({ ((*r.upgrade().deref()).len() == 5_usize) }));
-    let cit: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(
-        <BidirectionalIterator<(Value<i16>, Value<u32>)>>::from(
-            ({
-                let __tmp_39: Value<i16> = Rc::new(RefCell::new(7_i16));
-                m.as_pointer()
-                    .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_39.as_pointer())
-                    })
-            }),
-        ),
-    ));
+    object!(
+        cit,
+        BidirectionalIterator<(Value<i16>, Value<u32>)>,
+        |cit| CopyConstructible::copy_constructor(
+            (cit.clone()),
+            (Rc::new(RefCell::new(
+                ({
+                    let __tmp_41: Value<i16> = Rc::new(RefCell::new(7_i16));
+                    m.as_pointer()
+                        .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
+                            __m.find(&__tmp_41.as_pointer())
+                        })
+                })
+            ))
+            .as_pointer())
+            .bind_lvalue_const()
+        )
+    );
     let next: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
         Rc::new(RefCell::new(Map::erase(m.as_pointer(), &{
             let __v: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
@@ -473,17 +508,17 @@ fn main_0() -> i32 {
         })));
     assert!(match (Rc::new(RefCell::new(
         ({
-            let __tmp_41: Value<i16> = Rc::new(RefCell::new(8_i16));
+            let __tmp_43: Value<i16> = Rc::new(RefCell::new(8_i16));
             m.as_pointer()
-                .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_41.as_pointer()))
+                .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_43.as_pointer()))
         })
     ))
     .as_pointer(),)
     {
-        (__tmp_40,) => {
+        (__tmp_42,) => {
             Cpp17EqualityComparable::is_equal(
                 (next.as_pointer()).bind_lvalue_const(),
-                ((__tmp_40).clone()).bind_lvalue_const(),
+                ((__tmp_42).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -498,9 +533,9 @@ fn main_0() -> i32 {
     })))
     .as_pointer(),)
     {
-        (__tmp_42,) => MoveAssignable::move_assign(
+        (__tmp_44,) => MoveAssignable::move_assign(
             (next.as_pointer()).bind_lvalue().as_pointer(),
-            ((__tmp_42).clone()).bind_rvalue(),
+            ((__tmp_44).clone()).bind_rvalue(),
         ),
     };
     assert!(match (Rc::new(RefCell::new(
@@ -509,10 +544,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_43,) => {
+        (__tmp_45,) => {
             Cpp17EqualityComparable::is_equal(
                 (next.as_pointer()).bind_lvalue_const(),
-                ((__tmp_43).clone()).bind_lvalue_const(),
+                ((__tmp_45).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -520,10 +555,10 @@ fn main_0() -> i32 {
     assert!(match (
         Rc::new(RefCell::new(
             ({
-                let __tmp_45: Value<i16> = Rc::new(RefCell::new(8_i16));
+                let __tmp_47: Value<i16> = Rc::new(RefCell::new(8_i16));
                 m.as_pointer()
                     .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| {
-                        __m.find(&__tmp_45.as_pointer())
+                        __m.find(&__tmp_47.as_pointer())
                     })
             })
         ))
@@ -534,10 +569,10 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_44, __tmp_46) => {
+        (__tmp_46, __tmp_48) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_44).clone()).bind_lvalue_const(),
                 ((__tmp_46).clone()).bind_lvalue_const(),
+                ((__tmp_48).clone()).bind_lvalue_const(),
             )
         }
     });
@@ -551,18 +586,18 @@ fn main_0() -> i32 {
     )));
     let mut value: f64 = 2_f64;
     match (key0.as_pointer(),) {
-        (__tmp_47,) => ({ (*other_map.borrow_mut()).subscript(__tmp_47, || 0_f64) }),
+        (__tmp_49,) => ({ (*other_map.borrow_mut()).subscript(__tmp_49, || 0_f64) }),
     }
     .write(value);
     value = (match (key0.as_pointer(),) {
-        (__tmp_48,) => ({ (*other_map.borrow_mut()).subscript(__tmp_48, || 0_f64) }),
+        (__tmp_50,) => ({ (*other_map.borrow_mut()).subscript(__tmp_50, || 0_f64) }),
     }
     .read());
     assert!(({ ((*other_map.borrow()).len() == 1_usize) }));
     assert!(
         ((match (key0.as_pointer(),) {
-            (__tmp_49,) => {
-                ({ (*other_map.borrow_mut()).subscript(__tmp_49, || 0_f64) })
+            (__tmp_51,) => {
+                ({ (*other_map.borrow_mut()).subscript(__tmp_51, || 0_f64) })
             }
         }
         .read())
@@ -572,9 +607,9 @@ fn main_0() -> i32 {
     let mut k: i32 = 0;
     assert!(
         ({
-            let __tmp_50: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_52: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
-                .get(&__tmp_50.as_pointer())
+                .get(&__tmp_52.as_pointer())
                 .expect("out of range!")
                 .borrow()
                 .1
@@ -585,9 +620,9 @@ fn main_0() -> i32 {
     TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!(
         ({
-            let __tmp_51: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_53: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
-                .get(&__tmp_51.as_pointer())
+                .get(&__tmp_53.as_pointer())
                 .expect("out of range!")
                 .borrow()
                 .1
@@ -598,9 +633,9 @@ fn main_0() -> i32 {
     TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!(
         ({
-            let __tmp_52: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_54: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
-                .get(&__tmp_52.as_pointer())
+                .get(&__tmp_54.as_pointer())
                 .expect("out of range!")
                 .borrow()
                 .1
@@ -618,10 +653,10 @@ fn main_0() -> i32 {
         'loop_: while (i > 30_u32) {
             'for_body: {
                 ({
-                    let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_55: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
-                        (__tmp_53.as_pointer()).bind_rvalue(),
+                        (__tmp_55.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -633,10 +668,10 @@ fn main_0() -> i32 {
         'loop_: while (i > 60_u32) {
             'for_body: {
                 ({
-                    let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_56: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
-                        (__tmp_54.as_pointer()).bind_rvalue(),
+                        (__tmp_56.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -648,10 +683,10 @@ fn main_0() -> i32 {
         'loop_: while (i > 0_u32) {
             'for_body: {
                 ({
-                    let __tmp_55: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_57: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
-                        (__tmp_55.as_pointer()).bind_rvalue(),
+                        (__tmp_57.as_pointer()).bind_rvalue(),
                     )
                 });
             }
@@ -667,7 +702,7 @@ fn main_0() -> i32 {
                     (i as usize),
                 ),)
                 {
-                    (__tmp_56,) => ({ (*m2.borrow_mut()).subscript(__tmp_56, || false) }),
+                    (__tmp_58,) => ({ (*m2.borrow_mut()).subscript(__tmp_58, || false) }),
                 }
                 .write(((i).wrapping_rem(2_u32) != 0));
             }
@@ -701,9 +736,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let mut __tmp_57 = { (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))) };
+        let mut __tmp_59 = { (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))) };
         let (__it, __inserted) =
-            Map::emplace(m3.as_pointer(), &__tmp_57.0.as_pointer(), || __tmp_57);
+            Map::emplace(m3.as_pointer(), &__tmp_59.0.as_pointer(), || __tmp_59);
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),
@@ -727,9 +762,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let mut __tmp_58 = { (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(3))) };
+        let mut __tmp_60 = { (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(3))) };
         let (__it, __inserted) =
-            Map::emplace(m3.as_pointer(), &__tmp_58.0.as_pointer(), || __tmp_58);
+            Map::emplace(m3.as_pointer(), &__tmp_60.0.as_pointer(), || __tmp_60);
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),
@@ -750,7 +785,7 @@ fn main_0() -> i32 {
         })
     );
     {
-        let mut __tmp_60 = {
+        let mut __tmp_62 = {
             {
                 let __v: Value<(Value<i32>, Value<i32>)> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -760,18 +795,18 @@ fn main_0() -> i32 {
                 )))
                 .as_pointer(),)
                 {
-                    (__tmp_59,) => {
+                    (__tmp_61,) => {
                         {
                             let (__return, (__arg0,)) = (
                                 (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                                ((*__tmp_59.upgrade().deref()).0.as_pointer(),),
+                                ((*__tmp_61.upgrade().deref()).0.as_pointer(),),
                             );
                             __return.write((__arg0.read()));
                         };
                         {
                             let (__return, (__arg0,)) = (
                                 (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                                ((*__tmp_59.upgrade().deref()).1.as_pointer(),),
+                                ((*__tmp_61.upgrade().deref()).1.as_pointer(),),
                             );
                             __return.write((__arg0.read()));
                         };
@@ -781,7 +816,7 @@ fn main_0() -> i32 {
             }
         };
         let (__it, __inserted) =
-            Map::emplace(m3.as_pointer(), &__tmp_60.0.as_pointer(), || __tmp_60);
+            Map::emplace(m3.as_pointer(), &__tmp_62.0.as_pointer(), || __tmp_62);
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),
@@ -790,8 +825,8 @@ fn main_0() -> i32 {
     assert!(({ ((*m3.borrow()).len() == 2_usize) }));
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_61,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_61, || 0_i32) })
+            (__tmp_63,) => {
+                ({ (*m3.borrow_mut()).subscript_move(__tmp_63, || 0_i32) })
             }
         }
         .read())
@@ -799,23 +834,33 @@ fn main_0() -> i32 {
     );
     assert!(
         ((match (Rc::new(RefCell::new(4)).as_pointer(),) {
-            (__tmp_62,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_62, || 0_i32) })
+            (__tmp_64,) => {
+                ({ (*m3.borrow_mut()).subscript_move(__tmp_64, || 0_i32) })
             }
         }
         .read())
             == 5)
     );
     let hinted: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
-        let mut __tmp_63 = {
-            <BidirectionalIterator<(Value<i32>, Value<i32>)>>::from(
-                m3.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            )
+        let mut __tmp_65 = {
+            {
+                let __v: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (Rc::new(RefCell::new(
+                        m3.as_pointer()
+                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
+                    ))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
-        let mut __tmp_64 = { (Rc::new(RefCell::new(6)), Rc::new(RefCell::new(7))) };
-        let _ = (__tmp_63).clone();
-        Map::emplace(m3.as_pointer(), &__tmp_64.0.as_pointer(), || __tmp_64).0
+        let mut __tmp_66 = { (Rc::new(RefCell::new(6)), Rc::new(RefCell::new(7))) };
+        let _ = (__tmp_65).clone();
+        Map::emplace(m3.as_pointer(), &__tmp_66.0.as_pointer(), || __tmp_66).0
     }));
     assert!(
         ({
@@ -877,8 +922,8 @@ fn main_0() -> i32 {
     assert!(({ ((*(*tried_new.borrow()).1.borrow()) as bool) }));
     assert!(
         ((match (Rc::new(RefCell::new(8)).as_pointer(),) {
-            (__tmp_65,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_65, || 0_i32) })
+            (__tmp_67,) => {
+                ({ (*m3.borrow_mut()).subscript_move(__tmp_67, || 0_i32) })
             }
         }
         .read())
@@ -908,10 +953,10 @@ fn main_0() -> i32 {
     assert!(({ ((*(*point_new.borrow()).1.borrow()) as bool) }));
     assert!(
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_66,) => {
+            (__tmp_68,) => {
                 ({
                     (*points.borrow_mut())
-                        .subscript_move(__tmp_66, || <Point>::default_constructed())
+                        .subscript_move(__tmp_68, || <Point>::default_constructed())
                 })
             }
         }
@@ -920,10 +965,10 @@ fn main_0() -> i32 {
     );
     assert!(
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_67,) => {
+            (__tmp_69,) => {
                 ({
                     (*points.borrow_mut())
-                        .subscript_move(__tmp_67, || <Point>::default_constructed())
+                        .subscript_move(__tmp_69, || <Point>::default_constructed())
                 })
             }
         }
@@ -931,7 +976,7 @@ fn main_0() -> i32 {
             == 4)
     );
     {
-        let mut __tmp_68 = {
+        let mut __tmp_70 = {
             (
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                 Rc::new(RefCell::new({
@@ -942,7 +987,7 @@ fn main_0() -> i32 {
             )
         };
         let (__it, __inserted) =
-            Map::emplace(points.as_pointer(), &__tmp_68.0.as_pointer(), || __tmp_68);
+            Map::emplace(points.as_pointer(), &__tmp_70.0.as_pointer(), || __tmp_70);
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),
@@ -950,10 +995,10 @@ fn main_0() -> i32 {
     };
     assert!(
         (match (Rc::new(RefCell::new(8)).as_pointer(),) {
-            (__tmp_69,) => {
+            (__tmp_71,) => {
                 ({
                     (*points.borrow_mut())
-                        .subscript_move(__tmp_69, || <Point>::default_constructed())
+                        .subscript_move(__tmp_71, || <Point>::default_constructed())
                 })
             }
         }
@@ -962,10 +1007,10 @@ fn main_0() -> i32 {
     );
     assert!(
         (match (Rc::new(RefCell::new(8)).as_pointer(),) {
-            (__tmp_70,) => {
+            (__tmp_72,) => {
                 ({
                     (*points.borrow_mut())
-                        .subscript_move(__tmp_70, || <Point>::default_constructed())
+                        .subscript_move(__tmp_72, || <Point>::default_constructed())
                 })
             }
         }
@@ -1007,9 +1052,9 @@ fn main_0() -> i32 {
     );
     k = 0;
     let value_0: Ptr<u32> = ({
-        let __tmp_71: Value<i16> = Rc::new(RefCell::new((k as i16)));
+        let __tmp_73: Value<i16> = Rc::new(RefCell::new((k as i16)));
         (*m.borrow())
-            .get(&__tmp_71.as_pointer())
+            .get(&__tmp_73.as_pointer())
             .expect("out of range!")
             .borrow()
             .1
@@ -1048,14 +1093,14 @@ fn main_0() -> i32 {
     );
     {
         match (Rc::new(RefCell::new((pk2.as_pointer()))).as_pointer(),) {
-            (__tmp_72,) => ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_72, || 0_i32) }),
+            (__tmp_74,) => ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_74, || 0_i32) }),
         }
         .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         ((match (Rc::new(RefCell::new((pk2.as_pointer()))).as_pointer(),) {
-            (__tmp_73,) => {
-                ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_73, || 0_i32) })
+            (__tmp_75,) => {
+                ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_75, || 0_i32) })
             }
         }
         .read())
@@ -1065,71 +1110,71 @@ fn main_0() -> i32 {
     {
         let t: Value<Map<i64, (Value<i64>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-            (__tmp_74,) => ({ (*t.borrow_mut()).subscript_move(__tmp_74, || 0_i32) }),
+            (__tmp_76,) => ({ (*t.borrow_mut()).subscript_move(__tmp_76, || 0_i32) }),
         }
         .write(5);
         {
             match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
-                (__tmp_75,) => ({ (*t.borrow_mut()).subscript_move(__tmp_75, || 0_i32) }),
+                (__tmp_77,) => ({ (*t.borrow_mut()).subscript_move(__tmp_77, || 0_i32) }),
             }
             .with_mut(|__v| *__v = *__v + 3)
         };
         {
             match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
-                (__tmp_76,) => ({ (*t.borrow_mut()).subscript_move(__tmp_76, || 0_i32) }),
+                (__tmp_78,) => ({ (*t.borrow_mut()).subscript_move(__tmp_78, || 0_i32) }),
             }
             .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
         };
         let r: Ptr<i32> = match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-            (__tmp_77,) => ({ (*t.borrow_mut()).subscript_move(__tmp_77, || 0_i32) }),
+            (__tmp_79,) => ({ (*t.borrow_mut()).subscript_move(__tmp_79, || 0_i32) }),
         };
         r.write(6);
         let mut p: Ptr<i32> = (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
-            (__tmp_78,) => ({ (*t.borrow_mut()).subscript_move(__tmp_78, || 0_i32) }),
+            (__tmp_80,) => ({ (*t.borrow_mut()).subscript_move(__tmp_80, || 0_i32) }),
         });
         p.write(4);
         ({
             inc_2(match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
-                (__tmp_79,) => ({ (*t.borrow_mut()).subscript_move(__tmp_79, || 0_i32) }),
+                (__tmp_81,) => ({ (*t.borrow_mut()).subscript_move(__tmp_81, || 0_i32) }),
             })
         });
         Swappable::swap(
             (match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-                (__tmp_80,) => ({ (*t.borrow_mut()).subscript_move(__tmp_80, || 0_i32) }),
+                (__tmp_82,) => ({ (*t.borrow_mut()).subscript_move(__tmp_82, || 0_i32) }),
             })
             .bind_lvalue(),
             (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
-                (__tmp_81,) => ({ (*t.borrow_mut()).subscript_move(__tmp_81, || 0_i32) }),
+                (__tmp_83,) => ({ (*t.borrow_mut()).subscript_move(__tmp_83, || 0_i32) }),
             })
             .bind_lvalue(),
         );
         let mut x: i32 = ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-            (__tmp_82,) => ({ (*t.borrow_mut()).subscript_move(__tmp_82, || 0_i32) }),
+            (__tmp_84,) => ({ (*t.borrow_mut()).subscript_move(__tmp_84, || 0_i32) }),
         }
         .read())
             + (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
-                (__tmp_83,) => ({ (*t.borrow_mut()).subscript_move(__tmp_83, || 0_i32) }),
+                (__tmp_85,) => ({ (*t.borrow_mut()).subscript_move(__tmp_85, || 0_i32) }),
             }
             .read()));
         assert!(
             (((x == 10)
                 && ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
-                    (__tmp_84,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_84, || 0_i32) })
+                    (__tmp_86,) => {
+                        ({ (*t.borrow_mut()).subscript_move(__tmp_86, || 0_i32) })
                     }
                 }
                 .read())
                     == 4))
                 && ((match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
-                    (__tmp_85,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_85, || 0_i32) })
+                    (__tmp_87,) => {
+                        ({ (*t.borrow_mut()).subscript_move(__tmp_87, || 0_i32) })
                     }
                 }
                 .read())
                     == 6))
                 && ((match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
-                    (__tmp_86,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_86, || 0_i32) })
+                    (__tmp_88,) => {
+                        ({ (*t.borrow_mut()).subscript_move(__tmp_88, || 0_i32) })
                     }
                 }
                 .read())

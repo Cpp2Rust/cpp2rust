@@ -61,6 +61,10 @@ bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr);
 const std::vector<std::string> *
 GetMappedTypeTraits(const clang::CXXRecordDecl *record);
 
+std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
+                                       clang::Expr *expr, clang::Expr **args,
+                                       unsigned num_args);
+
 clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr);
 // The argument of expr, a call, that its rule returns a reference to, or to an
 // element of, which element is then set to.

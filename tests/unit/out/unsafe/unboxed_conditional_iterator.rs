@@ -91,10 +91,14 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             __r
                         }
                     }) as u32);
-                CxxVector::erase(
-                    (&mut items).bind_lvalue(),
-                    <RandomAccessIterator<u32>>::from((it).clone()),
-                );
+                CxxVector::erase((&mut items).bind_lvalue(), {
+                    let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __v),
+                        (&mut it).bind_lvalue_const(),
+                    );
+                    __v
+                });
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }

@@ -22,18 +22,26 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
     )));
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
-    let r: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::erase(
-        (v.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<i32>>::from({
+    let r: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+        let __tmp_0: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CxxVector::erase((v.as_pointer()).bind_lvalue(), {
             let __v: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
+            CopyConstructible::copy_constructor(
                 (__v.as_pointer()),
-                (it.as_pointer()).bind_lvalue(),
+                ({
+                    PostfixIncrement::postfix_increment(
+                        (__tmp_0.as_pointer()),
+                        (it.as_pointer()).bind_lvalue(),
+                    );
+                    __tmp_0.as_pointer()
+                })
+                .bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }),
-    )));
+        })
+    }));
     assert!(
         ((Indirection::indirection((r.as_pointer()).bind_lvalue_const())
             .as_pointer()
@@ -44,30 +52,41 @@ fn main_0() -> i32 {
     let it2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (v.as_pointer()).bind_lvalue(),
     )));
-    match (Rc::new(RefCell::new(
-        ({
-            let __tmp_1: Value<i32> = Rc::new(RefCell::new(9));
-            CxxVector::insert_rvalue(
-                (v.as_pointer()).bind_lvalue(),
-                <RandomAccessIterator<i32>>::from({
-                    let __v: Value<RandomAccessIterator<i32>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        (__v.as_pointer()),
-                        (it2.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }),
-                (__tmp_1.as_pointer()).bind_rvalue(),
-            )
-        }),
-    ))
-    .as_pointer(),)
     {
-        (__tmp_0,) => MoveAssignable::move_assign(
-            (r.as_pointer()).bind_lvalue().as_pointer(),
-            ((__tmp_0).clone()).bind_rvalue(),
-        ),
+        let __tmp_2: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        match (Rc::new(RefCell::new(
+            ({
+                let __tmp_3: Value<i32> = Rc::new(RefCell::new(9));
+                CxxVector::insert_rvalue(
+                    (v.as_pointer()).bind_lvalue(),
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        CopyConstructible::copy_constructor(
+                            (__v.as_pointer()),
+                            ({
+                                PostfixIncrement::postfix_increment(
+                                    (__tmp_2.as_pointer()),
+                                    (it2.as_pointer()).bind_lvalue(),
+                                );
+                                __tmp_2.as_pointer()
+                            })
+                            .bind_lvalue_const(),
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    (__tmp_3.as_pointer()).bind_rvalue(),
+                )
+            }),
+        ))
+        .as_pointer(),)
+        {
+            (__tmp_1,) => MoveAssignable::move_assign(
+                (r.as_pointer()).bind_lvalue().as_pointer(),
+                ((__tmp_1).clone()).bind_rvalue(),
+            ),
+        }
     };
     assert!(
         (((Indirection::indirection((r.as_pointer()).bind_lvalue_const())

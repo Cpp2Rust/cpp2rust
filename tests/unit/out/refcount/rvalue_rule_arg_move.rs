@@ -51,12 +51,32 @@ fn main_0() -> i32 {
     object!(b, Elem::constructor_1(2));
     CxxVector::insert_rvalue(
         (v.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        {
+            let __v: Value<RandomAccessIterator<Elem>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                    .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
         (a.as_pointer()).bind_rvalue(),
     );
     CxxVector::insert(
         (v.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end((v.as_pointer()).bind_lvalue())),
+        {
+            let __v: Value<RandomAccessIterator<Elem>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                    .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
         (b.as_pointer()).bind_lvalue_const(),
     );
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)

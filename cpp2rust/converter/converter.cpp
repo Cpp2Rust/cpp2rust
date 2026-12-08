@@ -892,11 +892,11 @@ bool Converter::IsPassThroughRule(clang::Expr *expr) {
   }
   // A pointer to the elements of a container argument is a new pointer.
   auto *call = clang::dyn_cast<clang::CallExpr>(expr);
-  return !call ||
-         !ParamIsElementPtr(
-             expr,
-             BuildUnifiedArgs(call, call->getArgs(), call->getNumArgs())[ph->n],
-             ph->n);
+  return !call || !ParamIsElementPtr(
+                      expr,
+                      RuleRegistry::GetRuleArgs(ctx_, call, call->getArgs(),
+                                                call->getNumArgs())[ph->n],
+                      ph->n);
 }
 
 bool Converter::RecordDerivesCopy(clang::QualType type) {
@@ -6966,7 +6966,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // pointer to it, and an object by a pointer to it. The temporaries that
   // objects are bound to live until the end of the statement, like those of
   // the C++ arguments.
-  auto all_args = BuildUnifiedArgs(expr, args, num_args);
+  auto all_args = RuleRegistry::GetRuleArgs(ctx_, expr, args, num_args);
 
   // An argument that is the reference that another rule returns to its own
   // argument is that argument, after the rest of the other rule, unless the

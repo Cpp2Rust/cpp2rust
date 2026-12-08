@@ -216,35 +216,46 @@ unsafe fn main_0() -> i32 {
         (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).0) == (3))
             && (((*CxxVector::element((&mut v6).bind_lvalue(), 2_usize)).1) == (30))
     );
-    CxxVector::insert_iterators(
-        (&mut v6).bind_lvalue(),
-        <RandomAccessIterator<(i32, i32)>>::from({
-            let mut __v: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
-            Addition::addition(
-                (&raw mut __v),
-                (&mut { CxxVector::begin((&mut v6).bind_lvalue()) }).bind_lvalue_const(),
-                (&1_isize).bind_lvalue_const(),
-            );
-            __v
-        }),
-        m.begin(),
-        m.end(),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
+    {
+        let mut __tmp_4: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        CxxVector::insert_iterators(
+            (&mut v6).bind_lvalue(),
             {
+                let mut __v: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    ({
+                        Addition::addition(
+                            (&raw mut __tmp_4),
+                            (&mut { CxxVector::begin((&mut v6).bind_lvalue()) })
+                                .bind_lvalue_const(),
+                            (&1_isize).bind_lvalue_const(),
+                        );
+                        &mut __tmp_4
+                    })
+                    .bind_lvalue_const(),
+                );
+                __v
+            },
+            m.begin(),
+            m.end(),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
                 {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
-                    __return.write((*__arg0));
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
+                        __return.write((*__arg0));
+                    };
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
+                        __return.write((*__arg0));
+                    };
                 };
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
-                    __return.write((*__arg0));
-                };
-            };
-        },
-    );
+            },
+        )
+    };
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (6_usize)));
     assert!(
         ((((*CxxVector::element((&mut v6).bind_lvalue(), 1_usize)).0) == (1))

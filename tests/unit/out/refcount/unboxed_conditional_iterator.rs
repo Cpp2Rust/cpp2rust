@@ -108,10 +108,15 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     }
                 }) as u32);
                 elem!(code, i).write(__rhs);
-                CxxVector::erase(
-                    (items.as_pointer()).bind_lvalue(),
-                    <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })),
-                );
+                CxxVector::erase((items.as_pointer()).bind_lvalue(), {
+                    let __v: Value<RandomAccessIterator<u32>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    CopyConstructible::copy_constructor(
+                        (__v.as_pointer()),
+                        (it.as_pointer()).bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                });
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }

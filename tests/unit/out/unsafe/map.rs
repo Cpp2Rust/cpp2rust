@@ -196,8 +196,12 @@ unsafe fn main_0() -> i32 {
     };
     let mut end: BidirectionalIterator<(i16, u32)> = m.end();
     let mut it: BidirectionalIterator<(i16, u32)> = m.find(&1_i16);
-    let mut const_it: BidirectionalIterator<(i16, u32)> =
-        <BidirectionalIterator<(i16, u32)>>::from(m.find(&10_i16));
+    object!(const_it, BidirectionalIterator<(i16, u32)>, |const_it| {
+        CopyConstructible::copy_constructor(
+            (const_it),
+            (&mut { m.find(&10_i16) }).bind_lvalue_const(),
+        )
+    });
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
         (&mut it).bind_lvalue_const(),
         (&mut end).bind_lvalue_const(),
@@ -209,7 +213,10 @@ unsafe fn main_0() -> i32 {
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if Cpp17EqualityComparable::is_equal(
         (&mut const_it).bind_lvalue_const(),
-        (&mut { <BidirectionalIterator<(i16, u32)>>::from((end).clone()) }).bind_lvalue_const(),
+        (temporary!(BidirectionalIterator<(i16, u32)>, |__this| {
+            CopyConstructible::copy_constructor((__this), (&mut end).bind_lvalue_const())
+        }))
+        .bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -227,7 +234,10 @@ unsafe fn main_0() -> i32 {
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if Cpp17EqualityComparable::is_equal(
         (&mut const_it).bind_lvalue_const(),
-        (&mut { <BidirectionalIterator<(i16, u32)>>::from(m.end()) }).bind_lvalue_const(),
+        (temporary!(BidirectionalIterator<(i16, u32)>, |__this| {
+            CopyConstructible::copy_constructor((__this), (&mut { m.end() }).bind_lvalue_const())
+        }))
+        .bind_lvalue_const(),
     ) {
         0_u32
     } else {
@@ -270,8 +280,12 @@ unsafe fn main_0() -> i32 {
     assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (6_u32)));
     assert!(((*p) == (6_u32)));
     assert!(((x5) == (5_u32)));
-    let mut const_it4: BidirectionalIterator<(i16, u32)> =
-        <BidirectionalIterator<(i16, u32)>>::from(m.find(&4_i16));
+    object!(const_it4, BidirectionalIterator<(i16, u32)>, |const_it4| {
+        CopyConstructible::copy_constructor(
+            (const_it4),
+            (&mut { m.find(&4_i16) }).bind_lvalue_const(),
+        )
+    });
     assert!(
         (((*Indirection::indirection((&mut const_it4).bind_lvalue_const()).as_ptr()).1) == (6_u32))
     );
@@ -317,8 +331,9 @@ unsafe fn main_0() -> i32 {
     let mut key9: i32 = 9;
     assert!(((m.erase_key(&(key9 as i16))) == (1_usize)));
     assert!((((*r).len()) == (5_usize)));
-    let mut cit: BidirectionalIterator<(i16, u32)> =
-        <BidirectionalIterator<(i16, u32)>>::from(m.find(&7_i16));
+    object!(cit, BidirectionalIterator<(i16, u32)>, |cit| {
+        CopyConstructible::copy_constructor((cit), (&mut { m.find(&7_i16) }).bind_lvalue_const())
+    });
     let mut next: BidirectionalIterator<(i16, u32)> = m.erase(&{
         let mut __v: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init();
         CopyConstructible::copy_constructor((&raw mut __v), (&mut cit).bind_lvalue_const());
@@ -477,7 +492,14 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut hinted: BidirectionalIterator<(i32, i32)> = {
-        let _ = <BidirectionalIterator<(i32, i32)>>::from(m3.end());
+        let _ = {
+            let mut __v: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { m3.end() }).bind_lvalue_const(),
+            );
+            __v
+        };
         m3.emplace((6, 7)).0
     };
     assert!((((*Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr()).1) == (7)));

@@ -622,6 +622,21 @@ bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr) {
   return rule && rule->return_type.is_pointer();
 }
 
+std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
+                                       clang::Expr *expr, clang::Expr **args,
+                                       unsigned num_args) {
+  auto all_args = BuildUnifiedArgs(expr, args, num_args);
+  for (unsigned i = 0; i < all_args.size(); ++i) {
+    auto *copy =
+        clang::dyn_cast<clang::CXXConstructExpr>(all_args[i]->IgnoreImplicit());
+    if (copy && copy->getConstructor()->isCopyOrMoveConstructor() &&
+        GetParamReferenceMarker(ctx, expr, i)) {
+      all_args[i] = copy->getArg(0);
+    }
+  }
+  return all_args;
+}
+
 clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
                               bool *element) {
   auto *call = clang::dyn_cast<clang::CallExpr>(expr->IgnoreParens());
@@ -637,8 +652,8 @@ clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
     *element = rule->refExprOperand()->size() > 1;
   }
   auto *callee = const_cast<clang::CallExpr *>(call);
-  return BuildUnifiedArgs(callee, callee->getArgs(),
-                          callee->getNumArgs())[base->n];
+  return GetRuleArgs(ctx, callee, callee->getArgs(),
+                     callee->getNumArgs())[base->n];
 }
 
 clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr) {

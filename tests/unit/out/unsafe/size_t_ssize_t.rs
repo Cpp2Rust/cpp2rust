@@ -187,10 +187,14 @@ pub unsafe fn size_t_in_rules_3() {
         (3_usize,)
     ));
     CxxVector::resize((&mut v).bind_lvalue(), 5_usize);
-    CxxVector::erase(
-        (&mut v).bind_lvalue(),
-        <RandomAccessIterator<u64>>::from(CxxVector::begin((&mut v).bind_lvalue())),
-    );
+    CxxVector::erase((&mut v).bind_lvalue(), {
+        let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor(
+            (&raw mut __v),
+            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        );
+        __v
+    });
     object!(v2, CxxVector<u64>, |v2| {
         Constructor::constructor((v2), ());
         CxxVector::<u64, CxxStdAllocator<u64>>::insert_iterators(
@@ -282,7 +286,14 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_11: u64 = (k as u64);
         CxxVector::insert(
             (&mut v3).bind_lvalue(),
-            <RandomAccessIterator<u64>>::from(CxxVector::begin((&mut v3).bind_lvalue())),
+            {
+                let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut { CxxVector::begin((&mut v3).bind_lvalue()) }).bind_lvalue_const(),
+                );
+                __v
+            },
             (&mut __tmp_11).bind_lvalue_const(),
         )
     };
@@ -321,8 +332,12 @@ pub unsafe fn size_t_in_rules_3() {
         (((CxxVector::size((&mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
             && (((pk.1) as usize) == (k))
     );
-    let mut ci: RandomAccessIterator<u64> =
-        <RandomAccessIterator<u64>>::from(CxxVector::begin((&mut v).bind_lvalue()));
+    object!(ci, RandomAccessIterator<u64>, |ci| {
+        CopyConstructible::copy_constructor(
+            (ci),
+            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        )
+    });
     assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));
 }
 pub fn main() {

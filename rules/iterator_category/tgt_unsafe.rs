@@ -141,11 +141,8 @@ unsafe fn f23<T1: CppRandomAccessIterator<T2>, T2>(
     GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
-unsafe fn f24<T1: ConstructibleFrom<(LvalueRef<Const<T2>>,)>, T2: ZeroInitialization>(
-    ret: *mut T1,
-    a0: LvalueRef<Const<T2>>,
-) {
-    T1::construct(ret, (a0.as_const_ptr(),))
+unsafe fn f24<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T2>>) {
+    CopyConstructible::copy_constructor(ret, a0)
 }
 
 unsafe fn f25<T1: CppIterator<T2>, T2>(a0: RvalueRef<T1>) -> *mut T1 {
