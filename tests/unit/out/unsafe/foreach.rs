@@ -14,22 +14,22 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                UnsafeCxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
+                CxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut sum: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
         let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         sum += x;

@@ -32,10 +32,9 @@ thread_local!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, i32)]
+#[constructor(constructor_2, i32)]
 #[byte_size(4)]
 pub struct Ctor {
     #[offset(0)]
@@ -78,8 +77,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Holder {}
 thread_local!(
@@ -98,8 +96,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Singleton {

@@ -14,8 +14,7 @@ pub fn inc_1(r: Ptr<i32>) {
         r.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
     };
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -60,8 +59,7 @@ pub fn countdown_4(mut n: i32, mut step: i32) -> i32 {
 pub trait Shape {
     fn scale(&mut self, factor: i32) -> i32;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Square {

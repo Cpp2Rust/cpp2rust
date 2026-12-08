@@ -41,7 +41,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: Ptr<S> = libcc2rs::calloc_refcount(1_usize, (8usize as usize).wrapping_add(8_usize))
+    let mut s: Ptr<S> = libcc2rs::c_calloc(1_usize, (8usize as usize).wrapping_add(8_usize))
         .reinterpret_cast::<S>();
     assert!((!((s).is_null())));
     {
@@ -70,10 +70,9 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((s).to_any());
-    let mut t: Ptr<T> =
-        libcc2rs::malloc_refcount((16usize as usize).wrapping_add((8usize as usize)))
-            .reinterpret_cast::<T>();
+    libcc2rs::c_free((s).to_any());
+    let mut t: Ptr<T> = libcc2rs::c_malloc((16usize as usize).wrapping_add((8usize as usize)))
+        .reinterpret_cast::<T>();
     assert!((!((t).is_null())));
     field!(t, n).write(2);
     field!(t, cap).write(2);
@@ -93,7 +92,7 @@ fn main_0() -> i32 {
             && (array_elem!(t, a, 1).with(|__s| __s.w) == 20))
     );
     assert!(((t.with(|__s| __s.n) == 3) && (t.with(|__s| __s.cap) == 4)));
-    libcc2rs::free_refcount((t).to_any());
+    libcc2rs::c_free((t).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

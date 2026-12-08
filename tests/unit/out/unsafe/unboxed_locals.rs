@@ -14,17 +14,16 @@ pub unsafe fn inc_1(r: *mut i32) {
     TrivialPrefixIncrement::prefix_increment(&mut (*r));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn total_2(v: *const UnsafeCxxVector<i32>) -> i32 {
+pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin_const((v).bind_lvalue_const()),
-        UnsafeCxxVector::end_const((v).bind_lvalue_const()),
+        CxxVector::begin_const((v).bind_lvalue_const()),
+        CxxVector::end_const((v).bind_lvalue_const()),
     ) {
         let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         s += x;
@@ -56,8 +55,7 @@ pub unsafe trait Shape {
     unsafe fn scale(&mut self, factor: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Square {
     pub side: i32,
@@ -142,21 +140,21 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
         (3_usize, (&mut 1).bind_lvalue_const())
     ));
     let mut four: i32 = 4;
-    UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
-    (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) =
-        ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)) + (1));
+    CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
+    (*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) =
+        ((*CxxVector::element((&mut vec_).bind_lvalue(), 3_usize)) + (1));
     TrivialPostfixIncrement::postfix_increment(
-        &mut (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)),
+        &mut (*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)),
     );
     assert!(
-        (((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (4_usize))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) == (5)))
-            && ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) == (2))
+        (((CxxVector::size((&mut vec_).bind_lvalue_const())) == (4_usize))
+            && ((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) == (5)))
+            && ((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) == (2))
     );
     let mut high: i32 = 3;
     let mut low: i32 = {
@@ -172,24 +170,25 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    object!(by_ref, UnsafeCxxVector<i32>, |by_ref| {
-        Constructor::constructor((by_ref), (2_usize, (&mut 3).bind_lvalue_const()))
-    });
+    object!(by_ref, CxxVector<i32>, |by_ref| Constructor::constructor(
+        (by_ref),
+        (2_usize, (&mut 3).bind_lvalue_const())
+    ));
     assert!(((total_2(&by_ref,)) == (6)));
-    object!(elem_ptr, UnsafeCxxVector<i32>, |elem_ptr| {
+    object!(elem_ptr, CxxVector<i32>, |elem_ptr| {
         Constructor::constructor((elem_ptr), (2_usize, (&mut 0).bind_lvalue_const()))
     });
     set_0(
-        (&mut (*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) as *mut i32),
+        (&mut (*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) as *mut i32),
         7,
     );
-    assert!(((*UnsafeCxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
-    object!(data, UnsafeCxxVector<i32>, |data| Constructor::constructor(
+    assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), 1_usize)) == (7)));
+    object!(data, CxxVector<i32>, |data| Constructor::constructor(
         (data),
         (2_usize, (&mut 0).bind_lvalue_const())
     ));
-    set_0(UnsafeCxxVector::data((&mut data).bind_lvalue()), 8);
-    assert!(((*UnsafeCxxVector::element((&mut data).bind_lvalue(), 0_usize)) == (8)));
+    set_0(CxxVector::data((&mut data).bind_lvalue()), 8);
+    assert!(((*CxxVector::element((&mut data).bind_lvalue(), 0_usize)) == (8)));
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);
     assert!((((*shape).scale(3,)) == (6)));

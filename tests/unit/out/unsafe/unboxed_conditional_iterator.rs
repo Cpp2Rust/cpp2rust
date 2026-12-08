@@ -39,14 +39,15 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
-    object!(items, UnsafeCxxVector<u32>, |items| {
-        Constructor::constructor((items), ((len as usize),))
-    });
+    object!(items, CxxVector<u32>, |items| Constructor::constructor(
+        (items),
+        ((len as usize),)
+    ));
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                (*UnsafeCxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
+                (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
@@ -55,9 +56,9 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                let mut it: UnsafeRandomAccessIterator<u32> = {
-                    let mut __tmp_0 = { UnsafeCxxVector::begin((&mut items).bind_lvalue()) };
-                    let mut __tmp_1 = { UnsafeCxxVector::end((&mut items).bind_lvalue()) };
+                let mut it: RandomAccessIterator<u32> = {
+                    let mut __tmp_0 = { CxxVector::begin((&mut items).bind_lvalue()) };
+                    let mut __tmp_1 = { CxxVector::end((&mut items).bind_lvalue()) };
                     let mut __it = (__tmp_0).clone();
                     while NotEqualComparable::is_not_equal(
                         (&__it).bind_lvalue_const(),
@@ -74,11 +75,11 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 };
                 assert!(NotEqualComparable::is_not_equal(
                     (&mut it).bind_lvalue_const(),
-                    (&mut { UnsafeCxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
+                    (&mut { CxxVector::end((&mut items).bind_lvalue()) }).bind_lvalue_const()
                 ));
                 (*code.offset((i) as isize)) =
-                    ((match ((&mut { UnsafeCxxVector::begin((&mut items).bind_lvalue()) }
-                        as *const UnsafeRandomAccessIterator<u32>),)
+                    ((match ((&mut { CxxVector::begin((&mut items).bind_lvalue()) }
+                        as *const RandomAccessIterator<u32>),)
                     {
                         (__tmp_3,) => {
                             let mut __r: isize = 0;
@@ -90,22 +91,22 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             __r
                         }
                     }) as u32);
-                UnsafeCxxVector::erase(
+                CxxVector::erase(
                     (&mut items).bind_lvalue(),
-                    <UnsafeRandomAccessIterator<u32>>::from((it).clone()),
+                    <RandomAccessIterator<u32>>::from((it).clone()),
                 );
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }
-pub unsafe fn sum_4(v: *mut UnsafeCxxVector<i32>) -> i32 {
+pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
-        let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((v).bind_lvalue());
+        let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut { UnsafeCxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
+            (&mut { CxxVector::end((v).bind_lvalue()) }).bind_lvalue_const(),
         ) {
             'for_body: {
                 s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
@@ -137,9 +138,9 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32))
     );
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
     assert!(((sum_4(&mut v,)) == (6)));
     return 0;

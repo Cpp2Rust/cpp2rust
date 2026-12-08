@@ -8,16 +8,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Data {
     pub v: i32,
 }
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub data: Option<Box<Data>>,

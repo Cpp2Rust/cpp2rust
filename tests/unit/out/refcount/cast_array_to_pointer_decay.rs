@@ -16,8 +16,7 @@ pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     }
     return c;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct Row {
     #[offset(0)]

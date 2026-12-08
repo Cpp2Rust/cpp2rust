@@ -14,25 +14,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 9).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 8).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 5).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 6).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 9).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 8).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 7).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 5).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 6).bind_rvalue());
     {
-        let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+        let mut __tmp_10 = { CxxVector::begin((&mut v).bind_lvalue()) };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
-            (&UnsafeCxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
+            (&CxxVector::end((&mut v).bind_lvalue())).bind_lvalue_const(),
             (&__tmp_10).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
@@ -63,12 +63,12 @@ unsafe fn main_0() -> i32 {
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize)
-            < ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
+            < ((CxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
         {
             'for_body: {
                 assert!(
-                    ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), (i as usize)))
-                        < (*UnsafeCxxVector::element(
+                    ((*CxxVector::element((&mut v).bind_lvalue(), (i as usize)))
+                        < (*CxxVector::element(
                             (&mut v).bind_lvalue(),
                             (((i).wrapping_add(1_u32)) as usize)
                         )))

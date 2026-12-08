@@ -6,8 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     #[offset(0)]
@@ -53,8 +52,7 @@ thread_local!(
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p7_1_class_prvalue_operands_S >>)]
 #[byte_size(4)]
@@ -90,8 +88,7 @@ pub fn read_5(s: Ptr<p7_1_class_prvalue_operands_S>) -> i32 {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, bool)]
 #[byte_size(4)]
 pub struct p7_1_class_prvalue_operands_Holder {

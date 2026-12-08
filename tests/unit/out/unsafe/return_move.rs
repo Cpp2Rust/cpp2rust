@@ -8,15 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct node {
     pub value: i32,
     pub next: *mut node,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct pair_t {
     pub a: i32,
     pub n: *mut node,
@@ -69,19 +67,16 @@ pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
     return (*p);
 }
-pub unsafe fn ret_vec_12(
-    __return: *mut UnsafeCxxVector<i32>,
-    v: ParameterObject<UnsafeCxxVector<i32>>,
-) {
-    let v = (v.as_ptr() as *mut UnsafeCxxVector<i32>);
+pub unsafe fn ret_vec_12(__return: *mut CxxVector<i32>, v: ParameterObject<CxxVector<i32>>) {
+    let v = (v.as_ptr() as *mut CxxVector<i32>);
     MoveConstructible::move_constructor((__return), (v).bind_rvalue());
     return;
 }
-pub unsafe fn ret_vec_local_13(__return: *mut UnsafeCxxVector<i32>) {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     MoveConstructible::move_constructor((__return), (&mut v).bind_rvalue());
     return;
 }
@@ -128,12 +123,12 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     {
-        let mut __tmp_1: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_1: CxxVector<i32> = ZeroInitialization::zero_init();
         assert!(
-            ((UnsafeCxxVector::size(
+            ((CxxVector::size(
                 ({
                     ({
-                        let mut _v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+                        let mut _v: CxxVector<i32> = ZeroInitialization::zero_init();
                         ret_vec_local_13(&raw mut _v);
                         ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut _v))
                     });

@@ -118,7 +118,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                 } else {
                     (1 as libc::socklen_t)
                 } as u32);
-                let mut small: *mut u8 = (libcc2rs::malloc_unsafe((size as usize)) as *mut u8);
+                let mut small: *mut u8 = (c_malloc((size as usize)) as *mut u8);
                 assert!(!(small).is_null());
                 check_buf_0(
                     fd,
@@ -128,7 +128,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                     ((&mut full as *mut libc::sockaddr_storage) as *const ::libc::c_void),
                     actual,
                 );
-                libcc2rs::free_unsafe((small as *mut ::libc::c_void));
+                c_free((small as *mut ::libc::c_void));
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }

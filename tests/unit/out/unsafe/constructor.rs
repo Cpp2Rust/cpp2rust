@@ -11,8 +11,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct S {
     pub v: i32,
@@ -39,8 +38,7 @@ impl Destructible for S {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3)]

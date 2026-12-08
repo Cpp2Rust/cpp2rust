@@ -10,28 +10,27 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_int_ {
-    vec_: UnsafeCxxVector<i32>,
+    vec_: CxxVector<i32>,
 }
 impl MyContainer_int_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut i32 {
-        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const i32) {
-        UnsafeCxxVector::push_back(
+        CxxVector::push_back(
             (&mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
@@ -43,28 +42,27 @@ impl MyContainer_int_ {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_char_ {
-    vec_: UnsafeCxxVector<libc::c_char>,
+    vec_: CxxVector<libc::c_char>,
 }
 impl MyContainer_char_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut libc::c_char {
-        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const libc::c_char) {
-        UnsafeCxxVector::push_back(
+        CxxVector::push_back(
             (&mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
@@ -76,28 +74,27 @@ impl MyContainer_char_ {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct MyContainer_float_ {
-    vec_: UnsafeCxxVector<f32>,
+    vec_: CxxVector<f32>,
 }
 impl MyContainer_float_ {
     pub unsafe fn empty(this: *const Self) -> bool {
-        return UnsafeCxxVector::empty((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::empty((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn size(this: *const Self) -> usize {
-        return UnsafeCxxVector::size((&(*this).vec_).bind_lvalue_const());
+        return CxxVector::size((&(*this).vec_).bind_lvalue_const());
     }
     pub unsafe fn back_4(this: *mut Self) -> *mut f32 {
-        return &mut *UnsafeCxxVector::back((&mut (*this).vec_).bind_lvalue());
+        return &mut *CxxVector::back((&mut (*this).vec_).bind_lvalue());
     }
     pub unsafe fn pop_back(this: *mut Self) {
-        UnsafeCxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
+        CxxVector::pop_back((&mut (*this).vec_).bind_lvalue());
         return;
     }
     pub unsafe fn push_back(this: *mut Self, item: *const f32) {
-        UnsafeCxxVector::push_back(
+        CxxVector::push_back(
             (&mut (*this).vec_).bind_lvalue(),
             (item).bind_lvalue_const(),
         );
@@ -107,8 +104,7 @@ impl MyContainer_float_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_short_ {
     pub value: i16,
 }
@@ -121,8 +117,7 @@ impl Boxed_short_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_int_ {
     pub value: i32,
 }
@@ -135,8 +130,7 @@ impl Boxed_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_long_ {
     pub value: i64,
 }
@@ -149,8 +143,7 @@ impl Boxed_long_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int__Inner_int_ {
     pub t: i32,
     pub u: i32,
@@ -161,8 +154,7 @@ impl Outer_int__Inner_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int_ {
     pub v: i32,
 }
@@ -172,8 +164,7 @@ impl Outer_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long__Inner_int_ {
     pub t: i64,
     pub u: i32,
@@ -184,8 +175,7 @@ impl Outer_long__Inner_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long__Inner_char_ {
     pub t: i64,
     pub u: libc::c_char,
@@ -196,8 +186,7 @@ impl Outer_long__Inner_char_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long_ {
     pub v: i64,
 }
@@ -207,8 +196,7 @@ impl Outer_long_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Elem {
     pub i: i32,
 }
@@ -219,14 +207,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(ev, UnsafeCxxVector<Elem>, |ev| {
+    object!(ev, CxxVector<Elem>, |ev| {
         DefaultConstructible::default_constructor((ev))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut ev).bind_lvalue(),
         (&mut { Elem { i: 2 } }).bind_rvalue(),
     );
-    assert!((((*UnsafeCxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
+    assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     assert!(((Outer_int__Inner_int_::sum(&Outer_int_::with(&raw const oi, 4,),)) == (7)));

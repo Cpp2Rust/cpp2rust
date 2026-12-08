@@ -8,14 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Bar {
     pub w: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Foo {
     pub x: i32,
     pub y: *mut i32,
@@ -24,8 +22,7 @@ pub struct Foo {
     pub bar: Bar,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Refs {
     pub a: *mut i32,
     pub b: *mut i32,
@@ -99,28 +96,28 @@ unsafe fn main_0() -> i32 {
     assert!(((f2.bar.w) == (20)));
     assert!(((f1.bar.w) == (10)));
     let mut N: i32 = 5;
-    object!(v1, UnsafeCxxVector<i32>, |v1| {
+    object!(v1, CxxVector<i32>, |v1| {
         DefaultConstructible::default_constructor((v1))
     });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                UnsafeCxxVector::push_back((&mut v1).bind_lvalue(), (&mut i).bind_lvalue_const());
+                CxxVector::push_back((&mut v1).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    object!(v2, UnsafeCxxVector<i32>, |v2| {
-        CopyConstructible::copy_constructor((v2), (&mut v1).bind_lvalue_const())
-    });
+    object!(
+        v2,
+        CxxVector<i32>,
+        |v2| CopyConstructible::copy_constructor((v2), (&mut v1).bind_lvalue_const())
+    );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == (i))
-                );
+                assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == (i)));
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
@@ -130,7 +127,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 TrivialPrefixIncrement::prefix_increment(
-                    &mut (*UnsafeCxxVector::element((&mut v2).bind_lvalue(), (i as usize))),
+                    &mut (*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))),
                 );
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
@@ -141,26 +138,23 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), (i as usize)))
-                        == ((i) + (1)))
+                    ((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == ((i) + (1)))
                 );
-                assert!(
-                    ((*UnsafeCxxVector::element((&mut v1).bind_lvalue(), (i as usize))) == (i))
-                );
+                assert!(((*CxxVector::element((&mut v1).bind_lvalue(), (i as usize))) == (i)));
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    object!(m1, UnsafeCxxVector<UnsafeCxxVector<i32>>, |m1| {
+    object!(m1, CxxVector<CxxVector<i32>>, |m1| {
         DefaultConstructible::default_constructor((m1))
     });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                UnsafeCxxVector::push_back_rvalue(
+                CxxVector::push_back_rvalue(
                     (&mut m1).bind_lvalue(),
-                    (temporary!(UnsafeCxxVector<i32>, |__this| Constructor::constructor(
+                    (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
                         (__this),
                         (10_usize,)
                     )))
@@ -170,7 +164,7 @@ unsafe fn main_0() -> i32 {
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    object!(m2, UnsafeCxxVector<UnsafeCxxVector<i32>>, |m2| {
+    object!(m2, CxxVector<CxxVector<i32>>, |m2| {
         CopyConstructible::copy_constructor((m2), (&mut m1).bind_lvalue_const())
     });
     {
@@ -178,14 +172,14 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((UnsafeCxxVector::size(
-                        (&mut *UnsafeCxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
+                    ((CxxVector::size(
+                        (&mut *CxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
                             .bind_lvalue_const()
                     )) == (10_usize))
                 );
                 assert!(
-                    ((UnsafeCxxVector::size(
-                        (&mut *UnsafeCxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
+                    ((CxxVector::size(
+                        (&mut *CxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
                             .bind_lvalue_const()
                     )) == (10_usize))
                 );
@@ -194,8 +188,8 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((j) < (10)) {
                         'for_body: {
                             assert!(
-                                ((*UnsafeCxxVector::element(
-                                    (&mut *UnsafeCxxVector::element(
+                                ((*CxxVector::element(
+                                    (&mut *CxxVector::element(
                                         (&mut m1).bind_lvalue(),
                                         (i as usize)
                                     ))
@@ -204,8 +198,8 @@ unsafe fn main_0() -> i32 {
                                 )) == (0))
                             );
                             assert!(
-                                ((*UnsafeCxxVector::element(
-                                    (&mut *UnsafeCxxVector::element(
+                                ((*CxxVector::element(
+                                    (&mut *CxxVector::element(
                                         (&mut m2).bind_lvalue(),
                                         (i as usize)
                                     ))
@@ -230,8 +224,8 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((j) < (10)) {
                         'for_body: {
                             TrivialPostfixIncrement::postfix_increment(
-                                &mut (*UnsafeCxxVector::element(
-                                    (&mut *UnsafeCxxVector::element(
+                                &mut (*CxxVector::element(
+                                    (&mut *CxxVector::element(
                                         (&mut m2).bind_lvalue(),
                                         (i as usize),
                                     ))
@@ -252,14 +246,14 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((UnsafeCxxVector::size(
-                        (&mut *UnsafeCxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
+                    ((CxxVector::size(
+                        (&mut *CxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
                             .bind_lvalue_const()
                     )) == (10_usize))
                 );
                 assert!(
-                    ((UnsafeCxxVector::size(
-                        (&mut *UnsafeCxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
+                    ((CxxVector::size(
+                        (&mut *CxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
                             .bind_lvalue_const()
                     )) == (10_usize))
                 );
@@ -268,8 +262,8 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((j) < (10)) {
                         'for_body: {
                             assert!(
-                                ((*UnsafeCxxVector::element(
-                                    (&mut *UnsafeCxxVector::element(
+                                ((*CxxVector::element(
+                                    (&mut *CxxVector::element(
                                         (&mut m1).bind_lvalue(),
                                         (i as usize)
                                     ))
@@ -278,8 +272,8 @@ unsafe fn main_0() -> i32 {
                                 )) == (0))
                             );
                             assert!(
-                                ((*UnsafeCxxVector::element(
-                                    (&mut *UnsafeCxxVector::element(
+                                ((*CxxVector::element(
+                                    (&mut *CxxVector::element(
                                         (&mut m2).bind_lvalue(),
                                         (i as usize)
                                     ))
@@ -295,7 +289,7 @@ unsafe fn main_0() -> i32 {
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    let mut map1: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
+    let mut map1: Map<i32, (i32, i32)> = Map::new();
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -305,7 +299,7 @@ unsafe fn main_0() -> i32 {
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    object!(map2, UnsafeMap<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), (&raw const *& mut map1 ).bind_lvalue_const()) );
+    object!(map2, Map<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), (&raw const *& mut map1 ).bind_lvalue_const()) );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -343,15 +337,15 @@ unsafe fn main_0() -> i32 {
     assert!(((pair2.1) == (20)));
     assert!(((pair1.0) == (1)));
     assert!(((pair1.1) == (2)));
-    let mut pair3: (UnsafeCxxVector<i32>, i32) = (
+    let mut pair3: (CxxVector<i32>, i32) = (
         {
-            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+            let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor((&raw mut __v), (0_usize,));
             __v
         },
         0,
     );
-    object!(pair4, (UnsafeCxxVector<i32>, i32), |pair4| {
+    object!(pair4, (CxxVector<i32>, i32), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
             (&raw const (*&mut pair3).0).bind_lvalue_const(),
@@ -361,11 +355,11 @@ unsafe fn main_0() -> i32 {
             (&raw const (*&mut pair3).1).bind_lvalue_const(),
         );
     });
-    UnsafeCxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut 1).bind_rvalue());
     pair4.1 = 1;
-    assert!(((UnsafeCxxVector::size((&mut pair4.0).bind_lvalue_const())) == (1_usize)));
+    assert!(((CxxVector::size((&mut pair4.0).bind_lvalue_const())) == (1_usize)));
     assert!(((pair4.1) == (1)));
-    assert!(((UnsafeCxxVector::size((&mut pair3.0).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size((&mut pair3.0).bind_lvalue_const())) == (0_usize)));
     assert!(((pair3.1) == (0)));
     let mut s1: Vec<libc::c_char> = vec![('a' as libc::c_char); (3_usize) as usize]
         .iter()
@@ -388,7 +382,7 @@ unsafe fn main_0() -> i32 {
     TrivialPostfixIncrement::postfix_increment(&mut b2.w);
     assert!(((b1.w) == (1)));
     assert!(((b2.w) == (2)));
-    object!(v4, UnsafeCxxVector<i32>, |v4| {
+    object!(v4, CxxVector<i32>, |v4| {
         DefaultConstructible::default_constructor((v4))
     });
     {
@@ -403,11 +397,10 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((*UnsafeCxxVector::element((&mut v4).bind_lvalue(), (i as usize)))
-                        == ((i) + (1)))
+                    ((*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))) == ((i) + (1)))
                 );
                 TrivialPrefixIncrement::prefix_increment(
-                    &mut (*UnsafeCxxVector::element((&mut v4).bind_lvalue(), (i as usize))),
+                    &mut (*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))),
                 );
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
@@ -418,12 +411,10 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 assert!(
-                    ((*UnsafeCxxVector::element((&mut v4).bind_lvalue(), (i as usize)))
-                        == ((i) + (2)))
+                    ((*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))) == ((i) + (2)))
                 );
                 assert!(
-                    ((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), (i as usize)))
-                        == ((i) + (1)))
+                    ((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == ((i) + (1)))
                 );
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);

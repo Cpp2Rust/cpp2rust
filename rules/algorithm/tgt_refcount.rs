@@ -34,15 +34,13 @@ fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ByteRepr,
-    T4: MoveAssignable + ZeroInitialization + ByteRepr,
+    T4: AssignableFrom<LvalueRef<T3>> + ByteRepr,
 >(
     ret: Ptr<T2>,
     a0: T1,
     a1: T1,
     a2: T2,
-) where
-    LvalueRef<T3>: ConvertibleTo<T4>,
-{
+) {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let __out: Value<T2> = Rc::new(RefCell::new(a2));
@@ -50,13 +48,9 @@ fn f2<
         __first.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        object!(__value, T4, |__this| ConvertibleTo::convert(
-            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-            __this
-        ));
-        MoveAssignable::move_assign(
+        T4::assign_from(
             Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
-            __value.as_pointer().bind_rvalue(),
+            Indirection::indirection(__first.as_pointer().bind_lvalue_const()).as_pointer(),
         );
         PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
         PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());

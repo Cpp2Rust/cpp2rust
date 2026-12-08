@@ -41,7 +41,7 @@ fn main_0() -> i32 {
     assert!((s >= 0));
     let on: Value<i32> = Rc::new(RefCell::new(1));
     assert!(
-        (libcc2rs::setsockopt_refcount(
+        (libcc2rs::c_setsockopt(
             s,
             libc::SOL_SOCKET,
             libc::SO_KEEPALIVE,
@@ -49,7 +49,7 @@ fn main_0() -> i32 {
         ) == 0)
     );
     assert!(
-        (libcc2rs::setsockopt_refcount(
+        (libcc2rs::c_setsockopt(
             s,
             libc::IPPROTO_TCP,
             libc::TCP_NODELAY,

@@ -269,7 +269,7 @@ impl Sockaddr {
     }
 }
 
-pub fn setsockopt_refcount(fd: i32, level: i32, optname: i32, optval: crate::AnyPtr) -> i32 {
+pub fn c_setsockopt(fd: i32, level: i32, optname: i32, optval: crate::AnyPtr) -> i32 {
     let res = match (level, optname) {
         (::libc::IPPROTO_TCP, ::libc::TCP_NODELAY) => {
             let v = optval.reinterpret_cast::<i32>().read() != 0;

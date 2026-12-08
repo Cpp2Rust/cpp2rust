@@ -16,9 +16,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
     let sentinel: i32 = ((N) / (2));
-    let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, i32)> = Map::new();
     (*m.subscript(&sentinel, || 0_i32)) = sentinel;
-    let mut it: UnsafeBidirectionalIterator<(i32, i32)> = m.find(&sentinel);
+    let mut it: BidirectionalIterator<(i32, i32)> = m.find(&sentinel);
     let mut p: *mut i32 =
         (&mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1 as *mut i32);
     assert!(

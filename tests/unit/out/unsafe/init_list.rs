@@ -7,19 +7,17 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f_0(list: ParameterObject<UnsafeCxxInitializerList<i32>>) {
-    let list = (list.as_ptr() as *mut UnsafeCxxInitializerList<i32>);
+pub unsafe fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
+    let list = (list.as_ptr() as *mut CxxInitializerList<i32>);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub a: i32,
     pub b: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub p: Pair,
@@ -37,8 +35,7 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
     return (((*p).a) + ((*p).b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Seven {
     pub v: i32,
@@ -65,12 +62,12 @@ unsafe fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let mut arr: [i32; 3] = [1, 2, 3];
-    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
     ({
-        let mut _list: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([1, 2, 3, 4]);
+        let mut _list: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3, 4]);
         f_0(ParameterObject::bind(&mut _list))
     });
     let mut p: Pair = Pair { a: 1, b: 2 };

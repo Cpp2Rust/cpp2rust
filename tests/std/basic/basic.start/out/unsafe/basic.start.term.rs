@@ -10,9 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Constructors)]
+#[constructor(constructor_1, i32)]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -45,15 +44,12 @@ impl Destructible for Tracker {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TriviallyDestructible {
     pub value: i32,
 }
@@ -144,8 +140,7 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
 pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {

@@ -19,8 +19,7 @@ pub fn advance_1() -> i32 {
     };
     return 10;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

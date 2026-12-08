@@ -35,11 +35,10 @@ bool IsRefExpr(clang::ASTContext &ctx, const clang::Expr *expr) {
 std::string MapFunctionName(clang::ASTContext &ctx,
                             const clang::FunctionDecl *decl) {
   assert(decl);
+  // The function of libcc2rs that a pointer to a library function points to,
+  // which both models name alike.
   if (!IsUserDefinedDecl(decl) && RuleRegistry::HasExprRule(decl)) {
-    return std::format("libcc2rs::{}_{}", decl->getNameAsString(),
-                       RuleRegistry::CurrentModel() == Model::kRefCount
-                           ? "refcount"
-                           : "unsafe");
+    return std::format("c_{}", decl->getNameAsString());
   }
   return GetNamedDeclAsString(decl->getCanonicalDecl());
 }

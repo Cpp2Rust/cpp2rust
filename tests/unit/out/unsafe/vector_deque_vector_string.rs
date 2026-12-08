@@ -14,16 +14,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(
-        v,
-        UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
-        |v| DefaultConstructible::default_constructor((v))
-    );
+    object!(v, CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>, |v| {
+        DefaultConstructible::default_constructor((v))
+    });
     {
-        let mut __init: Vec<UnsafeCxxVector<Vec<libc::c_char>>> = Vec::new();
-        let __elem = UnsafeCxxVector::emplace_back(
+        let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = Vec::new();
+        let __elem = CxxVector::emplace_back(
             (&mut v).bind_lvalue(),
-            (RvalueRef::<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>::bind(
+            (RvalueRef::<Vec<CxxVector<Vec<libc::c_char>>>>::bind(
                 &raw mut __init,
             ),),
         );
@@ -31,20 +29,20 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     {
-        let mut __init: Vec<UnsafeCxxVector<Vec<libc::c_char>>> = Vec::new();
-        let __elem = UnsafeCxxVector::emplace_back(
+        let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = Vec::new();
+        let __elem = CxxVector::emplace_back(
             (&mut v).bind_lvalue(),
-            (RvalueRef::<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>::bind(
+            (RvalueRef::<Vec<CxxVector<Vec<libc::c_char>>>>::bind(
                 &raw mut __init,
             ),),
         );
         Destructible::destroy(&raw mut __init);
         &mut *__elem
     };
-    object!(row, UnsafeCxxVector<Vec<libc::c_char>>, |row| {
+    object!(row, CxxVector<Vec<libc::c_char>>, |row| {
         DefaultConstructible::default_constructor((row))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut row).bind_lvalue(),
         (&mut {
             std::slice::from_raw_parts(
@@ -55,7 +53,7 @@ unsafe fn main_0() -> i32 {
         })
             .bind_rvalue(),
     );
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut row).bind_lvalue(),
         (&mut {
             std::slice::from_raw_parts(
@@ -66,8 +64,8 @@ unsafe fn main_0() -> i32 {
         })
             .bind_rvalue(),
     );
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).push((row).clone());
-    UnsafeCxxVector::push_back_rvalue(
+    (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).push((row).clone());
+    CxxVector::push_back_rvalue(
         (&mut row).bind_lvalue(),
         (&mut {
             std::slice::from_raw_parts(
@@ -78,17 +76,16 @@ unsafe fn main_0() -> i32 {
         })
             .bind_rvalue(),
     );
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).push((row).clone());
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).push_mut({
-        let mut __v: UnsafeCxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
+    (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).push((row).clone());
+    (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).push_mut({
+        let mut __v: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
         DefaultConstructible::default_constructor((&raw mut __v));
         __v
     });
-    UnsafeCxxVector::push_back_rvalue(
-        (match (
-            (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)
-                as *mut Vec<UnsafeCxxVector<Vec<libc::c_char>>>),
-        ) {
+    CxxVector::push_back_rvalue(
+        (match ((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)
+            as *mut Vec<CxxVector<Vec<libc::c_char>>>),)
+        {
             (__tmp_3,) => {
                 let __n = (*__tmp_3).len() - 1;
                 &raw mut (&mut (*__tmp_3))[__n]
@@ -97,9 +94,8 @@ unsafe fn main_0() -> i32 {
         .bind_lvalue(),
         (&mut {
             {
-                let mut __tmp2 = (*UnsafeCxxVector::element(
-                    (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)))
-                        [0])
+                let mut __tmp2 = (*CxxVector::element(
+                    (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
                         .bind_lvalue(),
                     1_usize,
                 ))
@@ -116,18 +112,18 @@ unsafe fn main_0() -> i32 {
             .bind_rvalue(),
     );
     assert!(
-        ((UnsafeCxxVector::size(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
+        ((CxxVector::size(
+            (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue_const()
         )) == (2_usize))
     );
     assert!(
-        ((UnsafeCxxVector::size(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
+        ((CxxVector::size(
+            (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
                 .bind_lvalue_const()
         )) == (3_usize))
-            && ((*UnsafeCxxVector::element(
-                (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
+            && ((*CxxVector::element(
+                (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
                     .bind_lvalue(),
                 2_usize
             )) == {
@@ -139,11 +135,10 @@ unsafe fn main_0() -> i32 {
             })
     );
     assert!(
-        (*UnsafeCxxVector::element(
-            (match (
-                (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)
-                    as *mut Vec<UnsafeCxxVector<Vec<libc::c_char>>>),
-            ) {
+        (*CxxVector::element(
+            (match ((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)
+                as *mut Vec<CxxVector<Vec<libc::c_char>>>),)
+            {
                 (__tmp_5,) => {
                     {
                         let __n = (*__tmp_5).len() - 1;
@@ -161,14 +156,12 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         }
     );
-    object!(
-        copy,
-        UnsafeCxxVector<Vec<UnsafeCxxVector<Vec<libc::c_char>>>>,
-        |copy| CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
-    );
+    object!(copy, CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>, |copy| {
+        CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
+    });
     match (
-        (&mut *UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
+        (&mut *CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue(),
             0_usize,
         ) as *mut Vec<libc::c_char>),
@@ -184,9 +177,8 @@ unsafe fn main_0() -> i32 {
             (*__tmp_6) = std::mem::replace(&mut (*__tmp_7), vec![0]);
         }
     };
-    (*match ((&mut *UnsafeCxxVector::element(
-        (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
-            .bind_lvalue(),
+    (*match ((&mut *CxxVector::element(
+        (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0]).bind_lvalue(),
         1_usize,
     ) as *mut Vec<libc::c_char>),)
     {
@@ -198,8 +190,8 @@ unsafe fn main_0() -> i32 {
         }
     }) = ('B' as libc::c_char);
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
+        ((*CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue(),
             0_usize
         )) == {
@@ -208,8 +200,8 @@ unsafe fn main_0() -> i32 {
                 (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
             )
             .to_vec()
-        }) && ((*UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
+        }) && ((*CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue(),
             0_usize
         )) == {
@@ -221,8 +213,8 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
+        ((*CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue(),
             1_usize
         )) == {
@@ -231,8 +223,8 @@ unsafe fn main_0() -> i32 {
                 (0..).take_while(|&i| *c"Bc".as_ptr().add(i) != 0).count() + 1,
             )
             .to_vec()
-        }) && ((*UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
+        }) && ((*CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 0_usize)))[0])
                 .bind_lvalue(),
             1_usize
         )) == {
@@ -243,10 +235,10 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).remove(0);
+    (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).remove(0);
     assert!(
-        (*UnsafeCxxVector::element(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
+        (*CxxVector::element(
+            (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))[0])
                 .bind_lvalue(),
             0_usize
         )) == {
@@ -258,12 +250,12 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        ((UnsafeCxxVector::size(
-            (&raw mut (&mut (*UnsafeCxxVector::element((&mut copy).bind_lvalue(), 1_usize)))[0])
+        ((CxxVector::size(
+            (&raw mut (&mut (*CxxVector::element((&mut copy).bind_lvalue(), 1_usize)))[0])
                 .bind_lvalue_const()
         )) == (3_usize))
     );
-    assert!(((UnsafeCxxVector::size((&mut row).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&mut row).bind_lvalue_const())) == (3_usize)));
     let mut d: Vec<i32> = Vec::new();
     let mut first: i32 = 1;
     let mut last: i32 = 2;

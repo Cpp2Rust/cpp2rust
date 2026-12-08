@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         in_: In { a: 2_i16, b: 3_i16 },
         z: 4,
     };
-    let mut p: *mut S = (libcc2rs::malloc_unsafe(::std::mem::size_of::<S>()) as *mut S);
+    let mut p: *mut S = (c_malloc(::std::mem::size_of::<S>()) as *mut S);
     assert!((!((p).is_null())));
     {
         let mut __tmp_0 = { ((&mut (*p).x as *mut i32) as *mut ::libc::c_void) };
@@ -70,7 +70,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     assert!(((((*p).z) == (16843009)) && (((*p).in_.b as i32) == (6))));
-    libcc2rs::free_unsafe((p as *mut ::libc::c_void));
+    c_free((p as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

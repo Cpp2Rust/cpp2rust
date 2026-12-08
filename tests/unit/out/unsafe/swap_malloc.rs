@@ -15,8 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut buf: *mut i32 =
-        ((libcc2rs::malloc_unsafe((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
-            as *mut i32);
+        ((c_malloc((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))) as *mut i32);
     (*buf.offset((0) as isize)) = 1;
     (*buf.offset((1) as isize)) = 2;
     (*buf.offset((2) as isize)) = 3;
@@ -39,7 +38,7 @@ unsafe fn main_0() -> i32 {
         (&mut local).bind_lvalue(),
     );
     assert!(((*buf.offset((1) as isize)) == (4)) && ((local) == (2)));
-    let mut other: *mut i32 = ((libcc2rs::malloc_unsafe(::std::mem::size_of::<i32>())) as *mut i32);
+    let mut other: *mut i32 = ((c_malloc(::std::mem::size_of::<i32>())) as *mut i32);
     (*other) = 5;
     Swappable::swap((buf).bind_lvalue(), (other).bind_lvalue());
     assert!(((*buf.offset((0) as isize)) == (5)) && ((*other) == (3)));
@@ -71,8 +70,8 @@ unsafe fn main_0() -> i32 {
     let mut null_ptr: *mut i32 = std::ptr::null_mut();
     Swappable::swap((&mut null_ptr).bind_lvalue(), (&mut sp).bind_lvalue());
     assert!(((null_ptr) == (&mut s2 as *mut i32)) && ((sp).is_null()));
-    libcc2rs::free_unsafe((other as *mut ::libc::c_void));
-    libcc2rs::free_unsafe((buf as *mut ::libc::c_void));
+    c_free((other as *mut ::libc::c_void));
+    c_free((buf as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

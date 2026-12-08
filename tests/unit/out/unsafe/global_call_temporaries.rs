@@ -84,8 +84,7 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
     })
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Item {
     pub value: i32,
 }

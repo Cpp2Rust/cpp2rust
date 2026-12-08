@@ -103,8 +103,7 @@ thread_local!(
         })
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]

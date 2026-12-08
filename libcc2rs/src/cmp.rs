@@ -6,28 +6,19 @@
 
 use std::cmp::Ordering;
 
-use crate::overload::{ConvertibleTo, ConvertibleToUnsafe};
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
-pub trait BooleanTestable: ConvertibleTo<bool> {}
-
-impl<T: ConvertibleTo<bool>> BooleanTestable for T {}
-
-pub trait BooleanTestableUnsafe: ConvertibleToUnsafe<bool> {}
-
-impl<T: ConvertibleToUnsafe<bool>> BooleanTestableUnsafe for T {}
-
 pub trait LessThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type Result: BooleanTestable;
+    type Result;
 
     fn less(__return: Ptr<Self::Result>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
     fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
 }
 
 pub trait LessThanComparableUnsafe<U = Self>: Sized {
-    type Result: BooleanTestableUnsafe;
+    type Result;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -43,14 +34,14 @@ pub trait LessThanComparableUnsafe<U = Self>: Sized {
 }
 
 pub trait Cpp17EqualityComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type EqualResult: BooleanTestable;
+    type EqualResult;
 
     fn equal(__return: Ptr<Self::EqualResult>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
     fn is_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
 }
 
 pub trait Cpp17EqualityComparableUnsafe<U = Self>: Sized {
-    type EqualResult: BooleanTestableUnsafe;
+    type EqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -66,7 +57,7 @@ pub trait Cpp17EqualityComparableUnsafe<U = Self>: Sized {
 }
 
 pub trait NotEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type NotEqualResult: BooleanTestable;
+    type NotEqualResult;
 
     fn not_equal(
         __return: Ptr<Self::NotEqualResult>,
@@ -77,7 +68,7 @@ pub trait NotEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
 }
 
 pub trait NotEqualComparableUnsafe<U = Self>: Sized {
-    type NotEqualResult: BooleanTestableUnsafe;
+    type NotEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -793,7 +784,7 @@ impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe> NotEqua
 }
 
 pub trait GreaterThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type GreaterResult: BooleanTestable;
+    type GreaterResult;
 
     fn greater(
         __return: Ptr<Self::GreaterResult>,
@@ -804,7 +795,7 @@ pub trait GreaterThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
 }
 
 pub trait GreaterThanComparableUnsafe<U = Self>: Sized {
-    type GreaterResult: BooleanTestableUnsafe;
+    type GreaterResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -820,7 +811,7 @@ pub trait GreaterThanComparableUnsafe<U = Self>: Sized {
 }
 
 pub trait LessEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type LessEqualResult: BooleanTestable;
+    type LessEqualResult;
 
     fn less_equal(
         __return: Ptr<Self::LessEqualResult>,
@@ -831,7 +822,7 @@ pub trait LessEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
 }
 
 pub trait LessEqualComparableUnsafe<U = Self>: Sized {
-    type LessEqualResult: BooleanTestableUnsafe;
+    type LessEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -847,7 +838,7 @@ pub trait LessEqualComparableUnsafe<U = Self>: Sized {
 }
 
 pub trait GreaterEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
-    type GreaterEqualResult: BooleanTestable;
+    type GreaterEqualResult;
 
     fn greater_equal(
         __return: Ptr<Self::GreaterEqualResult>,
@@ -858,7 +849,7 @@ pub trait GreaterEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
 }
 
 pub trait GreaterEqualComparableUnsafe<U = Self>: Sized {
-    type GreaterEqualResult: BooleanTestableUnsafe;
+    type GreaterEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to

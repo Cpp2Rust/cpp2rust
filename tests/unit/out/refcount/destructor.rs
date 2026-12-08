@@ -13,8 +13,6 @@ thread_local!(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
@@ -33,8 +31,6 @@ impl Destructible for S {
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
@@ -54,8 +50,6 @@ pub struct Defaulted {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
@@ -75,8 +69,6 @@ pub struct Middle {
     Swappable,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
@@ -96,8 +88,6 @@ pub struct Outer {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
@@ -110,8 +100,6 @@ pub struct ArrayMember {
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
@@ -127,8 +115,6 @@ impl Destructible for EmptyBody {
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
@@ -148,8 +134,6 @@ impl Destructible for Templated_char_ {
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
@@ -169,8 +153,6 @@ impl Destructible for Templated_int_ {
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -192,8 +174,6 @@ thread_local!(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]
@@ -218,8 +198,6 @@ impl Destructible for Tagged {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]

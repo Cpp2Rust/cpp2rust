@@ -14,20 +14,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
-            let v: UnsafeCxxVector<i32> = {
-                let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+            let v: CxxVector<i32> = {
+                let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor((&raw mut __v), (&mut v).bind_lvalue_const());
                 __v
             };
         },
         || -> i32 {
-            return ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) as i32);
+            return ((CxxVector::size((&mut v).bind_lvalue_const())) as i32);
         }
     );
     let mut g: FnPtr<fn() -> i32> = f.copy_from();

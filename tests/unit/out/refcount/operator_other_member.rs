@@ -6,8 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Static {}
 impl Static {
@@ -15,10 +14,7 @@ impl Static {
         return (a * b);
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRef<Const<S >>, i32 )]
-#[conversion_function(to_bool, LvalueRef<Const<S >>, bool , explicit)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

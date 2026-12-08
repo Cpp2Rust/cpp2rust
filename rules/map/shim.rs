@@ -8,10 +8,10 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization,
+    AsPointer, BidirectionalIterator, BidirectionalIteratorUnsafe, ByteRepr, Const, Constructor,
+    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
+    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, Ptr, Value, ZeroInitialization,
     copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed, move_constructed_unsafe,
 };
 
@@ -361,15 +361,15 @@ impl<K: 'static, T: ByteRepr> Map<K, T> {
     }
 }
 
-pub struct UnsafeMapNode<T> {
+pub struct MapNodeUnsafe<T> {
     value: Option<T>,
-    prev: *mut UnsafeMapNode<T>,
-    next: *mut UnsafeMapNode<T>,
+    prev: *mut MapNodeUnsafe<T>,
+    next: *mut MapNodeUnsafe<T>,
 }
 
-impl<T> UnsafeMapNode<T> {
+impl<T> MapNodeUnsafe<T> {
     fn header() -> Box<Self> {
-        let mut header = Box::new(UnsafeMapNode {
+        let mut header = Box::new(MapNodeUnsafe {
             value: None,
             prev: std::ptr::null_mut(),
             next: std::ptr::null_mut(),
@@ -398,7 +398,7 @@ impl<T> UnsafeMapNode<T> {
     }
 }
 
-// The index of an UnsafeMap points to the keys of the entries, which are in
+// The index of an MapUnsafe points to the keys of the entries, which are in
 // the nodes, so that each key has a single copy, as in Map.
 struct UnsafeMapKey<K>(*const K);
 
@@ -436,28 +436,28 @@ impl<K: LessThanComparableUnsafe> PartialEq for UnsafeMapKey<K> {
 
 impl<K: LessThanComparableUnsafe> Eq for UnsafeMapKey<K> {}
 
-pub struct UnsafeMap<K, T> {
-    nodes: BTreeMap<UnsafeMapKey<K>, Box<UnsafeMapNode<T>>>,
-    header: Box<UnsafeMapNode<T>>,
+pub struct MapUnsafe<K, T> {
+    nodes: BTreeMap<UnsafeMapKey<K>, Box<MapNodeUnsafe<T>>>,
+    header: Box<MapNodeUnsafe<T>>,
 }
 
-impl<K, T> Default for UnsafeMap<K, T> {
+impl<K, T> Default for MapUnsafe<K, T> {
     fn default() -> Self {
         Self {
             nodes: BTreeMap::new(),
-            header: UnsafeMapNode::header(),
+            header: MapNodeUnsafe::header(),
         }
     }
 }
 
-impl<K, T> crate::ZeroInitializationUnsafe for UnsafeMap<K, T> {
+impl<K, T> crate::ZeroInitializationUnsafe for MapUnsafe<K, T> {
     unsafe fn zero_init() -> Self {
         Self::default()
     }
 }
 
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
-    UnsafeMap<K, (K, V)>
+    MapUnsafe<K, (K, V)>
 {
     // A copy of the map, which copies its keys and values, each with its copy
     // constructor.
@@ -474,7 +474,7 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
 }
 
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
-    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UnsafeMap<K, (K, V)>
+    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for MapUnsafe<K, (K, V)>
 {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         let src = src.as_const_ptr();
@@ -483,7 +483,7 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
 }
 
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
-    CopyAssignableUnsafe for UnsafeMap<K, (K, V)>
+    CopyAssignableUnsafe for MapUnsafe<K, (K, V)>
 {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         let src = src.as_const_ptr();
@@ -492,7 +492,7 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
     }
 }
 
-impl<K: LessThanComparableUnsafe + Clone, V: Clone> Clone for UnsafeMap<K, (K, V)> {
+impl<K: LessThanComparableUnsafe + Clone, V: Clone> Clone for MapUnsafe<K, (K, V)> {
     fn clone(&self) -> Self {
         let mut map = Self::default();
         let mut prev = map.header_ptr();
@@ -504,7 +504,7 @@ impl<K: LessThanComparableUnsafe + Clone, V: Clone> Clone for UnsafeMap<K, (K, V
     }
 }
 
-impl<K, T> UnsafeMap<K, T> {
+impl<K, T> MapUnsafe<K, T> {
     pub fn new() -> Self {
         Self::default()
     }
@@ -517,45 +517,45 @@ impl<K, T> UnsafeMap<K, T> {
         self.nodes.is_empty()
     }
 
-    fn header_ptr(&self) -> *mut UnsafeMapNode<T> {
-        &*self.header as *const UnsafeMapNode<T> as *mut UnsafeMapNode<T>
+    fn header_ptr(&self) -> *mut MapNodeUnsafe<T> {
+        &*self.header as *const MapNodeUnsafe<T> as *mut MapNodeUnsafe<T>
     }
 
-    pub fn begin(&self) -> UnsafeBidirectionalIterator<T> {
-        UnsafeBidirectionalIterator::Map(UnsafeMapNode::next(self.header_ptr()))
+    pub fn begin(&self) -> BidirectionalIteratorUnsafe<T> {
+        BidirectionalIteratorUnsafe::Map(MapNodeUnsafe::next(self.header_ptr()))
     }
 
-    pub fn end(&self) -> UnsafeBidirectionalIterator<T> {
-        UnsafeBidirectionalIterator::Map(self.header_ptr())
+    pub fn end(&self) -> BidirectionalIteratorUnsafe<T> {
+        BidirectionalIteratorUnsafe::Map(self.header_ptr())
     }
 
     /// # Safety
     /// `map` must point to a live map.
-    pub unsafe fn range(map: *const Self) -> crate::IteratorUnsafe<UnsafeBidirectionalIterator<T>> {
+    pub unsafe fn range(map: *const Self) -> crate::IteratorUnsafe<BidirectionalIteratorUnsafe<T>> {
         unsafe { crate::IteratorUnsafe::new((*map).begin(), (*map).end()) }
     }
 }
 
-type UnsafeEntryNode<K, V> = *mut UnsafeMapNode<(K, V)>;
+type UnsafeEntryNode<K, V> = *mut MapNodeUnsafe<(K, V)>;
 
-impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
+impl<K: LessThanComparableUnsafe, V> MapUnsafe<K, (K, V)> {
     fn link_after(
         &mut self,
-        prev: *mut UnsafeMapNode<(K, V)>,
+        prev: *mut MapNodeUnsafe<(K, V)>,
         entry: (K, V),
-    ) -> *mut UnsafeMapNode<(K, V)> {
-        let next = UnsafeMapNode::next(prev);
-        let mut node = Box::new(UnsafeMapNode {
+    ) -> *mut MapNodeUnsafe<(K, V)> {
+        let next = MapNodeUnsafe::next(prev);
+        let mut node = Box::new(MapNodeUnsafe {
             value: Some(entry),
             prev,
             next,
         });
-        let ptr: *mut UnsafeMapNode<(K, V)> = &mut *node;
+        let ptr: *mut MapNodeUnsafe<(K, V)> = &mut *node;
         unsafe {
             (*prev).next = ptr;
             (*next).prev = ptr;
         }
-        let key = UnsafeMapKey(unsafe { &(*UnsafeMapNode::value(ptr)).0 });
+        let key = UnsafeMapKey(unsafe { &(*MapNodeUnsafe::value(ptr)).0 });
         self.nodes.insert(key, node);
         ptr
     }
@@ -565,15 +565,15 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
         let key = UnsafeMapKey(key);
         match self.nodes.range(..=&key).next_back() {
             Some((k, node)) => {
-                let node = &**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>;
+                let node = &**node as *const MapNodeUnsafe<(K, V)> as *mut MapNodeUnsafe<(K, V)>;
                 if *k == key { Ok(node) } else { Err(node) }
             }
             None => Err(self.header_ptr()),
         }
     }
 
-    fn mapped(node: *mut UnsafeMapNode<(K, V)>) -> *mut V {
-        unsafe { &raw mut (*UnsafeMapNode::value(node)).1 }
+    fn mapped(node: *mut MapNodeUnsafe<(K, V)>) -> *mut V {
+        unsafe { &raw mut (*MapNodeUnsafe::value(node)).1 }
     }
 
     // operator[] with a key that is copied, and a value made by new_value, if
@@ -612,11 +612,11 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
     // emplace and try_emplace: inserts the entry, unless the map has its key,
     // and returns an iterator to the entry with the key and whether it was
     // inserted.
-    pub fn emplace(&mut self, entry: (K, V)) -> (UnsafeBidirectionalIterator<(K, V)>, bool) {
+    pub fn emplace(&mut self, entry: (K, V)) -> (BidirectionalIteratorUnsafe<(K, V)>, bool) {
         match self.search(&entry.0) {
-            Ok(node) => (UnsafeBidirectionalIterator::Map(node), false),
+            Ok(node) => (BidirectionalIteratorUnsafe::Map(node), false),
             Err(prev) => (
-                UnsafeBidirectionalIterator::Map(self.link_after(prev, entry)),
+                BidirectionalIteratorUnsafe::Map(self.link_after(prev, entry)),
                 true,
             ),
         }
@@ -626,11 +626,11 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
         &mut self,
         key: K,
         new_value: impl FnOnce() -> V,
-    ) -> (UnsafeBidirectionalIterator<(K, V)>, bool) {
+    ) -> (BidirectionalIteratorUnsafe<(K, V)>, bool) {
         match self.search(&key) {
-            Ok(node) => (UnsafeBidirectionalIterator::Map(node), false),
+            Ok(node) => (BidirectionalIteratorUnsafe::Map(node), false),
             Err(prev) => (
-                UnsafeBidirectionalIterator::Map(self.link_after(prev, (key, new_value()))),
+                BidirectionalIteratorUnsafe::Map(self.link_after(prev, (key, new_value()))),
                 true,
             ),
         }
@@ -638,24 +638,24 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
 
     pub fn get(&self, key: &K) -> Option<*mut (K, V)> {
         self.nodes.get(&UnsafeMapKey(key)).map(|node| {
-            UnsafeMapNode::value(
-                &**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>,
+            MapNodeUnsafe::value(
+                &**node as *const MapNodeUnsafe<(K, V)> as *mut MapNodeUnsafe<(K, V)>,
             )
         })
     }
 
-    pub fn find(&self, key: &K) -> UnsafeBidirectionalIterator<(K, V)> {
+    pub fn find(&self, key: &K) -> BidirectionalIteratorUnsafe<(K, V)> {
         match self.nodes.get(&UnsafeMapKey(key)) {
-            Some(node) => UnsafeBidirectionalIterator::Map(
-                &**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>,
+            Some(node) => BidirectionalIteratorUnsafe::Map(
+                &**node as *const MapNodeUnsafe<(K, V)> as *mut MapNodeUnsafe<(K, V)>,
             ),
             None => self.end(),
         }
     }
 
-    fn unlink(node: *mut UnsafeMapNode<(K, V)>) -> *mut UnsafeMapNode<(K, V)> {
-        let prev = UnsafeMapNode::prev(node);
-        let next = UnsafeMapNode::next(node);
+    fn unlink(node: *mut MapNodeUnsafe<(K, V)>) -> *mut MapNodeUnsafe<(K, V)> {
+        let prev = MapNodeUnsafe::prev(node);
+        let next = MapNodeUnsafe::next(node);
         unsafe {
             (*prev).next = next;
             (*next).prev = prev;
@@ -665,13 +665,13 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
 
     pub fn erase(
         &mut self,
-        it: &UnsafeBidirectionalIterator<(K, V)>,
-    ) -> UnsafeBidirectionalIterator<(K, V)> {
-        let UnsafeBidirectionalIterator::Map(node) = *it;
-        let key = UnsafeMapKey(unsafe { &(*UnsafeMapNode::value(node)).0 });
+        it: &BidirectionalIteratorUnsafe<(K, V)>,
+    ) -> BidirectionalIteratorUnsafe<(K, V)> {
+        let BidirectionalIteratorUnsafe::Map(node) = *it;
+        let key = UnsafeMapKey(unsafe { &(*MapNodeUnsafe::value(node)).0 });
         let next = Self::unlink(node);
         self.nodes.remove(&key);
-        UnsafeBidirectionalIterator::Map(next)
+        BidirectionalIteratorUnsafe::Map(next)
     }
 
     pub fn erase_key(&mut self, key: &K) -> usize {
@@ -690,7 +690,7 @@ crate::constructor::impl_copy_construct_by_clone!(<K, V> BTreeMap<K, V>);
 crate::constructor::impl_move_by_take!(
     <K, V> BTreeMap<K, V>,
     <K, T> Map<K, T>,
-    <K, T> UnsafeMap<K, T>,
+    <K, T> MapUnsafe<K, T>,
 );
 
 // TODO: destroy the elements; this destructor does nothing.
@@ -714,11 +714,11 @@ impl<K, T> crate::DestructibleUnsafe for Map<K, T> {
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, T> crate::Destructible for UnsafeMap<K, T> {
+impl<K, T> crate::Destructible for MapUnsafe<K, T> {
     fn destroy(_this: Ptr<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, T> crate::DestructibleUnsafe for UnsafeMap<K, T> {
+impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
     unsafe fn destroy(_this: *mut Self) {}
 }

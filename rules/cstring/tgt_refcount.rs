@@ -105,7 +105,7 @@ fn f11(a0: Ptr<i8>, a1: i32) -> Ptr<i8> {
 }
 
 fn f15(a0: Ptr<i8>) -> Ptr<i8> {
-    libcc2rs::strdup_refcount(a0)
+    libcc2rs::c_strdup(a0)
 }
 
 fn f16(a0: Ptr<i8>, a1: Ptr<i8>) -> usize {

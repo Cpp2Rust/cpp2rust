@@ -14,8 +14,7 @@ pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[repr(C)]
 #[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 pub struct LifetimeTracked {
@@ -71,9 +70,6 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[conversion_function(to_i32, LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>, i32 )]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }

@@ -20,8 +20,7 @@ thread_local!(
 );
 #[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 #[byte_size(4)]
@@ -82,9 +81,6 @@ thread_local!(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[conversion_function(to_i32, LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>, i32 )]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]

@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub n: i32,
 }
@@ -31,14 +30,13 @@ impl Counter {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
     pub arr: [Counter; 2],
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
 }
 impl S {
     pub unsafe fn bump(this: *mut Self) {
@@ -77,13 +75,13 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(&raw const (*o).c,)) == (0)));
     S::bump(&raw mut (*o));
     assert!(((Counter::get(&raw const (*o).c,)) == (1)));
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut (*o).v).bind_lvalue(),
         (&mut { Counter::get(&raw const (*o).c) }).bind_rvalue(),
     );
     assert!(
-        ((UnsafeCxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
-            && ((*UnsafeCxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)) == (1))
+        ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)) == (1))
     );
     assert!((((*o).tag) == (1)));
 }

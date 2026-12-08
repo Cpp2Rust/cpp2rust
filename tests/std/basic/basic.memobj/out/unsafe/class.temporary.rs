@@ -12,8 +12,7 @@ use std::rc::Rc;
     Clone, VaArg, CppRecord, DefaultInitializable, Memberwise, CopyConstructible, Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<libc::c_char >>)]
 pub struct p4_pointer_into_argument_temporary_Text {
     pub chars: Vec<libc::c_char>,

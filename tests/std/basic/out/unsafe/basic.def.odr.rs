@@ -13,8 +13,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<HasConstexprCtor >>)]
 pub struct HasConstexprCtor {
@@ -42,8 +41,7 @@ pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[repr(C)]
 #[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 pub struct LifetimeTracked {
@@ -188,8 +186,7 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     unsafe fn f(&mut self);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
@@ -304,8 +301,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember >>)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
@@ -357,8 +353,7 @@ pub unsafe fn test_19() {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[destroy]
@@ -396,8 +391,7 @@ pub unsafe fn test_20() {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[destroy]
@@ -440,8 +434,7 @@ pub unsafe fn test_22() {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[destroy]
@@ -498,8 +491,7 @@ pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
@@ -525,8 +517,7 @@ pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
@@ -552,8 +543,7 @@ pub unsafe fn test_31() {
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Conversions)]
-#[conversions(copy)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -564,8 +554,7 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
@@ -705,7 +694,7 @@ unsafe fn main_0() -> i32 {
     test_51();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible)]
 pub struct p13_pointer_to_incomplete_class_X;
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     unsafe fn destroy(this: *mut Self) {

@@ -8,8 +8,6 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -20,8 +18,7 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -30,8 +27,6 @@ pub struct M {
 impl M {}
 #[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(16)]
 pub struct D {
     #[offset(0)]
@@ -44,16 +39,14 @@ impl D {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
 impl Derived {}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]

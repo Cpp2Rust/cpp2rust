@@ -805,6 +805,4 @@ bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr) {
              decl->getLocation());
 }
 
-Model CurrentModel() { return model_; }
-
 } // namespace cpp2rust::RuleRegistry

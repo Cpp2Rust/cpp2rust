@@ -194,6 +194,7 @@ fn f92<
         CxxVector::end(ret.clone().bind_lvalue()),
         a0,
         a1,
+        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -244,7 +245,9 @@ fn f101<
     a2: T3,
     a3: T3,
 ) -> RandomAccessIterator<T1> {
-    CxxVector::insert_iterators(a0, a1, a2, a3)
+    CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
+        T1::construct(__dst, (__src,))
+    })
 }
 
 fn f102<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2: 'static>(

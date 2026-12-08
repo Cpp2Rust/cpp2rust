@@ -18,7 +18,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut d: Ptr<i8> = libcc2rs::strdup_refcount(Ptr::<i8>::from_string_literal(b"hello"));
+    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello"));
     assert!((!((d).is_null())));
     assert!(
         ({
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d).to_any());
+    libcc2rs::c_free((d).to_any());
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
         (('a' as i32) as i8),
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
         (('c' as i32) as i8),
         (('\0' as i32) as i8),
     ])));
-    let mut d2: Ptr<i8> = libcc2rs::strdup_refcount((p).clone());
+    let mut d2: Ptr<i8> = libcc2rs::c_strdup((p).clone());
     assert!((!((d2).is_null())));
     assert!(
         ({
@@ -62,8 +62,8 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d2).to_any());
-    let mut d3: Ptr<i8> = libcc2rs::strdup_refcount(buf.decay());
+    libcc2rs::c_free((d2).to_any());
+    let mut d3: Ptr<i8> = libcc2rs::c_strdup(buf.decay());
     assert!((!((d3).is_null())));
     assert!(
         ({
@@ -81,9 +81,9 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d3).to_any());
+    libcc2rs::c_free((d3).to_any());
     let mut d4: Ptr<i8> = Ptr::<i8>::null();
-    d4 = libcc2rs::strdup_refcount((p).clone());
+    d4 = libcc2rs::c_strdup((p).clone());
     assert!((!((d4).is_null())));
     assert!(
         ({
@@ -101,12 +101,12 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d4).to_any());
+    libcc2rs::c_free((d4).to_any());
     let rec: Value<record> = Rc::new(RefCell::new(record {
         name: Ptr::<i8>::null(),
     }));
     let mut r: Ptr<record> = (rec.as_pointer());
-    let __rhs = libcc2rs::strdup_refcount((p).clone());
+    let __rhs = libcc2rs::c_strdup((p).clone());
     field!(r, name).write(__rhs);
     assert!((!((r.with(|__s| __s.name.clone())).is_null())));
     assert!(
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((r.with(|__s| __s.name.clone())).to_any());
+    libcc2rs::c_free((r.with(|__s| __s.name.clone())).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

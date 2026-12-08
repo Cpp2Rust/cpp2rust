@@ -14,39 +14,39 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<UnsafeCxxVector<i32>>, |v| {
+    object!(v, CxxVector<CxxVector<i32>>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::resize((&mut v).bind_lvalue(), 2_usize);
-    UnsafeCxxVector::resize(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
+    CxxVector::resize((&mut v).bind_lvalue(), 2_usize);
+    CxxVector::resize(
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
         2_usize,
     );
-    UnsafeCxxVector::resize(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
+    CxxVector::resize(
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
         1_usize,
     );
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
         0_usize,
     )) = 1;
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
         1_usize,
     )) = 5;
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
     )) = 6;
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32> =
+        let v2: *mut CxxVector<i32> =
             &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         'loop_: for __begin2 in Iterator::new(
-            UnsafeCxxVector::begin((v2).bind_lvalue()),
-            UnsafeCxxVector::end((v2).bind_lvalue()),
+            CxxVector::begin((v2).bind_lvalue()),
+            CxxVector::end((v2).bind_lvalue()),
         ) {
             let i: *mut i32 =
                 &mut (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
@@ -54,33 +54,35 @@ unsafe fn main_0() -> i32 {
         }
     }
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let v2: *mut UnsafeCxxVector<i32> =
+        let v2: *mut CxxVector<i32> =
             &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         'loop_: for __begin2 in Iterator::new(
-            UnsafeCxxVector::begin((v2).bind_lvalue()),
-            UnsafeCxxVector::end((v2).bind_lvalue()),
+            CxxVector::begin((v2).bind_lvalue()),
+            CxxVector::end((v2).bind_lvalue()),
         ) {
             let mut i: i32 = (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((i) + (3)));
         }
     }
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        object!(v2, UnsafeCxxVector<i32>, |v2| {
-            CopyConstructible::copy_constructor(
+        object!(
+            v2,
+            CxxVector<i32>,
+            |v2| CopyConstructible::copy_constructor(
                 (v2),
                 (Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr())
-                    .bind_lvalue_const(),
+                    .bind_lvalue_const()
             )
-        });
+        );
         'loop_: for __begin2 in Iterator::new(
-            UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
-            UnsafeCxxVector::end((&mut v2).bind_lvalue()),
+            CxxVector::begin((&mut v2).bind_lvalue()),
+            CxxVector::end((&mut v2).bind_lvalue()),
         ) {
             let mut i: i32 = (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));

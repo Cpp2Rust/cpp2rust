@@ -8,8 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -112,8 +111,7 @@ thread_local!(
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p14_array_member_copied_elementwise_S >>)]
 #[byte_size(4)]
@@ -136,8 +134,6 @@ impl p14_array_member_copied_elementwise_S {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     #[offset(0)]
@@ -148,8 +144,6 @@ pub struct p14_array_member_copied_elementwise_WithArray {
 impl p14_array_member_copied_elementwise_WithArray {}
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     #[offset(0)]

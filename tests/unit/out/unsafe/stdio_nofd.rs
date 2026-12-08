@@ -19,7 +19,7 @@ pub unsafe fn test_fputc_fputs_0() {
     assert!((!((fp).is_null())));
     let mut buf: [libc::c_char; 16] = [(0 as libc::c_char); 16];
     assert!(
-        ((libcc2rs::fread_unsafe(
+        ((c_fread(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             1_usize,
             16_usize,
@@ -49,7 +49,7 @@ pub unsafe fn test_fputc_fputs_0() {
     buf[(0) as usize] = (2 as libc::c_char);
     assert!(((libc::fseek(fp, 0_i64 as ::libc::c_long, ::libc::SEEK_SET)) == (0)));
     assert!(
-        ((libcc2rs::fread_unsafe(
+        ((c_fread(
             (buf.as_mut_ptr().offset((1) as isize) as *mut ::libc::c_void),
             1_usize,
             (buf[(0) as usize] as usize),
@@ -212,7 +212,7 @@ pub unsafe fn test_freopen_4() {
     assert!((!((fp2).is_null())));
     let mut buf: [libc::c_char; 8] = [(0 as libc::c_char); 8];
     assert!(
-        ((libcc2rs::fread_unsafe(
+        ((c_fread(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             1_usize,
             8_usize,
@@ -254,7 +254,7 @@ pub unsafe fn test_fseeko_5() {
     assert!(((libc::fseeko(fp, (6 as ::libc::off_t) as ::libc::off_t, ::libc::SEEK_SET)) == (0)));
     let mut buf: [libc::c_char; 8] = [(0 as libc::c_char); 8];
     assert!(
-        ((libcc2rs::fread_unsafe(
+        ((c_fread(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             1_usize,
             5_usize,

@@ -31,13 +31,13 @@ free(p);
 ```
 
 ```rust
-// malloc_refcount(n) is
+// c_malloc(n) is
 // Ptr::alloc_array(vec![0u8; n].into_boxed_slice()).to_any()
 let p: Value<Ptr<i32>> = Rc::new(RefCell::new(
-    malloc_refcount(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>(),
+    c_malloc(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>(),
 ));
 (*p.borrow()).write(42);
-free_refcount((*p.borrow()).to_any());
+c_free((*p.borrow()).to_any());
 ```
 
 `AnyPtr` also carries `memcpy`, `memset`, and `memcmp`, forwarding to the

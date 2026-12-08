@@ -10,9 +10,6 @@ use std::rc::{Rc, Weak};
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[conversion_function(to_bool, LvalueRef<Const<Guard >>, bool , explicit)]
 #[byte_size(4)]
 pub struct Guard {
     #[offset(0)]

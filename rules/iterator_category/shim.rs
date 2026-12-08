@@ -10,11 +10,11 @@ use crate::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
     EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
-    LvalueRefUnsafe, MapNode, PostfixDecrement, PostfixDecrementUnsafe, PostfixIncrement,
-    PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe, PrefixIncrement,
-    PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
+    LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDecrement, PostfixDecrementUnsafe,
+    PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
+    PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
     SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, UnsafeMapNode, Value,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -91,7 +91,7 @@ impl<I, T: ByteRepr> CppRandomAccessIterator<T> for I where
 {
 }
 
-pub trait UnsafeCppIterator<T>:
+pub trait CppIteratorUnsafe<T>:
     CopyConstructibleUnsafe
     + CopyAssignableUnsafe
     + DestructibleUnsafe
@@ -102,7 +102,7 @@ pub trait UnsafeCppIterator<T>:
 {
 }
 
-impl<I, T> UnsafeCppIterator<T> for I where
+impl<I, T> CppIteratorUnsafe<T> for I where
     I: CopyConstructibleUnsafe
         + CopyAssignableUnsafe
         + DestructibleUnsafe
@@ -113,40 +113,40 @@ impl<I, T> UnsafeCppIterator<T> for I where
 {
 }
 
-pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
+pub trait CppInputIteratorUnsafe<T>: CppIteratorUnsafe<T> + EqualityComparableUnsafe {}
 
-impl<I, T> UnsafeCppInputIterator<T> for I where I: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
+impl<I, T> CppInputIteratorUnsafe<T> for I where I: CppIteratorUnsafe<T> + EqualityComparableUnsafe {}
 
-pub trait UnsafeCppOutputIterator<T>: UnsafeCppIterator<T> {}
+pub trait CppOutputIteratorUnsafe<T>: CppIteratorUnsafe<T> {}
 
-impl<I, T> UnsafeCppOutputIterator<T> for I where I: UnsafeCppIterator<T> {}
+impl<I, T> CppOutputIteratorUnsafe<T> for I where I: CppIteratorUnsafe<T> {}
 
-pub trait UnsafeCppForwardIterator<T>:
-    UnsafeCppInputIterator<T> + DefaultConstructibleUnsafe
+pub trait CppForwardIteratorUnsafe<T>:
+    CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
 {
 }
 
-impl<I, T> UnsafeCppForwardIterator<T> for I where
-    I: UnsafeCppInputIterator<T> + DefaultConstructibleUnsafe
+impl<I, T> CppForwardIteratorUnsafe<T> for I where
+    I: CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
 {
 }
 
-pub trait UnsafeCppBidirectionalIterator<T>:
-    UnsafeCppForwardIterator<T>
+pub trait CppBidirectionalIteratorUnsafe<T>:
+    CppForwardIteratorUnsafe<T>
     + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
     + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
 {
 }
 
-impl<I, T> UnsafeCppBidirectionalIterator<T> for I where
-    I: UnsafeCppForwardIterator<T>
+impl<I, T> CppBidirectionalIteratorUnsafe<T> for I where
+    I: CppForwardIteratorUnsafe<T>
         + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
         + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
 {
 }
 
-pub trait UnsafeCppRandomAccessIterator<T>:
-    UnsafeCppBidirectionalIterator<T>
+pub trait CppRandomAccessIteratorUnsafe<T>:
+    CppBidirectionalIteratorUnsafe<T>
     + TotallyOrderedUnsafe
     + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
     + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
@@ -157,8 +157,8 @@ pub trait UnsafeCppRandomAccessIterator<T>:
 {
 }
 
-impl<I, T> UnsafeCppRandomAccessIterator<T> for I where
-    I: UnsafeCppBidirectionalIterator<T>
+impl<I, T> CppRandomAccessIteratorUnsafe<T> for I where
+    I: CppBidirectionalIteratorUnsafe<T>
         + TotallyOrderedUnsafe
         + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
         + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
@@ -307,29 +307,29 @@ bidirectional_operators!(
     }
 );
 
-pub enum UnsafeBidirectionalIterator<T> {
-    Map(*mut UnsafeMapNode<T>),
+pub enum BidirectionalIteratorUnsafe<T> {
+    Map(*mut MapNodeUnsafe<T>),
 }
 
-impl<T> Default for UnsafeBidirectionalIterator<T> {
+impl<T> Default for BidirectionalIteratorUnsafe<T> {
     fn default() -> Self {
         Self::Map(std::ptr::null_mut())
     }
 }
 
-impl<T> crate::ConstructorUnsafe<()> for UnsafeBidirectionalIterator<T> {
+impl<T> crate::ConstructorUnsafe<()> for BidirectionalIteratorUnsafe<T> {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe { std::ptr::write(this, Self::default()) }
     }
 }
 
-impl<T> crate::ZeroInitializationUnsafe for UnsafeBidirectionalIterator<T> {
+impl<T> crate::ZeroInitializationUnsafe for BidirectionalIteratorUnsafe<T> {
     unsafe fn zero_init() -> Self {
         Self::default()
     }
 }
 
-impl<T> Clone for UnsafeBidirectionalIterator<T> {
+impl<T> Clone for BidirectionalIteratorUnsafe<T> {
     fn clone(&self) -> Self {
         match self {
             Self::Map(node) => Self::Map(*node),
@@ -338,7 +338,7 @@ impl<T> Clone for UnsafeBidirectionalIterator<T> {
 }
 
 crate::operators_unsafe!(
-    <T> UnsafeBidirectionalIterator<T>,
+    <T> BidirectionalIteratorUnsafe<T>,
     is_equal = |this, rhs| unsafe {
         match (&*this, &*rhs) {
             (Self::Map(a), Self::Map(b)) => a == b,
@@ -352,15 +352,15 @@ crate::operators_unsafe!(
 );
 
 bidirectional_operators_unsafe!(
-    UnsafeBidirectionalIterator<T>,
+    BidirectionalIteratorUnsafe<T>,
     |it| deref: match it {
-        Self::Map(node) => UnsafeMapNode::value(*node),
+        Self::Map(node) => MapNodeUnsafe::value(*node),
     },
     next: match it {
-        Self::Map(node) => *node = UnsafeMapNode::next(*node),
+        Self::Map(node) => *node = MapNodeUnsafe::next(*node),
     },
     prev: match it {
-        Self::Map(node) => *node = UnsafeMapNode::prev(*node),
+        Self::Map(node) => *node = MapNodeUnsafe::prev(*node),
     }
 );
 
@@ -449,7 +449,7 @@ impl<T> RandomAccessIterator<T> {
 }
 
 random_access_iterator!(
-    UnsafeRandomAccessIterator,
+    RandomAccessIteratorUnsafe,
     *mut T,
     std::ptr::null_mut(),
     |p: &*mut T, n: isize| p.wrapping_offset(n),
@@ -500,14 +500,14 @@ crate::operators!(
 );
 
 bidirectional_operators_unsafe!(
-    UnsafeRandomAccessIterator<T>,
+    RandomAccessIteratorUnsafe<T>,
     |it| deref: it.pointer(),
     next: *it = it.advanced(1),
     prev: *it = it.advanced(-1)
 );
 
 crate::operators_unsafe!(
-    <T> UnsafeRandomAccessIterator<T>,
+    <T> RandomAccessIteratorUnsafe<T>,
     isize,
     addition_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
         unsafe { *lhs = (*lhs).advanced(*rhs) };
@@ -528,15 +528,15 @@ crate::operators_unsafe!(
 
 crate::operators_unsafe!(
     <T> isize,
-    UnsafeRandomAccessIterator<T>,
-    addition = |__return, lhs, rhs| -> UnsafeRandomAccessIterator<T> {
+    RandomAccessIteratorUnsafe<T>,
+    addition = |__return, lhs, rhs| -> RandomAccessIteratorUnsafe<T> {
         unsafe { __return.write((*rhs).advanced(*lhs)) }
     },
 );
 
 crate::constructor::impl_trivial_copy_move!(
     <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
-    <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
+    <T> BidirectionalIteratorUnsafe<T>, <T> RandomAccessIteratorUnsafe<T>,
 );
 
 crate::operators!(
@@ -577,7 +577,7 @@ crate::operators!(
 );
 
 crate::operators_unsafe!(
-    <T> UnsafeRandomAccessIterator<T>,
+    <T> RandomAccessIteratorUnsafe<T>,
     subtraction = |__return, this, rhs| -> isize {
         unsafe { __return.write((*this).distance(&*rhs)) }
     },
@@ -715,12 +715,12 @@ pub trait CppRange {
 }
 
 impl<T> CppRange for Vec<T> {
-    type Iter = UnsafeRandomAccessIterator<T>;
+    type Iter = RandomAccessIteratorUnsafe<T>;
     fn begin(&self) -> Self::Iter {
-        UnsafeRandomAccessIterator::Vec(self.as_ptr().cast_mut())
+        RandomAccessIteratorUnsafe::Vec(self.as_ptr().cast_mut())
     }
     fn end(&self) -> Self::Iter {
-        UnsafeRandomAccessIterator::Vec(self.as_ptr().wrapping_add(self.len()).cast_mut())
+        RandomAccessIteratorUnsafe::Vec(self.as_ptr().wrapping_add(self.len()).cast_mut())
     }
 }
 

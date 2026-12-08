@@ -10,12 +10,11 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
 }
 impl S {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -23,25 +22,25 @@ impl S {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
-pub unsafe fn add_0(mut v: *mut UnsafeCxxVector<i32>, mut k: i32) {
-    UnsafeCxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
+pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
+    CxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
-        let _v: *mut UnsafeCxxVector<i32> = (&mut (*h).v as *mut UnsafeCxxVector<i32>);
+        let _v: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
         let _k: i32 = (*h).tag;
         add_0(_v, _k)
     });
-    let mut pv: *mut UnsafeCxxVector<i32> = (&mut (*h).v as *mut UnsafeCxxVector<i32>);
-    UnsafeCxxVector::push_back_rvalue(
+    let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
+    CxxVector::push_back_rvalue(
         (pv).bind_lvalue(),
-        (&mut { ((UnsafeCxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32) })
+        (&mut { ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32) })
             .bind_rvalue(),
     );
     assert!(
-        (((UnsafeCxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
-            && ((*UnsafeCxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
-            && ((*UnsafeCxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)) == (1))
+        (((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)) == (7)))
+            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)) == (1))
     );
     assert!((((*h).tag) == (7)));
 }

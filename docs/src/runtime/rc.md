@@ -198,11 +198,13 @@ the same statement.
 
 `new` and `new[]` are translated as `Ptr::alloc` and `Ptr::alloc_array`, and
 `malloc`, `calloc`, `realloc`, and `strdup` allocate through `Ptr::alloc_array`
-as well; the `alloc` module defines them as named functions (`malloc_refcount`,
-`free_refcount`, `realloc_refcount`, `calloc_refcount`, `strdup_refcount`, and
-their `_unsafe` twins for the unsafe model). The allocation's `Rc` is leaked
-with `Rc::into_raw` so the object outlives the statement that created it, and
-`delete` and `delete_array` recover the leaked reference and drop it:
+as well; the `alloc` module defines them as named functions (`c_malloc`,
+`c_free`, `c_realloc`, `c_calloc`, `c_strdup`, and their `_unsafe` twins for the
+unsafe model, which `unsafe_model` exports under the same names). A pointer to
+one of these C functions is translated as the name of its `c_` function. The
+allocation's `Rc` is leaked with `Rc::into_raw` so the object outlives the
+statement that created it, and `delete` and `delete_array` recover the leaked
+reference and drop it:
 
 ```c
 int *d = new int(0);

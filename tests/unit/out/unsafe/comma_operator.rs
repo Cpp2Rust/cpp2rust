@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -19,8 +18,7 @@ pub struct Pair {
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
@@ -85,24 +83,26 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, UnsafeCxxVector<i32>, |v1| Constructor::constructor(
+    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
         (v1),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    object!(v2, UnsafeCxxVector<i32>, |v2| {
-        CopyConstructible::copy_constructor(
+    object!(
+        v2,
+        CxxVector<i32>,
+        |v2| CopyConstructible::copy_constructor(
             (v2),
             ({
                 a = 5;
                 &mut v1
             })
-            .bind_lvalue_const(),
+            .bind_lvalue_const()
         )
-    });
-    UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
+    );
+    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
     assert!(((a) == (5)));
-    assert!(((UnsafeCxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
-    assert!(((UnsafeCxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
+    assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     let mut p1: Pair = Pair {
         first: 1,
         second: 2,

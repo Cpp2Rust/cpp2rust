@@ -9,8 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static not_equal_calls_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_3_not_equal_Meters {
     #[offset(0)]
@@ -49,8 +48,7 @@ pub fn test_1() {
     assert!(({ p1_3_not_equal_Meters::operator_ne(three.as_pointer(), four.as_pointer(),) }));
     assert!((not_equal_calls_0.with(|rc| *rc.borrow()) == 2));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_2_reversed_operands_Meters {
     #[offset(0)]
@@ -109,8 +107,7 @@ pub fn test_2() {
         })
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_different_types_Meters {
     #[offset(0)]
@@ -246,8 +243,7 @@ pub fn test_3() {
         })
     };
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_not_equal_only_Code {
     #[offset(0)]

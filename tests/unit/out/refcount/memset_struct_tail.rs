@@ -27,7 +27,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<S> = libcc2rs::malloc_refcount(32usize).reinterpret_cast::<S>();
+    let mut p: Ptr<S> = libcc2rs::c_malloc(32usize).reinterpret_cast::<S>();
     assert!((!((p).is_null())));
     {
         let mut __tmp_0 = { (p).to_any() };
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     assert!(((p.with(|__s| __s.keep) == 7) && (p.with(|__s| __s.a) == 1)));
     assert!(((p.with(|__s| __s.b) == 0_i64) && (((array_elem!(p, c, 0).read()) as i32) == 0)));
     assert!((p.with(|__s| __s.last) == 3));
-    libcc2rs::free_refcount((p).to_any());
+    libcc2rs::c_free((p).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

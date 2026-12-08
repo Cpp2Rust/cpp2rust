@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
                 (c"/unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const()
             )) == (0))
         );
-        libcc2rs::free_unsafe((path as *mut ::libc::c_void));
+        c_free((path as *mut ::libc::c_void));
         assert!(((libc::unlink((c"unlink-\xfe.tmp".as_ptr().cast_mut()).cast_const())) == (0)));
     }
     assert!(

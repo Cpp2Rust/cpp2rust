@@ -3,18 +3,18 @@
 
 use libcc2rs::unsafe_model::*;
 
-fn t1<T1>() -> UnsafeCxxInitializerList<T1> {
-    UnsafeCxxInitializerList::new([])
+fn t1<T1>() -> CxxInitializerList<T1> {
+    CxxInitializerList::new([])
 }
 
 fn t2() -> usize {
     0_usize
 }
 
-unsafe fn f1<T1>(a0: LvalueRef<Const<UnsafeCxxInitializerList<T1>>>) -> usize {
-    UnsafeCxxInitializerList::size(a0)
+unsafe fn f1<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> usize {
+    CxxInitializerList::size(a0)
 }
 
-fn f2<T1, const T2: usize>(a0: [T1; T2]) -> UnsafeCxxInitializerList<T1> {
-    UnsafeCxxInitializerList::new(a0)
+fn f2<T1, const T2: usize>(a0: [T1; T2]) -> CxxInitializerList<T1> {
+    CxxInitializerList::new(a0)
 }

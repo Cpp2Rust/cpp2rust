@@ -10,12 +10,11 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
 }
 impl UserDefined {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -24,8 +23,7 @@ impl UserDefined {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }
@@ -59,7 +57,7 @@ unsafe fn main_0() -> i32 {
     object!(ud, UserDefined::constructor_1());
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
-    assert!(((UnsafeCxxVector::size((&mut ud.v).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size((&mut ud.v).bind_lvalue_const())) == (0_usize)));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));

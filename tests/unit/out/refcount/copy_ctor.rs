@@ -13,8 +13,7 @@ thread_local!(
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[byte_size(4)]
@@ -34,8 +33,7 @@ impl Counted {
 }
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<NonConst >)]
 #[constructor(constructor_3, LvalueRef<Const<NonConst >>)]
@@ -66,8 +64,7 @@ impl Default for NonConst {
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Ignored >>)]
 #[byte_size(4)]
@@ -87,8 +84,6 @@ impl Ignored {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]
@@ -102,8 +97,7 @@ pub struct Holder {
 impl Holder {}
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Box_int_ >>)]
 #[byte_size(4)]
@@ -122,8 +116,6 @@ impl Box_int_ {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Owner {
     #[offset(0)]
@@ -135,8 +127,7 @@ impl Owner {}
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLine >>)]
 #[byte_size(4)]
@@ -155,8 +146,7 @@ impl OutOfLine {
     }
 }
 impl OutOfLine {}
-#[derive(CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Conversions)]
-#[conversions(copy)]
+#[derive(CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[byte_size(4)]
@@ -204,8 +194,7 @@ pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     Counted::constructor_2(__return.clone(), LvalueRef::bind(c.as_pointer()));
     return;
 }
-#[derive(CppRecord, Destructible, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -228,14 +217,12 @@ impl SelfPtr {
         field!(this, self_).write((this).clone());
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct EmptyBase {}
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Derived {
@@ -360,6 +347,10 @@ fn main_0() -> i32 {
             CxxVector::end((range.clone()).bind_lvalue()),
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
             CxxVector::end((vec_.as_pointer()).bind_lvalue()),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Counted::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
+            },
         );
     });
     assert!(

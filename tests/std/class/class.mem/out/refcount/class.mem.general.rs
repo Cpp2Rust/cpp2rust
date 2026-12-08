@@ -14,8 +14,7 @@ pub fn minimum_1() -> i32 {
 }
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
@@ -61,8 +60,7 @@ thread_local!(
 thread_local!(
     pub static step_5: Value<i32> = Rc::new(RefCell::new(4));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -119,8 +117,7 @@ pub fn scaled_9(mut amount: i32) -> i32 {
 thread_local!(
     pub static base_10: Value<i32> = Rc::new(RefCell::new(4));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {

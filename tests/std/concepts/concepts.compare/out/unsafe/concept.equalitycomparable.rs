@@ -10,8 +10,7 @@ use std::rc::Rc;
 pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
@@ -45,8 +44,7 @@ pub unsafe fn test_1() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
@@ -87,8 +85,7 @@ pub unsafe fn test_2() {
     assert!(!(p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut 4,)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_different_types_Meters {
     pub value: i32,
 }
@@ -114,24 +111,22 @@ operators!(
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
 pub unsafe fn test_3() {
-    object!(
-        lengths,
-        UnsafeCxxVector<p1_different_types_Meters>,
-        |lengths| Constructor::constructor(
+    object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+        Constructor::constructor(
             (lengths),
             ((&mut {
-                UnsafeCxxInitializerList::new([
+                CxxInitializerList::new([
                     p1_different_types_Meters { value: 1 },
                     p1_different_types_Meters { value: 2 },
                     p1_different_types_Meters { value: 3 },
                 ])
             })
-                .bind_parameter_object(),)
+                .bind_parameter_object(),),
         )
-    );
-    let mut found: UnsafeRandomAccessIterator<p1_different_types_Meters> = {
-        let mut __tmp_4 = { UnsafeCxxVector::begin((&mut lengths).bind_lvalue()) };
-        let mut __tmp_5 = { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) };
+    });
+    let mut found: RandomAccessIterator<p1_different_types_Meters> = {
+        let mut __tmp_4 = { CxxVector::begin((&mut lengths).bind_lvalue()) };
+        let mut __tmp_5 = { CxxVector::end((&mut lengths).bind_lvalue()) };
         let mut __it = (__tmp_4).clone();
         while NotEqualComparable::is_not_equal(
             (&__it).bind_lvalue_const(),
@@ -148,7 +143,7 @@ pub unsafe fn test_3() {
     };
     assert!(NotEqualComparable::is_not_equal(
         (&mut found).bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
+        (&mut { CxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
     ));
     assert!(
         (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
@@ -156,8 +151,8 @@ pub unsafe fn test_3() {
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_7 = { UnsafeCxxVector::begin((&mut lengths).bind_lvalue()) };
-                let mut __tmp_8 = { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) };
+                let mut __tmp_7 = { CxxVector::begin((&mut lengths).bind_lvalue()) };
+                let mut __tmp_8 = { CxxVector::end((&mut lengths).bind_lvalue()) };
                 let mut __it = (__tmp_7).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -174,12 +169,11 @@ pub unsafe fn test_3() {
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
+        (&mut { CxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
     ));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_not_equal_only_Code {
     pub value: i32,
 }

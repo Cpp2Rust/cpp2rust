@@ -77,8 +77,7 @@ static mut n_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 static mut calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut calls_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P_4 {
     pub x: i32,
     pub y: i32,

@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -31,26 +30,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());
-    let mut p: *mut UnsafeCxxVector<i32> = (&mut v as *mut UnsafeCxxVector<i32>);
-    let mut a: i32 = (*UnsafeCxxVector::element((p).bind_lvalue(), 0_usize));
-    (*UnsafeCxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 20).bind_rvalue());
+    let mut p: *mut CxxVector<i32> = (&mut v as *mut CxxVector<i32>);
+    let mut a: i32 = (*CxxVector::element((p).bind_lvalue(), 0_usize));
+    (*CxxVector::element((p).bind_lvalue(), 1_usize)) = 30;
     object!(h, Holder::constructor_1());
-    UnsafeCxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 40).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 50).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 40).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut h.v).bind_lvalue(), (&mut 50).bind_rvalue());
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut b: i32 = (*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 0_usize));
-    (*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) = 60;
+    let mut b: i32 = (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 0_usize));
+    (*CxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) = 60;
     assert!(((a) == (10)));
-    assert!(((*UnsafeCxxVector::element((p).bind_lvalue(), 1_usize)) == (30)));
+    assert!(((*CxxVector::element((p).bind_lvalue(), 1_usize)) == (30)));
     assert!(((b) == (40)));
-    assert!(((*UnsafeCxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) == (60)));
-    write_through_0((&mut *UnsafeCxxVector::at((p).bind_lvalue(), 0_usize)));
-    assert!(((*UnsafeCxxVector::element((p).bind_lvalue(), 0_usize)) == (42)));
+    assert!(((*CxxVector::element((&mut (*hp).v).bind_lvalue(), 1_usize)) == (60)));
+    write_through_0((&mut *CxxVector::at((p).bind_lvalue(), 0_usize)));
+    assert!(((*CxxVector::element((p).bind_lvalue(), 0_usize)) == (42)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

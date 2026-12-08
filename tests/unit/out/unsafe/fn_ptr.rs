@@ -33,8 +33,7 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
@@ -59,10 +58,10 @@ pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
     let s = (s.as_ptr() as *mut Vec<libc::c_char>);
     return ((*s).len() - 1);
 }
-pub unsafe fn vector_sum_11(v: ParameterObject<UnsafeCxxVector<i32>>) -> i32 {
-    let v = (v.as_ptr() as *mut UnsafeCxxVector<i32>);
-    return ((*UnsafeCxxVector::element((v).bind_lvalue(), 0_usize))
-        + (*UnsafeCxxVector::element((v).bind_lvalue(), 1_usize)));
+pub unsafe fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
+    let v = (v.as_ptr() as *mut CxxVector<i32>);
+    return ((*CxxVector::element((v).bind_lvalue(), 0_usize))
+        + (*CxxVector::element((v).bind_lvalue(), 1_usize)));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt(o);
@@ -123,14 +122,13 @@ unsafe fn main_0() -> i32 {
             (sf).unwrap()(ParameterObject::bind(&mut _arg0))
         }) == (3_usize))
     );
-    let mut vf: Option<unsafe fn(ParameterObject<UnsafeCxxVector<i32>>) -> i32> =
-        Some(vector_sum_11);
+    let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
     assert!(
         (({
-            let mut _arg0: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+            let mut _arg0: CxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(
                 (&raw mut _arg0),
-                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+                ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
             );
             (vf).unwrap()(ParameterObject::bind(&mut _arg0))
         }) == (3))

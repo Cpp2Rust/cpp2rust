@@ -917,11 +917,11 @@ unsafe fn main_0() -> i32 {
             0_u8,
         ) != 0)
     );
-    let mut heap: *mut S = (libcc2rs::calloc_unsafe(1_usize, ::std::mem::size_of::<S>()) as *mut S);
+    let mut heap: *mut S = (c_calloc(1_usize, ::std::mem::size_of::<S>()) as *mut S);
     assert!((!((heap).is_null())));
     check_struct_3(heap);
-    libcc2rs::free_unsafe((heap as *mut ::libc::c_void));
-    let mut raw_: *mut u8 = (libcc2rs::malloc_unsafe(::std::mem::size_of::<S>()) as *mut u8);
+    c_free((heap as *mut ::libc::c_void));
+    let mut raw_: *mut u8 = (c_malloc(::std::mem::size_of::<S>()) as *mut u8);
     assert!((!((raw_).is_null())));
     {
         let mut __tmp_6 = { (raw_ as *mut ::libc::c_void) };
@@ -950,7 +950,7 @@ unsafe fn main_0() -> i32 {
             as i32)
             == (17))
     );
-    libcc2rs::free_unsafe((raw_ as *mut ::libc::c_void));
+    c_free((raw_ as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

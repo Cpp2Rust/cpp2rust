@@ -14,12 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
-    (*UnsafeCxxVector::front((&mut v).bind_lvalue())) += 5;
-    assert!(((*UnsafeCxxVector::front((&mut v).bind_lvalue())) == (15)));
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 10).bind_rvalue());
+    (*CxxVector::front((&mut v).bind_lvalue())) += 5;
+    assert!(((*CxxVector::front((&mut v).bind_lvalue())) == (15)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

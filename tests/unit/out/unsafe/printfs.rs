@@ -54,22 +54,22 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     libc::fprintf(
-        libcc2rs::stdout_unsafe() as *mut ::libc::FILE,
+        c_stdout() as *mut ::libc::FILE,
         c"%s\n".as_ptr() as *const libc::c_char,
         (c"fprintf stdout".as_ptr()),
     );
     libc::fprintf(
-        libcc2rs::stdout_unsafe() as *mut ::libc::FILE,
+        c_stdout() as *mut ::libc::FILE,
         c"%d %u %ld\n".as_ptr() as *const libc::c_char,
         (1),
         (2_u32),
         (3_i64),
     );
     libc::fprintf(
-        libcc2rs::stdout_unsafe() as *mut ::libc::FILE,
+        c_stdout() as *mut ::libc::FILE,
         c"hello world".as_ptr() as *const libc::c_char,
     );
-    let mut in_: *mut ::libc::FILE = libcc2rs::stdin_unsafe();
+    let mut in_: *mut ::libc::FILE = c_stdin();
     assert!(!((in_).is_null()));
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
@@ -107,20 +107,15 @@ unsafe fn main_0() -> i32 {
         c"%s\n".as_ptr() as *const libc::c_char,
         ((*fn2_1(&s)).as_ptr()),
     );
-    log_to_2(
-        libcc2rs::stdout_unsafe(),
-        c"%s %d\n".as_ptr(),
-        c"runtime".as_ptr(),
-        4,
-    );
-    log_to_3(libcc2rs::stderr_unsafe(), c"%d\n".as_ptr(), 5);
+    log_to_2(c_stdout(), c"%s %d\n".as_ptr(), c"runtime".as_ptr(), 4);
+    log_to_3(c_stderr(), c"%d\n".as_ptr(), 5);
     log_fmt_4(c"%d\n".as_ptr(), 6);
     libc::printf(
         c"{} %ju %jd\n".as_ptr() as *const libc::c_char,
         (5_u64),
         (-6_i32 as i64),
     );
-    let mut fp: *mut ::libc::FILE = libcc2rs::stdout_unsafe();
+    let mut fp: *mut ::libc::FILE = c_stdout();
     put_5(&mut (*fp), c"value\n".as_ptr());
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     libc::printf(
@@ -131,7 +126,7 @@ unsafe fn main_0() -> i32 {
         (bytes),
     );
     libc::fprintf(
-        libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
+        c_stderr() as *mut ::libc::FILE,
         c"\xff%s\n".as_ptr() as *const libc::c_char,
         (bytes),
     );

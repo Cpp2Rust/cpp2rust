@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct S {
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
     pub a: i32,
 }
 impl S {
@@ -31,10 +30,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    UnsafeCxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut s.v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut s.v).bind_lvalue()),
+        CxxVector::begin((&mut s.v).bind_lvalue()),
+        CxxVector::end((&mut s.v).bind_lvalue()),
     ) {
         let mut e: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         TrivialPostfixIncrement::postfix_increment(&mut s.a);

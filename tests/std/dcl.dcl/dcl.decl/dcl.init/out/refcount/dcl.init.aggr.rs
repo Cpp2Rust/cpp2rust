@@ -11,8 +11,7 @@ thread_local!(
 );
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
@@ -40,8 +39,7 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Pair {
@@ -60,8 +58,7 @@ impl p4_2_elements_from_initializer_clauses_Pair {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Mixed {
@@ -79,8 +76,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct p4_2_elements_from_initializer_clauses_Outer {
@@ -99,8 +95,7 @@ impl p4_2_elements_from_initializer_clauses_Outer {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Holder {
@@ -352,8 +347,7 @@ thread_local!(
 );
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
@@ -381,8 +375,7 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_Pair {
@@ -401,8 +394,7 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
@@ -555,8 +547,7 @@ thread_local!(
 );
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S >>)]
 #[byte_size(4)]
@@ -584,8 +575,7 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p5_2_remaining_elements_from_empty_list_Pair {

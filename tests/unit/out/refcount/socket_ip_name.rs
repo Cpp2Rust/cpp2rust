@@ -139,7 +139,7 @@ pub fn check_name_1(mut family: i32) {
                     (1 as libc::socklen_t)
                 } as u32);
                 let mut small: Ptr<u8> =
-                    libcc2rs::malloc_refcount((size as usize)).reinterpret_cast::<u8>();
+                    libcc2rs::c_malloc((size as usize)).reinterpret_cast::<u8>();
                 assert!(!(small).is_null());
                 ({
                     check_buf_0(
@@ -151,7 +151,7 @@ pub fn check_name_1(mut family: i32) {
                         actual,
                     )
                 });
-                libcc2rs::free_refcount((small).to_any());
+                libcc2rs::c_free((small).to_any());
             }
             TrivialPrefixIncrement::prefix_increment(&mut i);
         }

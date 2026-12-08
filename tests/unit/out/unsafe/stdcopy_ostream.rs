@@ -32,9 +32,8 @@ unsafe fn main_0() -> i32 {
             .unwrap()
         };
         {
-            let mut __tmp_0 = { UnsafeRandomAccessIterator::Vec(str.as_mut_ptr()) };
-            let mut __tmp_1 =
-                { UnsafeRandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
+            let mut __tmp_0 = { RandomAccessIterator::Vec(str.as_mut_ptr()) };
+            let mut __tmp_1 = { RandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
             let mut __it = (__tmp_0).clone();
             let __out = &mut (ofs);
             let mut __bytes: Vec<u8> = Vec::new();
@@ -52,7 +51,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut f: *mut ::libc::FILE = libc::fopen(file.as_ptr(), c"rb".as_ptr());
     let mut buf: [libc::c_char; 32] = [(0 as libc::c_char); 32];
-    let mut n: usize = libcc2rs::fread_unsafe(
+    let mut n: usize = c_fread(
         (buf.as_mut_ptr() as *mut ::libc::c_void),
         1_usize,
         ::std::mem::size_of::<[libc::c_char; 32]>(),

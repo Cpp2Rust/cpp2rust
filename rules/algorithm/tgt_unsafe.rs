@@ -4,7 +4,7 @@
 use libcc2rs::unsafe_model::*;
 use std::io::{Seek, Write};
 
-unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) {
+unsafe fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) {
     let mut __n: isize = 0;
     Subtraction::subtraction(
         &raw mut __n,
@@ -37,31 +37,24 @@ unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparable>(a0: 
 }
 
 unsafe fn f2<
-    T1: UnsafeCppInputIterator<T3>,
-    T2: UnsafeCppIterator<T4>,
-    T3,
-    T4: ZeroInitialization + MoveAssignable,
+    T1: CppInputIterator<T3>,
+    T2: CppIterator<T4>,
+    T3: ZeroInitialization,
+    T4: AssignableFrom<LvalueRef<T3>>,
 >(
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2
-where
-    LvalueRef<T3>: ConvertibleTo<T4>,
-{
+) -> T2 {
     let mut __first = a0;
     let mut __out = a2;
     while NotEqualComparable::is_not_equal(
         (&__first).bind_lvalue_const(),
         (&a1).bind_lvalue_const(),
     ) {
-        object!(__value, T4, |__this| ConvertibleTo::convert(
-            Indirection::indirection((&__first).bind_lvalue_const()),
-            __this
-        ));
-        MoveAssignable::move_assign(
+        T4::assign_from(
             Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
-            (&raw mut __value).bind_rvalue(),
+            Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
         );
         PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
         PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
@@ -69,7 +62,7 @@ where
     __out
 }
 
-unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>>(
+unsafe fn f3<T1: CppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>>(
     a0: T1,
     a1: T1,
     a2: T2,
@@ -88,7 +81,7 @@ unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>
     __it
 }
 
-unsafe fn f6<T1: UnsafeCppRandomAccessIterator<T3>, T2, T3>(a0: T1, a1: T1, a2: T2)
+unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(a0: T1, a1: T1, a2: T2)
 where
     T2: Callable2<*const T3, *const T3, bool>,
 {
@@ -122,7 +115,7 @@ where
     }
 }
 
-unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
+unsafe fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
     let mut __best = copy_constructed(&raw const a0);
     if NotEqualComparable::is_not_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         let mut __it = a0;
@@ -151,7 +144,7 @@ unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
     Swappable::swap(a0, a1)
 }
 
-unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
+unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
     a0: T1,
     a1: T1,
 ) -> T1 {
@@ -184,7 +177,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + 
     }
 }
 
-unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
+unsafe fn f12<T1: CppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
     while NotEqualComparable::is_not_equal((&__it).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         *Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() = Clone::clone(&a2);
@@ -192,7 +185,7 @@ unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2)
     }
 }
 
-unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
+unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
     a0: T1,
     a1: T1,
     a2: &mut ::std::fs::File,
@@ -244,7 +237,7 @@ unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1
     }
 }
 
-unsafe fn f18<T1: UnsafeCppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
+unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let mut __n: isize = 0;
     Subtraction::subtraction(
         &raw mut __n,

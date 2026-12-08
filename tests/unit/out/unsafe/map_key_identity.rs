@@ -10,8 +10,7 @@ use std::rc::Rc;
 pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -38,8 +37,7 @@ pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Mapped {
     pub value: i32,
@@ -74,11 +72,11 @@ unsafe fn main_0() -> i32 {
             operator_eq_1(_a, &distinct_b)
         }) as i32))
         != 0;
-    let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
+    let mut distinct: Map<Key, (Key, Mapped)> = Map::new();
     let a: *mut Mapped =
         &mut (*distinct.subscript(&distinct_a, || <Mapped>::default_constructed()));
     (*a).value = 11;
-    let mut a_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_a);
+    let mut a_it: BidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_a);
     let mut a_value: *mut Mapped =
         (&mut (*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1
             as *mut Mapped);
@@ -89,7 +87,7 @@ unsafe fn main_0() -> i32 {
     let b: *mut Mapped =
         &mut (*distinct.subscript(&distinct_b, || <Mapped>::default_constructed()));
     (*b).value = 22;
-    let mut b_it: UnsafeBidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_b);
+    let mut b_it: BidirectionalIterator<(Key, Mapped)> = distinct.find(&distinct_b);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (2))
             as i32))
@@ -162,13 +160,13 @@ unsafe fn main_0() -> i32 {
             operator_eq_1(_a, &equivalent_b)
         }) as i32))
         != 0;
-    let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
+    let mut equivalent: Map<Key, (Key, Mapped)> = Map::new();
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
     let first: *mut Mapped =
         &mut (*equivalent.subscript(&equivalent_a, || <Mapped>::default_constructed()));
     (*first).value = 31;
-    let mut first_it: UnsafeBidirectionalIterator<(Key, Mapped)> = equivalent.find(&equivalent_a);
+    let mut first_it: BidirectionalIterator<(Key, Mapped)> = equivalent.find(&equivalent_a);
     let mut first_value: *mut Mapped =
         (&mut (*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1
             as *mut Mapped);
@@ -276,11 +274,11 @@ unsafe fn main_0() -> i32 {
     };
     let before_matching: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
-    let mut matching: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
+    let mut matching: Map<Key, (Key, Mapped)> = Map::new();
     let matched: *mut Mapped =
         &mut (*matching.subscript(&matching_a, || <Mapped>::default_constructed()));
     (*matched).value = 51;
-    let mut matched_it: UnsafeBidirectionalIterator<(Key, Mapped)> = matching.find(&matching_a);
+    let mut matched_it: BidirectionalIterator<(Key, Mapped)> = matching.find(&matching_a);
     let mut matched_value: *mut Mapped =
         (&mut (*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1
             as *mut Mapped);

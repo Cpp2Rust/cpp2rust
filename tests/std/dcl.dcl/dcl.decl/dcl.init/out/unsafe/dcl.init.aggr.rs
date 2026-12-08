@@ -11,8 +11,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_elements_from_initializer_clauses_S >>)]
 pub struct p4_2_elements_from_initializer_clauses_S {
@@ -41,8 +40,7 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Pair {
     pub first: p4_2_elements_from_initializer_clauses_S,
@@ -57,8 +55,7 @@ impl p4_2_elements_from_initializer_clauses_Pair {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Mixed {
     pub number: i32,
@@ -73,8 +70,7 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_2_elements_from_initializer_clauses_Outer {
     pub pair: p4_2_elements_from_initializer_clauses_Pair,
@@ -89,8 +85,7 @@ impl p4_2_elements_from_initializer_clauses_Outer {
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p4_2_elements_from_initializer_clauses_Holder {
     pub pair: p4_2_elements_from_initializer_clauses_Pair,
@@ -320,8 +315,7 @@ pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
 pub struct p4_2_array_elements_from_initializer_clauses_S {
@@ -350,8 +344,7 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_2_array_elements_from_initializer_clauses_Pair {
     pub first: p4_2_array_elements_from_initializer_clauses_S,
@@ -366,8 +359,7 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
     pub items: [p4_2_array_elements_from_initializer_clauses_S; 2],
@@ -511,8 +503,7 @@ pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S >>)]
 pub struct p5_2_remaining_elements_from_empty_list_S {
@@ -541,8 +532,7 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p5_2_remaining_elements_from_empty_list_Pair {
     pub first: p5_2_remaining_elements_from_empty_list_S,

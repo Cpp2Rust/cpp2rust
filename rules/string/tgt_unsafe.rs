@@ -98,8 +98,8 @@ unsafe fn f10(a0: *const libc::c_char) -> Vec<libc::c_char> {
 fn f11(a0: Vec<libc::c_char>) -> *const libc::c_char {
     a0.as_ptr()
 }
-fn f12(a0: &mut Vec<libc::c_char>) -> UnsafeRandomAccessIterator<libc::c_char> {
-    UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())
+fn f12(a0: &mut Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_mut_ptr())
 }
 fn f13(a0: &mut Vec<libc::c_char>, a1: usize) {
     a0.pop();
@@ -116,8 +116,8 @@ unsafe fn f14(
     a0.splice(a1..a1 + a2, ::std::slice::from_raw_parts(a3, a4).to_vec());
     a0
 }
-unsafe fn f15(a0: &mut Vec<libc::c_char>) -> UnsafeRandomAccessIterator<libc::c_char> {
-    UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(a0.len() - 1))
+unsafe fn f15(a0: &mut Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
+    RandomAccessIterator::Vec(a0.as_mut_ptr().add(a0.len() - 1))
 }
 unsafe fn f16(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> usize {
     match a0.iter().rposition(|&c| {

@@ -17,15 +17,15 @@ unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
     let mut sum: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
         let mut elem: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         sum += elem;

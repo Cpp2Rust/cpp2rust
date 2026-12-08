@@ -1,27 +1,23 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::any::TypeId;
 use std::cell::RefCell;
-use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::mem::MaybeUninit;
 use std::rc::Rc;
 
-use crate::overload::Table;
 use crate::{
-    AnyPtr, ArgRepr, AsPointer, ByteRepr, Const, ConstructibleFrom, ConstructibleFromUnsafe,
-    Constructor, ConstructorUnsafe, Conversions, ConversionsUnsafe, CopyAssignable,
+    ArgRepr, AsPointer, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
     CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
-    Cpp17EqualityComparableUnsafe, CppInputIterator, CppRange, CxxInitializerList,
-    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
-    Indirection, IndirectionUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr, RandomAccessIterator,
-    RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, UnsafeCppInputIterator,
-    UnsafeCxxInitializerList, UnsafeRandomAccessIterator, Value, ZeroInitialization,
-    ZeroInitializationUnsafe, copy_constructed_unsafe, record_from_repr,
+    Cpp17EqualityComparableUnsafe, CppInputIterator, CppInputIteratorUnsafe, CppRange,
+    CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
+    Destructible, DestructibleUnsafe, FnPtrArg, Indirection, IndirectionUnsafe, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
+    ParameterObject, ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr,
+    RandomAccessIterator, RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, Swappable,
+    SwappableUnsafe, Value, ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe,
+    record_from_repr,
 };
 
 // std::allocator<T> in the refcount model.
@@ -251,14 +247,17 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         Self::insert_one(this, pos, value)
     }
 
+    // Inserts the elements of [first, last), each constructed by construct
+    // from the element that the iterator points to.
     pub fn insert_iterators<I: CppInputIterator<U>, U: ByteRepr>(
         this: LvalueRef<Self>,
         pos: RandomAccessIterator<T>,
         first: I,
         last: I,
+        mut construct: impl FnMut(Ptr<T>, Ptr<U>),
     ) -> RandomAccessIterator<T>
     where
-        T: ConstructibleFrom<(LvalueRef<Const<U>>,)> + MoveConstructible + MoveAssignable,
+        T: MoveConstructible + MoveAssignable,
     {
         let this = this.as_pointer();
         let p = pos.index();
@@ -272,7 +271,7 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
             let from =
                 Indirection::indirection(LvalueRef::<Const<I>>::bind(it.as_pointer())).as_pointer();
             Self::insert_with(LvalueRef::bind(this.clone()), p + k, 1, |dst| {
-                T::construct(dst, (LvalueRef::bind(from.clone()),))
+                construct(dst, from.clone())
             });
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.as_pointer()));
             k += 1;
@@ -511,46 +510,6 @@ impl<T: 'static, A: 'static> FnPtrArg for CxxVector<T, A> {
     }
 }
 
-impl<T: Conversions + Destructible + ZeroInitialization, A: 'static> Conversions
-    for CxxVector<T, A>
-{
-    fn table() -> Table<AnyPtr> {
-        Table {
-            id: TypeId::of::<Self>(),
-            name: "CxxVector",
-            arithmetic: None,
-            storage: || Ptr::alloc(Self::zero_init()).to_any(),
-            release: |ptr| {
-                let object = ptr.downcast::<Self>();
-                Self::destroy(object.clone());
-                object.delete()
-            },
-            copy: |dst, src| {
-                let (dst, src) = (dst.downcast::<Self>(), src.downcast::<Self>());
-                let (from, len) = Self::live(LvalueRef::bind(src.clone()));
-                let start = allocate::<T>(len);
-                let element = T::table();
-                for i in 0..len {
-                    (element.copy)(start.offset(i).to_any(), from.offset(i).to_any());
-                }
-                let (old, old_len, _) = Self::take(LvalueRef::bind(dst.clone()));
-                destroy_range(old.clone(), old_len);
-                free(old);
-                Self::set(LvalueRef::bind(dst.clone()), start, len, len);
-            },
-            move_from: |dst, src| {
-                Self::move_assign(
-                    dst.downcast::<Self>(),
-                    RvalueRef::bind(src.downcast::<Self>()),
-                );
-            },
-            constructors: Vec::new(),
-            conversion_functions: Vec::new(),
-            qualification_of: None,
-        }
-    }
-}
-
 impl<T: 'static, A: 'static> CxxVector<T, A> {
     fn live(this: LvalueRef<Const<Self>>) -> (Ptr<T>, usize) {
         let this = this.as_pointer();
@@ -706,9 +665,9 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
 }
 
 // std::allocator<T> in the unsafe model.
-pub struct UnsafeCxxStdAllocator<T>(PhantomData<T>);
+pub struct CxxStdAllocatorUnsafe<T>(PhantomData<T>);
 
-impl<T> ZeroInitializationUnsafe for UnsafeCxxStdAllocator<T> {
+impl<T> ZeroInitializationUnsafe for CxxStdAllocatorUnsafe<T> {
     unsafe fn zero_init() -> Self {
         Self(PhantomData)
     }
@@ -717,14 +676,14 @@ impl<T> ZeroInitializationUnsafe for UnsafeCxxStdAllocator<T> {
 // std::vector<T, A> in the unsafe model. The elements are in an allocation of
 // `cap` objects, of which the first `len` are alive and the others are
 // uninitialized. The allocator is not called yet.
-pub struct UnsafeCxxVector<T, A = UnsafeCxxStdAllocator<T>> {
+pub struct CxxVectorUnsafe<T, A = CxxStdAllocatorUnsafe<T>> {
     start: *mut T,
     len: usize,
     cap: usize,
     alloc: PhantomData<A>,
 }
 
-impl<T, A> UnsafeCxxVector<T, A> {
+impl<T, A> CxxVectorUnsafe<T, A> {
     /// # Safety
     /// `this` points to a live vector.
     pub unsafe fn size(this: LvalueRefUnsafe<Const<Self>>) -> usize {
@@ -818,34 +777,34 @@ impl<T, A> UnsafeCxxVector<T, A> {
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn begin(this: LvalueRefUnsafe<Self>) -> UnsafeRandomAccessIterator<T> {
+    pub unsafe fn begin(this: LvalueRefUnsafe<Self>) -> RandomAccessIteratorUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { UnsafeRandomAccessIterator::Vec((*this).start) }
+        unsafe { RandomAccessIteratorUnsafe::Vec((*this).start) }
     }
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn begin_const(this: LvalueRefUnsafe<Const<Self>>) -> UnsafeRandomAccessIterator<T> {
+    pub unsafe fn begin_const(this: LvalueRefUnsafe<Const<Self>>) -> RandomAccessIteratorUnsafe<T> {
         let this = this.as_const_ptr();
-        unsafe { UnsafeRandomAccessIterator::Vec((*this).start) }
+        unsafe { RandomAccessIteratorUnsafe::Vec((*this).start) }
     }
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn end(this: LvalueRefUnsafe<Self>) -> UnsafeRandomAccessIterator<T> {
+    pub unsafe fn end(this: LvalueRefUnsafe<Self>) -> RandomAccessIteratorUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { UnsafeRandomAccessIterator::Vec((*this).start.wrapping_add((*this).len)) }
+        unsafe { RandomAccessIteratorUnsafe::Vec((*this).start.wrapping_add((*this).len)) }
     }
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn end_const(this: LvalueRefUnsafe<Const<Self>>) -> UnsafeRandomAccessIterator<T> {
+    pub unsafe fn end_const(this: LvalueRefUnsafe<Const<Self>>) -> RandomAccessIteratorUnsafe<T> {
         let this = this.as_const_ptr();
-        unsafe { UnsafeRandomAccessIterator::Vec((*this).start.wrapping_add((*this).len)) }
+        unsafe { RandomAccessIteratorUnsafe::Vec((*this).start.wrapping_add((*this).len)) }
     }
 }
 
-impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> {
+impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> {
     /// # Safety
     /// `this` points to a live vector.
     pub unsafe fn clear(this: LvalueRefUnsafe<Self>) {
@@ -995,9 +954,9 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// live object.
     pub unsafe fn insert(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
+        pos: RandomAccessIteratorUnsafe<T>,
         value: LvalueRefUnsafe<Const<T>>,
-    ) -> UnsafeRandomAccessIterator<T>
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: CopyConstructibleUnsafe + MoveAssignableUnsafe,
     {
@@ -1009,9 +968,9 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// object.
     pub unsafe fn insert_rvalue(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
+        pos: RandomAccessIteratorUnsafe<T>,
         value: RvalueRefUnsafe<T>,
-    ) -> UnsafeRandomAccessIterator<T>
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: MoveConstructibleUnsafe + MoveAssignableUnsafe,
     {
@@ -1021,16 +980,15 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// # Safety
     /// `this` points to a live vector, `pos` into it, and `[first, last)` is
     /// a range of live objects outside of it.
-    pub unsafe fn insert_iterators<I: UnsafeCppInputIterator<U>, U>(
+    pub unsafe fn insert_iterators<I: CppInputIteratorUnsafe<U>, U>(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
+        pos: RandomAccessIteratorUnsafe<T>,
         first: I,
         last: I,
-    ) -> UnsafeRandomAccessIterator<T>
+        mut construct: impl FnMut(*mut T, *const U),
+    ) -> RandomAccessIteratorUnsafe<T>
     where
-        T: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<U>>,)>
-            + MoveConstructibleUnsafe
-            + MoveAssignableUnsafe,
+        T: MoveConstructibleUnsafe + MoveAssignableUnsafe,
     {
         let this = this.as_ptr();
         unsafe {
@@ -1046,12 +1004,12 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
                 ))
                 .as_ptr();
                 Self::insert_with(LvalueRefUnsafe::bind(this), p + k, 1, |dst| {
-                    T::construct(dst, (LvalueRefUnsafe::bind(from),))
+                    construct(dst, from)
                 });
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(&raw mut it));
                 k += 1;
             }
-            UnsafeRandomAccessIterator::Vec((*this).start.add(p))
+            RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
     }
 
@@ -1060,10 +1018,10 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// live object.
     pub unsafe fn insert_fill(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
+        pos: RandomAccessIteratorUnsafe<T>,
         n: usize,
         value: LvalueRefUnsafe<Const<T>>,
-    ) -> UnsafeRandomAccessIterator<T>
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: CopyConstructibleUnsafe + MoveAssignableUnsafe,
     {
@@ -1073,7 +1031,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             Self::insert_with(LvalueRefUnsafe::bind(this), p, n, |dst| {
                 T::copy_constructor(dst, LvalueRefUnsafe::bind(value.as_const_ptr()))
             });
-            UnsafeRandomAccessIterator::Vec((*this).start.add(p))
+            RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
     }
 
@@ -1082,9 +1040,9 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// list.
     pub unsafe fn insert_list(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
-        list: ParameterObjectUnsafe<UnsafeCxxInitializerList<T>>,
-    ) -> UnsafeRandomAccessIterator<T>
+        pos: RandomAccessIteratorUnsafe<T>,
+        list: ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: CopyConstructibleUnsafe + MoveAssignableUnsafe,
     {
@@ -1093,15 +1051,15 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             let p = Self::position(LvalueRefUnsafe::bind(this), &pos);
             let list = list.as_ptr();
             let (from, n) = (
-                UnsafeCxxInitializerList::<T>::begin(LvalueRefUnsafe::bind(list)),
-                UnsafeCxxInitializerList::<T>::size(LvalueRefUnsafe::bind(list)),
+                CxxInitializerListUnsafe::<T>::begin(LvalueRefUnsafe::bind(list)),
+                CxxInitializerListUnsafe::<T>::size(LvalueRefUnsafe::bind(list)),
             );
             let mut k = 0;
             Self::insert_with(LvalueRefUnsafe::bind(this), p, n, |dst| {
                 T::copy_constructor(dst, LvalueRefUnsafe::bind(from.add(k)));
                 k += 1;
             });
-            UnsafeRandomAccessIterator::Vec((*this).start.add(p))
+            RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
     }
 
@@ -1109,8 +1067,8 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
     /// `this` points to a live vector, and `pos` to one of its elements.
     pub unsafe fn erase(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
-    ) -> UnsafeRandomAccessIterator<T>
+        pos: RandomAccessIteratorUnsafe<T>,
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: MoveAssignableUnsafe,
     {
@@ -1123,12 +1081,12 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             }
             destroy_at_unsafe(start.add(len - 1));
             (*this).len = len - 1;
-            UnsafeRandomAccessIterator::Vec(start.add(p))
+            RandomAccessIteratorUnsafe::Vec(start.add(p))
         }
     }
 }
 
-impl<T, A> ZeroInitializationUnsafe for UnsafeCxxVector<T, A> {
+impl<T, A> ZeroInitializationUnsafe for CxxVectorUnsafe<T, A> {
     unsafe fn zero_init() -> Self {
         Self {
             start: std::ptr::null_mut(),
@@ -1139,11 +1097,11 @@ impl<T, A> ZeroInitializationUnsafe for UnsafeCxxVector<T, A> {
     }
 }
 
-impl<T: 'static, A: 'static> ByteRepr for UnsafeCxxVector<T, A> {}
+impl<T: 'static, A: 'static> ByteRepr for CxxVectorUnsafe<T, A> {}
 
 // TODO: remove, once records and copies of library objects use
 // CopyConstructible instead of Clone.
-impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> Clone for UnsafeCxxVector<T, A> {
+impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> Clone for CxxVectorUnsafe<T, A> {
     fn clone(&self) -> Self {
         unsafe {
             let start = allocate_unsafe::<T>(self.len);
@@ -1161,7 +1119,7 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> Clone for UnsafeC
     }
 }
 
-impl<T: DestructibleUnsafe, A> DestructibleUnsafe for UnsafeCxxVector<T, A> {
+impl<T: DestructibleUnsafe, A> DestructibleUnsafe for CxxVectorUnsafe<T, A> {
     unsafe fn destroy(this: *mut Self) {
         unsafe {
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(this));
@@ -1171,14 +1129,14 @@ impl<T: DestructibleUnsafe, A> DestructibleUnsafe for UnsafeCxxVector<T, A> {
     }
 }
 
-impl<T, A> ConstructorUnsafe<()> for UnsafeCxxVector<T, A> {
+impl<T, A> ConstructorUnsafe<()> for CxxVectorUnsafe<T, A> {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe { Self::set(LvalueRefUnsafe::bind(this), std::ptr::null_mut(), 0, 0) }
     }
 }
 
 impl<T: DefaultConstructibleUnsafe + ZeroInitializationUnsafe, A> ConstructorUnsafe<(usize,)>
-    for UnsafeCxxVector<T, A>
+    for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (n,): (usize,)) {
         unsafe {
@@ -1193,7 +1151,7 @@ impl<T: DefaultConstructibleUnsafe + ZeroInitializationUnsafe, A> ConstructorUns
 }
 
 impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
-    ConstructorUnsafe<(usize, LvalueRefUnsafe<Const<T>>)> for UnsafeCxxVector<T, A>
+    ConstructorUnsafe<(usize, LvalueRefUnsafe<Const<T>>)> for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (n, value): (usize, LvalueRefUnsafe<Const<T>>)) {
         unsafe {
@@ -1208,18 +1166,18 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
 }
 
 impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
-    ConstructorUnsafe<(ParameterObjectUnsafe<UnsafeCxxInitializerList<T>>,)>
-    for UnsafeCxxVector<T, A>
+    ConstructorUnsafe<(ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,)>
+    for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(
         this: *mut Self,
-        (list,): (ParameterObjectUnsafe<UnsafeCxxInitializerList<T>>,),
+        (list,): (ParameterObjectUnsafe<CxxInitializerListUnsafe<T>>,),
     ) {
         unsafe {
             let list = list.as_ptr();
             let (from, n) = (
-                UnsafeCxxInitializerList::<T>::begin(LvalueRefUnsafe::bind(list)),
-                UnsafeCxxInitializerList::<T>::size(LvalueRefUnsafe::bind(list)),
+                CxxInitializerListUnsafe::<T>::begin(LvalueRefUnsafe::bind(list)),
+                CxxInitializerListUnsafe::<T>::size(LvalueRefUnsafe::bind(list)),
             );
             let start = allocate_unsafe::<T>(n);
             for i in 0..n {
@@ -1232,7 +1190,7 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
 }
 
 impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
-    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UnsafeCxxVector<T, A>
+    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxVectorUnsafe<T, A>
 {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         unsafe {
@@ -1242,7 +1200,7 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A>
     }
 }
 
-impl<T, A> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for UnsafeCxxVector<T, A> {
+impl<T, A> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxVectorUnsafe<T, A> {
     unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
         unsafe {
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(src.as_ptr()));
@@ -1251,7 +1209,7 @@ impl<T, A> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for UnsafeCxxVector<T, A>
     }
 }
 
-impl<T: DestructibleUnsafe, A> MoveAssignableUnsafe for UnsafeCxxVector<T, A> {
+impl<T: DestructibleUnsafe, A> MoveAssignableUnsafe for CxxVectorUnsafe<T, A> {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
         unsafe {
             let (start, len, cap) = Self::take(LvalueRefUnsafe::bind(src.as_ptr()));
@@ -1265,7 +1223,7 @@ impl<T: DestructibleUnsafe, A> MoveAssignableUnsafe for UnsafeCxxVector<T, A> {
 }
 
 impl<T: CopyConstructibleUnsafe + DestructibleUnsafe + ZeroInitializationUnsafe, A>
-    CopyAssignableUnsafe for UnsafeCxxVector<T, A>
+    CopyAssignableUnsafe for CxxVectorUnsafe<T, A>
 {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         unsafe {
@@ -1279,7 +1237,7 @@ impl<T: CopyConstructibleUnsafe + DestructibleUnsafe + ZeroInitializationUnsafe,
     }
 }
 
-impl<T, A> SwappableUnsafe for UnsafeCxxVector<T, A> {
+impl<T, A> SwappableUnsafe for CxxVectorUnsafe<T, A> {
     unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
         unsafe {
             let this = this.as_ptr();
@@ -1293,7 +1251,7 @@ impl<T, A> SwappableUnsafe for UnsafeCxxVector<T, A> {
 }
 
 crate::operators_unsafe!(
-    <T: Cpp17EqualityComparableUnsafe, A> UnsafeCxxVector<T, A>,
+    <T: Cpp17EqualityComparableUnsafe, A> CxxVectorUnsafe<T, A>,
     is_equal = |a, b| unsafe {
         let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
         m == n
@@ -1310,7 +1268,7 @@ crate::operators_unsafe!(
 );
 
 crate::operators_unsafe!(
-    <T: LessThanComparableUnsafe, A> UnsafeCxxVector<T, A>,
+    <T: LessThanComparableUnsafe, A> CxxVectorUnsafe<T, A>,
     is_less = |a, b| unsafe {
         let (x, m, y, n) = ((*a).start, (*a).len, (*b).start, (*b).len);
         for i in 0..m.min(n) {
@@ -1331,17 +1289,17 @@ crate::operators_unsafe!(
     },
 );
 
-impl<T, A> CppRange for UnsafeCxxVector<T, A> {
-    type Iter = UnsafeRandomAccessIterator<T>;
+impl<T, A> CppRange for CxxVectorUnsafe<T, A> {
+    type Iter = RandomAccessIteratorUnsafe<T>;
     fn begin(&self) -> Self::Iter {
-        UnsafeRandomAccessIterator::Vec(self.start)
+        RandomAccessIteratorUnsafe::Vec(self.start)
     }
     fn end(&self) -> Self::Iter {
-        UnsafeRandomAccessIterator::Vec(self.start.wrapping_add(self.len))
+        RandomAccessIteratorUnsafe::Vec(self.start.wrapping_add(self.len))
     }
 }
 
-impl<T: 'static, A: 'static> FnPtrArg for UnsafeCxxVector<T, A> {
+impl<T: 'static, A: 'static> FnPtrArg for CxxVectorUnsafe<T, A> {
     #[inline]
     fn to_repr(self) -> ArgRepr {
         ArgRepr::Record(Box::new(self))
@@ -1351,48 +1309,7 @@ impl<T: 'static, A: 'static> FnPtrArg for UnsafeCxxVector<T, A> {
     }
 }
 
-impl<T: ConversionsUnsafe + DestructibleUnsafe + ZeroInitializationUnsafe, A: 'static>
-    ConversionsUnsafe for UnsafeCxxVector<T, A>
-{
-    fn table() -> Table<*mut c_void> {
-        Table {
-            id: TypeId::of::<Self>(),
-            name: "UnsafeCxxVector",
-            arithmetic: None,
-            storage: || Box::into_raw(Box::new(unsafe { Self::zero_init() })).cast(),
-            release: |ptr| unsafe {
-                let object = ptr.cast::<Self>();
-                Self::destroy(object);
-                drop(Box::from_raw(object));
-            },
-            copy: |dst, src| unsafe {
-                let (dst, src) = (dst.cast::<Self>(), src.cast::<Self>());
-                let (from, len) = ((*src).start, (*src).len);
-                let start = allocate_unsafe::<T>(len);
-                let element = T::table();
-                for i in 0..len {
-                    prepare_unsafe(start.add(i));
-                    (element.copy)(start.add(i).cast(), from.add(i).cast());
-                }
-                let (old, old_len, old_cap) = Self::take(LvalueRefUnsafe::bind(dst));
-                destroy_range_unsafe(old, old_len);
-                free_unsafe(old, old_cap);
-                Self::set(LvalueRefUnsafe::bind(dst), start, len, len);
-            },
-            move_from: |dst, src| unsafe {
-                Self::move_assign(
-                    dst.cast::<Self>(),
-                    RvalueRefUnsafe::bind(src.cast::<Self>()),
-                );
-            },
-            constructors: Vec::new(),
-            conversion_functions: Vec::new(),
-            qualification_of: None,
-        }
-    }
-}
-
-impl<T, A> UnsafeCxxVector<T, A> {
+impl<T, A> CxxVectorUnsafe<T, A> {
     unsafe fn set(this: LvalueRefUnsafe<Self>, start: *mut T, len: usize, cap: usize) {
         let this = this.as_ptr();
         unsafe {
@@ -1414,16 +1331,16 @@ impl<T, A> UnsafeCxxVector<T, A> {
 
     unsafe fn position(
         this: LvalueRefUnsafe<Const<Self>>,
-        pos: &UnsafeRandomAccessIterator<T>,
+        pos: &RandomAccessIteratorUnsafe<T>,
     ) -> usize {
         let this = this.as_const_ptr();
-        let UnsafeRandomAccessIterator::Vec(p) = pos;
+        let RandomAccessIteratorUnsafe::Vec(p) = pos;
         let start = unsafe { (*this).start };
         p.addr().wrapping_sub(start.addr()) / std::mem::size_of::<T>().max(1)
     }
 }
 
-impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> {
+impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> {
     unsafe fn copied(src: LvalueRefUnsafe<Const<Self>>) -> (*mut T, usize) {
         let src = src.as_const_ptr();
         unsafe {
@@ -1438,7 +1355,7 @@ impl<T: CopyConstructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T
     }
 }
 
-impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> {
+impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> {
     unsafe fn truncate(this: LvalueRefUnsafe<Self>, n: usize) {
         let this = this.as_ptr();
         unsafe {
@@ -1463,9 +1380,9 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
 
     unsafe fn insert_one<R>(
         this: LvalueRefUnsafe<Self>,
-        pos: UnsafeRandomAccessIterator<T>,
+        pos: RandomAccessIteratorUnsafe<T>,
         value: R,
-    ) -> UnsafeRandomAccessIterator<T>
+    ) -> RandomAccessIteratorUnsafe<T>
     where
         T: ConstructorUnsafe<(R,)> + MoveConstructibleUnsafe + MoveAssignableUnsafe,
     {
@@ -1476,7 +1393,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> UnsafeCxxVector<T, A> 
             Self::insert_with(LvalueRefUnsafe::bind(this), p, 1, |dst| {
                 T::constructor(dst, (value.take().unwrap(),))
             });
-            UnsafeRandomAccessIterator::Vec((*this).start.add(p))
+            RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
     }
 

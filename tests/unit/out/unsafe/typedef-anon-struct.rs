@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
     pub num_extra_zero_runs: i32,
@@ -17,11 +16,10 @@ pub struct Outer_RunInfo {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub runs: UnsafeCxxVector<Outer_RunInfo>,
+    pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -39,12 +37,11 @@ unsafe fn main_0() -> i32 {
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    UnsafeCxxVector::push_back((&mut o.runs).bind_lvalue(), (&mut info).bind_lvalue_const());
-    assert!(((UnsafeCxxVector::size((&mut o.runs).bind_lvalue_const())) == (1_usize)));
-    assert!((((*UnsafeCxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).block_idx) == (1)));
+    CxxVector::push_back((&mut o.runs).bind_lvalue(), (&mut info).bind_lvalue_const());
+    assert!(((CxxVector::size((&mut o.runs).bind_lvalue_const())) == (1_usize)));
+    assert!((((*CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).block_idx) == (1)));
     assert!(
-        (((*UnsafeCxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).num_extra_zero_runs)
-            == (2))
+        (((*CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).num_extra_zero_runs) == (2))
     );
     return 0;
 }

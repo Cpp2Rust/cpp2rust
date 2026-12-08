@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 fn t1() -> *mut ::libc::FILE {
     std::ptr::null_mut()
 }
@@ -26,11 +28,11 @@ unsafe fn f4(a0: *mut ::libc::FILE, a1: i64, a2: i32) -> i32 {
 }
 
 unsafe fn f5(a0: *mut ::libc::c_void, a1: usize, a2: usize, a3: *mut ::libc::FILE) -> usize {
-    libcc2rs::fread_unsafe(a0, a1, a2, a3)
+    c_fread(a0, a1, a2, a3)
 }
 
 unsafe fn f6(a0: *const ::libc::c_void, a1: usize, a2: usize, a3: *mut ::libc::FILE) -> usize {
-    libcc2rs::fwrite_unsafe(a0, a1, a2, a3)
+    c_fwrite(a0, a1, a2, a3)
 }
 
 unsafe fn f7(a0: *mut ::libc::FILE) -> i32 {
@@ -38,15 +40,15 @@ unsafe fn f7(a0: *mut ::libc::FILE) -> i32 {
 }
 
 unsafe fn f8() -> *mut ::libc::FILE {
-    libcc2rs::stdout_unsafe()
+    c_stdout()
 }
 
 unsafe fn f9() -> *mut ::libc::FILE {
-    libcc2rs::stderr_unsafe()
+    c_stderr()
 }
 
 unsafe fn f10() -> *mut ::libc::FILE {
-    libcc2rs::stdin_unsafe()
+    c_stdin()
 }
 
 unsafe fn f11(a0: i32, a1: *mut ::libc::FILE) -> i32 {

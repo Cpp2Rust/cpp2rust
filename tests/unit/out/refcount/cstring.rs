@@ -496,7 +496,7 @@ pub fn test_strrchr_9() {
     );
 }
 pub fn test_strdup_10() {
-    let mut d: Ptr<i8> = libcc2rs::strdup_refcount(Ptr::<i8>::from_string_literal(b"hello"));
+    let mut d: Ptr<i8> = libcc2rs::c_strdup(Ptr::<i8>::from_string_literal(b"hello"));
     assert!(!((d).is_null()));
     assert!(
         ({
@@ -514,7 +514,7 @@ pub fn test_strdup_10() {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d).to_any());
+    libcc2rs::c_free((d).to_any());
     let mut p: Ptr<i8> = Ptr::<i8>::from_string_literal(b"world");
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
         ('a' as i8),
@@ -522,7 +522,7 @@ pub fn test_strdup_10() {
         ('c' as i8),
         ('\0' as i8),
     ])));
-    let mut d2: Ptr<i8> = libcc2rs::strdup_refcount((p).clone());
+    let mut d2: Ptr<i8> = libcc2rs::c_strdup((p).clone());
     assert!(!((d2).is_null()));
     assert!(
         ({
@@ -540,8 +540,8 @@ pub fn test_strdup_10() {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d2).to_any());
-    let mut d3: Ptr<i8> = libcc2rs::strdup_refcount(buf.decay());
+    libcc2rs::c_free((d2).to_any());
+    let mut d3: Ptr<i8> = libcc2rs::c_strdup(buf.decay());
     assert!(!((d3).is_null()));
     assert!(
         ({
@@ -559,7 +559,7 @@ pub fn test_strdup_10() {
             }
         } == 0)
     );
-    libcc2rs::free_refcount((d3).to_any());
+    libcc2rs::c_free((d3).to_any());
 }
 pub fn test_strcspn_11() {
     assert!(
