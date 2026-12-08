@@ -8,26 +8,18 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Inner {
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Outer {
     pub p: *mut Inner,
-}
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
 }
 pub static mut alpha_0: std::cell::LazyCell<Inner> =
     std::cell::LazyCell::new(|| unsafe { Inner { value: 1 } });

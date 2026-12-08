@@ -19,7 +19,7 @@ pub type Tag = u32;
 pub const Tag_TAG_ZERO: Tag = 0;
 pub const Tag_TAG_ONE: Tag = 1;
 pub const Tag_TAG_TWO: Tag = 2;
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Entry {
     #[offset(0)]
@@ -29,12 +29,6 @@ pub struct Entry {
     pub color: Color,
     #[offset(12)]
     pub opt: Option,
-}
-impl IsNothrowMoveConstructible for Entry {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Entry {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_color_0: Value<Color> = Rc::new(RefCell::new(Color_GREEN));

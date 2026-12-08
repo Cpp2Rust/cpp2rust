@@ -10,7 +10,15 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -33,12 +41,6 @@ impl Elem {
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for Elem {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Elem {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

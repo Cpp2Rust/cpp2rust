@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_convertible_to_Meters {
     pub value: i32,
@@ -18,14 +28,18 @@ impl p1_convertible_to_Meters {
         (&raw mut (*this).value).write(v);
     }
 }
-impl IsNothrowMoveConstructible for p1_convertible_to_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_convertible_to_Meters {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
@@ -35,14 +49,10 @@ impl p1_convertible_to_Celsius {
         (&raw mut (*this).degrees).write(d);
     }
 }
-impl IsNothrowMoveConstructible for p1_convertible_to_Celsius {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_convertible_to_Celsius {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_convertible_to_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -85,12 +95,6 @@ comparisons!(
         ))
     },
 );
-impl IsNothrowMoveConstructible for p1_convertible_to_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_convertible_to_Ratio {
-    type Type = TrueType;
-}
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

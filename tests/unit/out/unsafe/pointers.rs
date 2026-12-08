@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Test {
     pub x: i32,
 }
@@ -25,12 +27,6 @@ impl Test {
     pub unsafe fn update(this: *mut Self, mut x: i32, mut y: i32) {
         (*this).x = ((x) + (y));
     }
-}
-impl IsNothrowMoveConstructible for Test {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Test {
-    type Type = TrueType;
 }
 pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;

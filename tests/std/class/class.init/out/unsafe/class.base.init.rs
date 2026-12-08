@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     pub first: i32,
@@ -19,12 +29,6 @@ impl p13_3_member_reads_earlier_member_Pair {
         (&raw mut (*this).first).write(first);
         (&raw mut (*this).second).write((((*this).first) + (1)));
     }
-}
-impl IsNothrowMoveConstructible for p13_3_member_reads_earlier_member_Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p13_3_member_reads_earlier_member_Pair {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     object!(

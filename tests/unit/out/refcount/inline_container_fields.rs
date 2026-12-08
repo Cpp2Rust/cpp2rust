@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -29,13 +39,17 @@ impl Elem {
         DefaultConstructible::default_constructor((field_ptr!(this, coeffs)));
     }
 }
-impl IsNothrowMoveConstructible for Elem {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Elem {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -72,12 +86,6 @@ impl State {
         DefaultConstructible::default_constructor((field_ptr!(this, elems)));
         DefaultConstructible::default_constructor((field_ptr!(this, rows)));
     }
-}
-impl IsNothrowMoveConstructible for State {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for State {
-    type Type = TrueType;
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
@@ -175,7 +183,9 @@ thread_local!(
 thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]
@@ -221,12 +231,6 @@ impl Default for Counted {
     fn default() -> Self {
         { Counted { v: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Counted {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

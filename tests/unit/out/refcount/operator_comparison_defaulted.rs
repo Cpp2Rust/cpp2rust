@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Eq {
     #[offset(0)]
@@ -25,13 +27,9 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for Eq {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Eq {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Cmp {
     #[offset(0)]
@@ -86,13 +84,9 @@ comparisons!(
         ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for Cmp {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cmp {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Both {
     #[offset(0)]
@@ -135,13 +129,9 @@ comparisons!(
         ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for Both {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Both {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct OrdOnly {
     #[offset(0)]
@@ -176,13 +166,9 @@ comparisons!(
         libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
     },
 );
-impl IsNothrowMoveConstructible for OrdOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for OrdOnly {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
@@ -225,13 +211,9 @@ comparisons!(
         ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -286,13 +268,9 @@ comparisons!(
         ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Secondary {
     #[offset(0)]
@@ -342,13 +320,7 @@ comparisons!(
         ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for Secondary {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Secondary {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct PtrMember {
     #[offset(0)]
@@ -395,12 +367,6 @@ comparisons!(
         ({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for PtrMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for PtrMember {
-    type Type = TrueType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

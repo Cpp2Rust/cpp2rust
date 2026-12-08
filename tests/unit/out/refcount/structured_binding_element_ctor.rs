@@ -12,7 +12,9 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Elem >>)]
 #[constructor(constructor_3, RvalueRef<Elem >)]
@@ -37,13 +39,10 @@ impl Elem {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Elem {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Elem {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 #[byte_size(8)]
 pub struct Two {
@@ -55,12 +54,6 @@ pub struct Two {
     pub b: Elem,
 }
 impl Two {}
-impl IsNothrowMoveConstructible for Two {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Two {
-    type Type = TrueType;
-}
 pub fn make_two_2(__return: Ptr<Two>) {
     {
         Elem::constructor_1(field_ptr!(__return.clone(), a), 1);

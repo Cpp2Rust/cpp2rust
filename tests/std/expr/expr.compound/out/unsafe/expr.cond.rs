@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn second_or_null_0(mut choose_second: bool) -> DataMemberPointer {
     return if choose_second {
@@ -53,8 +49,16 @@ pub unsafe fn test_1() {
 pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -76,12 +80,6 @@ impl p7_1_class_prvalue_operands_S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_1_class_prvalue_operands_S {
-    type Type = TrueType;
-}
 pub unsafe fn make_3(__return: *mut p7_1_class_prvalue_operands_S, mut v: i32) {
     p7_1_class_prvalue_operands_S::constructor_1(__return, v);
     return;
@@ -98,7 +96,15 @@ pub unsafe fn read_5(s: *const p7_1_class_prvalue_operands_S) -> i32 {
     return (*s).value;
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]
@@ -113,12 +119,6 @@ impl p7_1_class_prvalue_operands_Holder {
             p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*this).held, 4);
         };
     }
-}
-impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_1_class_prvalue_operands_Holder {
-    type Type = TrueType;
 }
 pub unsafe fn test_6() {
     let mut yes: bool = true;

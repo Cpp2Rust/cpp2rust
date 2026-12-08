@@ -12,7 +12,16 @@ pub fn foo_0(mut a: i32, mut b: i32) -> i32 {
 pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     return ({ a } == { b });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Bar {
@@ -28,12 +37,6 @@ impl Constructor<()> for Bar {
     fn constructor(this: Ptr<Self>, _: ()) {
         Bar::constructor_1(this.clone(), 1);
     }
-}
-impl IsNothrowMoveConstructible for Bar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bar {
-    type Type = TrueType;
 }
 thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(0));
@@ -63,7 +66,17 @@ pub fn shifted_8(mut x: i32, mut y: i32) -> i32 {
 pub fn first_9(r: Ptr<i32>) -> i32 {
     return (elem!(r, 0).read());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Holder_int_ {
@@ -74,12 +87,6 @@ impl Holder_int_ {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-}
-impl IsNothrowMoveConstructible for Holder_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder_int_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

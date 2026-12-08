@@ -9,25 +9,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 5_usize });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub static mut table_size_1: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 256_usize });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Table_char_ {}
-impl IsNothrowMoveConstructible for Table_char_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Table_char_ {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

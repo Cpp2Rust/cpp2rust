@@ -23,7 +23,9 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
     return ((x) / (2_f64));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Flag {
     pub v: i32,
 }
@@ -31,12 +33,6 @@ impl Flag {
     pub unsafe fn to_bool(this: *const Self) -> bool {
         return (((*this).v) != (0));
     }
-}
-impl IsNothrowMoveConstructible for Flag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Flag {
-    type Type = TrueType;
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
     assert!(Flag::to_bool(&raw const f,));
@@ -55,7 +51,9 @@ pub unsafe fn imm_7(mut b: bool) -> bool {
     return b;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct P {
     pub v: i32,
 }
@@ -63,12 +61,6 @@ impl P {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).v;
     }
-}
-impl IsNothrowMoveConstructible for P {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for P {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

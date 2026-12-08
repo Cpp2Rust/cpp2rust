@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -18,12 +20,6 @@ impl Pair {
         return (((*this).x) < ((*other).x))
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

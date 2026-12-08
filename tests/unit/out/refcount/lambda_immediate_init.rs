@@ -9,7 +9,16 @@ use std::rc::{Rc, Weak};
 pub fn pick_0(mut x: i32) -> i32 {
     return x;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct S {
@@ -39,12 +48,6 @@ impl Default for S {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 thread_local!(
     pub static g_1: Value<i32> = Rc::new(RefCell::new(

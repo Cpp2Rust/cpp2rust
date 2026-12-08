@@ -6,28 +6,20 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct A {}
-impl IsNothrowMoveConstructible for A {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for A {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct D {}
 impl D {
     pub fn operator_call(this: Ptr<Self>, mut ptr: Ptr<A>) {
         ptr.delete();
     }
-}
-impl IsNothrowMoveConstructible for D {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for D {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

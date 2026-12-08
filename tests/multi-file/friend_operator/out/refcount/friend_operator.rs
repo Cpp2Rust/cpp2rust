@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -20,12 +22,6 @@ comparisons!(
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

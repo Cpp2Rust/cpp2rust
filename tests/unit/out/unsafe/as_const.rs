@@ -11,7 +11,9 @@ pub type Overload = u32;
 pub const Overload_kMutableOverload: Overload = 1;
 pub const Overload_kConstOverload: Overload = 2;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -28,12 +30,6 @@ impl S {
     pub unsafe fn value_ref_4(this: *const Self) -> *const i32 {
         return &(*this).v;
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub unsafe fn g_0(_a0: *mut S) -> Overload {
     return Overload_kMutableOverload;

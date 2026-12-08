@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p1_null_distinct_from_first_member_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p1_null_distinct_from_first_member_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_null_distinct_from_first_member_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();

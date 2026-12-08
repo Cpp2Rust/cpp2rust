@@ -9,27 +9,19 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static c_0: Value<usize> = Rc::new(RefCell::new(5_usize));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct S {}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 thread_local!(
     pub static table_size_1: Value<usize> = Rc::new(RefCell::new(256_usize));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Table_char_ {}
-impl IsNothrowMoveConstructible for Table_char_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Table_char_ {
-    type Type = TrueType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

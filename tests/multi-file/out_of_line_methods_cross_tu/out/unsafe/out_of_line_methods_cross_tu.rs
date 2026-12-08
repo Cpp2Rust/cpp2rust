@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 pub struct S {
     pub v: i32,
@@ -18,64 +28,55 @@ impl S {
         return (*this).v;
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
 pub struct M {
     pub v: i32,
 }
 impl M {}
-impl IsNothrowMoveConstructible for M {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for M {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 pub struct D {
     pub n: i32,
     pub p: *mut i32,
 }
 impl D {}
-impl IsNothrowMoveConstructible for D {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for D {
-    type Type = TrueType;
-}
 pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultInitializable,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
-impl IsNothrowMoveConstructible for Derived {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Derived {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub unsafe fn pair_diff_0(mut p: *const Pair) -> i32 {
     return (((*p).first) - ((*p).second));

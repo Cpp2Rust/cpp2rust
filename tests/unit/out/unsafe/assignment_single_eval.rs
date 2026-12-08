@@ -735,37 +735,25 @@ pub unsafe fn test_reference_members_9() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Slot_6 {
     pub value: *mut u32,
 }
-impl IsNothrowMoveConstructible for Slot_6 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_6 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Slot_8 {
     pub value: *mut i16,
 }
-impl IsNothrowMoveConstructible for Slot_8 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_8 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Slot_10 {
     pub value: *mut i32,
-}
-impl IsNothrowMoveConstructible for Slot_10 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_10 {
-    type Type = TrueType;
 }
 pub unsafe fn test_pointer_elements_11() {
     let mut index: i32 = 0;
@@ -806,15 +794,11 @@ pub unsafe fn test_pointer_elements_11() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Holder_12 {
     pub p: *mut i32,
-}
-impl IsNothrowMoveConstructible for Holder_12 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder_12 {
-    type Type = TrueType;
 }
 pub unsafe fn test_reference_pointer_13() {
     let mut p: *mut Node_14 = std::ptr::null_mut();
@@ -836,15 +820,11 @@ pub unsafe fn test_reference_pointer_13() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Node_14 {
     pub link: *mut *mut Node_14,
-}
-impl IsNothrowMoveConstructible for Node_14 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Node_14 {
-    type Type = TrueType;
 }
 pub unsafe fn test_reference_subfields_15() {
     let mut index: Index_16 = Index_16 { value: 0_u32 };
@@ -907,48 +887,32 @@ pub unsafe fn test_reference_subfields_18() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Index_16 {
     pub value: u32,
 }
-impl IsNothrowMoveConstructible for Index_16 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_16 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Slot_17 {
     pub ref_: *mut Index_16,
 }
-impl IsNothrowMoveConstructible for Slot_17 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_17 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Index_19 {
     pub value: i16,
 }
-impl IsNothrowMoveConstructible for Index_19 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_19 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Slot_20 {
     pub ref_: *mut Index_19,
-}
-impl IsNothrowMoveConstructible for Slot_20 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_20 {
-    type Type = TrueType;
 }
 pub unsafe fn test_captured_alias_21() {
     let mut x: i16 = 10_i16;
@@ -984,26 +948,18 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
     return ((assigned) + (*stored));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for GlobalRecord_Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for GlobalRecord_Inner {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
-}
-impl IsNothrowMoveConstructible for GlobalRecord {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for GlobalRecord {
-    type Type = TrueType;
 }
 pub static mut global_record_25: std::cell::LazyCell<GlobalRecord> =
     std::cell::LazyCell::new(|| unsafe {
@@ -1240,31 +1196,25 @@ pub unsafe fn test_borrows_29() {
 static mut promoted_30: std::cell::LazyCell<i16> = std::cell::LazyCell::new(|| unsafe { 10_i16 });
 static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Record_32 {
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for Record_32 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Record_32 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Link_33 {
     pub next: *mut Link_33,
-}
-impl IsNothrowMoveConstructible for Link_33 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Link_33 {
-    type Type = TrueType;
 }
 pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
@@ -1272,12 +1222,6 @@ impl IndexedBinding {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))[(0) as usize])
                 as usize];
     }
-}
-impl IsNothrowMoveConstructible for IndexedBinding {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for IndexedBinding {
-    type Type = TrueType;
 }
 pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
@@ -1469,17 +1413,13 @@ pub static mut global_array_45: std::cell::LazyCell<[u32; 3]> =
 pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct IndexedMember {
     pub key: i32,
     pub value: u32,
     pub promoted: i16,
-}
-impl IsNothrowMoveConstructible for IndexedMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for IndexedMember {
-    type Type = TrueType;
 }
 pub static mut global_members_47: std::cell::LazyCell<[IndexedMember; 2]> =
     std::cell::LazyCell::new(|| unsafe {
@@ -1710,15 +1650,11 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
         [(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_52)).as_mut_ptr()]
     });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
-}
-impl IsNothrowMoveConstructible for PointerSelector {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for PointerSelector {
-    type Type = TrueType;
 }
 pub static mut scoped_record_54: std::cell::LazyCell<PointerSelector> =
     std::cell::LazyCell::new(|| unsafe {
@@ -1947,7 +1883,17 @@ pub unsafe fn test_stable_containers_58() {
     );
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -1959,23 +1905,13 @@ impl Counts_59 {
         DefaultConstructible::default_constructor((&raw mut (*this).counts));
     }
 }
-impl IsNothrowMoveConstructible for Counts_59 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counts_59 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair_60 {
     pub u: u32,
     pub f: i32,
-}
-impl IsNothrowMoveConstructible for Pair_60 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair_60 {
-    type Type = TrueType;
 }
 pub unsafe fn test_library_call_61() {
     let mut n: i32 = 0;
@@ -2248,27 +2184,19 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Index_62 {
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for Index_62 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_62 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,
-}
-impl IsNothrowMoveConstructible for Owner_63 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner_63 {
-    type Type = TrueType;
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const global_22);

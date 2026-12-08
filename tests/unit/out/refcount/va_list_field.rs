@@ -24,7 +24,15 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     }
     return total;
 }
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Copyable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]
@@ -43,12 +51,6 @@ impl Destructible for Guard_1 {
     fn destroy(this: Ptr<Self>) {
         if this.with(|__s| __s.active) {}
     }
-}
-impl IsNothrowMoveConstructible for Guard_1 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard_1 {
-    type Type = TrueType;
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
@@ -70,18 +72,12 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     return total;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]
     #[byte_size(8)]
     pub ap: Ptr<Ptr<VaArg>>,
-}
-impl IsNothrowMoveConstructible for Cursor_3 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cursor_3 {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

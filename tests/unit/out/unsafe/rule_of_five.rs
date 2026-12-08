@@ -11,7 +11,11 @@ pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
+#[derive(
+    CppRecord, DefaultConstructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 #[constructor(constructor_3, RvalueRef<Buffer >)]
@@ -115,12 +119,6 @@ impl MoveAssignable for Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
         return &mut (*this);
     }
-}
-impl IsNothrowMoveConstructible for Buffer {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Buffer {
-    type Type = TrueType;
 }
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
     object!(b, Buffer::constructor_1(size));

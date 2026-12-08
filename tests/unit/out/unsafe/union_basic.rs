@@ -8,39 +8,27 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union basic {
     pub i: i32,
     pub f: f32,
 }
-impl IsNothrowMoveConstructible for basic {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for basic {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union empty {
     __empty: u8,
 }
-impl IsNothrowMoveConstructible for empty {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for empty {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union underscores {
     pub __: i32,
     pub ___: f64,
-}
-impl IsNothrowMoveConstructible for underscores {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for underscores {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {
@@ -95,15 +83,11 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union anon_0 {
     pub ai: i32,
     pub af: f32,
-}
-impl IsNothrowMoveConstructible for anon_0 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_0 {
-    type Type = TrueType;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

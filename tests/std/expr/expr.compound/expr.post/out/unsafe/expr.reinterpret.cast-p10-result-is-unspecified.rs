@@ -8,28 +8,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HasTwoInts {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct AlsoHasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for AlsoHasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for AlsoHasTwoInts {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

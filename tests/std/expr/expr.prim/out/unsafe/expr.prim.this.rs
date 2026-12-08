@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_default_member_initializer_names_object_Holder {
     pub self_: *mut p1_default_member_initializer_names_object_Holder,
@@ -22,12 +32,6 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!((((*(*this).self_).value) == (value)));
     }
 }
-impl IsNothrowMoveConstructible for p1_default_member_initializer_names_object_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_default_member_initializer_names_object_Holder {
-    type Type = TrueType;
-}
 pub unsafe fn test_0() {
     object!(
         holder,
@@ -36,7 +40,17 @@ pub unsafe fn test_0() {
     assert!(((holder.value) == (4)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_mem_initializer_names_object_Holder {
     pub self_: *mut p1_mem_initializer_names_object_Holder,
@@ -51,12 +65,6 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((((*this).value) == ((value) + (1))));
     }
 }
-impl IsNothrowMoveConstructible for p1_mem_initializer_names_object_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_mem_initializer_names_object_Holder {
-    type Type = TrueType;
-}
 pub unsafe fn test_1() {
     object!(
         holder,
@@ -65,7 +73,9 @@ pub unsafe fn test_1() {
     assert!(((holder.value) == (5)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     pub value: i32,
     pub next: *mut p1_this_is_a_copy_of_the_pointer_Node,
@@ -78,12 +88,6 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         (*cursor) = (*this).next;
         return (*this).value;
     }
-}
-impl IsNothrowMoveConstructible for p1_this_is_a_copy_of_the_pointer_Node {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_this_is_a_copy_of_the_pointer_Node {
-    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut second: p1_this_is_a_copy_of_the_pointer_Node = p1_this_is_a_copy_of_the_pointer_Node {

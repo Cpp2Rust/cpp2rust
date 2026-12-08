@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -24,12 +32,6 @@ impl Destructible for Guard {
     fn destroy(this: Ptr<Self>) {
         printf!(b"%d ", this.with(|__s| __s.digit));
     }
-}
-impl IsNothrowMoveConstructible for Guard {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard {
-    type Type = TrueType;
 }
 pub fn step_0(i: Ptr<i32>) {
     printf!(b"9 ");

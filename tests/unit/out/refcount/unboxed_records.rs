@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -14,13 +16,7 @@ pub struct Inner {
     #[offset(4)]
     pub b: i32,
 }
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(48)]
 pub struct Cookie {
     #[offset(0)]
@@ -39,13 +35,16 @@ pub struct Cookie {
     #[array_len(4)]
     pub arr: Box<[i32]>,
 }
-impl IsNothrowMoveConstructible for Cookie {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cookie {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Counter {
@@ -66,12 +65,6 @@ impl Default for Counter {
     fn default() -> Self {
         { Counter { n: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counter {
-    type Type = TrueType;
 }
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);

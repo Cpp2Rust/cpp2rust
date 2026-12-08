@@ -12,7 +12,10 @@ pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
 pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -31,12 +34,6 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = FalseType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

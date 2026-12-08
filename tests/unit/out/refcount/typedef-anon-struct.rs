@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Outer_RunInfo {
     #[offset(0)]
@@ -14,13 +16,17 @@ pub struct Outer_RunInfo {
     #[offset(4)]
     pub num_extra_zero_runs: i32,
 }
-impl IsNothrowMoveConstructible for Outer_RunInfo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer_RunInfo {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -34,12 +40,6 @@ impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
         DefaultConstructible::default_constructor((field_ptr!(this, runs)));
     }
-}
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

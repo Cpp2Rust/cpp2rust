@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(24)]
 pub struct Vtable {
     #[offset(0)]
@@ -18,12 +18,6 @@ pub struct Vtable {
     #[offset(16)]
     #[byte_size(8)]
     pub destroy: FnPtr<fn(AnyPtr)>,
-}
-impl IsNothrowMoveConstructible for Vtable {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Vtable {
-    type Type = TrueType;
 }
 thread_local!(
     pub static storage_0: Value<i32> = Rc::new(RefCell::new(0_i32));

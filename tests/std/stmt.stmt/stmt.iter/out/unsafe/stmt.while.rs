@@ -10,7 +10,17 @@ use std::rc::Rc;
 pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -30,12 +40,6 @@ impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBoo
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
@@ -65,7 +69,17 @@ pub unsafe fn test_2() {
 pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -85,12 +99,6 @@ impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    type Type = TrueType;
 }
 pub unsafe fn test_5() {
     let mut remaining: i32 = 3;

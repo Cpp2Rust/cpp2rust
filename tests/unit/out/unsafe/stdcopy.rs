@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
@@ -17,12 +27,6 @@ impl Degrees {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
-}
-impl IsNothrowMoveConstructible for Degrees {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Degrees {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

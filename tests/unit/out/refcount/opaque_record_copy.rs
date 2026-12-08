@@ -6,16 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Probe {}
-impl IsNothrowMoveConstructible for Probe {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Probe {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Wrapper_Probe_ {
     #[offset(0)]
@@ -23,12 +21,6 @@ pub struct Wrapper_Probe_ {
     pub base_: Probe,
     #[offset(4)]
     pub tag: i32,
-}
-impl IsNothrowMoveConstructible for Wrapper_Probe_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Wrapper_Probe_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

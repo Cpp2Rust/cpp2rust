@@ -30,17 +30,13 @@ pub fn more_refs_0(x1: i32, x2: i32, r1: Ptr<i32>, r2: Ptr<i32>) {
     };
     r1.write((rx2.read()));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Val {
     #[offset(0)]
     pub x: i32,
-}
-impl IsNothrowMoveConstructible for Val {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Val {
-    type Type = TrueType;
 }
 pub fn sum_1(mut a: Val, mut b: Val) -> i32 {
     return (a.x + b.x);

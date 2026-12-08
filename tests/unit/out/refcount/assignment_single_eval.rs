@@ -810,44 +810,26 @@ pub fn test_reference_members_9() {
         (*other.borrow())
     );
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Slot_6 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<u32>,
 }
-impl IsNothrowMoveConstructible for Slot_6 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_6 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Slot_8 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<i16>,
 }
-impl IsNothrowMoveConstructible for Slot_8 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_8 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Slot_10 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<i32>,
-}
-impl IsNothrowMoveConstructible for Slot_10 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_10 {
-    type Type = TrueType;
 }
 pub fn test_pointer_elements_11() {
     let index: Value<i32> = Rc::new(RefCell::new(0));
@@ -907,18 +889,12 @@ pub fn test_pointer_elements_11() {
     };
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Holder_12 {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Ptr<i32>,
-}
-impl IsNothrowMoveConstructible for Holder_12 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder_12 {
-    type Type = TrueType;
 }
 pub fn test_reference_pointer_13() {
     let p: Value<Ptr<Node_14>> = Rc::new(RefCell::new(Ptr::<Node_14>::null()));
@@ -947,18 +923,12 @@ pub fn test_reference_pointer_13() {
         (({ (result).clone() } == { (second.as_pointer()) }) as i32)
     );
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Node_14 {
     #[offset(0)]
     #[byte_size(8)]
     pub link: Ptr<Ptr<Node_14>>,
-}
-impl IsNothrowMoveConstructible for Node_14 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Node_14 {
-    type Type = TrueType;
 }
 pub fn test_reference_subfields_15() {
     let index: Value<Index_16> = Rc::new(RefCell::new(Index_16 { value: 0_u32 }));
@@ -1050,55 +1020,35 @@ pub fn test_reference_subfields_18() {
         ({ (*other.borrow()).value } as i32)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Index_16 {
     #[offset(0)]
     pub value: u32,
 }
-impl IsNothrowMoveConstructible for Index_16 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_16 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Slot_17 {
     #[offset(0)]
     #[byte_size(8)]
     pub ref_: Ptr<Index_16>,
 }
-impl IsNothrowMoveConstructible for Slot_17 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_17 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(2)]
 pub struct Index_19 {
     #[offset(0)]
     pub value: i16,
 }
-impl IsNothrowMoveConstructible for Index_19 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_19 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Slot_20 {
     #[offset(0)]
     #[byte_size(8)]
     pub ref_: Ptr<Index_19>,
-}
-impl IsNothrowMoveConstructible for Slot_20 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Slot_20 {
-    type Type = TrueType;
 }
 pub fn test_captured_alias_21() {
     let x: Value<i16> = Rc::new(RefCell::new(10_i16));
@@ -1135,30 +1085,22 @@ pub fn observe_global_23(mut assigned: i32) -> i32 {
 pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     return ({ assigned } + { (stored.read()) });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
     #[offset(0)]
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for GlobalRecord_Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for GlobalRecord_Inner {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct GlobalRecord {
     #[offset(0)]
     #[byte_size(4)]
     pub inner: GlobalRecord_Inner,
-}
-impl IsNothrowMoveConstructible for GlobalRecord {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for GlobalRecord {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_record_25: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
@@ -1408,36 +1350,28 @@ thread_local!(
 thread_local!(
     static flag_31: Value<bool> = Rc::new(RefCell::new(false));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Record_32 {
     #[offset(0)]
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for Record_32 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Record_32 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Link_33 {
     #[offset(0)]
     #[byte_size(8)]
     pub next: Ptr<Link_33>,
 }
-impl IsNothrowMoveConstructible for Link_33 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Link_33 {
-    type Type = TrueType;
-}
 thread_local!(
     pub static selected_values_34: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
@@ -1449,12 +1383,6 @@ impl IndexedBinding {
             }),
         );
     }
-}
-impl IsNothrowMoveConstructible for IndexedBinding {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for IndexedBinding {
-    type Type = TrueType;
 }
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
@@ -1688,7 +1616,9 @@ thread_local!(
         Box::new([20_u32, 30_u32]),
     ])));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct IndexedMember {
     #[offset(0)]
@@ -1697,12 +1627,6 @@ pub struct IndexedMember {
     pub value: u32,
     #[offset(8)]
     pub promoted: i16,
-}
-impl IsNothrowMoveConstructible for IndexedMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for IndexedMember {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_members_47: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
@@ -2055,18 +1979,12 @@ thread_local!(
         scoped_values_52.with(|v| v.decay()),
     ])));
 );
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct PointerSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Ptr<u32>,
-}
-impl IsNothrowMoveConstructible for PointerSelector {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for PointerSelector {
-    type Type = TrueType;
 }
 thread_local!(
     pub static scoped_record_54: Value<PointerSelector> = Rc::new(RefCell::new(PointerSelector {
@@ -2399,7 +2317,17 @@ pub fn test_stable_containers_58() {
     });
     printf!(b"nonflat values %u %u\n", iterator_value, mapped_value);
 }
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -2414,25 +2342,15 @@ impl Counts_59 {
         DefaultConstructible::default_constructor((field_ptr!(this, counts)));
     }
 }
-impl IsNothrowMoveConstructible for Counts_59 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counts_59 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair_60 {
     #[offset(0)]
     pub u: u32,
     #[offset(4)]
     pub f: i32,
-}
-impl IsNothrowMoveConstructible for Pair_60 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair_60 {
-    type Type = TrueType;
 }
 pub fn test_library_call_61() {
     let n: Value<i32> = Rc::new(RefCell::new(0));
@@ -2737,19 +2655,15 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Index_62 {
     #[offset(0)]
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for Index_62 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Index_62 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(12)]
 pub struct Owner_63 {
     #[offset(0)]
@@ -2758,12 +2672,6 @@ pub struct Owner_63 {
     pub values: Box<[i32]>,
     #[offset(8)]
     pub index: i32,
-}
-impl IsNothrowMoveConstructible for Owner_63 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner_63 {
-    type Type = TrueType;
 }
 pub fn __cpp2rust_init_globals() {
     let _ = global_22.with(|_| ());

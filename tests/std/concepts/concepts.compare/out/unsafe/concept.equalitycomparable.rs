@@ -10,7 +10,9 @@ use std::rc::Rc;
 pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
@@ -29,12 +31,6 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for p1_3_not_equal_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_3_not_equal_Meters {
-    type Type = TrueType;
-}
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
@@ -48,7 +44,9 @@ pub unsafe fn test_1() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
@@ -75,12 +73,6 @@ comparisons!(
         !(p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs))
     },
 );
-impl IsNothrowMoveConstructible for p1_2_reversed_operands_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_2_reversed_operands_Meters {
-    type Type = TrueType;
-}
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     assert!(p1_2_reversed_operands_Meters::operator_eq(
@@ -95,7 +87,9 @@ pub unsafe fn test_2() {
     assert!(!(p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut 4,)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_different_types_Meters {
     pub value: i32,
 }
@@ -120,12 +114,6 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
-impl IsNothrowMoveConstructible for p1_different_types_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_different_types_Meters {
-    type Type = TrueType;
-}
 pub unsafe fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
         Constructor::constructor(
@@ -183,7 +171,9 @@ pub unsafe fn test_3() {
     ));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_not_equal_only_Code {
     pub value: i32,
 }
@@ -197,12 +187,6 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for p1_not_equal_only_Code {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_not_equal_only_Code {
-    type Type = TrueType;
-}
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };

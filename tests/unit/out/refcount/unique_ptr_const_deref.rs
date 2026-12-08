@@ -6,7 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -20,12 +23,6 @@ impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, val).write(None);
     }
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = FalseType;
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
     return (h.with(|__s| __s.val.clone()).as_pointer().read());

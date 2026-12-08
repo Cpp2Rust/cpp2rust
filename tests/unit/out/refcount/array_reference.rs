@@ -59,19 +59,15 @@ pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: Ptr<i32>) {
 pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     return (s).clone();
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
-}
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
 }
 pub fn sum_points_11(p: Ptr<Point>) -> i32 {
     return ({

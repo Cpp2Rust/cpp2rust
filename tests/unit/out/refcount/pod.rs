@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct POD {
     #[offset(0)]
@@ -15,12 +17,6 @@ pub struct POD {
     pub x2: i32,
     #[offset(8)]
     pub x3: i32,
-}
-impl IsNothrowMoveConstructible for POD {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for POD {
-    type Type = TrueType;
 }
 pub fn PODIncrement_0(pod: Ptr<POD>) {
     {

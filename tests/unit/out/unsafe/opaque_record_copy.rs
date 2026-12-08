@@ -8,25 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Probe {}
-impl IsNothrowMoveConstructible for Probe {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Probe {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Wrapper_Probe_ {
     pub base_: Probe,
     pub tag: i32,
-}
-impl IsNothrowMoveConstructible for Wrapper_Probe_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Wrapper_Probe_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

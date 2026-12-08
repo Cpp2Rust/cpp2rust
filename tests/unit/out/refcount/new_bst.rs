@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(24)]
 pub struct node_t {
     #[offset(0)]
@@ -17,12 +17,6 @@ pub struct node_t {
     pub right: Ptr<node_t>,
     #[offset(16)]
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for node_t {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for node_t {
-    type Type = TrueType;
 }
 pub fn find_0(mut node: Ptr<node_t>, mut value: i32) -> Ptr<node_t> {
     if ({ value } < { node.with(|__s| __s.value) })

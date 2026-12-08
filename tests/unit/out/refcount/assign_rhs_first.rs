@@ -15,18 +15,12 @@ pub fn advance_1() -> i32 {
     });
     return 10;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Ptr<i32>,
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub fn by_ref_2(r: Ptr<Ptr<i32>>) {
     let __rhs = ({ advance_1() });

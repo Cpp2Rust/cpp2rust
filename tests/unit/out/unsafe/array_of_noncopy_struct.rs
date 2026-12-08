@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -21,12 +31,6 @@ impl NonCopy {
         DefaultConstructible::default_constructor((&raw mut (*this).data));
         (&raw mut (*this).tag).write(0);
     }
-}
-impl IsNothrowMoveConstructible for NonCopy {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonCopy {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

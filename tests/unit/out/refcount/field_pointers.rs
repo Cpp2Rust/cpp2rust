@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -16,13 +16,9 @@ pub struct Inner {
     #[array_len(8)]
     pub name: Box<[i8]>,
 }
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Header {
     #[offset(0)]
@@ -30,13 +26,17 @@ pub struct Header {
     #[offset(4)]
     pub size: i16,
 }
-impl IsNothrowMoveConstructible for Header {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Header {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -86,12 +86,6 @@ impl Outer {
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
-}
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
     p.write(value);

@@ -8,41 +8,33 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_HasTwoInts {
-    type Type = TrueType;
-}
 pub static mut count_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_
 {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_ { type Type = TrueType; }
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_ { type Type = TrueType; }
 pub static mut count_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_
 {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_ { type Type = TrueType; }
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_ { type Type = TrueType; }
 pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {
-    type Type = TrueType;
-}
 pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)).prefix_inc();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)) == (1)));

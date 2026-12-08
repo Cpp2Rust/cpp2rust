@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
@@ -25,12 +33,6 @@ impl Destructible for Element {
             this.with(|__s| __s.value)
         );
     }
-}
-impl IsNothrowMoveConstructible for Element {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Element {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

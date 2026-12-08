@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(16)]
 pub struct Complex {
     #[offset(0)]
     pub re: f64,
     #[offset(8)]
     pub img: f64,
-}
-impl IsNothrowMoveConstructible for Complex {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Complex {
-    type Type = TrueType;
 }
 pub fn Product_0(mut z1: Complex, mut z2: Complex) -> Complex {
     let mut ac: f64 = (z1.re * z2.re);

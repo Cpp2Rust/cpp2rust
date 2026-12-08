@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct Triple {
     #[offset(0)]
@@ -15,12 +17,6 @@ pub struct Triple {
     pub b: bool,
     #[offset(8)]
     pub c: i32,
-}
-impl IsNothrowMoveConstructible for Triple {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Triple {
-    type Type = TrueType;
 }
 pub fn sum_0(t: Ptr<Triple>) -> i32 {
     let __decomp_1: Ptr<Triple> = (t).clone();

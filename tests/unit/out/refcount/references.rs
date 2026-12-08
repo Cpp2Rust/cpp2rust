@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Pair {
     #[offset(0)]
@@ -18,24 +18,12 @@ pub struct Pair {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Nested {
     #[offset(0)]
     #[byte_size(16)]
     pub p: Pair,
-}
-impl IsNothrowMoveConstructible for Nested {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Nested {
-    type Type = TrueType;
 }
 thread_local!(
     pub static calls_0: Value<i32> = Rc::new(RefCell::new(0));

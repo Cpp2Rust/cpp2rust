@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_as_const_Counter {
     #[offset(0)]
@@ -19,12 +21,6 @@ impl p1_as_const_Counter {
     pub fn get_2(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.value);
     }
-}
-impl IsNothrowMoveConstructible for p1_as_const_Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_as_const_Counter {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let number: Value<i32> = Rc::new(RefCell::new(3));

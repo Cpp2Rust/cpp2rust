@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, i32 , Pointer<S >)]
 #[constructor(constructor_3, i32 , Pointer<Const<S >>)]
@@ -100,16 +109,20 @@ impl S {
         return true;
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn bump_0(mut p: Ptr<S>) {
     field!(p, a_).with_mut(|__v| __v.postfix_inc());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct D {
@@ -123,12 +136,6 @@ impl D {
             field!(this, a_).with_mut(|__v| *__v = *__v * 2)
         };
     }
-}
-impl IsNothrowMoveConstructible for D {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for D {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

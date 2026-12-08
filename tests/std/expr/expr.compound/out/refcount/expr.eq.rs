@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p4_1_both_null_HasTwoInts {
     #[offset(0)]
@@ -14,31 +16,21 @@ pub struct p4_1_both_null_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p4_1_both_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_1_both_null_HasTwoInts {
-    type Type = TrueType;
-}
 pub fn test_0() {
     let mut first_null: DataMemberPointer = DataMemberPointer::null();
     let mut second_null: DataMemberPointer = DataMemberPointer::null();
     assert!((first_null == second_null));
     assert!(!(first_null != second_null));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p4_2_one_null_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_2_one_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_2_one_null_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
@@ -49,7 +41,16 @@ pub fn test_1() {
     assert!((null_pm != first_pm));
     assert!(!(null_pm == first_pm));
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    Trivial,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct p4_5_members_of_same_union_HasTwoIntMembers {
     #[offset(0)]
@@ -65,31 +66,21 @@ impl p4_5_members_of_same_union_HasTwoIntMembers {
         this.reinterpret_cast()
     }
 }
-impl IsNothrowMoveConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
-    type Type = TrueType;
-}
 pub fn test_2() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     let mut second_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
     assert!((first_pm == second_pm));
     assert!(!(first_pm != second_pm));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p4_6_data_members_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_6_data_members_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_6_data_members_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_3() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

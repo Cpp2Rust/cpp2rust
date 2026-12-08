@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(0)]
@@ -14,24 +16,14 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HasTwoInts {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub selector: DataMemberPointer,
-}
-impl IsNothrowMoveConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    type Type = TrueType;
 }
 thread_local!(
     pub static static_pm_0: Value<DataMemberPointer> =
@@ -125,7 +117,7 @@ pub fn test_12() {
 thread_local!(
     static counter_11: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
     #[offset(0)]
@@ -136,13 +128,7 @@ pub struct p6_2_zero_initialized_class_Inner {
     #[byte_size(8)]
     pub pointer: Ptr<i32>,
 }
-impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_2_zero_initialized_class_Inner {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
     #[offset(0)]
@@ -158,12 +144,6 @@ pub struct p6_2_zero_initialized_class_Outer {
     #[byte_size(48)]
     #[array_len(2)]
     pub inners: Box<[p6_2_zero_initialized_class_Inner]>,
-}
-impl IsNothrowMoveConstructible for p6_2_zero_initialized_class_Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_2_zero_initialized_class_Outer {
-    type Type = TrueType;
 }
 thread_local!(
     pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
@@ -205,7 +185,16 @@ pub fn test_15() {
     ({ check_14((heap_outer).clone()) });
     heap_outer.delete();
 }
-#[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    Trivial,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
+)]
 #[byte_size(8)]
 pub struct p6_3_zero_initialized_union_Number {
     #[offset(0)]
@@ -221,12 +210,6 @@ impl p6_3_zero_initialized_union_Number {
         this.reinterpret_cast()
     }
 }
-impl IsNothrowMoveConstructible for p6_3_zero_initialized_union_Number {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_3_zero_initialized_union_Number {
-    type Type = TrueType;
-}
 thread_local!(
     pub static static_number_16: Value<p6_3_zero_initialized_union_Number> =
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
@@ -241,19 +224,15 @@ pub fn test_17() {
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
     assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p6_4_zero_initialized_array_Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_4_zero_initialized_array_Pair {
-    type Type = TrueType;
 }
 thread_local!(
     pub static static_numbers_18: Value<Box<[i32]>> =
@@ -354,7 +333,17 @@ pub fn test_21() {
 thread_local!(
     pub static constructed_22: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -378,13 +367,10 @@ impl p7_2_default_initialized_array_S {
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p7_2_default_initialized_array_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_2_default_initialized_array_S {
-    type Type = TrueType;
-}
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -403,12 +389,6 @@ impl p7_2_default_initialized_array_WithArray {
             );
         }
     }
-}
-impl IsNothrowMoveConstructible for p7_2_default_initialized_array_WithArray {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_2_default_initialized_array_WithArray {
-    type Type = TrueType;
 }
 pub fn test_23() {
     let items: Value<Box<[p7_2_default_initialized_array_S]>> = Rc::new(RefCell::new(
@@ -458,7 +438,16 @@ pub fn test_23() {
     allocated.delete();
     assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
@@ -482,13 +471,16 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
-impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
@@ -505,13 +497,16 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
 }
-impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
@@ -535,12 +530,6 @@ impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    type Type = TrueType;
 }
 pub fn test_24() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =

@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p1_defaulted_three_way_Version {
     #[offset(0)]
@@ -76,12 +78,6 @@ comparisons!(
         ({ p1_defaulted_three_way_Version::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_defaulted_three_way_Version {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_defaulted_three_way_Version {
-    type Type = TrueType;
-}
 const _: () = assert!(true, "std::three_way_comparable<Version>");
 const _: () = assert!(
     true,
@@ -151,7 +147,9 @@ pub fn test_0() {
 thread_local!(
     pub static three_way_calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_user_written_three_way_Money {
     #[offset(0)]
@@ -204,12 +202,6 @@ comparisons!(
         ({ p1_user_written_three_way_Money::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_user_written_three_way_Money {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_user_written_three_way_Money {
-    type Type = TrueType;
-}
 const _: () = assert!(true, "std::three_way_comparable<Money>");
 pub fn test_2() {
     let small: Value<p1_user_written_three_way_Money> =
@@ -247,7 +239,9 @@ pub fn test_2() {
     );
     assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p1_weaker_category_Temperature {
     #[offset(0)]
@@ -299,12 +293,6 @@ comparisons!(
         ({ p1_weaker_category_Temperature::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_weaker_category_Temperature {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_weaker_category_Temperature {
-    type Type = TrueType;
-}
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
 const _: () = assert!(
     !(false),
@@ -330,7 +318,9 @@ pub fn test_3() {
         ({ p1_weaker_category_Temperature::operator_cmp(warm.as_pointer(), cold.as_pointer(),) })
     ));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_three_way_without_equality_Rank {
     #[offset(0)]
@@ -378,12 +368,6 @@ comparisons!(
         )
     },
 );
-impl IsNothrowMoveConstructible for p1_three_way_without_equality_Rank {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_three_way_without_equality_Rank {
-    type Type = TrueType;
-}
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");
 pub fn test_4() {
     let low: Value<p1_three_way_without_equality_Rank> =

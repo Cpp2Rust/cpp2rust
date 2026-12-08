@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -40,12 +42,6 @@ impl S {
     pub unsafe fn operator_index_9(this: *const Self, mut i: i32) -> i32 {
         return ((((*this).v) + (i)) + (100));
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

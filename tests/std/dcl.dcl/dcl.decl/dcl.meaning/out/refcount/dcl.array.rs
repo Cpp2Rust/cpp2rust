@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     #[offset(0)]
@@ -15,12 +17,6 @@ pub struct p6_array_of_pointers_to_data_members_HasThreeInts {
     pub second: i32,
     #[offset(8)]
     pub third: i32,
-}
-impl IsNothrowMoveConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_array_of_pointers_to_data_members_HasThreeInts {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let members: Value<Box<[DataMemberPointer]>> = Rc::new(RefCell::new(Box::new([

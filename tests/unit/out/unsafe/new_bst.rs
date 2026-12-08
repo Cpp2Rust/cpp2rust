@@ -8,17 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct node_t {
     pub left: *mut node_t,
     pub right: *mut node_t,
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for node_t {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for node_t {
-    type Type = TrueType;
 }
 pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
     if ((value) < ((*node).value)) && (!(((*node).left).is_null())) {

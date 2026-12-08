@@ -43,19 +43,15 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small:
 pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size = 8;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
     pub unsafe fn scale(this: *const Self, mut count: i32) -> i32 {
         return ((count)
             * (p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32));
     }
-}
-impl IsNothrowMoveConstructible for p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
-    type Type = TrueType;
 }
 pub unsafe fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_Direction_north as i32) == (4)));
@@ -76,18 +72,14 @@ pub unsafe fn test_5() {
 }
 pub static mut count_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub unsafe fn bump() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut count_6)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p2_12_class_name_in_own_scope_HasStaticCounter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_12_class_name_in_own_scope_HasStaticCounter {
-    type Type = TrueType;
 }
 pub unsafe fn test_7() {
     p2_12_class_name_in_own_scope_HasStaticCounter::bump();
@@ -98,33 +90,27 @@ pub unsafe fn test_7() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_6)) == (6)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union anon_8 {
     pub namespace_count: i32,
     pub namespace_ratio: f64,
 }
-impl IsNothrowMoveConstructible for anon_8 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_8 {
-    type Type = TrueType;
-}
 pub static mut anon_8: std::cell::LazyCell<anon_8> =
     std::cell::LazyCell::new(|| unsafe { <anon_8>::default() });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union anon_9 {
     pub member_count: i32,
     pub member_ratio: f64,
 }
-impl IsNothrowMoveConstructible for anon_9 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_9 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub tag: i32,
     pub anon_9: anon_9,
@@ -133,14 +119,6 @@ impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub unsafe fn read_count(this: *const Self) -> i32 {
         return (*this).anon_9.member_count;
     }
-}
-impl IsNothrowMoveConstructible
-    for p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
-    type Type = TrueType;
 }
 pub unsafe fn test_10() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut anon_8)).namespace_count = 4;
@@ -169,19 +147,24 @@ pub unsafe fn test_10() {
     assert!(((anon_11.block_ratio) == (0.75_f64)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union anon_11 {
     pub block_count: i32,
     pub block_ratio: f64,
 }
-impl IsNothrowMoveConstructible for anon_11 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_11 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub plain_calls: i32,
@@ -210,12 +193,6 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
         }
     }
 }
-impl IsNothrowMoveConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    type Type = TrueType;
-}
 pub unsafe fn test_12() {
     let mut object: p3_2_const_qualified_member_is_distinct_HasConstOverload =
         <p3_2_const_qualified_member_is_distinct_HasConstOverload>::default();
@@ -238,7 +215,16 @@ pub static mut explicit_calls_13: std::cell::LazyCell<i32> =
 pub static mut rvalue_calls_14: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     pub base: i32,
@@ -268,16 +254,6 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
         }
     }
 }
-impl IsNothrowMoveConstructible
-    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
-{
-    type Type = TrueType;
-}
 pub unsafe fn test_15() {
     let mut object: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload =
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
@@ -298,7 +274,9 @@ pub static mut lvalue_calls_16: std::cell::LazyCell<i32> =
 pub static mut rvalue_calls_17: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub unsafe fn get_1(this: *mut Self) -> i32 {
@@ -309,14 +287,6 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)).prefix_inc();
         return 4;
     }
-}
-impl IsNothrowMoveConstructible
-    for p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
-    type Type = TrueType;
 }
 pub unsafe fn test_18() {
     let mut object: p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads =
@@ -344,7 +314,16 @@ pub unsafe fn test_18() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub plain_calls: i32,
@@ -373,16 +352,6 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
         }
     }
 }
-impl IsNothrowMoveConstructible
-    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
-{
-    type Type = TrueType;
-}
 pub unsafe fn test_19() {
     let mut object: p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
         <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::default();
@@ -410,7 +379,9 @@ pub static mut lvalue_calls_20: std::cell::LazyCell<i32> =
 pub static mut rvalue_calls_21: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub unsafe fn get_1_int(this: *mut Self, mut value: i32) -> i32 {
@@ -421,16 +392,6 @@ impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOve
         (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)).prefix_inc();
         return ((value) + (4));
     }
-}
-impl IsNothrowMoveConstructible
-    for p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads
-{
-    type Type = TrueType;
 }
 pub unsafe fn test_22() {
     let mut object : p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads = <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ;
@@ -447,33 +408,19 @@ pub unsafe fn test_22() {
 pub static mut friend_calls_23: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
-impl IsNothrowMoveConstructible
-    for p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend
-{
-    type Type = TrueType;
-}
 pub unsafe fn shared_friend_24() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)).prefix_inc();
     return 7;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
-impl IsNothrowMoveConstructible
-    for p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {
-    type Type = TrueType;
-}
 pub unsafe fn test_25() {
     assert!(((shared_friend_24()) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)) == (1)));
@@ -501,15 +448,11 @@ pub unsafe fn test_30() {
 pub static mut function_calls_31: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_2_class_and_function_share_name_Reading {
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for p4_2_class_and_function_share_name_Reading {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_2_class_and_function_share_name_Reading {
-    type Type = TrueType;
 }
 pub unsafe fn Reading_32(mut raw_: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_31)).prefix_inc();
@@ -524,15 +467,11 @@ pub unsafe fn test_33() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_31)) == (1)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_2_class_and_variable_share_name_Limit {
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for p4_2_class_and_variable_share_name_Limit {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_2_class_and_variable_share_name_Limit {
-    type Type = TrueType;
 }
 pub static mut Limit_34: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 12 });
 pub unsafe fn test_35() {

@@ -11,7 +11,9 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[constructor(constructor_3, RvalueRef<Tracked >)]
@@ -43,12 +45,6 @@ impl Tracked {
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
-}
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
 }
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;

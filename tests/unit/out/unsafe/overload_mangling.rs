@@ -17,7 +17,9 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
     return ((n) * (2));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Access_S_ {}
 impl Access_S_ {
     pub unsafe fn get_1(this: *mut Self, mut p: *mut S) -> i32 {
@@ -33,14 +35,10 @@ impl Access_S_ {
         return (((*r).base) + (3));
     }
 }
-impl IsNothrowMoveConstructible for Access_S_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Access_S_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub base: i32,
 }
@@ -124,22 +122,12 @@ impl S {
         return ((((*this).base) + (x)) + (2 as i32));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Box_ {
     pub v: i32,
-}
-impl IsNothrowMoveConstructible for Box_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

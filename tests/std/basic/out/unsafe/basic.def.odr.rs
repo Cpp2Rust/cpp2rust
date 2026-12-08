@@ -10,8 +10,16 @@ use std::rc::Rc;
 pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -32,18 +40,21 @@ impl HasConstexprCtor {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for HasConstexprCtor {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for HasConstexprCtor {
-    type Type = TrueType;
-}
 pub static mut ctorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copyCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -82,12 +93,6 @@ impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
 }
 pub unsafe fn test_5() {
     HasConstexprCtor::reset();
@@ -186,17 +191,21 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     unsafe fn f(&mut self);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
     pub unsafe fn constructor_1(this: *mut Self) {}
-}
-impl IsNothrowMoveConstructible for p4_1_pure_virtual_without_definition_OverridesPureVirtual {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_1_pure_virtual_without_definition_OverridesPureVirtual {
-    type Type = TrueType;
 }
 pub unsafe fn test_11() {
     object!(
@@ -304,8 +313,16 @@ pub unsafe fn test_17() {
 pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -328,12 +345,6 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         (&raw mut (*this).scratch).write((*o).scratch);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    type Type = TrueType;
 }
 pub unsafe fn test_19() {
     object!(
@@ -361,7 +372,10 @@ pub unsafe fn test_19() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1)));
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -376,12 +390,6 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
         LifetimeTracked::constructor_1(&raw mut (*this).a);
         LifetimeTracked::constructor_1(&raw mut (*this).b);
     }
-}
-impl IsNothrowMoveConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    type Type = TrueType;
 }
 pub unsafe fn test_20() {
     LifetimeTracked::reset();
@@ -405,7 +413,10 @@ pub unsafe fn test_20() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -431,12 +442,6 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         (&raw mut (*this).n).write(1);
     }
 }
-impl IsNothrowMoveConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {
-    type Type = TrueType;
-}
 pub unsafe fn test_22() {
     LifetimeTracked::reset();
     object!(
@@ -454,7 +459,10 @@ pub unsafe fn test_22() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -473,12 +481,6 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub unsafe fn constructor_1(this: *mut Self) {
         LifetimeTracked::constructor_1(&raw mut (*this).x);
     }
-}
-impl IsNothrowMoveConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    type Type = TrueType;
 }
 pub unsafe fn test_23() {
     LifetimeTracked::reset();
@@ -515,7 +517,16 @@ pub unsafe fn test_26() {
 }
 pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -524,12 +535,6 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     pub unsafe fn constructor_1(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    type Type = TrueType;
 }
 pub unsafe fn test_28() {
     let mut p: *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor = {
@@ -545,7 +550,17 @@ pub unsafe fn test_28() {
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -557,12 +572,6 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (&raw mut (*this).value).write(3);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    type Type = TrueType;
 }
 pub unsafe fn read_30(object: *const p9_unused_copy_constructor_HasUndefinedCopyCtor) -> i32 {
     return (*object).value;
@@ -577,7 +586,18 @@ pub unsafe fn test_31() {
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -585,14 +605,18 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
@@ -601,14 +625,6 @@ impl p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub unsafe fn constructor_1(this: *mut Self) {
         p9_unused_implicit_assignment_HasUndefinedCopyAssignment::constructor_1(&raw mut (*this).m);
     }
-}
-impl IsNothrowMoveConstructible
-    for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
-    type Type = TrueType;
 }
 pub unsafe fn test_33() {
     object!(

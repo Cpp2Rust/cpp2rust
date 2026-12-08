@@ -6,7 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -33,13 +41,17 @@ impl S {
         field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = FalseType;
-}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -56,12 +68,6 @@ impl T {
     pub fn constructor_1(this: Ptr<Self>) {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
-}
-impl IsNothrowMoveConstructible for T {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for T {
-    type Type = TrueType;
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({

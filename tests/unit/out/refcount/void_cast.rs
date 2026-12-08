@@ -7,7 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn unused_param_0(mut x: i32) {}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -22,12 +32,6 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
     }
 }
-impl IsNothrowMoveConstructible for NonTrivial {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonTrivial {
-    type Type = TrueType;
-}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -37,19 +41,18 @@ pub fn bump_and_return_4() -> i32 {
     (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -63,12 +66,6 @@ impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(None);
     }
-}
-impl IsNothrowMoveConstructible for NonCopyable {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonCopyable {
-    type Type = FalseType;
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {

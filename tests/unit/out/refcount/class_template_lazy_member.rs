@@ -6,19 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Point {
     #[offset(0)]
     pub x: i32,
 }
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Box_int_ {
     #[offset(0)]
@@ -29,13 +27,9 @@ impl Box_int_ {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
-impl IsNothrowMoveConstructible for Box_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_int_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Box_Point_ {
     #[offset(0)]
@@ -47,13 +41,9 @@ impl Box_Point_ {
         return this.with(|__s| __s.val);
     }
 }
-impl IsNothrowMoveConstructible for Box_Point_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_Point_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Deduced_int_ {
     #[offset(0)]
@@ -64,13 +54,9 @@ impl Deduced_int_ {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
-impl IsNothrowMoveConstructible for Deduced_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Deduced_int_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Deduced_Point_ {
     #[offset(0)]
@@ -81,12 +67,6 @@ impl Deduced_Point_ {
     pub fn get(this: Ptr<Self>) -> Point {
         return this.with(|__s| __s.val);
     }
-}
-impl IsNothrowMoveConstructible for Deduced_Point_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Deduced_Point_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

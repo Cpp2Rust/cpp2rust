@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     #[offset(0)]
@@ -50,12 +52,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for p38_insert_range_by_conversion_function_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p38_insert_range_by_conversion_function_Ratio {
-    type Type = TrueType;
-}
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::new([
@@ -83,7 +79,9 @@ pub fn test_0() {
             && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), 1_usize).read()) == 2_i64)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p38_insert_range_best_conversion_function_Level {
     #[offset(0)]
@@ -96,12 +94,6 @@ impl p38_insert_range_best_conversion_function_Level {
     pub fn to_i64(this: Ptr<Self>) -> i64 {
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
-}
-impl IsNothrowMoveConstructible for p38_insert_range_best_conversion_function_Level {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p38_insert_range_best_conversion_function_Level {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =

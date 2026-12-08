@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct p2_pointer_to_array_member_HasIntArray {
     #[offset(0)]
@@ -15,12 +15,6 @@ pub struct p2_pointer_to_array_member_HasIntArray {
     #[byte_size(12)]
     #[array_len(3)]
     pub elements: Box<[i32]>,
-}
-impl IsNothrowMoveConstructible for p2_pointer_to_array_member_HasIntArray {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_array_member_HasIntArray {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
@@ -38,19 +32,15 @@ pub fn test_0() {
     assert!(((array_elem!(obj.as_pointer(), elements, 1).read()) == 7));
     assert!(({ (*obj.borrow()).before } == 1));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_pointer_to_data_member_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p2_pointer_to_data_member_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_data_member_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
@@ -78,19 +68,15 @@ pub fn test_1() {
 thread_local!(
     pub static pm_2: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p2_pointer_to_member_of_incomplete_class_CompletedLater {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_member_of_incomplete_class_CompletedLater {
-    type Type = TrueType;
 }
 pub fn test_3() {
     assert!((pm_2.with(|rc| *rc.borrow())).is_null());
@@ -113,7 +99,9 @@ pub fn test_3() {
             == 4)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     #[offset(0)]
@@ -121,24 +109,14 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub selector: DataMemberPointer,
-}
-impl IsNothrowMoveConstructible for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    type Type = TrueType;
 }
 pub fn test_4() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(

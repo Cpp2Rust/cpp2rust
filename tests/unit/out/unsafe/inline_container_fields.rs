@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -24,14 +34,18 @@ impl Elem {
         DefaultConstructible::default_constructor((&raw mut (*this).coeffs));
     }
 }
-impl IsNothrowMoveConstructible for Elem {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Elem {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -50,12 +64,6 @@ impl State {
         DefaultConstructible::default_constructor((&raw mut (*this).elems));
         DefaultConstructible::default_constructor((&raw mut (*this).rows));
     }
-}
-impl IsNothrowMoveConstructible for State {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for State {
-    type Type = TrueType;
 }
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
     let mut s: i32 = 0;
@@ -122,7 +130,9 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[constructor(constructor_3, RvalueRef<Counted >)]
@@ -166,12 +176,6 @@ impl Default for Counted {
     fn default() -> Self {
         unsafe { Counted { v: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Counted {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

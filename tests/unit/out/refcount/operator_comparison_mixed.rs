@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -104,12 +106,6 @@ comparisons!(
     S,
     is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs.read()), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });
 }

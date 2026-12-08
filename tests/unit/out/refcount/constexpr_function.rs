@@ -21,7 +21,9 @@ pub fn scaled_2(mut x: i32) -> i32 {
 pub fn half_3(mut x: f64) -> f64 {
     return (x / 2_f64);
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Flag {
     #[offset(0)]
@@ -31,12 +33,6 @@ impl Flag {
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.v) != 0);
     }
-}
-impl IsNothrowMoveConstructible for Flag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Flag {
-    type Type = TrueType;
 }
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
@@ -55,7 +51,9 @@ const _: () = assert!(true, "in_constant_context()");
 pub fn imm_7(mut b: bool) -> bool {
     return b;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct P {
     #[offset(0)]
@@ -65,12 +63,6 @@ impl P {
     pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.v);
     }
-}
-impl IsNothrowMoveConstructible for P {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for P {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

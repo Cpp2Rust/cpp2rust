@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Chain >>)]
 #[constructor(constructor_3, RvalueRef<Chain >)]
@@ -51,12 +53,6 @@ impl Chain {
     pub fn self_(this: Ptr<Self>) -> Ptr<Chain> {
         return (this).clone();
     }
-}
-impl IsNothrowMoveConstructible for Chain {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Chain {
-    type Type = TrueType;
 }
 pub fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = c.as_pointer();

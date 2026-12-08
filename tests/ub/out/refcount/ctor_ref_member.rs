@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, LvalueRef<Const<i32 >>)]
 #[byte_size(8)]
 pub struct S {
@@ -19,12 +28,6 @@ impl S {
         let x = x.as_pointer();
         field!(this, r).write((x).clone());
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

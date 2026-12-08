@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 pub type Overload = u32;
 pub const Overload_kMutableOverload: Overload = 1;
 pub const Overload_kConstOverload: Overload = 2;
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -28,12 +30,6 @@ impl S {
     pub fn value_ref_4(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this, v);
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub fn g_0(_a0: Ptr<S>) -> Overload {
     return Overload_kMutableOverload;

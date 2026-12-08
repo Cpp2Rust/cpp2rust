@@ -14,16 +14,12 @@ pub unsafe fn inc_1(r: *mut i32) {
     (*r).prefix_inc();
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub unsafe fn total_2(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
@@ -61,7 +57,17 @@ pub unsafe trait Shape {
     unsafe fn scale(&mut self, factor: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Square {
     pub side: i32,
@@ -70,12 +76,6 @@ impl Square {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).side).write(2);
     }
-}
-impl IsNothrowMoveConstructible for Square {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Square {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

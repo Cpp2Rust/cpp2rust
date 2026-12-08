@@ -20,16 +20,12 @@ pub unsafe fn test_0() {
     assert!(((level) == (5)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for p1_own_address_in_initializer_SelfLinked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_own_address_in_initializer_SelfLinked {
-    type Type = TrueType;
 }
 pub unsafe fn test_1() {
     let mut node: p1_own_address_in_initializer_SelfLinked =
@@ -79,7 +75,16 @@ pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
@@ -89,12 +94,6 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
         (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
         assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
     }
-}
-impl IsNothrowMoveConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
-    type Type = TrueType;
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {
     return c"plain_function".as_ptr();

@@ -6,19 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(24)]
 pub struct StackArray {
     #[offset(0)]
     #[byte_size(24)]
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
-}
-impl IsNothrowMoveConstructible for StackArray {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for StackArray {
-    type Type = TrueType;
 }
 pub fn IncrementAll_0(s: Ptr<StackArray>) {
     {

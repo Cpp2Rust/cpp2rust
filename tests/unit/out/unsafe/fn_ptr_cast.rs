@@ -31,15 +31,11 @@ pub unsafe fn test_double_cast_2() {
     assert!(((fn2) == (fn_)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Command {
     pub data: *mut ::libc::c_void,
-}
-impl IsNothrowMoveConstructible for Command {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Command {
-    type Type = TrueType;
 }
 pub unsafe fn test_void_ptr_to_fn_3() {
     let mut cmd: Command = <Command>::default();

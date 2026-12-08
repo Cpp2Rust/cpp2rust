@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
     pub w: i32,
 }
-impl IsNothrowMoveConstructible for Bar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bar {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(40)]
 pub struct Foo {
     #[offset(0)]
@@ -37,13 +33,7 @@ pub struct Foo {
     #[byte_size(4)]
     pub bar: Bar,
 }
-impl IsNothrowMoveConstructible for Foo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Foo {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Refs {
     #[offset(0)]
@@ -52,12 +42,6 @@ pub struct Refs {
     #[offset(8)]
     #[byte_size(8)]
     pub b: Ptr<i32>,
-}
-impl IsNothrowMoveConstructible for Refs {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Refs {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

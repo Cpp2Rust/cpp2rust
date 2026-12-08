@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static default_constructions_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Key {
     #[offset(0)]
@@ -22,19 +24,22 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for Key {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Key {
-    type Type = TrueType;
-}
 pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
 pub fn operator_eq_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Mapped {
@@ -46,12 +51,6 @@ impl Mapped {
         field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for Mapped {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Mapped {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

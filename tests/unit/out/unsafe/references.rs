@@ -8,28 +8,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
     pub arr: [i32; 2],
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Nested {
     pub p: Pair,
-}
-impl IsNothrowMoveConstructible for Nested {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Nested {
-    type Type = TrueType;
 }
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_pair_1() -> Pair {

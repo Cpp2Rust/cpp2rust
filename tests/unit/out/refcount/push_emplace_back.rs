@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
-impl IsNothrowMoveConstructible for Chunk {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Chunk {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -28,13 +24,17 @@ pub struct Writer {
     #[byte_size(4)]
     pub chunk: Chunk,
 }
-impl IsNothrowMoveConstructible for Writer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Writer {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -52,12 +52,6 @@ impl JPEGData {
         DefaultConstructible::default_constructor((field_ptr!(this, com_data)));
         DefaultConstructible::default_constructor((field_ptr!(this, app_data)));
     }
-}
-impl IsNothrowMoveConstructible for JPEGData {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for JPEGData {
-    type Type = TrueType;
 }
 pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
     {
@@ -166,7 +160,16 @@ pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
         (CxxVector::front(((comps).clone()).bind_lvalue())).bind_lvalue_const(),
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, i32, i32)]
@@ -199,12 +202,6 @@ impl Default for Pair {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
     {
@@ -373,7 +370,17 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
         )
     };
 }
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -392,12 +399,6 @@ impl Bytes {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
-}
-impl IsNothrowMoveConstructible for Bytes {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bytes {
-    type Type = TrueType;
 }
 pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(CxxVector::data(
@@ -428,7 +429,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         )
     };
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -437,12 +438,6 @@ pub struct Plain {
     #[byte_size(16)]
     #[array_len(2)]
     pub b: Box<[f64]>,
-}
-impl IsNothrowMoveConstructible for Plain {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Plain {
-    type Type = TrueType;
 }
 pub fn emplace_plain_15(mut v: Ptr<CxxVector<Plain>>) {
     let p: Value<Plain> = Rc::new(RefCell::new(Plain {
@@ -464,7 +459,17 @@ thread_local!(
     pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct Counted {
@@ -477,12 +482,6 @@ impl Counted {
             ({ (*all_counted_16.with(Value::clone).borrow()).clone() }).bind_lvalue_const(),
         ));
     }
-}
-impl IsNothrowMoveConstructible for Counted {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
 }
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<CxxVector<Counted>>) {

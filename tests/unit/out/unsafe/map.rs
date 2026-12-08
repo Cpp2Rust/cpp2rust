@@ -17,7 +17,16 @@ pub unsafe fn inc_2(x: *mut i32) {
     (*x).postfix_inc();
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 pub struct Point {
@@ -37,12 +46,6 @@ impl Default for Point {
     fn default() -> Self {
         unsafe { Point { x: 0, y: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

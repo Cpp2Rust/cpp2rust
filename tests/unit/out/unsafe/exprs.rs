@@ -8,18 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct X {
     pub x: i32,
 }
-impl IsNothrowMoveConstructible for X {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Y {
     pub x: X,
     pub p: *mut X,
@@ -31,12 +29,6 @@ impl Y {
     pub unsafe fn ptr(this: *mut Self) -> *mut X {
         return (&mut (*this).x as *mut X);
     }
-}
-impl IsNothrowMoveConstructible for Y {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Y {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

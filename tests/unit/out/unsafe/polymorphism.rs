@@ -11,20 +11,34 @@ pub unsafe trait Animal {
     unsafe fn bark(&self) -> bool;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Dog {}
 impl Dog {
     pub unsafe fn constructor_1(this: *mut Self) {}
 }
-impl IsNothrowMoveConstructible for Dog {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Dog {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {
@@ -32,12 +46,6 @@ impl Cat {
         return true;
     }
     pub unsafe fn constructor_1(this: *mut Self) {}
-}
-impl IsNothrowMoveConstructible for Cat {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cat {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

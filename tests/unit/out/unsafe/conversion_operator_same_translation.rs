@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -20,14 +22,10 @@ impl S {
         return ((((*this).v) + (1)) as u8);
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct T {
     pub v: i32,
 }
@@ -38,12 +36,6 @@ impl T {
     pub unsafe fn to_i64_2(this: *const Self) -> i64 {
         return ((((*this).v) + (1)) as i64);
     }
-}
-impl IsNothrowMoveConstructible for T {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for T {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

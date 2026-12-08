@@ -8,19 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Inner {
     pub v: i32,
     pub name: *const libc::c_char,
 }
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Outer {
     pub p1: *mut i32,
     pub p2: *const i32,
@@ -31,26 +29,16 @@ pub struct Outer {
     pub x: i32,
     pub fn_: Option<unsafe fn(i32) -> i32>,
 }
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Foo {
     pub s1: *const libc::c_char,
     pub s2: *const libc::c_char,
     pub fn1: Option<unsafe fn(i32) -> i32>,
     pub fn2: Option<unsafe fn(i32) -> i32>,
     pub n: i32,
-}
-impl IsNothrowMoveConstructible for Foo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Foo {
-    type Type = TrueType;
 }
 pub static mut static_fn_0: std::cell::LazyCell<Option<unsafe fn(i32) -> i32>> =
     std::cell::LazyCell::new(|| unsafe { None });

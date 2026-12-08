@@ -10,8 +10,16 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -29,14 +37,18 @@ impl Counted {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Counted {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -63,16 +75,18 @@ impl Default for NonConst {
         unsafe { NonConst { mark: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for NonConst {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for NonConst {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -90,28 +104,26 @@ impl Ignored {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Ignored {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Ignored {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct Holder {
     pub c: Counted,
     pub arr: [Counted; 2],
 }
 impl Holder {}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -128,29 +140,27 @@ impl Box_int_ {
         (&raw mut (*this).val).write((*o).val);
     }
 }
-impl IsNothrowMoveConstructible for Box_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_int_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct Owner {
     pub box_: Box_int_,
 }
 impl Owner {}
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -168,15 +178,19 @@ impl OutOfLine {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for OutOfLine {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for OutOfLine {
-    type Type = TrueType;
-}
 impl OutOfLine {}
 #[repr(C)]
-#[derive(CppRecord, Destructible, MoveConstructible, MoveAssignable, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    Destructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 pub struct Tracked {
@@ -204,12 +218,6 @@ impl Default for Tracked {
         unsafe { Tracked { copied_from: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
 pub unsafe fn touch_1(mut t: *const Tracked) {
     (*(&raw const (*t).copied_from).cast_mut()).prefix_inc();
 }
@@ -223,7 +231,9 @@ pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     return;
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
 #[constructor(constructor_3, RvalueRef<SelfPtr >)]
@@ -243,23 +253,16 @@ impl SelfPtr {
         (&raw mut (*this).self_).write(this);
     }
 }
-impl IsNothrowMoveConstructible for SelfPtr {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for SelfPtr {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct EmptyBase {}
-impl IsNothrowMoveConstructible for EmptyBase {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for EmptyBase {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -270,12 +273,6 @@ impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
         Counted::constructor_1(&raw mut (*this).c, 20);
     }
-}
-impl IsNothrowMoveConstructible for Derived {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Derived {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

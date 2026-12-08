@@ -24,18 +24,12 @@ pub fn test_double_cast_2() {
     assert!((({ fn2.call(5,) }) == 10));
     assert!(({ (fn2).clone() } == { (fn_).clone() }));
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Command {
     #[offset(0)]
     #[byte_size(8)]
     pub data: AnyPtr,
-}
-impl IsNothrowMoveConstructible for Command {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Command {
-    type Type = TrueType;
 }
 pub fn test_void_ptr_to_fn_3() {
     let mut cmd: Command = <Command>::default();

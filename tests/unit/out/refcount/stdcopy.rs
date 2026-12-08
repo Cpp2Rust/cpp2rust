@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Degrees {
@@ -17,12 +27,6 @@ impl Degrees {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
-}
-impl IsNothrowMoveConstructible for Degrees {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Degrees {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -8,7 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
@@ -24,26 +33,31 @@ impl Default for S {
         unsafe { S { a: 11, b: true } }
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 pub struct Declared {
     pub v: i32,
 }
 impl Declared {}
-impl IsNothrowMoveConstructible for Declared {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Declared {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Holder {
     pub items: [S; 2],
@@ -62,15 +76,18 @@ impl Default for Holder {
         }
     }
 }
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct FromStatic {
     pub v: i32,
@@ -88,12 +105,6 @@ impl Default for FromStatic {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for FromStatic {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for FromStatic {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

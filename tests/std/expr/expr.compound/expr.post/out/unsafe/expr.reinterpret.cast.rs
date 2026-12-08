@@ -18,27 +18,19 @@ pub unsafe fn test_0() {
     assert!(((*(*converted)) == (7)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p10_null_converts_to_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p10_null_converts_to_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p10_null_converts_to_null_HasTwoInts {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p10_null_converts_to_null_HasChar {
     pub character: libc::c_char,
-}
-impl IsNothrowMoveConstructible for p10_null_converts_to_null_HasChar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p10_null_converts_to_null_HasChar {
-    type Type = TrueType;
 }
 pub unsafe fn test_1() {
     let mut pm: DataMemberPointer = DataMemberPointer::null();
@@ -46,27 +38,19 @@ pub unsafe fn test_1() {
     assert!((converted).is_null());
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p10_2_data_member_round_trip_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p10_2_data_member_round_trip_HasTwoInts {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p10_2_data_member_round_trip_HasChar {
     pub character: libc::c_char,
-}
-impl IsNothrowMoveConstructible for p10_2_data_member_round_trip_HasChar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p10_2_data_member_round_trip_HasChar {
-    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut converted: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(

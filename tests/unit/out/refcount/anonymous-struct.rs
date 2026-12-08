@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Outer_Named {
     #[offset(0)]
@@ -14,13 +16,9 @@ pub struct Outer_Named {
     #[offset(4)]
     pub b: i32,
 }
-impl IsNothrowMoveConstructible for Outer_Named {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer_Named {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -28,13 +26,9 @@ pub struct anon_0 {
     #[offset(4)]
     pub d: i32,
 }
-impl IsNothrowMoveConstructible for anon_0 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_0 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct anon_1 {
     #[offset(0)]
@@ -42,13 +36,9 @@ pub struct anon_1 {
     #[offset(4)]
     pub h: i32,
 }
-impl IsNothrowMoveConstructible for anon_1 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_1 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct anon_2 {
     #[offset(0)]
@@ -56,37 +46,25 @@ pub struct anon_2 {
     #[offset(4)]
     pub f: i32,
 }
-impl IsNothrowMoveConstructible for anon_2 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_2 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct anon_4 {
     #[offset(0)]
     pub j: i32,
 }
-impl IsNothrowMoveConstructible for anon_4 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_4 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct anon_5 {
     #[offset(0)]
     pub k: i32,
 }
-impl IsNothrowMoveConstructible for anon_5 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_5 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct anon_3 {
     #[offset(0)]
@@ -98,13 +76,9 @@ pub struct anon_3 {
     #[byte_size(4)]
     pub anon_5: anon_5,
 }
-impl IsNothrowMoveConstructible for anon_3 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_3 {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(44)]
 pub struct Outer {
     #[offset(0)]
@@ -122,12 +96,6 @@ pub struct Outer {
     #[offset(32)]
     #[byte_size(12)]
     pub anon_3: anon_3,
-}
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -174,18 +142,14 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct anon_6 {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub z: i32,
-}
-impl IsNothrowMoveConstructible for anon_6 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for anon_6 {
-    type Type = TrueType;
 }
 pub fn __cpp2rust_init_globals() {}

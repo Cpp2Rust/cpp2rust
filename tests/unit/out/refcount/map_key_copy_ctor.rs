@@ -15,7 +15,9 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Key >>)]
 #[constructor(constructor_3, RvalueRef<Key >)]
@@ -46,12 +48,6 @@ comparisons!(
     Key,
     is_less = |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for Key {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Key {
-    type Type = TrueType;
-}
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     Key::constructor_1(__return.clone(), k);

@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct pair {
     pub a: i32,
     pub b: i32,
-}
-impl IsNothrowMoveConstructible for pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for pair {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

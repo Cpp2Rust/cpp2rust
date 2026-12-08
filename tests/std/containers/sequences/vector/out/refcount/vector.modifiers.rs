@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
@@ -40,12 +42,6 @@ impl p2_push_back_nothrow_move_Element {
         field!(this, moves).write((other.with(|__s| __s.moves) + 1));
         field!(this, copies).write(other.with(|__s| __s.copies));
     }
-}
-impl IsNothrowMoveConstructible for p2_push_back_nothrow_move_Element {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_push_back_nothrow_move_Element {
-    type Type = TrueType;
 }
 pub fn test_0() {
     object!(v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
@@ -94,7 +90,9 @@ pub fn test_0() {
                 == 0)
     );
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
@@ -131,12 +129,6 @@ impl p2_push_back_throwing_move_copyable_Element {
         field!(this, moves).write((other.with(|__s| __s.moves) + 1));
         field!(this, copies).write(other.with(|__s| __s.copies));
     }
-}
-impl IsNothrowMoveConstructible for p2_push_back_throwing_move_copyable_Element {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p2_push_back_throwing_move_copyable_Element {
-    type Type = TrueType;
 }
 pub fn test_1() {
     object!(
@@ -187,7 +179,10 @@ pub fn test_1() {
                 == 0)
     );
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
 #[byte_size(8)]
@@ -210,12 +205,6 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         field!(this, value).write(other.with(|__s| __s.value));
         field!(this, moves).write((other.with(|__s| __s.moves) + 1));
     }
-}
-impl IsNothrowMoveConstructible for p2_push_back_throwing_move_not_copyable_Element {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p2_push_back_throwing_move_not_copyable_Element {
-    type Type = FalseType;
 }
 pub fn test_2() {
     object!(
@@ -265,7 +254,9 @@ pub fn test_2() {
                 == 1)
     );
 }
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]
@@ -297,12 +288,6 @@ impl Default for p2_push_back_vector_of_vectors_Element {
     fn default() -> Self {
         { p2_push_back_vector_of_vectors_Element { copies: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for p2_push_back_vector_of_vectors_Element {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p2_push_back_vector_of_vectors_Element {
-    type Type = TrueType;
 }
 pub fn test_3() {
     object!(

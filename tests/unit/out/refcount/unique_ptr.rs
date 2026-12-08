@@ -6,7 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -28,25 +31,15 @@ impl SafePointer {
         field!(this, ptr).write(None);
     }
 }
-impl IsNothrowMoveConstructible for SafePointer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for SafePointer {
-    type Type = FalseType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 impl Pair {
     pub fn inc(this: Ptr<Self>, mut k: i32) {

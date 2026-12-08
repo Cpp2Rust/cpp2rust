@@ -10,7 +10,16 @@ use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 pub struct Item {
@@ -34,12 +43,6 @@ impl Default for Item {
         unsafe { Item { value: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Item {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Item {
-    type Type = TrueType;
-}
 pub unsafe fn receiver_2(m: *mut Map<i32, (i32, Item)>) -> *mut Map<i32, (i32, Item)> {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)).prefix_inc();
     return m;
@@ -51,7 +54,16 @@ pub unsafe fn place_3(n: *mut i32) -> *mut i32 {
 pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Temporary {
     pub n: i32,
@@ -64,14 +76,17 @@ impl Temporary {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Temporary {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Temporary {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Nested {
     pub inner: Temporary,
@@ -80,12 +95,6 @@ impl Nested {
     pub unsafe fn constructor_1(this: *mut Self) {
         Temporary::constructor_1(&raw mut (*this).inner);
     }
-}
-impl IsNothrowMoveConstructible for Nested {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Nested {
-    type Type = TrueType;
 }
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
@@ -102,7 +111,10 @@ pub unsafe fn make_nested_6() -> Nested {
     };
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -124,14 +136,11 @@ impl Owner {
         .n;
     }
 }
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Noncopy {
     pub n: i32,
@@ -146,14 +155,17 @@ impl Default for Noncopy {
         unsafe { Noncopy { n: 5 } }
     }
 }
-impl IsNothrowMoveConstructible for Noncopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Noncopy {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<i32 >>)]
 pub struct Held {
@@ -179,12 +191,6 @@ impl Default for Held {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for Held {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Held {
-    type Type = TrueType;
 }
 pub static mut global_values_7: std::cell::LazyCell<Map<i32, (i32, i32)>> =
     std::cell::LazyCell::new(|| unsafe { Map::new() });

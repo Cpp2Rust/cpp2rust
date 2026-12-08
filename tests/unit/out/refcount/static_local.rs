@@ -33,19 +33,15 @@ pub fn from_local_class_6() -> i32 {
 thread_local!(
     static x_7: Value<i32> = Rc::new(RefCell::new(3));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct S_8 {}
 impl S_8 {
     pub fn get(this: Ptr<Self>) -> i32 {
         return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
     }
-}
-impl IsNothrowMoveConstructible for S_8 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_8 {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

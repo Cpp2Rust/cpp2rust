@@ -11,19 +11,15 @@ const _: () = assert!(
     (::std::mem::size_of::<i32>() == 4_usize),
     "sizeof(int) == 4"
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Sized {}
 impl Sized {
     pub fn size(this: Ptr<Self>) -> i32 {
         return 4;
     }
-}
-impl IsNothrowMoveConstructible for Sized {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Sized {
-    type Type = TrueType;
 }
 pub fn is_small_0() -> bool {
     return true;

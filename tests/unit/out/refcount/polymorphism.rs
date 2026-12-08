@@ -9,20 +9,34 @@ use std::rc::{Rc, Weak};
 pub trait Animal {
     fn bark(&self) -> bool;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Dog {}
 impl Dog {
     pub fn constructor_1(this: Ptr<Self>) {}
 }
-impl IsNothrowMoveConstructible for Dog {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Dog {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Cat {}
@@ -31,12 +45,6 @@ impl Cat {
         return true;
     }
     pub fn constructor_1(this: Ptr<Self>) {}
-}
-impl IsNothrowMoveConstructible for Cat {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cat {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

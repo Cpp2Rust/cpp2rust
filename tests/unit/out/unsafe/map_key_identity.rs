@@ -10,7 +10,9 @@ use std::rc::Rc;
 pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -30,12 +32,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Key {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Key {
-    type Type = TrueType;
-}
 pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
@@ -43,7 +39,16 @@ pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Mapped {
     pub value: i32,
@@ -53,12 +58,6 @@ impl Mapped {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for Mapped {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Mapped {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

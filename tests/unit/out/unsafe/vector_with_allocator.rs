@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
@@ -27,14 +29,10 @@ impl TestAllocator_int_ {
         };
     }
 }
-impl IsNothrowMoveConstructible for TestAllocator_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for TestAllocator_int_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
@@ -52,12 +50,6 @@ impl TestAllocator_double_ {
             }
         };
     }
-}
-impl IsNothrowMoveConstructible for TestAllocator_double_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for TestAllocator_double_ {
-    type Type = TrueType;
 }
 pub unsafe fn copy_0(mut copy_vector: CxxVector<i32, TestAllocator_int_>) {}
 pub unsafe fn fn_1(

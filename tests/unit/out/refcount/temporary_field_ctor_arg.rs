@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -21,12 +31,6 @@ impl Outer {
         DefaultConstructible::default_constructor((field_ptr!(this, values)));
     }
 }
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
-}
 pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
@@ -39,7 +43,16 @@ pub fn make_0(__return: Ptr<Outer>) {
     };
     return;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]
@@ -52,12 +65,6 @@ impl H {
             (CxxVector::element_const(((values).clone()).bind_lvalue_const(), 3_usize).read()),
         );
     }
-}
-impl IsNothrowMoveConstructible for H {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for H {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
@@ -18,14 +28,10 @@ impl Degrees {
         (&raw mut (*this).value).write(v);
     }
 }
-impl IsNothrowMoveConstructible for Degrees {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Degrees {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Reading {
     pub raw_: i32,
 }
@@ -55,12 +61,6 @@ comparisons!(
         ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
     },
 );
-impl IsNothrowMoveConstructible for Reading {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Reading {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

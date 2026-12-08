@@ -6,7 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultConstructible, Constructors)]
+#[derive(CppRecord, DefaultConstructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<Owner >)]
 #[byte_size(8)]
@@ -43,12 +46,6 @@ impl Destructible for Owner {
     fn destroy(this: Ptr<Self>) {
         this.with(|__s| __s.p.clone()).delete();
     }
-}
-impl IsNothrowMoveConstructible for Owner {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = FalseType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

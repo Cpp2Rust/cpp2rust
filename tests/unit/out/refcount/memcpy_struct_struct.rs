@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Entry {
     #[offset(0)]
     pub bits: u8,
     #[offset(2)]
     pub value: u16,
-}
-impl IsNothrowMoveConstructible for Entry {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Entry {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

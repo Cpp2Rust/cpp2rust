@@ -16,19 +16,13 @@ pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     }
     return c;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(12)]
 pub struct Row {
     #[offset(0)]
     #[byte_size(12)]
     #[array_len(3)]
     pub a: Box<[i32]>,
-}
-impl IsNothrowMoveConstructible for Row {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Row {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

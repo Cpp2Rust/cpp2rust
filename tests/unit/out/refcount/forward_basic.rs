@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
 #[constructor(constructor_3, RvalueRef<Tracked >)]
@@ -42,12 +44,6 @@ impl Tracked {
         field!(o, v).write(0);
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -66,7 +62,10 @@ impl Holder {
         Tracked::constructor_3(field_ptr!(this, t), RvalueRef::bind((x).clone()));
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1_1, LvalueRef<Tracked >)]
@@ -78,12 +77,6 @@ pub struct Holder {
     pub t: Tracked,
 }
 impl Holder {}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 pub fn forward_once_2(x: Ptr<Tracked>) -> Overload {
     return ({ chosen_overload_0((x).clone()) });
 }

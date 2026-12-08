@@ -13,18 +13,14 @@ const _: () = assert!(
     "sizeof(int) == 4"
 );
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Sized {}
 impl Sized {
     pub unsafe fn size(this: *mut Self) -> i32 {
         return 4;
     }
-}
-impl IsNothrowMoveConstructible for Sized {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Sized {
-    type Type = TrueType;
 }
 pub unsafe fn is_small_0() -> bool {
     return true;

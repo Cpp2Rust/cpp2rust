@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Test {
     #[offset(0)]
@@ -25,12 +27,6 @@ impl Test {
     pub fn update(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write((x + y));
     }
-}
-impl IsNothrowMoveConstructible for Test {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Test {
-    type Type = TrueType;
 }
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;

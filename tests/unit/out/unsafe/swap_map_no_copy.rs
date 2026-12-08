@@ -9,7 +9,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -54,14 +61,10 @@ impl Default for Tracked {
         unsafe { Tracked { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -84,14 +87,10 @@ impl Default for Pair {
         }
     }
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -114,20 +113,22 @@ impl Default for Arrays {
         }
     }
 }
-impl IsNothrowMoveConstructible for Arrays {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Arrays {
-    type Type = TrueType;
-}
 pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyOnly >>)]
 pub struct CopyOnly {
@@ -156,14 +157,16 @@ impl CopyAssignable for CopyOnly {
         return &mut (*this);
     }
 }
-impl IsNothrowMoveConstructible for CopyOnly {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for CopyOnly {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct CopyOnlyPair {
     #[destroy]
@@ -172,17 +175,18 @@ pub struct CopyOnlyPair {
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {}
-impl IsNothrowMoveConstructible for CopyOnlyPair {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for CopyOnlyPair {
-    type Type = TrueType;
-}
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    DefaultConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Moved >>)]
 #[constructor(constructor_3, RvalueRef<Moved >)]
@@ -227,14 +231,15 @@ impl Destructible for Moved {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_5)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Moved {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Moved {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct MovedPair {
     #[destroy]
@@ -243,12 +248,6 @@ pub struct MovedPair {
     pub y: Moved,
 }
 impl MovedPair {}
-impl IsNothrowMoveConstructible for MovedPair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MovedPair {
-    type Type = TrueType;
-}
 pub unsafe fn swapped_once_6() -> bool {
     let mut ok: bool = (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_4)) == (2)))
@@ -263,7 +262,10 @@ pub unsafe fn swapped_once_6() -> bool {
     return ok;
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -274,12 +276,6 @@ impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(None);
     }
-}
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = FalseType;
 }
 pub fn main() {
     unsafe {

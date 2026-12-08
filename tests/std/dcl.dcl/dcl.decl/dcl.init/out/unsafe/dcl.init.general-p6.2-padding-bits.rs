@@ -8,41 +8,29 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p6_2_zero_initialized_padding_Padded {
     pub letter: libc::c_char,
     pub number: i32,
 }
-impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_Padded {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_2_zero_initialized_padding_Padded {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
     pub number: i32,
     pub letter: libc::c_char,
 }
-impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_TailPadded {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_2_zero_initialized_padding_TailPadded {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub letter: libc::c_char,
     pub inner: p6_2_zero_initialized_padding_Padded,
     pub small: i16,
-}
-impl IsNothrowMoveConstructible for p6_2_zero_initialized_padding_HoldsPadded {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_2_zero_initialized_padding_HoldsPadded {
-    type Type = TrueType;
 }
 pub static mut static_padded_0: std::cell::LazyCell<p6_2_zero_initialized_padding_Padded> =
     std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_padding_Padded>::default() });

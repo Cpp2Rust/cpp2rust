@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -32,12 +42,6 @@ impl Destructible for Tracker {
         );
     }
 }
-impl IsNothrowMoveConstructible for Tracker {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracker {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -48,28 +52,20 @@ impl IsCopyConstructible for Tracker {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
-impl IsNothrowMoveConstructible for HoldsTracker {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HoldsTracker {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct TriviallyDestructible {
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for TriviallyDestructible {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for TriviallyDestructible {
-    type Type = TrueType;
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -158,14 +154,10 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
 pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
-impl IsNothrowMoveConstructible for p3_reverse_completion_order_WithStaticMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_reverse_completion_order_WithStaticMember {
-    type Type = TrueType;
-}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {

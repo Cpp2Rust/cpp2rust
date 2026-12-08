@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_null_distinct_from_first_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p1_null_distinct_from_first_member_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_null_distinct_from_first_member_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();

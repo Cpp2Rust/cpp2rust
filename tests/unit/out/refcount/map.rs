@@ -15,7 +15,16 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]
@@ -38,12 +47,6 @@ impl Default for Point {
     fn default() -> Self {
         { Point { x: 0, y: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

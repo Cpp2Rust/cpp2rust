@@ -6,18 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Text {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<Vec<i8>>,
-}
-impl IsNothrowMoveConstructible for Text {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Text {
-    type Type = TrueType;
 }
 pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
     calls.with_mut(|__v| {

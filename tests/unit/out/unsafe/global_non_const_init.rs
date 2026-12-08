@@ -24,7 +24,16 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1))
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 pub struct Ctor {
@@ -42,12 +51,6 @@ impl Default for Ctor {
     fn default() -> Self {
         unsafe { Ctor { v: next_0() } }
     }
-}
-impl IsNothrowMoveConstructible for Ctor {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Ctor {
-    type Type = TrueType;
 }
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> =
     std::cell::LazyCell::new(|| unsafe { <Ctor>::default() });
@@ -74,14 +77,10 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
     }
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Holder {}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub unsafe fn local_static_12() -> i32 {
@@ -97,7 +96,16 @@ static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|
     }
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Singleton {
     pub hits: i32,
@@ -114,12 +122,6 @@ impl Default for Singleton {
     fn default() -> Self {
         unsafe { Singleton { hits: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Singleton {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Singleton {
-    type Type = TrueType;
 }
 static mut s_15: std::cell::LazyCell<Singleton> =
     std::cell::LazyCell::new(|| unsafe { <Singleton>::default() });

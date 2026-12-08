@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -39,12 +41,6 @@ comparisons!(
     three_way =
         |__lhs, __rhs| -> libcc2rs::StrongOrdering { S::operator_cmp(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

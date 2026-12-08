@@ -14,19 +14,15 @@ pub fn inc_1(r: Ptr<i32>) {
         __v.prefix_inc();
     });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
@@ -63,7 +59,17 @@ pub fn countdown_4(mut n: i32, mut step: i32) -> i32 {
 pub trait Shape {
     fn scale(&mut self, factor: i32) -> i32;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Square {
@@ -74,12 +80,6 @@ impl Square {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, side).write(2);
     }
-}
-impl IsNothrowMoveConstructible for Square {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Square {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

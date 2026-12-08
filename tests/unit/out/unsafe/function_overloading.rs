@@ -23,7 +23,9 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
     return (*x);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Foo {}
 impl Foo {
     pub unsafe fn foo_1(this: *const Self) {}
@@ -32,12 +34,6 @@ impl Foo {
     pub unsafe fn method_4(this: *const Self, mut x: i32) {}
     pub unsafe fn method2_5(this: *const Self, mut x: i32, mut y: i32) {}
     pub unsafe fn method2_6(this: *const Self, mut x: f64, mut y: f64) {}
-}
-impl IsNothrowMoveConstructible for Foo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Foo {
-    type Type = TrueType;
 }
 pub unsafe fn func_5(mut x: i32) -> i32 {
     return 1;

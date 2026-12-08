@@ -9,7 +9,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -63,12 +70,6 @@ impl Default for Tracked {
         unsafe { Tracked { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
 pub unsafe fn operator_lt_1(a: *const Tracked, b: *const Tracked) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -76,7 +77,15 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
     return (((*a).v) > ((*b).v));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -97,17 +106,13 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for MoveOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MoveOnly {
-    type Type = FalseType;
-}
 pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -134,12 +139,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Bag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bag {
-    type Type = TrueType;
-}
 pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));

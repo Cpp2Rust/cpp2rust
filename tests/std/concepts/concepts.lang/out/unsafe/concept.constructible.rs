@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_constructible_from_Meters {
     pub value: i32,
@@ -18,14 +28,10 @@ impl p1_constructible_from_Meters {
         (&raw mut (*this).value).write(v);
     }
 }
-impl IsNothrowMoveConstructible for p1_constructible_from_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_constructible_from_Meters {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -34,12 +40,6 @@ impl p1_constructible_from_Ratio {
     pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (((*this).numerator) / ((*this).denominator));
     }
-}
-impl IsNothrowMoveConstructible for p1_constructible_from_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_constructible_from_Ratio {
-    type Type = TrueType;
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
 const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
@@ -69,7 +69,16 @@ pub unsafe fn test_0() {
     assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveAssignable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -88,12 +97,6 @@ impl p1_copy_constructible_NonConstCopy {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
         (&raw mut (*this).value).write((((*other).value) + (1)));
     }
-}
-impl IsNothrowMoveConstructible for p1_copy_constructible_NonConstCopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p1_copy_constructible_NonConstCopy {
-    type Type = FalseType;
 }
 const _: () = assert!(
     true,

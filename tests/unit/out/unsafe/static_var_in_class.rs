@@ -9,35 +9,27 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct C {}
 impl C {
     pub unsafe fn get(this: *mut Self) -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0));
     }
 }
-impl IsNothrowMoveConstructible for C {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for C {
-    type Type = TrueType;
-}
 pub static mut inner_const_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
 pub type anon_3 = u32;
 pub const anon_3_kValue: anon_3 = 3;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {}
 impl S {
     pub unsafe fn f() -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2));
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub fn main() {

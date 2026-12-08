@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct StructWithCtor {
@@ -33,16 +43,20 @@ impl StructWithCtor {
         return field_ptr!(this, x2_);
     }
 }
-impl IsNothrowMoveConstructible for StructWithCtor {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for StructWithCtor {
-    type Type = TrueType;
-}
 pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     return (x).clone();
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Value_ {
@@ -54,13 +68,16 @@ impl Value_ {
         field!(this, v).write(u);
     }
 }
-impl IsNothrowMoveConstructible for Value_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Value_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Ptr_ {
@@ -76,12 +93,6 @@ impl Ptr_ {
         Value_::constructor_1(field_ptr!(this, v1), 11);
         Value_::constructor_1(field_ptr!(this, v2), 22);
     }
-}
-impl IsNothrowMoveConstructible for Ptr_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Ptr_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

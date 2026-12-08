@@ -15,7 +15,17 @@ impl p1_template_constructor_from_own_type_Probe {
         field!(this, value).write((u.with(|__s| __s.value) + 1));
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2_1, LvalueRef<p1_template_constructor_from_own_type_Probe >)]
 #[byte_size(4)]
@@ -27,12 +37,6 @@ impl p1_template_constructor_from_own_type_Probe {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
-}
-impl IsNothrowMoveConstructible for p1_template_constructor_from_own_type_Probe {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_template_constructor_from_own_type_Probe {
-    type Type = TrueType;
 }
 pub fn test_0() {
     object!(
@@ -47,7 +51,17 @@ pub fn test_0() {
     );
     assert!(({ (*converted.borrow()).value } == 23));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
@@ -58,12 +72,6 @@ impl p1_implicit_conversion_by_constructor_Meters {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
-}
-impl IsNothrowMoveConstructible for p1_implicit_conversion_by_constructor_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_implicit_conversion_by_constructor_Meters {
-    type Type = TrueType;
 }
 pub fn test_1() {
     object!(
@@ -149,7 +157,17 @@ pub fn test_1() {
         })
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_Celsius {
@@ -160,12 +178,6 @@ impl p2_explicit_constructor_Celsius {
     pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
         field!(this, degrees).write(d);
     }
-}
-impl IsNothrowMoveConstructible for p2_explicit_constructor_Celsius {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_explicit_constructor_Celsius {
-    type Type = TrueType;
 }
 pub fn test_2() {
     object!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
@@ -211,19 +223,25 @@ pub fn test_2() {
         })
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     #[offset(0)]
     pub value: i32,
 }
-impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Source {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Source {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
 #[constructor(constructor_2, i32)]
 #[byte_size(4)]
@@ -242,12 +260,6 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     pub fn constructor_2(this: Ptr<Self>, mut f: i32) {
         field!(this, from).write(f);
     }
-}
-impl IsNothrowMoveConstructible for p2_explicit_constructor_and_conversion_function_Target {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_explicit_constructor_and_conversion_function_Target {
-    type Type = TrueType;
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
     pub fn to_p2_explicit_constructor_and_conversion_function_Target(

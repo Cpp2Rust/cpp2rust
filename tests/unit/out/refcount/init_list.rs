@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 pub fn f_0(list: CxxInitializerList<i32>) {
     let list: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(list));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -17,13 +19,16 @@ pub struct Pair {
     #[offset(4)]
     pub b: i32,
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
@@ -40,16 +45,19 @@ impl Holder {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Seven {
@@ -65,12 +73,6 @@ impl Default for Seven {
     fn default() -> Self {
         { Seven { v: 7 } }
     }
-}
-impl IsNothrowMoveConstructible for Seven {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Seven {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

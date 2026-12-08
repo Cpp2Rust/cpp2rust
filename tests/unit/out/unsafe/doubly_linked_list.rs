@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Node {
     pub val: i32,
     pub next: *mut Node,
@@ -21,12 +23,6 @@ impl Node {
     pub unsafe fn SetPrev(this: *mut Self, mut p: *mut Node) {
         (*this).prev = p;
     }
-}
-impl IsNothrowMoveConstructible for Node {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Node {
-    type Type = TrueType;
 }
 pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
     let mut curr: *mut Node = head;

@@ -13,7 +13,15 @@ thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -32,12 +40,6 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[derive(
     Clone,
     CppRecord,
@@ -48,6 +50,8 @@ impl IsCopyConstructible for S {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
@@ -58,12 +62,6 @@ pub struct Outer {
     pub inner: S,
     #[offset(4)]
     pub w: i32,
-}
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
 }
 pub fn make_2(__return: Ptr<S>, mut v: i32) {
     __return.write(S { v: v });

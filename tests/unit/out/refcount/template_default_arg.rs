@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[byte_size(4)]
@@ -27,13 +36,16 @@ impl Default for A {
         { A { v: 1 } }
     }
 }
-impl IsNothrowMoveConstructible for A {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for A {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct B {
@@ -50,13 +62,17 @@ impl Default for B {
         { B { v: 2 } }
     }
 }
-impl IsNothrowMoveConstructible for B {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for B {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct NoDefault {
@@ -67,12 +83,6 @@ impl NoDefault {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-}
-impl IsNothrowMoveConstructible for NoDefault {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NoDefault {
-    type Type = TrueType;
 }
 pub fn used_0(mut x: A) -> i32 {
     return x.v;
@@ -86,7 +96,17 @@ pub fn scaled_2(mut x: A, mut n: i32) -> i32 {
 pub fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
@@ -100,12 +120,6 @@ impl S_NoDefault_ {
     pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
         return (this.with(|__s| __s.v) + t.v);
     }
-}
-impl IsNothrowMoveConstructible for S_NoDefault_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_NoDefault_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

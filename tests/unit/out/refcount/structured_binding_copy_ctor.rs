@@ -10,8 +10,16 @@ thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32, i32)]
@@ -34,12 +42,6 @@ impl Counted {
         field!(this, y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for Counted {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
 }
 pub fn make_counted_1(__return: Ptr<Counted>) {
     Counted::constructor_1(__return.clone(), 5, 6);

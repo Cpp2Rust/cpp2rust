@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p7_4_pointer_to_member_and_null_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn second_or_null_0(mut choose_second: bool) -> DataMemberPointer {
     return if choose_second {
@@ -55,8 +51,16 @@ thread_local!(
     pub static constructed_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -77,12 +81,6 @@ impl p7_1_class_prvalue_operands_S {
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_1_class_prvalue_operands_S {
-    type Type = TrueType;
-}
 pub fn make_3(__return: Ptr<p7_1_class_prvalue_operands_S>, mut v: i32) {
     p7_1_class_prvalue_operands_S::constructor_1(__return.clone(), v);
     return;
@@ -98,7 +96,15 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
 pub fn read_5(s: Ptr<p7_1_class_prvalue_operands_S>) -> i32 {
     return s.with(|__s| __s.value);
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]
@@ -116,12 +122,6 @@ impl p7_1_class_prvalue_operands_Holder {
             p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(this, held), 4);
         };
     }
-}
-impl IsNothrowMoveConstructible for p7_1_class_prvalue_operands_Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p7_1_class_prvalue_operands_Holder {
-    type Type = TrueType;
 }
 pub fn test_6() {
     let mut yes: bool = true;

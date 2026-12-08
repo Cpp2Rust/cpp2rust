@@ -9,7 +9,16 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static balance_0: Value<i32> = Rc::new(RefCell::new(50));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
@@ -36,12 +45,6 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
         { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
     }
 }
-impl IsNothrowMoveConstructible for p1_member_hides_namespace_variable_HasBalance {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_member_hides_namespace_variable_HasBalance {
-    type Type = TrueType;
-}
 pub fn test_1() {
     let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
         <p1_member_hides_namespace_variable_HasBalance>::default(),
@@ -63,7 +66,16 @@ pub fn test_1() {
 thread_local!(
     pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
@@ -79,12 +91,6 @@ impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
-}
-impl IsNothrowMoveConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    type Type = TrueType;
 }
 thread_local!(
     pub static initial_3: Value<i32> = Rc::new(RefCell::new(6));

@@ -8,19 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct GraphNode {
     pub dst: u32,
     pub next: *mut GraphNode,
 }
-impl IsNothrowMoveConstructible for GraphNode {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for GraphNode {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Graph {
     pub V: u32,
     pub adj: *mut *mut GraphNode,
@@ -37,14 +35,17 @@ impl Graph {
         })) as *mut GraphNode);
     }
 }
-impl IsNothrowMoveConstructible for Graph {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Graph {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, Pointer<i32 >)]
 pub struct Partial {
@@ -68,33 +69,26 @@ impl Default for Partial {
         }
     }
 }
-impl IsNothrowMoveConstructible for Partial {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Partial {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 pub struct Declared {}
 impl Declared {}
-impl IsNothrowMoveConstructible for Declared {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Declared {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub i: i32,
     pub d: *mut Declared,
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

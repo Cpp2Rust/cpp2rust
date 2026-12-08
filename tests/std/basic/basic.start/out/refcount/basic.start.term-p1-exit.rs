@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -25,12 +35,6 @@ impl Destructible for Tracker {
     fn destroy(this: Ptr<Self>) {
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
-}
-impl IsNothrowMoveConstructible for Tracker {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracker {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {

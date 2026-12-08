@@ -12,19 +12,15 @@ thread_local!(
 thread_local!(
     pub static calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {}
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
     pub fn run() {
         (*calls_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
-    type Type = TrueType;
 }
 pub fn test_2() {
     let mut object_pointer: Ptr<i32> = (shared_0.with(|v| v.as_pointer()));
@@ -36,7 +32,9 @@ pub fn test_2() {
     ({ function_pointer.call() });
     assert!((calls_1.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     #[offset(0)]
@@ -49,16 +47,6 @@ impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     ) -> i32 {
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
-}
-impl IsNothrowMoveConstructible
-    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember
-{
-    type Type = TrueType;
 }
 pub fn test_3() {
     let mut function_pointer: FnPtr<
@@ -80,7 +68,9 @@ pub fn test_3() {
     (*object.borrow_mut()).base = 5;
     assert!((({ function_pointer.call(object.as_pointer(), 1,) }) == 6));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     #[offset(0)]
@@ -93,16 +83,6 @@ impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     pub fn unqualified(this: Ptr<Self>) -> Ptr<i32> {
         return (field_ptr!(this, value));
     }
-}
-impl IsNothrowMoveConstructible
-    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember
-{
-    type Type = TrueType;
 }
 pub fn test_4() {
     let first: Value<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember> =

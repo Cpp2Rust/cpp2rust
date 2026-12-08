@@ -25,7 +25,16 @@ pub type Scoped = i8;
 pub const Scoped_NEG: Scoped = -2;
 pub const Scoped_POS: Scoped = 2;
 pub type Empty = bool;
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct HoldsEmpty {
@@ -45,12 +54,6 @@ impl Default for HoldsEmpty {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for HoldsEmpty {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HoldsEmpty {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

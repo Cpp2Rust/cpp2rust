@@ -33,7 +33,16 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
@@ -45,12 +54,6 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         let h = (h.as_ptr() as *const Option<unsafe fn(bool) -> u64>);
         (&raw mut (*this).h).write((*h));
     }
-}
-impl IsNothrowMoveConstructible for HashHolder_unsigned_long__ptr__bool__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HashHolder_unsigned_long__ptr__bool__ {
-    type Type = TrueType;
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn add_to_total_8(mut x: i32) {

@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Complex {
     pub re: f64,
     pub img: f64,
-}
-impl IsNothrowMoveConstructible for Complex {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Complex {
-    type Type = TrueType;
 }
 pub unsafe fn Product_0(mut z1: Complex, mut z2: Complex) -> Complex {
     let mut ac: f64 = ((z1.re) * (z2.re));

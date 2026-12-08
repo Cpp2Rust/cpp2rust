@@ -8,15 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
-}
-impl IsNothrowMoveConstructible for p4_reference_const_cast_Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_reference_const_cast_Pair {
-    type Type = TrueType;
 }
 pub unsafe fn take_0(r: *mut i32) {
     (*r) = 8;

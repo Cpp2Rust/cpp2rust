@@ -8,7 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct S_int_ {
     pub x: i32,
@@ -25,12 +34,6 @@ impl Default for S_int_ {
     fn default() -> Self {
         unsafe { S_int_ { x: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for S_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_int_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

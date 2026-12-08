@@ -6,7 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -19,12 +22,6 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
     }
-}
-impl IsNothrowMoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    type Type = FalseType;
 }
 pub fn pass_0(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
@@ -83,8 +80,16 @@ thread_local!(
     pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -107,13 +112,15 @@ impl p14_array_member_copied_elementwise_S {
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_S {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p14_array_member_copied_elementwise_WithArray {
@@ -123,13 +130,15 @@ pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: Box<[p14_array_member_copied_elementwise_S]>,
 }
 impl p14_array_member_copied_elementwise_WithArray {}
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithArray {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_WithArray {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(16)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
@@ -139,12 +148,6 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: Box<[Box<[p14_array_member_copied_elementwise_S]>]>,
 }
 impl p14_array_member_copied_elementwise_WithGrid {}
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithGrid {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_WithGrid {
-    type Type = TrueType;
-}
 pub fn pass_through_5(
     __return: Ptr<p14_array_member_copied_elementwise_WithArray>,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,

@@ -10,7 +10,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Elem >>)]
 #[constructor(constructor_3, RvalueRef<Elem >)]
@@ -33,26 +35,17 @@ impl Elem {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Elem {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Elem {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct Two {
     pub a: Elem,
     pub b: Elem,
 }
 impl Two {}
-impl IsNothrowMoveConstructible for Two {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Two {
-    type Type = TrueType;
-}
 pub unsafe fn make_two_2(__return: *mut Two) {
     {
         Elem::constructor_1(&raw mut (*__return).a, 1);

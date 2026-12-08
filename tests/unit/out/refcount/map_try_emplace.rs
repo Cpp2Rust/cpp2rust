@@ -18,7 +18,9 @@ thread_local!(
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Item >>)]
@@ -53,17 +55,20 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Item {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Item {
-    type Type = TrueType;
-}
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 #[byte_size(4)]
@@ -90,12 +95,6 @@ impl Default for RefItem {
     fn default() -> Self {
         { RefItem { value: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for RefItem {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for RefItem {
-    type Type = TrueType;
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();

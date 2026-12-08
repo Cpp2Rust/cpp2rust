@@ -78,19 +78,15 @@ thread_local!(
 thread_local!(
     static calls_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct P_4 {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
-}
-impl IsNothrowMoveConstructible for P_4 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for P_4 {
-    type Type = TrueType;
 }
 pub fn __cpp2rust_init_globals() {
     let _ = a_0.with(|_| ());

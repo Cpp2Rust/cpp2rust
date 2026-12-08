@@ -8,7 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 pub struct MoveOnly {
@@ -24,14 +27,11 @@ impl MoveOnly {
         (*o).v = 0;
     }
 }
-impl IsNothrowMoveConstructible for MoveOnly {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for MoveOnly {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<ConstMove >)]
 #[constructor(constructor_3, RvalueRef<Const<ConstMove >>)]
@@ -56,14 +56,10 @@ impl Default for ConstMove {
         unsafe { ConstMove { mark: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for ConstMove {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for ConstMove {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<ThrowingMove >)]
@@ -92,14 +88,10 @@ impl ThrowingMove {
         (*o).v = 0;
     }
 }
-impl IsNothrowMoveConstructible for ThrowingMove {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for ThrowingMove {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<NoexceptMove >)]
@@ -127,12 +119,6 @@ impl NoexceptMove {
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
-}
-impl IsNothrowMoveConstructible for NoexceptMove {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NoexceptMove {
-    type Type = TrueType;
 }
 pub unsafe fn by_value_0(m: ParameterObject<MoveOnly>) -> i32 {
     let m = (m.as_ptr() as *mut MoveOnly);

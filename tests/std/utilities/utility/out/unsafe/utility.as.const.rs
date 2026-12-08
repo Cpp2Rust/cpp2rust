@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_as_const_Counter {
     pub value: i32,
 }
@@ -19,12 +21,6 @@ impl p1_as_const_Counter {
     pub unsafe fn get_2(this: *const Self) -> i32 {
         return (*this).value;
     }
-}
-impl IsNothrowMoveConstructible for p1_as_const_Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_as_const_Counter {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut number: i32 = 3;

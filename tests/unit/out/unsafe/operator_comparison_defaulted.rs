@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Eq {
     pub a: i32,
     pub b: i32,
@@ -23,14 +25,10 @@ comparisons!(
     is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
-impl IsNothrowMoveConstructible for Eq {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Eq {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Cmp {
     pub a: i32,
     pub b: i32,
@@ -71,14 +69,10 @@ comparisons!(
         Cmp::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Cmp {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cmp {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Both {
     pub a: i32,
 }
@@ -112,14 +106,10 @@ comparisons!(
         Both::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Both {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Both {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct OrdOnly {
     pub a: i32,
 }
@@ -146,14 +136,10 @@ comparisons!(
     is_greater_equal =
         |__lhs, __rhs| { libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
 );
-impl IsNothrowMoveConstructible for OrdOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for OrdOnly {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Inner {
     pub x: i32,
 }
@@ -187,14 +173,10 @@ comparisons!(
         Inner::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Outer {
     pub i: Inner,
     pub y: i32,
@@ -241,14 +223,10 @@ comparisons!(
         Outer::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Secondary {
     pub a: i32,
 }
@@ -293,14 +271,10 @@ comparisons!(
         Secondary::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Secondary {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Secondary {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct PtrMember {
     pub p: *mut i32,
 }
@@ -338,12 +312,6 @@ comparisons!(
         PtrMember::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for PtrMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for PtrMember {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

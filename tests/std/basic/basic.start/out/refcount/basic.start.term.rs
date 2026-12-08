@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -29,12 +39,6 @@ impl Destructible for Tracker {
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
-impl IsNothrowMoveConstructible for Tracker {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracker {
-    type Type = TrueType;
-}
 #[derive(
     Clone,
     CppRecord,
@@ -44,6 +48,8 @@ impl IsCopyConstructible for Tracker {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
@@ -53,23 +59,13 @@ pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
 }
-impl IsNothrowMoveConstructible for HoldsTracker {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HoldsTracker {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for TriviallyDestructible {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for TriviallyDestructible {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
@@ -154,15 +150,11 @@ thread_local!(
     pub static trivial_9: Value<TriviallyDestructible> =
         Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
-impl IsNothrowMoveConstructible for p3_reverse_completion_order_WithStaticMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_reverse_completion_order_WithStaticMember {
-    type Type = TrueType;
-}
 thread_local!(
     pub static member_10: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({

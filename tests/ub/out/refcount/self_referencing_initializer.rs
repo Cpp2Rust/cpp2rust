@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct pair {
     #[offset(0)]
     pub a: i32,
     #[offset(4)]
     pub b: i32,
-}
-impl IsNothrowMoveConstructible for pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for pair {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

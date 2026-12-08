@@ -8,30 +8,32 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Chunk {
     pub data: i32,
 }
-impl IsNothrowMoveConstructible for Chunk {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Chunk {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Writer {
     pub output: *mut CxxVector<Chunk>,
     pub chunk: Chunk,
 }
-impl IsNothrowMoveConstructible for Writer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Writer {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -44,12 +46,6 @@ impl JPEGData {
         DefaultConstructible::default_constructor((&raw mut (*this).com_data));
         DefaultConstructible::default_constructor((&raw mut (*this).app_data));
     }
-}
-impl IsNothrowMoveConstructible for JPEGData {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for JPEGData {
-    type Type = TrueType;
 }
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
     CxxVector::push_back_rvalue(
@@ -147,7 +143,16 @@ pub unsafe fn self_ref_push_6(mut comps: *mut CxxVector<Chunk>) {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, i32, i32)]
@@ -177,12 +182,6 @@ impl Default for Pair {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
     {
@@ -343,7 +342,17 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 
     };
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -356,12 +365,6 @@ impl Bytes {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
         (&raw mut (*this).b).write([0_u8; 3]);
     }
-}
-impl IsNothrowMoveConstructible for Bytes {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bytes {
-    type Type = TrueType;
 }
 pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
     let mut p: *mut u8 =
@@ -393,16 +396,12 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],
-}
-impl IsNothrowMoveConstructible for Plain {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Plain {
-    type Type = TrueType;
 }
 pub unsafe fn emplace_plain_15(mut v: *mut CxxVector<Plain>) {
     let mut p: Plain = Plain {
@@ -422,7 +421,17 @@ pub unsafe fn emplace_plain_15(mut v: *mut CxxVector<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut CxxVector<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Counted {
     pub seen: usize,
@@ -434,12 +443,6 @@ impl Counted {
                 .bind_lvalue_const(),
         ));
     }
-}
-impl IsNothrowMoveConstructible for Counted {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counted {
-    type Type = TrueType;
 }
 impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut CxxVector<Counted>) {

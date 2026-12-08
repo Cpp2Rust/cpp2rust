@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -67,12 +76,6 @@ impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
 }
 thread_local!(
     pub static then_runs_4: Value<i32> = Rc::new(RefCell::new(0_i32));

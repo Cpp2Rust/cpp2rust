@@ -58,16 +58,12 @@ pub unsafe fn pick_10(s: *const [libc::c_char; 5]) -> *const [libc::c_char; 5] {
     return s;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
-}
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
 }
 pub unsafe fn sum_points_11(p: *const [Point; 2]) -> i32 {
     return (((((*p)[(0) as usize].x) + ((*p)[(0) as usize].y)) + ((*p)[(1) as usize].x))

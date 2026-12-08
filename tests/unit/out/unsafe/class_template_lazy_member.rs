@@ -8,18 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Point {
     pub x: i32,
 }
-impl IsNothrowMoveConstructible for Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Point {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Box_int_ {
     pub val: i32,
 }
@@ -28,14 +26,10 @@ impl Box_int_ {
         return (((*this).val) + ((*this).val));
     }
 }
-impl IsNothrowMoveConstructible for Box_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_int_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Box_Point_ {
     pub val: Point,
 }
@@ -44,14 +38,10 @@ impl Box_Point_ {
         return (*this).val;
     }
 }
-impl IsNothrowMoveConstructible for Box_Point_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_Point_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Deduced_int_ {
     pub val: i32,
 }
@@ -60,14 +50,10 @@ impl Deduced_int_ {
         return (((*this).val) + ((*this).val));
     }
 }
-impl IsNothrowMoveConstructible for Deduced_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Deduced_int_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Deduced_Point_ {
     pub val: Point,
 }
@@ -75,12 +61,6 @@ impl Deduced_Point_ {
     pub unsafe fn get(this: *mut Self) -> Point {
         return (*this).val;
     }
-}
-impl IsNothrowMoveConstructible for Deduced_Point_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Deduced_Point_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

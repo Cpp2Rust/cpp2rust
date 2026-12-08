@@ -8,7 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(
+    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -19,12 +22,6 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
     }
-}
-impl IsNothrowMoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    type Type = FalseType;
 }
 pub unsafe fn pass_0(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
@@ -70,8 +67,16 @@ pub unsafe fn test_3() {
 pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -92,38 +97,36 @@ impl p14_array_member_copied_elementwise_S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: [p14_array_member_copied_elementwise_S; 2],
 }
 impl p14_array_member_copied_elementwise_WithArray {}
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithArray {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_WithArray {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: [[p14_array_member_copied_elementwise_S; 2]; 2],
 }
 impl p14_array_member_copied_elementwise_WithGrid {}
-impl IsNothrowMoveConstructible for p14_array_member_copied_elementwise_WithGrid {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p14_array_member_copied_elementwise_WithGrid {
-    type Type = TrueType;
-}
 pub unsafe fn pass_through_5(
     __return: *mut p14_array_member_copied_elementwise_WithArray,
     holder: ParameterObject<p14_array_member_copied_elementwise_WithArray>,

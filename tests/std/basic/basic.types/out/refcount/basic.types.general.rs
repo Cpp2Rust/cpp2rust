@@ -6,19 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
@@ -88,21 +84,15 @@ pub fn test_0() {
     };
     assert!(({ (*null_pm.borrow()).is_null() }));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible
-    for p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let source: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(

@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Chain >>)]
 #[constructor(constructor_3, RvalueRef<Chain >)]
@@ -47,12 +49,6 @@ impl Chain {
     pub unsafe fn self_(this: *mut Self) -> *mut Chain {
         return &mut (*this);
     }
-}
-impl IsNothrowMoveConstructible for Chain {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Chain {
-    type Type = TrueType;
 }
 pub unsafe fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = (c.as_ptr() as *mut Chain);

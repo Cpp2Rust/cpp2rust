@@ -15,19 +15,15 @@ pub fn ptr_1(mut x: Ptr<i32>) -> Ptr<i32> {
 pub fn bar_2(x: Ptr<i32>) -> Ptr<i32> {
     return (x).clone();
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct X1 {
     #[offset(0)]
     pub v: i32,
 }
-impl IsNothrowMoveConstructible for X1 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X1 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct X2 {
     #[offset(0)]
@@ -39,13 +35,7 @@ impl X2 {
         return (this.with(|__s| __s.v.clone())).clone();
     }
 }
-impl IsNothrowMoveConstructible for X2 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X2 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct X3 {
     #[offset(0)]
@@ -57,13 +47,7 @@ impl X3 {
         return this.with(|__s| __s.v.clone());
     }
 }
-impl IsNothrowMoveConstructible for X3 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X3 {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct X4 {
     #[offset(0)]
@@ -74,12 +58,6 @@ impl X4 {
     pub fn get(this: Ptr<Self>) -> Ptr<X3> {
         return field_ptr!(this, v);
     }
-}
-impl IsNothrowMoveConstructible for X4 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X4 {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

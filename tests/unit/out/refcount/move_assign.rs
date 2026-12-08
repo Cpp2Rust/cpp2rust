@@ -6,7 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(CppRecord, DefaultInitializable, Swappable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 #[byte_size(4)]
@@ -35,13 +40,10 @@ impl MoveAssignable for MoveOnly {
         return (this).clone();
     }
 }
-impl IsNothrowMoveConstructible for MoveOnly {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for MoveOnly {
-    type Type = FalseType;
-}
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
@@ -65,12 +67,6 @@ impl Default for ConstMoveAssign {
     fn default() -> Self {
         { ConstMoveAssign { mark: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for ConstMoveAssign {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for ConstMoveAssign {
-    type Type = FalseType;
 }
 pub fn make_0(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly::constructor_1(v));

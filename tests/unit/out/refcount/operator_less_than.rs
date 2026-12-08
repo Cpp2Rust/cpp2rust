@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -20,12 +22,6 @@ impl Pair {
             || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
-}
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -19,8 +19,16 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 }
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -47,12 +55,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Bag {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Bag {
-    type Type = TrueType;
-}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }

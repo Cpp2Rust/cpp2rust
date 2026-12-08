@@ -14,15 +14,11 @@ pub type anon_1 = u32;
 pub const anon_1_SECOND_A: anon_1 = 0;
 pub const anon_1_SECOND_B: anon_1 = 1;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub a: i32,
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 pub type TdEnum = u32;
 pub const TdEnum_TD_A: TdEnum = 0;
@@ -31,16 +27,12 @@ pub type anon_2 = u32;
 pub const anon_2_FIELD_A: anon_2 = 0;
 pub const anon_2_FIELD_B: anon_2 = 1;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct WithAnonField {
     pub a: i32,
     pub field: anon_2,
-}
-impl IsNothrowMoveConstructible for WithAnonField {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for WithAnonField {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

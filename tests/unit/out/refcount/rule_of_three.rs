@@ -13,8 +13,16 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 #[byte_size(20)]
@@ -82,12 +90,6 @@ impl CopyAssignable for Buffer {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
-}
-impl IsNothrowMoveConstructible for Buffer {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Buffer {
-    type Type = TrueType;
 }
 pub fn sum_2(b: Ptr<Buffer>) -> i32 {
     let mut s: i32 = 0;

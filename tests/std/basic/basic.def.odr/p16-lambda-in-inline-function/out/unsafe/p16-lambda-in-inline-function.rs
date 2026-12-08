@@ -12,7 +12,16 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -52,15 +61,17 @@ impl Destructible for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct AssertsDtorCountAtExit {
@@ -72,12 +83,6 @@ impl Destructible for AssertsDtorCountAtExit {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
         );
     }
-}
-impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for AssertsDtorCountAtExit {
-    type Type = TrueType;
 }
 pub unsafe fn f_4(mut cond: bool, mut p: Option<unsafe fn()>) {
     if cond {

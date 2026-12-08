@@ -15,7 +15,11 @@ thread_local!(
 thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
+#[derive(
+    CppRecord, DefaultConstructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 #[constructor(constructor_3, RvalueRef<Buffer >)]
@@ -124,12 +128,6 @@ impl MoveAssignable for Buffer {
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
-}
-impl IsNothrowMoveConstructible for Buffer {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Buffer {
-    type Type = TrueType;
 }
 pub fn make_3(__return: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer::constructor_1(size));

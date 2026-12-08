@@ -14,7 +14,16 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     return ((a) == (b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Bar {
     pub v: i32,
@@ -28,12 +37,6 @@ impl Constructor<()> for Bar {
     unsafe fn constructor(this: *mut Self, _: ()) {
         Bar::constructor_1(this, 1);
     }
-}
-impl IsNothrowMoveConstructible for Bar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bar {
-    type Type = TrueType;
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_3() -> i32 {
@@ -62,7 +65,17 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     return (*r)[(0) as usize];
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Holder_int_ {
     pub v: i32,
@@ -71,12 +84,6 @@ impl Holder_int_ {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-}
-impl IsNothrowMoveConstructible for Holder_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder_int_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -19,7 +19,9 @@ pub fn add_1(mut p: Ptr<i32>, mut n: i32) {
 pub fn twice_2(mut n: i32) -> i32 {
     return (n * 2);
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Access_S_ {}
 impl Access_S_ {
@@ -36,13 +38,9 @@ impl Access_S_ {
         return (r.with(|__s| __s.base) + 3);
     }
 }
-impl IsNothrowMoveConstructible for Access_S_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Access_S_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -125,23 +123,13 @@ impl S {
         return ((this.with(|__s| __s.base) + x) + (2 as i32));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Box_ {
     #[offset(0)]
     pub v: i32,
-}
-impl IsNothrowMoveConstructible for Box_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Box_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

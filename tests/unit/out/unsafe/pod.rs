@@ -8,17 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct POD {
     pub x1: i32,
     pub x2: i32,
     pub x3: i32,
-}
-impl IsNothrowMoveConstructible for POD {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for POD {
-    type Type = TrueType;
 }
 pub unsafe fn PODIncrement_0(pod: *mut POD) {
     (*pod).x1 += 1;

@@ -8,21 +8,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Static {}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
         return ((a) * (b));
     }
 }
-impl IsNothrowMoveConstructible for Static {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Static {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -63,12 +61,6 @@ comparisons!(
     is_greater_equal =
         |__lhs, __rhs| { ((S::to_i32(&raw const (*__lhs),)) >= (S::to_i32(&raw const (*__rhs),))) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -21,13 +29,15 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
-impl IsNothrowMoveConstructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Copyable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
@@ -39,13 +49,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
-impl IsNothrowMoveConstructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -60,13 +64,15 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-impl IsNothrowMoveConstructible for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(0)]
@@ -81,13 +87,10 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-impl IsNothrowMoveConstructible for Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -111,12 +114,6 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         field!(this, f).write((*o.upgrade().deref()).f.move_from());
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
-}
-impl IsNothrowMoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    type Type = FalseType;
 }
 pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));

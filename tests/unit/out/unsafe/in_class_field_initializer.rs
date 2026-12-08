@@ -8,7 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Inner {
     pub x: i32,
@@ -24,14 +33,17 @@ impl Default for Inner {
         unsafe { Inner { x: 3, y: 4 } }
     }
 }
-impl IsNothrowMoveConstructible for Inner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inner {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
@@ -47,14 +59,18 @@ impl S {
         (&raw mut (*this).d).write(<Inner>::default());
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32, i32)]
 pub struct Boxed_int_ {
     pub v: i32,
@@ -65,12 +81,6 @@ impl Boxed_int_ {
         (&raw mut (*this).v).write(x);
         (&raw mut (*this).tag).write(t);
     }
-}
-impl IsNothrowMoveConstructible for Boxed_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Boxed_int_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

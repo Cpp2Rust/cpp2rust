@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Item {
     pub key: i32,
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for Item {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Item {
-    type Type = TrueType;
 }
 pub unsafe fn Compare_0(a: *const Item, b: *const Item) -> bool {
     return (((*a).key) < ((*b).key));

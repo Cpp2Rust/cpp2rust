@@ -8,18 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Bar {
     pub w: i32,
 }
-impl IsNothrowMoveConstructible for Bar {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bar {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Foo {
     pub x: i32,
     pub y: *mut i32,
@@ -27,23 +25,13 @@ pub struct Foo {
     pub a: [i32; 3],
     pub bar: Bar,
 }
-impl IsNothrowMoveConstructible for Foo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Foo {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Refs {
     pub a: *mut i32,
     pub b: *mut i32,
-}
-impl IsNothrowMoveConstructible for Refs {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Refs {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

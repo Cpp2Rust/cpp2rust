@@ -103,17 +103,13 @@ thread_local!(
         })
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for Item {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Item {
-    type Type = TrueType;
 }
 pub fn read_array_7(value: Ptr<i32>) -> i32 {
     return (elem!(value, 0).read());

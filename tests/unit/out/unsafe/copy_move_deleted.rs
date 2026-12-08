@@ -8,7 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Swappable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<NoCopy >)]
 pub struct NoCopy {
@@ -32,14 +37,11 @@ impl MoveAssignable for NoCopy {
         return &mut (*this);
     }
 }
-impl IsNothrowMoveConstructible for NoCopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for NoCopy {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(CppRecord, Destructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
 pub struct PrivateCopy {
@@ -68,14 +70,11 @@ impl Default for PrivateCopy {
         unsafe { PrivateCopy { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for PrivateCopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for PrivateCopy {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Immovable {
     pub v: i32,
@@ -90,28 +89,28 @@ impl Default for Immovable {
         unsafe { Immovable { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Immovable {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Immovable {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
 }
 impl Container {}
-impl IsNothrowMoveConstructible for Container {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Container {
-    type Type = FalseType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -122,12 +121,6 @@ impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
-}
-impl IsNothrowMoveConstructible for VecHolder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for VecHolder {
-    type Type = FalseType;
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();

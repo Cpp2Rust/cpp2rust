@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct p1_memberwise_in_declaration_order_Date {
     #[offset(0)]
@@ -112,12 +114,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for p1_memberwise_in_declaration_order_Date {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_memberwise_in_declaration_order_Date {
-    type Type = TrueType;
-}
 pub fn test_0() {
     let earlier: Value<p1_memberwise_in_declaration_order_Date> =
         Rc::new(RefCell::new(p1_memberwise_in_declaration_order_Date {
@@ -210,7 +206,9 @@ pub fn test_0() {
         })
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(16)]
 pub struct p2_common_comparison_category_Reading {
     #[offset(0)]
@@ -307,12 +305,6 @@ comparisons!(
         ({ p2_common_comparison_category_Reading::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p2_common_comparison_category_Reading {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_common_comparison_category_Reading {
-    type Type = TrueType;
-}
 pub fn test_1() {
     let low: Value<p2_common_comparison_category_Reading> =
         Rc::new(RefCell::new(p2_common_comparison_category_Reading {
@@ -351,7 +343,9 @@ pub fn test_1() {
         })
     ));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct weak_ordering_from_user_operator_Fraction {
     #[offset(0)]
@@ -413,12 +407,6 @@ comparisons!(
         )
     },
 );
-impl IsNothrowMoveConstructible for weak_ordering_from_user_operator_Fraction {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for weak_ordering_from_user_operator_Fraction {
-    type Type = TrueType;
-}
 pub fn test_2() {
     let half: Value<weak_ordering_from_user_operator_Fraction> =
         Rc::new(RefCell::new(weak_ordering_from_user_operator_Fraction {
@@ -508,7 +496,9 @@ pub fn test_2() {
             == 3)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct partial_ordering_from_user_operator_Interval {
     #[offset(0)]
@@ -578,12 +568,6 @@ comparisons!(
         )
     },
 );
-impl IsNothrowMoveConstructible for partial_ordering_from_user_operator_Interval {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for partial_ordering_from_user_operator_Interval {
-    type Type = TrueType;
-}
 pub fn test_3() {
     let early: Value<partial_ordering_from_user_operator_Interval> =
         Rc::new(RefCell::new(partial_ordering_from_user_operator_Interval {

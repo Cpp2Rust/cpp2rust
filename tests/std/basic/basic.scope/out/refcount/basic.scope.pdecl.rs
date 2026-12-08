@@ -18,7 +18,7 @@ pub fn test_0() {
     }
     assert!((level == 5));
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     #[offset(0)]
@@ -26,12 +26,6 @@ pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: Ptr<p1_own_address_in_initializer_SelfLinked>,
     #[offset(8)]
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for p1_own_address_in_initializer_SelfLinked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_own_address_in_initializer_SelfLinked {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let node: Value<p1_own_address_in_initializer_SelfLinked> =
@@ -79,7 +73,15 @@ pub fn test_3() {
 pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
@@ -95,12 +97,6 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }
-}
-impl IsNothrowMoveConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
-    type Type = TrueType;
 }
 pub fn plain_function_5() -> Ptr<i8> {
     return Ptr::<i8>::from_string_literal(b"plain_function");

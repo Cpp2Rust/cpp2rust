@@ -32,7 +32,16 @@ thread_local!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[byte_size(4)]
@@ -52,12 +61,6 @@ impl Default for Ctor {
     fn default() -> Self {
         { Ctor { v: ({ next_0() }) } }
     }
-}
-impl IsNothrowMoveConstructible for Ctor {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Ctor {
-    type Type = TrueType;
 }
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::default()));
@@ -83,15 +86,11 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Holder {}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 thread_local!(
     pub static member_10: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
@@ -108,7 +107,16 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Singleton {
@@ -127,12 +135,6 @@ impl Default for Singleton {
     fn default() -> Self {
         { Singleton { hits: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for Singleton {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Singleton {
-    type Type = TrueType;
 }
 thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::default()));

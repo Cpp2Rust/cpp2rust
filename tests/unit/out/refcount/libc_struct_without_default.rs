@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -28,24 +38,12 @@ impl UserDefined {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-impl IsNothrowMoveConstructible for UserDefined {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for UserDefined {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]
     #[byte_size(16)]
     pub addr: libcc2rs::Sockaddr,
-}
-impl IsNothrowMoveConstructible for FieldIsLibcType {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for FieldIsLibcType {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

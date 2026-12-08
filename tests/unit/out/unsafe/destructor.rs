@@ -10,7 +10,15 @@ use std::rc::Rc;
 pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct S {}
@@ -18,12 +26,6 @@ impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 #[repr(C)]
 #[derive(
@@ -35,18 +37,14 @@ impl IsCopyConstructible for S {
     Memberwise,
     CopyConstructible,
     Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Defaulted {
     #[destroy]
     pub s: S,
 }
-impl IsNothrowMoveConstructible for Defaulted {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Defaulted {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -58,18 +56,14 @@ impl IsCopyConstructible for Defaulted {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Middle {
     #[destroy]
     pub s: S,
 }
-impl IsNothrowMoveConstructible for Middle {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Middle {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -81,18 +75,14 @@ impl IsCopyConstructible for Middle {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     #[destroy]
     pub m: Middle,
 }
-impl IsNothrowMoveConstructible for Outer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Outer {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -104,21 +94,25 @@ impl IsCopyConstructible for Outer {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct ArrayMember {
     #[destroy]
     pub items: [S; 3],
 }
-impl IsNothrowMoveConstructible for ArrayMember {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for ArrayMember {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct EmptyBody {
@@ -129,15 +123,17 @@ impl Destructible for EmptyBody {
         Destructible::destroy(&raw mut (*this).s);
     }
 }
-impl IsNothrowMoveConstructible for EmptyBody {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for EmptyBody {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Templated_char_ {
@@ -150,15 +146,17 @@ impl Destructible for Templated_char_ {
                 .wrapping_add((::std::mem::size_of::<libc::c_char>() as usize))) as i32;
     }
 }
-impl IsNothrowMoveConstructible for Templated_char_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Templated_char_ {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Templated_int_ {
@@ -171,15 +169,17 @@ impl Destructible for Templated_int_ {
                 .wrapping_add((::std::mem::size_of::<i32>() as usize))) as i32;
     }
 }
-impl IsNothrowMoveConstructible for Templated_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Templated_int_ {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Copied {
@@ -190,18 +190,20 @@ impl Destructible for Copied {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Copied {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Copied {
-    type Type = TrueType;
-}
 pub static mut order_1: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 3] });
 pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Tagged {
@@ -214,12 +216,6 @@ impl Destructible for Tagged {
                 as usize] = (*this).tag;
     }
 }
-impl IsNothrowMoveConstructible for Tagged {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tagged {
-    type Type = TrueType;
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -231,6 +227,8 @@ impl IsCopyConstructible for Tagged {
     CopyConstructible,
     MoveConstructible,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Ordered {
@@ -242,12 +240,6 @@ pub struct Ordered {
     pub dummy2: i32,
     #[destroy]
     pub third: Tagged,
-}
-impl IsNothrowMoveConstructible for Ordered {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Ordered {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

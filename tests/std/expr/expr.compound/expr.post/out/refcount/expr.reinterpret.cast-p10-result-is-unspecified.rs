@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct HasTwoInts {
     #[offset(0)]
@@ -14,25 +16,15 @@ pub struct HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HasTwoInts {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct AlsoHasTwoInts {
     #[offset(0)]
     pub first: i32,
     #[offset(4)]
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for AlsoHasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for AlsoHasTwoInts {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

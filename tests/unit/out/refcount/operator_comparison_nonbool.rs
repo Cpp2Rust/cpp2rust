@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct X {
     #[offset(0)]
@@ -111,12 +113,6 @@ comparisons!(
         }) != 0)
     },
 );
-impl IsNothrowMoveConstructible for X {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X {
-    type Type = TrueType;
-}
 pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
@@ -135,19 +131,17 @@ pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
 pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
     pub r: i32,
 }
-impl IsNothrowMoveConstructible for Result {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Result {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Custom {
     #[offset(0)]
@@ -160,13 +154,9 @@ impl Custom {
         };
     }
 }
-impl IsNothrowMoveConstructible for Custom {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Custom {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Mixed {
     #[offset(0)]
@@ -205,13 +195,17 @@ comparisons!(
     },
     is_less = |__lhs, __rhs| { (({ Mixed::operator_lt((__lhs).clone(), (__rhs).clone(),) }) != 0) },
 );
-impl IsNothrowMoveConstructible for Mixed {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Mixed {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, bool)]
 #[byte_size(1)]
 pub struct MyBool {
@@ -265,13 +259,9 @@ comparisons!(
         ))
     },
 );
-impl IsNothrowMoveConstructible for MyBool {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MyBool {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Boolish {
     #[offset(0)]
@@ -326,12 +316,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Boolish {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Boolish {
-    type Type = TrueType;
-}
 pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -346,7 +330,16 @@ pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveAssignable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, bool)]
@@ -402,12 +395,6 @@ comparisons!(
         ))
     },
 );
-impl IsNothrowMoveConstructible for RefBool {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for RefBool {
-    type Type = FalseType;
-}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -415,7 +402,9 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct RefInt {
     #[offset(0)]
@@ -437,12 +426,6 @@ comparisons!(
         ({ RefBool::to_bool(({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) })) })
     },
 );
-impl IsNothrowMoveConstructible for RefInt {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for RefInt {
-    type Type = TrueType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

@@ -12,7 +12,16 @@ thread_local!(
 thread_local!(
     pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 #[byte_size(4)]
@@ -40,12 +49,6 @@ impl Default for Item {
         { Item { value: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Item {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Item {
-    type Type = TrueType;
-}
 pub fn receiver_2(
     m: Ptr<Map<i32, (Value<i32>, Value<Item>)>>,
 ) -> Ptr<Map<i32, (Value<i32>, Value<Item>)>> {
@@ -59,7 +62,15 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
 thread_local!(
     pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct Temporary {
@@ -77,13 +88,15 @@ impl Temporary {
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Temporary {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Temporary {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct Nested {
@@ -95,12 +108,6 @@ impl Nested {
     pub fn constructor_1(this: Ptr<Self>) {
         Temporary::constructor_1(field_ptr!(this, inner));
     }
-}
-impl IsNothrowMoveConstructible for Nested {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Nested {
-    type Type = TrueType;
 }
 pub fn make_temporary_5() -> Temporary {
     return {
@@ -116,7 +123,10 @@ pub fn make_nested_6() -> Nested {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -138,13 +148,10 @@ impl Owner {
         return field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
 }
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = FalseType;
-}
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Noncopy {
@@ -161,13 +168,15 @@ impl Default for Noncopy {
         { Noncopy { n: 5 } }
     }
 }
-impl IsNothrowMoveConstructible for Noncopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Noncopy {
-    type Type = FalseType;
-}
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<i32 >>)]
 #[byte_size(8)]
@@ -196,12 +205,6 @@ impl Default for Held {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for Held {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Held {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_values_7: Value<Map<i32, (Value<i32>, Value<i32>)>> =

@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -68,12 +77,6 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
-}
 thread_local!(
     pub static member_4: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
@@ -88,15 +91,11 @@ thread_local!(
         __static
     };
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct HasStaticMember_int_ {}
-impl IsNothrowMoveConstructible for HasStaticMember_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HasStaticMember_int_ {
-    type Type = TrueType;
-}
 thread_local!(
     pub static member_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
@@ -111,15 +110,11 @@ thread_local!(
         __static
     };
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct HasStaticMember_long_ {}
-impl IsNothrowMoveConstructible for HasStaticMember_long_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HasStaticMember_long_ {
-    type Type = TrueType;
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

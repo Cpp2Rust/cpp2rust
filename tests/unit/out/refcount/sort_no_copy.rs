@@ -9,7 +9,14 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -60,19 +67,21 @@ impl Default for Tracked {
         { Tracked { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
 pub fn operator_lt_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -90,16 +99,12 @@ comparisons!(
     MoveOnly,
     is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for MoveOnly {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MoveOnly {
-    type Type = FalseType;
-}
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -119,12 +124,6 @@ comparisons!(
     is_equal = |__lhs, __rhs| { ({ operator_eq_4((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_5((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for Bag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Bag {
-    type Type = TrueType;
-}
 pub fn operator_lt_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } < {
         CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())

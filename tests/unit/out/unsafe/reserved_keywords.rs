@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub as_: i32,
     pub async_: i32,
@@ -49,33 +51,19 @@ pub struct S {
     pub safe_: i32,
     pub vec_: i32,
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct type_ {
     pub v: i32,
 }
-impl IsNothrowMoveConstructible for type_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for type_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct loop_ {
     pub t: type_,
-}
-impl IsNothrowMoveConstructible for loop_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for loop_ {
-    type Type = TrueType;
 }
 pub unsafe fn foo_0(
     mut as_: i32,

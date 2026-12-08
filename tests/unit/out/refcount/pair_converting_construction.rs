@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Celsius {
@@ -18,13 +28,9 @@ impl Celsius {
         field!(this, degrees).write(d);
     }
 }
-impl IsNothrowMoveConstructible for Celsius {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Celsius {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Meters {
     #[offset(0)]
@@ -56,13 +62,17 @@ comparisons!(
         ({ ({ Meters::to_i32((__lhs).clone()) }) } >= { ({ Meters::to_i32((__rhs).clone()) }) })
     },
 );
-impl IsNothrowMoveConstructible for Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Meters {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, LvalueRef<Const<Celsius >>)]
 #[byte_size(4)]
 pub struct Label {
@@ -75,13 +85,17 @@ impl Label {
         field!(this, id).write(c.with(|__s| __s.degrees));
     }
 }
-impl IsNothrowMoveConstructible for Label {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Label {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, LvalueRef<Const<Celsius >>)]
 #[constructor(constructor_2, RvalueRef<Celsius >)]
 #[byte_size(8)]
@@ -103,13 +117,17 @@ impl Owner {
         field!(this, copied).write(0);
     }
 }
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, Celsius)]
 #[byte_size(4)]
 pub struct Holder {
@@ -121,13 +139,16 @@ impl Holder {
         field!(this, value).write(c.degrees);
     }
 }
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Fallback {
@@ -144,13 +165,17 @@ impl Constructor<()> for Fallback {
         Fallback::constructor_1(this.clone(), -1_i32);
     }
 }
-impl IsNothrowMoveConstructible for Fallback {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Fallback {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32, i32)]
 #[byte_size(4)]
 pub struct Span {
@@ -162,13 +187,9 @@ impl Span {
         field!(this, total).write((x + y));
     }
 }
-impl IsNothrowMoveConstructible for Span {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Span {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Gauge {
     #[offset(0)]
@@ -180,25 +201,25 @@ impl Gauge {
         return (this).clone();
     }
 }
-impl IsNothrowMoveConstructible for Gauge {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Gauge {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
     pub hits: i32,
 }
-impl IsNothrowMoveConstructible for Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counter {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, LvalueRef<Counter >)]
 #[byte_size(4)]
 pub struct Observer {
@@ -212,32 +233,40 @@ impl Observer {
         field!(c, hits).with_mut(|__v| __v.postfix_inc());
     }
 }
-impl IsNothrowMoveConstructible for Observer {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Observer {
-    type Type = TrueType;
-}
 impl Tag {
     pub fn constructor_1_1(this: Ptr<Self>, u: LvalueRef<Const<Celsius>>) {
         let u = u.as_pointer();
         field!(this, code).write((u.with(|__s| __s.degrees) + 100));
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1_1, LvalueRef<Const<Celsius >>)]
 #[byte_size(4)]
 pub struct Tag {
     #[offset(0)]
     pub code: i32,
 }
-impl IsNothrowMoveConstructible for Tag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tag {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, Pointer<Const<i8 >>)]
 #[byte_size(4)]
 pub struct Name {
@@ -254,12 +283,6 @@ impl Name {
             });
         }
     }
-}
-impl IsNothrowMoveConstructible for Name {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Name {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

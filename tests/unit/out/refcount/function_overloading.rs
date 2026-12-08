@@ -21,7 +21,9 @@ pub fn foo_3(mut x: Ptr<i32>, mut y: Ptr<i32>, z: Ptr<i32>) -> i32 {
 pub fn bar_4(x: Ptr<i32>) -> i32 {
     return (x.read());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct Foo {}
 impl Foo {
@@ -31,12 +33,6 @@ impl Foo {
     pub fn method_4(this: Ptr<Self>, mut x: i32) {}
     pub fn method2_5(this: Ptr<Self>, mut x: i32, mut y: i32) {}
     pub fn method2_6(this: Ptr<Self>, mut x: f64, mut y: f64) {}
-}
-impl IsNothrowMoveConstructible for Foo {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Foo {
-    type Type = TrueType;
 }
 pub fn func_5(mut x: i32) -> i32 {
     return 1;

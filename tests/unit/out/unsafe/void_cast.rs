@@ -9,7 +9,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn unused_param_0(mut x: i32) {}
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -21,12 +31,6 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
-impl IsNothrowMoveConstructible for NonTrivial {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonTrivial {
-    type Type = TrueType;
-}
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
@@ -36,18 +40,17 @@ pub unsafe fn bump_and_return_4() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Holder {
     pub field: i32,
 }
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -58,12 +61,6 @@ impl NonCopyable {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(None);
     }
-}
-impl IsNothrowMoveConstructible for NonCopyable {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonCopyable {
-    type Type = FalseType;
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
 pub fn main() {

@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(144)]
 pub struct Pointers {
     #[offset(0)]
@@ -26,13 +26,7 @@ pub struct Pointers {
     #[offset(136)]
     pub x5: i32,
 }
-impl IsNothrowMoveConstructible for Pointers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pointers {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(440)]
 pub struct SmallArrays {
     #[offset(0)]
@@ -51,25 +45,13 @@ pub struct SmallArrays {
     #[array_len(2)]
     pub p: Box<[Pointers]>,
 }
-impl IsNothrowMoveConstructible for SmallArrays {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for SmallArrays {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(132)]
 pub struct BigArray {
     #[offset(0)]
     #[byte_size(132)]
     #[array_len(33)]
     pub a: Box<[i32]>,
-}
-impl IsNothrowMoveConstructible for BigArray {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for BigArray {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

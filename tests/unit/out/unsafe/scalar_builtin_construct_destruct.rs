@@ -8,15 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pod {
     pub v: i32,
-}
-impl IsNothrowMoveConstructible for Pod {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pod {
-    type Type = TrueType;
 }
 pub unsafe fn zero_0() -> *mut i32 {
     return std::ptr::null_mut();

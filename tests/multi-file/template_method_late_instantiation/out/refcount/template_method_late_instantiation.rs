@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct S_int_ {
@@ -25,12 +34,6 @@ impl Default for S_int_ {
     fn default() -> Self {
         { S_int_ { x: 0 } }
     }
-}
-impl IsNothrowMoveConstructible for S_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_int_ {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

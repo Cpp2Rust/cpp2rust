@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(152)]
 pub struct S {
     #[offset(0)]
@@ -86,36 +88,22 @@ pub struct S {
     #[offset(148)]
     pub vec_: i32,
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct type_ {
     #[offset(0)]
     pub v: i32,
 }
-impl IsNothrowMoveConstructible for type_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for type_ {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct loop_ {
     #[offset(0)]
     #[byte_size(4)]
     pub t: type_,
-}
-impl IsNothrowMoveConstructible for loop_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for loop_ {
-    type Type = TrueType;
 }
 pub fn foo_0(
     mut as_: i32,

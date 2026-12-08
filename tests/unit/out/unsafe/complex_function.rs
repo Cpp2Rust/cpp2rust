@@ -17,18 +17,16 @@ pub unsafe fn bar_2(x: *mut i32) -> *mut i32 {
     return x;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct X1 {
     pub v: i32,
 }
-impl IsNothrowMoveConstructible for X1 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X1 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct X2 {
     pub v: *mut X1,
 }
@@ -37,14 +35,10 @@ impl X2 {
         return (*this).v;
     }
 }
-impl IsNothrowMoveConstructible for X2 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X2 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct X3 {
     pub v: *mut X2,
 }
@@ -53,14 +47,10 @@ impl X3 {
         return (*this).v;
     }
 }
-impl IsNothrowMoveConstructible for X3 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X3 {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct X4 {
     pub v: X3,
 }
@@ -68,12 +58,6 @@ impl X4 {
     pub unsafe fn get(this: *mut Self) -> *mut X3 {
         return &mut (*this).v;
     }
-}
-impl IsNothrowMoveConstructible for X4 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for X4 {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

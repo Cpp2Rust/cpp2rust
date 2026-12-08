@@ -8,17 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Triple {
     pub a: i32,
     pub b: bool,
     pub c: i32,
-}
-impl IsNothrowMoveConstructible for Triple {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Triple {
-    type Type = TrueType;
 }
 pub unsafe fn sum_0(t: *const Triple) -> i32 {
     let __decomp_1: *const Triple = t;

@@ -23,7 +23,9 @@ pub unsafe fn call_forwarded_4(f: Option<unsafe fn(i32) -> i32>, mut x: i32) -> 
     return (f).unwrap()(x);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Holder {
     pub f: Option<unsafe fn(i32) -> i32>,
 }
@@ -31,12 +33,6 @@ impl Holder {
     pub unsafe fn run(this: *const Self, mut x: i32) -> i32 {
         return ((*this).f).unwrap()(x);
     }
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

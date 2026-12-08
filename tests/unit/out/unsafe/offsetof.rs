@@ -8,29 +8,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Layout {
     pub a: u8,
     pub b: u32,
     pub c: u16,
 }
-impl IsNothrowMoveConstructible for Layout {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Layout {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Frame {
     pub tag: u16,
     pub body: [libc::c_char; 64],
-}
-impl IsNothrowMoveConstructible for Frame {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Frame {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

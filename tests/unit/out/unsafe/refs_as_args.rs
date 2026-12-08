@@ -19,15 +19,11 @@ pub unsafe fn more_refs_0(mut x1: i32, mut x2: i32, r1: *mut i32, r2: *const i32
     (*r1) = (*rx2);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Val {
     pub x: i32,
-}
-impl IsNothrowMoveConstructible for Val {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Val {
-    type Type = TrueType;
 }
 pub unsafe fn sum_1(mut a: Val, mut b: Val) -> i32 {
     return ((a.x) + (b.x));

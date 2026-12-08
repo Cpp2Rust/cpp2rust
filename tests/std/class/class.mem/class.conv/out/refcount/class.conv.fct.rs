@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_non_const_conversion_function_Gauge {
     #[offset(0)]
@@ -16,12 +18,6 @@ impl p2_non_const_conversion_function_Gauge {
     pub fn to_i64(this: Ptr<Self>) -> i64 {
         return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
-}
-impl IsNothrowMoveConstructible for p2_non_const_conversion_function_Gauge {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_non_const_conversion_function_Gauge {
-    type Type = TrueType;
 }
 pub fn test_0() {
     let gauge: Value<p2_non_const_conversion_function_Gauge> =
@@ -33,7 +29,9 @@ pub fn test_0() {
     assert!((converted == 21_i64));
     assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_implicit_conversion_function_Ratio {
     #[offset(0)]
@@ -79,12 +77,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for p2_implicit_conversion_function_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_implicit_conversion_function_Ratio {
-    type Type = TrueType;
-}
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {
@@ -135,7 +127,9 @@ pub fn test_1() {
         })
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p2_explicit_conversion_function_Flag {
     #[offset(0)]
@@ -145,12 +139,6 @@ impl p2_explicit_conversion_function_Flag {
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
     }
-}
-impl IsNothrowMoveConstructible for p2_explicit_conversion_function_Flag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_explicit_conversion_function_Flag {
-    type Type = TrueType;
 }
 pub fn test_2() {
     let on: Value<p2_explicit_conversion_function_Flag> =
@@ -167,8 +155,16 @@ pub fn test_2() {
     assert!(cast);
 }
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -190,13 +186,9 @@ impl p2_conversion_function_to_class_Celsius {
         field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
-impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Celsius {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p2_conversion_function_to_class_Celsius {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p2_conversion_function_to_class_Kelvin {
     #[offset(0)]
@@ -213,12 +205,6 @@ impl p2_conversion_function_to_class_Kelvin {
         );
         return;
     }
-}
-impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Kelvin {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_conversion_function_to_class_Kelvin {
-    type Type = TrueType;
 }
 pub fn test_3() {
     let kelvin: Value<p2_conversion_function_to_class_Kelvin> =
@@ -237,7 +223,9 @@ pub fn test_3() {
     );
     assert!(({ (*celsius.borrow()).degrees } == 27));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_conversion_function_to_reference_Holder {
     #[offset(0)]
@@ -247,12 +235,6 @@ impl p1_conversion_function_to_reference_Holder {
     pub fn to_pmuti32(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this, value);
     }
-}
-impl IsNothrowMoveConstructible for p1_conversion_function_to_reference_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_conversion_function_to_reference_Holder {
-    type Type = TrueType;
 }
 pub fn test_4() {
     let holder: Value<p1_conversion_function_to_reference_Holder> =

@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -68,12 +77,6 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
-}
 thread_local!(
     pub static matching_case_runs_4: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
@@ -84,7 +87,15 @@ thread_local!(
     pub static dtorCount_6: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -195,12 +206,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    type Type = TrueType;
-}
 pub fn test_7() {
     {
         let selector: Value<p2_condition_variable_lives_for_whole_statement_ConvertsToInt> =

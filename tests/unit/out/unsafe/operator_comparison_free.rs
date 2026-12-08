@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -71,12 +73,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_0(a: *const S, b: *const S) -> bool {
     return (((*a).v) == ((*b).v));
 }
@@ -102,7 +98,9 @@ pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
     return ((a) < ((*b).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct V {
     pub v: i32,
 }
@@ -133,12 +131,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for V {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for V {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }

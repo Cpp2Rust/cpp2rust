@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -14,13 +16,7 @@ pub struct S {
     #[offset(4)]
     pub y: i32,
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(28)]
 pub struct W {
     #[offset(0)]
@@ -30,13 +26,7 @@ pub struct W {
     #[array_len(3)]
     pub arr: Box<[S]>,
 }
-impl IsNothrowMoveConstructible for W {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for W {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(32)]
 pub struct P {
     #[offset(0)]
@@ -46,12 +36,6 @@ pub struct P {
     #[byte_size(24)]
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
-}
-impl IsNothrowMoveConstructible for P {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for P {
-    type Type = TrueType;
 }
 pub fn typed_0() {
     let w: Value<W> = Rc::new(RefCell::new(<W>::default()));

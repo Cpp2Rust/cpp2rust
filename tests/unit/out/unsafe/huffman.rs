@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct MinHeapNode {
     pub data: libc::c_char,
     pub freq: i32,
@@ -19,12 +21,6 @@ impl MinHeapNode {
     pub unsafe fn IsLeaf(this: *const Self) -> bool {
         return (((*this).left).is_null()) && (((*this).right).is_null());
     }
-}
-impl IsNothrowMoveConstructible for MinHeapNode {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MinHeapNode {
-    type Type = TrueType;
 }
 pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
     let mut t: MinHeapNode = MinHeapNode {
@@ -47,7 +43,10 @@ pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
     };
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -255,12 +254,6 @@ impl MinHeap {
         (&raw mut (*this).next).write(0_i32);
         (&raw mut (*this).alloc).write(None);
     }
-}
-impl IsNothrowMoveConstructible for MinHeap {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MinHeap {
-    type Type = FalseType;
 }
 pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
     let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {

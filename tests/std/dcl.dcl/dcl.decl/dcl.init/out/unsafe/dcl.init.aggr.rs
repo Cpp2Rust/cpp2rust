@@ -9,7 +9,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -35,14 +45,11 @@ impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
         p4_2_elements_from_initializer_clauses_S::constructor_1(this, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_elements_from_initializer_clauses_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_elements_from_initializer_clauses_S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -56,14 +63,11 @@ impl p4_2_elements_from_initializer_clauses_Pair {
         p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*this).second, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_elements_from_initializer_clauses_Pair {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_elements_from_initializer_clauses_Pair {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -77,14 +81,11 @@ impl p4_2_elements_from_initializer_clauses_Mixed {
         p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*this).object, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_elements_from_initializer_clauses_Mixed {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_elements_from_initializer_clauses_Mixed {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -98,14 +99,16 @@ impl p4_2_elements_from_initializer_clauses_Outer {
         p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*this).last, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_elements_from_initializer_clauses_Outer {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_elements_from_initializer_clauses_Outer {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -125,12 +128,6 @@ impl p4_2_elements_from_initializer_clauses_Holder {
             );
         };
     }
-}
-impl IsNothrowMoveConstructible for p4_2_elements_from_initializer_clauses_Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_elements_from_initializer_clauses_Holder {
-    type Type = TrueType;
 }
 pub unsafe fn make_explicit_1(
     __return: *mut p4_2_elements_from_initializer_clauses_Pair,
@@ -341,7 +338,17 @@ pub unsafe fn test_4() {
 }
 pub static mut copies_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -367,14 +374,11 @@ impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(this, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_array_elements_from_initializer_clauses_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_array_elements_from_initializer_clauses_S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -388,14 +392,11 @@ impl p4_2_array_elements_from_initializer_clauses_Pair {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(&raw mut (*this).second, 0);
     }
 }
-impl IsNothrowMoveConstructible for p4_2_array_elements_from_initializer_clauses_Pair {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_array_elements_from_initializer_clauses_Pair {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -411,12 +412,6 @@ impl p4_2_array_elements_from_initializer_clauses_WithArray {
             );
         }
     }
-}
-impl IsNothrowMoveConstructible for p4_2_array_elements_from_initializer_clauses_WithArray {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p4_2_array_elements_from_initializer_clauses_WithArray {
-    type Type = TrueType;
 }
 pub unsafe fn second_of_6(
     items: *const [p4_2_array_elements_from_initializer_clauses_S; 2],
@@ -545,7 +540,17 @@ pub unsafe fn test_7() {
 }
 pub static mut copies_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -571,14 +576,11 @@ impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(this, 7);
     }
 }
-impl IsNothrowMoveConstructible for p5_2_remaining_elements_from_empty_list_S {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p5_2_remaining_elements_from_empty_list_S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -591,12 +593,6 @@ impl p5_2_remaining_elements_from_empty_list_Pair {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*this).first, 7);
         p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*this).second, 7);
     }
-}
-impl IsNothrowMoveConstructible for p5_2_remaining_elements_from_empty_list_Pair {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p5_2_remaining_elements_from_empty_list_Pair {
-    type Type = TrueType;
 }
 pub unsafe fn test_9() {
     let mut filled: [p5_2_remaining_elements_from_empty_list_S; 4] =

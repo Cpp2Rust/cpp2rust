@@ -14,7 +14,16 @@ pub unsafe fn minimum_1() -> i32 {
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
@@ -40,12 +49,6 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
         unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
     }
 }
-impl IsNothrowMoveConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
-    type Type = TrueType;
-}
 pub unsafe fn test_3() {
     let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
         <p7_1_function_body_names_later_member_HasLaterMembers>::default();
@@ -59,7 +62,16 @@ pub unsafe fn test_3() {
 pub static mut step_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
@@ -77,12 +89,6 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
-}
-impl IsNothrowMoveConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    type Type = TrueType;
 }
 pub unsafe fn test_6() {
     let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
@@ -109,7 +115,16 @@ pub unsafe fn scaled_9(mut amount: i32) -> i32 {
 }
 pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub first: i32,
@@ -125,16 +140,6 @@ impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOpera
             .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut base_10)) + (1)));
         (&raw mut (*this).second).write(( { let _amount: i32  = ( * this ) . first ; p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( ( this ) .cast_const() , _amount , ) } ) );
     }
-}
-impl IsNothrowMoveConstructible
-    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands
-{
-    type Type = TrueType;
 }
 pub unsafe fn test_11() {
     object!(object, p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands::constructor_1());

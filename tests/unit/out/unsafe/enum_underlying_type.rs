@@ -27,7 +27,16 @@ pub const Scoped_NEG: Scoped = -2;
 pub const Scoped_POS: Scoped = 2;
 pub type Empty = bool;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct HoldsEmpty {
     pub e: Empty,
@@ -41,12 +50,6 @@ impl Default for HoldsEmpty {
     fn default() -> Self {
         unsafe { HoldsEmpty { e: false } }
     }
-}
-impl IsNothrowMoveConstructible for HoldsEmpty {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HoldsEmpty {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
@@ -24,12 +33,6 @@ impl p1_default_member_initializer_names_object_Holder {
         assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
-impl IsNothrowMoveConstructible for p1_default_member_initializer_names_object_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_default_member_initializer_names_object_Holder {
-    type Type = TrueType;
-}
 pub fn test_0() {
     object!(
         holder,
@@ -37,7 +40,16 @@ pub fn test_0() {
     );
     assert!(({ (*holder.borrow()).value } == 4));
 }
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
@@ -58,12 +70,6 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((this.with(|__s| __s.value) == (value + 1)));
     }
 }
-impl IsNothrowMoveConstructible for p1_mem_initializer_names_object_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_mem_initializer_names_object_Holder {
-    type Type = TrueType;
-}
 pub fn test_1() {
     object!(
         holder,
@@ -71,7 +77,7 @@ pub fn test_1() {
     );
     assert!(({ (*holder.borrow()).value } == 5));
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     #[offset(0)]
@@ -88,12 +94,6 @@ impl p1_this_is_a_copy_of_the_pointer_Node {
         cursor.write(this.with(|__s| __s.next.clone()));
         return this.with(|__s| __s.value);
     }
-}
-impl IsNothrowMoveConstructible for p1_this_is_a_copy_of_the_pointer_Node {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_this_is_a_copy_of_the_pointer_Node {
-    type Type = TrueType;
 }
 pub fn test_2() {
     let second: Value<p1_this_is_a_copy_of_the_pointer_Node> =

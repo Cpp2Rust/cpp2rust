@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table28_equal_operator_Ticket {
     #[offset(0)]
@@ -26,12 +28,6 @@ comparisons!(
         !({ table28_equal_operator_Ticket::operator_eq((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for table28_equal_operator_Ticket {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table28_equal_operator_Ticket {
-    type Type = TrueType;
-}
 pub fn test_0() {
     object!(
         tickets,
@@ -187,7 +183,9 @@ pub fn test_0() {
         }
     });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct table28_result_convertible_to_bool_Truth {
     #[offset(0)]
@@ -237,13 +235,9 @@ comparisons!(
         ))
     },
 );
-impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Truth {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table28_result_convertible_to_bool_Truth {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Ticket {
     #[offset(0)]
@@ -287,13 +281,9 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Ticket {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table28_result_convertible_to_bool_Ticket {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Badge {
     #[offset(0)]
@@ -338,12 +328,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Badge {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table28_result_convertible_to_bool_Badge {
-    type Type = TrueType;
-}
 pub fn test_1() {
     object!(
         tickets,
@@ -521,7 +505,9 @@ pub fn test_1() {
 thread_local!(
     pub static less_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct table29_member_operator_Version {
     #[offset(0)]
@@ -543,12 +529,6 @@ comparisons!(
         ({ table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for table29_member_operator_Version {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_member_operator_Version {
-    type Type = TrueType;
-}
 pub fn test_3() {
     let old_version: Value<table29_member_operator_Version> =
         Rc::new(RefCell::new(table29_member_operator_Version {
@@ -704,7 +684,9 @@ pub fn test_3() {
             == 8)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Weight {
     #[offset(0)]
@@ -725,13 +707,9 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for table29_other_operator_shapes_Weight {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_other_operator_shapes_Weight {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Height {
     #[offset(0)]
@@ -741,19 +719,15 @@ comparisons!(
     table29_other_operator_shapes_Height,
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for table29_other_operator_shapes_Height {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_other_operator_shapes_Height {
-    type Type = TrueType;
-}
 pub fn operator_lt_4(
     lhs: Ptr<table29_other_operator_shapes_Height>,
     rhs: Ptr<table29_other_operator_shapes_Height>,
 ) -> bool {
     return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Depth {
     #[offset(0)]
@@ -801,13 +775,9 @@ comparisons!(
         )
     },
 );
-impl IsNothrowMoveConstructible for table29_other_operator_shapes_Depth {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_other_operator_shapes_Depth {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Length {
     #[offset(0)]
@@ -875,12 +845,6 @@ comparisons!(
         ({ table29_other_operator_shapes_Length::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for table29_other_operator_shapes_Length {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_other_operator_shapes_Length {
-    type Type = TrueType;
-}
 pub fn test_5() {
     assert!(
         ({
@@ -967,7 +931,9 @@ pub fn test_5() {
         } == 2)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct table29_result_convertible_to_bool_Truth {
     #[offset(0)]
@@ -1017,13 +983,9 @@ comparisons!(
         ))
     },
 );
-impl IsNothrowMoveConstructible for table29_result_convertible_to_bool_Truth {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_result_convertible_to_bool_Truth {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct table29_result_convertible_to_bool_Priority {
     #[offset(0)]
@@ -1067,12 +1029,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for table29_result_convertible_to_bool_Priority {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for table29_result_convertible_to_bool_Priority {
-    type Type = TrueType;
-}
 pub fn test_6() {
     assert!(
         ({
@@ -1188,7 +1144,9 @@ pub fn test_6() {
             == 5)
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {
     #[offset(0)]
@@ -1208,12 +1166,6 @@ comparisons!(
         ({ pairs_spec_p3_members_order_pairs_Rank::operator_lt((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for pairs_spec_p3_members_order_pairs_Rank {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for pairs_spec_p3_members_order_pairs_Rank {
-    type Type = TrueType;
-}
 pub fn test_7() {
     let low: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((

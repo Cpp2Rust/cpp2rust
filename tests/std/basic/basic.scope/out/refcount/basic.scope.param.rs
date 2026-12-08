@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
@@ -23,16 +33,6 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
         return (this.with(|__s| __s.amount) + amount);
     }
-}
-impl IsNothrowMoveConstructible
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    type Type = TrueType;
 }
 pub fn test_0() {
     object!(

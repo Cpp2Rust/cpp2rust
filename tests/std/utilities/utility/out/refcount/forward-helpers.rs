@@ -14,7 +14,9 @@ pub fn test_0() {
     lvalue.write(2);
     assert!(({ ((*value.borrow()) == 2) }));
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
 #[constructor(constructor_3, RvalueRef<p6_forward_like_Movable >)]
@@ -37,13 +39,8 @@ impl p6_forward_like_Movable {
         field!(other, value).write(0);
     }
 }
-impl IsNothrowMoveConstructible for p6_forward_like_Movable {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_forward_like_Movable {
-    type Type = TrueType;
-}
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(CppRecord, Destructible, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -57,12 +54,6 @@ impl p6_forward_like_Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         p6_forward_like_Movable::constructor_1(field_ptr!(this, member), 1);
     }
-}
-impl IsNothrowMoveConstructible for p6_forward_like_Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_forward_like_Holder {
-    type Type = TrueType;
 }
 pub fn take_1(__return: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
     p6_forward_like_Movable::constructor_2(
@@ -89,7 +80,10 @@ pub fn test_3() {
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
 #[byte_size(4)]
@@ -106,12 +100,6 @@ impl p9_move_Movable {
         field!(this, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
-}
-impl IsNothrowMoveConstructible for p9_move_Movable {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p9_move_Movable {
-    type Type = FalseType;
 }
 pub fn test_4() {
     let mut number: i32 = 1;
@@ -158,7 +146,9 @@ pub fn test_4() {
         })
     );
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p10_forward_in_template_A >>)]
 #[constructor(constructor_3, RvalueRef<p10_forward_in_template_A >)]
@@ -191,12 +181,6 @@ impl p10_forward_in_template_A {
         field!(other, value).write(0);
     }
 }
-impl IsNothrowMoveConstructible for p10_forward_in_template_A {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p10_forward_in_template_A {
-    type Type = TrueType;
-}
 pub fn make_5(__return: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
     p10_forward_in_template_A::constructor_2(__return.clone(), LvalueRef::bind((source).clone()));
     return;
@@ -224,7 +208,9 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 0));
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_NoexceptMove >)]
@@ -250,13 +236,9 @@ impl p11_move_if_noexcept_NoexceptMove {
         field!(other, value).write(0);
     }
 }
-impl IsNothrowMoveConstructible for p11_move_if_noexcept_NoexceptMove {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p11_move_if_noexcept_NoexceptMove {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_ThrowingMove >)]
@@ -281,12 +263,6 @@ impl p11_move_if_noexcept_ThrowingMove {
         field!(this, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
-}
-impl IsNothrowMoveConstructible for p11_move_if_noexcept_ThrowingMove {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p11_move_if_noexcept_ThrowingMove {
-    type Type = TrueType;
 }
 pub fn test_8() {
     object!(

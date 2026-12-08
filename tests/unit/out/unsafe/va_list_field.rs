@@ -24,7 +24,15 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable)]
+#[derive(
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    Copyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
     pub active: bool,
@@ -39,12 +47,6 @@ impl Destructible for Guard_1 {
     unsafe fn destroy(this: *mut Self) {
         if (*this).active {}
     }
-}
-impl IsNothrowMoveConstructible for Guard_1 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard_1 {
-    type Type = TrueType;
 }
 pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
@@ -65,15 +67,11 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Cursor_3 {
     pub ap: *mut *const VaArg,
-}
-impl IsNothrowMoveConstructible for Cursor_3 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cursor_3 {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

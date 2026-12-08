@@ -9,7 +9,17 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(1)]
 pub struct S {}
@@ -17,12 +27,6 @@ impl S {
     pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({

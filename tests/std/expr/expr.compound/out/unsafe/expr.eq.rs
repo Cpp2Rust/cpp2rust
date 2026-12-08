@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_1_both_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_1_both_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_1_both_null_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut first_null: DataMemberPointer = DataMemberPointer::null();
@@ -26,16 +22,12 @@ pub unsafe fn test_0() {
     assert!(!((first_null) != (second_null)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_2_one_null_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_2_one_null_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_1() {
     let mut null_pm: DataMemberPointer = DataMemberPointer::null();
@@ -49,16 +41,12 @@ pub unsafe fn test_1() {
     assert!(!((null_pm) == (first_pm)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub union p4_5_members_of_same_union_HasTwoIntMembers {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_5_members_of_same_union_HasTwoIntMembers {
-    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(0);
@@ -67,16 +55,12 @@ pub unsafe fn test_2() {
     assert!(!((first_pm) != (second_pm)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p4_6_data_members_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_6_data_members_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_3() {
     let mut first_pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(

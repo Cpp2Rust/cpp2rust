@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_constructible_from_Meters {
@@ -18,13 +28,9 @@ impl p1_constructible_from_Meters {
         field!(this, value).write(v);
     }
 }
-impl IsNothrowMoveConstructible for p1_constructible_from_Meters {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_constructible_from_Meters {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p1_constructible_from_Ratio {
     #[offset(0)]
@@ -36,12 +42,6 @@ impl p1_constructible_from_Ratio {
     pub fn to_i32(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
-}
-impl IsNothrowMoveConstructible for p1_constructible_from_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_constructible_from_Ratio {
-    type Type = TrueType;
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
 const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
@@ -83,7 +83,16 @@ pub fn test_0() {
         })
     );
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveAssignable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -101,12 +110,6 @@ impl p1_copy_constructible_NonConstCopy {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 1));
     }
-}
-impl IsNothrowMoveConstructible for p1_copy_constructible_NonConstCopy {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p1_copy_constructible_NonConstCopy {
-    type Type = FalseType;
 }
 const _: () = assert!(
     true,

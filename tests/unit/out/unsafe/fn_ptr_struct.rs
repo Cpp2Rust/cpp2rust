@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Handler {
     pub tag: i32,
     pub cb: Option<unsafe fn(i32) -> i32>,
-}
-impl IsNothrowMoveConstructible for Handler {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Handler {
-    type Type = TrueType;
 }
 pub unsafe fn double_it_0(mut x: i32) -> i32 {
     return ((x) * (2));
@@ -26,7 +22,9 @@ pub unsafe fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S {}
 impl S {
     pub unsafe fn pick_1(mut x: i32) -> i32 {
@@ -39,14 +37,11 @@ impl S {
         return ((x) + (3));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<MoveOnly >)]
 pub struct MoveOnly {
@@ -64,12 +59,6 @@ impl MoveOnly {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).data_;
     }
-}
-impl IsNothrowMoveConstructible for MoveOnly {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for MoveOnly {
-    type Type = FalseType;
 }
 pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
     MoveOnly::constructor_1(__return, 4);

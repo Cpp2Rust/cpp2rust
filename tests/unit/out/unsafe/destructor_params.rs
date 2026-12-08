@@ -11,7 +11,15 @@ pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct S {
@@ -23,12 +31,6 @@ impl Destructible for S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = (*this).v;
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub unsafe fn by_value_2(s: ParameterObject<S>) -> i32 {
     let s = (s.as_ptr() as *mut S);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
@@ -39,7 +41,17 @@ pub unsafe fn with_default_3(s: ParameterObject<S>) -> i32 {
     return (*s).v;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, ParameterObject<S >)]
 pub struct Holder {
     pub v: i32,
@@ -53,12 +65,6 @@ impl Holder {
         let s = (s.as_ptr() as *mut S);
         return (((*this).v) + ((*s).v));
     }
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

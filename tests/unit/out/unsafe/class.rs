@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -42,14 +44,10 @@ impl Pair {
             }));
     }
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Route {
     pub path: Pair,
     pub cost: f64,
@@ -61,14 +59,10 @@ impl Route {
         return old_cost;
     }
 }
-impl IsNothrowMoveConstructible for Route {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Route {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Counter {
     pub v: i32,
     pub calls: i32,
@@ -87,14 +81,10 @@ comparisons!(
     Counter,
     is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Counter {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Tally {
     pub calls: i32,
 }
@@ -107,12 +97,6 @@ impl Tally {
         (*(&raw const (*this).calls).cast_mut()) += 10;
         return 2;
     }
-}
-impl IsNothrowMoveConstructible for Tally {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tally {
-    type Type = TrueType;
 }
 pub unsafe fn RandomRoute_0(route: *mut Route) -> i32 {
     if ((((*route).path.first) % (2)) != 0) {

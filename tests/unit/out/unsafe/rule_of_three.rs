@@ -11,8 +11,16 @@ pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
 pub struct Buffer {
@@ -75,12 +83,6 @@ impl CopyAssignable for Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
         return &mut (*this);
     }
-}
-impl IsNothrowMoveConstructible for Buffer {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for Buffer {
-    type Type = TrueType;
 }
 pub unsafe fn sum_2(b: *const Buffer) -> i32 {
     let mut s: i32 = 0;

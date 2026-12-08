@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Lt {
     pub v: i32,
 }
@@ -21,14 +23,10 @@ comparisons!(
     Lt,
     is_less = |__lhs, __rhs| { Lt::operator_lt(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for Lt {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Lt {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Eq {
     pub v: i32,
 }
@@ -42,14 +40,10 @@ comparisons!(
     is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
-impl IsNothrowMoveConstructible for Eq {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Eq {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Cmp {
     pub v: i32,
 }
@@ -75,14 +69,10 @@ comparisons!(
         Cmp::operator_cmp(&raw const (*__lhs), __rhs)
     },
 );
-impl IsNothrowMoveConstructible for Cmp {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Cmp {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Free {
     pub v: i32,
 }
@@ -107,12 +97,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Free {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Free {
-    type Type = TrueType;
-}
 pub unsafe fn operator_lt_1(a: *const Free, b: *const Free) -> bool {
     return (((*a).v) < ((*b).v));
 }
@@ -126,7 +110,9 @@ pub unsafe fn operator_lt_3(a: *const Wrapped_int_, b: *const Wrapped_int_) -> b
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Wrapped_int_ {
     pub v: i32,
 }
@@ -151,12 +137,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Wrapped_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Wrapped_int_ {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

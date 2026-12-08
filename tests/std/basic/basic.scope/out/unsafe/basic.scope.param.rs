@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub amount: i32,
@@ -23,16 +33,6 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub unsafe fn add(this: *const Self, mut amount: i32) -> i32 {
         return (((*this).amount) + (amount));
     }
-}
-impl IsNothrowMoveConstructible
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    type Type = TrueType;
-}
-impl IsCopyConstructible
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     object!(

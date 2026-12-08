@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 thread_local!(
     static inner_const_0: Value<i32> = Rc::new(RefCell::new(1));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct C {}
 impl C {
@@ -17,30 +19,20 @@ impl C {
         return inner_const_0.with(|rc| *rc.borrow());
     }
 }
-impl IsNothrowMoveConstructible for C {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for C {
-    type Type = TrueType;
-}
 thread_local!(
     pub static inner_const_1: Value<i32> = Rc::new(RefCell::new(2));
 );
 pub type anon_3 = u32;
 pub const anon_3_kValue: anon_3 = 3;
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct S {}
 impl S {
     pub fn f() -> i32 {
         return counter_2.with(|rc| *rc.borrow());
     }
-}
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
 }
 thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(10));

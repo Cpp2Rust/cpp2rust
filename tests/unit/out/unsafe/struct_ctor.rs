@@ -8,7 +8,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32, i32)]
 pub struct StructWithCtor {
     x1_: i32,
@@ -28,17 +38,21 @@ impl StructWithCtor {
         return &(*this).x2_;
     }
 }
-impl IsNothrowMoveConstructible for StructWithCtor {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for StructWithCtor {
-    type Type = TrueType;
-}
 pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     return x;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 pub struct Value_ {
     pub v: i32,
@@ -48,14 +62,17 @@ impl Value_ {
         (&raw mut (*this).v).write(u);
     }
 }
-impl IsNothrowMoveConstructible for Value_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Value_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct Ptr_ {
     pub v1: Value_,
@@ -66,12 +83,6 @@ impl Ptr_ {
         Value_::constructor_1(&raw mut (*this).v1, 11);
         Value_::constructor_1(&raw mut (*this).v2, 22);
     }
-}
-impl IsNothrowMoveConstructible for Ptr_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Ptr_ {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

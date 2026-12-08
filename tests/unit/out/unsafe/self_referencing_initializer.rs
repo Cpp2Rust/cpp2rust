@@ -8,30 +8,31 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct list_head {
     pub next: *mut list_head,
 }
-impl IsNothrowMoveConstructible for list_head {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for list_head {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct node {
     pub value: i32,
     pub value_ptr: *mut i32,
 }
-impl IsNothrowMoveConstructible for node {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for node {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
@@ -51,12 +52,6 @@ impl Default for node_with_defaults {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for node_with_defaults {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for node_with_defaults {
-    type Type = TrueType;
 }
 pub unsafe fn init_0(mut l: *mut list_head) -> *mut list_head {
     (*l).next = std::ptr::null_mut();

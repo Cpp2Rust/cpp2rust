@@ -9,7 +9,14 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    Destructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -56,13 +63,9 @@ impl Default for Tracked {
         { Tracked { v: 0 } }
     }
 }
-impl IsNothrowMoveConstructible for Tracked {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tracked {
-    type Type = TrueType;
-}
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -90,13 +93,9 @@ impl Default for Pair {
         }
     }
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -130,12 +129,6 @@ impl Default for Arrays {
         }
     }
 }
-impl IsNothrowMoveConstructible for Arrays {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Arrays {
-    type Type = TrueType;
-}
 thread_local!(
     pub static copy_only_copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -143,8 +136,16 @@ thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyOnly >>)]
 #[byte_size(4)]
@@ -175,13 +176,15 @@ impl CopyAssignable for CopyOnly {
         return (this).clone();
     }
 }
-impl IsNothrowMoveConstructible for CopyOnly {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for CopyOnly {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(8)]
 pub struct CopyOnlyPair {
@@ -195,12 +198,6 @@ pub struct CopyOnlyPair {
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {}
-impl IsNothrowMoveConstructible for CopyOnlyPair {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for CopyOnlyPair {
-    type Type = TrueType;
-}
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -210,7 +207,14 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
+#[derive(
+    CppRecord,
+    DefaultConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Moved >>)]
 #[constructor(constructor_3, RvalueRef<Moved >)]
@@ -257,13 +261,14 @@ impl Destructible for Moved {
         (*moved_dtors_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for Moved {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Moved {
-    type Type = TrueType;
-}
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(8)]
 pub struct MovedPair {
@@ -277,12 +282,6 @@ pub struct MovedPair {
     pub y: Moved,
 }
 impl MovedPair {}
-impl IsNothrowMoveConstructible for MovedPair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for MovedPair {
-    type Type = TrueType;
-}
 pub fn swapped_once_6() -> bool {
     let mut ok: bool = ((moves_3.with(|rc| *rc.borrow()) == 1)
         && (move_assigns_4.with(|rc| *rc.borrow()) == 2))
@@ -300,7 +299,10 @@ pub fn swapped_once_6() -> bool {
     });
     return ok;
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(
+    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -314,12 +316,6 @@ impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(None);
     }
-}
-impl IsNothrowMoveConstructible for Owner {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Owner {
-    type Type = FalseType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

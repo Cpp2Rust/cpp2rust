@@ -28,7 +28,15 @@ pub fn call_fn_5(mut f: FnPtr<fn(i32) -> usize>, mut v: i32) -> usize {
 pub fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]
@@ -40,12 +48,6 @@ impl HashHolder_unsigned_long__ptr__bool__ {
         let h = h.as_pointer();
         field!(this, h).write((h.read()));
     }
-}
-impl IsNothrowMoveConstructible for HashHolder_unsigned_long__ptr__bool__ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HashHolder_unsigned_long__ptr__bool__ {
-    type Type = TrueType;
 }
 thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));

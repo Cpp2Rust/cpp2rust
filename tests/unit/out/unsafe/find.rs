@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct P {
     pub x: i32,
 }
@@ -21,12 +23,6 @@ comparisons!(
     P,
     is_equal = |__lhs, __rhs| { P::operator_eq(&raw const (*__lhs), __rhs,) },
 );
-impl IsNothrowMoveConstructible for P {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for P {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

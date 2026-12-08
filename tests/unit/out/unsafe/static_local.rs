@@ -23,18 +23,14 @@ pub unsafe fn from_local_class_6() -> i32 {
 }
 static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S_8 {}
 impl S_8 {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)).prefix_inc());
     }
-}
-impl IsNothrowMoveConstructible for S_8 {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_8 {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

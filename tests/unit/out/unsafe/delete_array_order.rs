@@ -9,7 +9,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Element {
@@ -24,12 +32,6 @@ impl Destructible for Element {
             ((*this).value),
         );
     }
-}
-impl IsNothrowMoveConstructible for Element {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Element {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

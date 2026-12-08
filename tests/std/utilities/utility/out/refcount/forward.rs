@@ -12,19 +12,15 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
-}
-impl IsNothrowMoveConstructible for p9_move_trivially_copyable_Point {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p9_move_trivially_copyable_Point {
-    type Type = TrueType;
 }
 pub fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
@@ -60,7 +56,10 @@ pub fn test_1() {
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
 #[byte_size(4)]
@@ -77,12 +76,6 @@ impl p10_move_constructor_A {
         field!(this, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
-}
-impl IsNothrowMoveConstructible for p10_move_constructor_A {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p10_move_constructor_A {
-    type Type = FalseType;
 }
 pub fn test_2() {
     object!(source, p10_move_constructor_A::constructor_1(1));

@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p3_arrow_star_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p3_arrow_star_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -41,15 +37,11 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
-}
-impl IsNothrowMoveConstructible for p4_object_expression_sequenced_first_HasValue {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p4_object_expression_sequenced_first_HasValue {
-    type Type = TrueType;
 }
 pub static mut sequence_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut object_stamp_2: std::cell::LazyCell<i32> =
@@ -84,16 +76,12 @@ pub unsafe fn test_7() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
-}
-impl IsNothrowMoveConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
-    type Type = TrueType;
 }
 pub unsafe fn test_8() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -121,7 +109,15 @@ pub unsafe fn test_8() {
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Constructors)]
+#[derive(
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
 #[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
@@ -141,25 +137,21 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
+#[derive(
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    Memberwise,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
-impl IsNothrowMoveConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-    type Type = TrueType;
-}
 pub unsafe fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,

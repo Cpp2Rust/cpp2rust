@@ -8,16 +8,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct A {}
-impl IsNothrowMoveConstructible for A {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for A {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct D {}
 impl D {
     pub unsafe fn operator_call(this: *const Self, mut ptr: *const A) {
@@ -28,12 +26,6 @@ impl D {
             }
         };
     }
-}
-impl IsNothrowMoveConstructible for D {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for D {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

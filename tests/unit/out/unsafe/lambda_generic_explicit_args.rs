@@ -8,15 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Val {
     pub x: i32,
-}
-impl IsNothrowMoveConstructible for Val {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Val {
-    type Type = TrueType;
 }
 pub unsafe fn sum_0(mut a: Val, mut b: Val) -> i32 {
     return ((a.x) + (b.x));

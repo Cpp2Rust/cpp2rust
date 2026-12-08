@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S_2_ {
     pub v: i32,
     pub w: i32,
@@ -18,14 +20,10 @@ impl S_2_ {
         return (((*this).v) - ((*this).w));
     }
 }
-impl IsNothrowMoveConstructible for S_2_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_2_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S_1_ {
     pub v: i32,
 }
@@ -34,14 +32,10 @@ impl S_1_ {
         return (((*this).v) * (1));
     }
 }
-impl IsNothrowMoveConstructible for S_1_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_1_ {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct S_3_ {
     pub v: i32,
 }
@@ -49,12 +43,6 @@ impl S_3_ {
     pub unsafe fn get(this: *const Self) -> i32 {
         return (((*this).v) * (3));
     }
-}
-impl IsNothrowMoveConstructible for S_3_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S_3_ {
-    type Type = TrueType;
 }
 pub unsafe fn scale_0(mut x: i32) -> i32 {
     return ((x) * (1));

@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(12)]
 pub struct Layout {
     #[offset(0)]
@@ -16,13 +18,7 @@ pub struct Layout {
     #[offset(8)]
     pub c: u16,
 }
-impl IsNothrowMoveConstructible for Layout {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Layout {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(66)]
 pub struct Frame {
     #[offset(0)]
@@ -31,12 +27,6 @@ pub struct Frame {
     #[byte_size(64)]
     #[array_len(64)]
     pub body: Box<[i8]>,
-}
-impl IsNothrowMoveConstructible for Frame {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Frame {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -8,7 +8,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
 pub struct p2_reference_does_not_instantiate_Member {
@@ -31,14 +40,9 @@ impl Default for p2_reference_does_not_instantiate_Member {
         unsafe { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
-impl IsNothrowMoveConstructible for p2_reference_does_not_instantiate_Member {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_reference_does_not_instantiate_Member {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(CppRecord, Destructible, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_copy_constructible(false)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -58,12 +62,6 @@ impl Default for p2_reference_does_not_instantiate_Holder {
             }
         }
     }
-}
-impl IsNothrowMoveConstructible for p2_reference_does_not_instantiate_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_reference_does_not_instantiate_Holder {
-    type Type = FalseType;
 }
 pub unsafe fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =

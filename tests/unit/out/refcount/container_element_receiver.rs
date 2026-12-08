@@ -16,6 +16,8 @@ use std::rc::{Rc, Weak};
     CopyAssignable,
     MoveAssignable,
     Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(move_constructor)]
 #[byte_size(32)]
@@ -26,12 +28,6 @@ pub struct Holder {
     #[offset(8)]
     #[byte_size(24)]
     pub vec_: CxxVector<i32>,
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
 }
 pub fn pick_0(
     a: Ptr<CxxVector<i32>>,

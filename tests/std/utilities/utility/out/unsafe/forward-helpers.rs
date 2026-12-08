@@ -16,7 +16,9 @@ pub unsafe fn test_0() {
     assert!(((value) == (2)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
 #[constructor(constructor_3, RvalueRef<p6_forward_like_Movable >)]
@@ -37,14 +39,9 @@ impl p6_forward_like_Movable {
         (*other).value = 0;
     }
 }
-impl IsNothrowMoveConstructible for p6_forward_like_Movable {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_forward_like_Movable {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(CppRecord, Destructible, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -55,12 +52,6 @@ impl p6_forward_like_Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
         p6_forward_like_Movable::constructor_1(&raw mut (*this).member, 1);
     }
-}
-impl IsNothrowMoveConstructible for p6_forward_like_Holder {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p6_forward_like_Holder {
-    type Type = TrueType;
 }
 pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
     p6_forward_like_Movable::constructor_2(__return, LvalueRef::bind(&(*self_).member));
@@ -84,7 +75,10 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
 pub struct p9_move_Movable {
@@ -99,12 +93,6 @@ impl p9_move_Movable {
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
-}
-impl IsNothrowMoveConstructible for p9_move_Movable {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p9_move_Movable {
-    type Type = FalseType;
 }
 pub unsafe fn test_4() {
     let mut number: i32 = 1;
@@ -142,7 +130,9 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p10_forward_in_template_A >>)]
 #[constructor(constructor_3, RvalueRef<p10_forward_in_template_A >)]
@@ -174,12 +164,6 @@ impl p10_forward_in_template_A {
         (*other).value = 0;
     }
 }
-impl IsNothrowMoveConstructible for p10_forward_in_template_A {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p10_forward_in_template_A {
-    type Type = TrueType;
-}
 pub unsafe fn make_5(
     __return: *mut p10_forward_in_template_A,
     source: *mut p10_forward_in_template_A,
@@ -208,7 +192,9 @@ pub unsafe fn test_7() {
     assert!(((a.value) == (0)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(
+    CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_NoexceptMove >)]
@@ -235,14 +221,10 @@ impl p11_move_if_noexcept_NoexceptMove {
         (*other).value = 0;
     }
 }
-impl IsNothrowMoveConstructible for p11_move_if_noexcept_NoexceptMove {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p11_move_if_noexcept_NoexceptMove {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Constructors)]
+#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[is_nothrow_move_constructible(false)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_ThrowingMove >)]
@@ -268,12 +250,6 @@ impl p11_move_if_noexcept_ThrowingMove {
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
-}
-impl IsNothrowMoveConstructible for p11_move_if_noexcept_ThrowingMove {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p11_move_if_noexcept_ThrowingMove {
-    type Type = TrueType;
 }
 pub unsafe fn test_8() {
     object!(

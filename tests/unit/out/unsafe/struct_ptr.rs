@@ -8,15 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct XX {
     pub x: i32,
-}
-impl IsNothrowMoveConstructible for XX {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for XX {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

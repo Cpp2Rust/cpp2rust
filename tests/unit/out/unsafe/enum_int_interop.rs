@@ -21,17 +21,13 @@ pub const Tag_TAG_ZERO: Tag = 0;
 pub const Tag_TAG_ONE: Tag = 1;
 pub const Tag_TAG_TWO: Tag = 2;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Entry {
     pub name: *const libc::c_char,
     pub color: Color,
     pub opt: Option,
-}
-impl IsNothrowMoveConstructible for Entry {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Entry {
-    type Type = TrueType;
 }
 pub static mut global_color_0: std::cell::LazyCell<Color> =
     std::cell::LazyCell::new(|| unsafe { Color_GREEN });

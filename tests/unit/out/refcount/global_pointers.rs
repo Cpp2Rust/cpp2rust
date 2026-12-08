@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct Entry {
     #[offset(0)]
@@ -15,12 +15,6 @@ pub struct Entry {
     #[offset(8)]
     #[byte_size(8)]
     pub p: Ptr<i32>,
-}
-impl IsNothrowMoveConstructible for Entry {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Entry {
-    type Type = TrueType;
 }
 thread_local!(
     pub static single_entry_0: Value<Entry> = Rc::new(RefCell::new(Entry {

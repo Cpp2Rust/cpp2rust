@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -14,13 +16,9 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
-impl IsNothrowMoveConstructible for Pair {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Pair {
-    type Type = TrueType;
-}
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(16)]
 pub struct Triple {
     #[offset(0)]
@@ -30,12 +28,6 @@ pub struct Triple {
     #[offset(8)]
     #[byte_size(8)]
     pub p: Pair,
-}
-impl IsNothrowMoveConstructible for Triple {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Triple {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

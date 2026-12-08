@@ -8,15 +8,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_result_is_updated_operand_Counter {
     pub n: i32,
-}
-impl IsNothrowMoveConstructible for p1_result_is_updated_operand_Counter {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_result_is_updated_operand_Counter {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut x: i32 = 0;

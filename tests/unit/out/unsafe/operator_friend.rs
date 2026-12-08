@@ -11,7 +11,9 @@ pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> boo
     return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
@@ -31,12 +33,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Defaulted {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Defaulted {
-    type Type = TrueType;
-}
 pub unsafe fn operator_cmp_1(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -54,7 +50,9 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
     return (((*_a0).a) == ((*_a1).a));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
@@ -111,12 +109,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for DefaultedOrd {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for DefaultedOrd {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_3(x: *const Inline, y: *const Inline) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -129,7 +121,9 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Inline {
     pub a: i32,
 }
@@ -154,14 +148,10 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Inline {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Inline {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct OutOfLine {
     pub a: i32,
 }
@@ -180,12 +170,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for OutOfLine {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for OutOfLine {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return (((*x).a) == ((*y).a));
 }
@@ -205,7 +189,9 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
     return (((*x).v as i64) == ((*y).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
@@ -230,12 +216,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Tmpl_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tmpl_int_ {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_11(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool {
     return (((*x).v) == ((*y).v));
 }
@@ -243,7 +223,9 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
     return (((*x).v) < ((*y).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
@@ -268,12 +250,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for Tmpl_long_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Tmpl_long_ {
-    type Type = TrueType;
-}
 pub unsafe fn operator_eq_13(
     _a0: *const TmplDefaulted_int_,
     _a1: *const TmplDefaulted_int_,
@@ -281,7 +257,9 @@ pub unsafe fn operator_eq_13(
     return (((*_a0).v) == ((*_a1).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
@@ -300,12 +278,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for TmplDefaulted_int_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for TmplDefaulted_int_ {
-    type Type = TrueType;
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

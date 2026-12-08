@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(8)]
 pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     #[offset(0)]
@@ -14,42 +16,32 @@ pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_HasTwoInts {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_HasTwoInts {
-    type Type = TrueType;
-}
 thread_local!(
     pub static count_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_
 {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_ { type Type = TrueType; }
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_ { type Type = TrueType; }
 thread_local!(
     pub static count_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_
 {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_ { type Type = TrueType; }
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_ { type Type = TrueType; }
 thread_local!(
     pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
-impl IsNothrowMoveConstructible for p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {
-    type Type = TrueType;
-}
 pub fn test_3() {
     (*count_0.with(Value::clone).borrow_mut()).prefix_inc();
     assert!((count_0.with(|rc| *rc.borrow()) == 1));

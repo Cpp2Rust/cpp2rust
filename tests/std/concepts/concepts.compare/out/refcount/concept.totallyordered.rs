@@ -15,7 +15,9 @@ thread_local!(
 thread_local!(
     pub static greater_equal_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_each_relation_is_an_operator_Score {
     #[offset(0)]
@@ -62,12 +64,6 @@ comparisons!(
         ({ p1_each_relation_is_an_operator_Score::operator_ge((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_each_relation_is_an_operator_Score {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_each_relation_is_an_operator_Score {
-    type Type = TrueType;
-}
 pub fn test_3() {
     let low: Value<p1_each_relation_is_an_operator_Score> =
         Rc::new(RefCell::new(p1_each_relation_is_an_operator_Score {
@@ -111,7 +107,9 @@ pub fn test_3() {
     assert!((less_equal_calls_1.with(|rc| *rc.borrow()) == 2));
     assert!((greater_equal_calls_2.with(|rc| *rc.borrow()) == 2));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
     #[offset(0)]
@@ -163,12 +161,6 @@ comparisons!(
         ({ p1_relations_from_three_way_Level::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_relations_from_three_way_Level {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_relations_from_three_way_Level {
-    type Type = TrueType;
-}
 pub fn test_4() {
     let shallow: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
@@ -216,7 +208,9 @@ pub fn test_4() {
 thread_local!(
     pub static greater_calls_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_operator_preferred_over_three_way_Level {
     #[offset(0)]
@@ -281,12 +275,6 @@ comparisons!(
         )
     },
 );
-impl IsNothrowMoveConstructible for p1_operator_preferred_over_three_way_Level {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_operator_preferred_over_three_way_Level {
-    type Type = TrueType;
-}
 pub fn test_6() {
     let shallow: Value<p1_operator_preferred_over_three_way_Level> =
         Rc::new(RefCell::new(p1_operator_preferred_over_three_way_Level {
@@ -323,7 +311,9 @@ pub fn test_6() {
     ));
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_some_relations_Deadline {
     #[offset(0)]
@@ -346,12 +336,6 @@ comparisons!(
         ({ p1_some_relations_Deadline::operator_le((__lhs).clone(), (__rhs).clone()) })
     },
 );
-impl IsNothrowMoveConstructible for p1_some_relations_Deadline {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_some_relations_Deadline {
-    type Type = TrueType;
-}
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub fn test_7() {
     let early: Value<p1_some_relations_Deadline> =
@@ -363,7 +347,9 @@ pub fn test_7() {
     assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), late.as_pointer(),) }));
     assert!(({ p1_some_relations_Deadline::operator_le(early.as_pointer(), early.as_pointer(),) }));
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct p1_one_direction_with_other_type_Temperature {
     #[offset(0)]
@@ -397,12 +383,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for p1_one_direction_with_other_type_Temperature {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_one_direction_with_other_type_Temperature {
-    type Type = TrueType;
-}
 const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub fn test_8() {
     let cold: Value<p1_one_direction_with_other_type_Temperature> =

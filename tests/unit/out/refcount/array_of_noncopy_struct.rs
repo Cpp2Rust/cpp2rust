@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[derive(
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -23,12 +33,6 @@ impl NonCopy {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
         field!(this, tag).write(0);
     }
-}
-impl IsNothrowMoveConstructible for NonCopy {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for NonCopy {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

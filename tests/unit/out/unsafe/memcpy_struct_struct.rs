@@ -8,16 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Entry {
     pub bits: u8,
     pub value: u16,
-}
-impl IsNothrowMoveConstructible for Entry {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Entry {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    CppRecord,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+)]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -68,14 +77,16 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl IsNothrowMoveConstructible for LifetimeTracked {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for LifetimeTracked {
-    type Type = TrueType;
-}
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -87,12 +98,6 @@ impl Destructible for AssertsDtorCountAtExit {
     fn destroy(this: Ptr<Self>) {
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
-}
-impl IsNothrowMoveConstructible for AssertsDtorCountAtExit {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for AssertsDtorCountAtExit {
-    type Type = TrueType;
 }
 thread_local!(
     pub static check_4: Value<AssertsDtorCountAtExit> = {
@@ -117,19 +122,15 @@ thread_local!(
         __static
     };
 );
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(1)]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
     pub fn instance() -> Ptr<LifetimeTracked> {
         return local_6.with(|v| v.as_pointer());
     }
-}
-impl IsNothrowMoveConstructible for HasInlineMembers {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for HasInlineMembers {
-    type Type = TrueType;
 }
 thread_local!(
     static local_6: Value<LifetimeTracked> = {

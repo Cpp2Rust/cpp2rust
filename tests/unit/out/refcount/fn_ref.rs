@@ -21,7 +21,7 @@ pub fn call_deduced_3(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
 pub fn call_forwarded_4(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     return ({ f.call(x) });
 }
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
@@ -32,12 +32,6 @@ impl Holder {
     pub fn run(this: Ptr<Self>, mut x: i32) -> i32 {
         return ({ this.with(|__s| __s.f.clone()).call(x) });
     }
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

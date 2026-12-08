@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct node {
     #[offset(0)]
@@ -15,13 +15,7 @@ pub struct node {
     #[byte_size(8)]
     pub next: Ptr<node>,
 }
-impl IsNothrowMoveConstructible for node {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for node {
-    type Type = TrueType;
-}
-#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
 #[byte_size(16)]
 pub struct pair_t {
     #[offset(0)]
@@ -29,12 +23,6 @@ pub struct pair_t {
     #[offset(8)]
     #[byte_size(8)]
     pub n: Ptr<node>,
-}
-impl IsNothrowMoveConstructible for pair_t {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for pair_t {
-    type Type = TrueType;
 }
 thread_local!(
     pub static global_node_0: Value<Ptr<node>> = Rc::new(RefCell::new(Ptr::<node>::null()));

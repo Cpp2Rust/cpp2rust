@@ -13,7 +13,15 @@ thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -27,12 +35,6 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn by_value_2(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
@@ -42,7 +44,17 @@ pub fn with_default_3(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     return s.with(|__s| __s.v);
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
+    Constructors,
+)]
 #[constructor(constructor_1, ParameterObject<S >)]
 #[byte_size(4)]
 pub struct Holder {
@@ -58,12 +70,6 @@ impl Holder {
         let s = s.as_pointer();
         return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
     }
-}
-impl IsNothrowMoveConstructible for Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Holder {
-    type Type = TrueType;
 }
 pub fn main() {
     __cpp2rust_init_globals();

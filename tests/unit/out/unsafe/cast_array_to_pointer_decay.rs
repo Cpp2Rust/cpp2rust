@@ -18,15 +18,11 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     return c;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct Row {
     pub a: [i32; 3],
-}
-impl IsNothrowMoveConstructible for Row {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Row {
-    type Type = TrueType;
 }
 pub fn main() {
     unsafe {

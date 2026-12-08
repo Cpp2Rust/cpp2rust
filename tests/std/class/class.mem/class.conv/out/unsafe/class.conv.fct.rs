@@ -8,7 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
@@ -16,12 +18,6 @@ impl p2_non_const_conversion_function_Gauge {
     pub unsafe fn to_i64(this: *mut Self) -> i64 {
         return (*(*this).value.prefix_inc());
     }
-}
-impl IsNothrowMoveConstructible for p2_non_const_conversion_function_Gauge {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_non_const_conversion_function_Gauge {
-    type Type = TrueType;
 }
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
@@ -31,7 +27,9 @@ pub unsafe fn test_0() {
     assert!(((gauge.value) == (21_i64)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_implicit_conversion_function_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -68,12 +66,6 @@ comparisons!(
             >= (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
     },
 );
-impl IsNothrowMoveConstructible for p2_implicit_conversion_function_Ratio {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_implicit_conversion_function_Ratio {
-    type Type = TrueType;
-}
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,
@@ -111,7 +103,9 @@ pub unsafe fn test_1() {
     assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
@@ -119,12 +113,6 @@ impl p2_explicit_conversion_function_Flag {
     pub unsafe fn to_bool(this: *const Self) -> bool {
         return (((*this).value) != (0));
     }
-}
-impl IsNothrowMoveConstructible for p2_explicit_conversion_function_Flag {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_explicit_conversion_function_Flag {
-    type Type = TrueType;
 }
 pub unsafe fn test_2() {
     let mut on: p2_explicit_conversion_function_Flag =
@@ -138,8 +126,16 @@ pub unsafe fn test_2() {
 }
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
+#[is_nothrow_move_constructible(false)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -159,14 +155,10 @@ impl p2_conversion_function_to_class_Celsius {
         (&raw mut (*this).degrees).write((((*other).degrees) + (100)));
     }
 }
-impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Celsius {
-    type Type = FalseType;
-}
-impl IsCopyConstructible for p2_conversion_function_to_class_Celsius {
-    type Type = TrueType;
-}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p2_conversion_function_to_class_Kelvin {
     pub degrees: i32,
 }
@@ -181,12 +173,6 @@ impl p2_conversion_function_to_class_Kelvin {
         );
         return;
     }
-}
-impl IsNothrowMoveConstructible for p2_conversion_function_to_class_Kelvin {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p2_conversion_function_to_class_Kelvin {
-    type Type = TrueType;
 }
 pub unsafe fn test_3() {
     let mut kelvin: p2_conversion_function_to_class_Kelvin =
@@ -204,7 +190,9 @@ pub unsafe fn test_3() {
     assert!(((celsius.degrees) == (27)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
@@ -212,12 +200,6 @@ impl p1_conversion_function_to_reference_Holder {
     pub unsafe fn to_pmuti32(this: *mut Self) -> *mut i32 {
         return &mut (*this).value;
     }
-}
-impl IsNothrowMoveConstructible for p1_conversion_function_to_reference_Holder {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for p1_conversion_function_to_reference_Holder {
-    type Type = TrueType;
 }
 pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =

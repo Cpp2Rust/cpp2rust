@@ -9,7 +9,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    IsNothrowMoveConstructible,
+    IsCopyConstructible,
 )]
 #[memberwise(copy_assign)]
 pub struct Guard {
@@ -24,12 +32,6 @@ impl Destructible for Guard {
     unsafe fn destroy(this: *mut Self) {
         libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
-}
-impl IsNothrowMoveConstructible for Guard {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for Guard {
-    type Type = TrueType;
 }
 pub unsafe fn step_0(i: *mut i32) {
     libc::printf(c"9 ".as_ptr() as *const libc::c_char);

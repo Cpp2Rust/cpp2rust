@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -31,12 +33,6 @@ comparisons!(
     S,
     is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
 );
-impl IsNothrowMoveConstructible for S {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for S {
-    type Type = TrueType;
-}
 pub fn operator_eq_0(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
@@ -61,7 +57,9 @@ pub fn operator_lt_6(a: Ptr<S>, mut b: i32) -> bool {
 pub fn operator_lt_7(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } < { b.with(|__s| __s.v) });
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
+)]
 #[byte_size(4)]
 pub struct V {
     #[offset(0)]
@@ -98,12 +96,6 @@ comparisons!(
         })
     },
 );
-impl IsNothrowMoveConstructible for V {
-    type Type = TrueType;
-}
-impl IsCopyConstructible for V {
-    type Type = TrueType;
-}
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);
 }
