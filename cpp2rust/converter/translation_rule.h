@@ -138,8 +138,7 @@ struct TypeInfo {
 struct ExprRule {
   std::vector<TypeInfo> params;
   TypeInfo init;
-  // The pointer to the storage that the body constructs the result in.
-  std::optional<TypeInfo> ret;
+  TypeInfo ret;
   TypeInfo return_type;
   std::vector<std::vector<Bound>> generics; // "T1" -> [Ord, Clone]
   std::vector<BodyFragment> body;
@@ -149,6 +148,8 @@ struct ExprRule {
 
   void dump() const;
   bool usesInit() const;
+  // Whether the body constructs the result in the storage that ret points to.
+  bool usesRet() const;
   // Whether the body constructs init whenever it is evaluated, as it uses init
   // unconditionally.
   bool alwaysConstructsInit() const;
