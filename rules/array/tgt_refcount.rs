@@ -36,7 +36,7 @@ fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
     ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
     let __p: Ptr<T1> = ret.decay();
     for __i in 0..T2 {
-        Constructor::constructor(__p.offset(__i), (RvalueRef::<T1>::bind(a0.offset(__i)),));
+        Constructor::constructor(__p.offset(__i), (a0.offset(__i).bind_rvalue(),));
     }
 }
 
