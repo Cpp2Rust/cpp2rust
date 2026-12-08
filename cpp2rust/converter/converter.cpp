@@ -1831,9 +1831,7 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   auto *begin =
       clang::cast<clang::VarDecl>(stmt->getBeginStmt()->getSingleDecl());
   auto *end = clang::cast<clang::VarDecl>(stmt->getEndStmt()->getSingleDecl());
-  // The iterator is named after the loop variable, which shadows it.
-  auto name = GetNamedDeclAsString(stmt->getLoopVariable());
-  range_iterator_names_[begin] = name;
+  auto name = GetNamedDeclAsString(begin);
   StrCat("'loop_:");
   StrCat(keyword::kFor, name, keyword::kIn, "IterRange::new(",
          ConvertFreshRValue(begin->getInit()), token::kComma,
@@ -4071,10 +4069,6 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
                        GetNamedDeclAsString(decl));
   }
 
-  if (auto it = range_iterator_names_.find(decl);
-      it != range_iterator_names_.end()) {
-    return it->second;
-  }
   return GetNamedDeclAsString(decl);
 }
 

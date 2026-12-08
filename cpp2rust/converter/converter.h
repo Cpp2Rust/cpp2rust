@@ -1205,9 +1205,6 @@ protected:
 
   // Whether continue exits 'for_body to run the for-loop increment.
   bool continue_for_ = false;
-  // The names of the iterators of range-based for loops.
-  std::unordered_map<const clang::ValueDecl *, std::string>
-      range_iterator_names_;
   std::vector<clang::QualType> curr_init_type_;
 
   // Breaks in a for body must leave the loop, not just the labeled body.
