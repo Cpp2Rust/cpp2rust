@@ -2014,7 +2014,8 @@ std::string ConverterRefCount::GetCStrBytes(std::string_view ptr) const {
 
 bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
-    Convert(expr->getArg(0));
+    auto *source = expr->getArg(0)->IgnoreImplicit();
+    Convert(ForwardsStorage(expr, source) ? source : expr->getArg(0));
     return false;
   }
 

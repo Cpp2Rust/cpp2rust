@@ -1298,6 +1298,9 @@ public:
   }
 
   bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
+    if (expr->isElidable()) {
+      return Visit(expr->getArg(0)->IgnoreImplicit());
+    }
     return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr) ||
            RuleRegistry::ReturnsInSlot(expr->getConstructor()->getASTContext(),
                                        expr);
