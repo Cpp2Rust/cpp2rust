@@ -3832,66 +3832,30 @@ bool Converter::IsReferenceType(const clang::Expr *expr) const {
 }
 
 bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
-  if (!expr->isIncrementDecrementOp()) {
+  const char *method = GetIncDecMethod(expr->getOpcode());
+  if (!method) {
     return false;
   }
-  auto *sub_expr = expr->getSubExpr();
-  if (sub_expr->getType()->isScalarType() &&
-      (expr->isPostfix() || isVoid() || isRValue())) {
-    auto call = std::format(
-        "{}::{}",
-        expr->isPrefix() ? (expr->isIncrementOp() ? "TrivialPrefixIncrement"
-                                                  : "TrivialPrefixDecrement")
-                         : (expr->isIncrementOp() ? "TrivialPostfixIncrement"
-                                                  : "TrivialPostfixDecrement"),
-        expr->isPrefix()
-            ? (expr->isIncrementOp() ? "prefix_increment" : "prefix_decrement")
-            : (expr->isIncrementOp() ? "postfix_increment"
-                                     : "postfix_decrement"));
-    EmitTrivialIncAndDec(sub_expr, call);
+  if (expr->isPrefix() && isAddrOf()) {
+    auto ptr = ConvertFreshObject(expr->getSubExpr());
+    auto name = NewTempName();
+    StrCat(std::format("{{ let {0} = {1}; (*{0}).{2}(); {0} }}", name, ptr,
+                       method));
     MarkFresh();
     return true;
   }
-  auto operand = std::format("({}).bind_lvalue()", ConvertArg(expr, [&] {
-                               StrCat(ConvertFreshObject(sub_expr));
-                             }));
-  if (expr->isPrefix() || isVoid()) {
-    auto call =
-        std::format("{}({})",
-                    expr->isIncrementOp() ? "PrefixIncrement::prefix_increment"
-                                          : "PrefixDecrement::prefix_decrement",
-                    operand);
-    if (isVoid()) {
-      StrCat(call);
-      MarkFresh();
-      return true;
-    }
-    if (isAddrOf()) {
-      StrCat(GetReferredObjectPointer(
-          call, ctx_.getLValueReferenceType(sub_expr->getType())));
-      MarkFresh();
-      return true;
-    }
-    EmitPointee(GetReferredObjectPointer(
-                    call, ctx_.getLValueReferenceType(sub_expr->getType())),
-                expr->getType(), /*fresh=*/true);
-    return true;
+  bool deref_prefix = expr->isPrefix() && !isVoid();
+  PushParen paren(*this, deref_prefix);
+  if (deref_prefix) {
+    StrCat(token::kStar);
   }
-  PushBrace block(*this);
-  StrCat(CreatePlacementStorage(expr->getType()));
-  StrCat(std::format("{}({}, {});",
-                     expr->isIncrementOp()
-                         ? "PostfixIncrement::postfix_increment"
-                         : "PostfixDecrement::postfix_decrement",
-                     GetPlacementReceiver(), operand));
-  StrCat(TakePlacementValue(expr->getType()));
+  {
+    PushExprKind push(*this, ExprKind::LValue);
+    Convert(expr->getSubExpr());
+  }
+  StrCat(std::format(".{}()", method));
   MarkFresh();
   return true;
-}
-
-void Converter::EmitTrivialIncAndDec(clang::Expr *operand,
-                                     std::string_view call) {
-  StrCat(std::format("{}(&mut {})", call, ConvertLValue(operand)));
 }
 
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {

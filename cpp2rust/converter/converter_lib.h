@@ -101,6 +101,8 @@ void ForEachTemplateInstantiatedMethod(
     const clang::CXXRecordDecl *decl,
     llvm::function_ref<void(clang::CXXMethodDecl *)> fn);
 
+const char *GetIncDecMethod(clang::UnaryOperatorKind opcode);
+
 bool IsOverloadedMethod(const clang::CXXMethodDecl *decl);
 
 unsigned GetMethodIndex(const clang::CXXMethodDecl *decl);

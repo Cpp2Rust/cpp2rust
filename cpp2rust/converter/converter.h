@@ -705,10 +705,7 @@ public:
                                          std::string_view lhs_value = {},
                                          std::string_view rhs_value = {});
 
-  bool ConvertIncAndDec(clang::UnaryOperator *expr);
-
-  virtual void EmitTrivialIncAndDec(clang::Expr *operand,
-                                    std::string_view call);
+  virtual bool ConvertIncAndDec(clang::UnaryOperator *expr);
 
   virtual bool VisitUnaryOperator(clang::UnaryOperator *expr);
 

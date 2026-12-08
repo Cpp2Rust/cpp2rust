@@ -910,6 +910,71 @@ ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
       GetNamedDeclAsString(decl));
 }
 
+bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
+  auto *sub_expr = expr->getSubExpr();
+  const char *method = GetIncDecMethod(expr->getOpcode());
+  if (!method) {
+    return false;
+  }
+
+  if (expr->isPrefix() && isAddrOf()) {
+    auto ptr = ConvertFreshObject(sub_expr);
+    auto name = NewTempName();
+    StrCat(std::format(
+        "{{ let {0} = {1}; {0}.with_mut(|__v| {{ __v.{2}(); }}); {0} }}", name,
+        ptr, method));
+    MarkFresh();
+    return true;
+  }
+
+  bool is_prefix = expr->isPrefix();
+  bool bind = false;
+  auto str = ConvertWrittenLValue(sub_expr, bind);
+
+  if (!pending_deref_.empty() && is_prefix && isLValue()) {
+    bool fresh = pending_deref_.is_fresh();
+    auto ptr = pending_deref_.take();
+    auto name = NewTempName();
+    pending_deref_.set(std::format("{{ let {0} = {1}{2}; {0}.with_mut(|__v| "
+                                   "{{ __v.{3}(); }}); {0} }}",
+                                   name, ptr, fresh ? "" : ".clone()", method),
+                       /*fresh=*/true);
+    return true;
+  }
+
+  if (!pending_deref_.empty()) {
+    PushBrace brace(*this, bind);
+    auto place = TakeWrittenPlace(bind);
+    if (!is_prefix) {
+      StrCat(place, ".with_mut(|__v| __v.", method, "())");
+    } else if (isVoid()) {
+      StrCat(place, ".with_mut(|__v| { __v.", method, "(); })");
+    } else {
+      StrCat(place, ".with_mut(|__v| __v.", method, "().clone())");
+    }
+  } else if (!isVoid() &&
+             clang::isa<clang::MemberExpr>(sub_expr->IgnoreParens()) &&
+             !IsUnboxedPlace(sub_expr)) {
+    if (!is_prefix) {
+      StrCat(std::format("{{ {}.{}() }}", str, method));
+    } else if (isLValue()) {
+      StrCat(std::format("(*{}.{}())", str, method));
+    } else {
+      StrCat(std::format("{{ {}.{}().clone() }}", str, method));
+    }
+  } else if (is_prefix && !isVoid()) {
+    StrCat(std::format("(*{}.{}())", str, method));
+    if (!isLValue()) {
+      SetValueFreshness(expr->getType());
+      return true;
+    }
+  } else {
+    StrCat(str, '.', method, "()");
+  }
+  MarkFresh();
+  return true;
+}
+
 bool ConverterRefCount::ConvertLValueConditional(
     clang::ConditionalOperator *expr) {
   if (isRValue()) {
@@ -2391,40 +2456,6 @@ void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
   if (isRValue()) {
     StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
   }
-}
-
-void ConverterRefCount::EmitTrivialIncAndDec(clang::Expr *operand,
-                                             std::string_view call) {
-  if (auto *decl_ref =
-          clang::dyn_cast<clang::DeclRefExpr>(operand->IgnoreImplicit())) {
-    if (auto *var = clang::dyn_cast<clang::VarDecl>(decl_ref->getDecl());
-        var && IsGlobalVar(var) && !var->getType()->isReferenceType()) {
-      StrCat(std::format("{}.with(|rc| {}(&mut *rc.borrow_mut()))",
-                         GetNamedDeclAsString(var), call));
-      return;
-    }
-  }
-  bool bind = false;
-  bool outer_borrows = std::exchange(borrows_, false);
-  auto place = ConvertWrittenLValue(operand, bind);
-  bool place_borrows = std::exchange(borrows_, outer_borrows);
-  if (pending_deref_.empty()) {
-    PushBrace brace(*this, place_borrows);
-    StrCat(std::format("{}(&mut {})", call, place));
-    return;
-  }
-  PushBrace brace(*this);
-  if (operand->getType()->isPointerType()) {
-    bool fresh = pending_deref_.is_fresh();
-    auto ptr = pending_deref_.take();
-    StrCat(std::format("let _ptr = {}{};", ptr, fresh ? "" : ".clone()"));
-    StrCat(std::format("let mut __v = _ptr.read(); let __r = {}(&mut __v); "
-                       "_ptr.write(__v); __r",
-                       call));
-    return;
-  }
-  StrCat(
-      std::format("{}.with_mut(|__v| {}(__v))", TakeWrittenPlace(bind), call));
 }
 
 void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,

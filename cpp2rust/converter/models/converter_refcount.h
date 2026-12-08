@@ -497,8 +497,7 @@ private:
   void EmitCompoundSetOrAssign(clang::Expr *lhs, clang::Expr *rhs,
                                std::string_view value) override;
 
-  void EmitTrivialIncAndDec(clang::Expr *operand,
-                            std::string_view call) override;
+  bool ConvertIncAndDec(clang::UnaryOperator *expr) override;
 
   // If lhs is a direct reference to a global/static value (not a reference
   // type), emits `var.with(|rc| *rc.borrow_mut() <op> <rhs>)` and returns

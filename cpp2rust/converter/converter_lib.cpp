@@ -526,6 +526,21 @@ void ForEachMethod(const clang::CXXRecordDecl *decl,
   ForEachTemplateInstantiatedMethod(decl, fn);
 }
 
+const char *GetIncDecMethod(clang::UnaryOperatorKind opcode) {
+  switch (opcode) {
+  case clang::UO_PostInc:
+    return "postfix_inc";
+  case clang::UO_PostDec:
+    return "postfix_dec";
+  case clang::UO_PreInc:
+    return "prefix_inc";
+  case clang::UO_PreDec:
+    return "prefix_dec";
+  default:
+    return nullptr;
+  }
+}
+
 bool IsOverloadedMethod(const clang::CXXMethodDecl *decl) {
   if (decl->getTemplateSpecializationArgs() != nullptr &&
       IsUserDefinedDecl(decl)) {
