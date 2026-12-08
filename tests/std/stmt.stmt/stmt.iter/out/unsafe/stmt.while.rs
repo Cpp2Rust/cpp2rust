@@ -18,9 +18,10 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -77,9 +78,10 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

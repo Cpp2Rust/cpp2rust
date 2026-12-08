@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -16,10 +16,8 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(24)]
 pub struct MinHeapNode {
     #[offset(0)]
@@ -46,10 +48,8 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
         right: (t.right).clone(),
     });
 }
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

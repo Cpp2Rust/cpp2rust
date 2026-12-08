@@ -16,9 +16,9 @@ pub fn test_0() {
     (*value.borrow_mut()) = 7;
     assert!((((converted.read()).read()) == 7));
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct p10_null_converts_to_null_HasTwoInts {
     #[offset(0)]
@@ -26,9 +26,9 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(1)]
 pub struct p10_null_converts_to_null_HasChar {
     #[offset(0)]
@@ -39,9 +39,9 @@ pub fn test_1() {
     let mut converted: DataMemberPointer = pm;
     assert!((converted).is_null());
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
     #[offset(0)]
@@ -49,9 +49,9 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(1)]
 pub struct p10_2_data_member_round_trip_HasChar {
     #[offset(0)]

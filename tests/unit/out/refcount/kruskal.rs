@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(16)]
 pub struct Edge {
     #[offset(0)]
@@ -101,10 +101,8 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     ({ quicksort_1((arr).clone(), start, (p - 1)) });
     ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -227,10 +225,8 @@ impl DisjointSet {
         field!(this, n).write(0_i32);
     }
 }
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

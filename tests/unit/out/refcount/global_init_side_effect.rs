@@ -9,17 +9,10 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(1)]
 pub struct S {}

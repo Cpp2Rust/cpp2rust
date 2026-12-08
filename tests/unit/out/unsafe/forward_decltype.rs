@@ -11,8 +11,8 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[is_copy_constructible]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]

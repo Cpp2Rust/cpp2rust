@@ -18,9 +18,10 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 pub struct S {
     pub v: i32,
@@ -41,17 +42,10 @@ pub unsafe fn with_default_3(s: ParameterObject<S>) -> i32 {
     return (*s).v;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1, ParameterObject<S >)]
 pub struct Holder {
     pub v: i32,

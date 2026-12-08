@@ -8,12 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    CppRecord, DefaultInitializable, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, Swappable, TypeTraits, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 pub struct MoveOnly {
@@ -41,10 +36,7 @@ impl MoveAssignable for MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, Destructible, TypeTraits, Constructors)]
 #[constructor(constructor_1)]
 pub struct ConstMoveAssign {
     pub mark: i32,

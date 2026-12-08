@@ -33,9 +33,9 @@ pub fn from_local_class_6() -> i32 {
 thread_local!(
     static x_7: Value<i32> = Rc::new(RefCell::new(3));
 );
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(1)]
 pub struct S_8 {}
 impl S_8 {

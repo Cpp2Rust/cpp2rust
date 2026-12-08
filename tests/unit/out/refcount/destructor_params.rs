@@ -20,9 +20,10 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
@@ -44,17 +45,10 @@ pub fn with_default_3(s: ParameterObject<S>) -> i32 {
     let s = s.as_pointer();
     return s.with(|__s| __s.v);
 }
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1, ParameterObject<S >)]
 #[byte_size(4)]
 pub struct Holder {

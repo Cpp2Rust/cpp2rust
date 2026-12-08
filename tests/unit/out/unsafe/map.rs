@@ -17,16 +17,10 @@ pub unsafe fn inc_2(x: *mut i32) {
     (*x).postfix_inc();
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 pub struct Point {

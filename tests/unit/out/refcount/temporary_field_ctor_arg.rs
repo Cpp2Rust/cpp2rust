@@ -7,16 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -43,16 +37,9 @@ pub fn make_0(__return: Ptr<Outer>) {
     };
     return;
 }
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]

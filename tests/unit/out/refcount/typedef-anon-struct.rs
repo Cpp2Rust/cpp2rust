@@ -6,9 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct Outer_RunInfo {
     #[offset(0)]
@@ -17,16 +17,10 @@ pub struct Outer_RunInfo {
     pub num_extra_zero_runs: i32,
 }
 #[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

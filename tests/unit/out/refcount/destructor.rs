@@ -17,9 +17,10 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct S {}
@@ -37,9 +38,10 @@ impl Destructible for S {
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Defaulted {
@@ -58,9 +60,10 @@ pub struct Defaulted {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(1)]
 pub struct Middle {
@@ -79,9 +82,10 @@ pub struct Middle {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct Outer {
@@ -100,9 +104,10 @@ pub struct Outer {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(3)]
 pub struct ArrayMember {
@@ -120,9 +125,10 @@ pub struct ArrayMember {
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct EmptyBody {
@@ -143,9 +149,10 @@ impl Destructible for EmptyBody {
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Templated_char_ {
@@ -170,9 +177,10 @@ impl Destructible for Templated_char_ {
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Templated_int_ {
@@ -197,9 +205,10 @@ impl Destructible for Templated_int_ {
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Copied {
@@ -226,9 +235,10 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Tagged {
@@ -252,9 +262,10 @@ impl Destructible for Tagged {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(20)]
 pub struct Ordered {

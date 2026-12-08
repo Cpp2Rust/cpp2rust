@@ -16,9 +16,10 @@ use std::rc::Rc;
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 pub struct S {
     pub v: i32,
@@ -29,23 +30,16 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[is_copy_constructible]
 pub struct M {
     pub v: i32,
 }
 impl M {}
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 pub struct D {
     pub n: i32,
@@ -56,24 +50,17 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultInitializable,
-    Copyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Pair {
     pub first: i32,
     pub second: i32,

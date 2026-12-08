@@ -16,9 +16,10 @@ use std::rc::Rc;
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
@@ -29,15 +30,9 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultConstructible,
-    Copyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -47,7 +42,9 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[derive(Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -59,15 +56,9 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -79,10 +70,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
 #[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,

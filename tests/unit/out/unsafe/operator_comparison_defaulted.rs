@@ -8,9 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Eq {
     pub a: i32,
     pub b: i32,
@@ -26,9 +26,9 @@ comparisons!(
     is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Cmp {
     pub a: i32,
     pub b: i32,
@@ -70,9 +70,9 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Both {
     pub a: i32,
 }
@@ -107,9 +107,9 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct OrdOnly {
     pub a: i32,
 }
@@ -137,9 +137,9 @@ comparisons!(
         |__lhs, __rhs| { libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Inner {
     pub x: i32,
 }
@@ -174,9 +174,9 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Outer {
     pub i: Inner,
     pub y: i32,
@@ -224,9 +224,9 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Secondary {
     pub a: i32,
 }
@@ -272,9 +272,9 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct PtrMember {
     pub p: *mut i32,
 }

@@ -8,12 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    CppRecord, DefaultInitializable, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, Swappable, TypeTraits, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<NoCopy >)]
 pub struct NoCopy {
@@ -38,10 +33,7 @@ impl MoveAssignable for NoCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, Destructible, Swappable, TypeTraits, Constructors)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
 pub struct PrivateCopy {
@@ -71,10 +63,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, Destructible, TypeTraits, Constructors)]
 #[constructor(constructor_1)]
 pub struct Immovable {
     pub v: i32,
@@ -90,16 +79,7 @@ impl Default for Immovable {
     }
 }
 #[repr(C)]
-#[derive(
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
 #[memberwise(move_constructor, move_assign)]
 pub struct Container {
     pub inner: NoCopy,
@@ -107,10 +87,8 @@ pub struct Container {
 }
 impl Container {}
 #[repr(C)]
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

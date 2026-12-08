@@ -6,17 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_constructible_from_Meters {
@@ -28,9 +21,9 @@ impl p1_constructible_from_Meters {
         field!(this, value).write(v);
     }
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct p1_constructible_from_Ratio {
     #[offset(0)]
@@ -83,16 +76,7 @@ pub fn test_0() {
         })
     );
 }
-#[derive(
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    MoveAssignable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable, TypeTraits)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

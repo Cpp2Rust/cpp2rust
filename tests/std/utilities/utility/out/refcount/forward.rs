@@ -12,9 +12,9 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
@@ -56,10 +56,7 @@ pub fn test_1() {
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
 #[byte_size(4)]

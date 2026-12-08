@@ -12,9 +12,9 @@ thread_local!(
 thread_local!(
     pub static calls_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(1)]
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {}
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
@@ -32,9 +32,9 @@ pub fn test_2() {
     ({ function_pointer.call() });
     assert!((calls_1.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(4)]
 pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     #[offset(0)]
@@ -68,9 +68,9 @@ pub fn test_3() {
     (*object.borrow_mut()).base = 5;
     assert!((({ function_pointer.call(object.as_pointer(), 1,) }) == 6));
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(4)]
 pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     #[offset(0)]

@@ -18,7 +18,9 @@ pub fn test_0() {
     }
     assert!((level == 5));
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(16)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     #[offset(0)]
@@ -73,15 +75,10 @@ pub fn test_3() {
 pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {

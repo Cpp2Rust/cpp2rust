@@ -16,9 +16,10 @@ use std::rc::{Rc, Weak};
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_constructor)]
 #[byte_size(32)]
 pub struct Holder {

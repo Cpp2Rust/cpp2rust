@@ -9,8 +9,8 @@ use std::rc::{Rc, Weak};
 pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[is_copy_constructible]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
@@ -62,10 +62,8 @@ impl Holder {
         Tracked::constructor_3(field_ptr!(this, t), RvalueRef::bind((x).clone()));
     }
 }
-#[derive(
-    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, TypeTraits)]
+#[is_copy_constructible]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1_1, LvalueRef<Tracked >)]

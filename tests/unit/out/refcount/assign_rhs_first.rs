@@ -15,7 +15,9 @@ pub fn advance_1() -> i32 {
     });
     return 10;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

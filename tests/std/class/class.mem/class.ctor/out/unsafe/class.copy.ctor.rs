@@ -8,10 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    CppRecord, DefaultInitializable, Memberwise, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -73,10 +71,9 @@ pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
-#[is_nothrow_move_constructible(false)]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -98,30 +95,16 @@ impl p14_array_member_copied_elementwise_S {
     }
 }
 #[repr(C)]
-#[derive(
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
+#[is_copy_constructible]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: [p14_array_member_copied_elementwise_S; 2],
 }
 impl p14_array_member_copied_elementwise_WithArray {}
 #[repr(C)]
-#[derive(
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable, TypeTraits)]
+#[is_copy_constructible]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: [[p14_array_member_copied_elementwise_S; 2]; 2],

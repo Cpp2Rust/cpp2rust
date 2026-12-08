@@ -10,9 +10,9 @@ use std::rc::Rc;
 pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -39,16 +39,10 @@ pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Mapped {
     pub value: i32,

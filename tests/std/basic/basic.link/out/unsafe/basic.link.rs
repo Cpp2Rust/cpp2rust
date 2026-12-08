@@ -38,9 +38,9 @@ pub unsafe fn test_11() {
     );
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub union anon_13 {
     pub whole: i32,
     pub fraction: f32,
@@ -58,16 +58,10 @@ pub unsafe fn bump_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)).prefix_inc());
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Record_19 {
     pub id: i32,
@@ -106,9 +100,9 @@ pub unsafe fn test_29() {
     assert!(((raise_30(1,)) == (11)));
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Tally_31 {}
 impl Tally_31 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -124,9 +118,9 @@ pub unsafe fn test_33() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) == (11)));
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
@@ -188,16 +182,10 @@ pub unsafe fn test_55() {
     assert!(((key_in_b_56()) == (400)));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Entry_52 {
     pub key: i32,
@@ -213,16 +201,10 @@ impl Default for Entry_52 {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Entry_54 {
     pub key: i32,
@@ -290,9 +272,9 @@ pub unsafe fn ceiling_address_in_b_12() -> *const i32 {
     return (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut ceiling_10)) as *const i32);
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub union anon_62 {
     pub whole: i32,
     pub fraction: f32,
@@ -310,16 +292,10 @@ pub unsafe fn bump_64() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_63)).prefix_inc());
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Record_65 {
     pub id: i64,
@@ -362,9 +338,9 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut level_28));
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Tally_67 {}
 impl Tally_67 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -402,16 +378,10 @@ pub unsafe fn key_in_b_56() -> i32 {
     return (entry.key as i32);
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Entry_71 {
     pub key: i64,

@@ -15,16 +15,10 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]

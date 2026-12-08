@@ -9,9 +9,9 @@ use std::rc::{Rc, Weak};
 pub fn f_0(list: CxxInitializerList<i32>) {
     let list: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(list));
 }
-#[derive(
-    Copy, Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -19,16 +19,10 @@ pub struct Pair {
     #[offset(4)]
     pub b: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
@@ -48,16 +42,10 @@ impl Holder {
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyCopyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-    Constructors,
-)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Seven {

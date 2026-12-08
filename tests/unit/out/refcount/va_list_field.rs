@@ -24,15 +24,9 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     }
     return total;
 }
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultConstructible,
-    Copyable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
-)]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Copyable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]
@@ -72,7 +66,9 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     return total;
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, IsNothrowMoveConstructible, IsCopyConstructible)]
+#[derive(Clone, CppRecord, VaArg, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]

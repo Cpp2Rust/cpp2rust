@@ -10,16 +10,10 @@ use std::rc::Rc;
 pub unsafe fn unused_param_0(mut x: i32) {}
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable, TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -40,17 +34,15 @@ pub unsafe fn bump_and_return_4() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut side_effect_counter_3));
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, CppRecord, Trivial, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 pub struct Holder {
     pub field: i32,
 }
 #[repr(C)]
-#[derive(
-    CppRecord, Destructible, Memberwise, Swappable, IsNothrowMoveConstructible, IsCopyConstructible,
-)]
-#[is_copy_constructible(false)]
+#[derive(CppRecord, Destructible, Memberwise, Swappable, TypeTraits)]
+#[is_nothrow_move_constructible]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]

@@ -14,9 +14,10 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Movable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Guard {

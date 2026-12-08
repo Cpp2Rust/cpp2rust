@@ -6,9 +6,10 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible, Constructors,
-)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
@@ -90,8 +91,8 @@ pub fn test_0() {
                 == 0)
     );
 }
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits)]
+#[is_copy_constructible]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
@@ -179,10 +180,7 @@ pub fn test_1() {
                 == 0)
     );
 }
-#[derive(CppRecord, DefaultInitializable, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
-#[is_copy_constructible(false)]
-#[derive(Constructors)]
+#[derive(CppRecord, DefaultInitializable, TypeTraits, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
 #[byte_size(8)]
@@ -254,8 +252,8 @@ pub fn test_2() {
                 == 1)
     );
 }
-#[derive(CppRecord, Destructible, IsNothrowMoveConstructible, IsCopyConstructible)]
-#[is_nothrow_move_constructible(false)]
+#[derive(CppRecord, Destructible, TypeTraits)]
+#[is_copy_constructible]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]

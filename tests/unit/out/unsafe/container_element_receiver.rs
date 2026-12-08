@@ -18,9 +18,10 @@ use std::rc::Rc;
     CopyAssignable,
     MoveAssignable,
     Swappable,
-    IsNothrowMoveConstructible,
-    IsCopyConstructible,
+    TypeTraits,
 )]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[memberwise(move_constructor)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
