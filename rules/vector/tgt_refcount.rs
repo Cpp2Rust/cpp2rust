@@ -60,7 +60,7 @@ fn f62<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> boo
     CxxVector::empty(a0)
 }
 
-fn f63<T1: Destructible + ZeroInitialization + ByteRepr, T2: 'static>(ret: Ptr<CxxVector<T1, T2>>) {
+fn f63<T1: 'static, T2: 'static>(ret: Ptr<CxxVector<T1, T2>>) {
     DefaultConstructible::default_constructor(ret)
 }
 
@@ -78,7 +78,7 @@ fn f66<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) ->
     CxxVector::at(a0, a1)
 }
 
-fn f67<T1: Destructible + DefaultConstructible + ZeroInitialization + 'static, T2: 'static>(
+fn f67<T1: DefaultConstructible + ZeroInitialization + 'static, T2: 'static>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: usize,
 ) {
@@ -143,7 +143,7 @@ fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitializatio
     CxxVector::insert_rvalue(a0, a1, a2)
 }
 
-fn f78<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
+fn f78<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: usize,
     a1: LvalueRef<Const<T1>>,
@@ -166,7 +166,7 @@ fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     CxxVector::push_back(a0, a1)
 }
 
-fn f91<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
+fn f91<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) {
@@ -281,14 +281,14 @@ fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(
     CxxVector::shrink_to_fit(a0)
 }
 
-fn f108<T1: Destructible + 'static, T2: 'static>(
+fn f108<T1: 'static, T2: 'static>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
 ) {
     MoveConstructible::move_constructor(ret, a0)
 }
 
-fn f110<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
+fn f110<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
