@@ -14,7 +14,7 @@ pub fn test_0() {
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
-        |pairs| DefaultConstructible::default_constructor((Ptr::clone(&pairs.clone())))
+        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
     CxxVector::insert_rvalue(
         (pairs.as_pointer()).bind_lvalue(),
@@ -46,7 +46,7 @@ pub fn test_1() {
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
-        |pairs| DefaultConstructible::default_constructor((Ptr::clone(&pairs.clone())))
+        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
     CxxVector::push_back_rvalue(
         (pairs.as_pointer()).bind_lvalue(),

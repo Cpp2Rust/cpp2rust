@@ -40,15 +40,15 @@ pub struct JPEGData {
 }
 impl JPEGData {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, com_data))));
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, app_data))));
+        DefaultConstructible::default_constructor((field_ptr!(this, com_data)));
+        DefaultConstructible::default_constructor((field_ptr!(this, app_data)));
     }
 }
 pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
     {
         let __tmp_1: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            DefaultConstructible::default_constructor((Ptr::clone(&__tmp_1.as_pointer())));
+            DefaultConstructible::default_constructor((__tmp_1.as_pointer()));
             __tmp_1.as_pointer()
         },)
         {
@@ -71,12 +71,10 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         let __tmp_3: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             {
-                DefaultConstructible::default_constructor(
-                    (Ptr::clone(&__tmp_3.as_pointer())).clone(),
-                );
+                DefaultConstructible::default_constructor((__tmp_3.as_pointer()).clone());
                 CxxVector::insert_iterators(
-                    (Ptr::clone(&__tmp_3.as_pointer())).clone().bind_lvalue(),
-                    CxxVector::end((Ptr::clone(&__tmp_3.as_pointer())).clone().bind_lvalue()),
+                    (__tmp_3.as_pointer()).clone().bind_lvalue(),
+                    CxxVector::end((__tmp_3.as_pointer()).clone().bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
                 );
@@ -112,10 +110,10 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((Ptr::clone(&__v.as_pointer())).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
                 CxxVector::insert_iterators(
-                    (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                    CxxVector::end((Ptr::clone(&__v.as_pointer())).clone().bind_lvalue()),
+                    (__v.as_pointer()).clone().bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
                 );
@@ -364,7 +362,7 @@ pub struct Bytes {
 }
 impl Bytes {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
@@ -376,10 +374,10 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((Ptr::clone(&__v.as_pointer())).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
                 CxxVector::insert_iterators(
-                    (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                    CxxVector::end((Ptr::clone(&__v.as_pointer())).clone().bind_lvalue()),
+                    (__v.as_pointer()).clone().bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
                 );
@@ -461,10 +459,10 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
         let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                DefaultConstructible::default_constructor((Ptr::clone(&__v.as_pointer())).clone());
+                DefaultConstructible::default_constructor((__v.as_pointer()).clone());
                 CxxVector::insert_iterators(
-                    (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                    CxxVector::end((Ptr::clone(&__v.as_pointer())).clone().bind_lvalue()),
+                    (__v.as_pointer()).clone().bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
                 );
@@ -499,7 +497,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(vecs, CxxVector<CxxVector<u8>>, |vecs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&vecs.clone())))
+        DefaultConstructible::default_constructor((vecs.clone()))
     });
     ({ push_param_0((vecs.as_pointer())) });
     assert!((CxxVector::size((vecs.as_pointer()).bind_lvalue_const()) == 1_usize));
@@ -560,7 +558,7 @@ fn main_0() -> i32 {
         (field_ptr!(jpg.as_pointer(), app_data)).bind_lvalue_const()
     ));
     object!(chunks, CxxVector<Chunk>, |chunks| {
-        DefaultConstructible::default_constructor((Ptr::clone(&chunks.clone())))
+        DefaultConstructible::default_constructor((chunks.clone()))
     });
     ({ shrink_through_ptr_2((chunks.as_pointer())) });
     assert!(CxxVector::empty((chunks.as_pointer()).bind_lvalue_const()));
@@ -628,7 +626,7 @@ fn main_0() -> i32 {
             == 42)
     );
     object!(pairs, CxxVector<Pair>, |pairs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&pairs.clone())))
+        DefaultConstructible::default_constructor((pairs.clone()))
     });
     ({ emplace_ctor_args_7((pairs.as_pointer())) });
     assert!((CxxVector::size((pairs.as_pointer()).bind_lvalue_const()) == 3_usize));
@@ -675,14 +673,14 @@ fn main_0() -> i32 {
         })
     );
     object!(values, CxxVector<i64>, |values| {
-        DefaultConstructible::default_constructor((Ptr::clone(&values.clone())))
+        DefaultConstructible::default_constructor((values.clone()))
     });
     ({ emplace_scalar_9((values.as_pointer()), 7) });
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 0_i64));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 7_i64));
     object!(ints, CxxVector<i32>, |ints| {
-        DefaultConstructible::default_constructor((Ptr::clone(&ints.clone())))
+        DefaultConstructible::default_constructor((ints.clone()))
     });
     {
         let __init: Value<i32> = Rc::new(RefCell::new(0));
@@ -721,7 +719,7 @@ fn main_0() -> i32 {
     };
     assert!(((ints_queue.decay().read()) == 5));
     object!(more_pairs, CxxVector<Pair>, |more_pairs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&more_pairs.clone())))
+        DefaultConstructible::default_constructor((more_pairs.clone()))
     });
     ({ emplace_ref_through_ptr_10((more_pairs.as_pointer())) });
     assert!(
@@ -742,7 +740,7 @@ fn main_0() -> i32 {
     );
     object!(self_values, CxxVector<i64>, |self_values| {
         Constructor::constructor(
-            (Ptr::clone(&self_values.clone())),
+            (self_values.clone()),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([7_i64]))).as_pointer())
                     .bind_parameter_object(),
@@ -750,7 +748,7 @@ fn main_0() -> i32 {
         )
     });
     object!(self_pairs, CxxVector<Pair>, |self_pairs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&self_pairs.clone())))
+        DefaultConstructible::default_constructor((self_pairs.clone()))
     });
     {
         let __init: Value<Pair> = Rc::new(RefCell::new({
@@ -793,14 +791,14 @@ fn main_0() -> i32 {
     );
     object!(rows, CxxVector<CxxVector<u8>>, |rows| {
         Constructor::constructor(
-            (Ptr::clone(&rows.clone())),
+            (rows.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new({
                 let __v: Value<Box<[CxxVector<u8>]>> = Rc::new(RefCell::new(
                     (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
                 ));
                 {
                     Constructor::constructor(
-                        (Ptr::clone(&__v.as_pointer().decay().offset(0))),
+                        (__v.as_pointer().decay().offset(0)),
                         (
                             (Rc::new(RefCell::new(CxxInitializerList::new([1_u8, 2_u8, 3_u8])))
                                 .as_pointer())
@@ -827,7 +825,7 @@ fn main_0() -> i32 {
                 == 3)
     );
     object!(bytes, Bytes, |bytes| {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(bytes.clone(), v))));
+        DefaultConstructible::default_constructor((field_ptr!(bytes.clone(), v)));
         (field_ptr!(bytes.clone(), b)).write(Box::new([4_u8, 5_u8, 6_u8]));
     });
     ({ emplace_from_sibling_18((bytes.as_pointer())) });
@@ -842,7 +840,7 @@ fn main_0() -> i32 {
                 == 6)
     );
     object!(plains, CxxVector<Plain>, |plains| {
-        DefaultConstructible::default_constructor((Ptr::clone(&plains.clone())))
+        DefaultConstructible::default_constructor((plains.clone()))
     });
     ({ emplace_plain_15((plains.as_pointer())) });
     assert!(
@@ -856,7 +854,7 @@ fn main_0() -> i32 {
                 == 3_f64)
     );
     object!(counted, CxxVector<Counted>, |counted| {
-        DefaultConstructible::default_constructor((Ptr::clone(&counted.clone())))
+        DefaultConstructible::default_constructor((counted.clone()))
     });
     all_counted_16.with(|rc| *rc.borrow_mut() = (counted.as_pointer()));
     ({ emplace_counted_17((counted.as_pointer())) });
@@ -869,7 +867,7 @@ fn main_0() -> i32 {
                 == 1_usize)
     );
     object!(pointers, CxxVector<Ptr<Chunk>>, |pointers| {
-        DefaultConstructible::default_constructor((Ptr::clone(&pointers.clone())))
+        DefaultConstructible::default_constructor((pointers.clone()))
     });
     ({ push_addresses_19((pointers.as_pointer()), chunks.as_pointer()) });
     assert!(

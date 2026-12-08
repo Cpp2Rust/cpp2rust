@@ -118,7 +118,7 @@ fn main_0() -> i32 {
     assert!((f1.bar.w == 10));
     let mut N: i32 = 5;
     object!(v1, CxxVector<i32>, |v1| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v1.clone())))
+        DefaultConstructible::default_constructor((v1.clone()))
     });
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
         v2,
         CxxVector<i32>,
         |v2| CopyConstructible::copy_constructor(
-            (Ptr::clone(&v2.clone())),
+            (v2.clone()),
             (v1.as_pointer()).bind_lvalue_const()
         )
     );
@@ -180,7 +180,7 @@ fn main_0() -> i32 {
         }
     }
     object!(m1, CxxVector<CxxVector<i32>>, |m1| {
-        DefaultConstructible::default_constructor((Ptr::clone(&m1.clone())))
+        DefaultConstructible::default_constructor((m1.clone()))
     });
     {
         let mut i: i32 = 0;
@@ -190,7 +190,7 @@ fn main_0() -> i32 {
                     let __tmp_1: Value<CxxVector<i32>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     match ({
-                        Constructor::constructor((Ptr::clone(&__tmp_1.as_pointer())), (10_usize,));
+                        Constructor::constructor((__tmp_1.as_pointer()), (10_usize,));
                         __tmp_1.as_pointer()
                     },)
                     {
@@ -205,10 +205,7 @@ fn main_0() -> i32 {
         }
     }
     object!(m2, CxxVector<CxxVector<i32>>, |m2| {
-        CopyConstructible::copy_constructor(
-            (Ptr::clone(&m2.clone())),
-            (m1.as_pointer()).bind_lvalue_const(),
-        )
+        CopyConstructible::copy_constructor((m2.clone()), (m1.as_pointer()).bind_lvalue_const())
     });
     {
         let mut i: i32 = 0;
@@ -407,7 +404,7 @@ fn main_0() -> i32 {
     let pair3: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Constructor::constructor((Ptr::clone(&__v.as_pointer())), (0_usize,));
+            Constructor::constructor((__v.as_pointer()), (0_usize,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new(0)),
@@ -458,7 +455,7 @@ fn main_0() -> i32 {
     assert!((b1.w == 1));
     assert!((b2.w == 2));
     object!(v4, CxxVector<i32>, |v4| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v4.clone())))
+        DefaultConstructible::default_constructor((v4.clone()))
     });
     CopyAssignable::copy_assign(
         (v4.as_pointer()).bind_lvalue().as_pointer(),

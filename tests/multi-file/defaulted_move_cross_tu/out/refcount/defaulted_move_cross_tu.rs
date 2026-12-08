@@ -25,7 +25,7 @@ impl S {
     pub fn constructor_1(this: Ptr<Self>, x: i32) {
         let x: Value<i32> = Rc::new(RefCell::new(x));
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(this, v))),
+            (field_ptr!(this, v)),
             (
                 ({ ((*x.borrow()) as usize) }),
                 (x.as_pointer()).bind_lvalue_const(),
@@ -50,7 +50,7 @@ impl T {
         return ((CxxVector::size((field_ptr!(this, v)).bind_lvalue_const())) as i32);
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     assert!((({ shuffle_1(3,) }) == 10));
     object!(t, T, |t| {
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(t.clone(), v))),
+            (field_ptr!(t.clone(), v)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
                     .bind_parameter_object(),
@@ -98,7 +98,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     ));
     object!(t, T, |t| {
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(t.clone(), v))),
+            (field_ptr!(t.clone(), v)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([1]))).as_pointer())
                     .bind_parameter_object(),

@@ -19,7 +19,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, v))));
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
@@ -31,7 +31,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));

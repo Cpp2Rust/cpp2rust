@@ -2499,7 +2499,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new({
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                (Ptr::clone(&__v.as_pointer())).write(
+                                (__v.as_pointer()).write(
                                     (__tmp_114)
                                         .clone()
                                         .with_mut(|__v| std::mem::replace(__v, vec![0])),
@@ -2541,7 +2541,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new({
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                (Ptr::clone(&__v.as_pointer())).write(
+                                (__v.as_pointer()).write(
                                     (__tmp_115)
                                         .clone()
                                         .with_mut(|__v| std::mem::replace(__v, vec![0])),

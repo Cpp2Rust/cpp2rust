@@ -71,11 +71,11 @@ pub fn take_2(__return: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like
 pub fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
     object!(copied, p6_forward_like_Movable, |copied| ({
-        take_1(Ptr::clone(&copied.clone()), holder.as_pointer())
+        take_1(copied.clone(), holder.as_pointer())
     }));
     assert!(({ (*copied.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 1));
     object!(moved, p6_forward_like_Movable, |moved| ({
-        take_2(Ptr::clone(&moved.clone()), holder.as_pointer())
+        take_2(moved.clone(), holder.as_pointer())
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
@@ -116,7 +116,7 @@ pub fn test_4() {
     );
     assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
     object!(strings, CxxVector<Vec<i8>>, |strings| {
-        DefaultConstructible::default_constructor((Ptr::clone(&strings.clone())))
+        DefaultConstructible::default_constructor((strings.clone()))
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
@@ -188,7 +188,7 @@ pub fn make_6(__return: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_
 pub fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
     object!(copied, p10_forward_in_template_A, |copied| ({
-        make_5(Ptr::clone(&copied.clone()), a.as_pointer())
+        make_5(copied.clone(), a.as_pointer())
     }));
     assert!(
         (({ (*copied.borrow()).value } == 1) && ({ (*copied.borrow()).copies } == 1))
@@ -196,7 +196,7 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 1));
     object!(moved, p10_forward_in_template_A, |moved| ({
-        make_6(Ptr::clone(&moved.clone()), a.as_pointer())
+        make_6(moved.clone(), a.as_pointer())
     }));
     assert!(
         (({ (*moved.borrow()).value } == 1) && ({ (*moved.borrow()).copies } == 0))

@@ -244,7 +244,7 @@ pub fn test_20() {
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
     object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (Ptr::clone(&values.clone())),
+        (values.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([3, -1_i32, 4, 1, 5,]))).as_pointer())
                 .bind_parameter_object(),

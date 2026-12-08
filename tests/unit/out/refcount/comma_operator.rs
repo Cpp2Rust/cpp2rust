@@ -86,7 +86,7 @@ fn main_0() -> i32 {
         assert!((b == 2));
     }
     object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
-        (Ptr::clone(&v1.clone())),
+        (v1.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
                 .bind_parameter_object(),
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         v2,
         CxxVector<i32>,
         |v2| CopyConstructible::copy_constructor(
-            (Ptr::clone(&v2.clone())),
+            (v2.clone()),
             ({
                 a = 5;
                 v1.as_pointer()

@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(vec_, CxxVector<u32>, |vec_| {
-        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+        DefaultConstructible::default_constructor((vec_.clone()))
     });
     ({
         let __tmp_0: Value<u32> = Rc::new(RefCell::new(67305985_u32));

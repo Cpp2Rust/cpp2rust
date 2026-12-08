@@ -21,7 +21,7 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, data))));
+        DefaultConstructible::default_constructor((field_ptr!(this, data)));
         field!(this, tag).write(0);
     }
 }

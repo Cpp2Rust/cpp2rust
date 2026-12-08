@@ -58,7 +58,7 @@ pub struct Bag {
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0_i32);
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, items))));
+        DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
 pub fn adjacent_arrays_0() {
@@ -227,7 +227,7 @@ pub fn over_aligned_3() {
 }
 pub fn vector_capacity_4() {
     object!(v, CxxVector<i32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     ({
@@ -382,12 +382,12 @@ pub fn nested_5() {
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
         let __tmp_7: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
-            (Ptr::clone(&vv.clone())),
+            (vv.clone()),
             (
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (Ptr::clone(&__tmp_7.as_pointer())),
+                        (__tmp_7.as_pointer()),
                         (
                             3_usize,
                             (Rc::new(RefCell::new(5)).as_pointer()).bind_lvalue_const(),

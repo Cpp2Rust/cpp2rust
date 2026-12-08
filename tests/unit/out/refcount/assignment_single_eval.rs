@@ -1304,7 +1304,7 @@ pub fn test_borrows_29() {
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
     object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (Ptr::clone(&values.clone())),
+        (values.clone()),
         (
             1_usize,
             (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const()
@@ -2082,7 +2082,7 @@ pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
     object!(buf, CxxVector<u8>, |buf| Constructor::constructor(
-        (Ptr::clone(&buf.clone())),
+        (buf.clone()),
         (
             2_usize,
             (Rc::new(RefCell::new(10_u8)).as_pointer()).bind_lvalue_const()
@@ -2111,7 +2111,7 @@ pub fn test_stable_containers_58() {
     s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(owner.clone(), counts))),
+            (field_ptr!(owner.clone(), counts)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([10_u32, 20_u32]))).as_pointer())
                     .bind_parameter_object(),
@@ -2131,7 +2131,7 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             2_usize,
             (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const()
@@ -2139,7 +2139,7 @@ pub fn test_stable_containers_58() {
     ));
     object!(vector_values, CxxVector<u32>, |vector_values| {
         Constructor::constructor(
-            (Ptr::clone(&vector_values.clone())),
+            (vector_values.clone()),
             (
                 2_usize,
                 (Rc::new(RefCell::new(10_u32)).as_pointer()).bind_lvalue_const(),
@@ -2157,7 +2157,7 @@ pub fn test_stable_containers_58() {
         }
     };
     object!(ps, CxxVector<Pair_60>, |ps| Constructor::constructor(
-        (Ptr::clone(&ps.clone())),
+        (ps.clone()),
         (
             2_usize,
             (Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })).as_pointer()).bind_lvalue_const()
@@ -2224,12 +2224,12 @@ pub fn test_stable_containers_58() {
         let __tmp_150: Value<CxxVector<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
-            (Ptr::clone(&g.clone())),
+            (g.clone()),
             (
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (Ptr::clone(&__tmp_150.as_pointer())),
+                        (__tmp_150.as_pointer()),
                         (
                             2_usize,
                             (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
@@ -2332,7 +2332,7 @@ pub struct Counts_59 {
 }
 impl Counts_59 {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, counts))));
+        DefaultConstructible::default_constructor((field_ptr!(this, counts)));
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]

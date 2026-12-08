@@ -32,7 +32,7 @@ pub fn test_0() {
         tickets,
         CxxVector<table28_equal_operator_Ticket>,
         |tickets| Constructor::constructor(
-            (Ptr::clone(&tickets.clone())),
+            (tickets.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 table28_equal_operator_Ticket { number: 4 },
                 table28_equal_operator_Ticket { number: 4 },
@@ -330,7 +330,7 @@ pub fn test_1() {
         tickets,
         CxxVector<table28_result_convertible_to_bool_Ticket>,
         |tickets| Constructor::constructor(
-            (Ptr::clone(&tickets.clone())),
+            (tickets.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 table28_result_convertible_to_bool_Ticket { number: 4 },
                 table28_result_convertible_to_bool_Ticket { number: 7 },
@@ -419,7 +419,7 @@ pub fn test_1() {
         badges,
         CxxVector<table28_result_convertible_to_bool_Badge>,
         |badges| Constructor::constructor(
-            (Ptr::clone(&badges.clone())),
+            (badges.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 table28_result_convertible_to_bool_Badge { id: 1 },
                 table28_result_convertible_to_bool_Badge { id: 2 },
@@ -565,7 +565,7 @@ pub fn test_3() {
         versions,
         CxxVector<table29_member_operator_Version>,
         |versions| Constructor::constructor(
-            (Ptr::clone(&versions.clone())),
+            (versions.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 table29_member_operator_Version { major: 2, minor: 1 },
                 table29_member_operator_Version { major: 1, minor: 9 },
@@ -1067,7 +1067,7 @@ pub fn test_6() {
         priorities,
         CxxVector<table29_result_convertible_to_bool_Priority>,
         |priorities| Constructor::constructor(
-            (Ptr::clone(&priorities.clone())),
+            (priorities.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 table29_result_convertible_to_bool_Priority { level: 5 },
                 table29_result_convertible_to_bool_Priority { level: 1 },

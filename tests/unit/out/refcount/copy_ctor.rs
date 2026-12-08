@@ -269,7 +269,7 @@ fn main_0() -> i32 {
         }) == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 4));
-    object!(e, Counted, |e| ({ make_3(Ptr::clone(&e.clone()), 5,) }));
+    object!(e, Counted, |e| ({ make_3(e.clone(), 5,) }));
     assert!(({ (*e.borrow()).v } == 5));
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     object!(f, Counted::constructor_1(6));
@@ -299,7 +299,7 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
     object!(vec_, CxxVector<Counted>, |vec_| {
-        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+        DefaultConstructible::default_constructor((vec_.clone()))
     });
     CxxVector::push_back(
         (vec_.as_pointer()).bind_lvalue(),
@@ -354,10 +354,10 @@ fn main_0() -> i32 {
     });
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
     object!(range, CxxVector<Counted>, |range| {
-        DefaultConstructible::default_constructor((Ptr::clone(&range.clone())).clone());
+        DefaultConstructible::default_constructor((range.clone()).clone());
         CxxVector::insert_iterators(
-            (Ptr::clone(&range.clone())).clone().bind_lvalue(),
-            CxxVector::end((Ptr::clone(&range.clone())).clone().bind_lvalue()),
+            (range.clone()).clone().bind_lvalue(),
+            CxxVector::end((range.clone()).clone().bind_lvalue()),
             CxxVector::begin((vec_.as_pointer()).bind_lvalue()),
             CxxVector::end((vec_.as_pointer()).bind_lvalue()),
         );
@@ -367,7 +367,7 @@ fn main_0() -> i32 {
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
     );
     object!(selfs, CxxVector<SelfPtr>, |selfs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&selfs.clone())))
+        DefaultConstructible::default_constructor((selfs.clone()))
     });
     CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), 2_usize);
     {
@@ -399,7 +399,7 @@ fn main_0() -> i32 {
             } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), 1_usize)) })
     );
     object!(temps, CxxVector<Counted>, |temps| {
-        DefaultConstructible::default_constructor((Ptr::clone(&temps.clone())))
+        DefaultConstructible::default_constructor((temps.clone()))
     });
     CxxVector::reserve((temps.as_pointer()).bind_lvalue(), 1_usize);
     {

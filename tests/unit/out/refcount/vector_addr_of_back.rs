@@ -12,10 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(outer, CxxVector<CxxVector<i32>>, |outer| {
-        DefaultConstructible::default_constructor((Ptr::clone(&outer.clone())))
+        DefaultConstructible::default_constructor((outer.clone()))
     });
     object!(inner, CxxVector<i32>, |inner| {
-        DefaultConstructible::default_constructor((Ptr::clone(&inner.clone())))
+        DefaultConstructible::default_constructor((inner.clone()))
     });
     CxxVector::push_back(
         (outer.as_pointer()).bind_lvalue(),

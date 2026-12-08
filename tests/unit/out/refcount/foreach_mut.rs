@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v1, CxxVector<i32>, |v1| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v1.clone())))
+        DefaultConstructible::default_constructor((v1.clone()))
     });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
@@ -67,7 +67,7 @@ fn main_0() -> i32 {
         sum += (x.read());
     }
     object!(v2, CxxVector<Ptr<i32>>, |v2| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v2.clone())))
+        DefaultConstructible::default_constructor((v2.clone()))
     });
     match (Rc::new(RefCell::new(
         (CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)),

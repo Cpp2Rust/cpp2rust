@@ -59,7 +59,7 @@ pub fn test_0() {
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
     object!(longs, CxxVector<i64>, |longs| {
-        DefaultConstructible::default_constructor((Ptr::clone(&longs.clone())))
+        DefaultConstructible::default_constructor((longs.clone()))
     });
     CxxVector::insert_iterators(
         (longs.as_pointer()).bind_lvalue(),
@@ -96,7 +96,7 @@ pub fn test_1() {
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
     object!(ints, CxxVector<i32>, |ints| {
-        DefaultConstructible::default_constructor((Ptr::clone(&ints.clone())))
+        DefaultConstructible::default_constructor((ints.clone()))
     });
     CxxVector::insert_iterators(
         (ints.as_pointer()).bind_lvalue(),

@@ -33,7 +33,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 3, 0, 2, 8, 7,]))).as_pointer())
                 .bind_parameter_object(),

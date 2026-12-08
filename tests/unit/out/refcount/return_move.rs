@@ -80,16 +80,13 @@ pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
     let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
     return {
         let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveConstructible::move_constructor(
-            (Ptr::clone(&__v.as_pointer())),
-            (v.as_pointer()).bind_rvalue(),
-        );
+        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn ret_vec_local_13() -> CxxVector<i32> {
     object!(v, CxxVector<i32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
@@ -100,10 +97,7 @@ pub fn ret_vec_local_13() -> CxxVector<i32> {
     });
     return {
         let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveConstructible::move_constructor(
-            (Ptr::clone(&__v.as_pointer())),
-            (v.as_pointer()).bind_rvalue(),
-        );
+        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }

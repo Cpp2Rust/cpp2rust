@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4,]))).as_pointer())
                 .bind_parameter_object(),
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
             && (i == 2)
     );
     object!(w, CxxVector<i32>, |w| Constructor::constructor(
-        (Ptr::clone(&w.clone())),
+        (w.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([10, 20, 30, 40,]))).as_pointer())
                 .bind_parameter_object(),

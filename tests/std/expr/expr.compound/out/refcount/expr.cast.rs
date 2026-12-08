@@ -20,7 +20,7 @@ pub fn test_2() {
     ({ take_1((cr).clone()) });
     assert!(({ ((*v.borrow()) == 8) }));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
-        (Ptr::clone(&vec_.clone())),
+        (vec_.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1,]))).as_pointer())
                 .bind_parameter_object(),

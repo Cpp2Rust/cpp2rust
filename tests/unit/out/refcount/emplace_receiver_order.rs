@@ -31,14 +31,14 @@ fn main_0() -> i32 {
             'for_body: {
                 object!(rows, CxxVector<CxxVector<i32>>, |rows| {
                     Constructor::constructor(
-                        (Ptr::clone(&rows.clone())),
+                        (rows.clone()),
                         ((Rc::new(RefCell::new(CxxInitializerList::new({
                             let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
                                 (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
                             ));
                             {
                                 Constructor::constructor(
-                                    (Ptr::clone(&__v.as_pointer().decay().offset(0))),
+                                    (__v.as_pointer().decay().offset(0)),
                                     ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
                                         .as_pointer())
                                     .bind_parameter_object(),),
@@ -63,13 +63,11 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             {
                                 DefaultConstructible::default_constructor(
-                                    (Ptr::clone(&__v.as_pointer())).clone(),
+                                    (__v.as_pointer()).clone(),
                                 );
                                 CxxVector::insert_iterators(
-                                    (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                                    CxxVector::end(
-                                        (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                                    ),
+                                    (__v.as_pointer()).clone().bind_lvalue(),
+                                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
                                     CxxVector::data(
                                         (CxxVector::element(
                                             (rows.as_pointer()).bind_lvalue(),
@@ -104,13 +102,11 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             {
                                 DefaultConstructible::default_constructor(
-                                    (Ptr::clone(&__v.as_pointer())).clone(),
+                                    (__v.as_pointer()).clone(),
                                 );
                                 CxxVector::insert_iterators(
-                                    (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                                    CxxVector::end(
-                                        (Ptr::clone(&__v.as_pointer())).clone().bind_lvalue(),
-                                    ),
+                                    (__v.as_pointer()).clone().bind_lvalue(),
+                                    CxxVector::end((__v.as_pointer()).clone().bind_lvalue()),
                                     CxxVector::data(
                                         (CxxVector::element(
                                             (rows.as_pointer()).bind_lvalue(),

@@ -123,7 +123,7 @@ fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
     object!(lts, CxxVector<Lt>, |lts| Constructor::constructor(
-        (Ptr::clone(&lts.clone())),
+        (lts.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             Lt { v: 3 },
             Lt { v: 1 },
@@ -147,7 +147,7 @@ fn main_0() -> i32 {
                 == 3)
     );
     object!(eqs, CxxVector<Eq>, |eqs| Constructor::constructor(
-        (Ptr::clone(&eqs.clone())),
+        (eqs.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             Eq { v: 1 },
             Eq { v: 2 },
@@ -214,7 +214,7 @@ fn main_0() -> i32 {
         }
     });
     object!(cmps, CxxVector<Cmp>, |cmps| Constructor::constructor(
-        (Ptr::clone(&cmps.clone())),
+        (cmps.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             Cmp { v: 3 },
             Cmp { v: 1 },
@@ -260,7 +260,7 @@ fn main_0() -> i32 {
             == 3)
     );
     object!(frees, CxxVector<Free>, |frees| Constructor::constructor(
-        (Ptr::clone(&frees.clone())),
+        (frees.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             Free { v: 2 },
             Free { v: 1 },

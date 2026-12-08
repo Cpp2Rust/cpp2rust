@@ -102,7 +102,7 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, items))));
+        DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
 comparisons!(
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(vec_, CxxVector<Tracked>, |vec_| {
-        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+        DefaultConstructible::default_constructor((vec_.clone()))
     });
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
     {
@@ -364,7 +364,7 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
-        (Ptr::clone(&bag_vec.clone())),
+        (bag_vec.clone()),
         (3_usize,)
     ));
     {
@@ -596,7 +596,7 @@ fn main_0() -> i32 {
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(moves, CxxVector<MoveOnly>, |moves| {
-        DefaultConstructible::default_constructor((Ptr::clone(&moves.clone())))
+        DefaultConstructible::default_constructor((moves.clone()))
     });
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({

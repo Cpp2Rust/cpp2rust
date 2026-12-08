@@ -108,7 +108,7 @@ fn main_0() -> i32 {
     {
         let __tmp_4: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            ({ make_key_3(Ptr::clone(&__tmp_4.as_pointer()), 4) });
+            ({ make_key_3(__tmp_4.as_pointer(), 4) });
             __tmp_4.as_pointer()
         },)
         {
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
     {
         let __tmp_6: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            ({ make_key_3(Ptr::clone(&__tmp_6.as_pointer()), 4) });
+            ({ make_key_3(__tmp_6.as_pointer(), 4) });
             __tmp_6.as_pointer()
         },)
         {

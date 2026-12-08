@@ -68,7 +68,7 @@ fn main_0() -> i32 {
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([1, 2, 3])));
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
-        (Ptr::clone(&vec_.clone())),
+        (vec_.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
                 .bind_parameter_object(),

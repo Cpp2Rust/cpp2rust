@@ -46,7 +46,7 @@ fn main_0() -> i32 {
         __out
     };
     object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
-        (Ptr::clone(&widened.clone())),
+        (widened.clone()),
         (
             3_usize,
             (Rc::new(RefCell::new(0_i64)).as_pointer()).bind_lvalue_const()
@@ -78,7 +78,7 @@ fn main_0() -> i32 {
     object!(constructed, CxxVector<Degrees>, |constructed| {
         let __tmp_0: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
-            (Ptr::clone(&constructed.clone())),
+            (constructed.clone()),
             (
                 3_usize,
                 ({
@@ -118,7 +118,7 @@ fn main_0() -> i32 {
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
     object!(floating, CxxVector<f64>, |floating| {
         Constructor::constructor(
-            (Ptr::clone(&floating.clone())),
+            (floating.clone()),
             (
                 2_usize,
                 (Rc::new(RefCell::new(0_f64)).as_pointer()).bind_lvalue_const(),

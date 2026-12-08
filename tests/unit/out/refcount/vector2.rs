@@ -17,7 +17,7 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
     });
     let mut x: i32 = 0_i32;
     object!(v2, CxxVector<i32>, |v2| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v2.clone())))
+        DefaultConstructible::default_constructor((v2.clone()))
     });
     let mut v4: Ptr<CxxVector<i32>> = (v3.as_pointer());
     ({
@@ -77,10 +77,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     object!(v2, CxxVector<i32>, |v2| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v2.clone())))
+        DefaultConstructible::default_constructor((v2.clone()))
     });
     ({
         let __tmp_5: Value<i32> = Rc::new(RefCell::new(4));
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
         fn_0(v.as_pointer(), {
             let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             CopyConstructible::copy_constructor(
-                (Ptr::clone(&__v.as_pointer())),
+                (__v.as_pointer()),
                 (v2.as_pointer()).bind_lvalue_const(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

@@ -35,11 +35,11 @@ fn main_0() -> i32 {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&p3.clone())).with(|__p| __p.0.as_pointer()),
+                        (p3.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&p3.clone())).with(|__p| __p.1.as_pointer()),
+                        (p3.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
@@ -53,10 +53,7 @@ fn main_0() -> i32 {
     object!(
         const_ptr_pairs,
         CxxVector<(Value<Ptr<i32>>, Value<u64>)>,
-        |const_ptr_pairs| Constructor::constructor(
-            (Ptr::clone(&const_ptr_pairs.clone())),
-            (1_usize,)
-        )
+        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
     );
     match (
         CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),

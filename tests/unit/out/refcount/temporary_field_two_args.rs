@@ -19,7 +19,7 @@ pub struct Inner {
 }
 impl Inner {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, values))));
+        DefaultConstructible::default_constructor((field_ptr!(this, values)));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -38,14 +38,14 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, values))));
+        DefaultConstructible::default_constructor((field_ptr!(this, values)));
         Inner::constructor_1(field_ptr!(this, inner));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(__return.clone(), values))),
+            (field_ptr!(__return.clone(), values)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
                     .bind_parameter_object(),
@@ -53,7 +53,7 @@ pub fn make_0(__return: Ptr<Outer>) {
         );
         {
             Constructor::constructor(
-                (Ptr::clone(&field_ptr!(field_ptr!(__return.clone(), inner), values))),
+                (field_ptr!(field_ptr!(__return.clone(), inner), values)),
                 (
                     (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6]))).as_pointer())
                         .bind_parameter_object(),
@@ -81,13 +81,13 @@ fn main_0() -> i32 {
             ({
                 two_1(
                     (match {
-                        ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                        ({ make_0(__tmp_1.as_pointer()) });
                         __tmp_1.as_pointer()
                     } {
                         __tmp_0 => field_ptr!(__tmp_0, values),
                     }),
                     (match {
-                        ({ make_0(Ptr::clone(&__tmp_3.as_pointer())) });
+                        ({ make_0(__tmp_3.as_pointer()) });
                         __tmp_3.as_pointer()
                     } {
                         __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),

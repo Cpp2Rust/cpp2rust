@@ -104,11 +104,11 @@ pub fn test_1() {
     )));
     object!(converted, (Value<i32>, Value<i64>), |converted| {
         ConstructibleFrom::construct(
-            (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
+            (converted.clone()).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
         ConstructibleFrom::construct(
-            (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
+            (converted.clone()).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
         );
     });
@@ -202,7 +202,7 @@ pub fn test_3() {
         |celsius| ({
             p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
                 kelvin.as_pointer(),
-                Ptr::clone(&celsius.clone()),
+                celsius.clone(),
             )
         })
     );

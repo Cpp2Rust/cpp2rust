@@ -45,7 +45,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<Elem>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));

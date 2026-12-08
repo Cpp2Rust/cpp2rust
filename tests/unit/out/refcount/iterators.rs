@@ -40,7 +40,7 @@ fn main_0() -> i32 {
         printf!(b"%c\n", (c as i32));
     }
     object!(v, CxxVector<Ptr<i32>>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
         (__tmp_0,) => CxxVector::push_back_rvalue(

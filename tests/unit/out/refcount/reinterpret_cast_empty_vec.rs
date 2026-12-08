@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<u32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     let mut bytes: Ptr<u16> =
         CxxVector::data((v.as_pointer()).bind_lvalue()).reinterpret_cast::<u16>();

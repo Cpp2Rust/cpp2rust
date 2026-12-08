@@ -181,7 +181,7 @@ fn main_0() -> i32 {
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
         Constructor::constructor(
-            (Ptr::clone(&strings.clone())),
+            (strings.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([
                 {
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();

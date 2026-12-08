@@ -154,7 +154,7 @@ fn main_0() -> i32 {
         assert!(
             ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
-        object!(d, Buffer, |d| ({ make_3(Ptr::clone(&d.clone()), 2,) }));
+        object!(d, Buffer, |d| ({ make_3(d.clone(), 2,) }));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
         assign!(d = b);
         assert!(

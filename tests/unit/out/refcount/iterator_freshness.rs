@@ -15,7 +15,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
-        (Ptr::clone(&vec_.clone())),
+        (vec_.clone()),
         (4_usize,)
     ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(

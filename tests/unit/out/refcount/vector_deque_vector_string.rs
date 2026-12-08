@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<Vec<CxxVector<Vec<i8>>>>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     {
         let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
@@ -35,7 +35,7 @@ fn main_0() -> i32 {
         )
     };
     object!(row, CxxVector<Vec<i8>>, |row| {
-        DefaultConstructible::default_constructor((Ptr::clone(&row.clone())))
+        DefaultConstructible::default_constructor((row.clone()))
     });
     match (Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
                 __v.push({
                     let __v: Value<CxxVector<Vec<i8>>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    DefaultConstructible::default_constructor((Ptr::clone(&__v.as_pointer())));
+                    DefaultConstructible::default_constructor((__v.as_pointer()));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             });
@@ -179,10 +179,7 @@ fn main_0() -> i32 {
         })
     );
     object!(copy, CxxVector<Vec<CxxVector<Vec<i8>>>>, |copy| {
-        CopyConstructible::copy_constructor(
-            (Ptr::clone(&copy.clone())),
-            (v.as_pointer()).bind_lvalue_const(),
-        )
+        CopyConstructible::copy_constructor((copy.clone()), (v.as_pointer()).bind_lvalue_const())
     });
     match (
         CxxVector::element(

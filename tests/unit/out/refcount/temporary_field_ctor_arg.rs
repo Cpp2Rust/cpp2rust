@@ -19,13 +19,13 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((Ptr::clone(&field_ptr!(this, values))));
+        DefaultConstructible::default_constructor((field_ptr!(this, values)));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(__return.clone(), values))),
+            (field_ptr!(__return.clone(), values)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
                     .bind_parameter_object(),
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
             h.clone(),
             LvalueRef::bind(
                 (match {
-                    ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                    ({ make_0(__tmp_1.as_pointer()) });
                     __tmp_1.as_pointer()
                 } {
                     __tmp_0 => field_ptr!(__tmp_0, values),

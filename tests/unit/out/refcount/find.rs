@@ -28,7 +28,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
             })
     );
     object!(w, CxxVector<i32>, |w| Constructor::constructor(
-        (Ptr::clone(&w.clone())),
+        (w.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4, 5,]))).as_pointer())
                 .bind_parameter_object(),
@@ -270,7 +270,7 @@ fn main_0() -> i32 {
         }
     });
     object!(p, CxxVector<P>, |p| Constructor::constructor(
-        (Ptr::clone(&p.clone())),
+        (p.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new([
             P { x: 0 },
             P { x: 1 },

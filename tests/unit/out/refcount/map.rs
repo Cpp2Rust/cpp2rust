@@ -584,7 +584,7 @@ fn main_0() -> i32 {
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
     object!(indexes, CxxVector<i32>, |indexes| {
-        DefaultConstructible::default_constructor((Ptr::clone(&indexes.clone())))
+        DefaultConstructible::default_constructor((indexes.clone()))
     });
     {
         let mut i: u32 = 60_u32;
@@ -728,11 +728,11 @@ fn main_0() -> i32 {
                 {
                     (__tmp_58,) => {
                         ConstructibleFrom::construct(
-                            (Ptr::clone(&__v.as_pointer())).with(|__p| __p.0.as_pointer()),
+                            (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
                             ((*__tmp_58.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                         );
                         ConstructibleFrom::construct(
-                            (Ptr::clone(&__v.as_pointer())).with(|__p| __p.1.as_pointer()),
+                            (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
                             ((*__tmp_58.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                         );
                     }

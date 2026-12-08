@@ -123,7 +123,7 @@ fn main_0() -> i32 {
                 let __v: Value<CxxVector<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Constructor::constructor(
-                    (Ptr::clone(&__v.as_pointer())),
+                    (__v.as_pointer()),
                     (
                         (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
                             .bind_parameter_object(),

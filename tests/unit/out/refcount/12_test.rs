@@ -12,12 +12,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<CxxVector<i32>>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     {
         let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            Constructor::constructor((Ptr::clone(&__tmp_1.as_pointer())), (10_usize,));
+            Constructor::constructor((__tmp_1.as_pointer()), (10_usize,));
             __tmp_1.as_pointer()
         },)
         {

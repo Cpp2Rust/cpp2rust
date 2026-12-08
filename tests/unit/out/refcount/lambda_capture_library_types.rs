@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
                 .bind_parameter_object(),
@@ -24,7 +24,7 @@ fn main_0() -> i32 {
                 let __v: Value<CxxVector<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
-                    (Ptr::clone(&__v.as_pointer())),
+                    (__v.as_pointer()),
                     (v.as_pointer()).bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

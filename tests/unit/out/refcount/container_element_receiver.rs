@@ -70,7 +70,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
                 .bind_parameter_object(),
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
     object!(h, Holder, |h| {
         (field_ptr!(h.clone(), ref_)).write(v.as_pointer());
         Constructor::constructor(
-            (Ptr::clone(&field_ptr!(h.clone(), vec_))),
+            (field_ptr!(h.clone(), vec_)),
             (
                 (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
                     .bind_parameter_object(),

@@ -12,10 +12,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v1, CxxVector<CxxVector<i32>>, |v1| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v1.clone())))
+        DefaultConstructible::default_constructor((v1.clone()))
     });
     object!(v2, CxxVector<i32>, |v2| Constructor::constructor(
-        (Ptr::clone(&v2.clone())),
+        (v2.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([1,]))).as_pointer())
                 .bind_parameter_object(),

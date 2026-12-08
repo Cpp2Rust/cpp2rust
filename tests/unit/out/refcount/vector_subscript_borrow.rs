@@ -21,14 +21,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (Ptr::clone(&v.clone())),
+        (v.clone()),
         (
             4_usize,
             (Rc::new(RefCell::new(1)).as_pointer()).bind_lvalue_const()
         )
     ));
     object!(items, CxxVector<u32>, |items| Constructor::constructor(
-        (Ptr::clone(&items.clone())),
+        (items.clone()),
         (3_usize,)
     ));
     {

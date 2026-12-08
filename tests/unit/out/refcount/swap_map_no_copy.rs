@@ -477,7 +477,7 @@ fn main_0() -> i32 {
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(vec_, CxxVector<Tracked>, |vec_| {
-        DefaultConstructible::default_constructor((Ptr::clone(&vec_.clone())))
+        DefaultConstructible::default_constructor((vec_.clone()))
     });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -579,7 +579,7 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
-        Constructor::constructor((Ptr::clone(&grid.clone())), (2_usize,))
+        Constructor::constructor((grid.clone()), (2_usize,))
     });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({

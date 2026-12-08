@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static g_0: Value<CxxVector<u8>> = Rc::new(RefCell::new({
         let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Constructor::constructor((Ptr::clone(&__v.as_pointer())), (3_usize,));
+        Constructor::constructor((__v.as_pointer()), (3_usize,));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -24,7 +24,7 @@ fn main_0() -> i32 {
     CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).write(4_u8);
     let mut v: Option<Value<CxxVector<u8>>> = {
         let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
-        Constructor::constructor((Ptr::clone(&__p.clone())), (3_usize,));
+        Constructor::constructor((__p.clone()), (3_usize,));
         __p
     }
     .to_owned_opt();

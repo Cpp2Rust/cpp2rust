@@ -27,7 +27,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, CxxVector<Item>, |v| {
-        DefaultConstructible::default_constructor((Ptr::clone(&v.clone())))
+        DefaultConstructible::default_constructor((v.clone()))
     });
     ({
         let __tmp_0: Value<Item> = Rc::new(RefCell::new(Item { key: 3, value: 30 }));

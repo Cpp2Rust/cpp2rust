@@ -51,7 +51,7 @@ pub fn test_1() {
         })
     );
     object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (Ptr::clone(&values.clone())),
+        (values.clone()),
         (
             2_usize,
             (Rc::new(RefCell::new(7)).as_pointer()).bind_lvalue_const()
@@ -96,11 +96,11 @@ pub fn test_2() {
         (Value<i64>, Value<Option<Value<i32>>>),
         |converted| {
             ConstructibleFrom::construct(
-                (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
+                (converted.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_rvalue(),),
             );
             ConstructibleFrom::construct(
-                (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
+                (converted.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_rvalue(),),
             );
         }

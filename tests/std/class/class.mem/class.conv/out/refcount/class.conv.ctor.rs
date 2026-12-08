@@ -73,11 +73,11 @@ pub fn test_1() {
         ),
         |copied| {
             ConstructibleFrom::construct(
-                (Ptr::clone(&copied.clone())).with(|__p| __p.0.as_pointer()),
+                (copied.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
             ConstructibleFrom::construct(
-                (Ptr::clone(&copied.clone())).with(|__p| __p.1.as_pointer()),
+                (copied.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
         }
@@ -103,11 +103,11 @@ pub fn test_1() {
             (__tmp_0,) => {
                 {
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&moved.clone())).with(|__p| __p.0.as_pointer()),
+                        (moved.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&moved.clone())).with(|__p| __p.1.as_pointer()),
+                        (moved.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }
@@ -151,11 +151,11 @@ pub fn test_2() {
             (__tmp_1,) => {
                 {
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&converted.clone())).with(|__p| __p.0.as_pointer()),
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
                     ConstructibleFrom::construct(
-                        (Ptr::clone(&converted.clone())).with(|__p| __p.1.as_pointer()),
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_1.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
                 }

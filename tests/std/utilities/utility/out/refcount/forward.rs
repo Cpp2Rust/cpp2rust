@@ -37,7 +37,7 @@ pub fn test_1() {
     object!(
         points,
         CxxVector<p9_move_trivially_copyable_Point>,
-        |points| DefaultConstructible::default_constructor((Ptr::clone(&points.clone())))
+        |points| DefaultConstructible::default_constructor((points.clone()))
     );
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
@@ -83,7 +83,7 @@ pub fn test_2() {
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     object!(values, CxxVector<p10_move_constructor_A>, |values| {
-        DefaultConstructible::default_constructor((Ptr::clone(&values.clone())))
+        DefaultConstructible::default_constructor((values.clone()))
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back_rvalue(

@@ -98,7 +98,7 @@ fn main_0() -> i32 {
     let mut before_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut before_moves: i32 = moves_1.with(|rc| *rc.borrow());
     object!(__decomp_6, Two, |__decomp_6| ({
-        make_two_2(Ptr::clone(&__decomp_6.clone()))
+        make_two_2(__decomp_6.clone())
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
