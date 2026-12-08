@@ -59,6 +59,13 @@ pub use constructor::{
     TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
 };
 
+mod type_traits;
+pub use type_traits::{
+    BoolConstant, Conditional, Conjunction, FalseType, IsCopyConstructible,
+    IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, Negation, TrueType,
+    move_if_noexcept, move_if_noexcept_unsafe,
+};
+
 mod cmp;
 pub use cmp::*;
 
@@ -200,6 +207,7 @@ pub mod unsafe_model {
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
     pub use crate::MoveConstructibleUnsafe as MoveConstructible;
+    pub use crate::MoveIfNoexceptTypeUnsafe as MoveIfNoexceptType;
     pub use crate::NotEqualComparableUnsafe as NotEqualComparable;
     pub use crate::OutputIteratorUnsafe as OutputIterator;
     pub use crate::ParameterObjectUnsafe as ParameterObject;
@@ -242,6 +250,7 @@ pub mod unsafe_model {
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
     pub use crate::lambda_unsafe as lambda;
     pub use crate::move_constructed_unsafe as move_constructed;
+    pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
     pub use crate::swap_by_move_unsafe as swap_by_move;
     pub use crate::temporary_unsafe as temporary;

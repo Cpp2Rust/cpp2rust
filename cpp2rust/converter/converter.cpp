@@ -1055,6 +1055,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
     AddAssignmentTraits(cxx);
   }
   AddDefaultTrait(decl);
+  AddTypeTraits(decl);
 }
 
 void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
@@ -1216,6 +1217,7 @@ void Converter::EmitRustUnion(clang::RecordDecl *decl) {
   }
 
   AddDefaultTrait(decl);
+  AddTypeTraits(decl);
 }
 
 bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
@@ -6311,6 +6313,28 @@ void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
     ConvertFieldInit(field, GetFieldInitializer(definition, field));
     StrCat(token::kComma);
   }
+}
+
+void Converter::AddTypeTraits(const clang::RecordDecl *decl) {
+  if (!clang::isa<clang::CXXRecordDecl>(decl)) {
+    return;
+  }
+  auto type = ctx_.getCanonicalTagType(decl);
+  bool nothrow_move =
+      EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
+                        {type, ctx_.getRValueReferenceType(type)});
+  bool copy =
+      EvaluateTypeTrait(GetSema(), clang::TT_IsConstructible,
+                        {type, ctx_.getLValueReferenceType(type.withConst())});
+  auto bool_constant = [](bool value) {
+    return value ? "TrueType" : "FalseType";
+  };
+  auto record = GetRecordName(decl);
+  StrCat(std::format("impl IsNothrowMoveConstructible for {} {{ type Type = "
+                     "{}; }}",
+                     record, bool_constant(nothrow_move)));
+  StrCat(std::format("impl IsCopyConstructible for {} {{ type Type = {}; }}",
+                     record, bool_constant(copy)));
 }
 
 void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,

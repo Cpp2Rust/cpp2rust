@@ -1,0 +1,145 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reinterpret::ByteRepr;
+
+// [meta.help]
+pub trait BoolConstant {
+    type Negation: BoolConstant;
+    type Conjunction<B: BoolConstant>: BoolConstant;
+    type Conditional<X, Y>;
+
+    fn conditional<X, Y>(x: impl FnOnce() -> X, y: impl FnOnce() -> Y) -> Self::Conditional<X, Y>;
+}
+
+pub struct TrueType;
+
+pub struct FalseType;
+
+impl BoolConstant for TrueType {
+    type Negation = FalseType;
+    type Conjunction<B: BoolConstant> = B;
+    type Conditional<X, Y> = X;
+
+    fn conditional<X, Y>(x: impl FnOnce() -> X, _y: impl FnOnce() -> Y) -> X {
+        x()
+    }
+}
+
+impl BoolConstant for FalseType {
+    type Negation = TrueType;
+    type Conjunction<B: BoolConstant> = FalseType;
+    type Conditional<X, Y> = Y;
+
+    fn conditional<X, Y>(_x: impl FnOnce() -> X, y: impl FnOnce() -> Y) -> Y {
+        y()
+    }
+}
+
+// [meta.logical]
+pub type Negation<B> = <B as BoolConstant>::Negation;
+
+pub type Conjunction<A, B> = <A as BoolConstant>::Conjunction<B>;
+
+// [meta.trans.other]
+pub type Conditional<B, X, Y> = <B as BoolConstant>::Conditional<X, Y>;
+
+// [meta.unary.prop]
+pub trait IsNothrowMoveConstructible {
+    type Type: BoolConstant;
+}
+
+pub trait IsCopyConstructible {
+    type Type: BoolConstant;
+}
+
+// [basic.types.general]
+macro_rules! impl_bool_trait {
+    ($trait:ident = $value:ty; $([$($param:tt)*] $ty:ty),* $(,)?) => {$(
+        impl<$($param)*> $trait for $ty {
+            type Type = $value;
+        }
+    )*};
+}
+
+macro_rules! scalar_types {
+    ($m:ident!($($args:tt)*)) => {
+        $m!(
+            $($args)*;
+            [] bool,
+            [] char,
+            [] i8,
+            [] i16,
+            [] i32,
+            [] i64,
+            [] i128,
+            [] isize,
+            [] u8,
+            [] u16,
+            [] u32,
+            [] u64,
+            [] u128,
+            [] usize,
+            [] f32,
+            [] f64,
+            [T: ?Sized] *const T,
+            [T: ?Sized] *mut T,
+            [T] crate::Ptr<T>,
+            [T: crate::fn_ptr::FnSig] crate::FnPtr<T>,
+        );
+    };
+}
+
+scalar_types!(impl_bool_trait!(IsNothrowMoveConstructible = TrueType));
+
+scalar_types!(impl_bool_trait!(IsCopyConstructible = TrueType));
+
+// [array.overview]
+impl<T: IsNothrowMoveConstructible, const N: usize> IsNothrowMoveConstructible for [T; N] {
+    type Type = T::Type;
+}
+
+impl<T: IsCopyConstructible, const N: usize> IsCopyConstructible for [T; N] {
+    type Type = T::Type;
+}
+
+impl<T: IsNothrowMoveConstructible> IsNothrowMoveConstructible for Box<[T]> {
+    type Type = T::Type;
+}
+
+impl<T: IsCopyConstructible> IsCopyConstructible for Box<[T]> {
+    type Type = T::Type;
+}
+
+// [forward]
+type MoveIfNoexceptCopies<T> = Conjunction<
+    Negation<<T as IsNothrowMoveConstructible>::Type>,
+    <T as IsCopyConstructible>::Type,
+>;
+
+pub type MoveIfNoexceptType<T> =
+    Conditional<MoveIfNoexceptCopies<T>, LvalueRef<Const<T>>, RvalueRef<T>>;
+
+pub type MoveIfNoexceptTypeUnsafe<T> =
+    Conditional<MoveIfNoexceptCopies<T>, LvalueRefUnsafe<Const<T>>, RvalueRefUnsafe<T>>;
+
+pub fn move_if_noexcept<T: ByteRepr + IsNothrowMoveConstructible + IsCopyConstructible>(
+    src: LvalueRef<T>,
+) -> MoveIfNoexceptType<T> {
+    let ptr = src.as_pointer();
+    <MoveIfNoexceptCopies<T> as BoolConstant>::conditional(
+        || LvalueRef::bind(ptr.clone()),
+        || RvalueRef::bind(ptr.clone()),
+    )
+}
+
+pub fn move_if_noexcept_unsafe<T: IsNothrowMoveConstructible + IsCopyConstructible>(
+    src: LvalueRefUnsafe<T>,
+) -> MoveIfNoexceptTypeUnsafe<T> {
+    let ptr = src.as_ptr();
+    <MoveIfNoexceptCopies<T> as BoolConstant>::conditional(
+        || LvalueRefUnsafe::bind(ptr),
+        || RvalueRefUnsafe::bind(ptr),
+    )
+}

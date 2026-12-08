@@ -989,6 +989,8 @@ protected:
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
+  void AddTypeTraits(const clang::RecordDecl *decl);
+
   virtual void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
                                    const clang::CXXConstructorDecl *ctor);
 

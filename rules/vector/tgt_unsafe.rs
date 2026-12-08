@@ -109,7 +109,15 @@ unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
     CxxVector::capacity(a0)
 }
 
-unsafe fn f71<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+unsafe fn f71<
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
@@ -120,7 +128,15 @@ unsafe fn f72<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<
     CxxVector::begin(a0)
 }
 
-unsafe fn f73<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+unsafe fn f73<
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
@@ -128,7 +144,13 @@ unsafe fn f73<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f74<
-    T1: Destructible + DefaultConstructible + MoveConstructible + ZeroInitialization,
+    T1: Destructible
+        + DefaultConstructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
     T2,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -145,7 +167,16 @@ unsafe fn f76<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<
     CxxVector::end(a0)
 }
 
-unsafe fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitialization, T2>(
+unsafe fn f77<
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: RvalueRef<T1>,
@@ -161,7 +192,16 @@ unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
     Constructor::constructor(ret, (a0, a1))
 }
 
-unsafe fn f79<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+unsafe fn f79<
+    T1: Destructible
+        + CopyConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: LvalueRef<Const<T1>>,
@@ -169,7 +209,15 @@ unsafe fn f79<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitia
     CxxVector::insert(a0, a1, a2)
 }
 
-unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
+unsafe fn f80<
+    T1: Destructible
+        + CopyConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T1>>,
 ) {
@@ -186,6 +234,9 @@ unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
 unsafe fn f92<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
         + MoveAssignable
         + Destructible
         + ZeroInitialization,
@@ -234,6 +285,9 @@ unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
 unsafe fn f101<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
         + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
         + MoveAssignable
         + Destructible
         + ZeroInitialization,
@@ -251,7 +305,16 @@ unsafe fn f101<
     })
 }
 
-unsafe fn f102<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+unsafe fn f102<
+    T1: Destructible
+        + CopyConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
@@ -279,7 +342,15 @@ unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2
     &mut *a0.as_ptr()
 }
 
-unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+unsafe fn f106<
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::shrink_to_fit(a0)
@@ -296,7 +367,16 @@ unsafe fn f110<T1: CopyConstructible + ZeroInitialization, T2>(
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+unsafe fn f114<
+    'a,
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) -> &'a mut T1 {
@@ -306,7 +386,15 @@ unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2
     &mut *__elem
 }
 
-unsafe fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
+unsafe fn f122<
+    T1: Destructible
+        + MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) {
@@ -315,7 +403,16 @@ unsafe fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
     Destructible::destroy(&raw mut __init);
 }
 
-unsafe fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+unsafe fn f115<
+    T1: Destructible
+        + CopyConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: usize,
@@ -324,7 +421,16 @@ unsafe fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroIniti
     CxxVector::insert_fill(a0, a1, a2, a3)
 }
 
-unsafe fn f116<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
+unsafe fn f116<
+    T1: Destructible
+        + CopyConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RandomAccessIterator<T1>,
     a2: ParameterObject<CxxInitializerList<T1>>,

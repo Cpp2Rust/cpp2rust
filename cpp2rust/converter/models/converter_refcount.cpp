@@ -736,6 +736,7 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
   }
 
   AddDefaultTrait(decl);
+  AddTypeTraits(decl);
 }
 
 void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
