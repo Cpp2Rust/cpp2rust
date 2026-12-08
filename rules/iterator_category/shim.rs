@@ -678,7 +678,7 @@ impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
 impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
 where
     I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
-    S: DestructibleUnsafe,
+    S: DestructibleUnsafe + crate::ZeroInitializationUnsafe,
 {
     type Item = *mut I;
 

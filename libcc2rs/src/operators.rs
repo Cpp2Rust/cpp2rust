@@ -3,8 +3,9 @@
 
 #![allow(clippy::missing_safety_doc)]
 
+use crate::ZeroInitializationUnsafe;
 use crate::rc::Ptr;
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe};
+use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
 use crate::reinterpret::ByteRepr;
 
 macro_rules! operand {
@@ -22,29 +23,31 @@ macro_rules! unary_operator {
         unary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $this);
     )*};
     (@trait direct $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $this:ident) => {
-        pub trait $name: ByteRepr + Sized {
+        pub trait $name<L: RemoveCvref<Type = Self> = operand!($this Self)>: ByteRepr + Sized {
             type $result;
 
-            fn $method(this: operand!($this Self)) -> Self::$result;
+            fn $method(this: L) -> Self::$result;
         }
 
-        pub trait $name_unsafe: Sized {
+        pub trait $name_unsafe<L: RemoveCvref<Type = Self> = operand_unsafe!($this Self)>:
+            ZeroInitializationUnsafe + Sized {
             type $result;
 
-            unsafe fn $method(this: operand_unsafe!($this Self)) -> Self::$result;
+            unsafe fn $method(this: L) -> Self::$result;
         }
     };
     (@trait slot $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $this:ident) => {
-        pub trait $name: ByteRepr + Sized {
+        pub trait $name<L: RemoveCvref<Type = Self> = operand!($this Self)>: ByteRepr + Sized {
             type $result: ByteRepr;
 
-            fn $method(__return: Ptr<Self::$result>, this: operand!($this Self));
+            fn $method(__return: Ptr<Self::$result>, this: L);
         }
 
-        pub trait $name_unsafe: Sized {
+        pub trait $name_unsafe<L: RemoveCvref<Type = Self> = operand_unsafe!($this Self)>:
+            ZeroInitializationUnsafe + Sized {
             type $result;
 
-            unsafe fn $method(__return: *mut Self::$result, this: operand_unsafe!($this Self));
+            unsafe fn $method(__return: *mut Self::$result, this: L);
         }
     };
 }
@@ -69,40 +72,49 @@ macro_rules! binary_operator {
         binary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $lhs);
     )*};
     (@trait direct $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident) => {
-        pub trait $name<U: ByteRepr = Self>: ByteRepr + Sized {
+        pub trait $name<
+            U: ByteRepr = Self,
+            L: RemoveCvref<Type = Self> = operand!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+        >: ByteRepr + Sized
+        {
             type $result;
 
-            fn $method(lhs: operand!($lhs Self), rhs: LvalueRef<Const<U>>) -> Self::$result;
+            fn $method(lhs: L, rhs: R) -> Self::$result;
         }
 
-        pub trait $name_unsafe<U = Self>: Sized {
+        pub trait $name_unsafe<
+            U: ZeroInitializationUnsafe = Self,
+            L: RemoveCvref<Type = Self> = operand_unsafe!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+        >: ZeroInitializationUnsafe + Sized
+        {
             type $result;
 
-            unsafe fn $method(
-                lhs: operand_unsafe!($lhs Self),
-                rhs: LvalueRefUnsafe<Const<U>>,
-            ) -> Self::$result;
+            unsafe fn $method(lhs: L, rhs: R) -> Self::$result;
         }
     };
     (@trait slot $name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident) => {
-        pub trait $name<U: ByteRepr = Self>: ByteRepr + Sized {
+        pub trait $name<
+            U: ByteRepr = Self,
+            L: RemoveCvref<Type = Self> = operand!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+        >: ByteRepr + Sized
+        {
             type $result: ByteRepr;
 
-            fn $method(
-                __return: Ptr<Self::$result>,
-                lhs: operand!($lhs Self),
-                rhs: LvalueRef<Const<U>>,
-            );
+            fn $method(__return: Ptr<Self::$result>, lhs: L, rhs: R);
         }
 
-        pub trait $name_unsafe<U = Self>: Sized {
+        pub trait $name_unsafe<
+            U: ZeroInitializationUnsafe = Self,
+            L: RemoveCvref<Type = Self> = operand_unsafe!($lhs Self),
+            R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+        >: ZeroInitializationUnsafe + Sized
+        {
             type $result;
 
-            unsafe fn $method(
-                __return: *mut Self::$result,
-                lhs: operand_unsafe!($lhs Self),
-                rhs: LvalueRefUnsafe<Const<U>>,
-            );
+            unsafe fn $method(__return: *mut Self::$result, lhs: L, rhs: R);
         }
     };
 }

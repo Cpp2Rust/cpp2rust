@@ -298,6 +298,16 @@ const clang::CXXRecordDecl *GetOperatorRecord(const clang::FunctionDecl *fn);
 std::vector<clang::QualType>
 GetOperatorOperandTypes(const clang::CXXRecordDecl *decl);
 
+struct DeclaredOperator {
+  const OperatorTrait *trait;
+  clang::VarDecl *lhs;
+  clang::VarDecl *rhs;
+  clang::Expr *expr;
+  clang::Expr *test;
+  bool lhs_parameter_object = false;
+  bool rhs_parameter_object = false;
+};
+
 struct Operators {
   clang::QualType lhs_type;
   clang::QualType rhs_type;
@@ -306,6 +316,7 @@ struct Operators {
   clang::VarDecl *rhs;
   std::unordered_map<const OperatorTrait *, clang::Expr *> exprs;
   std::unordered_map<const OperatorTrait *, clang::Expr *> tests;
+  std::vector<DeclaredOperator> declared;
 
   bool Has(const OperatorTrait &trait) const;
 };

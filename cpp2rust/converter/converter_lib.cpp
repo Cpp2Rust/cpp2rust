@@ -739,12 +739,20 @@ GetOperatorOperandTypes(const clang::CXXRecordDecl *decl) {
       return;
     }
     auto *record = GetOperatorRecord(fn);
+    auto other = GetOperatorRhsType(fn);
     if (!record || record->getCanonicalDecl() != decl->getCanonicalDecl()) {
-      return;
+      if (clang::isa<clang::CXXMethodDecl>(fn) ||
+          (record && IsUserDefinedDecl(record)) || other != self) {
+        return;
+      }
+      other = fn->getParamDecl(0)
+                  ->getType()
+                  .getNonReferenceType()
+                  .getUnqualifiedType()
+                  .getCanonicalType();
     }
-    if (auto rhs = GetOperatorRhsType(fn);
-        rhs != self && !llvm::is_contained(types, rhs)) {
-      types.push_back(rhs);
+    if (other != self && !llvm::is_contained(types, other)) {
+      types.push_back(other);
     }
   };
   for (auto *method : decl->methods()) {
@@ -2540,16 +2548,86 @@ bool Operators::Has(const OperatorTrait &trait) const {
   return test != tests.end() && test->second;
 }
 
+static clang::OverloadedOperatorKind
+GetOverloadedOperator(const OperatorTrait &trait) {
+  switch (trait.form) {
+  case OperatorForm::kBinary:
+    return clang::BinaryOperator::getOverloadedOperator(
+        static_cast<clang::BinaryOperatorKind>(trait.opcode));
+  case OperatorForm::kUnary:
+    return clang::UnaryOperator::getOverloadedOperator(
+        static_cast<clang::UnaryOperatorKind>(trait.opcode));
+  case OperatorForm::kArrow:
+    return clang::OO_Arrow;
+  case OperatorForm::kSubscript:
+    return clang::OO_Subscript;
+  }
+  llvm_unreachable("unknown operator form");
+}
+
+static std::vector<const clang::FunctionDecl *>
+GetOperatorDecls(clang::ASTContext &ctx, clang::QualType lhs,
+                 clang::QualType rhs, clang::OverloadedOperatorKind kind) {
+  std::vector<const clang::FunctionDecl *> decls;
+  auto add = [&](const clang::NamedDecl *found) {
+    auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
+    if (!fn || fn->getOverloadedOperator() != kind || fn->isDeleted() ||
+        fn->isTemplated()) {
+      return;
+    }
+    fn = fn->getCanonicalDecl();
+    if (!llvm::is_contained(decls, fn)) {
+      decls.push_back(fn);
+    }
+  };
+  auto name = ctx.DeclarationNames.getCXXOperatorName(kind);
+  for (auto type : {lhs, rhs}) {
+    auto *record = type->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      continue;
+    }
+    record = record->getDefinition();
+    if (type == lhs) {
+      for (auto *found : record->lookup(name)) {
+        add(found);
+      }
+    }
+    for (auto *friend_decl : record->friends()) {
+      add(friend_decl->getFriendDecl());
+    }
+    for (auto *found : record->getEnclosingNamespaceContext()->lookup(name)) {
+      add(found);
+    }
+  }
+  return decls;
+}
+
+static std::vector<clang::QualType>
+GetOperatorOperands(const clang::FunctionDecl *fn) {
+  std::vector<clang::QualType> operands;
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method && method->isImplicitObjectMemberFunction()) {
+    operands.push_back(method->getFunctionObjectParameterReferenceType());
+  }
+  for (const auto *param : fn->parameters()) {
+    operands.push_back(param->getType());
+  }
+  return operands;
+}
+
 static Operators BuildOperators(clang::Sema &sema, clang::BlockDecl *context,
                                 clang::QualType lhs, clang::QualType rhs,
                                 std::span<const OperatorTrait *const> traits) {
   auto &ctx = sema.getASTContext();
   auto loc = context->getCaretLocation();
-  auto operand = [&](llvm::StringRef name, clang::QualType type) {
-    auto reference = ctx.getLValueReferenceType(type);
+  auto reference_operand = [&](llvm::StringRef name,
+                               clang::QualType reference) {
     return clang::VarDecl::Create(
         ctx, context, loc, loc, &ctx.Idents.get(name), reference,
         ctx.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
+  };
+  auto operand = [&](llvm::StringRef name, clang::QualType type) {
+    return reference_operand(name, ctx.getLValueReferenceType(type));
   };
   Operators operators{lhs,
                       rhs,
@@ -2559,9 +2637,22 @@ static Operators BuildOperators(clang::Sema &sema, clang::BlockDecl *context,
                       {},
                       {}};
   auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
-    return clang::DeclRefExpr::Create(ctx, {}, {}, var, false, loc,
-                                      var->getType().getNonReferenceType(),
-                                      clang::VK_LValue);
+    auto type = var->getType().getNonReferenceType();
+    clang::Expr *ref = clang::DeclRefExpr::Create(ctx, {}, {}, var, false, loc,
+                                                  type, clang::VK_LValue);
+    if (!var->getType()->isRValueReferenceType()) {
+      return ref;
+    }
+    return clang::ImplicitCastExpr::Create(ctx, type, clang::CK_NoOp, ref,
+                                           nullptr, clang::VK_XValue,
+                                           clang::FPOptionsOverride());
+  };
+  auto callee = [](const clang::Expr *expr) -> const clang::FunctionDecl * {
+    auto *call = expr ? clang::dyn_cast<clang::CXXOperatorCallExpr>(
+                            expr->IgnoreImplicit())
+                      : nullptr;
+    auto *fn = call ? call->getDirectCallee() : nullptr;
+    return fn ? fn->getCanonicalDecl() : nullptr;
   };
   for (const auto *trait : traits) {
     auto *lhs_var = trait->is_mutable ? operators.mutable_lhs : operators.lhs;
@@ -2571,6 +2662,73 @@ static Operators BuildOperators(clang::Sema &sema, clang::BlockDecl *context,
     if (result && trait->has_test) {
       operators.tests.emplace(trait, BuildOperator(sema, *trait, refer(lhs_var),
                                                    refer(operators.rhs), true));
+    }
+  }
+  auto bare = [](clang::QualType type) {
+    return type.getNonReferenceType().getUnqualifiedType().getCanonicalType();
+  };
+  auto is_parameter_object = [&](clang::QualType type) {
+    return !type->isReferenceType() && UsesReturnSlot(type);
+  };
+  auto as_reference = [&](clang::QualType type) {
+    if (type->isReferenceType()) {
+      return type.getCanonicalType();
+    }
+    return ctx.getLValueReferenceType(
+        is_parameter_object(type) ? bare(type) : bare(type).withConst());
+  };
+  for (const auto *trait : traits) {
+    if (trait == &kThreeWayComparable) {
+      continue;
+    }
+    bool binary = trait->form == OperatorForm::kBinary ||
+                  trait->form == OperatorForm::kSubscript;
+    bool postfix = trait->form == OperatorForm::kUnary &&
+                   (trait->opcode == clang::UO_PostInc ||
+                    trait->opcode == clang::UO_PostDec);
+    auto default_lhs =
+        ctx.getLValueReferenceType(trait->is_mutable ? lhs : lhs.withConst());
+    auto default_rhs = ctx.getLValueReferenceType(rhs.withConst());
+    std::vector<std::tuple<clang::QualType, bool, clang::QualType, bool>> forms;
+    for (const auto *fn :
+         GetOperatorDecls(ctx, lhs, rhs, GetOverloadedOperator(*trait))) {
+      auto operands = GetOperatorOperands(fn);
+      if (operands.size() != (binary || postfix ? 2u : 1u) ||
+          bare(operands[0]) != lhs || (binary && bare(operands[1]) != rhs)) {
+        continue;
+      }
+      auto lhs_ref = as_reference(operands[0]);
+      auto rhs_ref = binary ? as_reference(operands[1]) : default_rhs;
+      bool lhs_parameter_object = is_parameter_object(operands[0]);
+      bool rhs_parameter_object = binary && is_parameter_object(operands[1]);
+      auto form = std::tuple(lhs_ref, lhs_parameter_object, rhs_ref,
+                             rhs_parameter_object);
+      if ((!lhs_parameter_object && !rhs_parameter_object &&
+           ctx.hasSameType(lhs_ref, default_lhs) &&
+           ctx.hasSameType(rhs_ref, default_rhs)) ||
+          llvm::is_contained(forms, form)) {
+        continue;
+      }
+      forms.push_back(form);
+      auto *lhs_var = reference_operand("__lhs", lhs_ref);
+      auto *rhs_var = reference_operand("__rhs", rhs_ref);
+      auto *expr =
+          BuildOperator(sema, *trait, refer(lhs_var), refer(rhs_var), false);
+      auto *test = expr && trait->has_test
+                       ? BuildOperator(sema, *trait, refer(lhs_var),
+                                       refer(rhs_var), true)
+                       : nullptr;
+      if (callee(expr) != fn || (trait->has_test && !test)) {
+        continue;
+      }
+      if (auto it = operators.exprs.find(trait);
+          it != operators.exprs.end() && callee(it->second) == fn) {
+        it->second = nullptr;
+        operators.tests.erase(trait);
+      }
+      operators.declared.push_back({trait, lhs_var, binary ? rhs_var : nullptr,
+                                    expr, test, lhs_parameter_object,
+                                    rhs_parameter_object});
     }
   }
   return operators;

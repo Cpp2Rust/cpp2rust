@@ -80,6 +80,12 @@ public:
         }
       }
     }
+    for (const auto &op : operators.declared) {
+      TraverseStmt(op.expr);
+      if (op.test) {
+        TraverseStmt(op.test);
+      }
+    }
   }
 
   bool VisitExpr(clang::Expr *expr) {

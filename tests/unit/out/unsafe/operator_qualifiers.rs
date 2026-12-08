@@ -52,6 +52,48 @@ operators!(
     },
     subscripting = |__lhs, __rhs| -> i32 { S::operator_index_9(&raw const (*__lhs), (*__rhs),) },
 );
+operators!(
+    S,
+    i32,
+    multiplication = |__return, __lhs: RvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        __return.write(S::operator_mul_7(&(*__lhs), (*__rhs)));
+    },
+);
+operators!(
+    S,
+    i32,
+    addition = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        __return.write(S::operator_add_1(&raw mut (*__lhs), (*__rhs)));
+    },
+);
+operators!(
+    S,
+    i32,
+    addition = |__return, __lhs: LvalueRef<Volatile<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        __return.write(S::operator_add_3(&raw mut (*__lhs), (*__rhs)));
+    },
+);
+operators!(
+    S,
+    i32,
+    subtraction = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        __return.write(S::operator_sub_4(&raw mut (*__lhs), (*__rhs)));
+    },
+);
+operators!(
+    S,
+    i32,
+    subtraction = |__return, __lhs: RvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        __return.write(S::operator_sub_5(&mut (*__lhs), (*__rhs)));
+    },
+);
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
+        S::operator_index_8(&raw mut (*__lhs), (*__rhs))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

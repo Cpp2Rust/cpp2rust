@@ -132,6 +132,7 @@ const OPERATORS: &[Operator] = operators!(
 struct Entry {
     method: Ident,
     params: Vec<Ident>,
+    types: Vec<Option<Type>>,
     result: Option<Type>,
     body: Expr,
 }
@@ -158,13 +159,19 @@ fn parse_entry(expr: Expr) -> syn::Result<Entry> {
     else {
         return Err(error(&method));
     };
-    let params = inputs
+    let (params, types) = inputs
         .iter()
         .map(|input| match input {
-            Pat::Ident(pat) => Ok(pat.ident.clone()),
+            Pat::Ident(pat) => Ok((pat.ident.clone(), None)),
+            Pat::Type(typed) => match &*typed.pat {
+                Pat::Ident(pat) => Ok((pat.ident.clone(), Some((*typed.ty).clone()))),
+                _ => Err(error(input)),
+            },
             _ => Err(error(input)),
         })
-        .collect::<syn::Result<_>>()?;
+        .collect::<syn::Result<Vec<_>>>()?
+        .into_iter()
+        .unzip();
     let result = match output {
         ReturnType::Default => None,
         ReturnType::Type(_, ty) => Some(*ty),
@@ -172,6 +179,7 @@ fn parse_entry(expr: Expr) -> syn::Result<Entry> {
     Ok(Entry {
         method,
         params,
+        types,
         result,
         body: *body,
     })
@@ -227,16 +235,44 @@ struct Model {
     is_unsafe: bool,
 }
 
+fn is_const(ty: &Type) -> bool {
+    let Type::Path(path) = ty else {
+        return false;
+    };
+    let Some(segment) = path.path.segments.last() else {
+        return false;
+    };
+    let syn::PathArguments::AngleBracketed(args) = &segment.arguments else {
+        return false;
+    };
+    matches!(args.args.first(), Some(syn::GenericArgument::Type(Type::Path(inner)))
+        if inner.path.segments.last().is_some_and(|segment| segment.ident == "Const"))
+}
+
 impl Model {
-    fn trait_path(&self, name: &str, rhs: &Option<Type>) -> TokenStream2 {
+    fn trait_path(&self, name: &str, rhs: &Option<Type>, form: &Option<Form>) -> TokenStream2 {
         let name = if self.is_unsafe {
             format_ident!("{}Unsafe", name)
         } else {
             format_ident!("{}", name)
         };
-        match rhs {
-            Some(rhs) => quote!(::libcc2rs::#name<#rhs>),
-            None => quote!(::libcc2rs::#name),
+        match (form, rhs) {
+            (
+                Some(Form {
+                    lhs,
+                    rhs: Some(rhs_ref),
+                }),
+                _,
+            ) => {
+                let bare = match rhs {
+                    Some(rhs) => quote!(#rhs),
+                    None => quote!(Self),
+                };
+                quote!(::libcc2rs::#name<#bare, #lhs, #rhs_ref>)
+            }
+            (Some(Form { lhs, rhs: None }), _) => quote!(::libcc2rs::#name<#lhs>),
+            (None, Some(rhs)) => quote!(::libcc2rs::#name<#rhs>),
+            (None, None) => quote!(::libcc2rs::#name),
         }
     }
 
@@ -255,8 +291,28 @@ impl Model {
     fn pointer(&self, operand: &Ident, ty: &TokenStream2, kind: Operand) -> TokenStream2 {
         match (self.is_unsafe, kind) {
             (true, Operand::Const) => quote!(let #operand = #operand.as_ptr() as *const #ty;),
-            (true, Operand::Mut) => quote!(let #operand = #operand.as_ptr();),
+            (true, Operand::Mut) => quote!(let #operand = #operand.as_ptr().cast::<#ty>();),
             (false, _) => quote!(let #operand = #operand.as_pointer();),
+        }
+    }
+
+    fn operand(
+        &self,
+        name: &Ident,
+        declared: Option<&Type>,
+        ty: &TokenStream2,
+        kind: Operand,
+    ) -> (TokenStream2, TokenStream2) {
+        match declared {
+            Some(declared) => {
+                let kind = if is_const(declared) {
+                    Operand::Const
+                } else {
+                    Operand::Mut
+                };
+                (quote!(#declared), self.pointer(name, ty, kind))
+            }
+            None => (self.reference(ty, kind), self.pointer(name, ty, kind)),
         }
     }
 
@@ -274,6 +330,47 @@ impl Model {
         } else {
             quote!(fn)
         }
+    }
+}
+
+#[derive(Clone)]
+struct Form {
+    lhs: TokenStream2,
+    rhs: Option<TokenStream2>,
+}
+
+impl Form {
+    fn key(form: &Option<Form>) -> String {
+        match form {
+            Some(Form { lhs, rhs }) => format!("{lhs} {}", rhs.clone().unwrap_or_default()),
+            None => String::new(),
+        }
+    }
+
+    fn of(entry: &Entry, operands: &[Option<Type>]) -> syn::Result<Option<Form>> {
+        if operands.iter().all(Option::is_none) {
+            return Ok(None);
+        }
+        let Some(lhs) = &operands[0] else {
+            return Err(syn::Error::new(
+                entry.method.span(),
+                "expected the operand types",
+            ));
+        };
+        let rhs = match operands.get(1) {
+            Some(Some(rhs)) => Some(quote!(#rhs)),
+            Some(None) => {
+                return Err(syn::Error::new(
+                    entry.method.span(),
+                    "expected the operand types",
+                ));
+            }
+            None => None,
+        };
+        Ok(Some(Form {
+            lhs: quote!(#lhs),
+            rhs,
+        }))
     }
 }
 
@@ -297,14 +394,12 @@ impl Expander<'_> {
             .find(|entry| entry.method == method)
     }
 
-    // fn method([slot,] a, b) [-> result] { body }, the operands a and b
-    // pointers to the compared objects.
     fn function(
         &self,
         entry: &Entry,
         slot: Option<&Type>,
         rhs: &TokenStream2,
-    ) -> syn::Result<TokenStream2> {
+    ) -> syn::Result<(Option<Form>, TokenStream2)> {
         let operands = if slot.is_some() { 3 } else { 2 };
         if entry.params.len() != operands {
             return Err(syn::Error::new(
@@ -313,11 +408,17 @@ impl Expander<'_> {
             ));
         }
         let (a, b) = (&entry.params[operands - 2], &entry.params[operands - 1]);
+        let form = Form::of(entry, &entry.types[operands - 2..])?;
         let fn_keyword = self.model.fn_keyword();
-        let ref_lhs = self.model.reference(&quote!(Self), Operand::Const);
-        let ref_rhs = self.model.reference(rhs, Operand::Const);
-        let ptr_a = self.model.pointer(a, &quote!(Self), Operand::Const);
-        let ptr_b = self.model.pointer(b, rhs, Operand::Const);
+        let (ref_lhs, ptr_a) = self.model.operand(
+            a,
+            entry.types[operands - 2].as_ref(),
+            &quote!(Self),
+            Operand::Const,
+        );
+        let (ref_rhs, ptr_b) =
+            self.model
+                .operand(b, entry.types[operands - 1].as_ref(), rhs, Operand::Const);
         let method = &entry.method;
         let body = block_contents(&entry.body);
         let (slot_param, output) = match (slot, &entry.result) {
@@ -329,20 +430,19 @@ impl Expander<'_> {
             (None, Some(ty)) => (quote!(), quote!(-> #ty)),
             (None, None) => (quote!(), quote!(-> bool)),
         };
-        Ok(quote! {
-            #fn_keyword #method(#slot_param #a: #ref_lhs, #b: #ref_rhs) #output {
-                #ptr_a
-                #ptr_b
-                #body
-            }
-        })
+        Ok((
+            form,
+            quote! {
+                #fn_keyword #method(#slot_param #a: #ref_lhs, #b: #ref_rhs) #output {
+                    #ptr_a
+                    #ptr_b
+                    #body
+                }
+            },
+        ))
     }
 
-    fn relation(
-        &self,
-        relation: &Relation,
-        trait_path: &TokenStream2,
-    ) -> syn::Result<Option<TokenStream2>> {
+    fn relation(&self, relation: &Relation) -> syn::Result<Option<(Option<Form>, TokenStream2)>> {
         let result = format_ident!("{}", relation.result);
         let method = self.entry(relation.method);
         let Some(test) = relation.test else {
@@ -355,11 +455,14 @@ impl Expander<'_> {
                     "expected -> Category",
                 ));
             };
-            let function = self.function(method, None, &quote!(Self))?;
-            return Ok(Some(quote! {
-                type #result = #ty;
-                #function
-            }));
+            let (form, function) = self.function(method, None, &quote!(Self))?;
+            return Ok(Some((
+                form,
+                quote! {
+                    type #result = #ty;
+                    #function
+                },
+            )));
         };
         let Some(test) = self.entry(test) else {
             return match method {
@@ -368,13 +471,24 @@ impl Expander<'_> {
             };
         };
         let rhs = self.rhs();
-        let test_fn = self.function(test, None, &rhs)?;
+        let (form, test_fn) = self.function(test, None, &rhs)?;
+        let trait_path = self
+            .model
+            .trait_path(relation.trait_name, &self.operators.rhs, &form);
         let Some(method) = method else {
             let fn_keyword = self.model.fn_keyword();
             let method = format_ident!("{}", relation.method);
             let test = &test.method;
-            let ref_lhs = self.model.reference(&quote!(Self), Operand::Const);
-            let ref_rhs = self.model.reference(&rhs, Operand::Const);
+            let (ref_lhs, ref_rhs) = match &form {
+                Some(Form {
+                    lhs,
+                    rhs: Some(rhs),
+                }) => (lhs.clone(), rhs.clone()),
+                _ => (
+                    self.model.reference(&quote!(Self), Operand::Const),
+                    self.model.reference(&rhs, Operand::Const),
+                ),
+            };
             let slot_ty = self.model.slot(&quote!(bool));
             let (slot, a, b) = (
                 Ident::new("__return", Span::call_site()),
@@ -387,26 +501,38 @@ impl Expander<'_> {
             } else {
                 write
             };
-            return Ok(Some(quote! {
-                type #result = bool;
-                #fn_keyword #method(#slot: #slot_ty, #a: #ref_lhs, #b: #ref_rhs) {
-                    #write
-                }
-                #test_fn
-            }));
+            return Ok(Some((
+                form,
+                quote! {
+                    type #result = bool;
+                    #fn_keyword #method(#slot: #slot_ty, #a: #ref_lhs, #b: #ref_rhs) {
+                        #write
+                    }
+                    #test_fn
+                },
+            )));
         };
         let Some(ty) = &method.result else {
             return Err(syn::Error::new(method.method.span(), "expected -> Result"));
         };
-        let method_fn = self.function(method, Some(ty), &rhs)?;
-        Ok(Some(quote! {
-            type #result = #ty;
-            #method_fn
-            #test_fn
-        }))
+        let (method_form, method_fn) = self.function(method, Some(ty), &rhs)?;
+        if Form::key(&method_form) != Form::key(&form) {
+            return Err(syn::Error::new(
+                method.method.span(),
+                "expected the operand types of its test",
+            ));
+        }
+        Ok(Some((
+            form,
+            quote! {
+                type #result = #ty;
+                #method_fn
+                #test_fn
+            },
+        )))
     }
 
-    fn operator(&self, operator: &Operator) -> syn::Result<Option<TokenStream2>> {
+    fn operator(&self, operator: &Operator) -> syn::Result<Option<(Option<Form>, TokenStream2)>> {
         let Some(entry) = self.entry(operator.method) else {
             return Ok(None);
         };
@@ -427,21 +553,25 @@ impl Expander<'_> {
             return Err(syn::Error::new(entry.method.span(), "expected -> Result"));
         };
         let fn_keyword = self.model.fn_keyword();
-        let (slot_param, output, operands) = if operator.is_slot {
+        let first = usize::from(operator.is_slot);
+        let form = Form::of(entry, &entry.types[first..])?;
+        let (slot_param, output) = if operator.is_slot {
             let slot = &entry.params[0];
             let slot_ty = self.model.slot(&quote!(#ty));
-            (quote!(#slot: #slot_ty,), quote!(), &entry.params[1..])
+            (quote!(#slot: #slot_ty,), quote!())
         } else {
-            (quote!(), quote!(-> #ty), &entry.params[..])
+            (quote!(), quote!(-> #ty))
         };
-        let a = &operands[0];
-        let ref_a = self.model.reference(&quote!(Self), operator.lhs);
-        let ptr_a = self.model.pointer(a, &quote!(Self), operator.lhs);
+        let a = &entry.params[first];
+        let (ref_a, ptr_a) =
+            self.model
+                .operand(a, entry.types[first].as_ref(), &quote!(Self), operator.lhs);
         let (param_b, ptr_b) = if operator.is_binary {
-            let b = &operands[1];
+            let b = &entry.params[first + 1];
             let rhs = self.rhs();
-            let ref_b = self.model.reference(&rhs, Operand::Const);
-            let ptr_b = self.model.pointer(b, &rhs, Operand::Const);
+            let (ref_b, ptr_b) =
+                self.model
+                    .operand(b, entry.types[first + 1].as_ref(), &rhs, Operand::Const);
             (quote!(, #b: #ref_b), ptr_b)
         } else {
             (quote!(), quote!())
@@ -449,14 +579,17 @@ impl Expander<'_> {
         let method = &entry.method;
         let body = block_contents(&entry.body);
         let result = format_ident!("{}", operator.result);
-        Ok(Some(quote! {
-            type #result = #ty;
-            #fn_keyword #method(#slot_param #a: #ref_a #param_b) #output {
-                #ptr_a
-                #ptr_b
-                #body
-            }
-        }))
+        Ok(Some((
+            form,
+            quote! {
+                type #result = #ty;
+                #fn_keyword #method(#slot_param #a: #ref_a #param_b) #output {
+                    #ptr_a
+                    #ptr_b
+                    #body
+                }
+            },
+        )))
     }
 
     fn expand(&self) -> syn::Result<TokenStream2> {
@@ -471,31 +604,31 @@ impl Expander<'_> {
                 return Err(syn::Error::new(entry.method.span(), "unknown operator"));
             }
         }
-        let mut impls: Vec<(&'static str, Vec<TokenStream2>)> = Vec::new();
-        for relation in RELATIONS {
-            let trait_path = self
-                .model
-                .trait_path(relation.trait_name, &self.operators.rhs);
-            let Some(item) = self.relation(relation, &trait_path)? else {
-                continue;
-            };
+        let mut impls: Vec<(&'static str, Option<Form>, Vec<TokenStream2>)> = Vec::new();
+        let mut add = |name: &'static str, form: Option<Form>, item: TokenStream2| {
+            let key = Form::key(&form);
             match impls
                 .iter_mut()
-                .find(|(name, _)| *name == relation.trait_name)
+                .find(|(other, other_form, _)| *other == name && Form::key(other_form) == key)
             {
-                Some((_, items)) => items.push(item),
-                None => impls.push((relation.trait_name, vec![item])),
+                Some((_, _, items)) => items.push(item),
+                None => impls.push((name, form, vec![item])),
+            }
+        };
+        for relation in RELATIONS {
+            if let Some((form, item)) = self.relation(relation)? {
+                add(relation.trait_name, form, item);
             }
         }
         for operator in OPERATORS {
-            if let Some(item) = self.operator(operator)? {
-                impls.push((operator.trait_name, vec![item]));
+            if let Some((form, item)) = self.operator(operator)? {
+                add(operator.trait_name, form, item);
             }
         }
         let lhs = &self.operators.lhs;
         let (impl_generics, _, where_clause) = self.operators.generics.split_for_impl();
-        let impls = impls.into_iter().map(|(name, items)| {
-            let trait_path = self.model.trait_path(name, &self.operators.rhs);
+        let impls = impls.into_iter().map(|(name, form, items)| {
+            let trait_path = self.model.trait_path(name, &self.operators.rhs, &form);
             quote! {
                 impl #impl_generics #trait_path for #lhs #where_clause {
                     #(#items)*

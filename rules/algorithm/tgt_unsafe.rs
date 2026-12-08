@@ -62,7 +62,7 @@ unsafe fn f2<
     __out
 }
 
-unsafe fn f3<T1: CppInputIterator<T3>, T2, T3: Cpp17EqualityComparable<T2>>(
+unsafe fn f3<T1: CppInputIterator<T3>, T2: ZeroInitialization, T3: Cpp17EqualityComparable<T2>>(
     a0: T1,
     a1: T1,
     a2: T2,
