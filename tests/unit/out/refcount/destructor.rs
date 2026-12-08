@@ -204,7 +204,7 @@ impl Destructible for Tagged {
         (*order_1.with(Value::clone).borrow_mut())[({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
+                __v.as_pointer(),
                 (order_count_2.with(|v| v.as_pointer())).bind_lvalue(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

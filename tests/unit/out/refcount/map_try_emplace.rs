@@ -221,7 +221,7 @@ fn main_0() -> i32 {
                                                             match ({
                                                                 __tmp_2 = Rc::new(RefCell::new({
                                                                     let __v: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                                                    PostfixIncrement::postfix_increment(Ptr::clone(&__v.as_pointer()), (counter .as_pointer() ).bind_lvalue());
+                                                                    PostfixIncrement::postfix_increment(__v.as_pointer(), (counter .as_pointer() ).bind_lvalue());
                                                                     Rc::try_unwrap(__v)
                                                                         .ok()
                                                                         .unwrap()

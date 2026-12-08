@@ -293,10 +293,7 @@ pub fn classify_11(x: i32) -> i32 {
     };
     'loop_: while ({
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixDecrement::postfix_decrement(
-            Ptr::clone(&__v.as_pointer()),
-            (x.as_pointer()).bind_lvalue(),
-        );
+        PostfixDecrement::postfix_decrement(__v.as_pointer(), (x.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     } > 0)
     {

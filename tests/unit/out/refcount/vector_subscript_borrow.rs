@@ -16,7 +16,7 @@ pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     return {
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
+            __v.as_pointer(),
             (next_0.with(|v| v.as_pointer())).bind_lvalue(),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()

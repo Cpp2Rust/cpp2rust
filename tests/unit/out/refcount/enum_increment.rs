@@ -31,10 +31,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let __v: Value<color> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
-                (c.as_pointer()).bind_lvalue(),
-            );
+            PostfixIncrement::postfix_increment(__v.as_pointer(), (c.as_pointer()).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } as u32)
             == ((color_RED as i32) as u32))
@@ -48,10 +45,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let __v: Value<color> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixDecrement::postfix_decrement(
-                Ptr::clone(&__v.as_pointer()),
-                (c.as_pointer()).bind_lvalue(),
-            );
+            PostfixDecrement::postfix_decrement(__v.as_pointer(), (c.as_pointer()).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } as u32)
             == ((color_BLUE as i32) as u32))

@@ -41,10 +41,7 @@ fn main_0() -> i32 {
     if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
         && ({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
-                (field_ptr!(s, c)).bind_lvalue(),
-            );
+            PostfixIncrement::postfix_increment(__v.as_pointer(), (field_ptr!(s, c)).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } == 0)
     {
@@ -54,10 +51,7 @@ fn main_0() -> i32 {
     if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
         && ({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
-                (field_ptr!(s, c)).bind_lvalue(),
-            );
+            PostfixIncrement::postfix_increment(__v.as_pointer(), (field_ptr!(s, c)).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } == 0)
     {

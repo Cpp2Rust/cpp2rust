@@ -137,7 +137,7 @@ fn main_0() -> i32 {
     bar_inc = {
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
+            __v.as_pointer(),
             ({ bar_2(x1.as_pointer()) }).bind_lvalue(),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -175,7 +175,7 @@ fn main_0() -> i32 {
     bar_inc2 = {
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
+            __v.as_pointer(),
             ({
                 bar_2(field_ptr!(
                     ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
@@ -226,7 +226,7 @@ fn main_0() -> i32 {
     let mut ptr1: i32 = {
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
+            __v.as_pointer(),
             ({
                 ptr_1(
                     (field_ptr!(

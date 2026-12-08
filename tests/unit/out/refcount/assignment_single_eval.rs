@@ -15,7 +15,7 @@ pub fn test_0() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -39,7 +39,7 @@ pub fn test_0() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -65,7 +65,7 @@ pub fn test_0() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -145,7 +145,7 @@ pub fn test_1() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -169,7 +169,7 @@ pub fn test_1() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -195,7 +195,7 @@ pub fn test_1() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -271,10 +271,7 @@ pub fn test_2() {
     let i: Value<i32> = Rc::new(RefCell::new(0));
     a[({
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
-            (i.as_pointer()).bind_lvalue(),
-        );
+        PostfixIncrement::postfix_increment(__v.as_pointer(), (i.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }) as usize] += 5;
     printf!(
@@ -290,7 +287,7 @@ pub fn test_2() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -316,7 +313,7 @@ pub fn test_2() {
             &mut (a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (i.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -664,7 +661,7 @@ pub fn test_reference_members_5() {
             &(a[({
                 let __v: Value<u32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (index.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -774,7 +771,7 @@ pub fn test_reference_members_7() {
             &(a[({
                 let __v: Value<i16> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (index.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -884,7 +881,7 @@ pub fn test_reference_members_9() {
             &(a[({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (index.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1607,7 +1604,7 @@ pub fn test_boxed_array_41() {
                 (*a.borrow())[({
                     let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     PostfixIncrement::postfix_increment(
-                        Ptr::clone(&__v.as_pointer()),
+                        __v.as_pointer(),
                         (i.as_pointer()).bind_lvalue(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1635,7 +1632,7 @@ pub fn test_boxed_array_41() {
                 (*a.borrow())[({
                     let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     PostfixIncrement::postfix_increment(
-                        Ptr::clone(&__v.as_pointer()),
+                        __v.as_pointer(),
                         (i.as_pointer()).bind_lvalue(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1689,7 +1686,7 @@ pub fn test_boxed_array_43() {
                 (*a.borrow())[({
                     let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     PostfixIncrement::postfix_increment(
-                        Ptr::clone(&__v.as_pointer()),
+                        __v.as_pointer(),
                         (i.as_pointer()).bind_lvalue(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1717,7 +1714,7 @@ pub fn test_boxed_array_43() {
                 (*a.borrow())[({
                     let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     PostfixIncrement::postfix_increment(
-                        Ptr::clone(&__v.as_pointer()),
+                        __v.as_pointer(),
                         (i.as_pointer()).bind_lvalue(),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1825,7 +1822,7 @@ pub fn test_local_members_48() {
                         let __v: Value<i32> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         PostfixIncrement::postfix_increment(
-                            Ptr::clone(&__v.as_pointer()),
+                            __v.as_pointer(),
                             (i.as_pointer()).bind_lvalue(),
                         );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1857,7 +1854,7 @@ pub fn test_local_members_48() {
                         let __v: Value<i32> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         PostfixIncrement::postfix_increment(
-                            Ptr::clone(&__v.as_pointer()),
+                            __v.as_pointer(),
                             (i.as_pointer()).bind_lvalue(),
                         );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1887,7 +1884,7 @@ pub fn test_local_members_48() {
                         let __v: Value<i32> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         PostfixIncrement::postfix_increment(
-                            Ptr::clone(&__v.as_pointer()),
+                            __v.as_pointer(),
                             (i.as_pointer()).bind_lvalue(),
                         );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1923,7 +1920,7 @@ pub fn test_global_members_49() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1970,7 +1967,7 @@ pub fn test_global_members_49() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2015,7 +2012,7 @@ pub fn test_global_members_49() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2064,7 +2061,7 @@ pub fn test_static_members_50() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2111,7 +2108,7 @@ pub fn test_static_members_50() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2156,7 +2153,7 @@ pub fn test_static_members_50() {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -2859,7 +2856,7 @@ fn main_0() -> i32 {
                             let __v: Value<i32> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             PostfixIncrement::postfix_increment(
-                                Ptr::clone(&__v.as_pointer()),
+                                __v.as_pointer(),
                                 (i.as_pointer()).bind_lvalue(),
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()

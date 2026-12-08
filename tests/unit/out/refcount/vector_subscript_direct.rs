@@ -108,10 +108,7 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
         ({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
-                (i.as_pointer()).bind_lvalue(),
-            );
+            PostfixIncrement::postfix_increment(__v.as_pointer(), (i.as_pointer()).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } as usize),
     )

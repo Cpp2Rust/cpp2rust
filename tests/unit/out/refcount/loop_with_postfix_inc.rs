@@ -14,10 +14,7 @@ fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     'loop_: while ({
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
-            (x.as_pointer()).bind_lvalue(),
-        );
+        PostfixIncrement::postfix_increment(__v.as_pointer(), (x.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     } < 100)
         && ((*x.borrow()) != 50)

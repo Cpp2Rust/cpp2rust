@@ -18,7 +18,7 @@ fn main_0() -> i32 {
             (a.decay().offset({
                 let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 PostfixIncrement::postfix_increment(
-                    Ptr::clone(&__v.as_pointer()),
+                    __v.as_pointer(),
                     (x.as_pointer()).bind_lvalue(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -41,19 +41,13 @@ fn main_0() -> i32 {
     PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
     let mut x3: i32 = {
         let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixDecrement::postfix_decrement(
-            Ptr::clone(&__v.as_pointer()),
-            (out.as_pointer()).bind_lvalue(),
-        );
+        PostfixDecrement::postfix_decrement(__v.as_pointer(), (out.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!(
         ((({
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
-                (out.as_pointer()).bind_lvalue(),
-            );
+            PostfixIncrement::postfix_increment(__v.as_pointer(), (out.as_pointer()).bind_lvalue());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } + x2)
             + x3)
@@ -68,10 +62,7 @@ fn main_0() -> i32 {
     let wide: Value<i128> = Rc::new(RefCell::new(5_i128));
     let mut w1: i128 = {
         let __v: Value<i128> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
-            (wide.as_pointer()).bind_lvalue(),
-        );
+        PostfixIncrement::postfix_increment(__v.as_pointer(), (wide.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut w2: i128 = (PrefixIncrement::prefix_increment((wide.as_pointer()).bind_lvalue())
@@ -79,10 +70,7 @@ fn main_0() -> i32 {
         .read());
     let mut w3: i128 = {
         let __v: Value<i128> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixDecrement::postfix_decrement(
-            Ptr::clone(&__v.as_pointer()),
-            (wide.as_pointer()).bind_lvalue(),
-        );
+        PostfixDecrement::postfix_decrement(__v.as_pointer(), (wide.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut w4: i128 = (PrefixDecrement::prefix_decrement((wide.as_pointer()).bind_lvalue())

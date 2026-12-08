@@ -11,10 +11,7 @@ pub fn strlen_0(ptr: Ptr<i8>) -> u32 {
     let count: Value<u32> = Rc::new(RefCell::new(0_u32));
     'loop_: while ((({
         let __v: Value<Ptr<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(
-            Ptr::clone(&__v.as_pointer()),
-            (ptr.as_pointer()).bind_lvalue(),
-        );
+        PostfixIncrement::postfix_increment(__v.as_pointer(), (ptr.as_pointer()).bind_lvalue());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
     .read()) as i32)

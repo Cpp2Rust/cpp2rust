@@ -58,7 +58,7 @@ impl Outer {
         return (array_elem!(this, buf, {
             let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
+                __v.as_pointer(),
                 (field_ptr!(this, x)).bind_lvalue(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -161,7 +161,7 @@ fn main_0() -> i32 {
         {
             let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             PostfixIncrement::postfix_increment(
-                Ptr::clone(&__v.as_pointer()),
+                __v.as_pointer(),
                 (field_ptr!(o.as_pointer(), cursor)).bind_lvalue(),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
