@@ -3,18 +3,6 @@
 
 use libcc2rs::unsafe_model::*;
 
-fn t1<T1>() -> UnsafeInputIterator<T1> {
-    UnsafeInputIterator::uninitialized()
-}
-
-fn t2<T1>() -> UnsafeOutputIterator<T1> {
-    UnsafeOutputIterator::uninitialized()
-}
-
-fn t3<T1>() -> UnsafeForwardIterator<T1> {
-    UnsafeForwardIterator::uninitialized()
-}
-
 fn t4<T1>() -> UnsafeBidirectionalIterator<T1> {
     UnsafeBidirectionalIterator::default()
 }

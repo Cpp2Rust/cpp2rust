@@ -5,18 +5,6 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t1<T1>() -> InputIterator<T1> {
-    InputIterator::uninitialized()
-}
-
-fn t2<T1>() -> OutputIterator<T1> {
-    OutputIterator::uninitialized()
-}
-
-fn t3<T1>() -> ForwardIterator<T1> {
-    ForwardIterator::uninitialized()
-}
-
 fn t4<T1>() -> BidirectionalIterator<T1> {
     BidirectionalIterator::default()
 }
