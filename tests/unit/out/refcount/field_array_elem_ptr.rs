@@ -38,7 +38,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
             'for_body: {
                 s += (elem!(p, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;

@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*arr.offset((i) as isize)) = 0_u32;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     (*arr.offset(((N) - (1)) as isize)) = 3148519816_u32;

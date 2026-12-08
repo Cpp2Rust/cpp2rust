@@ -141,11 +141,11 @@ pub unsafe fn check_name_0(mut fd: i32, mut path: *const libc::c_char) {
                         'for_body: {
                             assert!(((out[(j) as usize] as i32) == (165)));
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

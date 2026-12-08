@@ -35,29 +35,21 @@ impl LifetimeTracked {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).uses).write(0);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
     pub unsafe fn use_(this: *const Self) {
-        TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*this).uses).cast_mut()));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)),
-        );
+        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
 pub static mut then_runs_4: std::cell::LazyCell<i32> =
@@ -71,13 +63,9 @@ pub unsafe fn test_6() {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 0;
         if (choice != 0) {
-            TrivialPrefixIncrement::prefix_increment(
-                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)),
-            );
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
-            TrivialPrefixIncrement::prefix_increment(
-                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)),
-            );
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
             LifetimeTracked::use_(&raw const guard);
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (0)));
@@ -91,9 +79,7 @@ pub unsafe fn test_6() {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 4;
         if (choice != 0) {
-            TrivialPrefixIncrement::prefix_increment(
-                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)),
-            );
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
             LifetimeTracked::use_(&raw const guard);
             assert!(((guard.uses) == (1)));
             assert!(((choice) == (4)));

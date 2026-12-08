@@ -23,8 +23,8 @@ unsafe fn main_0() -> i32 {
                 (*m.subscript(&i, || 0_f64)) = ((k as f64) / (2_f64));
             }
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
-                TrivialPrefixDecrement::prefix_decrement(&mut k)
+                i.prefix_inc();
+                k.prefix_dec()
             };
         }
     }

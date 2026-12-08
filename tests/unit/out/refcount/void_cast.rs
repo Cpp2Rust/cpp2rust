@@ -28,8 +28,7 @@ thread_local!(
     pub static side_effect_counter_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn bump_and_return_4() -> i32 {
-    side_effect_counter_3
-        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]

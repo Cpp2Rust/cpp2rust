@@ -24,7 +24,7 @@ pub fn mixed_args_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (ptr.read());
                 }
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     };
     return total;

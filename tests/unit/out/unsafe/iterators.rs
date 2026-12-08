@@ -28,7 +28,7 @@ unsafe fn main_0() -> i32 {
     ) {
         let c: *mut libc::c_char =
             &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        TrivialPrefixIncrement::prefix_increment(&mut (*c));
+        (*c).prefix_inc();
     }
     'loop_: for __begin1 in Iterator::new(
         RandomAccessIterator::Vec(x.as_mut_ptr()),

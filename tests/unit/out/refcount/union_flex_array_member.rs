@@ -49,7 +49,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(anon_0::bytes(field_ptr!(n, x)), i).write(((i & 255_usize) as u8));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     {
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
                     })
                 );
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut p: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((10) as isize));

@@ -393,9 +393,7 @@ impl table29_member_operator_Version {
         this: *const Self,
         other: *const table29_member_operator_Version,
     ) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)).prefix_inc();
         return (((*this).major) < ((*other).major))
             || ((((*this).major) == ((*other).major)) && (((*this).minor) < ((*other).minor)));
     }

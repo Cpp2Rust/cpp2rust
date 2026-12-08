@@ -31,9 +31,7 @@ impl Constructor<()> for Bar {
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_3() -> i32 {
-    return TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)),
-    );
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)).prefix_inc());
 }
 pub unsafe fn lazy_4(mut x: i32) -> i32 {
     return x;

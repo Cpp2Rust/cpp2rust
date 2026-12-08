@@ -29,7 +29,7 @@ fn main_0() -> i32 {
     let mut i: i32 = 0;
     q = {
         match ({ 1 }, {
-            ((p.as_pointer()).offset((TrivialPostfixIncrement::postfix_increment(&mut i)) as isize))
+            ((p.as_pointer()).offset((i.postfix_inc()) as isize))
         }) {
             (__tmp_0, __tmp_1) => __tmp_1.with_mut(|__tmp_1| {
                 (*__tmp_1) = (*__tmp_1).offset(-(__tmp_0 as isize));

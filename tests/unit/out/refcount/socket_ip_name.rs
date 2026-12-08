@@ -44,7 +44,7 @@ pub fn check_buf_0(
             'for_body: {
                 assert!((((elem!(buf, j).read()) as i32) == 165));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut j);
+            j.prefix_inc();
         }
     }
 }
@@ -153,7 +153,7 @@ pub fn check_name_1(mut family: i32) {
                 });
                 libcc2rs::c_free((small).to_any());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!((FdRegistry::close(fd) == 0));

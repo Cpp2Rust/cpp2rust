@@ -21,9 +21,7 @@ pub struct Nested {
 }
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_pair_1() -> Pair {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return Pair {
         x: 1,
         y: 2,

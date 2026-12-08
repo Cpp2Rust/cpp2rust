@@ -14,9 +14,7 @@ pub static mut calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {}
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
     pub unsafe fn run() {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
     }
 }
 pub unsafe fn test_2() {

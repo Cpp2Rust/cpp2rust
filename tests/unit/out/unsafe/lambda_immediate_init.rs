@@ -48,7 +48,7 @@ pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
                     'for_body: {
                         s += i;
                     }
-                    TrivialPostfixIncrement::postfix_increment(&mut i);
+                    i.postfix_inc();
                 }
             }
             return s;
@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
             let a: *mut i32 = &mut a;
         },
         || -> i32 {
-            TrivialPostfixIncrement::postfix_increment(&mut (*a));
+            (*a).postfix_inc();
             return ((*a) * (10));
         }
     )

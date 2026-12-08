@@ -28,7 +28,7 @@ pub fn switch_in_dowhile_0(mut n: i32) -> i32 {
                 }
             }
         };
-        TrivialPrefixIncrement::prefix_increment(&mut i);
+        i.prefix_inc();
     }
     return r;
 }

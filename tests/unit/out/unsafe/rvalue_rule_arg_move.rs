@@ -26,16 +26,12 @@ impl Elem {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Elem>>) {
         let o = (o.as_ptr() as *const Elem);
         (&raw mut (*this).v).write((*o).v);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Elem>) {
         let o = (o.as_ptr() as *mut Elem);
         (&raw mut (*this).v).write((*o).v);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
 pub fn main() {

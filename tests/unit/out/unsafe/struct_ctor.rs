@@ -18,8 +18,8 @@ impl StructWithCtor {
     pub unsafe fn constructor_1(this: *mut Self, mut x1: i32, mut x2: i32) {
         (&raw mut (*this).x1_).write(x1);
         (&raw mut (*this).x2_).write(x2);
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).x1_);
-        TrivialPrefixDecrement::prefix_decrement(&mut (*this).x2_);
+        (*this).x1_.prefix_inc();
+        (*this).x2_.prefix_dec();
     }
     pub unsafe fn x1(this: *const Self) -> *const i32 {
         return &(*this).x1_;

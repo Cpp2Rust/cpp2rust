@@ -64,8 +64,8 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     let mut w: i32 = {
         {
-            TrivialPostfixIncrement::postfix_increment(&mut counter);
-            TrivialPostfixIncrement::postfix_increment(&mut counter)
+            counter.postfix_inc();
+            counter.postfix_inc()
         };
         counter
     };

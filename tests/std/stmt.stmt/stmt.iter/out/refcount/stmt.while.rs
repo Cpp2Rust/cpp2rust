@@ -24,7 +24,7 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
-        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
@@ -32,7 +32,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_2() {
@@ -50,11 +50,11 @@ pub fn test_2() {
         }) {
             break;
         }
-        TrivialPrefixIncrement::prefix_increment(&mut iterations);
+        iterations.prefix_inc();
         assert!(({ (*condition.borrow()).value } == remaining));
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
         assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
-        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
+        remaining.prefix_dec();
     }
     assert!((iterations == 2));
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
@@ -78,7 +78,7 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
-        ctorCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
@@ -86,7 +86,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_5() {
@@ -103,14 +103,14 @@ pub fn test_5() {
         }) {
             break;
         }
-        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
+        remaining.prefix_dec();
         if ({ (*condition.borrow()).value } == 3) {
-            TrivialPrefixIncrement::prefix_increment(&mut continued);
+            continued.prefix_inc();
             continue 'loop_;
         }
         assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
         assert!((dtorCount_4.with(|rc| *rc.borrow()) == 1));
-        TrivialPrefixIncrement::prefix_increment(&mut completed);
+        completed.prefix_inc();
         break;
     }
     assert!((continued == 1));

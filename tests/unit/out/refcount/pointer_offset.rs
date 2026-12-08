@@ -19,7 +19,7 @@ fn main_0() -> i32 {
             'for_body: {
                 out += (ptr.read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut ptr);
+            ptr.prefix_inc();
         }
     }
     {
@@ -28,7 +28,7 @@ fn main_0() -> i32 {
             'for_body: {
                 out += (ptr.read());
             }
-            TrivialPostfixIncrement::postfix_increment(&mut ptr);
+            ptr.postfix_inc();
         }
     }
     {
@@ -37,7 +37,7 @@ fn main_0() -> i32 {
             'for_body: {
                 out += (ptr.read());
             }
-            TrivialPostfixDecrement::postfix_decrement(&mut ptr);
+            ptr.postfix_dec();
         }
     }
     {
@@ -46,7 +46,7 @@ fn main_0() -> i32 {
             'for_body: {
                 out += (ptr.read());
             }
-            TrivialPrefixDecrement::prefix_decrement(&mut ptr);
+            ptr.prefix_dec();
         }
     }
     {
@@ -65,7 +65,7 @@ fn main_0() -> i32 {
             'for_body: {
                 out += (elem!(ptr, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!((out == 51));

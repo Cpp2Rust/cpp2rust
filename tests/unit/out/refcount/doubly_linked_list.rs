@@ -34,7 +34,7 @@ pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
             'for_body: {
                 curr = curr.with(|__s| __s.next.clone());
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return curr;
@@ -47,7 +47,7 @@ pub fn FindBack_1(mut tail: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
             'for_body: {
                 curr = curr.with(|__s| __s.prev.clone());
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return curr;

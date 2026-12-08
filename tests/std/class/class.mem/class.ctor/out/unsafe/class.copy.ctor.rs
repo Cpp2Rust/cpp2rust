@@ -91,9 +91,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = (other.as_ptr() as *const p14_array_member_copied_elementwise_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
     }
 }
 #[repr(C)]

@@ -19,7 +19,7 @@ fn main_0() -> i32 {
     assert!((x == 3));
     let mut counter: i32 = 0;
     let mut y: i32 = {
-        TrivialPostfixIncrement::postfix_increment(&mut counter);
+        counter.postfix_inc();
         (counter * 10)
     };
     assert!((y == 10));
@@ -42,7 +42,7 @@ fn main_0() -> i32 {
         } == 100)
     );
     {
-        TrivialPostfixIncrement::postfix_increment(&mut counter)
+        counter.postfix_inc()
     };
     {
         if (counter != 2) {

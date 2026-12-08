@@ -29,9 +29,7 @@ pub unsafe fn test_3() {
     assert!(((measure) == (5)));
 }
 pub unsafe fn measure_4() -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_2)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_2)).prefix_inc();
     return 7;
 }
 pub type p2_11_unscoped_enumerator_in_both_scopes_Direction = u32;
@@ -76,9 +74,7 @@ pub static mut count_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub unsafe fn bump() {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut count_6)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut count_6)).prefix_inc();
     }
 }
 pub unsafe fn test_7() {
@@ -155,13 +151,11 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
 }
 impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub unsafe fn get_1(this: *mut Self) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).plain_calls);
+        (*this).plain_calls.prefix_inc();
         return 1;
     }
     pub unsafe fn get_2(this: *const Self) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*(&raw const (*this).const_calls).cast_mut()),
-        );
+        (*(&raw const (*this).const_calls).cast_mut()).prefix_inc();
         return 2;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -210,15 +204,11 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         self_: *mut p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
         mut amount: i32,
     ) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)).prefix_inc();
         return (((*self_).base) + (amount));
     }
     pub unsafe fn pick_2(this: *mut Self, mut amount: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_14)).prefix_inc();
         return ((((*this).base) + (amount)) + (100));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -258,15 +248,11 @@ pub static mut rvalue_calls_17: std::cell::LazyCell<i32> =
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub unsafe fn get_1(this: *mut Self) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_16)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_16)).prefix_inc();
         return 3;
     }
     pub unsafe fn get_2(this: *mut Self) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_17)).prefix_inc();
         return 4;
     }
 }
@@ -307,13 +293,11 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         this.write(<Self as Default>::default());
     }
     pub unsafe fn get_1_int(this: *mut Self, mut value: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).plain_calls);
+        (*this).plain_calls.prefix_inc();
         return ((value) + (1));
     }
     pub unsafe fn get_2_int(this: *const Self, mut value: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*(&raw const (*this).const_calls).cast_mut()),
-        );
+        (*(&raw const (*this).const_calls).cast_mut()).prefix_inc();
         return ((value) + (2));
     }
 }
@@ -358,15 +342,11 @@ pub static mut rvalue_calls_21: std::cell::LazyCell<i32> =
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub unsafe fn get_1_int(this: *mut Self, mut value: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut lvalue_calls_20)).prefix_inc();
         return ((value) + (3));
     }
     pub unsafe fn get_2_int(this: *mut Self, mut value: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut rvalue_calls_21)).prefix_inc();
         return ((value) + (4));
     }
 }
@@ -388,9 +368,7 @@ pub static mut friend_calls_23: std::cell::LazyCell<i32> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
 pub unsafe fn shared_friend_24() -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)).prefix_inc();
     return 7;
 }
 #[repr(C)]
@@ -405,15 +383,11 @@ pub static mut library_calls_26: std::cell::LazyCell<i32> =
 pub static mut local_calls_27: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn describe_28(mut amount: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut library_calls_26)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut library_calls_26)).prefix_inc();
     return ((amount) + (10));
 }
 pub unsafe fn describe_29(mut amount: f64) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_calls_27)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut local_calls_27)).prefix_inc();
     return ((amount as i32) + (20));
 }
 pub unsafe fn test_30() {
@@ -432,9 +406,7 @@ pub struct p4_2_class_and_function_share_name_Reading {
     pub value: i32,
 }
 pub unsafe fn Reading_32(mut raw_: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_31)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut function_calls_31)).prefix_inc();
     return ((raw_) + (1));
 }
 pub unsafe fn test_33() {
@@ -468,9 +440,7 @@ pub type p4_3_1_typedef_parameter_redeclares_function_Unit = i32;
 pub const p4_3_1_typedef_parameter_redeclares_function_Unit_single:
     p4_3_1_typedef_parameter_redeclares_function_Unit = 1;
 pub unsafe fn describe_38(mut unit: p4_3_1_typedef_parameter_redeclares_function_Unit) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut unit_calls_37)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut unit_calls_37)).prefix_inc();
     return ((unit as i32) + (20));
 }
 pub unsafe fn test_39() {
@@ -482,9 +452,7 @@ pub unsafe fn test_39() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut unit_calls_37)) == (1)));
 }
 pub unsafe fn describe_40(mut amount: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut int_calls_36)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut int_calls_36)).prefix_inc();
     return ((amount) + (10));
 }
 pub static mut value_calls_41: std::cell::LazyCell<i32> =
@@ -492,15 +460,11 @@ pub static mut value_calls_41: std::cell::LazyCell<i32> =
 pub static mut pointer_calls_42: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn describe_43(mut renamed: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_41)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_41)).prefix_inc();
     return ((renamed) + (10));
 }
 pub unsafe fn describe_44(mut pointer: *mut i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_42)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_42)).prefix_inc();
     return ((*pointer) + (20));
 }
 pub unsafe fn test_45() {
@@ -517,15 +481,11 @@ pub static mut value_calls_46: std::cell::LazyCell<i32> =
 pub static mut pointer_calls_47: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn describe_48(mut value: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_46)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut value_calls_46)).prefix_inc();
     return ((value) + (10));
 }
 pub unsafe fn describe_49(mut pointer: *mut i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_47)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut pointer_calls_47)).prefix_inc();
     return ((*pointer) + (20));
 }
 pub unsafe fn test_50() {
@@ -542,15 +502,11 @@ pub static mut type_parameter_calls_51: std::cell::LazyCell<i32> =
 pub static mut value_parameter_calls_52: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn describe_53(mut value: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut type_parameter_calls_51)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut type_parameter_calls_51)).prefix_inc();
     return ((value) + (10));
 }
 pub unsafe fn describe_54() -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut value_parameter_calls_52)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut value_parameter_calls_52)).prefix_inc();
     return ((3) + (20));
 }
 pub unsafe fn test_55() {
@@ -564,9 +520,7 @@ pub unsafe fn test_55() {
 pub static mut version_calls_56: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn version_58() -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut version_calls_56)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut version_calls_56)).prefix_inc();
     return 2;
 }
 pub static mut revision_57: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 40 });
@@ -584,14 +538,10 @@ pub unsafe fn test_59() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut revision_57)) == (41)));
 }
 pub unsafe fn next_id_60() -> i32 {
-    return TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut last_61)),
-    );
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut last_61)).prefix_inc());
 }
 pub unsafe fn next_id_62() -> i32 {
-    return TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut last_63)),
-    );
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut last_63)).prefix_inc());
 }
 pub unsafe fn test_64() {
     assert!(((next_id_60()) == (1)));

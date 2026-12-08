@@ -63,7 +63,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
+            (i.postfix_inc() as usize),
         )))
         .as_pointer(),)
         {

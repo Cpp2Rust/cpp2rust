@@ -19,9 +19,7 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) == ((*other).value));
     }
     pub unsafe fn operator_ne(this: *const Self, other: *const p1_3_not_equal_Meters) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)).prefix_inc();
         return (((*this).value) != ((*other).value));
     }
 }

@@ -37,7 +37,7 @@ pub fn sum_mixed_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (val as i32);
                 }
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     };
     return total;

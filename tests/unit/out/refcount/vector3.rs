@@ -50,9 +50,9 @@ fn main_0() -> i32 {
         ) {
             let i: Ptr<i32> =
                 Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
-            {
-                i.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-            };
+            i.with_mut(|__v| {
+                __v.prefix_inc();
+            });
         }
     }
     'loop_: for __begin1 in Iterator::new(

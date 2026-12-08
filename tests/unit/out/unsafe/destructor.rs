@@ -16,9 +16,7 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub struct S {}
 impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPostfixIncrement::postfix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
 #[repr(C)]
@@ -141,9 +139,7 @@ pub struct Copied {
 }
 impl Destructible for Copied {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPostfixIncrement::postfix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
 pub static mut order_1: std::cell::LazyCell<[i32; 3]> =
@@ -160,9 +156,8 @@ pub struct Tagged {
 impl Destructible for Tagged {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))
-            [(TrivialPostfixIncrement::postfix_increment(
-                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)),
-            )) as usize] = (*this).tag;
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)).postfix_inc())
+                as usize] = (*this).tag;
     }
 }
 #[repr(C)]

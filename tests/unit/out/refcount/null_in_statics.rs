@@ -58,7 +58,7 @@ fn main_0() -> i32 {
                     .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(({ (*pp_4.with(Value::clone).borrow()).is_null() }));
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
                     .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(({ (*cp_explicit_null_6.with(Value::clone).borrow()).is_null() }));

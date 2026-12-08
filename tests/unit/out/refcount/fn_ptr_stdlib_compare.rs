@@ -67,7 +67,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(({ (((*buf.borrow())[(i) as usize] as i32) == 0) }));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -124,7 +124,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(({ (((*buf.borrow())[(i) as usize] as i32) == (('X' as i8) as i32)) }));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {

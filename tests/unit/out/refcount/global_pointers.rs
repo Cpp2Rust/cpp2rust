@@ -67,7 +67,7 @@ fn main_0() -> i32 {
                     .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return 0;

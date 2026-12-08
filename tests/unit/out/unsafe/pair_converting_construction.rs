@@ -145,7 +145,7 @@ impl Observer {
     pub unsafe fn constructor_1(this: *mut Self, c: LvalueRef<Counter>) {
         let c = (c.as_ptr() as *mut Counter);
         (&raw mut (*this).seen).write((*c).hits);
-        TrivialPostfixIncrement::postfix_increment(&mut (*c).hits);
+        (*c).hits.postfix_inc();
     }
 }
 impl Tag {
@@ -171,7 +171,7 @@ impl Name {
         let mut s = (s.as_ptr() as *const libc::c_char);
         (&raw mut (*this).len).write(0);
         'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
-            TrivialPrefixIncrement::prefix_increment(&mut (*this).len);
+            (*this).len.prefix_inc();
         }
     }
 }

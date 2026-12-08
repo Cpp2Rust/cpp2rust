@@ -13,7 +13,7 @@ thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
-    scaled_calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*scaled_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (amount * 10);
 }
 pub fn total_3(mut base: i32) -> i32 {
@@ -34,9 +34,7 @@ thread_local!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
-    return (next_ticket_calls_5
-        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()))
-        * 100);
+    return ((*(*next_ticket_calls_5.with(Value::clone).borrow_mut()).prefix_inc()) * 100);
 }
 pub fn issue_7(mut ticket: i32) -> i32 {
     return ticket;
@@ -111,8 +109,7 @@ thread_local!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
-    return defaults_evaluated_12
-        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*defaults_evaluated_12.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
@@ -175,14 +172,7 @@ pub fn test_17() {
     assert!((({ combine_14(3, 9,) }) == 309));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 2));
     let mut first: i32 = 0;
-    assert!(
-        (({
-            combine_14(
-                TrivialPrefixIncrement::prefix_increment(&mut first),
-                ({ count_default_13() }),
-            )
-        }) == 103)
-    );
+    assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
     assert!((first == 1));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
     object!(

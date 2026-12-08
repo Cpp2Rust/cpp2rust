@@ -47,7 +47,7 @@ thread_local!(
     pub static counter_3: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn next_counter_4() -> i32 {
-    return counter_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*counter_3.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(((array_elem!(s_0.with(|v| v.as_pointer()), tail, i).read()) == 0));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     {
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!((((array_elem!(s_0.with(|v| v.as_pointer()), buf, i).read()) as i32) == 0));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut a: [i32; 10] = [0_i32; 10];
@@ -80,7 +80,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!((a[(i) as usize] == 0));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut seven: [i32; 4] = [7, 0_i32, 0_i32, 0_i32];
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!((seven[(i) as usize] == 0));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
@@ -102,7 +102,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!((b[(i) as usize] == 0));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut d: [f64; 4] = [-0_f64, 0_f64, 0_f64, 0_f64];

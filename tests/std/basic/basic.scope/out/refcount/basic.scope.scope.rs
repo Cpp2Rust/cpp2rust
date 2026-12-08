@@ -31,7 +31,7 @@ pub fn test_3() {
     assert!((measure == 5));
 }
 pub fn measure_4() -> i32 {
-    function_calls_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*function_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
 pub type p2_11_unscoped_enumerator_in_both_scopes_Direction = u32;
@@ -80,7 +80,7 @@ thread_local!(
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub fn bump() {
-        count_6.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*count_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_7() {
@@ -194,15 +194,15 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
 }
 impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub fn get_1(this: Ptr<Self>) -> i32 {
-        {
-            field!(this, plain_calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, plain_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return 1;
     }
     pub fn get_2(this: Ptr<Self>) -> i32 {
-        {
-            field!(this, const_calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, const_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -256,12 +256,11 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         self_: Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>,
         mut amount: i32,
     ) -> i32 {
-        explicit_calls_13
-            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
     pub fn pick_2(this: Ptr<Self>, mut amount: i32) -> i32 {
-        rvalue_calls_14.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
         return ((this.with(|__s| __s.base) + amount) + 100);
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -312,11 +311,11 @@ thread_local!(
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub fn get_1(this: Ptr<Self>) -> i32 {
-        lvalue_calls_16.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*lvalue_calls_16.with(Value::clone).borrow_mut()).prefix_inc();
         return 3;
     }
     pub fn get_2(this: Ptr<Self>) -> i32 {
-        rvalue_calls_17.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*rvalue_calls_17.with(Value::clone).borrow_mut()).prefix_inc();
         return 4;
     }
 }
@@ -369,15 +368,15 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         this.write(<Self as Default>::default());
     }
     pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
-        {
-            field!(this, plain_calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, plain_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return (value + 1);
     }
     pub fn get_2_int(this: Ptr<Self>, mut value: i32) -> i32 {
-        {
-            field!(this, const_calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, const_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return (value + 2);
     }
 }
@@ -431,11 +430,11 @@ thread_local!(
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
-        lvalue_calls_20.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*lvalue_calls_20.with(Value::clone).borrow_mut()).prefix_inc();
         return (value + 3);
     }
     pub fn get_2_int(this: Ptr<Self>, mut value: i32) -> i32 {
-        rvalue_calls_21.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*rvalue_calls_21.with(Value::clone).borrow_mut()).prefix_inc();
         return (value + 4);
     }
 }
@@ -470,7 +469,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
 pub fn shared_friend_24() -> i32 {
-    friend_calls_23.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*friend_calls_23.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
@@ -487,11 +486,11 @@ thread_local!(
     pub static local_calls_27: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_28(mut amount: i32) -> i32 {
-    library_calls_26.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*library_calls_26.with(Value::clone).borrow_mut()).prefix_inc();
     return (amount + 10);
 }
 pub fn describe_29(mut amount: f64) -> i32 {
-    local_calls_27.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*local_calls_27.with(Value::clone).borrow_mut()).prefix_inc();
     return ((amount as i32) + 20);
 }
 pub fn test_30() {
@@ -512,7 +511,7 @@ pub struct p4_2_class_and_function_share_name_Reading {
     pub value: i32,
 }
 pub fn Reading_32(mut raw_: i32) -> i32 {
-    function_calls_31.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*function_calls_31.with(Value::clone).borrow_mut()).prefix_inc();
     return (raw_ + 1);
 }
 pub fn test_33() {
@@ -551,7 +550,7 @@ pub type p4_3_1_typedef_parameter_redeclares_function_Unit = i32;
 pub const p4_3_1_typedef_parameter_redeclares_function_Unit_single:
     p4_3_1_typedef_parameter_redeclares_function_Unit = 1;
 pub fn describe_38(mut unit: p4_3_1_typedef_parameter_redeclares_function_Unit) -> i32 {
-    unit_calls_37.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*unit_calls_37.with(Value::clone).borrow_mut()).prefix_inc();
     return ((unit as i32) + 20);
 }
 pub fn test_39() {
@@ -563,7 +562,7 @@ pub fn test_39() {
     assert!((unit_calls_37.with(|rc| *rc.borrow()) == 1));
 }
 pub fn describe_40(mut amount: i32) -> i32 {
-    int_calls_36.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*int_calls_36.with(Value::clone).borrow_mut()).prefix_inc();
     return (amount + 10);
 }
 thread_local!(
@@ -573,11 +572,11 @@ thread_local!(
     pub static pointer_calls_42: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_43(mut renamed: i32) -> i32 {
-    value_calls_41.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*value_calls_41.with(Value::clone).borrow_mut()).prefix_inc();
     return (renamed + 10);
 }
 pub fn describe_44(mut pointer: Ptr<i32>) -> i32 {
-    pointer_calls_42.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*pointer_calls_42.with(Value::clone).borrow_mut()).prefix_inc();
     return ((pointer.read()) + 20);
 }
 pub fn test_45() {
@@ -596,11 +595,11 @@ thread_local!(
     pub static pointer_calls_47: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_48(mut value: i32) -> i32 {
-    value_calls_46.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*value_calls_46.with(Value::clone).borrow_mut()).prefix_inc();
     return (value + 10);
 }
 pub fn describe_49(mut pointer: Ptr<i32>) -> i32 {
-    pointer_calls_47.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*pointer_calls_47.with(Value::clone).borrow_mut()).prefix_inc();
     return ((pointer.read()) + 20);
 }
 pub fn test_50() {
@@ -619,13 +618,11 @@ thread_local!(
     pub static value_parameter_calls_52: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn describe_53(mut value: i32) -> i32 {
-    type_parameter_calls_51
-        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*type_parameter_calls_51.with(Value::clone).borrow_mut()).prefix_inc();
     return (value + 10);
 }
 pub fn describe_54() -> i32 {
-    value_parameter_calls_52
-        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*value_parameter_calls_52.with(Value::clone).borrow_mut()).prefix_inc();
     return (3 + 20);
 }
 pub fn test_55() {
@@ -640,7 +637,7 @@ thread_local!(
     pub static version_calls_56: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn version_58() -> i32 {
-    version_calls_56.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*version_calls_56.with(Value::clone).borrow_mut()).prefix_inc();
     return 2;
 }
 thread_local!(
@@ -656,10 +653,10 @@ pub fn test_59() {
     assert!((revision_57.with(|rc| *rc.borrow()) == 41));
 }
 pub fn next_id_60() -> i32 {
-    return last_61.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*last_61.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn next_id_62() -> i32 {
-    return last_63.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*last_63.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn test_64() {
     assert!((({ next_id_60() }) == 1));

@@ -19,7 +19,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 total += { (*guard.borrow()).ap.clone() }.with_mut(|__v| __v.arg::<i32>());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return total;
@@ -59,7 +59,7 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 total += cursor.ap.with_mut(|__v| __v.arg::<i32>());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     };
     return total;

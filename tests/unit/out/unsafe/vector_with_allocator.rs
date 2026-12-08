@@ -147,7 +147,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((*CxxVector::element((&mut v3).bind_lvalue(), (i as usize))) == (1)));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| Constructor::constructor((v6), (s2 , (&mut 2_f64 ).bind_lvalue_const())) );
@@ -158,7 +158,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((*CxxVector::element((&mut v6).bind_lvalue(), (i as usize))) == (2_f64)));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut p1: *const f64 = (CxxVector::data((&mut v6).bind_lvalue())).cast_const();
@@ -171,7 +171,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*p2) == (99)));
     assert!(((*CxxVector::element((&mut v3).bind_lvalue(), 0_usize)) == (99)));
     assert!(((*CxxVector::element((&mut v3).bind_lvalue(), 1_usize)) == (1)));
-    TrivialPrefixIncrement::prefix_increment(&mut p2);
+    p2.prefix_inc();
     (*p2) = 98;
     assert!(((*CxxVector::element((&mut v3).bind_lvalue(), 0_usize)) == (99)));
     assert!(((*CxxVector::element((&mut v3).bind_lvalue(), 1_usize)) == (98)));

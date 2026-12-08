@@ -10,13 +10,9 @@ thread_local!(
     pub static g_cursor_0: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(Ptr::<Ptr<i32>>::null()));
 );
 pub fn advance_1() -> i32 {
-    {
-        let _ptr = (*g_cursor_0.with(Value::clone).borrow()).clone();
-        let mut __v = _ptr.read();
-        let __r = TrivialPrefixIncrement::prefix_increment(&mut __v);
-        _ptr.write(__v);
-        __r
-    };
+    (*g_cursor_0.with(Value::clone).borrow()).with_mut(|__v| {
+        __v.prefix_inc();
+    });
     return 10;
 }
 #[derive(Clone, CppRecord, VaArg, Trivial)]

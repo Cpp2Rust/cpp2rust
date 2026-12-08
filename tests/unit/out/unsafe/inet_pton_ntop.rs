@@ -53,9 +53,7 @@ pub unsafe fn test_s6_addr_access_0() {
     );
     ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] =
         ((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) + 4) as u8;
-    TrivialPostfixIncrement::postfix_increment(
-        &mut ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(15) as usize],
-    );
+    ((*(ap as *mut ::libc::in6_addr)).s6_addr)[(15) as usize].postfix_inc();
     assert!(((((*(&mut addr as *mut ::libc::in6_addr)).s6_addr)[(15) as usize] as i32) == (6)));
     let mut bytes: *mut u8 = ((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr();
     (*bytes.offset((2) as isize)) = 7_u8;

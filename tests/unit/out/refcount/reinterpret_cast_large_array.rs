@@ -20,7 +20,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(arr, i).write(0_u32);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     elem!(arr, (N - 1)).write(3148519816_u32);

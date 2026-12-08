@@ -35,29 +35,21 @@ impl LifetimeTracked {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).uses).write(0);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
     pub unsafe fn use_(this: *const Self) {
-        TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*this).uses).cast_mut()));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)),
-        );
+        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
 pub static mut matching_case_runs_4: std::cell::LazyCell<i32> =
@@ -80,9 +72,7 @@ impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
 operators!(
@@ -144,17 +134,15 @@ pub unsafe fn test_7() {
                 )
             } {
                 __v if __v == 2 => {
-                    TrivialPrefixIncrement::prefix_increment(
-                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_4)),
-                    );
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_4))
+                        .prefix_inc();
                     assert!(((selector.value) == (2)));
                     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (0)));
                     break 'switch;
                 }
                 _ => {
-                    TrivialPrefixIncrement::prefix_increment(
-                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut other_case_runs_5)),
-                    );
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut other_case_runs_5))
+                        .prefix_inc();
                     break 'switch;
                 }
             }
@@ -177,9 +165,8 @@ pub unsafe fn test_10() {
         'switch: {
             match { selector } {
                 __v if __v == 2 => {
-                    TrivialPrefixIncrement::prefix_increment(
-                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_8)),
-                    );
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_8))
+                        .prefix_inc();
                     LifetimeTracked::use_(&raw const guard);
                     assert!(((guard.uses) == (1)));
                     assert!(((selector) == (2)));
@@ -187,9 +174,8 @@ pub unsafe fn test_10() {
                     break 'switch;
                 }
                 _ => {
-                    TrivialPrefixIncrement::prefix_increment(
-                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut other_case_runs_9)),
-                    );
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut other_case_runs_9))
+                        .prefix_inc();
                     break 'switch;
                 }
             }
@@ -223,7 +209,7 @@ pub unsafe fn classify_11(mut x: i32) -> i32 {
             }
         }
     };
-    'loop_: while ((TrivialPostfixDecrement::postfix_decrement(&mut x)) > (0)) {
+    'loop_: while ((x.postfix_dec()) > (0)) {
         std::hint::cold_path();
         {
             r += 10;

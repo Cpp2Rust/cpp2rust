@@ -35,7 +35,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
 pub fn test_3() {
-    count_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*count_0.with(Value::clone).borrow_mut()).prefix_inc();
     assert!((count_0.with(|rc| *rc.borrow()) == 1));
     assert!((count_1.with(|rc| *rc.borrow()) == 0));
     assert!((count_2.with(|rc| *rc.borrow()) == 0));

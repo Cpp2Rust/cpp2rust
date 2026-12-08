@@ -11,8 +11,8 @@ pub fn deref_0(mut p: Ptr<i32>) -> i32 {
 }
 pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     let mut c: i32 = 0;
-    'loop_: while ((TrivialPostfixIncrement::postfix_increment(&mut s).read()) != 0) {
-        TrivialPrefixIncrement::prefix_increment(&mut c);
+    'loop_: while ((s.postfix_inc().read()) != 0) {
+        c.prefix_inc();
     }
     return c;
 }

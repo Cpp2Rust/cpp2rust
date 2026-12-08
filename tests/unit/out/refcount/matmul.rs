@@ -42,11 +42,11 @@ pub fn matalloc_0(
                             })
                             .write(e);
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     __return.write(m.take());
@@ -102,7 +102,7 @@ pub fn matmul_1(
                                             })
                                             .read()));
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut k);
+                                    k.prefix_inc();
                                 }
                             }
                             ({
@@ -114,11 +114,11 @@ pub fn matmul_1(
                             })
                             .write(sum);
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     __return.write((*m3.borrow_mut()).take());

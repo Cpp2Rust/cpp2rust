@@ -48,9 +48,7 @@ impl S {
         return (this).clone();
     }
     pub fn inc(this: Ptr<Self>) -> Ptr<S> {
-        {
-            field!(this, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        };
+        field!(this, a_).with_mut(|__v| __v.postfix_inc());
         return (this).clone();
     }
     pub fn set_from_this(this: Ptr<Self>) {
@@ -103,9 +101,7 @@ impl S {
     }
 }
 pub fn bump_0(mut p: Ptr<S>) {
-    {
-        field!(p, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!(p, a_).with_mut(|__v| __v.postfix_inc());
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
@@ -129,14 +125,10 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: Ptr<S> = ({ S::returns_this_reference(s.as_pointer()) });
-    {
-        field!(ref_, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 2));
     let mut ptr: Ptr<S> = ({ S::returns_this_pointer(s.as_pointer()) });
-    {
-        field!(ptr, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!(ptr, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 3));
     ({ S::inc(({ S::inc(({ S::inc(s.as_pointer()) })) })) });
     assert!(({ (*s.borrow()).a_ } == 6));
@@ -145,10 +137,7 @@ fn main_0() -> i32 {
     assert!((({ S::twice(s.as_pointer(),) }) == 14));
     ({ S::link(s.as_pointer()) });
     assert!(({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }));
-    {
-        field!({ (*s.borrow()).self__.clone() }, a_)
-            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!({ (*s.borrow()).self__.clone() }, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 8));
     ({ S::bump_me(s.as_pointer()) });
     assert!(({ (*s.borrow()).a_ } == 9));
@@ -165,9 +154,7 @@ fn main_0() -> i32 {
         __p
     };
     let mut q: Ptr<S> = ({ S::returns_this_pointer((p).clone()) });
-    {
-        field!(q, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!(q, a_).with_mut(|__v| __v.postfix_inc());
     assert!((p.with(|__s| __s.a_) == 2));
     p.delete();
     let mut h: Ptr<S> = {

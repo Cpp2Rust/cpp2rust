@@ -345,7 +345,7 @@ fn main_0() -> i32 {
                     })
                 };
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     CxxVector::pop_back((v2.as_pointer()).bind_lvalue());
@@ -372,7 +372,7 @@ fn main_0() -> i32 {
                         == 1)
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(v4, CxxVector<Ptr<i32>>, |v4| Constructor::constructor(
@@ -389,7 +389,7 @@ fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(v5, CxxVector<Ptr<i32>>, |v5| Constructor::constructor(
@@ -406,7 +406,7 @@ fn main_0() -> i32 {
                         .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(v6, CxxVector<f64>, |v6| Constructor::constructor(
@@ -426,7 +426,7 @@ fn main_0() -> i32 {
                         == 2_f64)
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(v7, CxxVector<(Value<Ptr<i32>>, Value<i32>)>, |v7| {
@@ -457,7 +457,7 @@ fn main_0() -> i32 {
                     })
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut p1: Ptr<f64> = CxxVector::data((v6.as_pointer()).bind_lvalue());
@@ -470,7 +470,7 @@ fn main_0() -> i32 {
     assert!(((p2.read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 1));
-    TrivialPrefixIncrement::prefix_increment(&mut p2);
+    p2.prefix_inc();
     p2.write(98);
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 98));

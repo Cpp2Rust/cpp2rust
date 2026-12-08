@@ -28,7 +28,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     elem!(arr, i).write((i * 10));
                 }
-                TrivialPostfixIncrement::postfix_increment(&mut i);
+                i.postfix_inc();
             }
         }
         assert!(((elem!(arr, 0).read()) == 0));
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(((elem!(zeros, i).read()) == 0));
                 }
-                TrivialPostfixIncrement::postfix_increment(&mut i);
+                i.postfix_inc();
             }
         }
         libcc2rs::c_free((zeros).to_any());
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     elem!(arr, i).write((i * 10));
                 }
-                TrivialPostfixIncrement::postfix_increment(&mut i);
+                i.postfix_inc();
             }
         }
         assert!(((elem!(arr, 0).read()) == 0));
@@ -120,7 +120,7 @@ fn main_0() -> i32 {
                 'for_body: {
                     assert!(((elem!(zeros, i).read()) == 0));
                 }
-                TrivialPostfixIncrement::postfix_increment(&mut i);
+                i.postfix_inc();
             }
         }
         ({ pfree.call((zeros).to_any()) });

@@ -33,9 +33,7 @@ pub static mut k_2: std::cell::LazyCell<[i32; 8]> =
     std::cell::LazyCell::new(|| unsafe { [3, 0, 4, 0_i32, 0_i32, 0_i32, 0_i32, 0_i32] });
 pub static mut counter_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn next_counter_4() -> i32 {
-    return TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_3)),
-    );
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_3)).prefix_inc());
 }
 pub fn main() {
     unsafe {
@@ -54,7 +52,7 @@ unsafe fn main_0() -> i32 {
                         == (0))
                 );
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     {
@@ -67,7 +65,7 @@ unsafe fn main_0() -> i32 {
                         == (0))
                 );
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut a: [i32; 10] = [0_i32; 10];
@@ -77,7 +75,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((a[(i) as usize]) == (0)));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut seven: [i32; 4] = [7, 0_i32, 0_i32, 0_i32];
@@ -88,7 +86,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((seven[(i) as usize]) == (0)));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut b: [i32; 6] = [1, 0, 2, 0_i32, 0_i32, 0_i32];
@@ -101,7 +99,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((b[(i) as usize]) == (0)));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut d: [f64; 4] = [-0_f64, 0_f64, 0_f64, 0_f64];

@@ -21,7 +21,7 @@ pub fn scan_0(mut n: i32) -> i32 {
                                 goto!('next);
                             }
                             total += 1;
-                            TrivialPostfixIncrement::postfix_increment(&mut j);
+                            j.postfix_inc();
                         }
                         total += 100;
                     }
@@ -30,7 +30,7 @@ pub fn scan_0(mut n: i32) -> i32 {
                     }
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return total;

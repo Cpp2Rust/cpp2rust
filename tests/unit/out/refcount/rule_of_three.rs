@@ -36,10 +36,10 @@ impl Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        alive_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_pointer();
@@ -51,16 +51,16 @@ impl Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        alive_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
-        copies_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for Buffer {
     fn destroy(this: Ptr<Self>) {
-        alive_0.with(|rc| TrivialPrefixDecrement::prefix_decrement(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
@@ -76,10 +76,10 @@ impl CopyAssignable for Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        copies_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
@@ -91,7 +91,7 @@ pub fn sum_2(b: Ptr<Buffer>) -> i32 {
             'for_body: {
                 s += (array_elem!(b, data, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;

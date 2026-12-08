@@ -11,9 +11,7 @@ pub static mut scaled_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn scaled_2(mut amount: i32) -> i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)).prefix_inc();
     return ((amount) * (10));
 }
 pub unsafe fn total_3(mut base: i32) -> i32 {
@@ -37,9 +35,8 @@ pub unsafe fn test_4() {
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn next_ticket_6() -> i32 {
-    return ((TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)),
-    )) * (100));
+    return ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)).prefix_inc())
+        * (100));
 }
 pub unsafe fn issue_7(mut ticket: i32) -> i32 {
     return ticket;
@@ -100,9 +97,7 @@ pub unsafe fn test_11() {
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn count_default_13() -> i32 {
-    return TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)),
-    );
+    return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)).prefix_inc());
 }
 pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return (((first) * (100)) + (second));
@@ -159,12 +154,7 @@ pub unsafe fn test_17() {
     assert!(((combine_14(3, 9,)) == (309)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (2)));
     let mut first: i32 = 0;
-    assert!(
-        ((combine_14(
-            TrivialPrefixIncrement::prefix_increment(&mut first),
-            count_default_13(),
-        )) == (103))
-    );
+    assert!(((combine_14((*first.prefix_inc()), count_default_13(),)) == (103)));
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
     object!(

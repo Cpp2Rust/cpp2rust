@@ -76,10 +76,10 @@ impl MinHeap {
                 left: Ptr::<MinHeapNode>::null(),
                 right: Ptr::<MinHeapNode>::null(),
             });
-        return (this.with(|__s| __s.alloc.clone()).decay().offset(
-            ({ field!(this, next).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v)) }
-                as usize),
-        ));
+        return (this
+            .with(|__s| __s.alloc.clone())
+            .decay()
+            .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
     }
     pub fn Heapify(this: Ptr<Self>, mut idx: i32) {
         let mut smallest: i32 = idx;
@@ -141,9 +141,9 @@ impl MinHeap {
             .decay()
             .offset(0_usize)
             .read());
-        {
-            field!(this, size).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
-        };
+        field!(this, size).with_mut(|__v| {
+            __v.prefix_dec();
+        });
         this.with(|__s| __s.arr.clone())
             .decay()
             .offset(0_usize)
@@ -158,9 +158,9 @@ impl MinHeap {
         return out;
     }
     pub fn Insert(this: Ptr<Self>, mut node: Ptr<MinHeapNode>) {
-        {
-            field!(this, size).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, size).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         let mut i: i32 = (this.with(|__s| __s.size) - 1);
         'loop_: while (i != 0)
             && ({ node.with(|__s| __s.freq) } < {
@@ -208,15 +208,10 @@ impl MinHeap {
                     });
                     this.with(|__s| __s.arr.clone())
                         .decay()
-                        .offset(
-                            ({
-                                field!(this, size)
-                                    .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-                            } as usize),
-                        )
+                        .offset((field!(this, size).with_mut(|__v| __v.postfix_inc()) as usize))
                         .write(__rhs);
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -225,7 +220,7 @@ impl MinHeap {
                 'for_body: {
                     ({ MinHeap::Heapify(this.clone(), i) });
                 }
-                TrivialPrefixDecrement::prefix_decrement(&mut i);
+                i.prefix_dec();
             }
         }
     }
@@ -338,12 +333,12 @@ pub fn CollectCode_3(
                     } + { (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read()) }),
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
-    {
-        next.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    next.with_mut(|__v| {
+        __v.prefix_inc();
+    });
 }
 pub fn CollectCodes_4(
     mut root: Ptr<MinHeapNode>,
@@ -439,7 +434,7 @@ fn main_0() -> i32 {
                 ({ (*data.borrow()).decay().offset((i as usize)) }).write(arr1[(i) as usize]);
                 ({ (*freq.borrow()).decay().offset((i as usize)) }).write(arr2[(i) as usize]);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     object!(out, Option<Value<Box<[i32]>>>, |out| ({

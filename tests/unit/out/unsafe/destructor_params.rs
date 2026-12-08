@@ -19,9 +19,7 @@ pub struct S {
 }
 impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
-        TrivialPostfixIncrement::postfix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = (*this).v;
     }
 }

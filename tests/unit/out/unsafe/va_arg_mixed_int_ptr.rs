@@ -23,7 +23,7 @@ pub unsafe fn mixed_args_0(mut count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (*ptr);
                 }
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     };
     return total;

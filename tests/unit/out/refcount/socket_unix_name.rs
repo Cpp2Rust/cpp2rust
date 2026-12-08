@@ -127,11 +127,11 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                         'for_body: {
                             assert!(({ (((*out.borrow())[(j) as usize] as i32) == 165) }));
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

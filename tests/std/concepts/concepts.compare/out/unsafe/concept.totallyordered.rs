@@ -35,27 +35,21 @@ impl p1_each_relation_is_an_operator_Score {
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)).prefix_inc();
         return (((*this).points) > ((*other).points));
     }
     pub unsafe fn operator_le(
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)).prefix_inc();
         return (((*this).points) <= ((*other).points));
     }
     pub unsafe fn operator_ge(
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)).prefix_inc();
         return (((*this).points) >= ((*other).points));
     }
 }
@@ -221,9 +215,7 @@ impl p1_operator_preferred_over_three_way_Level {
         this: *const Self,
         other: *const p1_operator_preferred_over_three_way_Level,
     ) -> bool {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)).prefix_inc();
         return (((*this).depth) > ((*other).depth));
     }
 }

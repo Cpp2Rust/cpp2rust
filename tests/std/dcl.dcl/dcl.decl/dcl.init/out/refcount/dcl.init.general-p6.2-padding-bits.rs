@@ -63,7 +63,7 @@ pub fn check_zero_bytes_4(mut bytes: Ptr<u8>, mut size: u64) {
             'for_body: {
                 assert!((((elem!(bytes, i).read()) as i32) == 0));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

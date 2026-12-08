@@ -32,7 +32,7 @@ impl Counted {
         let other = other.as_pointer();
         field!(this, x).write((other.with(|__s| __s.x) * 2));
         field!(this, y).write((other.with(|__s| __s.y) * 2));
-        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn make_counted_1(__return: Ptr<Counted>) {

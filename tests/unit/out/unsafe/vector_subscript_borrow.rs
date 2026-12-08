@@ -10,9 +10,7 @@ use std::rc::Rc;
 pub static mut next_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn bump_1(mut v: *mut CxxVector<i32>, mut x: i32) -> i32 {
     (*CxxVector::element((v).bind_lvalue(), 0_usize)) += x;
-    return TrivialPostfixIncrement::postfix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut next_0)),
-    );
+    return (*std::cell::LazyCell::force_mut(&mut *&raw mut next_0)).postfix_inc();
 }
 pub fn main() {
     unsafe {
@@ -36,7 +34,7 @@ unsafe fn main_0() -> i32 {
                 (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) =
                     (i).wrapping_mul(2_u32);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     match (
@@ -47,9 +45,7 @@ unsafe fn main_0() -> i32 {
             (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
         }
     };
-    TrivialPostfixIncrement::postfix_increment(
-        &mut (*CxxVector::element((&mut items).bind_lvalue(), 2_usize)),
-    );
+    (*CxxVector::element((&mut items).bind_lvalue(), 2_usize)).postfix_inc();
     assert!(
         (((*CxxVector::element((&mut items).bind_lvalue(), 0_usize)) == (0_u32))
             && ((*CxxVector::element((&mut items).bind_lvalue(), 1_usize)) == (7_u32)))

@@ -27,7 +27,7 @@ impl Destructible for Guard {
 }
 pub unsafe fn step_0(i: *mut i32) {
     libc::printf(c"9 ".as_ptr() as *const libc::c_char);
-    TrivialPrefixIncrement::prefix_increment(&mut (*i));
+    (*i).prefix_inc();
 }
 pub fn main() {
     unsafe {
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
                     Destructible::destroy(__p)
                 });
                 let mut j: i32 = 0;
-                'loop_: while ((TrivialPrefixIncrement::prefix_increment(&mut j)) < (3)) {
+                'loop_: while ((*j.prefix_inc()) < (3)) {
                     let mut inner: Guard = Guard { digit: 5 };
                     let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
                         Destructible::destroy(__p)
@@ -171,7 +171,7 @@ unsafe fn main_0() -> i32 {
                 }
             }
             {
-                TrivialPrefixDecrement::prefix_decrement(&mut i);
+                i.prefix_dec();
                 libc::printf(c"inc%d ".as_ptr() as *const libc::c_char, (condition.digit))
             };
         }
@@ -197,7 +197,7 @@ unsafe fn main_0() -> i32 {
         let mut j: i32 = 0;
         'loop_: while ((j) < (2)) {
             let mut g: Guard = Guard {
-                digit: TrivialPrefixIncrement::prefix_increment(&mut j),
+                digit: (*j.prefix_inc()),
             };
             let _dtor_g =
                 std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });

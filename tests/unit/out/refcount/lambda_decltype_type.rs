@@ -31,12 +31,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
             })
         {
             array_elem!(this, items, i).write((array_elem!(this, items, (i - 1)).read()));
-            TrivialPostfixDecrement::postfix_decrement(&mut i);
+            i.postfix_dec();
         }
         array_elem!(this, items, i).write(v);
-        {
-            field!(this, size).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        };
+        field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
@@ -75,12 +73,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
             })
         {
             array_elem!(this, items, i).write((array_elem!(this, items, (i - 1)).read()));
-            TrivialPostfixDecrement::postfix_decrement(&mut i);
+            i.postfix_dec();
         }
         array_elem!(this, items, i).write(v);
-        {
-            field!(this, size).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        };
+        field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());

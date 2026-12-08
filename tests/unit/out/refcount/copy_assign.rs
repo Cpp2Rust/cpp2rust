@@ -39,7 +39,7 @@ impl CopyAssignable for Partial {
             return (this).clone();
         }
         field!(this, v).write(o.with(|__s| __s.v));
-        assigns_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*assigns_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
@@ -127,7 +127,7 @@ impl CopyCounted {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<CopyCounted>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        copies_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
@@ -187,7 +187,7 @@ impl Swapped {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Swapped>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        swap_copies_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn copy_assign(this: Ptr<Self>, o: ParameterObject<Swapped>) -> Ptr<Swapped> {
         let o = o.as_pointer();

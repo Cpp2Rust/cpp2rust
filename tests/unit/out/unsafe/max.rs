@@ -10,15 +10,11 @@ use std::rc::Rc;
 pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
 pub unsafe fn size_of_2(mut i: i32) -> usize {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return (((i) * (3)) as usize);
 }
 pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
 }
 #[repr(C)]
@@ -39,9 +35,7 @@ impl Bag {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
 operators!(
@@ -259,7 +253,7 @@ unsafe fn main_0() -> i32 {
                     })
                 }) as usize);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(

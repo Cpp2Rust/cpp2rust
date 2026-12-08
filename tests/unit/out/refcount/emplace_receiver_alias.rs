@@ -10,9 +10,9 @@ pub fn select_rows_0(
     mut rows: Ptr<CxxVector<CxxVector<i32>>>,
     mut calls: Ptr<i32>,
 ) -> Ptr<CxxVector<CxxVector<i32>>> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     return rows;
 }
 pub fn main() {

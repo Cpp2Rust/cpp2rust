@@ -49,23 +49,23 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        copyCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn use_(this: Ptr<Self>) {
-        {
-            field!(this, uses).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
-        useCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 thread_local!(
@@ -93,7 +93,7 @@ impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_6.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_7() {
@@ -107,9 +107,9 @@ pub fn test_7() {
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
-            then_runs_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
-            else_runs_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
             assert!(({ (*condition.borrow()).value } == 0));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
         }
@@ -127,11 +127,11 @@ pub fn test_7() {
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
-            then_runs_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
             assert!(({ (*condition.borrow()).value } == 6));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
         } else {
-            else_runs_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
         }
     }
     assert!((then_runs_4.with(|rc| *rc.borrow()) == 1));
@@ -146,10 +146,10 @@ pub fn test_8() {
         let mut index: i32 = 0;
         'loop_: while (index < 3) {
             'for_body: {
-                TrivialPrefixIncrement::prefix_increment(&mut iterations);
+                iterations.prefix_inc();
                 sum += index;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut index);
+            index.prefix_inc();
         }
     }
     assert!((iterations == 3));
@@ -166,7 +166,7 @@ pub fn test_9() {
             'for_body: {
                 object!(scoped, LifetimeTracked::constructor_1());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut index);
+            index.prefix_inc();
         }
     }
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
@@ -233,16 +233,16 @@ pub fn test_12() {
                     let mut index: i32 = 10;
                     'loop_: while (index < 13) {
                         'for_body: {
-                            TrivialPrefixIncrement::prefix_increment(&mut inner_iterations);
+                            inner_iterations.prefix_inc();
                             sum += index;
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut index);
+                        index.prefix_inc();
                     }
                 }
             }
             {
-                TrivialPrefixIncrement::prefix_increment(&mut index);
-                TrivialPrefixIncrement::prefix_increment(&mut outer_iterations)
+                index.prefix_inc();
+                outer_iterations.prefix_inc()
             };
         }
     }
@@ -266,17 +266,14 @@ pub fn test_16() {
             {
                 let mut choice: i32 = 0;
                 if (choice != 0) {
-                    inner_then_runs_13
-                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+                    (*inner_then_runs_13.with(Value::clone).borrow_mut()).prefix_inc();
                 } else {
-                    inner_else_runs_14
-                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+                    (*inner_else_runs_14.with(Value::clone).borrow_mut()).prefix_inc();
                     assert!((choice == 0));
                 }
             }
         } else {
-            outer_else_runs_15
-                .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*outer_else_runs_15.with(Value::clone).borrow_mut()).prefix_inc();
             assert!((choice == 0));
         }
     }

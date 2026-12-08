@@ -27,9 +27,7 @@ impl Tracked {
     pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
@@ -40,9 +38,7 @@ impl CopyAssignable for Tracked {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
         return &mut (*this);
     }
 }

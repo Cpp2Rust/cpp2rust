@@ -26,7 +26,7 @@ fn main_0() -> i32 {
             'for_body: {
                 ({ fill_row_0(grid.decay().offset(i).decay(), ((('a' as i32) + i) as i8)) });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!(({ (((*grid.borrow())[(0) as usize][(0) as usize] as i32) == ('a' as i32)) }));

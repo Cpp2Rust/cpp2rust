@@ -29,14 +29,14 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
         (b.as_pointer())
     }
     .write(v);
-    {
-        if c {
-            (a.as_pointer())
-        } else {
-            (b.as_pointer())
-        }
-        .with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    if c {
+        (a.as_pointer())
+    } else {
+        (b.as_pointer())
+    }
+    .with_mut(|__v| {
+        __v.prefix_inc();
+    });
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
@@ -50,7 +50,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
             'for_body: {
                 CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -118,7 +118,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 });
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

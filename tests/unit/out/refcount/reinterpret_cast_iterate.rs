@@ -22,7 +22,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(({ ((elem!(words, i).read()) as i32) } == { (((i + 1) as u16) as i32) }));
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return 0;

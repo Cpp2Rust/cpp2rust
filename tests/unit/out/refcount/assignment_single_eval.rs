@@ -10,10 +10,7 @@ pub fn test_0() {
     let mut a: [u32; 3] = [10_u32, 20_u32, 30_u32];
     let mut i: i32 = 0;
     {
-        match (
-            { 5_u32 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 5_u32 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_0, __tmp_1) => {
                 (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
             }
@@ -27,10 +24,7 @@ pub fn test_0() {
     );
     i = 0;
     let mut sum: u32 = ({
-        match (
-            { 2_u32 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 2_u32 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_2, __tmp_3) => {
                 (*__tmp_3) = (*__tmp_3).wrapping_add(__tmp_2);
                 (*__tmp_3)
@@ -46,10 +40,7 @@ pub fn test_0() {
     );
     i = 0;
     let mut assigned: u32 = ({
-        match (
-            { 99_u32 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 99_u32 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_4, __tmp_5) => {
                 (*__tmp_5) = __tmp_4;
                 (*__tmp_5)
@@ -119,10 +110,7 @@ pub fn test_1() {
     let mut a: [i16; 3] = [10_i16, 20_i16, 30_i16];
     let mut i: i32 = 0;
     {
-        match (
-            { 5 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 5 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_11, __tmp_12) => {
                 (*__tmp_12) = (((*__tmp_12) as i32) + __tmp_11) as i16;
             }
@@ -136,10 +124,7 @@ pub fn test_1() {
     );
     i = 0;
     let mut sum: i16 = ({
-        match (
-            { 2 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 2 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_13, __tmp_14) => {
                 (*__tmp_14) = (((*__tmp_14) as i32) + __tmp_13) as i16;
                 (*__tmp_14)
@@ -155,10 +140,7 @@ pub fn test_1() {
     );
     i = 0;
     let mut assigned: i16 = ({
-        match (
-            { 99_i16 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 99_i16 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_15, __tmp_16) => {
                 (*__tmp_16) = __tmp_15;
                 (*__tmp_16)
@@ -227,14 +209,11 @@ pub fn test_1() {
 pub fn test_2() {
     let mut a: [i32; 3] = [10, 20, 30];
     let mut i: i32 = 0;
-    a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize] += 5;
+    a[(i.postfix_inc()) as usize] += 5;
     printf!(b"void %d %d %d\n", i, a[(0) as usize], a[(1) as usize]);
     i = 0;
     let mut sum: i32 = ({
-        match (
-            { 2 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 2 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_22, __tmp_23) => {
                 (*__tmp_23) = (*__tmp_23) + __tmp_22;
                 (*__tmp_23)
@@ -250,10 +229,7 @@ pub fn test_2() {
     );
     i = 0;
     let mut assigned: i32 = ({
-        match (
-            { 99 },
-            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
-        ) {
+        match ({ 99 }, &mut (a[(i.postfix_inc()) as usize])) {
             (__tmp_24, __tmp_25) => {
                 (*__tmp_25) = __tmp_24;
                 (*__tmp_25)
@@ -323,7 +299,7 @@ pub fn test_comma_3() {
     {
         match ({ 5_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -336,7 +312,7 @@ pub fn test_comma_3() {
     let mut result: u32 = ({
         match ({ 2_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -355,7 +331,7 @@ pub fn test_comma_3() {
     result = ({
         match ({ 99_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -375,7 +351,7 @@ pub fn test_comma_3() {
     {
         match ({ 5_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -388,7 +364,7 @@ pub fn test_comma_3() {
     result = ({
         match ({ 2_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -407,7 +383,7 @@ pub fn test_comma_3() {
     result = ({
         match ({ 99_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -430,7 +406,7 @@ pub fn test_comma_4() {
     {
         match ({ 5 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -443,7 +419,7 @@ pub fn test_comma_4() {
     let mut result: i16 = ({
         match ({ 2 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -462,7 +438,7 @@ pub fn test_comma_4() {
     result = ({
         match ({ 99_i16 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 x.as_pointer()
             }
         }) {
@@ -482,7 +458,7 @@ pub fn test_comma_4() {
     {
         match ({ 5 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -495,7 +471,7 @@ pub fn test_comma_4() {
     result = ({
         match ({ 2 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -514,7 +490,7 @@ pub fn test_comma_4() {
     result = ({
         match ({ 99_i16 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (p).clone()
             }
         }) {
@@ -583,12 +559,9 @@ pub fn test_reference_members_5() {
     );
     (*index.borrow_mut()) = 0_u32;
     result = ({
-        match (
-            { 1_u32 },
-            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
-                as usize]
-                .value),
-        ) {
+        match ({ 1_u32 }, {
+            (a[((*index.borrow_mut()).postfix_inc()) as usize].value).clone()
+        }) {
             (__tmp_58, __tmp_59) => __tmp_59.with_mut(|__tmp_59| {
                 (*__tmp_59) = (*__tmp_59).wrapping_add(__tmp_58);
                 (*__tmp_59)
@@ -687,12 +660,9 @@ pub fn test_reference_members_7() {
     );
     (*index.borrow_mut()) = 0_i16;
     result = ({
-        match (
-            { 1 },
-            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
-                as usize]
-                .value),
-        ) {
+        match ({ 1 }, {
+            (a[((*index.borrow_mut()).postfix_inc()) as usize].value).clone()
+        }) {
             (__tmp_66, __tmp_67) => __tmp_67.with_mut(|__tmp_67| {
                 (*__tmp_67) = (((*__tmp_67) as i32) + __tmp_66) as i16;
                 (*__tmp_67)
@@ -791,12 +761,9 @@ pub fn test_reference_members_9() {
     );
     (*index.borrow_mut()) = 0;
     result = ({
-        match (
-            { 1 },
-            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
-                as usize]
-                .value),
-        ) {
+        match ({ 1 }, {
+            (a[((*index.borrow_mut()).postfix_inc()) as usize].value).clone()
+        }) {
             (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
                 (*__tmp_75) = (*__tmp_75) + __tmp_74;
                 (*__tmp_75)
@@ -904,19 +871,21 @@ pub fn test_pointer_elements_11() {
     printf!(b"pointer offsets %d\n", (*index.borrow()));
     {
         let __place = &ptrs[((*index.borrow()) - 3) as usize];
-        __place.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        __place.with_mut(|__v| {
+            __v.prefix_inc();
+        })
     };
     {
         let __place = &ptrs[((*index.borrow()) - 4) as usize];
-        __place.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        __place.with_mut(|__v| __v.postfix_inc())
     };
     {
         let __place = elem!(self_, ((*index.borrow()) - 5));
-        __place.with_mut(|__v| TrivialPostfixDecrement::postfix_decrement(__v))
+        __place.with_mut(|__v| __v.postfix_dec())
     };
     let mut value: i32 = {
         let __place = elem!(self_, ((*index.borrow()) - 4));
-        __place.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        __place.with_mut(|__v| __v.prefix_inc().clone())
     };
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
@@ -1497,9 +1466,7 @@ pub fn test_boxed_array_41() {
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            a.decay().offset(
-                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
-            )
+            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
         }) {
             (__tmp_106, __tmp_107) => __tmp_107.with_mut(|__tmp_107| {
                 (*__tmp_107) = (*__tmp_107).wrapping_add(__tmp_106);
@@ -1518,9 +1485,7 @@ pub fn test_boxed_array_41() {
     i = 0;
     result = ({
         match ({ 1_u32 }, {
-            a.decay().offset(
-                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
-            )
+            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
         }) {
             (__tmp_108, __tmp_109) => __tmp_109.with_mut(|__tmp_109| {
                 (*__tmp_109) = __tmp_108;
@@ -1565,9 +1530,7 @@ pub fn test_boxed_array_43() {
     let mut i: i32 = 0;
     let mut result: i16 = ({
         match ({ 1 }, {
-            a.decay().offset(
-                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
-            )
+            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
         }) {
             (__tmp_112, __tmp_113) => __tmp_113.with_mut(|__tmp_113| {
                 (*__tmp_113) = (((*__tmp_113) as i32) + __tmp_112) as i16;
@@ -1586,9 +1549,7 @@ pub fn test_boxed_array_43() {
     i = 0;
     result = ({
         match ({ 1_i16 }, {
-            a.decay().offset(
-                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
-            )
+            a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize])
         }) {
             (__tmp_114, __tmp_115) => __tmp_115.with_mut(|__tmp_115| {
                 (*__tmp_115) = __tmp_114;
@@ -1685,9 +1646,8 @@ pub fn test_local_members_48() {
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             field_ptr!(
-                a.decay().offset({
-                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
-                }),
+                a.decay()
+                    .offset({ (*a.borrow())[(i.postfix_inc()) as usize].key }),
                 value
             )
         }) {
@@ -1708,9 +1668,8 @@ pub fn test_local_members_48() {
     {
         match ({ 1 }, {
             field_ptr!(
-                a.decay().offset({
-                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
-                }),
+                a.decay()
+                    .offset({ (*a.borrow())[(i.postfix_inc()) as usize].key }),
                 promoted
             )
         }) {
@@ -1729,9 +1688,8 @@ pub fn test_local_members_48() {
     result = ({
         match ({ 99_u32 }, {
             field_ptr!(
-                a.decay().offset({
-                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
-                }),
+                a.decay()
+                    .offset({ (*a.borrow())[(i.postfix_inc()) as usize].key }),
                 value
             )
         }) {
@@ -1757,7 +1715,7 @@ pub fn test_global_members_49() {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1796,7 +1754,7 @@ pub fn test_global_members_49() {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1833,7 +1791,7 @@ pub fn test_global_members_49() {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1874,7 +1832,7 @@ pub fn test_static_members_50() {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1913,7 +1871,7 @@ pub fn test_static_members_50() {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1950,7 +1908,7 @@ pub fn test_static_members_50() {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -2589,7 +2547,7 @@ fn main_0() -> i32 {
     let mut result: u32 = ({
         match ({ 5_u32 }, {
             {
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
                 (ref_).clone()
             }
             .offset((0) as isize)
@@ -2642,7 +2600,7 @@ fn main_0() -> i32 {
                 .with(|v| v.decay())
                 .offset(
                     ({
-                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
+                        let __idx0 = (i.postfix_inc()) as usize;
                         let __idx1 = (0) as usize;
                         global_rows_46.with(|rc| rc.borrow()[__idx0][__idx1])
                     }),

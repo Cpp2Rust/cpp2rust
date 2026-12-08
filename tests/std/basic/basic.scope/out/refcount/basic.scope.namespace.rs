@@ -13,14 +13,14 @@ thread_local!(
     pub static inner_calls_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn helper_2() -> i32 {
-    global_calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*global_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return 100;
 }
 pub fn run_3() -> i32 {
     return ({ helper_4() });
 }
 pub fn helper_4() -> i32 {
-    inner_calls_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*inner_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
     return 9;
 }
 pub fn test_5() {
@@ -35,11 +35,11 @@ thread_local!(
     pub static inner_calls_7: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn base_8() -> i32 {
-    global_calls_6.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*global_calls_6.with(Value::clone).borrow_mut()).prefix_inc();
     return 100;
 }
 pub fn base_9() -> i32 {
-    inner_calls_7.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*inner_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
 pub fn twice_11() -> i32 {
@@ -62,7 +62,7 @@ thread_local!(
     pub static count_14: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn next_15() -> i32 {
-    return count_13.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*count_13.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn test_16() {
     assert!((({ next_15() }) == 5));

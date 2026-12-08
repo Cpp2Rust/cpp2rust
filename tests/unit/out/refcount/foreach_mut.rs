@@ -43,7 +43,7 @@ fn main_0() -> i32 {
         let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()
             .read());
-        sum += TrivialPrefixIncrement::prefix_increment(&mut x);
+        sum += (*x.prefix_inc());
     }
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),

@@ -101,7 +101,7 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::at_const(
             ((c).clone()).bind_lvalue_const(),
-            (TrivialPostfixIncrement::postfix_increment(&mut i) as usize)
+            (i.postfix_inc() as usize)
         )
         .read())
             == 1)

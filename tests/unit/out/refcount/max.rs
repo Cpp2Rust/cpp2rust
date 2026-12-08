@@ -13,11 +13,11 @@ thread_local!(
     pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
 );
 pub fn size_of_2(mut i: i32) -> usize {
-    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return ((i * 3) as usize);
 }
 pub fn pick_3(mut i: i32) -> Ptr<i32> {
-    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
@@ -39,7 +39,7 @@ impl Bag {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
-        calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 operators!(
@@ -262,7 +262,7 @@ fn main_0() -> i32 {
                     .read())
                 }) as usize);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));

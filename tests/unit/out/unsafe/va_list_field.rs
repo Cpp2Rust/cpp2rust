@@ -18,7 +18,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 total += (*guard.ap).arg::<i32>();
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return total;
@@ -53,7 +53,7 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 total += (*cursor.ap).arg::<i32>();
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     };
     return total;

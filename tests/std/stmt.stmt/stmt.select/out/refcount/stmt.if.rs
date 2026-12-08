@@ -49,23 +49,23 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        copyCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn use_(this: Ptr<Self>) {
-        {
-            field!(this, uses).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
-        useCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 thread_local!(
@@ -81,9 +81,9 @@ pub fn test_6() {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 0;
         if (choice != 0) {
-            then_runs_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
-            else_runs_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
@@ -97,7 +97,7 @@ pub fn test_6() {
         object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 4;
         if (choice != 0) {
-            then_runs_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+            (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));

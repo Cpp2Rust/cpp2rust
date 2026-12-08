@@ -13,7 +13,7 @@ pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     {
         CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).with_mut(|__v| *__v = *__v + x)
     };
-    return next_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+    return (*next_0.with(Value::clone).borrow_mut()).postfix_inc();
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -38,7 +38,7 @@ fn main_0() -> i32 {
                 CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize))
                     .write((i).wrapping_mul(2_u32));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -50,10 +50,8 @@ fn main_0() -> i32 {
             }),
         }
     };
-    {
-        CxxVector::element((items.as_pointer()).bind_lvalue(), 2_usize)
-            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    CxxVector::element((items.as_pointer()).bind_lvalue(), 2_usize)
+        .with_mut(|__v| __v.postfix_inc());
     assert!(
         (((CxxVector::element((items.as_pointer()).bind_lvalue(), 0_usize).read()) == 0_u32)
             && ((CxxVector::element((items.as_pointer()).bind_lvalue(), 1_usize).read()) == 7_u32))

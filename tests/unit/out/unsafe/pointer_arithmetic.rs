@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
     p = (&mut a[(1) as usize] as *mut i32);
     (*p) += 1;
     assert!(((a[(0) as usize]) == (1)) && ((a[(1) as usize]) == (3)));
-    TrivialPrefixDecrement::prefix_decrement(&mut p);
+    p.prefix_dec();
     (*p) += 1;
     assert!(((a[(0) as usize]) == (2)) && ((a[(1) as usize]) == (3)));
     p = (&mut x as *mut i32);

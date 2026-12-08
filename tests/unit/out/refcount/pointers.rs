@@ -14,14 +14,10 @@ pub struct Test {
 }
 impl Test {
     pub fn inc(this: Ptr<Self>) {
-        {
-            field!(this, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        };
+        field!(this, x).with_mut(|__v| __v.postfix_inc());
     }
     pub fn dec(this: Ptr<Self>) {
-        {
-            field!(this, x).with_mut(|__v| TrivialPostfixDecrement::postfix_decrement(__v))
-        };
+        field!(this, x).with_mut(|__v| __v.postfix_dec());
     }
     pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
         return (field_ptr!(this, x));
@@ -33,7 +29,7 @@ impl Test {
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    TrivialPrefixIncrement::prefix_increment(&mut x);
+    x.prefix_inc();
     ({ Test::update((t).clone(), x, y) });
     x = t.with(|__s| (__s).x);
     y = t.with(|__s| __s.x);

@@ -17,7 +17,7 @@ fn main_0() -> i32 {
             let start: Value<i32> = Rc::new(RefCell::new((*start.borrow())));
         },
         || -> i32 {
-            return { TrivialPostfixIncrement::postfix_increment(&mut (*start.borrow_mut())) };
+            return (*start.borrow_mut()).postfix_inc();
         }
     )));
     assert!(({ (({ (*next.borrow()).call() }) == 5) }));

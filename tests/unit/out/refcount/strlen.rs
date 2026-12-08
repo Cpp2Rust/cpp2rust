@@ -8,10 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn strlen_0(mut ptr: Ptr<i8>) -> u32 {
     let mut count: u32 = 0_u32;
-    'loop_: while (((TrivialPostfixIncrement::postfix_increment(&mut ptr).read()) as i32)
-        != (('\0' as i8) as i32))
-    {
-        TrivialPrefixIncrement::prefix_increment(&mut count);
+    'loop_: while (((ptr.postfix_inc().read()) as i32) != (('\0' as i8) as i32)) {
+        count.prefix_inc();
     }
     return count;
 }

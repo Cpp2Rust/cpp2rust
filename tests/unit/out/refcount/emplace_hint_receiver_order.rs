@@ -11,9 +11,9 @@ pub fn receiver_0(
     mut v: Ptr<CxxVector<i32>>,
     mut calls: Ptr<i32>,
 ) -> Ptr<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(9);
     return m;
 }
@@ -22,9 +22,9 @@ pub fn hint_1(
     mut v: Ptr<CxxVector<i32>>,
     mut calls: Ptr<i32>,
 ) -> BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(7);
     return m.with(|__m: &Map<i32, (Value<i32>, Value<CxxVector<i32>>)>| __m.end());
 }
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
                         .read())
                 );
             }
-            TrivialPrefixDecrement::prefix_decrement(&mut select_receiver);
+            select_receiver.prefix_dec();
         }
     }
     0

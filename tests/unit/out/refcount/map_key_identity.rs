@@ -38,8 +38,7 @@ pub struct Mapped {
 impl Mapped {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(0);
-        default_constructions_0
-            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn main() {
@@ -191,7 +190,7 @@ fn main_0() -> i32 {
                     != 0
             };
         }
-        TrivialPrefixIncrement::prefix_increment(&mut distinct_count);
+        distinct_count.prefix_inc();
     }
     ok = { ((ok as i32) & ((distinct_count == 2_usize) as i32)) != 0 };
     let equivalent_a: Value<Key> = Rc::new(RefCell::new(Key {
@@ -330,7 +329,7 @@ fn main_0() -> i32 {
                         as i32))
                     != 0
             };
-            TrivialPrefixIncrement::prefix_increment(&mut equivalent_count);
+            equivalent_count.prefix_inc();
         }
         ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
     }

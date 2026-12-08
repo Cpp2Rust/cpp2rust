@@ -29,13 +29,12 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     } else {
         (&mut b as *mut i32)
     }) = v;
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*if c {
-            (&mut a as *mut i32)
-        } else {
-            (&mut b as *mut i32)
-        }),
-    );
+    (*if c {
+        (&mut a as *mut i32)
+    } else {
+        (&mut b as *mut i32)
+    })
+    .prefix_inc();
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
@@ -49,7 +48,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
             'for_body: {
                 (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -100,7 +99,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     __v
                 });
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

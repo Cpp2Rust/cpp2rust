@@ -25,16 +25,12 @@ impl Key {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Key>>) {
         let o = (o.as_ptr() as *const Key);
         (&raw mut (*this).k).write((*o).k);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Key>) {
         let o = (o.as_ptr() as *mut Key);
         (&raw mut (*this).k).write((*o).k);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
     pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
         return (((*this).k) < ((*o).k));
@@ -45,9 +41,7 @@ operators!(
     is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
-    TrivialPrefixIncrement::prefix_increment(
-        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)),
-    );
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::constructor_1(__return, k);
     return;
 }

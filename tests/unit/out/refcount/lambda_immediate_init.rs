@@ -52,7 +52,7 @@ thread_local!(
                             'for_body: {
                                 s += i;
                             }
-                            TrivialPostfixIncrement::postfix_increment(&mut i);
+                            i.postfix_inc();
                         }
                     }
                     return s;
@@ -92,9 +92,7 @@ fn main_0() -> i32 {
                 let a: Ptr<i32> = a.as_pointer();
             },
             || -> i32 {
-                {
-                    a.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-                };
+                a.with_mut(|__v| __v.postfix_inc());
                 return ((a.read()) * 10);
             }
         )

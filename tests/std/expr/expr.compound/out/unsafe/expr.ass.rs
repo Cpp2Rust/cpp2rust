@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn next_0(mut pp: *mut *mut i32, calls: *mut i32) -> *mut *mut i32 {
-    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
+    (*calls).prefix_inc();
     return pp;
 }
 pub unsafe fn test_1() {
@@ -53,10 +53,7 @@ pub unsafe fn test_1() {
     assert!(((c) == (12)));
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut i: i32 = 0;
-    (*(match (
-        { 9 },
-        (&mut arr[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize] as *mut i32),
-    ) {
+    (*(match ({ 9 }, (&mut arr[(i.postfix_inc()) as usize] as *mut i32)) {
         (__tmp_11, __tmp_10) => {
             __tmp_10.write(__tmp_11);
             __tmp_10

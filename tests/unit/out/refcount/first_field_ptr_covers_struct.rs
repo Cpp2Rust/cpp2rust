@@ -65,7 +65,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(bz, i).write(1_u8);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!(((p.with(|__s| __s.z) == 16843009) && ((p.with(|__s| __s.in_.b) as i32) == 6)));

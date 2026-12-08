@@ -45,18 +45,16 @@ unsafe fn main_0() -> i32 {
             ((&mut { CxxInitializerList::new([false, false, false,]) }).bind_parameter_object(),)
         ));
         let mut i: i32 = 0;
-        let mut b: bool = *match ((&mut {
-            CxxVector::element(
-                (&mut v).bind_lvalue(),
-                (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
-            )
-        } as *mut *mut bool),)
-        {
-            (__tmp_1,) => {
-                *(*__tmp_1) = true;
-                (*__tmp_1)
-            }
-        };
+        let mut b: bool =
+            *match (
+                (&mut { CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize)) }
+                    as *mut *mut bool),
+            ) {
+                (__tmp_1,) => {
+                    *(*__tmp_1) = true;
+                    (*__tmp_1)
+                }
+            };
         assert!((b) && ((i) == (1)));
     }
     return 0;

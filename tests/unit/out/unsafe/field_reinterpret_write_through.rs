@@ -29,7 +29,7 @@ pub unsafe fn set_bytes_0(mut p: *mut u8, mut n: usize, mut v: u8) {
             'for_body: {
                 (*p.offset((i) as isize)) = v;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
 }
@@ -42,7 +42,7 @@ pub unsafe fn all_bytes_1(mut p: *const u8, mut n: usize, mut v: u8) -> i32 {
                     return 0;
                 }
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return 1;

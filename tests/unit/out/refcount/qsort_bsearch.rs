@@ -50,7 +50,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(({ ((*arr.borrow())[(i) as usize] <= (*arr.borrow())[(i + 1) as usize]) }));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let key: Value<i32> = Rc::new(RefCell::new(7));

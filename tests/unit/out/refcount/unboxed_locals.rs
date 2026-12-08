@@ -10,9 +10,9 @@ pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
 pub fn inc_1(r: Ptr<i32>) {
-    {
-        r.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    r.with_mut(|__v| {
+        __v.prefix_inc();
+    });
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -43,7 +43,7 @@ pub fn sum_3(mut arr: Ptr<i32>, mut n: i32) -> i32 {
             'for_body: {
                 s += (elem!(arr, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;
@@ -52,7 +52,7 @@ pub fn countdown_4(mut n: i32, mut step: i32) -> i32 {
     let mut steps: i32 = 0;
     'loop_: while (n > 0) {
         n -= step;
-        TrivialPostfixIncrement::postfix_increment(&mut steps);
+        steps.postfix_inc();
     }
     return steps;
 }
@@ -78,7 +78,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut plain: i32 = 1;
     plain += 2;
-    TrivialPostfixIncrement::postfix_increment(&mut plain);
+    plain.postfix_inc();
     assert!((plain == 4));
     let mut typed: i32 = (plain + 1);
     assert!((typed == 5));
@@ -88,9 +88,7 @@ fn main_0() -> i32 {
     let ref_: Value<i32> = Rc::new(RefCell::new(1));
     ({ inc_1(ref_.as_pointer()) });
     let alias: Ptr<i32> = ref_.as_pointer();
-    {
-        alias.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    alias.with_mut(|__v| __v.postfix_inc());
     assert!(({ ((*ref_.borrow()) == 3) }));
     let captured: Value<i32> = Rc::new(RefCell::new(7));
     let get: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -105,7 +103,7 @@ fn main_0() -> i32 {
     assert!(({ (({ (*get.borrow()).call() }) == 8) }));
     let mut arr: [i32; 4] = [1, 2, 3, 4];
     arr[(0) as usize] = (arr[(3) as usize] * 2);
-    TrivialPostfixIncrement::postfix_increment(&mut arr[(1) as usize]);
+    arr[(1) as usize].postfix_inc();
     assert!(((arr[(0) as usize] + arr[(1) as usize]) == 11));
     let elem: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
     ({ set_0((elem.decay().offset(1)), 6) });
@@ -155,10 +153,8 @@ fn main_0() -> i32 {
     );
     let __rhs = ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).read()) + 1);
     CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).write(__rhs);
-    {
-        CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)
-            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)
+        .with_mut(|__v| __v.postfix_inc());
     assert!(
         ((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 4_usize)
             && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) == 5))

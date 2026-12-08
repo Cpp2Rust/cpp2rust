@@ -84,7 +84,7 @@ thread_local!(
     pub static thread_local_long_9: Value<i64> = Rc::new(RefCell::new(0_i64));
 );
 pub fn next_count_10() -> i32 {
-    return counter_11.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    return (*(*counter_11.with(Value::clone).borrow_mut()).prefix_inc());
 }
 pub fn test_12() {
     assert!((static_int_2.with(|rc| *rc.borrow()) == 0));
@@ -156,7 +156,7 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
             'for_body: {
                 assert!(((array_elem!(outer, numbers, i).read()) == 0));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -167,7 +167,7 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
                 assert!((array_elem!(outer, inners, i).with(|__s| __s.real) == 0_f64));
                 assert!((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }
@@ -250,7 +250,7 @@ pub fn test_21() {
                     }) == 0)
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -269,11 +269,11 @@ pub fn test_21() {
                                 }) == 0)
                             );
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -299,7 +299,7 @@ pub fn test_21() {
                     } == 0)
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut heap_numbers: Ptr<i32> =
@@ -310,7 +310,7 @@ pub fn test_21() {
             'for_body: {
                 assert!(((elem!(heap_numbers, i).read()) == 0));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     heap_numbers.delete();
@@ -331,7 +331,7 @@ pub struct p7_2_default_initialized_array_S {
 impl p7_2_default_initialized_array_S {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(7);
-        constructed_22.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(
         this: Ptr<Self>,
@@ -339,7 +339,7 @@ impl p7_2_default_initialized_array_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        constructed_22.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]

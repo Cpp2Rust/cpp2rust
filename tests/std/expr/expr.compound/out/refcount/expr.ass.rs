@@ -7,9 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn next_0(mut pp: Ptr<Ptr<i32>>, calls: Ptr<i32>) -> Ptr<Ptr<i32>> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     return (pp).clone();
 }
 pub fn test_1() {
@@ -62,11 +62,7 @@ pub fn test_1() {
     assert!(({ ((*c.borrow()) == 12) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     let mut i: i32 = 0;
-    (match (
-        { 9 },
-        arr.decay()
-            .offset(TrivialPostfixIncrement::postfix_increment(&mut i)),
-    ) {
+    (match ({ 9 }, arr.decay().offset(i.postfix_inc())) {
         (__tmp_11, __tmp_10) => {
             __tmp_10.write(__tmp_11);
             __tmp_10

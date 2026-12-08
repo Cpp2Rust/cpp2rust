@@ -64,7 +64,7 @@ impl Dropped {
 }
 impl Destructible for Dropped {
     fn destroy(this: Ptr<Self>) {
-        drops_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+        (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
 impl Default for Dropped {

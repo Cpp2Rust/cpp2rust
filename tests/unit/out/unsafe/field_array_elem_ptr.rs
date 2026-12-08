@@ -29,7 +29,7 @@ pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
             'for_body: {
                 s += (*p.offset((i) as isize));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;

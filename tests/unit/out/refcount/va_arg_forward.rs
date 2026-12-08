@@ -15,7 +15,7 @@ pub fn inner_0(mut count: i32, ap: Ptr<VaArg>) -> i32 {
             'for_body: {
                 total += (*ap.borrow_mut()).arg::<i32>();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return total;

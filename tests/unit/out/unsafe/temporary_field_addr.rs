@@ -38,7 +38,7 @@ impl Outer {
     }
 }
 pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
-    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
+    (*calls).prefix_inc();
     {
         Constructor::constructor(
             (&raw mut (*__return).values),

@@ -38,10 +38,10 @@ impl Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        alive_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_pointer();
@@ -53,11 +53,11 @@ impl Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        alive_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
-        copies_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Buffer>) {
         let o = o.as_pointer();
@@ -70,17 +70,17 @@ impl Buffer {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         field!(o, size).write(0);
-        alive_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
-        moves_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for Buffer {
     fn destroy(this: Ptr<Self>) {
-        alive_0.with(|rc| TrivialPrefixDecrement::prefix_decrement(&mut *rc.borrow_mut()));
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
@@ -96,10 +96,10 @@ impl CopyAssignable for Buffer {
                 'for_body: {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
-        copies_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
@@ -117,11 +117,11 @@ impl MoveAssignable for Buffer {
                     array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         field!(o, size).write(0);
-        moves_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }

@@ -10,9 +10,9 @@ pub fn select_rows_0(
     mut rows: Ptr<CxxVector<CxxVector<i32>>>,
     mut calls: Ptr<i32>,
 ) -> Ptr<CxxVector<CxxVector<i32>>> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     CxxVector::element(
         (CxxVector::element(((rows).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
         2_usize,
@@ -154,7 +154,7 @@ fn main_0() -> i32 {
                     (*calls.borrow())
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut bound);
+            bound.prefix_inc();
         }
     }
     0

@@ -29,7 +29,7 @@ fn main_0() -> i32 {
             'for_body: {
                 sum += (elem!(arr, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     arr.delete();

@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
                         )))
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return 0;

@@ -19,12 +19,12 @@ impl StructWithCtor {
     pub fn constructor_1(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
         field!(this, x1_).write(x1);
         field!(this, x2_).write(x2);
-        {
-            field!(this, x1_).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
-        {
-            field!(this, x2_).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
-        };
+        field!(this, x1_).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        field!(this, x2_).with_mut(|__v| {
+            __v.prefix_dec();
+        });
     }
     pub fn x1(this: Ptr<Self>) -> Ptr<i32> {
         return field_ptr!(this, x1_);

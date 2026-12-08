@@ -13,9 +13,7 @@ pub fn bar_1(x: Ptr<u32>) {
     x.write((x.read()).wrapping_add(1_u32));
 }
 pub fn inc_2(x: Ptr<i32>) {
-    {
-        x.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    x.with_mut(|__v| __v.postfix_inc());
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
@@ -337,9 +335,9 @@ fn main_0() -> i32 {
     );
     assert!(((p.read()) == 5_u32));
     assert!((x5 == 5_u32));
-    {
-        p.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    p.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
             (__tmp_28,) => {
@@ -617,7 +615,7 @@ fn main_0() -> i32 {
                 .read())
         } == 5_u32)
     );
-    TrivialPrefixIncrement::prefix_increment(&mut k);
+    k.prefix_inc();
     assert!(
         ({
             let __tmp_53: Value<i16> = Rc::new(RefCell::new((k as i16)));
@@ -630,7 +628,7 @@ fn main_0() -> i32 {
                 .read())
         } == 4_u32)
     );
-    TrivialPrefixIncrement::prefix_increment(&mut k);
+    k.prefix_inc();
     assert!(
         ({
             let __tmp_54: Value<i16> = Rc::new(RefCell::new((k as i16)));
@@ -660,7 +658,7 @@ fn main_0() -> i32 {
                     )
                 });
             }
-            TrivialPrefixDecrement::prefix_decrement(&mut i);
+            i.prefix_dec();
         }
     }
     {
@@ -675,7 +673,7 @@ fn main_0() -> i32 {
                     )
                 });
             }
-            TrivialPrefixDecrement::prefix_decrement(&mut i);
+            i.prefix_dec();
         }
     }
     {
@@ -690,7 +688,7 @@ fn main_0() -> i32 {
                     )
                 });
             }
-            TrivialPrefixDecrement::prefix_decrement(&mut i);
+            i.prefix_dec();
         }
     }
     {
@@ -706,7 +704,7 @@ fn main_0() -> i32 {
                 }
                 .write(((i).wrapping_rem(2_u32) != 0));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(
@@ -1119,12 +1117,10 @@ fn main_0() -> i32 {
             }
             .with_mut(|__v| *__v = *__v + 3)
         };
-        {
-            match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
-                (__tmp_78,) => ({ (*t.borrow_mut()).subscript_move(__tmp_78, || 0_i32) }),
-            }
-            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        };
+        match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+            (__tmp_78,) => ({ (*t.borrow_mut()).subscript_move(__tmp_78, || 0_i32) }),
+        }
+        .with_mut(|__v| __v.postfix_inc());
         let r: Ptr<i32> = match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
             (__tmp_79,) => ({ (*t.borrow_mut()).subscript_move(__tmp_79, || 0_i32) }),
         };

@@ -29,7 +29,7 @@ fn main_0() -> i32 {
     let mut iter: Ptr<i32> = (p).clone();
     let mut iters: i32 = 0;
     'loop_: while !(iter).is_null() {
-        TrivialPrefixIncrement::prefix_increment(&mut iters);
+        iters.prefix_inc();
         iter = Ptr::<i32>::null();
     }
     assert!((iters == 1));

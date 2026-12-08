@@ -29,7 +29,7 @@ impl p4_2_elements_from_initializer_clauses_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
@@ -365,7 +365,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        copies_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
@@ -565,7 +565,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        copies_8.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_8.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {

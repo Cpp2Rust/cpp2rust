@@ -17,7 +17,7 @@ thread_local!(
 pub struct S {}
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {
-        global_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+        (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
 #[derive(
@@ -160,7 +160,7 @@ pub struct Copied {
 }
 impl Destructible for Copied {
     fn destroy(this: Ptr<Self>) {
-        global_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+        (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
 thread_local!(
@@ -181,9 +181,9 @@ pub struct Tagged {
 }
 impl Destructible for Tagged {
     fn destroy(this: Ptr<Self>) {
-        (*order_1.with(Value::clone).borrow_mut())[(order_count_2
-            .with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut())))
-            as usize] = this.with(|__s| __s.tag);
+        (*order_1.with(Value::clone).borrow_mut())
+            [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
+            this.with(|__s| __s.tag);
     }
 }
 #[derive(

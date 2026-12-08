@@ -22,8 +22,7 @@ thread_local!(
     pub static bump_2: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                counter_0
-                    .with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+                (*counter_0.with(Value::clone).borrow_mut()).postfix_inc();
                 return counter_0.with(|rc| *rc.borrow());
             }
         })));

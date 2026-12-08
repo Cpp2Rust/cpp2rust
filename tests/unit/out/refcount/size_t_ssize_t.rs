@@ -605,7 +605,7 @@ fn main_0() -> i32 {
             'for_body: {
                 data[(i) as usize] = (((i).wrapping_mul(2_usize)) as i32);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let mut total: usize = 0_usize;
@@ -615,7 +615,7 @@ fn main_0() -> i32 {
             'for_body: {
                 total = { (total).wrapping_add((data[(i) as usize] as usize)) };
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!((total == 56_usize));

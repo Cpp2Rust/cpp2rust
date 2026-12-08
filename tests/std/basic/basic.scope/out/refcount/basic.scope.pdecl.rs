@@ -166,7 +166,7 @@ pub fn test_7() {
     'loop_: for __begin1 in Iterator::new(values.decay(), values.decay().offset((3_i64) as isize)) {
         let mut values: i32 = ((__begin1.read()).read());
         values *= 2;
-        TrivialPrefixIncrement::prefix_increment(&mut steps);
+        steps.prefix_inc();
         sum += values;
     }
     assert!((steps == 3));

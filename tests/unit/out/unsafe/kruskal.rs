@@ -31,10 +31,10 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 .weight)
                     <= ((*pivot).weight))
                 {
-                    TrivialPostfixIncrement::postfix_increment(&mut count);
+                    count.postfix_inc();
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut pidx: i32 = ((start) + (count));
@@ -93,7 +93,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             <= ((*pivot).weight))
         {
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
         'loop_: while (((*(*arr)
             .as_deref()
@@ -102,7 +102,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             > ((*pivot).weight))
         {
-            TrivialPrefixDecrement::prefix_decrement(&mut j);
+            j.prefix_dec();
         }
         if ((i) < (pidx)) && ((j) > (pidx)) {
             tmp = Edge {
@@ -150,8 +150,8 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 v: tmp.v,
                 weight: tmp.weight,
             };
-            TrivialPostfixIncrement::postfix_increment(&mut i);
-            TrivialPostfixDecrement::postfix_decrement(&mut j);
+            i.postfix_inc();
+            j.postfix_dec();
         }
     }
     return pidx;
@@ -191,7 +191,7 @@ impl DisjointSet {
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                         .add((i as usize))) = 1;
                 }
-                TrivialPostfixIncrement::postfix_increment(&mut i);
+                i.postfix_inc();
             }
         }
     }
@@ -349,7 +349,7 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     total_weight += w;
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return total_weight;

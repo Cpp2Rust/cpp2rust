@@ -18,11 +18,11 @@ pub struct SafePointer {
 }
 impl SafePointer {
     pub fn inc(this: Ptr<Self>) {
-        {
-            this.with(|__s| __s.ptr.clone())
-                .as_pointer()
-                .with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        this.with(|__s| __s.ptr.clone())
+            .as_pointer()
+            .with_mut(|__v| {
+                __v.prefix_inc();
+            });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write(None);
@@ -54,9 +54,9 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         x1 = x2.take();
     };
     let mut raw_ptr1: Ptr<i32> = (x1.as_pointer());
-    {
-        raw_ptr1.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    raw_ptr1.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     match (field_ptr!(
         ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
         ptr
@@ -121,7 +121,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 ({ (*x2.borrow()).decay().offset((i as usize)) }).write(1);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     x2.as_pointer().write(
@@ -133,7 +133,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 ({ (*x2.borrow()).decay().offset((i as usize)) }).write(2);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut p2: Ptr<i32> = ({ (*x2.borrow()).decay() });
@@ -143,7 +143,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 assert!(((elem!(p2, i).read()) == 2));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let x3: Value<Option<Value<Box<[Pair]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -157,7 +157,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 ({ (*x3.borrow()).decay().offset((i as usize)) }).write(Pair { x: 1, y: 2 });
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut p3_0: Ptr<Pair> = ({ (*x3.borrow()).decay() });
@@ -171,7 +171,7 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 11));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 12));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     x3.as_pointer().write(
@@ -191,7 +191,7 @@ pub fn RndStuff_2() {
                     y: -2_i32,
                 });
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut p3_1: Ptr<Pair> = ({ (*x3.borrow()).decay() });
@@ -206,7 +206,7 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -11_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -12_i32));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

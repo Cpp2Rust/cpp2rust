@@ -14,7 +14,7 @@ pub fn extract_nth_0(mut n: i32, ap: Ptr<VaArg>) -> i32 {
             'for_body: {
                 (*ap.borrow_mut()).arg::<i32>();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return (*ap.borrow_mut()).arg::<i32>();

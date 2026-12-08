@@ -23,9 +23,7 @@ fn main_0() -> i32 {
                     (i.as_pointer()).bind_lvalue_const(),
                 );
             }
-            {
-                TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()))
-            };
+            (*i.borrow_mut()).prefix_inc();
         }
     }
     let mut sum: i32 = 0;

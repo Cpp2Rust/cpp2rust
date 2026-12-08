@@ -21,7 +21,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(p1, i).write((i as i32));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     let mut out: i32 = (elem!(({ foo_0((p1.offset((1) as isize)),) }), 3).read());

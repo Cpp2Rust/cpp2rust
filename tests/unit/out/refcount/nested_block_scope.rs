@@ -34,7 +34,7 @@ fn main_0() -> i32 {
                 }
                 sum += y;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!((sum == 33));

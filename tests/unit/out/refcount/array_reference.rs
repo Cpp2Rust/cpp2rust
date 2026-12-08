@@ -9,14 +9,14 @@ use std::rc::{Rc, Weak};
 pub fn len_0(s: Ptr<i8>) -> i32 {
     let mut n: i32 = 0;
     'loop_: while (((elem!(s, n).read()) as i32) != (('\0' as i8) as i32)) {
-        TrivialPrefixIncrement::prefix_increment(&mut n);
+        n.prefix_inc();
     }
     return n;
 }
 pub fn len5_1(mut s: Ptr<i8>) -> i32 {
     let mut n: i32 = 0;
     'loop_: while (((elem!(s, n).read()) as i32) != (('\0' as i8) as i32)) {
-        TrivialPrefixIncrement::prefix_increment(&mut n);
+        n.prefix_inc();
     }
     return n;
 }
@@ -30,7 +30,7 @@ pub fn fill_3(a: Ptr<i32>, mut v: i32) {
             'for_body: {
                 elem!(a, i).write(v);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }
@@ -143,7 +143,7 @@ fn main_0() -> i32 {
         Box::new([4, 5, 6]),
     ])));
     let mut p: Ptr<Box<[i32]>> = rows.decay();
-    TrivialPrefixIncrement::prefix_increment(&mut p);
+    p.prefix_inc();
     assert!(({ p.decay() } == { (rows.decay().offset(1).decay().offset(0)) }));
     let r: Ptr<i32> = p.decay();
     assert!(((elem!(r, 0).read()) == 4));

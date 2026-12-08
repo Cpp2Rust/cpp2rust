@@ -27,9 +27,7 @@ impl p4_2_elements_from_initializer_clauses_S {
     ) {
         let other = (other.as_ptr() as *const p4_2_elements_from_initializer_clauses_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
@@ -331,9 +329,7 @@ impl p4_2_array_elements_from_initializer_clauses_S {
     ) {
         let other = (other.as_ptr() as *const p4_2_array_elements_from_initializer_clauses_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_5)).prefix_inc();
     }
 }
 impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
@@ -519,9 +515,7 @@ impl p5_2_remaining_elements_from_empty_list_S {
     ) {
         let other = (other.as_ptr() as *const p5_2_remaining_elements_from_empty_list_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_8)).prefix_inc();
     }
 }
 impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {

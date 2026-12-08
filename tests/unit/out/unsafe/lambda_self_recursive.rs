@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
             let calls: *mut i32 = &mut calls;
         },
         |self_: *mut FnPtr<Generic>, mut n: i32| -> i32 {
-            TrivialPostfixIncrement::postfix_increment(&mut (*calls));
+            (*calls).postfix_inc();
             if ((n) <= (2)) {
                 return 1;
             }
@@ -77,7 +77,7 @@ unsafe fn main_0() -> i32 {
             if ((n) == (0)) {
                 return;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut (*depth));
+            (*depth).postfix_inc();
             ({
                 let _self_: *const FnPtr<Generic> = self_;
                 (*self_)

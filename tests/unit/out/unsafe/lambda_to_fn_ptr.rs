@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
                         'for_body: {
                             s += ap.arg::<i32>();
                         }
-                        TrivialPostfixIncrement::postfix_increment(&mut i);
+                        i.postfix_inc();
                     }
                 };
                 return s;

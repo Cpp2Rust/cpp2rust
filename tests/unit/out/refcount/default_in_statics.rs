@@ -135,7 +135,7 @@ fn main_0() -> i32 {
                     (array_elem!(static_outer_1.with(|v| v.as_pointer()), arr, i).read()).is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
                     .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(({ (*static_foo_3.with(Value::clone).borrow()).s2.clone() }).is_null());
@@ -196,7 +196,7 @@ fn main_0() -> i32 {
                     .is_null()
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     ({ check_local_static_5() });

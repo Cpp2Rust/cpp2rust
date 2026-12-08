@@ -56,7 +56,7 @@ pub fn sum_ref_1(v: Ptr<CxxVector<i32>>) -> i32 {
             'for_body: {
                 s += (CxxVector::element_const(((v).clone()).bind_lvalue_const(), i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;
@@ -78,10 +78,7 @@ fn main_0() -> i32 {
     {
         CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with_mut(|__v| *__v = *__v + 5)
     };
-    {
-        CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)
-            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with_mut(|__v| __v.postfix_inc());
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()) == 4)
@@ -99,11 +96,7 @@ fn main_0() -> i32 {
             == 7)
     );
     let mut i: i32 = 0;
-    CxxVector::element(
-        (v.as_pointer()).bind_lvalue(),
-        (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
-    )
-    .write(3);
+    CxxVector::element((v.as_pointer()).bind_lvalue(), (i.postfix_inc() as usize)).write(3);
     assert!(
         (i == 1) && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 3)
     );

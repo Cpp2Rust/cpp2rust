@@ -31,7 +31,7 @@ impl HasConstexprCtor {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
         let o = o.as_pointer();
         field!(this, m).write(o.with(|__s| __s.m));
-        copyCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 thread_local!(
@@ -77,23 +77,23 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        ctorCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        copyCount_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn use_(this: Ptr<Self>) {
-        {
-            field!(this, uses).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
-        useCount_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        dtorCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*dtorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_5() {
@@ -194,9 +194,7 @@ pub fn test_9() {
             {
                 return {
                     {
-                        left_8.with(|rc| {
-                            TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut())
-                        });
+                        (*left_8.with(Value::clone).borrow_mut()).prefix_inc();
                         ({
                             let __v: Value<HasConstexprCtor> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -364,7 +362,7 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         let o = o.as_pointer();
         field!(this, value).write(o.with(|__s| __s.value));
         field!(this, scratch).write(o.with(|__s| __s.scratch));
-        copies_18.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_19() {
@@ -524,7 +522,7 @@ thread_local!(
     pub static noisy_calls_24: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn noisy_25() -> i32 {
-    noisy_calls_24.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*noisy_calls_24.with(Value::clone).borrow_mut()).prefix_inc();
     return 1;
 }
 pub fn test_26() {
@@ -551,7 +549,7 @@ thread_local!(
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     pub fn constructor_1(this: Ptr<Self>) {
-        t_ctors_27.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_28() {
@@ -579,7 +577,7 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
 impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(3);
-        ctor_calls_29.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
@@ -602,7 +600,7 @@ thread_local!(
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     pub fn constructor_1(this: Ptr<Self>) {
-        m_ctors_32.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
@@ -636,7 +634,7 @@ thread_local!(
 );
 pub fn g_35() {
     {
-        else_runs_34.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*else_runs_34.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_36() {
@@ -651,12 +649,12 @@ thread_local!(
 );
 pub fn g_38(mut _a0: i32) {
     {
-        else_runs_37.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*else_runs_37.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn g_39(mut _a0: i8) {
     {
-        else_runs_37.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*else_runs_37.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_40() {
@@ -672,7 +670,7 @@ thread_local!(
 );
 pub fn g_43() {
     {
-        else_runs_41.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*else_runs_41.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn test_44() {
@@ -687,7 +685,7 @@ thread_local!(
 );
 pub fn g_46() {
     {}
-    g_calls_45.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+    (*g_calls_45.with(Value::clone).borrow_mut()).prefix_inc();
 }
 pub fn test_47() {
     ({ g_46() });
@@ -780,7 +778,7 @@ impl p4_1_pure_virtual_without_definition_HasPureVirtual
     for p4_1_pure_virtual_without_definition_OverridesPureVirtual
 {
     fn f(&mut self) {
-        derived_calls_10.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*derived_calls_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
                 goto_block!({
                     '__entry: {}
                     'outer: {
-                        TrivialPostfixIncrement::postfix_increment(&mut visits);
+                        visits.postfix_inc();
                         {
                             goto_block!({
                                 '__entry: {}
@@ -34,11 +34,11 @@ unsafe fn main_0() -> i32 {
                                 }
                             });
                         }
-                        TrivialPostfixIncrement::postfix_increment(&mut tail);
+                        tail.postfix_inc();
                     }
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!(((visits) == (1)));
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
                             goto_block!({
                                 '__entry: {}
                                 'switch_outer: {
-                                    TrivialPostfixIncrement::postfix_increment(&mut visits);
+                                    visits.postfix_inc();
                                     {
                                         goto_block!({
                                             '__entry: {}
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         });
                                     }
-                                    TrivialPostfixIncrement::postfix_increment(&mut tail);
+                                    tail.postfix_inc();
                                 }
                             });
                         }
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
                     }
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!(((visits) == (1)));

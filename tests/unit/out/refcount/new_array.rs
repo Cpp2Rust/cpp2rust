@@ -14,7 +14,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
             'for_body: {
                 total += (elem!(p, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return total;
@@ -35,7 +35,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(filled, i).write((i + 1));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     if (({ sum_0((filled).clone(), 4) }) != 10) {

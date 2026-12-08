@@ -18,11 +18,11 @@ unsafe fn main_0() -> i32 {
     let mut i: i32 = 0;
     'loop_: while ((i) < (10)) {
         if (((i) % (2)) == (0)) {
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
             continue 'loop_;
         }
-        TrivialPrefixIncrement::prefix_increment(&mut out);
-        TrivialPrefixIncrement::prefix_increment(&mut i);
+        out.prefix_inc();
+        i.prefix_inc();
     }
     {
         let mut j: i32 = 0;
@@ -31,9 +31,9 @@ unsafe fn main_0() -> i32 {
                 if (((i) % (2)) == (0)) {
                     break 'for_body;
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut out);
+                out.prefix_inc();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut j);
+            j.postfix_inc();
         }
     }
     {
@@ -47,26 +47,26 @@ unsafe fn main_0() -> i32 {
                             let mut k3: i32 = 0;
                             'loop_: while ((k3) < (5)) {
                                 if (((((k1) + (k2)) + (k3)) % (2)) == (0)) {
-                                    TrivialPostfixIncrement::postfix_increment(&mut k3);
+                                    k3.postfix_inc();
                                     continue 'loop_;
                                 }
-                                TrivialPrefixIncrement::prefix_increment(&mut out);
-                                TrivialPostfixIncrement::postfix_increment(&mut k3);
+                                out.prefix_inc();
+                                k3.postfix_inc();
                             }
                             if ((((k1) + (k2)) % (2)) == (0)) {
                                 break 'for_body;
                             }
-                            TrivialPrefixIncrement::prefix_increment(&mut out);
+                            out.prefix_inc();
                         }
-                        TrivialPostfixIncrement::postfix_increment(&mut k2);
+                        k2.postfix_inc();
                     }
                 }
                 if (((k1) % (2)) == (0)) {
                     break 'for_body;
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut out);
+                out.prefix_inc();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut k1);
+            k1.postfix_inc();
         }
     }
     assert!(((out) == (81)));

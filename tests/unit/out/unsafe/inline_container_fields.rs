@@ -53,7 +53,7 @@ pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
             'for_body: {
                 s += (*p.offset((i) as isize));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;
@@ -69,11 +69,11 @@ pub unsafe fn fill_1(mut s: *mut State) {
                         'for_body: {
                             (*s).grid[(i) as usize][(j) as usize] = (((i) * (3)) + (j));
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     (&mut (*s)).arr[(1_usize)] = 7;
@@ -93,7 +93,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                     (&mut { (i as i16) }).bind_lvalue_const(),
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     CxxVector::push_back_rvalue(
@@ -124,26 +124,20 @@ impl Counted {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Counted>>) {
         let o = (o.as_ptr() as *const Counted);
         (&raw mut (*this).v).write((*o).v);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Counted>) {
         let o = (o.as_ptr() as *mut Counted);
         (&raw mut (*this).v).write((*o).v);
         (*o).v = -1_i32;
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Counted>>) -> *mut Counted {
         let o = (o.as_ptr() as *const Counted);
         (*this).v = (*o).v;
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
         return &mut (*this);
     }
 }
@@ -152,9 +146,7 @@ impl MoveAssignable for Counted {
         let o = (o.as_ptr() as *mut Counted);
         (*this).v = (*o).v;
         (*o).v = -1_i32;
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
         return &mut (*this);
     }
 }
@@ -196,7 +188,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*h.offset((k) as isize)) += k;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut k);
+            k.prefix_inc();
         }
     }
     (*c) = (((*c) as i32) + 5) as i16;

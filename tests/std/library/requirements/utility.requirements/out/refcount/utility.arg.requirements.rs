@@ -607,7 +607,7 @@ pub struct table29_member_operator_Version {
 }
 impl table29_member_operator_Version {
     pub fn operator_lt(this: Ptr<Self>, other: Ptr<table29_member_operator_Version>) -> bool {
-        less_calls_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*less_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.major) } < { other.with(|__s| __s.major) })
             || (({ this.with(|__s| __s.major) } == { other.with(|__s| __s.major) })
                 && ({ this.with(|__s| __s.minor) } < { other.with(|__s| __s.minor) }));

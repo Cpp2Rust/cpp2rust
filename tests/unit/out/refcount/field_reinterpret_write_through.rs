@@ -40,7 +40,7 @@ pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
             'for_body: {
                 elem!(p, i).write(v);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
 }
@@ -53,7 +53,7 @@ pub fn all_bytes_1(mut p: Ptr<u8>, mut n: usize, mut v: u8) -> i32 {
                     return 0;
                 }
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return 1;

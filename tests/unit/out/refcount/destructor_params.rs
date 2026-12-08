@@ -23,7 +23,7 @@ pub struct S {
 }
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {
-        destroyed_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
+        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }

@@ -14,7 +14,7 @@ pub unsafe fn test_0() {
                 let n: *mut i32 = &mut n;
             },
             || {
-                TrivialPrefixIncrement::prefix_increment(&mut (*n));
+                (*n).prefix_inc();
             }
         );
         increment.call();

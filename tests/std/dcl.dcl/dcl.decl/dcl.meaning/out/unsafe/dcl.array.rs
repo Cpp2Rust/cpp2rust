@@ -63,8 +63,8 @@ pub unsafe fn test_0() {
             .cast::<i32>())
             == (4))
     );
-    TrivialPrefixIncrement::prefix_increment(&mut element);
-    TrivialPrefixIncrement::prefix_increment(&mut element);
+    element.prefix_inc();
+    element.prefix_inc();
     assert!(((element) == (&mut members[(2) as usize] as *mut DataMemberPointer)));
     assert!(
         ((*(&mut obj as *mut p6_array_of_pointers_to_data_members_HasThreeInts)

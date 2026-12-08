@@ -14,7 +14,7 @@ pub fn sum_bytes_0(mut buf: Ptr<i8>, mut len: u32) -> i32 {
             'for_body: {
                 sum += (((elem!(buf, i).read()) as u8) as i32);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return sum;

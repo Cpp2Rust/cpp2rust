@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*m.subscript(&i, || 0_i32)) = i;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*m.subscript(&i, || 0_i32)) = i;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(

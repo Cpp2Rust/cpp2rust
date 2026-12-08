@@ -26,7 +26,7 @@ pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
             'for_body: {
                 curr = (*curr).next;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     return curr;

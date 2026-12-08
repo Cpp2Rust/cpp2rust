@@ -14,10 +14,10 @@ pub struct Test {
 }
 impl Test {
     pub unsafe fn inc(this: *mut Self) {
-        TrivialPostfixIncrement::postfix_increment(&mut (*this).x);
+        (*this).x.postfix_inc();
     }
     pub unsafe fn dec(this: *mut Self) {
-        TrivialPostfixDecrement::postfix_decrement(&mut (*this).x);
+        (*this).x.postfix_dec();
     }
     pub unsafe fn as_ptr(this: *mut Self) -> *mut i32 {
         return (&mut (*this).x as *mut i32);
@@ -29,7 +29,7 @@ impl Test {
 pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
-    TrivialPrefixIncrement::prefix_increment(&mut x);
+    x.prefix_inc();
     Test::update(&raw mut (*t), x, y);
     x = (*t).x;
     y = (*t).x;

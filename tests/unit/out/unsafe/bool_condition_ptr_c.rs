@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
     let mut iter: *mut i32 = p;
     let mut iters: i32 = 0;
     'loop_: while !(iter).is_null() {
-        TrivialPrefixIncrement::prefix_increment(&mut iters);
+        iters.prefix_inc();
         iter = std::ptr::null_mut();
     }
     assert!(((iters) == (1)));

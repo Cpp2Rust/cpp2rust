@@ -14,15 +14,15 @@ pub struct Text {
     pub value: Ptr<Vec<i8>>,
 }
 pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     return (s).clone();
 }
 pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
-    {
-        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    calls.with_mut(|__v| {
+        __v.prefix_inc();
+    });
     __return.write({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
@@ -205,17 +205,16 @@ fn main_0() -> i32 {
     });
     let mut index: usize = 0_usize;
     {
-        (*out.borrow_mut()) = CxxVector::element(
-            (strings.as_pointer()).bind_lvalue(),
-            TrivialPostfixIncrement::postfix_increment(&mut index),
-        )
-        .with(|__s: &Vec<i8>| {
-            let mut __tmp1 = __s
-                [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                .to_vec();
-            __tmp1.push(0);
-            __tmp1
-        });
+        (*out.borrow_mut()) =
+            CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()).with(
+                |__s: &Vec<i8>| {
+                    let mut __tmp1 = __s
+                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                },
+            );
     };
     printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;

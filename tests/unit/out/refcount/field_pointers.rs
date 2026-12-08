@@ -52,10 +52,7 @@ pub struct Outer {
 }
 impl Outer {
     pub fn next(this: Ptr<Self>) -> i32 {
-        return (array_elem!(this, buf, {
-            field!(this, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-        })
-        .read());
+        return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
     }
     pub fn sum(this: Ptr<Self>) -> i32 {
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
@@ -82,9 +79,7 @@ pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
     p.write(value);
 }
 pub fn bump_1(mut o: Ptr<Outer>) -> i32 {
-    {
-        field!(o, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-    };
+    field!(o, x).with_mut(|__v| __v.postfix_inc());
     return 1;
 }
 pub fn main() {
@@ -132,7 +127,7 @@ fn main_0() -> i32 {
             'for_body: {
                 elem!(name, i).write((((('a' as i8) as i32) + i) as i8));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(
@@ -149,8 +144,7 @@ fn main_0() -> i32 {
     (*o.borrow_mut()).cursor = (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize));
     { (*o.borrow()).cursor.clone() }.write(5);
     {
-        { TrivialPostfixIncrement::postfix_increment(&mut (*o.borrow_mut()).cursor) }
-            .with_mut(|__v| *__v = *__v + 1)
+        { (*o.borrow_mut()).cursor.postfix_inc() }.with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)

@@ -49,9 +49,7 @@ fn main_0() -> i32 {
             let counter: Ptr<i32> = counter.as_pointer();
         },
         || {
-            {
-                counter.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
-            };
+            counter.with_mut(|__v| __v.postfix_inc());
         }
     )));
     ({ (*bump.borrow()).call() });

@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((buf[(i) as usize] as i32) == (0)));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((buf[(i) as usize] as i32) == (('X' as libc::c_char) as i32)));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         libc::fclose(stream);
@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((buf[(i) as usize] as i32) == (0)));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         {
@@ -132,7 +132,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((buf[(i) as usize] as i32) == (('X' as libc::c_char) as i32)));
                 }
-                TrivialPrefixIncrement::prefix_increment(&mut i);
+                i.prefix_inc();
             }
         }
         libc::fclose(stream);

@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
                                             (::std::mem::size_of::<[libc::c_char; 5]>() as usize),
                                         ))];
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut i);
+                                    i.prefix_inc();
                                 }
                             }
                             if (shrink != 0) {
@@ -119,13 +119,13 @@ unsafe fn main_0() -> i32 {
                                                     as i32))
                                         );
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut i);
+                                    i.prefix_inc();
                                 }
                             }
                             assert!((((*data.offset((s.len() - 1) as isize)) as i32) == (0)));
-                            TrivialPrefixIncrement::prefix_increment(&mut cases);
+                            cases.prefix_inc();
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut shrink);
+                        shrink.prefix_inc();
                     }
                 }
             }

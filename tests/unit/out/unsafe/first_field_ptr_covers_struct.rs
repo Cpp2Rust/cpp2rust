@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*bz.offset((i) as isize)) = 1_u8;
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     assert!(((((*p).z) == (16843009)) && (((*p).in_.b as i32) == (6))));

@@ -40,7 +40,7 @@ pub fn from_loop_1(mut n: i32) -> i32 {
                         }
                         ret += i;
                     }
-                    TrivialPostfixIncrement::postfix_increment(&mut i);
+                    i.postfix_inc();
                 }
             }
             ret = 999;

@@ -23,7 +23,7 @@ pub fn IncrementAll_0(s: Ptr<StackArray>) {
                     (array_elem!(s, arr, i).read()).with_mut(|__v| *__v = *__v + 1)
                 };
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

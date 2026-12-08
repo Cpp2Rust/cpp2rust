@@ -105,9 +105,7 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub unsafe fn scaled(this: *const Self, mut amount: i32) -> i32 {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut member_calls_7)).prefix_inc();
         return ((amount) * (10));
     }
     pub unsafe fn constructor_1(this: *mut Self) {

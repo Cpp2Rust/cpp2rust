@@ -16,7 +16,7 @@ pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) 
             'for_body: {
                 all.decay().offset((i as usize)).write(element);
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     arr.with_mut(|__b0| {
@@ -27,7 +27,7 @@ pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) ->
     let arr = arr.as_pointer();
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
-    'loop_: while (TrivialPrefixIncrement::prefix_increment(&mut i) < N) {
+    'loop_: while ((*i.prefix_inc()) < N) {
         sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
     }
     return sum;

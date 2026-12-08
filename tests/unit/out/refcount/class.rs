@@ -63,15 +63,15 @@ pub struct Counter {
 }
 impl Counter {
     pub fn Get(this: Ptr<Self>) -> i32 {
-        {
-            field!(this, calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return this.with(|__s| __s.v);
     }
     pub fn operator_eq(this: Ptr<Self>, o: Ptr<Counter>) -> bool {
-        {
-            field!(this, calls).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }

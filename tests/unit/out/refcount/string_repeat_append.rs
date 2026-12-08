@@ -88,7 +88,7 @@ fn main_0() -> i32 {
                                         ))
                                             as usize];
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut i);
+                                    i.prefix_inc();
                                 }
                             }
                             if (shrink != 0) {
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
                                             })
                                         );
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut i);
+                                    i.prefix_inc();
                                 }
                             }
                             assert!(
@@ -129,9 +129,9 @@ fn main_0() -> i32 {
                                     (((elem!(data, ((*s.borrow()).len() - 1)).read()) as i32) == 0)
                                 })
                             );
-                            TrivialPrefixIncrement::prefix_increment(&mut cases);
+                            cases.prefix_inc();
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut shrink);
+                        shrink.prefix_inc();
                     }
                 }
             }

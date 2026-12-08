@@ -23,7 +23,7 @@ fn main_0() -> i32 {
         p.with_mut(|__v| *__v = *__v + 1)
     };
     assert!(({ ((*a.borrow())[(0) as usize] == 1) && ((*a.borrow())[(1) as usize] == 3) }));
-    TrivialPrefixDecrement::prefix_decrement(&mut p);
+    p.prefix_dec();
     {
         p.with_mut(|__v| *__v = *__v + 1)
     };

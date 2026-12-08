@@ -77,7 +77,7 @@ pub unsafe fn check_from_0(
                         == (165))
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

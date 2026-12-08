@@ -28,7 +28,7 @@ impl Counted {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
@@ -79,7 +79,7 @@ impl Ignored {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Ignored>>) {
         let _a0 = _a0.as_pointer();
         field!(this, v).write(-1_i32);
-        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
@@ -142,7 +142,7 @@ impl OutOfLine {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
         let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
-        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl OutOfLine {}
@@ -161,17 +161,17 @@ impl Tracked {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
         field!(this, copied_from).write(0);
-        {
-            field!(o, copied_from).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(o, copied_from).with_mut(|__v| {
+            __v.prefix_inc();
+        });
     }
 }
 impl CopyAssignable for Tracked {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
-        {
-            field!(o, copied_from).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(o, copied_from).with_mut(|__v| {
+            __v.prefix_inc();
+        });
         return (this).clone();
     }
 }
@@ -181,9 +181,9 @@ impl Default for Tracked {
     }
 }
 pub fn touch_1(mut t: Ptr<Tracked>) {
-    {
-        field!(t, copied_from).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-    };
+    field!(t, copied_from).with_mut(|__v| {
+        __v.prefix_inc();
+    });
 }
 pub fn by_value_2(c: ParameterObject<Counted>) -> i32 {
     let c = c.as_pointer();

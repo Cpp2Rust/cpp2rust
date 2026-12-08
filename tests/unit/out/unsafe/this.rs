@@ -46,7 +46,7 @@ impl S {
         return this;
     }
     pub unsafe fn inc(this: *mut Self) -> *mut S {
-        TrivialPostfixIncrement::postfix_increment(&mut (*this).a_);
+        (*this).a_.postfix_inc();
         return &mut (*this);
     }
     pub unsafe fn set_from_this(this: *mut Self) {
@@ -103,7 +103,7 @@ impl S {
     }
 }
 pub unsafe fn bump_0(mut p: *mut S) {
-    TrivialPostfixIncrement::postfix_increment(&mut (*p).a_);
+    (*p).a_.postfix_inc();
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
@@ -126,10 +126,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: *mut S = S::returns_this_reference(&raw mut s);
-    TrivialPostfixIncrement::postfix_increment(&mut (*ref_).a_);
+    (*ref_).a_.postfix_inc();
     assert!(((s.a_) == (2)));
     let mut ptr: *mut S = S::returns_this_pointer(&raw mut s);
-    TrivialPostfixIncrement::postfix_increment(&mut (*ptr).a_);
+    (*ptr).a_.postfix_inc();
     assert!(((s.a_) == (3)));
     S::inc(&raw mut (*S::inc(&raw mut (*S::inc(&raw mut s)))));
     assert!(((s.a_) == (6)));
@@ -138,7 +138,7 @@ unsafe fn main_0() -> i32 {
     assert!(((S::twice(&raw mut s,)) == (14)));
     S::link(&raw mut s);
     assert!(((s.self__) == (&mut s as *mut S)));
-    TrivialPostfixIncrement::postfix_increment(&mut (*s.self__).a_);
+    (*s.self__).a_.postfix_inc();
     assert!(((s.a_) == (8)));
     S::bump_me(&raw mut s);
     assert!(((s.a_) == (9)));
@@ -160,7 +160,7 @@ unsafe fn main_0() -> i32 {
         __p
     };
     let mut q: *mut S = S::returns_this_pointer(&raw mut (*p));
-    TrivialPostfixIncrement::postfix_increment(&mut (*q).a_);
+    (*q).a_.postfix_inc();
     assert!((((*p).a_) == (2)));
     {
         let __p = p;

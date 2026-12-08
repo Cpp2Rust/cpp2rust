@@ -24,7 +24,7 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
                                         }
                                         r += 1;
                                     }
-                                    TrivialPrefixIncrement::prefix_increment(&mut j);
+                                    j.prefix_inc();
                                 }
                             }
                             r += 100;
@@ -37,7 +37,7 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
                     }
                 };
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return r;

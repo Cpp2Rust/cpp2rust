@@ -70,7 +70,7 @@ pub fn fft_3(
                 };
                 w.decay().offset((i as usize)).write(__rhs);
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     let A0: Value<Option<Value<Box<[Complex]>>>> =
@@ -110,7 +110,7 @@ pub fn fft_3(
                     .with(|__s| __s.img),
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     object!(y0, Option<Value<Box<[Complex]>>>, |y0| ({
@@ -171,7 +171,7 @@ pub fn fft_3(
                     img: yk_n2.img,
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut k);
+            k.postfix_inc();
         }
     }
     __return.write(y.take());
@@ -198,7 +198,7 @@ fn main_0() -> i32 {
                     img: 0_f64,
                 });
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     }
     object!(b, Option<Value<Box<[Complex]>>>, |b| ({
@@ -225,7 +225,7 @@ fn main_0() -> i32 {
                         .round()) as i32),
                 );
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     assert!(

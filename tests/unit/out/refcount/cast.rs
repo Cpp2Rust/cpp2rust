@@ -81,7 +81,7 @@ pub fn adjacent_arrays_0() {
     assert!(((last.read()) == 4));
     elem!(end, -2_i32).write(30);
     assert!(({ ((*a.borrow())[(2) as usize] == 30) }));
-    TrivialPrefixDecrement::prefix_decrement(&mut end);
+    end.prefix_dec();
     end.write(40);
     assert!(({ ((*a.borrow())[(3) as usize] == 40) }));
     let mut pb: Ptr<i32> = <Ptr<i32>>::from_int(ib);

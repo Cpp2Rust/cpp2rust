@@ -42,9 +42,9 @@ pub struct Counter {
 }
 impl Counter {
     pub fn inc(this: Ptr<Self>) {
-        {
-            field!(this, n).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
-        };
+        field!(this, n).with_mut(|__v| {
+            __v.prefix_inc();
+        });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -74,7 +74,7 @@ pub fn consume_3(cookie: Ptr<Cookie>) -> i32 {
                 elem!(c.data, i).write(({ (elem!(c.in_, i).read()) } * { c.x }));
                 sum += (elem!(c.data, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     c.x = sum;
@@ -109,7 +109,7 @@ fn main_0() -> i32 {
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = (local.a * 2);
-    TrivialPostfixIncrement::postfix_increment(&mut local.a);
+    local.a.postfix_inc();
     assert!(((local.a + local.b) == 13));
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });

@@ -131,9 +131,7 @@ impl p1_user_written_three_way_Money {
         this: *const Self,
         other: *const p1_user_written_three_way_Money,
     ) -> libcc2rs::StrongOrdering {
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)).prefix_inc();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((*this).cents),
             &((*other).cents),

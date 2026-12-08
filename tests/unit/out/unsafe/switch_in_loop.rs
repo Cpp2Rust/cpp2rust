@@ -31,7 +31,7 @@ pub unsafe fn switch_in_loop_0(mut n: i32) -> i32 {
                 };
                 r += 10;
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return r;

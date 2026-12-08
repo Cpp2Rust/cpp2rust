@@ -20,7 +20,7 @@ pub fn sum_with_copy_0(count: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 sum1 += (*ap.borrow_mut()).arg::<i32>();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     };
     let mut sum2: i32 = 0;
@@ -30,7 +30,7 @@ pub fn sum_with_copy_0(count: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 sum2 += (*aq.borrow_mut()).arg::<i32>();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut i);
+            i.postfix_inc();
         }
     };
     assert!((sum1 == sum2));

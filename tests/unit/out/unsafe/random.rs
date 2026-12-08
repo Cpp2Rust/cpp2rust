@@ -20,8 +20,8 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn method(this: *mut Self) {
-        TrivialPostfixIncrement::postfix_increment(&mut (*this).x);
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).y);
+        (*this).x.postfix_inc();
+        (*this).y.prefix_inc();
         (*this).a[(4) as usize] = 1;
         (*(*this).r) = 1;
         (*this).p = std::ptr::null_mut();
@@ -193,9 +193,9 @@ unsafe fn main_0() -> i32 {
     y1.x = new_y.x;
     let mut i: u32 = 1_u32;
     y1.a[(i) as usize] = -1_i32;
-    TrivialPostfixIncrement::postfix_increment(&mut x1);
-    TrivialPrefixIncrement::prefix_increment(&mut x1);
-    TrivialPostfixIncrement::postfix_increment(&mut y1.x);
+    x1.postfix_inc();
+    x1.prefix_inc();
+    y1.x.postfix_inc();
     (*y1.pair).pair = (&mut y2 as *mut Pair);
     (*(*y1.pair).pair).x = 10;
     Pair::method(&raw mut y1);

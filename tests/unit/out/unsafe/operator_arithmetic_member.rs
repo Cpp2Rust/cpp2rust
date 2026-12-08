@@ -45,21 +45,21 @@ impl S {
         return S { v: -(*this).v };
     }
     pub unsafe fn operator_inc_8(this: *mut Self) -> *mut S {
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).v);
+        (*this).v.prefix_inc();
         return &mut (*this);
     }
     pub unsafe fn operator_post_inc_9(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
-        TrivialPrefixIncrement::prefix_increment(&mut (*this).v);
+        (*this).v.prefix_inc();
         return old;
     }
     pub unsafe fn operator_dec_10(this: *mut Self) -> *mut S {
-        TrivialPrefixDecrement::prefix_decrement(&mut (*this).v);
+        (*this).v.prefix_dec();
         return &mut (*this);
     }
     pub unsafe fn operator_post_dec_11(this: *mut Self, mut _a0: i32) -> S {
         let mut old: S = (*this);
-        TrivialPrefixDecrement::prefix_decrement(&mut (*this).v);
+        (*this).v.prefix_dec();
         return old;
     }
 }

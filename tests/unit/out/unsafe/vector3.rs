@@ -50,7 +50,7 @@ unsafe fn main_0() -> i32 {
         ) {
             let i: *mut i32 =
                 &mut (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
-            TrivialPrefixIncrement::prefix_increment(&mut (*i));
+            (*i).prefix_inc();
         }
     }
     'loop_: for __begin1 in Iterator::new(

@@ -75,7 +75,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
             'for_body: {
                 s += (elem!(p, i).read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     return s;
@@ -91,11 +91,11 @@ pub fn fill_1(mut s: Ptr<State>) {
                         'for_body: {
                             index!(index!(field!(s, grid), i), j).write(((i * 3) + j));
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut j);
+                        j.prefix_inc();
                     }
                 }
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     elem!(field_ref!(s, arr).decay(), 1_usize).write(7);
@@ -128,7 +128,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                     )
                 });
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
     {
@@ -179,20 +179,20 @@ impl Counted {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        copies_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        moves_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        copy_assigns_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
@@ -201,7 +201,7 @@ impl MoveAssignable for Counted {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        move_assigns_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
+        (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
@@ -252,7 +252,7 @@ fn main_0() -> i32 {
                     elem!(h, k).with_mut(|__v| *__v = *__v + k)
                 };
             }
-            TrivialPrefixIncrement::prefix_increment(&mut k);
+            k.prefix_inc();
         }
     }
     c.write({ (((c.read()) as i32) + 5) as i16 });

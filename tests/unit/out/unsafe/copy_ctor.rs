@@ -26,9 +26,7 @@ impl Counted {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Counted>>) {
         let o = (o.as_ptr() as *const Counted);
         (&raw mut (*this).v).write((*o).v);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -77,9 +75,7 @@ impl Ignored {
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Ignored>>) {
         let _a0 = (_a0.as_ptr() as *const Ignored);
         (&raw mut (*this).v).write(-1_i32);
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 #[repr(C)]
@@ -133,9 +129,7 @@ impl OutOfLine {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<OutOfLine>>) {
         let o = (o.as_ptr() as *const OutOfLine);
         (&raw mut (*this).v).write((((*o).v) + (100)));
-        TrivialPrefixIncrement::prefix_increment(
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
-        );
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl OutOfLine {}
@@ -153,13 +147,13 @@ impl Tracked {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).copied_from).write(0);
-        TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*o).copied_from).cast_mut()));
+        (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Tracked {
     unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
-        TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*o).copied_from).cast_mut()));
+        (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
         return &mut (*this);
     }
 }
@@ -169,7 +163,7 @@ impl Default for Tracked {
     }
 }
 pub unsafe fn touch_1(mut t: *const Tracked) {
-    TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*t).copied_from).cast_mut()));
+    (*(&raw const (*t).copied_from).cast_mut()).prefix_inc();
 }
 pub unsafe fn by_value_2(c: ParameterObject<Counted>) -> i32 {
     let c = (c.as_ptr() as *mut Counted);

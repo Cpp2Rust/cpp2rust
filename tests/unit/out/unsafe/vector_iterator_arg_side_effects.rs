@@ -82,10 +82,7 @@ unsafe fn main_0() -> i32 {
     let c: *const CxxVector<i32> = &v;
     let mut i: i32 = 1;
     assert!(
-        ((*CxxVector::at_const(
-            (c).bind_lvalue_const(),
-            (TrivialPostfixIncrement::postfix_increment(&mut i) as usize)
-        )) == (1))
+        ((*CxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))) == (1))
             && ((i) == (2))
     );
     object!(w, CxxVector<i32>, |w| Constructor::constructor(

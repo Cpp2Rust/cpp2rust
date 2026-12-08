@@ -43,7 +43,7 @@ pub unsafe fn check_zero_bytes_4(mut bytes: *const u8, mut size: u64) {
             'for_body: {
                 assert!((((*bytes.offset((i) as isize)) as i32) == (0)));
             }
-            TrivialPrefixIncrement::prefix_increment(&mut i);
+            i.prefix_inc();
         }
     }
 }

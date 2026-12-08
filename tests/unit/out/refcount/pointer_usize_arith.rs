@@ -24,13 +24,13 @@ fn main_0() -> i32 {
     let mut idx: usize = ((((r).clone() - (p).clone()) as i64) as usize);
     assert!((idx == 3_usize));
     let mut q2: Ptr<i32> = (p).clone();
-    TrivialPrefixIncrement::prefix_increment(&mut q2);
+    q2.prefix_inc();
     assert!(((q2.read()) == 11));
-    TrivialPostfixIncrement::postfix_increment(&mut q2);
+    q2.postfix_inc();
     assert!(((q2.read()) == 12));
-    TrivialPrefixDecrement::prefix_decrement(&mut q2);
+    q2.prefix_dec();
     assert!(((q2.read()) == 11));
-    TrivialPostfixDecrement::postfix_decrement(&mut q2);
+    q2.postfix_dec();
     assert!(((q2.read()) == 10));
     assert!(({ (q2).clone() } == { (p).clone() }));
     let mut q3: Ptr<i32> = (p).clone();
@@ -56,7 +56,7 @@ fn main_0() -> i32 {
             'for_body: {
                 sum += (it.read());
             }
-            TrivialPrefixIncrement::prefix_increment(&mut it);
+            it.prefix_inc();
         }
     }
     assert!((sum == (((((((10 + 11) + 12) + 13) + 14) + 99) + 16) + 17)));

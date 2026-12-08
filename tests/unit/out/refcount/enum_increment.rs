@@ -21,27 +21,17 @@ fn main_0() -> i32 {
         let mut c: color = color_RED;
         'loop_: while ((c as u32) < ((color_COLOR_LAST as i32) as u32)) {
             'for_body: {
-                TrivialPostfixIncrement::postfix_increment(&mut count);
+                count.postfix_inc();
             }
-            TrivialPostfixIncrement::postfix_increment(&mut c);
+            c.postfix_inc();
         }
     }
     assert!((count == 3));
     let mut c: color = color_RED;
-    assert!(
-        ((TrivialPostfixIncrement::postfix_increment(&mut c) as u32)
-            == ((color_RED as i32) as u32))
-    );
-    assert!(
-        ((TrivialPrefixIncrement::prefix_increment(&mut c) as u32) == ((color_BLUE as i32) as u32))
-    );
-    assert!(
-        ((TrivialPostfixDecrement::postfix_decrement(&mut c) as u32)
-            == ((color_BLUE as i32) as u32))
-    );
-    assert!(
-        ((TrivialPrefixDecrement::prefix_decrement(&mut c) as u32) == ((color_RED as i32) as u32))
-    );
+    assert!(((c.postfix_inc() as u32) == ((color_RED as i32) as u32)));
+    assert!((((*c.prefix_inc()) as u32) == ((color_BLUE as i32) as u32)));
+    assert!(((c.postfix_dec() as u32) == ((color_BLUE as i32) as u32)));
+    assert!((((*c.prefix_dec()) as u32) == ((color_RED as i32) as u32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}
