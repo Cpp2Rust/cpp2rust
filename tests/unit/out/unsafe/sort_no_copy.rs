@@ -645,7 +645,7 @@ unsafe fn main_0() -> i32 {
             {
                 let mut __tmp_13 = { UnsafeCxxVector::begin((&mut bag_vec).bind_lvalue()) };
                 let mut __tmp_14 = { UnsafeCxxVector::end((&mut bag_vec).bind_lvalue()) };
-                let mut __best = __tmp_13.clone();
+                let mut __best = copy_constructed(&raw const __tmp_13);
                 if NotEqualComparable::is_not_equal(
                     (&__tmp_13).bind_lvalue_const(),
                     (&__tmp_14).bind_lvalue_const(),
@@ -664,7 +664,10 @@ unsafe fn main_0() -> i32 {
                                 .as_ptr()
                                 .bind_lvalue_const(),
                         ) {
-                            __best = __it.clone();
+                            CopyAssignable::copy_assign(
+                                &raw mut __best,
+                                (&raw const __it).bind_lvalue_const(),
+                            );
                         }
                         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }

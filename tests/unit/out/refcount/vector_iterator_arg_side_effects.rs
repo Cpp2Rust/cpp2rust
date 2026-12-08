@@ -157,13 +157,13 @@ fn main_0() -> i32 {
     .as_pointer()
     .read());
     assert!((x == 20));
-    let k: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-        (*PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue())
-            .as_pointer()
-            .upgrade()
-            .deref())
-        .clone(),
-    ));
+    object!(k, RandomAccessIterator<i32>, |k| {
+        CopyConstructible::copy_constructor(
+            (k.clone()),
+            (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer())
+                .bind_lvalue_const(),
+        )
+    });
     PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ((Indirection::indirection((k.as_pointer()).bind_lvalue_const())

@@ -105,8 +105,13 @@ unsafe fn main_0() -> i32 {
     )
     .as_ptr());
     assert!(((x) == (20)));
-    let mut k: UnsafeRandomAccessIterator<i32> =
-        (*PrefixIncrement::prefix_increment((&mut b).bind_lvalue()).as_ptr()).clone();
+    object!(k, UnsafeRandomAccessIterator<i32>, |k| {
+        CopyConstructible::copy_constructor(
+            (k),
+            (PrefixIncrement::prefix_increment((&mut b).bind_lvalue()).as_ptr())
+                .bind_lvalue_const(),
+        )
+    });
     PrefixIncrement::prefix_increment((&mut k).bind_lvalue()).as_ptr();
     assert!(
         ((*Indirection::indirection((&mut k).bind_lvalue_const()).as_ptr()) == (40))

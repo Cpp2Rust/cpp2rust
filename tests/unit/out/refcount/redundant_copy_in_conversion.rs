@@ -71,7 +71,17 @@ fn main_0() -> i32 {
     } else {
         1
     };
-    r += ({ sink_0({ (*it0.borrow()).clone() }) });
+    r += ({
+        sink_0({
+            let __v: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (it0.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+    });
     r += if Cpp17EqualityComparable::is_equal(
         (end.as_pointer()).bind_lvalue_const(),
         (end.as_pointer()).bind_lvalue_const(),

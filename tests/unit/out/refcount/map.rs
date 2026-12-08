@@ -386,7 +386,15 @@ fn main_0() -> i32 {
             )
         }
     });
-    Map::erase((r).clone(), &({ (*it4.borrow()).clone() }));
+    Map::erase((r).clone(), &{
+        let __v: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (__v.as_pointer()),
+            (it4.as_pointer()).bind_lvalue_const(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     assert!(({ ((*r.upgrade().deref()).len() == 3_usize) }));
     assert!(match (
         Rc::new(RefCell::new(
@@ -450,9 +458,16 @@ fn main_0() -> i32 {
             }),
         ),
     ));
-    let next: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(
-        Map::erase(m.as_pointer(), &({ (*cit.borrow()).clone() })),
-    ));
+    let next: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+        Rc::new(RefCell::new(Map::erase(m.as_pointer(), &{
+            let __v: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (cit.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
     assert!(match (Rc::new(RefCell::new(
         ({
             let __tmp_41: Value<i16> = Rc::new(RefCell::new(8_i16));
@@ -470,7 +485,15 @@ fn main_0() -> i32 {
         }
     });
     {
-        (*next.borrow_mut()) = Map::erase(m.as_pointer(), &({ (*next.borrow()).clone() }));
+        (*next.borrow_mut()) = Map::erase(m.as_pointer(), &{
+            let __v: Value<BidirectionalIterator<(Value<i16>, Value<u32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (next.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
     };
     assert!(match (Rc::new(RefCell::new(
         m.as_pointer()

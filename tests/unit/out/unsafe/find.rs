@@ -39,8 +39,21 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::begin((&mut v).bind_lvalue());
     let mut v_end: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind_lvalue());
     let mut it: UnsafeRandomAccessIterator<i32> = {
-        let mut __tmp_3 = { (v_end).clone() };
-        let mut __it = (v_begin).clone();
+        let mut __tmp_3 = {
+            {
+                let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut v_end).bind_lvalue_const(),
+                );
+                __v
+            }
+        };
+        let mut __it = {
+            let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor((&raw mut __v), (&mut v_begin).bind_lvalue_const());
+            __v
+        };
         while NotEqualComparable::is_not_equal(
             (&__it).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),

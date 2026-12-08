@@ -128,7 +128,7 @@ unsafe fn main_0() -> i32 {
     let mut max: *mut i32 = {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
-        let mut __best = __tmp_2.clone();
+        let mut __best = copy_constructed(&raw const __tmp_2);
         if NotEqualComparable::is_not_equal(
             (&__tmp_2).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),
@@ -147,7 +147,10 @@ unsafe fn main_0() -> i32 {
                         .as_ptr()
                         .bind_lvalue_const(),
                 ) {
-                    __best = __it.clone();
+                    CopyAssignable::copy_assign(
+                        &raw mut __best,
+                        (&raw const __it).bind_lvalue_const(),
+                    );
                 }
                 PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }

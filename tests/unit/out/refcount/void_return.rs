@@ -10,10 +10,24 @@ pub fn f1_0(first: RandomAccessIterator<i32>, last: RandomAccessIterator<i32>) {
     let first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(first));
     let last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(last));
     {
-        let __first: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(({ (*first.borrow()).clone() })));
-        let __last: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(({ (*last.borrow()).clone() })));
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (first.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (last.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         let __distance: Value<isize> = Rc::new(RefCell::new(0));
         Subtraction::subtraction(
             __distance.as_pointer(),

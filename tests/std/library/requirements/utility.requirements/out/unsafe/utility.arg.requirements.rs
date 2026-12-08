@@ -106,7 +106,7 @@ pub unsafe fn test_0() {
         ) {
             (__tmp_7).clone()
         } else {
-            let mut __write = __tmp_6.clone();
+            let mut __write = copy_constructed(&raw const __tmp_6);
             let mut __it = (__tmp_6).clone();
             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             while NotEqualComparable::is_not_equal(
@@ -511,7 +511,7 @@ pub unsafe fn test_3() {
                 {
                     let mut __tmp_22 = { UnsafeCxxVector::begin((&mut versions).bind_lvalue()) };
                     let mut __tmp_23 = { UnsafeCxxVector::end((&mut versions).bind_lvalue()) };
-                    let mut __best = __tmp_22.clone();
+                    let mut __best = copy_constructed(&raw const __tmp_22);
                     if NotEqualComparable::is_not_equal(
                         (&__tmp_22).bind_lvalue_const(),
                         (&__tmp_23).bind_lvalue_const(),
@@ -530,7 +530,10 @@ pub unsafe fn test_3() {
                                     .as_ptr()
                                     .bind_lvalue_const(),
                             ) {
-                                __best = __it.clone();
+                                CopyAssignable::copy_assign(
+                                    &raw mut __best,
+                                    (&raw const __it).bind_lvalue_const(),
+                                );
                             }
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                         }
@@ -951,7 +954,7 @@ pub unsafe fn test_6() {
                 {
                     let mut __tmp_37 = { UnsafeCxxVector::begin((&mut priorities).bind_lvalue()) };
                     let mut __tmp_38 = { UnsafeCxxVector::end((&mut priorities).bind_lvalue()) };
-                    let mut __best = __tmp_37.clone();
+                    let mut __best = copy_constructed(&raw const __tmp_37);
                     if NotEqualComparable::is_not_equal(
                         (&__tmp_37).bind_lvalue_const(),
                         (&__tmp_38).bind_lvalue_const(),
@@ -970,7 +973,10 @@ pub unsafe fn test_6() {
                                     .as_ptr()
                                     .bind_lvalue_const(),
                             ) {
-                                __best = __it.clone();
+                                CopyAssignable::copy_assign(
+                                    &raw mut __best,
+                                    (&raw const __it).bind_lvalue_const(),
+                                );
                             }
                             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                         }

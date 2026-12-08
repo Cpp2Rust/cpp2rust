@@ -48,7 +48,11 @@ unsafe fn main_0() -> i32 {
     } else {
         1
     };
-    r += sink_0((it0).clone());
+    r += sink_0({
+        let mut __v: UnsafeBidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor((&raw mut __v), (&mut it0).bind_lvalue_const());
+        __v
+    });
     r += if Cpp17EqualityComparable::is_equal(
         (&mut end).bind_lvalue_const(),
         (&mut end).bind_lvalue_const(),

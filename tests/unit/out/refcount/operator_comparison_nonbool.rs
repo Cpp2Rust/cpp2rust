@@ -540,21 +540,28 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
         ({
-            let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
-            let __last: Value<Ptr<RefInt>> =
-                Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while NotEqualComparable::is_not_equal(
-                __it.as_pointer().bind_lvalue_const(),
-                __last.as_pointer().bind_lvalue_const(),
-            ) && !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
-                ri2.as_pointer().clone().bind_lvalue_const(),
-            ) {
-                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-            }
-            __it.borrow().clone()
+            let __v: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
+                let __last: Value<Ptr<RefInt>> =
+                    Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
+                    ri2.as_pointer().clone().bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                }
+                MoveConstructible::move_constructor(
+                    (__v.as_pointer()),
+                    __it.as_pointer().bind_rvalue(),
+                );
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } == ris.decay())
     );
     return 0;

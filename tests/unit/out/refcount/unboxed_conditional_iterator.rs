@@ -62,7 +62,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let i: Value<u32> = Rc::new(RefCell::new(0_u32));
         'loop_: while ((*i.borrow()) < len) {
             'for_body: {
-                let it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
+                object!(it, RandomAccessIterator<u32>, |it| {
                     let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
                         CxxVector::begin((items.as_pointer()).bind_lvalue()),
                     ));
@@ -82,8 +82,11 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    __it.borrow().clone()
-                }));
+                    MoveConstructible::move_constructor(
+                        (it.clone()),
+                        __it.as_pointer().bind_rvalue(),
+                    );
+                });
                 assert!(match (Rc::new(RefCell::new(CxxVector::end(
                     (items.as_pointer()).bind_lvalue()
                 )))

@@ -588,35 +588,42 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
-        let __tmp_3: Value<RandomAccessIterator<Bag>> =
+        let __tmp_2: Value<RandomAccessIterator<Bag>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_4: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(match (
-            Rc::new(RefCell::new({
-                let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
-                    CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
-                ));
-                let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
-                    CxxVector::end((bag_vec.as_pointer()).bind_lvalue()),
-                ));
-                while NotEqualComparable::is_not_equal(
-                    __it.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
-                    bags.decay().offset(1).clone().bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                }
-                __it.borrow().clone()
-            }))
-            .as_pointer(),
+            {
+                {
+                    let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
+                        CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
+                    ));
+                    let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
+                        CxxVector::end((bag_vec.as_pointer()).bind_lvalue()),
+                    ));
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                            .as_pointer()
+                            .bind_lvalue_const(),
+                        bags.decay().offset(1).clone().bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                    }
+                    MoveConstructible::move_constructor(
+                        (__tmp_2.as_pointer()),
+                        __it.as_pointer().bind_rvalue(),
+                    );
+                };
+                __tmp_2.as_pointer()
+            },
             {
                 {
                     let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                     Addition::addition(
-                        (__tmp_3.as_pointer()),
+                        (__tmp_4.as_pointer()),
                         (Rc::new(RefCell::new(CxxVector::begin(
                             (bag_vec.as_pointer()).bind_lvalue(),
                         )))
@@ -625,13 +632,13 @@ fn main_0() -> i32 {
                         __n.as_pointer().bind_lvalue_const(),
                     )
                 };
-                __tmp_3.as_pointer()
+                __tmp_4.as_pointer()
             },
         ) {
-            (__tmp_1, __tmp_2) => {
+            (__tmp_1, __tmp_3) => {
                 Cpp17EqualityComparable::is_equal(
                     ((__tmp_1).clone()).bind_lvalue_const(),
-                    ((__tmp_2).clone()).bind_lvalue_const(),
+                    ((__tmp_3).clone()).bind_lvalue_const(),
                 )
             }
         })
@@ -639,46 +646,60 @@ fn main_0() -> i32 {
     {
         let __tmp_6: Value<RandomAccessIterator<Bag>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_8: Value<RandomAccessIterator<Bag>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(match (
-            Rc::new(RefCell::new({
-                let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
-                    CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
-                ));
-                let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
-                    CxxVector::end((bag_vec.as_pointer()).bind_lvalue()),
-                ));
-                let __best: Value<RandomAccessIterator<Bag>> =
-                    Rc::new(RefCell::new(__it.borrow().clone()));
-                if NotEqualComparable::is_not_equal(
-                    __it.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                    while NotEqualComparable::is_not_equal(
+            {
+                {
+                    let __it: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
+                        CxxVector::begin((bag_vec.as_pointer()).bind_lvalue()),
+                    ));
+                    let __last: Value<RandomAccessIterator<Bag>> = Rc::new(RefCell::new(
+                        CxxVector::end((bag_vec.as_pointer()).bind_lvalue()),
+                    ));
+                    object!(__best, RandomAccessIterator<Bag>, |__this| {
+                        CopyConstructible::copy_constructor(
+                            __this,
+                            __it.as_pointer().bind_lvalue_const(),
+                        )
+                    });
+                    if NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) {
-                        if LessThanComparable::is_less(
-                            Indirection::indirection(__best.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
-                        ) {
-                            *__best.borrow_mut() = __it.borrow().clone();
-                        }
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                        while NotEqualComparable::is_not_equal(
+                            __it.as_pointer().bind_lvalue_const(),
+                            __last.as_pointer().bind_lvalue_const(),
+                        ) {
+                            if LessThanComparable::is_less(
+                                Indirection::indirection(__best.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .bind_lvalue_const(),
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                    .as_pointer()
+                                    .bind_lvalue_const(),
+                            ) {
+                                CopyAssignable::copy_assign(
+                                    __best.as_pointer(),
+                                    __it.as_pointer().bind_lvalue_const(),
+                                );
+                            }
+                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                        }
                     }
-                }
-                __best.borrow().clone()
-            }))
-            .as_pointer(),
+                    MoveConstructible::move_constructor(
+                        (__tmp_6.as_pointer()),
+                        __best.as_pointer().bind_rvalue(),
+                    );
+                };
+                __tmp_6.as_pointer()
+            },
             {
                 {
                     let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
                     Addition::addition(
-                        (__tmp_6.as_pointer()),
+                        (__tmp_8.as_pointer()),
                         (Rc::new(RefCell::new(CxxVector::begin(
                             (bag_vec.as_pointer()).bind_lvalue(),
                         )))
@@ -687,13 +708,13 @@ fn main_0() -> i32 {
                         __n.as_pointer().bind_lvalue_const(),
                     )
                 };
-                __tmp_6.as_pointer()
+                __tmp_8.as_pointer()
             },
         ) {
-            (__tmp_4, __tmp_5) => {
+            (__tmp_5, __tmp_7) => {
                 Cpp17EqualityComparable::is_equal(
-                    ((__tmp_4).clone()).bind_lvalue_const(),
                     ((__tmp_5).clone()).bind_lvalue_const(),
+                    ((__tmp_7).clone()).bind_lvalue_const(),
                 )
             }
         })
@@ -725,7 +746,7 @@ fn main_0() -> i32 {
         2_usize,
     ),)
     {
-        (__tmp_7,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_7, || 0_i32) }),
+        (__tmp_9,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_9, || 0_i32) }),
     }
     .write(2);
     match (CxxVector::element(
@@ -733,7 +754,7 @@ fn main_0() -> i32 {
         0_usize,
     ),)
     {
-        (__tmp_8,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_8, || 0_i32) }),
+        (__tmp_10,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_10, || 0_i32) }),
     }
     .write(0);
     assert!(
@@ -763,10 +784,10 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),
     ) {
-        (__tmp_9, __tmp_10) => {
+        (__tmp_11, __tmp_12) => {
             Cpp17EqualityComparable::is_equal(
-                ((__tmp_9).clone()).bind_lvalue_const(),
-                ((__tmp_10).clone()).bind_lvalue_const(),
+                ((__tmp_11).clone()).bind_lvalue_const(),
+                ((__tmp_12).clone()).bind_lvalue_const(),
             )
         }
     });

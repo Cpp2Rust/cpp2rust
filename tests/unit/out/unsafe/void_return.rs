@@ -12,11 +12,28 @@ pub unsafe fn f1_0(
     mut last: UnsafeRandomAccessIterator<i32>,
 ) {
     {
-        let mut __tmp_0 = { (first).clone() };
+        let mut __tmp_0 = {
+            {
+                let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut first).bind_lvalue_const(),
+                );
+                __v
+            }
+        };
         let mut __n: isize = 0;
         Subtraction::subtraction(
             &raw mut __n,
-            (&(last).clone()).bind_lvalue_const(),
+            (&{
+                let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                CopyConstructible::copy_constructor(
+                    (&raw mut __v),
+                    (&mut last).bind_lvalue_const(),
+                );
+                __v
+            })
+                .bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         );
         let __at = |__i: isize| -> *mut i32 {
