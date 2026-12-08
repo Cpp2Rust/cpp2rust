@@ -6,8 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn f_0(list: CxxInitializerList<i32>) {
-    let list: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(list));
+pub fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
+    let list = list.as_pointer();
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
@@ -74,7 +74,11 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    ({ f_0(CxxInitializerList::new([1, 2, 3, 4])) });
+    ({
+        let _list: Value<CxxInitializerList<i32>> =
+            Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4])));
+        f_0(ParameterObject::bind(_list.as_pointer()))
+    });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(h.as_pointer(), p.as_pointer());

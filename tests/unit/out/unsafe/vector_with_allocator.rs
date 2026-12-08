@@ -49,38 +49,32 @@ impl TestAllocator_double_ {
         };
     }
 }
-pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32, TestAllocator_int_>) {}
+pub unsafe fn copy_0(copy_vector: ParameterObject<UnsafeCxxVector<i32, TestAllocator_int_>>) {
+    let copy_vector = (copy_vector.as_ptr() as *mut UnsafeCxxVector<i32, TestAllocator_int_>);
+}
 pub unsafe fn fn_1(
     v: *mut UnsafeCxxVector<i32, TestAllocator_int_>,
-    mut v3: UnsafeCxxVector<i32, TestAllocator_int_>,
+    v3: ParameterObject<UnsafeCxxVector<i32, TestAllocator_int_>>,
 ) {
+    let v3 = (v3.as_ptr() as *mut UnsafeCxxVector<i32, TestAllocator_int_>);
     UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 20).bind_rvalue());
     let mut x: i32 = 0_i32;
-    let mut v4: *mut UnsafeCxxVector<i32, TestAllocator_int_> =
-        (&mut v3 as *mut UnsafeCxxVector<i32, TestAllocator_int_>);
+    let mut v4: *mut UnsafeCxxVector<i32, TestAllocator_int_> = (v3);
     object!(v2, UnsafeCxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2)) );
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 0).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
     x = (*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize));
     (*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 0_usize)) = 1;
-    (*UnsafeCxxVector::element(
-        (if true {
-            (&mut v3 as *mut UnsafeCxxVector<i32, TestAllocator_int_>)
-        } else {
-            (v)
-        })
-        .bind_lvalue(),
-        0_usize,
-    )) = 7;
+    (*UnsafeCxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), 0_usize)) = 7;
     (*UnsafeCxxVector::element((v4).bind_lvalue(), 1_usize)) = 13;
     assert!(((x) == (6)));
     assert!(((*UnsafeCxxVector::front((v).bind_lvalue())) == (4)));
     assert!(((*UnsafeCxxVector::element((v).bind_lvalue(), 1_usize)) == (5)));
     assert!(((*UnsafeCxxVector::element((v).bind_lvalue(), 2_usize)) == (6)));
     assert!(((*UnsafeCxxVector::back((v).bind_lvalue())) == (20)));
-    assert!(((*UnsafeCxxVector::element((&mut v3).bind_lvalue(), 0_usize)) == (7)));
-    assert!(((*UnsafeCxxVector::element((&mut v3).bind_lvalue(), 1_usize)) == (13)));
+    assert!(((*UnsafeCxxVector::element((v3).bind_lvalue(), 0_usize)) == (7)));
+    assert!(((*UnsafeCxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
     UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 20).bind_rvalue());
 }
 pub fn main() {
@@ -128,10 +122,11 @@ unsafe fn main_0() -> i32 {
             (&mut __tmp_9).bind_rvalue(),
         )
     };
-    copy_0({
-        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor((&raw mut __v), (&mut v2).bind_lvalue_const());
-        __v
+    ({
+        let mut _copy_vector: UnsafeCxxVector<i32, TestAllocator_int_> =
+            ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor((&raw mut _copy_vector), (&mut v2).bind_lvalue_const());
+        copy_0(ParameterObject::bind(&mut _copy_vector))
     });
     assert!(((UnsafeCxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (100)));
@@ -226,10 +221,10 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v7).bind_lvalue(), (&mut 6).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v8).bind_lvalue(), (&mut 8).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v8).bind_lvalue(), (&mut 9).bind_rvalue());
-    fn_1(&mut v7, {
-        let mut __v: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor((&raw mut __v), (&mut v8).bind_lvalue_const());
-        __v
+    ({
+        let mut _v3: UnsafeCxxVector<i32, TestAllocator_int_> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor((&raw mut _v3), (&mut v8).bind_lvalue_const());
+        fn_1(&mut v7, ParameterObject::bind(&mut _v3))
     });
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
     object!(v9, UnsafeCxxVector<u32>, |v9| {

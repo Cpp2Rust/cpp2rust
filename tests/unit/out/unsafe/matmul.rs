@@ -7,7 +7,12 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn matalloc_0(mut n: i32, mut p: i32, mut e: i32) -> Option<Box<[Option<Box<[i32]>>]>> {
+pub unsafe fn matalloc_0(
+    __return: *mut Option<Box<[Option<Box<[i32]>>]>>,
+    mut n: i32,
+    mut p: i32,
+    mut e: i32,
+) {
     let mut m: Option<Box<[Option<Box<[i32]>>]>> =
         Some((0..(n as usize)).map(|_| None).collect::<Box<[_]>>());
     {
@@ -48,17 +53,23 @@ pub unsafe fn matalloc_0(mut n: i32, mut p: i32, mut e: i32) -> Option<Box<[Opti
             PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
-    return m.take();
+    __return.write(m.take());
+    return;
 }
 pub unsafe fn matmul_1(
-    mut m1: Option<Box<[Option<Box<[i32]>>]>>,
+    __return: *mut Option<Box<[Option<Box<[i32]>>]>>,
+    m1: ParameterObject<Option<Box<[Option<Box<[i32]>>]>>>,
     mut n1: i32,
     mut p1: i32,
-    mut m2: Option<Box<[Option<Box<[i32]>>]>>,
+    m2: ParameterObject<Option<Box<[Option<Box<[i32]>>]>>>,
     mut n2: i32,
     mut p2: i32,
-) -> Option<Box<[Option<Box<[i32]>>]>> {
-    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(n1, p2, 0);
+) {
+    let m1 = (m1.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
+    let m2 = (m2.as_ptr() as *mut Option<Box<[Option<Box<[i32]>>]>>);
+    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| matalloc_0(
+        m3, n1, p2, 0,
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n1)) {
@@ -72,7 +83,7 @@ pub unsafe fn matmul_1(
                                 let mut k: i32 = 0;
                                 'loop_: while ((k) < (p1)) {
                                     'for_body: {
-                                        sum += ((*(*m1
+                                        sum += ((*(*(*m1)
                                             .as_deref()
                                             .map_or(::std::ptr::null_mut(), |s| {
                                                 s.as_ptr() as *mut Option<Box<[i32]>>
@@ -81,7 +92,7 @@ pub unsafe fn matmul_1(
                                         .as_deref()
                                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                                         .add((k as usize)))
-                                            * (*(*m2
+                                            * (*(*(*m2)
                                                 .as_deref()
                                                 .map_or(::std::ptr::null_mut(), |s| {
                                                     s.as_ptr() as *mut Option<Box<[i32]>>
@@ -113,7 +124,8 @@ pub unsafe fn matmul_1(
             PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
         }
     }
-    return m3.take();
+    __return.write(m3.take());
+    return;
 }
 pub fn main() {
     unsafe {
@@ -124,17 +136,29 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    let mut m1: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(n, p, 1);
-    let mut m2: Option<Box<[Option<Box<[i32]>>]>> = matalloc_0(p, n, 2);
-    let mut m3: Option<Box<[Option<Box<[i32]>>]>> = ({
-        let _m1: Option<Box<[Option<Box<[i32]>>]>> = m1.take();
+    object!(m1, Option<Box<[Option<Box<[i32]>>]>>, |m1| matalloc_0(
+        m1, n, p, 1,
+    ));
+    object!(m2, Option<Box<[Option<Box<[i32]>>]>>, |m2| matalloc_0(
+        m2, p, n, 2,
+    ));
+    object!(m3, Option<Box<[Option<Box<[i32]>>]>>, |m3| ({
+        let mut _m1: Option<Box<[Option<Box<[i32]>>]>> = m1.take();
         let _n1: i32 = n;
         let _p1: i32 = p;
-        let _m2: Option<Box<[Option<Box<[i32]>>]>> = m2.take();
+        let mut _m2: Option<Box<[Option<Box<[i32]>>]>> = m2.take();
         let _n2: i32 = p;
         let _p2: i32 = n;
-        matmul_1(_m1, _n1, _p1, _m2, _n2, _p2)
-    });
+        matmul_1(
+            m3,
+            ParameterObject::bind(&mut _m1),
+            _n1,
+            _p1,
+            ParameterObject::bind(&mut _m2),
+            _n2,
+            _p2,
+        )
+    }));
     assert!(
         ((*(*m3
             .as_deref()

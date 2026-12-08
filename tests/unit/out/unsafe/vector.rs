@@ -13,7 +13,9 @@ use std::rc::Rc;
 pub struct S {
     pub x: i32,
 }
-pub unsafe fn copy_0(mut copy_vector: UnsafeCxxVector<i32>) {}
+pub unsafe fn copy_0(copy_vector: ParameterObject<UnsafeCxxVector<i32>>) {
+    let copy_vector = (copy_vector.as_ptr() as *mut UnsafeCxxVector<i32>);
+}
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -94,10 +96,10 @@ unsafe fn main_0() -> i32 {
             (&mut __tmp_4).bind_rvalue(),
         )
     };
-    copy_0({
-        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor((&raw mut __v), (&mut v2).bind_lvalue_const());
-        __v
+    ({
+        let mut _copy_vector: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        CopyConstructible::copy_constructor((&raw mut _copy_vector), (&mut v2).bind_lvalue_const());
+        copy_0(ParameterObject::bind(&mut _copy_vector))
     });
     assert!(((UnsafeCxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
     assert!(((*UnsafeCxxVector::element((&mut v2).bind_lvalue(), 0_usize)) == (100)));

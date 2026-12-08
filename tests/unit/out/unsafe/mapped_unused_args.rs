@@ -29,9 +29,10 @@ pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::
         (__tmp_0,) => 1,
     }
 });
-pub unsafe fn make_array_6(mut calls: *mut i32) -> [i32; 3] {
+pub unsafe fn make_array_6(__return: *mut [i32; 3], mut calls: *mut i32) {
     PrefixIncrement::prefix_increment((calls).bind_lvalue());
-    return [1, 2, 3];
+    __return.write([1, 2, 3]);
+    return;
 }
 pub unsafe fn tag_7(mut calls: *mut i32) -> *const libc::c_char {
     PrefixIncrement::prefix_increment((calls).bind_lvalue());
@@ -75,8 +76,15 @@ unsafe fn main_0() -> i32 {
         (calls),
     );
     calls = 0;
-    n = match ((&mut { make_array_6((&mut calls as *mut i32)) } as *const [i32; 3]),) {
-        (__tmp_4,) => 3,
+    {
+        let mut __tmp_5: [i32; 3] = ZeroInitialization::zero_init();
+        n = match (({
+            make_array_6(&raw mut __tmp_5, (&mut calls as *mut i32));
+            &mut __tmp_5
+        } as *const [i32; 3]),)
+        {
+            (__tmp_4,) => 3,
+        }
     };
     libc::printf(
         c"temporary n=%zu calls=%d\n".as_ptr() as *const libc::c_char,
@@ -85,7 +93,7 @@ unsafe fn main_0() -> i32 {
     );
     calls = 0;
     let mut nan: f32 = {
-        let mut __tmp_5 = { tag_7((&mut calls as *mut i32)) };
+        let mut __tmp_6 = { tag_7((&mut calls as *mut i32)) };
         f32::NAN
     };
     libc::printf(
@@ -95,9 +103,9 @@ unsafe fn main_0() -> i32 {
     );
     calls = 2;
     result = {
-        let mut __tmp_6 = { (read_calls_8((&mut calls as *mut i32)) as i64) };
-        let mut __tmp_7 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
-        __tmp_6
+        let mut __tmp_7 = { (read_calls_8((&mut calls as *mut i32)) as i64) };
+        let mut __tmp_8 = { (bump_0((&mut calls as *mut i32), 2) as i64) };
+        __tmp_7
     };
     libc::printf(
         c"snapshot value=%ld state=%d\n".as_ptr() as *const libc::c_char,

@@ -657,6 +657,13 @@ bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr) {
   return rule && rule->usesRet();
 }
 
+const std::vector<std::string> *
+GetMappedTypeTraits(const clang::CXXRecordDecl *record) {
+  auto &ctx = record->getASTContext();
+  auto rule = Search(ctx, ctx.getCanonicalTagType(record)).first;
+  return rule ? &rule->type_info.derives : nullptr;
+}
+
 bool ReturnsReference(const clang::Expr *expr) {
   if (ExprHasUserDefinedDecl(expr)) {
     return false;

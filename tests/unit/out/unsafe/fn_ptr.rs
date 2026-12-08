@@ -51,15 +51,18 @@ pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub unsafe fn add_to_total_8(mut x: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) += x;
 }
-pub unsafe fn pair_sum_9(mut p: (i32, i32)) -> i32 {
-    return ((p.0) + (p.1));
+pub unsafe fn pair_sum_9(p: ParameterObject<(i32, i32)>) -> i32 {
+    let p = (p.as_ptr() as *mut (i32, i32));
+    return (((*p).0) + ((*p).1));
 }
-pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
-    return (s.len() - 1);
+pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
+    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+    return ((*s).len() - 1);
 }
-pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32>) -> i32 {
-    return ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
-        + (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)));
+pub unsafe fn vector_sum_11(v: ParameterObject<UnsafeCxxVector<i32>>) -> i32 {
+    let v = (v.as_ptr() as *mut UnsafeCxxVector<i32>);
+    return ((*UnsafeCxxVector::element((v).bind_lvalue(), 0_usize))
+        + (*UnsafeCxxVector::element((v).bind_lvalue(), 1_usize)));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt(o);
@@ -101,28 +104,36 @@ unsafe fn main_0() -> i32 {
     (handler).unwrap()(2);
     (handler).unwrap()(3);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) == (5)));
-    let mut pf: Option<unsafe fn((i32, i32)) -> i32> = Some(pair_sum_9);
-    assert!((((pf).unwrap()((1, 2),)) == (3)));
-    let mut sf: Option<unsafe fn(Vec<libc::c_char>) -> usize> = Some(string_size_10);
+    let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> = Some(pair_sum_9);
     assert!(
-        (((sf).unwrap()(
-            std::slice::from_raw_parts(
-                c"abc".as_ptr(),
-                (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1
-            )
-            .to_vec(),
-        )) == (3_usize))
+        (({
+            let mut _arg0: (i32, i32) = (1, 2);
+            (pf).unwrap()(ParameterObject::bind(&mut _arg0))
+        }) == (3))
     );
-    let mut vf: Option<unsafe fn(UnsafeCxxVector<i32>) -> i32> = Some(vector_sum_11);
+    let mut sf: Option<unsafe fn(ParameterObject<Vec<libc::c_char>>) -> usize> =
+        Some(string_size_10);
     assert!(
-        (((vf).unwrap()({
-            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        (({
+            let mut _arg0: Vec<libc::c_char> = std::slice::from_raw_parts(
+                c"abc".as_ptr(),
+                (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
+            )
+            .to_vec();
+            (sf).unwrap()(ParameterObject::bind(&mut _arg0))
+        }) == (3_usize))
+    );
+    let mut vf: Option<unsafe fn(ParameterObject<UnsafeCxxVector<i32>>) -> i32> =
+        Some(vector_sum_11);
+    assert!(
+        (({
+            let mut _arg0: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(
-                (&raw mut __v),
+                (&raw mut _arg0),
                 ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
             );
-            __v
-        },)) == (3))
+            (vf).unwrap()(ParameterObject::bind(&mut _arg0))
+        }) == (3))
     );
     let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
     assert!((of).unwrap()(libcc2rs::StrongOrdering::from(

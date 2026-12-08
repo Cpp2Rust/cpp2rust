@@ -18,13 +18,14 @@ pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
     PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
     return (s).clone();
 }
-pub fn temporary_1(calls: Ptr<i32>) -> Vec<i8> {
+pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
     PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
-    return {
+    __return.write({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
+    });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -53,8 +54,12 @@ fn main_0() -> i32 {
     printf!(b"receiver: %s %d\n", out.decay(), (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
-        (*out.borrow_mut()) = Rc::new(RefCell::new(({ temporary_1(calls.as_pointer()) })))
-            .as_pointer()
+        let __tmp_2: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            (*out.borrow_mut()) = {
+                ({ temporary_1(__tmp_2.as_pointer(), calls.as_pointer()) });
+                __tmp_2.as_pointer()
+            }
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
@@ -62,11 +67,12 @@ fn main_0() -> i32 {
                 __tmp1.push(0);
                 __tmp1
             });
+        }
     };
     printf!(b"temporary: %s %d\n", out.decay(), (*calls.borrow()));
     {
         (*out.borrow_mut()) = {
-            let mut __tmp_2 = {
+            let mut __tmp_3 = {
                 ({
                     (*s.borrow_mut())[0_usize] = ('j' as i8);
                     0
@@ -74,7 +80,7 @@ fn main_0() -> i32 {
             };
             s.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
-                    [__tmp_2..::std::cmp::min(__tmp_2 + 2_usize, __s.len().saturating_sub(1))]
+                    [__tmp_3..::std::cmp::min(__tmp_3 + 2_usize, __s.len().saturating_sub(1))]
                     .to_vec();
                 __tmp1.push(0);
                 __tmp1
@@ -84,7 +90,7 @@ fn main_0() -> i32 {
     printf!(b"position mutation: %s %s\n", out.decay(), s.decay());
     {
         (*out.borrow_mut()) = {
-            let mut __tmp_3 = {
+            let mut __tmp_4 = {
                 ({
                     (*s.borrow_mut())[1_usize] = ('a' as i8);
                     2
@@ -92,7 +98,7 @@ fn main_0() -> i32 {
             };
             s.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
-                    [0_usize..::std::cmp::min(0_usize + __tmp_3, __s.len().saturating_sub(1))]
+                    [0_usize..::std::cmp::min(0_usize + __tmp_4, __s.len().saturating_sub(1))]
                     .to_vec();
                 __tmp1.push(0);
                 __tmp1
@@ -142,10 +148,10 @@ fn main_0() -> i32 {
     printf!(b"nested: %s\n", out.decay());
     {
         (*out.borrow_mut()) = {
-            let mut __tmp_4 = { ((*s.borrow()).len() - 1) };
+            let mut __tmp_5 = { ((*s.borrow()).len() - 1) };
             s.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
-                    [__tmp_4..::std::cmp::min(__tmp_4 + 0_usize, __s.len().saturating_sub(1))]
+                    [__tmp_5..::std::cmp::min(__tmp_5 + 0_usize, __s.len().saturating_sub(1))]
                     .to_vec();
                 __tmp1.push(0);
                 __tmp1

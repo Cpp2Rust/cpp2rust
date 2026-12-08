@@ -256,7 +256,7 @@ impl MinHeap {
         field!(this, alloc).write(None);
     }
 }
-pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
+pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {
         size: 0,
         capacity: capacity,
@@ -272,30 +272,44 @@ pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
                 .collect::<Box<[_]>>(),
         ))),
     })));
-    return minHeap.take();
+    __return.write(minHeap.take());
+    return;
 }
 pub fn Huffman_2(
+    __return: Ptr<Option<Value<MinHeap>>>,
     data: Ptr<Option<Value<Box<[i8]>>>>,
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
-) -> Option<Value<MinHeap>> {
-    let mut minHeap: Option<Value<MinHeap>> = ({ AllocMinHeap_1(size) });
-    ({ MinHeap::Build((minHeap.as_pointer()), (data).clone(), (freq).clone(), size) });
-    'loop_: while (minHeap.as_pointer().with(|__s| (__s).size) != 1) {
-        let mut left: Ptr<MinHeapNode> = ({ MinHeap::ExtractMin((minHeap.as_pointer())) });
-        let mut right: Ptr<MinHeapNode> = ({ MinHeap::ExtractMin((minHeap.as_pointer())) });
+) {
+    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
+        AllocMinHeap_1(minHeap.clone(), size)
+    }));
+    ({
+        MinHeap::Build(
+            ({ (*minHeap.borrow()).as_pointer() }),
+            (data).clone(),
+            (freq).clone(),
+            size,
+        )
+    });
+    'loop_: while (({ (*minHeap.borrow()).as_pointer() }).with(|__s| (__s).size) != 1) {
+        let mut left: Ptr<MinHeapNode> =
+            ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
+        let mut right: Ptr<MinHeapNode> =
+            ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
         let mut top: Ptr<MinHeapNode> = ({
             MinHeap::Alloc(
-                (minHeap.as_pointer()),
+                ({ (*minHeap.borrow()).as_pointer() }),
                 ('$' as i8),
                 ({ left.with(|__s| __s.freq) } + { right.with(|__s| __s.freq) }),
             )
         });
         field!(top, left).write((left).clone());
         field!(top, right).write((right).clone());
-        ({ MinHeap::Insert((minHeap.as_pointer()), (top).clone()) });
+        ({ MinHeap::Insert(({ (*minHeap.borrow()).as_pointer() }), (top).clone()) });
     }
-    return minHeap.take();
+    __return.write((*minHeap.borrow_mut()).take());
+    return;
 }
 pub fn CollectCode_3(
     arr: Ptr<Option<Value<Box<[i32]>>>>,
@@ -391,12 +405,16 @@ pub fn CollectCodes_4(
     }
 }
 pub fn HuffmanCodes_5(
+    __return: Ptr<Option<Value<Box<[i32]>>>>,
     data: Ptr<Option<Value<Box<[i8]>>>>,
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
-) -> Option<Value<Box<[i32]>>> {
-    let mut minHeap: Option<Value<MinHeap>> = ({ Huffman_2((data).clone(), (freq).clone(), size) });
-    let mut root: Ptr<MinHeapNode> = ({ MinHeap::ExtractMin((minHeap.as_pointer())) });
+) {
+    object!(minHeap, Option<Value<MinHeap>>, |minHeap| ({
+        Huffman_2(minHeap.clone(), (data).clone(), (freq).clone(), size)
+    }));
+    let mut root: Ptr<MinHeapNode> =
+        ({ MinHeap::ExtractMin(({ (*minHeap.borrow()).as_pointer() })) });
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
@@ -414,7 +432,8 @@ pub fn HuffmanCodes_5(
             next.as_pointer(),
         )
     });
-    return (*out.borrow_mut()).take();
+    __return.write((*out.borrow_mut()).take());
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -457,15 +476,16 @@ fn main_0() -> i32 {
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    let mut out: Option<Value<Box<[i32]>>> =
-        ({ HuffmanCodes_5(data.as_pointer(), freq.as_pointer(), size) });
+    object!(out, Option<Value<Box<[i32]>>>, |out| ({
+        HuffmanCodes_5(out.clone(), data.as_pointer(), freq.as_pointer(), size)
+    }));
     assert!(
-        ((((((out.decay().offset(0_usize).read()) == 0)
-            && ((out.decay().offset(1_usize).read()) == 100))
-            && ((out.decay().offset(2_usize).read()) == 101))
-            && ((out.decay().offset(3_usize).read()) == 1100))
-            && ((out.decay().offset(4_usize).read()) == 1101))
-            && ((out.decay().offset(5_usize).read()) == 111)
+        ((((((({ (*out.borrow()).decay().offset(0_usize) }).read()) == 0)
+            && ((({ (*out.borrow()).decay().offset(1_usize) }).read()) == 100))
+            && ((({ (*out.borrow()).decay().offset(2_usize) }).read()) == 101))
+            && ((({ (*out.borrow()).decay().offset(3_usize) }).read()) == 1100))
+            && ((({ (*out.borrow()).decay().offset(4_usize) }).read()) == 1101))
+            && ((({ (*out.borrow()).decay().offset(5_usize) }).read()) == 111)
     );
     return 0;
 }

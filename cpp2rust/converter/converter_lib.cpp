@@ -1199,8 +1199,14 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
 
 bool UsesReturnSlot(clang::QualType type) {
   auto *record = type->getAsCXXRecordDecl();
-  return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
-         !record->isLambda() && !record->canPassInRegisters();
+  if (!record || !record->hasDefinition() || record->isLambda()) {
+    return false;
+  }
+  if (IsUserDefinedDecl(record)) {
+    return !record->canPassInRegisters();
+  }
+  auto *traits = RuleRegistry::GetMappedTypeTraits(record);
+  return traits && !llvm::is_contained(*traits, kTriviallyCopyable.name);
 }
 
 bool IsReturnSlotCall(const clang::Expr *expr) {

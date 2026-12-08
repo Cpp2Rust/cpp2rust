@@ -6,20 +6,20 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn f_0(bytes: CxxInitializerList<i32>) -> usize {
-    let bytes: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(bytes));
+pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
+    let bytes = bytes.as_pointer();
     let mut buf: Ptr<CxxVector<i32>> = {
         let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
         Constructor::constructor(
             (__p.clone()),
             (
-                (Rc::new(RefCell::new({ (*bytes.borrow()).clone() })).as_pointer())
+                (Rc::new(RefCell::new({ (*bytes.upgrade().deref()).clone() })).as_pointer())
                     .bind_parameter_object(),
             ),
         );
         __p
     };
-    let mut n: usize = CxxInitializerList::size((bytes.as_pointer()).bind_lvalue_const());
+    let mut n: usize = CxxInitializerList::size(((bytes).clone()).bind_lvalue_const());
     buf.delete();
     return n;
 }
@@ -28,7 +28,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ f_0(CxxInitializerList::new([1, 2, 3,]),) }) == 3_usize));
+    assert!(
+        (({
+            let _bytes: Value<CxxInitializerList<i32>> =
+                Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+            f_0(ParameterObject::bind(_bytes.as_pointer()))
+        }) == 3_usize)
+    );
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v.clone()),
         (

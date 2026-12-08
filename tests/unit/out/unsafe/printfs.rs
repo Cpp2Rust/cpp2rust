@@ -7,9 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn fn_0(mut v: Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return {
-        let mut __tmp2 = (v).clone();
+pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc::c_char>>) {
+    let v = (v.as_ptr() as *mut Vec<libc::c_char>);
+    __return.write({
+        let mut __tmp2 = (*v).clone();
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
             c" str".as_ptr(),
@@ -17,7 +18,8 @@ pub unsafe fn fn_0(mut v: Vec<libc::c_char>) -> Vec<libc::c_char> {
         ));
         __tmp2.push(0);
         __tmp2
-    };
+    });
+    return;
 }
 pub unsafe fn fn2_1(v: *const Vec<libc::c_char>) -> *const Vec<libc::c_char> {
     return v;
@@ -83,17 +85,24 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
-    libc::printf(
-        c"%s\n".as_ptr() as *const libc::c_char,
-        (fn_0(
-            std::slice::from_raw_parts(
-                c"foo".as_ptr(),
-                (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1,
-            )
-            .to_vec(),
+    {
+        let mut __tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        libc::printf(
+            c"%s\n".as_ptr() as *const libc::c_char,
+            ((*{
+                ({
+                    let mut _v: Vec<libc::c_char> = std::slice::from_raw_parts(
+                        c"foo".as_ptr(),
+                        (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1,
+                    )
+                    .to_vec();
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut _v))
+                });
+                &mut __tmp_0
+            })
+            .as_ptr()),
         )
-        .as_ptr()),
-    );
+    };
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
         ((*fn2_1(&s)).as_ptr()),

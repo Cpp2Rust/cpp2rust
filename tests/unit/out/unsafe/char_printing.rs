@@ -8,18 +8,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn make_1(mut s: *const libc::c_char) -> Vec<libc::c_char> {
+pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
     PrefixIncrement::prefix_increment(
         (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0))).bind_lvalue(),
     );
-    return {
+    __return.write({
         let mut __tmp_0 = { s };
         std::slice::from_raw_parts(
             __tmp_0,
             (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
         )
         .to_vec()
-    };
+    });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -75,28 +76,40 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    (*libcc2rs::cout_unsafe()).write_all(
-        &([
-            (&(make_1(c"once".as_ptr()))
+    {
+        let mut __tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (*libcc2rs::cout_unsafe()).write_all(
+            &([
+                (&(*{
+                    make_1(&raw mut __tmp_1, c"once".as_ptr());
+                    &mut __tmp_1
+                })
                 .split_last()
                 .unwrap()
                 .1
                 .iter()
                 .map(|&c| c as u8)
                 .collect::<Vec<u8>>() as &[u8]),
-            (&[('\n' as libc::c_char) as u8] as &[u8]),
-        ]
-        .concat()),
-    );
-    (*libcc2rs::cout_unsafe()).write_all(
-        &(make_1(c"alone".as_ptr()))
+                (&[('\n' as libc::c_char) as u8] as &[u8]),
+            ]
+            .concat()),
+        );
+    };
+    {
+        let mut __tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (*libcc2rs::cout_unsafe()).write_all(
+            &(*{
+                make_1(&raw mut __tmp_2, c"alone".as_ptr());
+                &mut __tmp_2
+            })
             .split_last()
             .unwrap()
             .1
             .iter()
             .map(|&c| c as u8)
             .collect::<Vec<u8>>(),
-    );
+        );
+    };
     write!((*libcc2rs::cout_unsafe()), "\n",);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();

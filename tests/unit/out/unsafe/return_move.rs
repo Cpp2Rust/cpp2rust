@@ -69,23 +69,21 @@ pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
     return (*p);
 }
-pub unsafe fn ret_vec_12(mut v: UnsafeCxxVector<i32>) -> UnsafeCxxVector<i32> {
-    return {
-        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor((&raw mut __v), (&mut v).bind_rvalue());
-        __v
-    };
+pub unsafe fn ret_vec_12(
+    __return: *mut UnsafeCxxVector<i32>,
+    v: ParameterObject<UnsafeCxxVector<i32>>,
+) {
+    let v = (v.as_ptr() as *mut UnsafeCxxVector<i32>);
+    MoveConstructible::move_constructor((__return), (v).bind_rvalue());
+    return;
 }
-pub unsafe fn ret_vec_local_13() -> UnsafeCxxVector<i32> {
+pub unsafe fn ret_vec_local_13(__return: *mut UnsafeCxxVector<i32>) {
     object!(v, UnsafeCxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
-    return {
-        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
-        MoveConstructible::move_constructor((&raw mut __v), (&mut v).bind_rvalue());
-        __v
-    };
+    MoveConstructible::move_constructor((__return), (&mut v).bind_rvalue());
+    return;
 }
 pub unsafe fn ret_loop_14(mut n: *mut node) -> *mut node {
     'loop_: while !((*n).next).is_null() {
@@ -129,10 +127,22 @@ unsafe fn main_0() -> i32 {
     assert!(((q.a) == (4)) && ((q.n) == (&mut a as *mut node)));
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
-    assert!(
-        ((UnsafeCxxVector::size((&mut { ret_vec_12(ret_vec_local_13(),) }).bind_lvalue_const()))
-            == (1_usize))
-    );
+    {
+        let mut __tmp_1: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        assert!(
+            ((UnsafeCxxVector::size(
+                ({
+                    ({
+                        let mut _v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+                        ret_vec_local_13(&raw mut _v);
+                        ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut _v))
+                    });
+                    &mut __tmp_1
+                })
+                .bind_lvalue_const()
+            )) == (1_usize))
+        )
+    };
     assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));
     return 0;
 }

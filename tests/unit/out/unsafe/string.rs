@@ -7,16 +7,19 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn counted_string_0(calls: *mut i32) -> Vec<libc::c_char> {
+pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
     PrefixIncrement::prefix_increment((calls).bind_lvalue());
-    return std::slice::from_raw_parts(
-        c"hello".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
+    __return.write(
+        std::slice::from_raw_parts(
+            c"hello".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec(),
+    );
+    return;
 }
 pub unsafe fn counted_ref_1(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
     PrefixIncrement::prefix_increment((calls).bind_lvalue());
@@ -495,19 +498,25 @@ unsafe fn main_0() -> i32 {
     );
     let mut receiver_calls: i32 = 0;
     {
-        once = match ((&mut { counted_string_0(&mut receiver_calls) } as *const Vec<libc::c_char>),)
+        let mut __tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init();
         {
-            (__tmp_1,) => {
-                let __range = 1_usize
-                    ..::std::cmp::min(
-                        1_usize + 2_usize,
-                        (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
-                    );
-                let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
-                __tmp1.push(0);
-                __tmp1
-            }
-        };
+            once = match (({
+                counted_string_0(&raw mut __tmp_2, &mut receiver_calls);
+                &mut __tmp_2
+            } as *const Vec<libc::c_char>),)
+            {
+                (__tmp_1,) => {
+                    let __range = 1_usize
+                        ..::std::cmp::min(
+                            1_usize + 2_usize,
+                            (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
+                        );
+                    let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                }
+            };
+        }
     };
     libc::printf(
         c"receiver: %s %d\n".as_ptr() as *const libc::c_char,
@@ -521,18 +530,18 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
-        (__tmp_2,) => {
-            (*__tmp_2).pop();
-            (*__tmp_2).resize((1_usize) as usize, 0);
-            (*__tmp_2).push(0)
+        (__tmp_3,) => {
+            (*__tmp_3).pop();
+            (*__tmp_3).resize((1_usize) as usize, 0);
+            (*__tmp_3).push(0)
         }
     };
     (*match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
-        (__tmp_3,) => {
-            if 0_usize >= (*__tmp_3).len() - 1 {
+        (__tmp_4,) => {
+            if 0_usize >= (*__tmp_4).len() - 1 {
                 panic!("out of bounds access")
             }
-            &mut (&mut (*__tmp_3))[0_usize]
+            &mut (&mut (*__tmp_4))[0_usize]
         }
     }) = ('A' as libc::c_char);
     libc::printf(
@@ -563,10 +572,10 @@ unsafe fn main_0() -> i32 {
         __v
     }) as usize] as *mut Vec<libc::c_char>),)
     {
-        (__tmp_4,) => {
-            (*__tmp_4).pop();
-            (*__tmp_4).resize((1_usize) as usize, 0);
-            (*__tmp_4).push(0)
+        (__tmp_5,) => {
+            (*__tmp_5).pop();
+            (*__tmp_5).resize((1_usize) as usize, 0);
+            (*__tmp_5).push(0)
         }
     };
     libc::printf(

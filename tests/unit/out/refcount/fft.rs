@@ -36,7 +36,11 @@ pub fn Neg_2(mut z1: Complex) -> Complex {
         img: -z1.img,
     };
 }
-pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<Box<[Complex]>>> {
+pub fn fft_3(
+    __return: Ptr<Option<Value<Box<[Complex]>>>>,
+    a: Ptr<Option<Value<Box<[Complex]>>>>,
+    mut N: i32,
+) {
     let mut y: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize))
             .map(|_| <Complex>::default())
@@ -47,7 +51,8 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
             re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
             img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
         });
-        return y.take();
+        __return.write(y.take());
+        return;
     }
     let mut w: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize))
@@ -130,8 +135,12 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    let mut y0: Option<Value<Box<[Complex]>>> = ({ fft_3(A0.as_pointer(), (N / 2)) });
-    let mut y1: Option<Value<Box<[Complex]>>> = ({ fft_3(A1.as_pointer(), (N / 2)) });
+    object!(y0, Option<Value<Box<[Complex]>>>, |y0| ({
+        fft_3(y0.clone(), A0.as_pointer(), (N / 2))
+    }));
+    object!(y1, Option<Value<Box<[Complex]>>>, |y1| ({
+        fft_3(y1.clone(), A1.as_pointer(), (N / 2))
+    }));
     {
         let k: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*k.borrow()) < (N / 2)) {
@@ -139,10 +148,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
                 let mut yk: Complex = ({
                     Sum_1(
                         {
-                            (*y0.decay()
-                                .offset(({ ((*k.borrow()) as usize) }))
-                                .upgrade()
-                                .deref())
+                            (*({
+                                (*y0.borrow())
+                                    .decay()
+                                    .offset(({ ((*k.borrow()) as usize) }))
+                            })
+                            .upgrade()
+                            .deref())
                         },
                         ({
                             Product_0(
@@ -153,10 +165,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
                                         .deref())
                                 },
                                 {
-                                    (*y1.decay()
-                                        .offset(({ ((*k.borrow()) as usize) }))
-                                        .upgrade()
-                                        .deref())
+                                    (*({
+                                        (*y1.borrow())
+                                            .decay()
+                                            .offset(({ ((*k.borrow()) as usize) }))
+                                    })
+                                    .upgrade()
+                                    .deref())
                                 },
                             )
                         }),
@@ -171,10 +186,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
                 let mut yk_n2: Complex = ({
                     Sum_1(
                         {
-                            (*y0.decay()
-                                .offset(({ ((*k.borrow()) as usize) }))
-                                .upgrade()
-                                .deref())
+                            (*({
+                                (*y0.borrow())
+                                    .decay()
+                                    .offset(({ ((*k.borrow()) as usize) }))
+                            })
+                            .upgrade()
+                            .deref())
                         },
                         ({
                             Neg_2(
@@ -187,10 +205,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
                                                 .deref())
                                         },
                                         {
-                                            (*y1.decay()
-                                                .offset(({ ((*k.borrow()) as usize) }))
-                                                .upgrade()
-                                                .deref())
+                                            (*({
+                                                (*y1.borrow())
+                                                    .decay()
+                                                    .offset(({ ((*k.borrow()) as usize) }))
+                                            })
+                                            .upgrade()
+                                            .deref())
                                         },
                                     )
                                 }),
@@ -208,7 +229,8 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
             PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
         }
     }
-    return y.take();
+    __return.write(y.take());
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -236,7 +258,9 @@ fn main_0() -> i32 {
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    let mut b: Option<Value<Box<[Complex]>>> = ({ fft_3(a.as_pointer(), N) });
+    object!(b, Option<Value<Box<[Complex]>>>, |b| ({
+        fft_3(b.clone(), a.as_pointer(), N)
+    }));
     let mut reals: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));
@@ -248,14 +272,12 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < N) {
             'for_body: {
                 reals.decay().offset(({ ((*i.borrow()) as usize) })).write(
-                    ((b.decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
+                    ((({ (*b.borrow()).decay().offset(({ ((*i.borrow()) as usize) })) })
                         .with(|__s| __s.re)
                         .round()) as i32),
                 );
                 imgs.decay().offset(({ ((*i.borrow()) as usize) })).write(
-                    ((b.decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
+                    ((({ (*b.borrow()).decay().offset(({ ((*i.borrow()) as usize) })) })
                         .with(|__s| __s.img)
                         .round()) as i32),
                 );

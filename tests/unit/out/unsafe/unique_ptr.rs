@@ -124,8 +124,9 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
                 .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair))
             .y));
 }
-pub unsafe fn Consume_1(mut safe_ptr: Option<Box<SafePointer>>) -> i32 {
-    let mut x: Option<Box<SafePointer>> = safe_ptr.take();
+pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> i32 {
+    let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
+    let mut x: Option<Box<SafePointer>> = (*safe_ptr).take();
     let mut p: Option<Box<Pair>> = Some(Box::from_raw(
         (Box::leak(Box::new(<Pair>::default())) as *mut Pair),
     ));
@@ -297,7 +298,12 @@ unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = Some(Box::new(0));
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     DoStuffWithSafePointer_0(&mut safe_ptr);
-    assert!(((Consume_1(safe_ptr.take(),)) == (60)));
+    assert!(
+        (({
+            let mut _safe_ptr: Option<Box<SafePointer>> = safe_ptr.take();
+            Consume_1(ParameterObject::bind(&mut _safe_ptr))
+        }) == (60))
+    );
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
         let mut __tmp_1 = { (Box::leak(Box::new(2)) as *mut i32) };

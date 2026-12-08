@@ -57,13 +57,13 @@ impl S {
     pub fn take_7(this: Ptr<Self>, x: Ptr<i32>) -> i32 {
         return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 2);
     }
-    pub fn pick_8(this: Ptr<Self>, p: (Value<i32>, Value<i32>)) -> i32 {
-        let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new(p));
-        return (this.with(|__s| __s.base) + (*(*p.borrow()).0.borrow()));
+    pub fn pick_8(this: Ptr<Self>, p: ParameterObject<(Value<i32>, Value<i32>)>) -> i32 {
+        let p = p.as_pointer();
+        return (this.with(|__s| __s.base) + (*(*p.upgrade().deref()).0.borrow()));
     }
-    pub fn pick_9(this: Ptr<Self>, p: (Value<i32>, Value<i64>)) -> i32 {
-        let p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new(p));
-        return (this.with(|__s| __s.base) + ((*(*p.borrow()).1.borrow()) as i32));
+    pub fn pick_9(this: Ptr<Self>, p: ParameterObject<(Value<i32>, Value<i64>)>) -> i32 {
+        let p = p.as_pointer();
+        return (this.with(|__s| __s.base) + ((*(*p.upgrade().deref()).1.borrow()) as i32));
     }
     pub fn apply_10(this: Ptr<Self>, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
         let x: Value<i32> = Rc::new(RefCell::new(x));
@@ -152,18 +152,20 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            S::pick_8(
-                s.as_pointer(),
-                (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))),
-            )
+            let _p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(1)),
+                Rc::new(RefCell::new(2)),
+            )));
+            S::pick_8(s.as_pointer(), ParameterObject::bind(_p.as_pointer()))
         }) == 101)
     );
     assert!(
         (({
-            S::pick_9(
-                s.as_pointer(),
-                (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2_i64))),
-            )
+            let _p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(1)),
+                Rc::new(RefCell::new(2_i64)),
+            )));
+            S::pick_9(s.as_pointer(), ParameterObject::bind(_p.as_pointer()))
         }) == 102)
     );
     assert!((({ S::apply_10(s.as_pointer(), FnPtr::<fn(Ptr<i32>)>::new(inc_0), 1,) }) == 102));

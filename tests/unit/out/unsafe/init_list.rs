@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f_0(mut list: UnsafeCxxInitializerList<i32>) {}
+pub unsafe fn f_0(list: ParameterObject<UnsafeCxxInitializerList<i32>>) {
+    let list = (list.as_ptr() as *mut UnsafeCxxInitializerList<i32>);
+}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
 #[conversions(copy, move)]
@@ -67,7 +69,10 @@ unsafe fn main_0() -> i32 {
         (vec_),
         ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
-    f_0(UnsafeCxxInitializerList::new([1, 2, 3, 4]));
+    ({
+        let mut _list: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([1, 2, 3, 4]);
+        f_0(ParameterObject::bind(&mut _list))
+    });
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(&raw mut h, &mut p);

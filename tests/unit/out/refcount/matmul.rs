@@ -7,10 +7,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn matalloc_0(
+    __return: Ptr<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>,
     mut n: i32,
     mut p: i32,
     mut e: i32,
-) -> Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> {
+) {
     let mut m: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = Some(Rc::new(RefCell::new(
         (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
     )));
@@ -51,17 +52,23 @@ pub fn matalloc_0(
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    return m.take();
+    __return.write(m.take());
+    return;
 }
 pub fn matmul_1(
-    mut m1: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>,
+    __return: Ptr<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>,
+    m1: ParameterObject<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>,
     mut n1: i32,
     mut p1: i32,
-    mut m2: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>,
+    m2: ParameterObject<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>>,
     mut n2: i32,
     mut p2: i32,
-) -> Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> {
-    let mut m3: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(n1, p2, 0) });
+) {
+    let m1 = m1.as_pointer();
+    let m2 = m2.as_pointer();
+    object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| ({
+        matalloc_0(m3.clone(), n1, p2, 0)
+    }));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < n1) {
@@ -76,19 +83,25 @@ pub fn matmul_1(
                                 'loop_: while ((*k.borrow()) < p1) {
                                     'for_body: {
                                         sum += ((({
-                                            (*m1.decay()
-                                                .offset(({ ((*i.borrow()) as usize) }))
-                                                .upgrade()
-                                                .deref())
+                                            (*({
+                                                (*m1.upgrade().deref())
+                                                    .decay()
+                                                    .offset(({ ((*i.borrow()) as usize) }))
+                                            })
+                                            .upgrade()
+                                            .deref())
                                             .decay()
                                             .offset(({ ((*k.borrow()) as usize) }))
                                         })
                                         .read())
                                             * (({
-                                                (*m2.decay()
-                                                    .offset(({ ((*k.borrow()) as usize) }))
-                                                    .upgrade()
-                                                    .deref())
+                                                (*({
+                                                    (*m2.upgrade().deref())
+                                                        .decay()
+                                                        .offset(({ ((*k.borrow()) as usize) }))
+                                                })
+                                                .upgrade()
+                                                .deref())
                                                 .decay()
                                                 .offset(({ ((*j.borrow()) as usize) }))
                                             })
@@ -100,10 +113,13 @@ pub fn matmul_1(
                                 }
                             }
                             ({
-                                (*m3.decay()
-                                    .offset(({ ((*i.borrow()) as usize) }))
-                                    .upgrade()
-                                    .deref())
+                                (*({
+                                    (*m3.borrow())
+                                        .decay()
+                                        .offset(({ ((*i.borrow()) as usize) }))
+                                })
+                                .upgrade()
+                                .deref())
                                 .decay()
                                 .offset(({ ((*j.borrow()) as usize) }))
                             })
@@ -116,7 +132,8 @@ pub fn matmul_1(
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    return m3.take();
+    __return.write((*m3.borrow_mut()).take());
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -125,15 +142,34 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut n: i32 = 1;
     let mut p: i32 = 10;
-    let mut m1: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(n, p, 1) });
-    let mut m2: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(p, n, 2) });
-    let mut m3: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> =
-        ({ matmul_1(m1.take(), n, p, m2.take(), p, n) });
+    object!(m1, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m1| ({
+        matalloc_0(m1.clone(), n, p, 1)
+    }));
+    object!(m2, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m2| ({
+        matalloc_0(m2.clone(), p, n, 2)
+    }));
+    object!(m3, Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>, |m3| ({
+        let _m1: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
+            Rc::new(RefCell::new((*m1.borrow_mut()).take()));
+        let _m2: Value<Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>> =
+            Rc::new(RefCell::new((*m2.borrow_mut()).take()));
+        matmul_1(
+            m3.clone(),
+            ParameterObject::bind(_m1.as_pointer()),
+            n,
+            p,
+            ParameterObject::bind(_m2.as_pointer()),
+            p,
+            n,
+        )
+    }));
     assert!(
         ((({
-            (*m3.decay().offset(0_usize).upgrade().deref())
-                .decay()
-                .offset(0_usize)
+            (*({ (*m3.borrow()).decay().offset(0_usize) })
+                .upgrade()
+                .deref())
+            .decay()
+            .offset(0_usize)
         })
         .read())
             == 20)

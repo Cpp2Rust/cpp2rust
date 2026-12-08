@@ -13,8 +13,8 @@ pub struct S {
     #[offset(0)]
     pub x: i32,
 }
-pub fn copy_0(copy_vector: CxxVector<i32>) {
-    let copy_vector: Value<CxxVector<i32>> = Rc::new(RefCell::new(copy_vector));
+pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
+    let copy_vector = copy_vector.as_pointer();
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
@@ -122,14 +122,13 @@ fn main_0() -> i32 {
         )
     });
     ({
-        copy_0({
-            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (v2.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _copy_vector: Value<CxxVector<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (_copy_vector.as_pointer()),
+            (v2.as_pointer()).bind_lvalue_const(),
+        );
+        copy_0(ParameterObject::bind(_copy_vector.as_pointer()))
     });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 100));
