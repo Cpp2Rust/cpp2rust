@@ -11,82 +11,78 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let visits: Value<i32> = Rc::new(RefCell::new(0));
-    let tail: Value<i32> = Rc::new(RefCell::new(0));
+    let mut visits: i32 = 0;
+    let mut tail: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
                 goto_block!({
                     '__entry: {}
                     'outer: {
-                        PrefixIncrement::prefix_increment((visits.as_pointer()).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut visits);
                         {
                             goto_block!({
                                 '__entry: {}
                                 'inner: {
-                                    if ((*i.borrow()) == 0) {
+                                    if (i == 0) {
                                         break 'loop_;
                                     }
                                 }
                             });
                         }
-                        PrefixIncrement::prefix_increment((tail.as_pointer()).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut tail);
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
-    assert!(({ ((*visits.borrow()) == 1) }));
-    assert!(({ ((*tail.borrow()) == 0) }));
-    (*visits.borrow_mut()) = 0;
-    (*tail.borrow_mut()) = 0;
+    assert!((visits == 1));
+    assert!((tail == 0));
+    visits = 0;
+    tail = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                switch!(match (*i.borrow()) {
+                switch!(match i {
                     __v if __v == 0 => {
                         {
                             goto_block!({
                                 '__entry: {}
                                 'switch_outer: {
-                                    PrefixIncrement::prefix_increment(
-                                        (visits.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPostfixIncrement::postfix_increment(&mut visits);
                                     {
                                         goto_block!({
                                             '__entry: {}
                                             'switch_inner: {
-                                                if ((*i.borrow()) == 0) {
+                                                if (i == 0) {
                                                     break;
                                                 }
                                             }
                                         });
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (tail.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPostfixIncrement::postfix_increment(&mut tail);
                                 }
                             });
                         }
                     }
                     __v if __v == 1 => {
-                        (*tail.borrow_mut()) += 10;
+                        tail += 10;
                         break;
                     }
                     _ => {
-                        (*tail.borrow_mut()) += 100;
+                        tail += 100;
                         break;
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
-    assert!(({ ((*visits.borrow()) == 1) }));
-    assert!(({ ((*tail.borrow()) == 110) }));
+    assert!((visits == 1));
+    assert!((tail == 110));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

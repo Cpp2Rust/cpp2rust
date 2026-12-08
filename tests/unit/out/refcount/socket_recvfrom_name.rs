@@ -74,21 +74,15 @@ pub fn check_from_0(
             == 0)
     );
     {
-        let i: Value<u32> = Rc::new(RefCell::new(((*len.borrow()) as u32)));
-        'loop_: while (((*i.borrow()) as usize) < 128usize) {
+        let mut i: u32 = ((*len.borrow()) as u32);
+        'loop_: while ((i as usize) < 128usize) {
             'for_body: {
                 assert!(
-                    ({
-                        (((elem!(
-                            ((from.as_pointer()).reinterpret_cast::<u8>()),
-                            (*i.borrow())
-                        )
-                        .read()) as i32)
-                            == 165)
-                    })
+                    (((elem!(((from.as_pointer()).reinterpret_cast::<u8>()), i).read()) as i32)
+                        == 165)
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }

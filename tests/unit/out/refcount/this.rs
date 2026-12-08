@@ -49,7 +49,9 @@ impl S {
         return (this).clone();
     }
     pub fn inc(this: Ptr<Self>) -> Ptr<S> {
-        PrefixIncrement::prefix_increment((field_ptr!(this, a_)).bind_lvalue());
+        {
+            field!(this, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
         return (this).clone();
     }
     pub fn set_from_this(this: Ptr<Self>) {
@@ -102,7 +104,9 @@ impl S {
     }
 }
 pub fn bump_0(mut p: Ptr<S>) {
-    PrefixIncrement::prefix_increment((field_ptr!(p, a_)).bind_lvalue());
+    {
+        field!(p, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
 }
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
@@ -127,10 +131,14 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: Ptr<S> = ({ S::returns_this_reference(s.as_pointer()) });
-    PrefixIncrement::prefix_increment((field_ptr!(ref_, a_)).bind_lvalue());
+    {
+        field!(ref_, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!(({ (*s.borrow()).a_ } == 2));
     let mut ptr: Ptr<S> = ({ S::returns_this_pointer(s.as_pointer()) });
-    PrefixIncrement::prefix_increment((field_ptr!(ptr, a_)).bind_lvalue());
+    {
+        field!(ptr, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!(({ (*s.borrow()).a_ } == 3));
     ({ S::inc(({ S::inc(({ S::inc(s.as_pointer()) })) })) });
     assert!(({ (*s.borrow()).a_ } == 6));
@@ -139,9 +147,10 @@ fn main_0() -> i32 {
     assert!((({ S::twice(s.as_pointer(),) }) == 14));
     ({ S::link(s.as_pointer()) });
     assert!(({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }));
-    PrefixIncrement::prefix_increment(
-        (field_ptr!({ (*s.borrow()).self__.clone() }, a_)).bind_lvalue(),
-    );
+    {
+        field!({ (*s.borrow()).self__.clone() }, a_)
+            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!(({ (*s.borrow()).a_ } == 8));
     ({ S::bump_me(s.as_pointer()) });
     assert!(({ (*s.borrow()).a_ } == 9));
@@ -158,7 +167,9 @@ fn main_0() -> i32 {
         __p
     };
     let mut q: Ptr<S> = ({ S::returns_this_pointer((p).clone()) });
-    PrefixIncrement::prefix_increment((field_ptr!(q, a_)).bind_lvalue());
+    {
+        field!(q, a_).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!((p.with(|__s| __s.a_) == 2));
     p.delete();
     let mut h: Ptr<S> = {

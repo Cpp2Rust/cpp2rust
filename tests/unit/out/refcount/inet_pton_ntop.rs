@@ -32,9 +32,10 @@ pub fn test_s6_addr_access_0() {
     );
     elem!(In6Addr::s6_addr(addr.as_pointer()), 15)
         .write({ (((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) + 4) as u8 });
-    PrefixIncrement::prefix_increment(
-        (In6Addr::s6_addr((ap).clone()).offset((15) as isize)).bind_lvalue(),
-    );
+    {
+        elem!(In6Addr::s6_addr((ap).clone()), 15)
+            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!((((elem!(In6Addr::s6_addr(addr.as_pointer()), 15).read()) as i32) == 6));
     let mut bytes: Ptr<u8> = In6Addr::s6_addr(addr.as_pointer());
     elem!(bytes, 2).write(7_u8);

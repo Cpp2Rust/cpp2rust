@@ -160,21 +160,21 @@ pub unsafe fn operator_neg_1(a: *const S) -> S {
     return S { v: -(*a).v };
 }
 pub unsafe fn operator_inc_2(a: *mut S) -> *mut S {
-    PrefixIncrement::prefix_increment((&mut (*a).v).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*a).v);
     return a;
 }
 pub unsafe fn operator_post_inc_3(a: *mut S, mut _a1: i32) -> S {
     let mut old: S = (*a);
-    PrefixIncrement::prefix_increment((&mut (*a).v).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*a).v);
     return old;
 }
 pub unsafe fn operator_dec_4(a: *mut S) -> *mut S {
-    PrefixDecrement::prefix_decrement((&mut (*a).v).bind_lvalue());
+    TrivialPrefixDecrement::prefix_decrement(&mut (*a).v);
     return a;
 }
 pub unsafe fn operator_post_dec_5(a: *mut S, mut _a1: i32) -> S {
     let mut old: S = (*a);
-    PrefixDecrement::prefix_decrement((&mut (*a).v).bind_lvalue());
+    TrivialPrefixDecrement::prefix_decrement(&mut (*a).v);
     return old;
 }
 pub unsafe fn operator_add_11(a: *const S, mut b: i32) -> S {

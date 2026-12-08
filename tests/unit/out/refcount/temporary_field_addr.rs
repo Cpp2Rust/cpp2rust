@@ -48,7 +48,9 @@ impl Outer {
     }
 }
 pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     {
         Constructor::constructor(
             (field_ptr!(__return.clone(), values)),

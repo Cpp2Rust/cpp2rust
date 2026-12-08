@@ -34,9 +34,7 @@ thread_local!(
     pub static counter_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn next_3() -> i32 {
-    return (PrefixIncrement::prefix_increment((counter_2.with(|v| v.as_pointer())).bind_lvalue())
-        .as_pointer()
-        .read());
+    return counter_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 pub fn lazy_4(mut x: i32) -> i32 {
     return x;

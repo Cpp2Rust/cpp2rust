@@ -47,7 +47,7 @@ pub unsafe fn sum_ref_1(v: *const UnsafeCxxVector<i32>) -> i32 {
             'for_body: {
                 s += (*UnsafeCxxVector::element_const((v).bind_lvalue_const(), i));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return s;
@@ -66,8 +66,8 @@ unsafe fn main_0() -> i32 {
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
     assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
     (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;
-    PrefixIncrement::prefix_increment(
-        (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).bind_lvalue(),
+    TrivialPostfixIncrement::postfix_increment(
+        &mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)),
     );
     assert!(
         ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))

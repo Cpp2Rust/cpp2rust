@@ -21,9 +21,8 @@ impl p1_3_not_equal_Meters {
         return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
     pub fn operator_ne(this: Ptr<Self>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
-        PrefixIncrement::prefix_increment(
-            (not_equal_calls_0.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        not_equal_calls_0
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }

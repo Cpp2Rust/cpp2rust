@@ -267,7 +267,11 @@ public:
 
   bool VisitUnaryOperator(clang::UnaryOperator *expr) {
     if (expr->isIncrementDecrementOp()) {
-      AddressUseVisitor(*this).Traverse(expr->getSubExpr());
+      if (expr->getSubExpr()->getType()->isScalarType()) {
+        AddValueUse(expr->getSubExpr(), /*write=*/true);
+      } else {
+        AddressUseVisitor(*this).Traverse(expr->getSubExpr());
+      }
     }
     return true;
   }

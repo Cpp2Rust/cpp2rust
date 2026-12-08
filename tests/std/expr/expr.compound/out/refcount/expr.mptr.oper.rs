@@ -53,18 +53,14 @@ thread_local!(
 pub fn select_object_5() -> Ptr<p4_object_expression_sequenced_first_HasValue> {
     object_stamp_2.with(|rc| {
         *rc.borrow_mut() =
-            (PrefixIncrement::prefix_increment((sequence_1.with(|v| v.as_pointer())).bind_lvalue())
-                .as_pointer()
-                .read())
+            sequence_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()))
     });
     return object_4.with(|v| v.as_pointer());
 }
 pub fn select_member_6() -> DataMemberPointer {
     member_stamp_3.with(|rc| {
         *rc.borrow_mut() =
-            (PrefixIncrement::prefix_increment((sequence_1.with(|v| v.as_pointer())).bind_lvalue())
-                .as_pointer()
-                .read())
+            sequence_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()))
     });
     return DataMemberPointer::from_offset(offset_of_field!(
         p4_object_expression_sequenced_first_HasValue,
@@ -125,14 +121,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.as_pointer();
-        PrefixIncrement::prefix_increment((copyCount_9.with(|v| v.as_pointer())).bind_lvalue());
+        copyCount_9.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_pointer();
-        PrefixIncrement::prefix_increment((moveCount_10.with(|v| v.as_pointer())).bind_lvalue());
+        moveCount_10.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]

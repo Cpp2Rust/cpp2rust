@@ -20,7 +20,7 @@ pub unsafe fn IncrementAll_0(s: *mut StackArray) {
             'for_body: {
                 (*(*s).arr[(i) as usize]) += 1;
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }

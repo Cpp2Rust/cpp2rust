@@ -40,9 +40,8 @@ pub struct Mapped {
 impl Mapped {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(0);
-        PrefixIncrement::prefix_increment(
-            (default_constructions_0.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        default_constructions_0
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn main() {
@@ -166,7 +165,7 @@ fn main_0() -> i32 {
         ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
-    let distinct_count: Value<usize> = Rc::new(RefCell::new(0_usize));
+    let mut distinct_count: usize = 0_usize;
     'loop_: for __begin1 in Iterator::new(
         distinct
             .as_pointer()
@@ -177,7 +176,7 @@ fn main_0() -> i32 {
     ) {
         let entry: Ptr<(Value<Key>, Value<Mapped>)> =
             Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        if ((*distinct_count.borrow()) == 0_usize) {
+        if (distinct_count == 0_usize) {
             ok = {
                 ((ok as i32)
                     & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
@@ -185,7 +184,7 @@ fn main_0() -> i32 {
                         as i32))
                     != 0
             };
-        } else if ((*distinct_count.borrow()) == 1_usize) {
+        } else if (distinct_count == 1_usize) {
             ok = {
                 ((ok as i32)
                     & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
@@ -194,9 +193,9 @@ fn main_0() -> i32 {
                     != 0
             };
         }
-        PrefixIncrement::prefix_increment((distinct_count.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut distinct_count);
     }
-    ok = { ((ok as i32) & (((*distinct_count.borrow()) == 2_usize) as i32)) != 0 };
+    ok = { ((ok as i32) & ((distinct_count == 2_usize) as i32)) != 0 };
     let equivalent_a: Value<Key> = Rc::new(RefCell::new(Key {
         order: 3,
         identity: 8,
@@ -315,7 +314,7 @@ fn main_0() -> i32 {
                     && (second.with(|__s| __s.value) == 31)) as i32))
                 != 0
         };
-        let equivalent_count: Value<usize> = Rc::new(RefCell::new(0_usize));
+        let mut equivalent_count: usize = 0_usize;
         'loop_: for __begin2 in Iterator::new(
             equivalent
                 .as_pointer()
@@ -333,9 +332,9 @@ fn main_0() -> i32 {
                         as i32))
                     != 0
             };
-            PrefixIncrement::prefix_increment((equivalent_count.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut equivalent_count);
         }
-        ok = { ((ok as i32) & (((*equivalent_count.borrow()) == 1_usize) as i32)) != 0 };
+        ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
     }
     ok = {
         ((ok as i32)

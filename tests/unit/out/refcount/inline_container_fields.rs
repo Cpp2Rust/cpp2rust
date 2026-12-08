@@ -72,68 +72,56 @@ impl State {
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n) {
             'for_body: {
-                s += (elem!(p, (*i.borrow())).read());
+                s += (elem!(p, i).read());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return s;
 }
 pub fn fill_1(mut s: Ptr<State>) {
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 2) {
             'for_body: {
                 {
-                    let j: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*j.borrow()) < 3) {
+                    let mut j: i32 = 0;
+                    'loop_: while (j < 3) {
                         'for_body: {
-                            index!(index!(field!(s, grid), (*i.borrow())), (*j.borrow()))
-                                .write({ (((*i.borrow()) * 3) + (*j.borrow())) });
+                            index!(index!(field!(s, grid), i), j).write(((i * 3) + j));
                         }
-                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     elem!(field_ref!(s, arr).decay(), 1_usize).write(7);
     CxxVector::resize((field_ptr!(s, elems)).bind_lvalue(), 3_usize);
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                let __rhs = (*i.borrow());
                 field!(
-                    CxxVector::element(
-                        (field_ptr!(s, elems)).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    ),
+                    CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
                     id
                 )
-                .write(__rhs);
-                let __rhs = (10 * (*i.borrow()));
+                .write(i);
                 array_elem!(
-                    CxxVector::element(
-                        (field_ptr!(s, elems)).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    ),
+                    CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
                     hist,
-                    (*i.borrow())
+                    i
                 )
-                .write(__rhs);
+                .write((10 * i));
                 ({
-                    let __tmp_0: Value<i16> = Rc::new(RefCell::new(((*i.borrow()) as i16)));
+                    let __tmp_0: Value<i16> = Rc::new(RefCell::new((i as i16)));
                     CxxVector::resize_value(
                         (field_ptr!(
-                            CxxVector::element(
-                                (field_ptr!(s, elems)).bind_lvalue(),
-                                ({ ((*i.borrow()) as usize) })
-                            ),
+                            CxxVector::element((field_ptr!(s, elems)).bind_lvalue(), (i as usize)),
                             coeffs
                         ))
                         .bind_lvalue(),
@@ -142,7 +130,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                     )
                 });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
@@ -194,20 +182,20 @@ impl Counted {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_2.with(|v| v.as_pointer())).bind_lvalue());
+        copies_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        PrefixIncrement::prefix_increment((moves_3.with(|v| v.as_pointer())).bind_lvalue());
+        moves_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl CopyAssignable for Counted {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copy_assigns_4.with(|v| v.as_pointer())).bind_lvalue());
+        copy_assigns_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
@@ -216,7 +204,7 @@ impl MoveAssignable for Counted {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        PrefixIncrement::prefix_increment((move_assigns_5.with(|v| v.as_pointer())).bind_lvalue());
+        move_assigns_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
@@ -260,16 +248,14 @@ fn main_0() -> i32 {
         id
     ));
     {
-        let k: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*k.borrow()) < 4) {
+        let mut k: i32 = 0;
+        'loop_: while (k < 4) {
             'for_body: {
                 {
-                    let __rhs = { (*k.borrow()) };
-                    let __place = elem!(h, (*k.borrow()));
-                    __place.with_mut(|__v| *__v = *__v + __rhs)
+                    elem!(h, k).with_mut(|__v| *__v = *__v + k)
                 };
             }
-            PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut k);
         }
     }
     c.write({ (((c.read()) as i32) + 5) as i16 });

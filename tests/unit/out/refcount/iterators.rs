@@ -22,7 +22,9 @@ fn main_0() -> i32 {
     ) {
         let c: Ptr<i8> =
             Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        PrefixIncrement::prefix_increment(((c).clone()).bind_lvalue());
+        {
+            c.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
     }
     'loop_: for __begin1 in Iterator::new(
         RandomAccessIterator::Vec(x.decay()),

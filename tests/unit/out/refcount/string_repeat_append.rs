@@ -54,7 +54,7 @@ fn main_0() -> i32 {
         (-128_i32 as i8),
         (-1_i32 as i8),
     ];
-    let cases: Value<usize> = Rc::new(RefCell::new(0_usize));
+    let mut cases: usize = 0_usize;
     'loop_: for __begin1 in
         Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
     {
@@ -69,8 +69,8 @@ fn main_0() -> i32 {
             ) {
                 let mut character: i8 = ((__begin3.read()).read());
                 {
-                    let shrink: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*shrink.borrow()) < 2) {
+                    let mut shrink: i32 = 0;
+                    'loop_: while (shrink < 2) {
                         'for_body: {
                             let s: Value<Vec<i8>> = Rc::new(RefCell::new(
                                 vec![('x' as i8); (length) as usize]
@@ -80,21 +80,18 @@ fn main_0() -> i32 {
                                     .collect(),
                             ));
                             {
-                                let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-                                'loop_: while ((*i.borrow()) < length) {
+                                let mut i: usize = 0_usize;
+                                'loop_: while (i < length) {
                                     'for_body: {
-                                        (*s.borrow_mut())[(*i.borrow())] = initial[((*i.borrow())
-                                            .wrapping_rem(
-                                                (::std::mem::size_of::<[i8; 5]>() as usize),
-                                            ))
+                                        (*s.borrow_mut())[i] = initial[((i).wrapping_rem(
+                                            (::std::mem::size_of::<[i8; 5]>() as usize),
+                                        ))
                                             as usize];
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (i.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPrefixIncrement::prefix_increment(&mut i);
                                 }
                             }
-                            if ((*shrink.borrow()) != 0) {
+                            if (shrink != 0) {
                                 (*s.borrow_mut()).shrink_to_fit();
                             }
                             s.with_mut(|__b0| {
@@ -107,30 +104,24 @@ fn main_0() -> i32 {
                             );
                             let mut data: Ptr<i8> = s.decay();
                             {
-                                let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-                                'loop_: while ((*i.borrow()) < (length).wrapping_add(count)) {
+                                let mut i: usize = 0_usize;
+                                'loop_: while (i < (length).wrapping_add(count)) {
                                     'for_body: {
                                         assert!(
-                                            ({
-                                                ({ ((elem!(data, (*i.borrow())).read()) as i32) }
-                                                    == {
-                                                        ((if ((*i.borrow()) < length) {
-                                                            initial[((*i.borrow()).wrapping_rem(
-                                                                (::std::mem::size_of::<[i8; 5]>()
-                                                                    as usize),
-                                                            ))
-                                                                as usize]
-                                                        } else {
-                                                            character
-                                                        })
-                                                            as i32)
-                                                    })
+                                            ({ ((elem!(data, i).read()) as i32) } == {
+                                                ((if (i < length) {
+                                                    initial[((i).wrapping_rem(
+                                                        (::std::mem::size_of::<[i8; 5]>() as usize),
+                                                    ))
+                                                        as usize]
+                                                } else {
+                                                    character
+                                                })
+                                                    as i32)
                                             })
                                         );
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (i.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPrefixIncrement::prefix_increment(&mut i);
                                 }
                             }
                             assert!(
@@ -138,9 +129,9 @@ fn main_0() -> i32 {
                                     (((elem!(data, ((*s.borrow()).len() - 1)).read()) as i32) == 0)
                                 })
                             );
-                            PrefixIncrement::prefix_increment((cases.as_pointer()).bind_lvalue());
+                            TrivialPrefixIncrement::prefix_increment(&mut cases);
                         }
-                        PrefixIncrement::prefix_increment((shrink.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut shrink);
                     }
                 }
             }
@@ -210,7 +201,7 @@ fn main_0() -> i32 {
             })
         })
     );
-    printf!(b"checked %zu appends\n", (*cases.borrow()));
+    printf!(b"checked %zu appends\n", cases);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

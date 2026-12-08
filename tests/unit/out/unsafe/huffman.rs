@@ -74,16 +74,8 @@ impl MinHeap {
             .alloc
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
-            .add(
-                ({
-                    let mut __v: i32 = ZeroInitialization::zero_init();
-                    PostfixIncrement::postfix_increment(
-                        &raw mut __v,
-                        (&mut (*this).next).bind_lvalue(),
-                    );
-                    __v
-                } as usize),
-            )) as *mut MinHeapNode);
+            .add((TrivialPostfixIncrement::postfix_increment(&mut (*this).next) as usize)))
+            as *mut MinHeapNode);
     }
     pub unsafe fn Heapify(this: *mut Self, mut idx: i32) {
         let mut smallest: i32 = idx;
@@ -158,7 +150,7 @@ impl MinHeap {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
             .add(0_usize));
-        PrefixDecrement::prefix_decrement((&mut (*this).size).bind_lvalue());
+        TrivialPrefixDecrement::prefix_decrement(&mut (*this).size);
         (*(*this)
             .arr
             .as_deref()
@@ -176,7 +168,7 @@ impl MinHeap {
         return out;
     }
     pub unsafe fn Insert(this: *mut Self, mut node: *mut MinHeapNode) {
-        PrefixIncrement::prefix_increment((&mut (*this).size).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut (*this).size);
         let mut i: i32 = (((*this).size) - (1));
         'loop_: while ((i) != (0))
             && (((*node).freq)
@@ -229,14 +221,8 @@ impl MinHeap {
                             s.as_ptr() as *mut *mut MinHeapNode
                         })
                         .add(
-                            ({
-                                let mut __v: i32 = ZeroInitialization::zero_init();
-                                PostfixIncrement::postfix_increment(
-                                    &raw mut __v,
-                                    (&mut (*this).size).bind_lvalue(),
-                                );
-                                __v
-                            } as usize),
+                            (TrivialPostfixIncrement::postfix_increment(&mut (*this).size)
+                                as usize),
                         )) = ({
                         let _data: libc::c_char = (*(*data)
                             .as_deref()
@@ -249,7 +235,7 @@ impl MinHeap {
                         MinHeap::Alloc(this, _data, _freq)
                     });
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
         {
@@ -258,7 +244,7 @@ impl MinHeap {
                 'for_body: {
                     MinHeap::Heapify(this, i);
                 }
-                PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
+                TrivialPrefixDecrement::prefix_decrement(&mut i);
             }
         }
     }
@@ -375,10 +361,10 @@ pub unsafe fn CollectCode_3(
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                         .add((i as usize))));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    PrefixIncrement::prefix_increment((next).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*next));
 }
 pub unsafe fn CollectCodes_4(
     mut root: *mut MinHeapNode,
@@ -464,7 +450,7 @@ unsafe fn main_0() -> i32 {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((i as usize))) = arr2[(i) as usize];
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     object!(out, Option<Box<[i32]>>, |out| HuffmanCodes_5(

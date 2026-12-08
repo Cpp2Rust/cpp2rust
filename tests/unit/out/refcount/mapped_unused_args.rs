@@ -13,7 +13,9 @@ pub fn bump_0(mut calls: Ptr<i32>, mut delta: i32) -> i32 {
     return (calls.read());
 }
 pub fn pick_1(a: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) -> Ptr<Box<[i32]>> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return (a).clone();
 }
 thread_local!(
@@ -28,7 +30,7 @@ thread_local!(
         >(|_| 0_i32))));
 );
 pub fn global_pick_4() -> Ptr<Box<[i32]>> {
-    PrefixIncrement::prefix_increment((global_calls_2.with(|v| v.as_pointer())).bind_lvalue());
+    global_calls_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return global_array_3.with(|v| v.as_pointer());
 }
 thread_local!(
@@ -38,12 +40,16 @@ thread_local!(
         }));
 );
 pub fn make_array_6(__return: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     __return.write(Box::<[i32]>::from([1, 2, 3]));
     return;
 }
 pub fn tag_7(mut calls: Ptr<i32>) -> Ptr<i8> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return Ptr::<i8>::from_string_literal(b"");
 }
 pub fn read_calls_8(mut calls: Ptr<i32>) -> i32 {

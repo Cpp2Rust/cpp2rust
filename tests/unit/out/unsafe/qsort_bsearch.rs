@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((arr[(i) as usize]) <= (arr[((i) + (1)) as usize])));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut key: i32 = 7;

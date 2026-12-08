@@ -27,8 +27,8 @@ impl Item {
             (*counter) += amount;
             (*counter)
         });
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)),
         );
     }
 }
@@ -38,14 +38,14 @@ impl Default for Item {
     }
 }
 pub unsafe fn receiver_2(m: *mut UnsafeMap<i32, (i32, Item)>) -> *mut UnsafeMap<i32, (i32, Item)> {
-    PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1))).bind_lvalue(),
+    TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)),
     );
     return m;
 }
 pub unsafe fn place_3(n: *mut i32) -> *mut i32 {
-    PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1))).bind_lvalue(),
+    TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)),
     );
     return n;
 }
@@ -63,9 +63,8 @@ impl Temporary {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(5);
         (&raw mut (*this).data).write([6, 7]);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)))
-                .bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)),
         );
     }
 }
@@ -307,7 +306,7 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (2)))
             && (!(hit.1))
     );
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     let mut inserted: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (
         ((PrefixIncrement::prefix_increment((&mut counter).bind_lvalue()).as_ptr() as *mut i32)
             as *mut i32),
@@ -340,7 +339,7 @@ unsafe fn main_0() -> i32 {
         (((counter) == (9)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (1)))
             && (!(assigned.1))
     );
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     let mut compound: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match ((match ({ 4 }, (&mut counter as *mut i32)) {
             (__tmp_13, __tmp_12) => {
@@ -371,7 +370,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut array: [i32; 2] = [0, 0];
     let mut index: i32 = 0;
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     match (((PrefixIncrement::prefix_increment(
         (&mut array[({
             let mut __v: i32 = ZeroInitialization::zero_init();
@@ -392,7 +391,7 @@ unsafe fn main_0() -> i32 {
         (((index) == (1)) && ((array[(0) as usize]) == (4)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (3))
     );
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     match ((match (
         { 5 },
         (&mut array[({
@@ -474,7 +473,7 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4))
     );
     match (({
-        PrefixIncrement::prefix_increment((&mut counter).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut counter);
         &mut counter
     } as *mut i32),)
     {
@@ -506,7 +505,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut bytes: [u8; 2] = [255_u8, 0_u8];
     index = 0;
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     let mut narrowed: (UnsafeBidirectionalIterator<(i32, u32)>, bool) = match ((match (
         { 2 },
         (&mut bytes[({
@@ -544,9 +543,7 @@ unsafe fn main_0() -> i32 {
                 == (1))
     );
     let mut updated: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = match (({
-        PrefixIncrement::prefix_increment(
-            (&mut (*changed.subscript(&key, || 0_i32))).bind_lvalue(),
-        );
+        TrivialPrefixIncrement::prefix_increment(&mut (*changed.subscript(&key, || 0_i32)));
         (PrefixIncrement::prefix_increment((&mut effects).bind_lvalue()).as_ptr() as *mut i32)
     } as *mut i32),)
     {
@@ -666,7 +663,7 @@ unsafe fn main_0() -> i32 {
                     );
                 }
             }
-            PrefixIncrement::prefix_increment((&mut hit).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut hit);
         }
     }
     {
@@ -847,7 +844,7 @@ unsafe fn main_0() -> i32 {
                                     }))
                             );
                         }
-                        PrefixIncrement::prefix_increment((&mut choose).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut choose);
                     }
                 }
                 let mut values: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
@@ -1048,11 +1045,11 @@ unsafe fn main_0() -> i32 {
                                     && ((value) == (if (hit != 0) { 10 } else { 7 }))
                             );
                         }
-                        PrefixIncrement::prefix_increment((&mut choose).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut choose);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((&mut hit).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut hit);
         }
     }
     {
@@ -1338,11 +1335,11 @@ unsafe fn main_0() -> i32 {
                             };
                             assert!(((value) == (5)));
                         }
-                        PrefixIncrement::prefix_increment((&mut choose).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut choose);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((&mut hit).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut hit);
         }
     }
     let mut move_only: UnsafeMap<i32, (i32, (Option<Box<Noncopy>>, i32))> = UnsafeMap::new();
@@ -1406,8 +1403,8 @@ unsafe fn main_0() -> i32 {
         .to_vec()
     });
     let mut string_hit: (UnsafeBidirectionalIterator<(i32, Vec<libc::c_char>)>, bool) = match (({
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)),
         );
         &mut text
     }
@@ -1432,10 +1429,10 @@ unsafe fn main_0() -> i32 {
                 .to_vec()
             })
     );
-    PrefixIncrement::prefix_increment((&mut key).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut key);
     let mut string_new: (UnsafeBidirectionalIterator<(i32, Vec<libc::c_char>)>, bool) = match (({
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)),
         );
         &mut text
     }

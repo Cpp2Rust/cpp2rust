@@ -11,7 +11,7 @@ pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
     (*p) = v;
 }
 pub unsafe fn inc_1(r: *mut i32) {
-    PrefixIncrement::prefix_increment((r).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*r));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
@@ -39,7 +39,7 @@ pub unsafe fn sum_3(mut arr: *const i32, mut n: i32) -> i32 {
             'for_body: {
                 s += (*arr.offset((i) as isize));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return s;
@@ -48,7 +48,7 @@ pub unsafe fn countdown_4(mut n: i32, mut step: i32) -> i32 {
     let mut steps: i32 = 0;
     'loop_: while ((n) > (0)) {
         n -= step;
-        PrefixIncrement::prefix_increment((&mut steps).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut steps);
     }
     return steps;
 }
@@ -76,7 +76,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut plain: i32 = 1;
     plain += 2;
-    PrefixIncrement::prefix_increment((&mut plain).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut plain);
     assert!(((plain) == (4)));
     let mut typed: i32 = ((plain) + (1));
     assert!(((typed) == (5)));
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     let mut ref_: i32 = 1;
     inc_1(&mut ref_);
     let alias: *mut i32 = &mut ref_;
-    PrefixIncrement::prefix_increment((alias).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*alias));
     assert!(((ref_) == (3)));
     let mut captured: i32 = 7;
     let mut get: FnPtr<fn() -> i32> = lambda!(
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     assert!(((get.call()) == (8)));
     let mut arr: [i32; 4] = [1, 2, 3, 4];
     arr[(0) as usize] = ((arr[(3) as usize]) * (2));
-    PrefixIncrement::prefix_increment((&mut arr[(1) as usize]).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut arr[(1) as usize]);
     assert!((((arr[(0) as usize]) + (arr[(1) as usize])) == (11)));
     let mut elem: [i32; 2] = [0, 0];
     set_0((&mut elem[(1) as usize] as *mut i32), 6);
@@ -150,8 +150,8 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
     (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) =
         ((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 3_usize)) + (1));
-    PrefixIncrement::prefix_increment(
-        (&mut *UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).bind_lvalue(),
+    TrivialPostfixIncrement::postfix_increment(
+        &mut (*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)),
     );
     assert!(
         (((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (4_usize))

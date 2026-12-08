@@ -18,7 +18,7 @@ thread_local!(
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {}
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
     pub fn run() {
-        PrefixIncrement::prefix_increment((calls_1.with(|v| v.as_pointer())).bind_lvalue());
+        calls_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn test_2() {

@@ -97,21 +97,29 @@ pub fn operator_neg_1(a: Ptr<S>) -> S {
     };
 }
 pub fn operator_inc_2(a: Ptr<S>) -> Ptr<S> {
-    PrefixIncrement::prefix_increment((field_ptr!(a, v)).bind_lvalue());
+    {
+        field!(a, v).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return (a).clone();
 }
 pub fn operator_post_inc_3(a: Ptr<S>, mut _a1: i32) -> S {
     let mut old: S = (*a.upgrade().deref());
-    PrefixIncrement::prefix_increment((field_ptr!(a, v)).bind_lvalue());
+    {
+        field!(a, v).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return old;
 }
 pub fn operator_dec_4(a: Ptr<S>) -> Ptr<S> {
-    PrefixDecrement::prefix_decrement((field_ptr!(a, v)).bind_lvalue());
+    {
+        field!(a, v).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
+    };
     return (a).clone();
 }
 pub fn operator_post_dec_5(a: Ptr<S>, mut _a1: i32) -> S {
     let mut old: S = (*a.upgrade().deref());
-    PrefixDecrement::prefix_decrement((field_ptr!(a, v)).bind_lvalue());
+    {
+        field!(a, v).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
+    };
     return old;
 }
 pub fn operator_add_11(a: Ptr<S>, mut b: i32) -> S {

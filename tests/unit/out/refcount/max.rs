@@ -13,11 +13,11 @@ thread_local!(
     pub static xs_1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
 );
 pub fn size_of_2(mut i: i32) -> usize {
-    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
+    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return ((i * 3) as usize);
 }
 pub fn pick_3(mut i: i32) -> Ptr<i32> {
-    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
+    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
@@ -40,7 +40,7 @@ impl Bag {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
-        PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
+        calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 operators!(
@@ -243,15 +243,12 @@ fn main_0() -> i32 {
     assert!((calls_0.with(|rc| *rc.borrow()) == 0));
     let mut largest: usize = 0_usize;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
                 largest = (({
                     let __tmp_15: Value<u64> = Rc::new(RefCell::new((largest as u64)));
-                    (match (
-                        Rc::new(RefCell::new((({ size_of_2({ (*i.borrow()) }) }) as u64)))
-                            .as_pointer(),
-                    ) {
+                    (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
                         (__tmp_14,) => {
                             if LessThanComparable::is_less(
                                 __tmp_15.as_pointer().clone().bind_lvalue_const(),
@@ -266,7 +263,7 @@ fn main_0() -> i32 {
                     .read())
                 }) as usize);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));

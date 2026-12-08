@@ -21,16 +21,12 @@ fn main_0() -> i32 {
             .collect::<Box<[Box<[i8]>]>>(),
     ));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                ({
-                    fill_row_0({ grid.decay().offset((*i.borrow())).decay() }, {
-                        ((('a' as i32) + (*i.borrow())) as i8)
-                    })
-                });
+                ({ fill_row_0(grid.decay().offset(i).decay(), ((('a' as i32) + i) as i8)) });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!(({ (((*grid.borrow())[(0) as usize][(0) as usize] as i32) == ('a' as i32)) }));

@@ -17,18 +17,12 @@ fn main_0() -> i32 {
     ])));
     let mut words: Ptr<u16> = arr.decay().reinterpret_cast::<u16>();
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 8) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 8) {
             'for_body: {
-                assert!(
-                    ({
-                        ({ ((elem!(words, (*i.borrow())).read()) as i32) } == {
-                            ((((*i.borrow()) + 1) as u16) as i32)
-                        })
-                    })
-                );
+                assert!(({ ((elem!(words, i).read()) as i32) } == { (((i + 1) as u16) as i32) }));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return 0;

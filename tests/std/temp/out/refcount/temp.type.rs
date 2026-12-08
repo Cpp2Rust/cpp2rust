@@ -39,7 +39,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
 pub fn test_3() {
-    PrefixIncrement::prefix_increment((count_0.with(|v| v.as_pointer())).bind_lvalue());
+    count_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     assert!((count_0.with(|rc| *rc.borrow()) == 1));
     assert!((count_1.with(|rc| *rc.borrow()) == 0));
     assert!((count_2.with(|rc| *rc.borrow()) == 0));

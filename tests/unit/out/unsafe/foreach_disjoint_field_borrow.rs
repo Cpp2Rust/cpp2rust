@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::end((&mut s.v).bind_lvalue()),
     ) {
         let mut e: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        PrefixIncrement::prefix_increment((&mut s.a).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut s.a);
     }
     return 0;
 }

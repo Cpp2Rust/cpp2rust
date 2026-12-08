@@ -161,9 +161,8 @@ impl p1_user_written_three_way_Money {
         this: Ptr<Self>,
         other: Ptr<p1_user_written_three_way_Money>,
     ) -> libcc2rs::StrongOrdering {
-        PrefixIncrement::prefix_increment(
-            (three_way_calls_1.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        three_way_calls_1
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.cents)),
             &(other.with(|__s| __s.cents)),

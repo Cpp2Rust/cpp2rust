@@ -39,9 +39,7 @@ thread_local!(
 pub struct S_8 {}
 impl S_8 {
     pub fn get(this: Ptr<Self>) -> i32 {
-        return (PrefixIncrement::prefix_increment((x_7.with(|v| v.as_pointer())).bind_lvalue())
-            .as_pointer()
-            .read());
+        return x_7.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn main() {

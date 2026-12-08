@@ -28,7 +28,7 @@ pub unsafe fn loopctl_0() -> i32 {
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return sum;

@@ -9,8 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
-    PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0))).bind_lvalue(),
+    TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)),
     );
     __return.write({
         let mut __tmp_0 = { s };

@@ -81,7 +81,7 @@ pub unsafe fn fft_3(
                     img: alpha.sin(),
                 };
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     let mut A0: Option<Box<[Complex]>> = Some(
@@ -127,7 +127,7 @@ pub unsafe fn fft_3(
                     .img,
                 };
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     object!(y0, Option<Box<[Complex]>>, |y0| fft_3(
@@ -195,7 +195,7 @@ pub unsafe fn fft_3(
                     img: yk_n2.img,
                 };
             }
-            PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut k);
         }
     }
     __return.write(y.take());
@@ -225,7 +225,7 @@ unsafe fn main_0() -> i32 {
                     img: 0_f64,
                 };
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     object!(b, Option<Box<[Complex]>>, |b| fft_3(b, &mut a, N,));
@@ -255,7 +255,7 @@ unsafe fn main_0() -> i32 {
                 .img
                 .round()) as i32);
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(

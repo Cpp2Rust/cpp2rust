@@ -9,24 +9,22 @@ use std::rc::{Rc, Weak};
 pub fn for_switch_for_break_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n) {
             'for_body: {
                 'switch: {
-                    match { (*i.borrow()) } {
+                    match { i } {
                         __v if __v == 1 => {
                             {
-                                let j: Value<i32> = Rc::new(RefCell::new(0));
-                                'loop_: while ((*j.borrow()) < 10) {
+                                let mut j: i32 = 0;
+                                'loop_: while (j < 10) {
                                     'for_body: {
-                                        if ((*j.borrow()) == 2) {
+                                        if (j == 2) {
                                             break 'loop_;
                                         }
                                         r += 1;
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (j.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPrefixIncrement::prefix_increment(&mut j);
                                 }
                             }
                             r += 100;
@@ -39,7 +37,7 @@ pub fn for_switch_for_break_0(mut n: i32) -> i32 {
                     }
                 };
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return r;

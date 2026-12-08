@@ -39,21 +39,13 @@ fn main_0() -> i32 {
     field!(s, b).write(2);
     field!(s, c).write(0);
     if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
-        && ({
-            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(__v.as_pointer(), (field_ptr!(s, c)).bind_lvalue());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == 0)
+        && ({ field!(s, c).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v)) } == 0)
     {
         field!(s, a).write(5);
     }
     assert!((s.with(|__s| __s.a) == 5) && (s.with(|__s| __s.c) == 1));
     if ({ s.with(|__s| __s.a) } < { s.with(|__s| __s.b) })
-        && ({
-            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(__v.as_pointer(), (field_ptr!(s, c)).bind_lvalue());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == 0)
+        && ({ field!(s, c).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v)) } == 0)
     {
         field!(s, a).write(6);
     }

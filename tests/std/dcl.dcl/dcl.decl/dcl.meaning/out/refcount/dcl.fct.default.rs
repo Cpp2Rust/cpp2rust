@@ -13,7 +13,7 @@ thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn scaled_2(mut amount: i32) -> i32 {
-    PrefixIncrement::prefix_increment((scaled_calls_0.with(|v| v.as_pointer())).bind_lvalue());
+    scaled_calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return (amount * 10);
 }
 pub fn total_3(mut base: i32) -> i32 {
@@ -34,11 +34,8 @@ thread_local!(
     pub static next_ticket_calls_5: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn next_ticket_6() -> i32 {
-    return ((PrefixIncrement::prefix_increment(
-        (next_ticket_calls_5.with(|v| v.as_pointer())).bind_lvalue(),
-    )
-    .as_pointer()
-    .read())
+    return (next_ticket_calls_5
+        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()))
         * 100);
 }
 pub fn issue_7(mut ticket: i32) -> i32 {
@@ -115,11 +112,8 @@ thread_local!(
     pub static defaults_evaluated_12: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn count_default_13() -> i32 {
-    return (PrefixIncrement::prefix_increment(
-        (defaults_evaluated_12.with(|v| v.as_pointer())).bind_lvalue(),
-    )
-    .as_pointer()
-    .read());
+    return defaults_evaluated_12
+        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
@@ -183,18 +177,16 @@ pub fn test_17() {
     assert!((({ combine_14(2, ({ count_default_13() }),) }) == 202));
     assert!((({ combine_14(3, 9,) }) == 309));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 2));
-    let first: Value<i32> = Rc::new(RefCell::new(0));
+    let mut first: i32 = 0;
     assert!(
         (({
             combine_14(
-                (PrefixIncrement::prefix_increment((first.as_pointer()).bind_lvalue())
-                    .as_pointer()
-                    .read()),
+                TrivialPrefixIncrement::prefix_increment(&mut first),
                 ({ count_default_13() }),
             )
         }) == 103)
     );
-    assert!(({ ((*first.borrow()) == 1) }));
+    assert!((first == 1));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
     object!(
         a,

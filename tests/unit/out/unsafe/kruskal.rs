@@ -32,10 +32,10 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 .weight)
                     <= ((*pivot).weight))
                 {
-                    PrefixIncrement::prefix_increment((&mut count).bind_lvalue());
+                    TrivialPostfixIncrement::postfix_increment(&mut count);
                 }
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut pidx: i32 = ((start) + (count));
@@ -94,7 +94,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             <= ((*pivot).weight))
         {
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
         'loop_: while (((*(*arr)
             .as_deref()
@@ -103,7 +103,7 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
         .weight)
             > ((*pivot).weight))
         {
-            PrefixDecrement::prefix_decrement((&mut j).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut j);
         }
         if ((i) < (pidx)) && ((j) > (pidx)) {
             tmp = Edge {
@@ -151,8 +151,8 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
                 v: tmp.v,
                 weight: tmp.weight,
             };
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
-            PrefixDecrement::prefix_decrement((&mut j).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
+            TrivialPostfixDecrement::postfix_decrement(&mut j);
         }
     }
     return pidx;
@@ -193,7 +193,7 @@ impl DisjointSet {
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                         .add((i as usize))) = 1;
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
     }
@@ -352,7 +352,7 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     total_weight += w;
                 }
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return total_weight;

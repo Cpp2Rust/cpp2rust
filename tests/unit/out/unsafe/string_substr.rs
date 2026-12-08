@@ -14,11 +14,11 @@ pub struct Text {
     pub value: *mut Vec<libc::c_char>,
 }
 pub unsafe fn receiver_0(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
-    PrefixIncrement::prefix_increment((calls).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
     return s;
 }
 pub unsafe fn temporary_1(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
-    PrefixIncrement::prefix_increment((calls).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
     __return.write(
         std::slice::from_raw_parts(
             c"hello".as_ptr(),

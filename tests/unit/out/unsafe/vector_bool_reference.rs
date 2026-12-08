@@ -52,11 +52,7 @@ unsafe fn main_0() -> i32 {
         let mut b: bool = *match ((&mut {
             UnsafeCxxVector::element(
                 (&mut v).bind_lvalue(),
-                ({
-                    let mut __v: i32 = ZeroInitialization::zero_init();
-                    PostfixIncrement::postfix_increment(&raw mut __v, (&mut i).bind_lvalue());
-                    __v
-                } as usize),
+                (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
             )
         } as *mut *mut bool),)
         {

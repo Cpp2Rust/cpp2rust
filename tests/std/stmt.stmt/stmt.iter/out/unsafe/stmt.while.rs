@@ -22,8 +22,8 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)),
         );
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
@@ -32,8 +32,8 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)),
         );
     }
 }
@@ -50,13 +50,13 @@ pub unsafe fn test_2() {
         )) {
             break;
         }
-        PrefixIncrement::prefix_increment((&mut iterations).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut iterations);
         assert!(((condition.value) == (remaining)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (iterations)));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)) == ((iterations) - (1)))
         );
-        PrefixDecrement::prefix_decrement((&mut remaining).bind_lvalue());
+        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
     }
     assert!(((iterations) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (3)));
@@ -77,8 +77,8 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
     pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)),
         );
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
@@ -87,8 +87,8 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)),
         );
     }
 }
@@ -105,14 +105,14 @@ pub unsafe fn test_5() {
         {
             break;
         }
-        PrefixDecrement::prefix_decrement((&mut remaining).bind_lvalue());
+        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
         if ((condition.value) == (3)) {
-            PrefixIncrement::prefix_increment((&mut continued).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut continued);
             continue 'loop_;
         }
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)) == (2)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)) == (1)));
-        PrefixIncrement::prefix_increment((&mut completed).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut completed);
         break;
     }
     assert!(((continued) == (1)));

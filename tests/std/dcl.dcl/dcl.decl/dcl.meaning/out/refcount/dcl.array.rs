@@ -63,41 +63,23 @@ pub fn test_0() {
                 == 5)
         })
     );
-    let element: Value<Ptr<DataMemberPointer>> = Rc::new(RefCell::new(members.decay()));
+    let mut element: Ptr<DataMemberPointer> = members.decay();
+    assert!(({ element.offset((1) as isize) } == { (members.decay().offset(1)) }));
     assert!(
-        ({ ({ (*element.borrow()).offset((1) as isize) } == { (members.decay().offset(1)) }) })
+        (((obj.as_pointer())
+            .member::<i32>((elem!(element, 1).read()))
+            .read())
+            == 4)
     );
-    assert!(
-        ({
-            (((obj.as_pointer())
-                .member::<i32>((elem!((*element.borrow()), 1).read()))
-                .read())
-                == 4)
-        })
-    );
-    PrefixIncrement::prefix_increment((element.as_pointer()).bind_lvalue());
-    PrefixIncrement::prefix_increment((element.as_pointer()).bind_lvalue());
-    assert!(({ ({ (*element.borrow()).clone() } == { (members.decay().offset(2)) }) }));
-    assert!(
-        ({
-            (((obj.as_pointer())
-                .member::<i32>(((*element.borrow()).read()))
-                .read())
-                == 5)
-        })
-    );
+    TrivialPrefixIncrement::prefix_increment(&mut element);
+    TrivialPrefixIncrement::prefix_increment(&mut element);
+    assert!(({ (element).clone() } == { (members.decay().offset(2)) }));
+    assert!((((obj.as_pointer()).member::<i32>((element.read())).read()) == 5));
     (*members.borrow_mut())[(2) as usize] = DataMemberPointer::from_offset(offset_of_field!(
         p6_array_of_pointers_to_data_members_HasThreeInts,
         third
     ) as isize);
-    assert!(
-        ({
-            (((obj.as_pointer())
-                .member::<i32>(((*element.borrow()).read()))
-                .read())
-                == 6)
-        })
-    );
+    assert!((((obj.as_pointer()).member::<i32>((element.read())).read()) == 6));
 }
 pub fn main() {
     __cpp2rust_init_globals();

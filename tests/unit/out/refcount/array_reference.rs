@@ -7,33 +7,30 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn len_0(s: Ptr<i8>) -> i32 {
-    let n: Value<i32> = Rc::new(RefCell::new(0));
-    'loop_: while (((elem!(s, (*n.borrow())).read()) as i32) != (('\0' as i8) as i32)) {
-        PrefixIncrement::prefix_increment((n.as_pointer()).bind_lvalue());
+    let mut n: i32 = 0;
+    'loop_: while (((elem!(s, n).read()) as i32) != (('\0' as i8) as i32)) {
+        TrivialPrefixIncrement::prefix_increment(&mut n);
     }
-    return (*n.borrow());
+    return n;
 }
 pub fn len5_1(mut s: Ptr<i8>) -> i32 {
-    let n: Value<i32> = Rc::new(RefCell::new(0));
-    'loop_: while (((elem!(s, (*n.borrow())).read()) as i32) != (('\0' as i8) as i32)) {
-        PrefixIncrement::prefix_increment((n.as_pointer()).bind_lvalue());
+    let mut n: i32 = 0;
+    'loop_: while (((elem!(s, n).read()) as i32) != (('\0' as i8) as i32)) {
+        TrivialPrefixIncrement::prefix_increment(&mut n);
     }
-    return (*n.borrow());
+    return n;
 }
 pub fn sum_2(a: Ptr<i32>) -> i32 {
     return (((elem!(a, 0).read()) + (elem!(a, 1).read())) + (elem!(a, 2).read()));
 }
 pub fn fill_3(a: Ptr<i32>, mut v: i32) {
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                {
-                    let __place = elem!(a, (*i.borrow()));
-                    __place.write(v)
-                };
+                elem!(a, i).write(v);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }
@@ -146,13 +143,13 @@ fn main_0() -> i32 {
         Box::new([1, 2, 3]),
         Box::new([4, 5, 6]),
     ])));
-    let p: Value<Ptr<Box<[i32]>>> = Rc::new(RefCell::new(rows.decay()));
-    PrefixIncrement::prefix_increment((p.as_pointer()).bind_lvalue());
-    assert!(({ ({ (*p.borrow()).decay() } == { (rows.decay().offset(1).decay().offset(0)) }) }));
-    let r: Ptr<i32> = (*p.borrow()).decay();
+    let mut p: Ptr<Box<[i32]>> = rows.decay();
+    TrivialPrefixIncrement::prefix_increment(&mut p);
+    assert!(({ p.decay() } == { (rows.decay().offset(1).decay().offset(0)) }));
+    let r: Ptr<i32> = p.decay();
     assert!(((elem!(r, 0).read()) == 4));
     assert!((({ sum_2((r).clone(),) }) == 15));
-    assert!((({ sum_2({ (*p.borrow()).decay() },) }) == 15));
+    assert!((({ sum_2(p.decay(),) }) == 15));
     let mut q: Ptr<Box<[i32]>> = rows.decay();
     assert!((({ sum_2(q.offset((1) as isize).decay(),) }) == 15));
     assert!(({ q.offset((1) as isize).decay() } == { (rows.decay().offset(1).decay().offset(0)) }));

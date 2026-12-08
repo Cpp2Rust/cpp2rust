@@ -10,12 +10,12 @@ pub fn inner_0(mut count: i32, ap: Ptr<VaArg>) -> i32 {
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(ap));
     let mut total: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < count) {
+        let mut i: i32 = 0;
+        'loop_: while (i < count) {
             'for_body: {
                 total += (*ap.borrow_mut()).arg::<i32>();
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return total;

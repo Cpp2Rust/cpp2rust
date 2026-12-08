@@ -15,22 +15,22 @@ fn main_0() -> i32 {
     let mut arr1: [i32; 5] = [0, 0, 0, 0, 0];
     let mut arr2: [i32; 5] = [1, 1, 1, 1, 1];
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*N.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*N.borrow())) {
             'for_body: {
-                arr1[(*i.borrow()) as usize] = ((*i.borrow()) + arr2[(*i.borrow()) as usize]);
+                arr1[(i) as usize] = (i + arr2[(i) as usize]);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut fatorial: i32 = 1;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*N.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*N.borrow())) {
             'for_body: {
-                fatorial *= arr1[(*i.borrow()) as usize];
+                fatorial *= arr1[(i) as usize];
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!((fatorial == 120));

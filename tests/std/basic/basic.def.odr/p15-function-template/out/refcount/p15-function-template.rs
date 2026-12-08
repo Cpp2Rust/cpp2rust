@@ -50,21 +50,23 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
+        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        PrefixIncrement::prefix_increment((copyCount_1.with(|v| v.as_pointer())).bind_lvalue());
+        copyCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn use_(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((field_ptr!(this, uses)).bind_lvalue());
-        PrefixIncrement::prefix_increment((useCount_3.with(|v| v.as_pointer())).bind_lvalue());
+        {
+            field!(this, uses).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
+        useCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((dtorCount_2.with(|v| v.as_pointer())).bind_lvalue());
+        dtorCount_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(
@@ -84,19 +86,13 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub fn count_4() -> i32 {
-    return (PrefixIncrement::prefix_increment((n_6.with(|v| v.as_pointer())).bind_lvalue())
-        .as_pointer()
-        .read());
+    return n_6.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 pub fn count_7() -> i32 {
-    return (PrefixIncrement::prefix_increment((n_9.with(|v| v.as_pointer())).bind_lvalue())
-        .as_pointer()
-        .read());
+    return n_9.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 pub fn count_10() -> i32 {
-    return (PrefixIncrement::prefix_increment((n_12.with(|v| v.as_pointer())).bind_lvalue())
-        .as_pointer()
-        .read());
+    return n_12.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
@@ -181,9 +177,7 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
-    return (PrefixIncrement::prefix_increment((n_20.with(|v| v.as_pointer())).bind_lvalue())
-        .as_pointer()
-        .read());
+    return n_20.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {

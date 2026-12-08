@@ -10,14 +10,14 @@ use std::rc::Rc;
 pub unsafe fn len_0(s: *const [libc::c_char; 5]) -> i32 {
     let mut n: i32 = 0;
     'loop_: while (((*s)[(n) as usize] as i32) != (('\0' as libc::c_char) as i32)) {
-        PrefixIncrement::prefix_increment((&mut n).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut n);
     }
     return n;
 }
 pub unsafe fn len5_1(mut s: *const libc::c_char) -> i32 {
     let mut n: i32 = 0;
     'loop_: while (((*s.offset((n) as isize)) as i32) != (('\0' as libc::c_char) as i32)) {
-        PrefixIncrement::prefix_increment((&mut n).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut n);
     }
     return n;
 }
@@ -31,7 +31,7 @@ pub unsafe fn fill_3(a: *mut [i32; 3], mut v: i32) {
             'for_body: {
                 (*a)[(i) as usize] = v;
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }
@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
     assert!(((total_len_13(&mut names,)) == (5)));
     let mut rows: [[i32; 3]; 2] = [[1, 2, 3], [4, 5, 6]];
     let mut p: *mut [i32; 3] = rows.as_mut_ptr();
-    PrefixIncrement::prefix_increment((&mut p).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut p);
     assert!((((*p).as_mut_ptr()) == (&mut rows[(1) as usize][(0) as usize] as *mut i32)));
     let r: *mut [i32; 3] = &mut (*p);
     assert!((((*r)[(0) as usize]) == (4)));

@@ -227,8 +227,8 @@ fn main_0() -> i32 {
         <RandomAccessIterator<i32>>::from(CxxVector::begin((v2.as_pointer()).bind_lvalue())),
     );
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 4) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 4) {
             'for_body: {
                 CxxVector::erase(
                     (v2.as_pointer()).bind_lvalue(),
@@ -251,7 +251,7 @@ fn main_0() -> i32 {
                     }),
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     CxxVector::pop_back((v2.as_pointer()).bind_lvalue());
@@ -270,19 +270,15 @@ fn main_0() -> i32 {
     ));
     assert!((CxxVector::size((v3.as_pointer()).bind_lvalue_const()) == 100_usize));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 100) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 100) {
             'for_body: {
                 assert!(
-                    ((CxxVector::element(
-                        (v3.as_pointer()).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    )
-                    .read())
+                    ((CxxVector::element((v3.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == 1)
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     object!(v4, CxxVector<Ptr<i32>>, |v4| Constructor::constructor(
@@ -291,21 +287,15 @@ fn main_0() -> i32 {
     ));
     assert!((CxxVector::size((v4.as_pointer()).bind_lvalue_const()) == 100_usize));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize)
-            < CxxVector::size((v4.as_pointer()).bind_lvalue_const()))
-        {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < CxxVector::size((v4.as_pointer()).bind_lvalue_const())) {
             'for_body: {
                 assert!(
-                    (CxxVector::element(
-                        (v4.as_pointer()).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    )
-                    .read())
-                    .is_null()
+                    (CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)).read())
+                        .is_null()
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     object!(v5, CxxVector<Ptr<i32>>, |v5| Constructor::constructor(
@@ -314,21 +304,15 @@ fn main_0() -> i32 {
     ));
     assert!((CxxVector::size((v5.as_pointer()).bind_lvalue_const()) == 100_usize));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize)
-            < CxxVector::size((v5.as_pointer()).bind_lvalue_const()))
-        {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < CxxVector::size((v5.as_pointer()).bind_lvalue_const())) {
             'for_body: {
                 assert!(
-                    (CxxVector::element(
-                        (v5.as_pointer()).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    )
-                    .read())
-                    .is_null()
+                    (CxxVector::element((v5.as_pointer()).bind_lvalue(), (i as usize)).read())
+                        .is_null()
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     object!(v6, CxxVector<f64>, |v6| Constructor::constructor(
@@ -340,19 +324,15 @@ fn main_0() -> i32 {
     ));
     assert!((CxxVector::size((v6.as_pointer()).bind_lvalue_const()) == s2));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize) < s2) {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < s2) {
             'for_body: {
                 assert!(
-                    ((CxxVector::element(
-                        (v6.as_pointer()).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    )
-                    .read())
+                    ((CxxVector::element((v6.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == 2_f64)
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     object!(v7, CxxVector<(Value<Ptr<i32>>, Value<i32>)>, |v7| {
@@ -360,23 +340,20 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v7.as_pointer()).bind_lvalue_const()) == 200_usize));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while ((*i.borrow()) < 200_u32) {
+        let mut i: u32 = 0_u32;
+        'loop_: while (i < 200_u32) {
             'for_body: {
                 assert!(
                     ({
-                        ((*(*CxxVector::element(
-                            (v7.as_pointer()).bind_lvalue(),
-                            ({ ((*i.borrow()) as usize) }),
-                        )
-                        .upgrade()
-                        .deref())
+                        ((*(*CxxVector::element((v7.as_pointer()).bind_lvalue(), (i as usize))
+                            .upgrade()
+                            .deref())
                         .0
                         .borrow())
                         .is_null())
                             && ((*(*CxxVector::element(
                                 (v7.as_pointer()).bind_lvalue(),
-                                ({ ((*i.borrow()) as usize) }),
+                                (i as usize),
                             )
                             .upgrade()
                             .deref())
@@ -386,23 +363,21 @@ fn main_0() -> i32 {
                     })
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut p1: Ptr<f64> = CxxVector::data((v6.as_pointer()).bind_lvalue());
     assert!(((p1.read()) == 2_f64));
-    let p2: Value<Ptr<i32>> = Rc::new(RefCell::new(CxxVector::data(
-        (v3.as_pointer()).bind_lvalue(),
-    )));
-    assert!(({ (((*p2.borrow()).read()) == 1) }));
+    let mut p2: Ptr<i32> = CxxVector::data((v3.as_pointer()).bind_lvalue());
+    assert!(((p2.read()) == 1));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 1));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 1));
-    (*p2.borrow()).write((99_f64 as i32));
-    assert!(({ (((*p2.borrow()).read()) == 99) }));
+    p2.write((99_f64 as i32));
+    assert!(((p2.read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 1));
-    PrefixIncrement::prefix_increment((p2.as_pointer()).bind_lvalue());
-    (*p2.borrow()).write(98);
+    TrivialPrefixIncrement::prefix_increment(&mut p2);
+    p2.write(98);
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 99));
     assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 98));
     assert!((CxxVector::capacity((v3.as_pointer()).bind_lvalue_const()) == 100_usize));

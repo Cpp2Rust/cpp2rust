@@ -140,7 +140,9 @@ impl Observer {
     pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
-        PrefixIncrement::prefix_increment((field_ptr!(c, hits)).bind_lvalue());
+        {
+            field!(c, hits).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
     }
 }
 impl Tag {
@@ -170,7 +172,9 @@ impl Name {
         let mut s = s.as_pointer();
         field!(this, len).write(0);
         'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
-            PrefixIncrement::prefix_increment((field_ptr!(this, len)).bind_lvalue());
+            {
+                field!(this, len).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+            };
         }
     }
 }

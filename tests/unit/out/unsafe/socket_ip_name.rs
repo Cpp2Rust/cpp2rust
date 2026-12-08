@@ -54,7 +54,7 @@ pub unsafe fn check_buf_0(
             'for_body: {
                 assert!((((*buf.offset((j) as isize)) as i32) == (165)));
             }
-            PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut j);
         }
     }
 }
@@ -130,7 +130,7 @@ pub unsafe fn check_name_1(mut family: i32) {
                 );
                 libcc2rs::free_unsafe((small as *mut ::libc::c_void));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(((libc::close(fd)) == (0)));

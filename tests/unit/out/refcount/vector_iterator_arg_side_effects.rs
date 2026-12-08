@@ -78,24 +78,15 @@ fn main_0() -> i32 {
             && (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
     );
     let c: Ptr<CxxVector<i32>> = v.as_pointer();
-    let i: Value<i32> = Rc::new(RefCell::new(1));
+    let mut i: i32 = 1;
     assert!(
-        ({
-            ((CxxVector::at_const(
-                ((c).clone()).bind_lvalue_const(),
-                ({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                } as usize),
-            )
-            .read())
-                == 1)
-                && ((*i.borrow()) == 2)
-        })
+        ((CxxVector::at_const(
+            ((c).clone()).bind_lvalue_const(),
+            (TrivialPostfixIncrement::postfix_increment(&mut i) as usize)
+        )
+        .read())
+            == 1)
+            && (i == 2)
     );
     object!(w, CxxVector<i32>, |w| Constructor::constructor(
         (w.clone()),

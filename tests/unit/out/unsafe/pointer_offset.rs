@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*ptr);
             }
-            PrefixIncrement::prefix_increment((&mut ptr).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut ptr);
         }
     }
     {
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*ptr);
             }
-            PrefixIncrement::prefix_increment((&mut ptr).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut ptr);
         }
     }
     {
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*ptr);
             }
-            PrefixDecrement::prefix_decrement((&mut ptr).bind_lvalue());
+            TrivialPostfixDecrement::postfix_decrement(&mut ptr);
         }
     }
     {
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*ptr);
             }
-            PrefixDecrement::prefix_decrement((&mut ptr).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut ptr);
         }
     }
     {
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*ptr.offset((i) as isize));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(((out) == (51)));

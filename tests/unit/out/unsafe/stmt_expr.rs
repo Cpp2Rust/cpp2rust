@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
     assert!(((x) == (3)));
     let mut counter: i32 = 0;
     let mut y: i32 = {
-        PrefixIncrement::prefix_increment((&mut counter).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut counter);
         ((counter) * (10))
     };
     assert!(((y) == (10)));
@@ -45,7 +45,7 @@ unsafe fn main_0() -> i32 {
         }) == (100))
     );
     {
-        PrefixIncrement::prefix_increment((&mut counter).bind_lvalue())
+        TrivialPostfixIncrement::postfix_increment(&mut counter)
     };
     {
         if ((counter) != (2)) {

@@ -42,7 +42,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
-        PrefixIncrement::prefix_increment((&mut (*this).calls).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut (*this).calls);
         return (*this).f.call(x);
     }
 }
@@ -55,7 +55,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
-        PrefixIncrement::prefix_increment((&mut (*this).calls).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut (*this).calls);
         return (*this).f.call(x);
     }
 }
@@ -113,9 +113,8 @@ unsafe fn main_0() -> i32 {
         let mut g: Guard__lambda_at_lambda_as_field_cpp_34_13__ =
             Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| unsafe {
-                    PrefixIncrement::prefix_increment(
-                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)))
-                            .bind_lvalue(),
+                    TrivialPostfixIncrement::postfix_increment(
+                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)),
                     );
                 }),
             };
@@ -144,7 +143,7 @@ unsafe fn main_0() -> i32 {
                         let cleaned: *mut i32 = &mut cleaned;
                     },
                     || {
-                        PrefixIncrement::prefix_increment((cleaned).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut (*cleaned));
                     }
                 ),
             };

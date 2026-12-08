@@ -8,12 +8,12 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn switch_in_dowhile_0(mut n: i32) -> i32 {
     let mut r: i32 = 0;
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut __do_while = true;
-    'loop_: while __do_while || ((*i.borrow()) < n) {
+    'loop_: while __do_while || (i < n) {
         __do_while = false;
         'switch: {
-            match { (*i.borrow()) } {
+            match { i } {
                 __v if __v == 0 => {
                     r += 1;
                     break 'switch;
@@ -28,7 +28,7 @@ pub fn switch_in_dowhile_0(mut n: i32) -> i32 {
                 }
             }
         };
-        PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut i);
     }
     return r;
 }

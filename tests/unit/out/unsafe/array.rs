@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 arr1[(i) as usize] = ((i) + (arr2[(i) as usize]));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut fatorial: i32 = 1;
@@ -33,7 +33,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 fatorial *= arr1[(i) as usize];
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(((fatorial) == (120)));

@@ -11,13 +11,13 @@ pub fn while_in_switch_break_0(mut n: i32) -> i32 {
     'switch: {
         match { n } {
             __v if __v == 0 => {
-                let i: Value<i32> = Rc::new(RefCell::new(0));
-                'loop_: while ((*i.borrow()) < 10) {
-                    if ((*i.borrow()) == 4) {
+                let mut i: i32 = 0;
+                'loop_: while (i < 10) {
+                    if (i == 4) {
                         break;
                     }
-                    r += (*i.borrow());
-                    PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                    r += i;
+                    TrivialPrefixIncrement::prefix_increment(&mut i);
                 }
                 r += 1000;
                 break 'switch;

@@ -31,7 +31,7 @@ pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
             'for_body: {
                 curr = (*curr).next;
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return curr;
@@ -44,7 +44,7 @@ pub unsafe fn FindBack_1(mut tail: *mut Node, mut idx: i32) -> *mut Node {
             'for_body: {
                 curr = (*curr).prev;
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return curr;

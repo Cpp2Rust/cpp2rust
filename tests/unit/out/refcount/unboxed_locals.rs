@@ -10,7 +10,9 @@ pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
 pub fn inc_1(r: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((r).clone()).bind_lvalue());
+    {
+        r.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
 }
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
@@ -37,23 +39,23 @@ pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
 pub fn sum_3(mut arr: Ptr<i32>, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n) {
             'for_body: {
-                s += (elem!(arr, (*i.borrow())).read());
+                s += (elem!(arr, i).read());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return s;
 }
 pub fn countdown_4(mut n: i32, mut step: i32) -> i32 {
-    let steps: Value<i32> = Rc::new(RefCell::new(0));
+    let mut steps: i32 = 0;
     'loop_: while (n > 0) {
         n -= step;
-        PrefixIncrement::prefix_increment((steps.as_pointer()).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut steps);
     }
-    return (*steps.borrow());
+    return steps;
 }
 pub trait Shape {
     fn scale(&mut self, factor: i32) -> i32;
@@ -76,11 +78,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let plain: Value<i32> = Rc::new(RefCell::new(1));
-    (*plain.borrow_mut()) += 2;
-    PrefixIncrement::prefix_increment((plain.as_pointer()).bind_lvalue());
-    assert!(({ ((*plain.borrow()) == 4) }));
-    let mut typed: i32 = ((*plain.borrow()) + 1);
+    let mut plain: i32 = 1;
+    plain += 2;
+    TrivialPostfixIncrement::postfix_increment(&mut plain);
+    assert!((plain == 4));
+    let mut typed: i32 = (plain + 1);
     assert!((typed == 5));
     let addr: Value<i32> = Rc::new(RefCell::new(0));
     ({ set_0((addr.as_pointer()), 5) });
@@ -88,7 +90,9 @@ fn main_0() -> i32 {
     let ref_: Value<i32> = Rc::new(RefCell::new(1));
     ({ inc_1(ref_.as_pointer()) });
     let alias: Ptr<i32> = ref_.as_pointer();
-    PrefixIncrement::prefix_increment(((alias).clone()).bind_lvalue());
+    {
+        alias.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!(({ ((*ref_.borrow()) == 3) }));
     let captured: Value<i32> = Rc::new(RefCell::new(7));
     let get: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -101,10 +105,10 @@ fn main_0() -> i32 {
     )));
     (*captured.borrow_mut()) = 8;
     assert!(({ (({ (*get.borrow()).call() }) == 8) }));
-    let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
-    (*arr.borrow_mut())[(0) as usize] = { ((*arr.borrow())[(3) as usize] * 2) };
-    PrefixIncrement::prefix_increment((arr.decay().offset(1)).bind_lvalue());
-    assert!(({ (((*arr.borrow())[(0) as usize] + (*arr.borrow())[(1) as usize]) == 11) }));
+    let mut arr: [i32; 4] = [1, 2, 3, 4];
+    arr[(0) as usize] = (arr[(3) as usize] * 2);
+    TrivialPostfixIncrement::postfix_increment(&mut arr[(1) as usize]);
+    assert!(((arr[(0) as usize] + arr[(1) as usize]) == 11));
     let elem: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
     ({ set_0((elem.decay().offset(1)), 6) });
     assert!(({ ((*elem.borrow())[(1) as usize] == 6) }));
@@ -153,9 +157,10 @@ fn main_0() -> i32 {
     );
     let __rhs = ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 3_usize).read()) + 1);
     CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).write(__rhs);
-    PrefixIncrement::prefix_increment(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-    );
+    {
+        CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)
+            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     assert!(
         ((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 4_usize)
             && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) == 5))

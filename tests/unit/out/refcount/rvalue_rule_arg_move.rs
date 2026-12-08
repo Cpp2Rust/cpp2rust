@@ -31,12 +31,12 @@ impl Elem {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((moves_1.with(|v| v.as_pointer())).bind_lvalue());
+        moves_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn main() {

@@ -66,7 +66,7 @@ impl Dropped {
 }
 impl Destructible for Dropped {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((drops_0.with(|v| v.as_pointer())).bind_lvalue());
+        drops_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl Default for Dropped {

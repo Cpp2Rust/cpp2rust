@@ -9,12 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
     let mut total: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n) {
             'for_body: {
-                total += (elem!(p, (*i.borrow())).read());
+                total += (elem!(p, i).read());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return total;
@@ -30,15 +30,12 @@ fn main_0() -> i32 {
     let mut filled: Ptr<i32> =
         Ptr::alloc_array((0..4_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 4) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 4) {
             'for_body: {
-                {
-                    let __place = elem!(filled, (*i.borrow()));
-                    __place.write({ ((*i.borrow()) + 1) })
-                };
+                elem!(filled, i).write((i + 1));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     if (({ sum_0((filled).clone(), 4) }) != 10) {

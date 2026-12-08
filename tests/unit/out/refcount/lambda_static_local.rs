@@ -17,11 +17,8 @@ fn main_0() -> i32 {
     let next: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return (PrefixIncrement::prefix_increment(
-                    (n_1.with(|v| v.as_pointer())).bind_lvalue(),
-                )
-                .as_pointer()
-                .read());
+                return n_1
+                    .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
             }
         })));
     assert!(({ (({ (*next.borrow()).call() }) == 1) }));
@@ -32,11 +29,8 @@ fn main_0() -> i32 {
     let fresh: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return (PrefixIncrement::prefix_increment(
-                    (n_1.with(|v| v.as_pointer())).bind_lvalue(),
-                )
-                .as_pointer()
-                .read());
+                return n_1
+                    .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
             }
         })));
     assert!(({ (({ (*fresh.borrow()).call() }) == 5) }));
@@ -45,11 +39,11 @@ fn main_0() -> i32 {
         Generic,
         {},
         |mut x: i32| -> i32 {
-            PrefixIncrement::prefix_increment((calls_2.with(|v| v.as_pointer())).bind_lvalue());
+            calls_2.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
             return calls_2.with(|rc| *rc.borrow());
         },
         |mut x: f64| -> i32 {
-            PrefixIncrement::prefix_increment((calls_3.with(|v| v.as_pointer())).bind_lvalue());
+            calls_3.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
             return calls_3.with(|rc| *rc.borrow());
         }
     )));

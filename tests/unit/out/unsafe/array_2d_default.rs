@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
                     fill_row_0(_row, _c)
                 });
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!(((grid[(0) as usize][(0) as usize] as i32) == ('a' as i32)));

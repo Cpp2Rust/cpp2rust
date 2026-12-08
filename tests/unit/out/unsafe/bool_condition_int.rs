@@ -47,17 +47,17 @@ unsafe fn main_0() -> i32 {
     let mut loop_count: i32 = 0;
     let mut counter: i32 = 3;
     'loop_: while (counter != 0) {
-        PrefixDecrement::prefix_decrement((&mut counter).bind_lvalue());
-        PrefixIncrement::prefix_increment((&mut loop_count).bind_lvalue());
+        TrivialPrefixDecrement::prefix_decrement(&mut counter);
+        TrivialPrefixIncrement::prefix_increment(&mut loop_count);
     }
     assert!(((loop_count) == (3)));
     {
         let mut i: i32 = 5;
         'loop_: while (i != 0) {
             'for_body: {
-                PrefixIncrement::prefix_increment((&mut loop_count).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut loop_count);
             }
-            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     assert!(((loop_count) == (8)));

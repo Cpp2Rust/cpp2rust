@@ -110,25 +110,21 @@ fn main_0() -> i32 {
         reorder(__order, __at);
     };
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize)
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize)
             < (CxxVector::size((v.as_pointer()).bind_lvalue_const())).wrapping_sub(1_usize))
         {
             'for_body: {
                 assert!(
-                    ((CxxVector::element(
-                        (v.as_pointer()).bind_lvalue(),
-                        ({ ((*i.borrow()) as usize) })
-                    )
-                    .read())
+                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (i as usize)).read())
                         < (CxxVector::element(
                             (v.as_pointer()).bind_lvalue(),
-                            ({ (((*i.borrow()).wrapping_add(1_u32)) as usize) })
+                            (((i).wrapping_add(1_u32)) as usize)
                         )
                         .read()))
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return 0;

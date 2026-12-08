@@ -2393,6 +2393,37 @@ void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
   }
 }
 
+void ConverterRefCount::EmitTrivialIncAndDec(clang::Expr *operand,
+                                             std::string_view call) {
+  if (auto *decl_ref =
+          clang::dyn_cast<clang::DeclRefExpr>(operand->IgnoreImplicit())) {
+    if (auto *var = clang::dyn_cast<clang::VarDecl>(decl_ref->getDecl());
+        var && IsGlobalVar(var) && !var->getType()->isReferenceType()) {
+      StrCat(std::format("{}.with(|rc| {}(&mut *rc.borrow_mut()))",
+                         GetNamedDeclAsString(var), call));
+      return;
+    }
+  }
+  bool bind = false;
+  auto place = ConvertWrittenLValue(operand, bind);
+  if (pending_deref_.empty()) {
+    StrCat(std::format("{}(&mut {})", call, place));
+    return;
+  }
+  PushBrace brace(*this);
+  if (operand->getType()->isPointerType()) {
+    bool fresh = pending_deref_.is_fresh();
+    auto ptr = pending_deref_.take();
+    StrCat(std::format("let _ptr = {}{};", ptr, fresh ? "" : ".clone()"));
+    StrCat(std::format("let mut __v = _ptr.read(); let __r = {}(&mut __v); "
+                       "_ptr.write(__v); __r",
+                       call));
+    return;
+  }
+  StrCat(
+      std::format("{}.with_mut(|__v| {}(__v))", TakeWrittenPlace(bind), call));
+}
+
 void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                                           std::string_view assign_operator) {
   bool outer_borrows = std::exchange(borrows_, false);

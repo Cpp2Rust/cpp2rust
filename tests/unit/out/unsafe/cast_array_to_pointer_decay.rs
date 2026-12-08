@@ -12,13 +12,8 @@ pub unsafe fn deref_0(mut p: *mut i32) -> i32 {
 }
 pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     let mut c: i32 = 0;
-    'loop_: while ((*{
-        let mut __v: *mut libc::c_char = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (&mut s).bind_lvalue());
-        __v
-    }) != 0)
-    {
-        PrefixIncrement::prefix_increment((&mut c).bind_lvalue());
+    'loop_: while ((*TrivialPostfixIncrement::postfix_increment(&mut s)) != 0) {
+        TrivialPrefixIncrement::prefix_increment(&mut c);
     }
     return c;
 }

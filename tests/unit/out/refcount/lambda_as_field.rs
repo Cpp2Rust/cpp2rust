@@ -48,7 +48,9 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
-        PrefixIncrement::prefix_increment((field_ptr!(this, calls)).bind_lvalue());
+        {
+            field!(this, calls).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
@@ -64,7 +66,9 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
-        PrefixIncrement::prefix_increment((field_ptr!(this, calls)).bind_lvalue());
+        {
+            field!(this, calls).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
@@ -130,9 +134,9 @@ fn main_0() -> i32 {
         let g: Value<Guard__lambda_at_lambda_as_field_cpp_34_13__> =
             Rc::new(RefCell::new(Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| {
-                    PrefixIncrement::prefix_increment(
-                        (count_2.with(|v| v.as_pointer())).bind_lvalue(),
-                    );
+                    count_2.with(|rc| {
+                        TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut())
+                    });
                 }),
             }));
         let _dtor_g =
@@ -161,7 +165,9 @@ fn main_0() -> i32 {
                         let cleaned: Ptr<i32> = cleaned.as_pointer();
                     },
                     || {
-                        PrefixIncrement::prefix_increment(((cleaned).clone()).bind_lvalue());
+                        {
+                            cleaned.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+                        };
                     }
                 ),
             }));

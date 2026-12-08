@@ -12,15 +12,15 @@ pub fn for_in_switch_break_0(mut n: i32) -> i32 {
         match { n } {
             __v if __v == 0 => {
                 {
-                    let i: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*i.borrow()) < 10) {
+                    let mut i: i32 = 0;
+                    'loop_: while (i < 10) {
                         'for_body: {
-                            if ((*i.borrow()) == 3) {
+                            if (i == 3) {
                                 break 'loop_;
                             }
-                            r += (*i.borrow());
+                            r += i;
                         }
-                        PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut i);
                     }
                 }
                 r += 100;

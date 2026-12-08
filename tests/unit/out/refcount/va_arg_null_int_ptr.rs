@@ -13,8 +13,8 @@ pub fn first_nonnull_0(count: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut result: i32 = -1_i32;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*count.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*count.borrow())) {
             'for_body: {
                 let mut p: Ptr<i32> = (*ap.borrow_mut()).arg::<Ptr<i32>>();
                 if (!((p).is_null())) {
@@ -22,7 +22,7 @@ pub fn first_nonnull_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     break 'loop_;
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     };
     return result;

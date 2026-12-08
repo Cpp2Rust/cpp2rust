@@ -34,20 +34,15 @@ pub fn fill_1(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) {
 pub fn any_2(arr: Ptr<Option<Value<Box<[Ptr<i32>]>>>>, n1: Ptr<i32>) -> bool {
     let mut out: bool = false;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < { (n1.read()) }) {
+        let mut i: i32 = 0;
+        'loop_: while ({ i } < { (n1.read()) }) {
             'for_body: {
                 out = (out)
-                    || (((({
-                        (*arr.upgrade().deref())
-                            .decay()
-                            .offset(({ ((*i.borrow()) as usize) }))
-                    })
-                    .read())
-                    .read())
+                    || (((({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read())
+                        .read())
                         == 0);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return out;

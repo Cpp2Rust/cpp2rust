@@ -16,11 +16,11 @@ pub fn matalloc_0(
         (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
     )));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n) {
             'for_body: {
                 match (
-                    m.decay().offset(({ ((*i.borrow()) as usize) })),
+                    m.decay().offset((i as usize)),
                     Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                         (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
                     )))))
@@ -32,24 +32,21 @@ pub fn matalloc_0(
                     }),
                 };
                 {
-                    let j: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*j.borrow()) < p) {
+                    let mut j: i32 = 0;
+                    'loop_: while (j < p) {
                         'for_body: {
                             ({
-                                (*m.decay()
-                                    .offset(({ ((*i.borrow()) as usize) }))
-                                    .upgrade()
-                                    .deref())
-                                .decay()
-                                .offset(({ ((*j.borrow()) as usize) }))
+                                (*m.decay().offset((i as usize)).upgrade().deref())
+                                    .decay()
+                                    .offset((j as usize))
                             })
                             .write(e);
                         }
-                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     __return.write(m.take());
@@ -70,66 +67,58 @@ pub fn matmul_1(
         matalloc_0(m3.clone(), n1, p2, 0)
     }));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < n1) {
+        let mut i: i32 = 0;
+        'loop_: while (i < n1) {
             'for_body: {
                 {
-                    let j: Value<i32> = Rc::new(RefCell::new(0));
+                    let mut j: i32 = 0;
                     let mut sum: i32 = 0;
-                    'loop_: while ((*j.borrow()) < p2) {
+                    'loop_: while (j < p2) {
                         'for_body: {
                             {
-                                let k: Value<i32> = Rc::new(RefCell::new(0));
-                                'loop_: while ((*k.borrow()) < p1) {
+                                let mut k: i32 = 0;
+                                'loop_: while (k < p1) {
                                     'for_body: {
                                         sum += ((({
                                             (*({
-                                                (*m1.upgrade().deref())
-                                                    .decay()
-                                                    .offset(({ ((*i.borrow()) as usize) }))
+                                                (*m1.upgrade().deref()).decay().offset((i as usize))
                                             })
                                             .upgrade()
                                             .deref())
                                             .decay()
-                                            .offset(({ ((*k.borrow()) as usize) }))
+                                            .offset((k as usize))
                                         })
                                         .read())
                                             * (({
                                                 (*({
                                                     (*m2.upgrade().deref())
                                                         .decay()
-                                                        .offset(({ ((*k.borrow()) as usize) }))
+                                                        .offset((k as usize))
                                                 })
                                                 .upgrade()
                                                 .deref())
                                                 .decay()
-                                                .offset(({ ((*j.borrow()) as usize) }))
+                                                .offset((j as usize))
                                             })
                                             .read()));
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (k.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPrefixIncrement::prefix_increment(&mut k);
                                 }
                             }
                             ({
-                                (*({
-                                    (*m3.borrow())
-                                        .decay()
-                                        .offset(({ ((*i.borrow()) as usize) }))
-                                })
-                                .upgrade()
-                                .deref())
+                                (*({ (*m3.borrow()).decay().offset((i as usize)) })
+                                    .upgrade()
+                                    .deref())
                                 .decay()
-                                .offset(({ ((*j.borrow()) as usize) }))
+                                .offset((j as usize))
                             })
                             .write(sum);
                         }
-                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     __return.write((*m3.borrow_mut()).take());

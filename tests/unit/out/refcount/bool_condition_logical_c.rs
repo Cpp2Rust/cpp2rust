@@ -14,7 +14,7 @@ thread_local!(
     pub static side_effect_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn observe_1(mut v: i32) -> i32 {
-    PrefixIncrement::prefix_increment((side_effect_0.with(|v| v.as_pointer())).bind_lvalue());
+    side_effect_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return v;
 }
 pub fn returns_one_2() -> i32 {

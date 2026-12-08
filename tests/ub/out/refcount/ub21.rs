@@ -6,20 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn strlen_0(s: Ptr<i8>) -> usize {
-    let s: Value<Ptr<i8>> = Rc::new(RefCell::new(s));
-    let count: Value<usize> = Rc::new(RefCell::new(0_usize));
-    'loop_: while (({
-        let __v: Value<Ptr<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(__v.as_pointer(), (s.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+pub fn strlen_0(mut s: Ptr<i8>) -> usize {
+    let mut count: usize = 0_usize;
+    'loop_: while ((TrivialPostfixIncrement::postfix_increment(&mut s).read()) != 0) {
+        TrivialPrefixIncrement::prefix_increment(&mut count);
     }
-    .read())
-        != 0)
-    {
-        PrefixIncrement::prefix_increment((count.as_pointer()).bind_lvalue());
-    }
-    return (*count.borrow());
+    return count;
 }
 pub fn main() {
     __cpp2rust_init_globals();

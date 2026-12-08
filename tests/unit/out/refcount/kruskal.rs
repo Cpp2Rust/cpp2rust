@@ -19,27 +19,23 @@ pub struct Edge {
 }
 pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end: i32) -> i32 {
     let pivot: Ptr<Edge> = ({ (*arr.upgrade().deref()).decay().offset((start as usize)) });
-    let count: Value<i32> = Rc::new(RefCell::new(0));
+    let mut count: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new((start + 1)));
-        'loop_: while ((*i.borrow()) <= end) {
+        let mut i: i32 = (start + 1);
+        'loop_: while (i <= end) {
             'for_body: {
                 if ({
-                    ({
-                        (*arr.upgrade().deref())
-                            .decay()
-                            .offset(({ ((*i.borrow()) as usize) }))
-                    })
-                    .with(|__s| __s.weight)
+                    ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
+                        .with(|__s| __s.weight)
                 } <= { pivot.with(|__s| __s.weight) })
                 {
-                    PrefixIncrement::prefix_increment((count.as_pointer()).bind_lvalue());
+                    TrivialPostfixIncrement::postfix_increment(&mut count);
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
-    let mut pidx: i32 = (start + (*count.borrow()));
+    let mut pidx: i32 = (start + count);
     let mut tmp: Edge = Edge {
         u: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.u),
         v: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.v),
@@ -57,89 +53,41 @@ pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
         v: tmp.v,
         weight: tmp.weight,
     });
-    let i: Value<i32> = Rc::new(RefCell::new(start));
-    let j: Value<i32> = Rc::new(RefCell::new(end));
-    'loop_: while ((*i.borrow()) < pidx) && ((*j.borrow()) > pidx) {
+    let mut i: i32 = start;
+    let mut j: i32 = end;
+    'loop_: while (i < pidx) && (j > pidx) {
         'loop_: while ({
-            ({
-                (*arr.upgrade().deref())
-                    .decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
-            })
-            .with(|__s| __s.weight)
+            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.weight)
         } <= { pivot.with(|__s| __s.weight) })
         {
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
         'loop_: while ({
-            ({
-                (*arr.upgrade().deref())
-                    .decay()
-                    .offset(({ ((*j.borrow()) as usize) }))
-            })
-            .with(|__s| __s.weight)
+            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.weight)
         } > { pivot.with(|__s| __s.weight) })
         {
-            PrefixDecrement::prefix_decrement((j.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut j);
         }
-        if ((*i.borrow()) < pidx) && ((*j.borrow()) > pidx) {
+        if (i < pidx) && (j > pidx) {
             tmp = Edge {
-                u: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                })
-                .with(|__s| __s.u),
-                v: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                })
-                .with(|__s| __s.v),
-                weight: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                })
-                .with(|__s| __s.weight),
+                u: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.u),
+                v: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.v),
+                weight: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
+                    .with(|__s| __s.weight),
             };
-            ({
-                (*arr.upgrade().deref())
-                    .decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
-            })
-            .write(Edge {
-                u: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*j.borrow()) as usize) }))
-                })
-                .with(|__s| __s.u),
-                v: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*j.borrow()) as usize) }))
-                })
-                .with(|__s| __s.v),
-                weight: ({
-                    (*arr.upgrade().deref())
-                        .decay()
-                        .offset(({ ((*j.borrow()) as usize) }))
-                })
-                .with(|__s| __s.weight),
+            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).write(Edge {
+                u: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.u),
+                v: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.v),
+                weight: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) })
+                    .with(|__s| __s.weight),
             });
-            ({
-                (*arr.upgrade().deref())
-                    .decay()
-                    .offset(({ ((*j.borrow()) as usize) }))
-            })
-            .write(Edge {
+            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).write(Edge {
                 u: tmp.u,
                 v: tmp.v,
                 weight: tmp.weight,
             });
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
-            PrefixDecrement::prefix_decrement((j.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
+            TrivialPostfixDecrement::postfix_decrement(&mut j);
         }
     }
     return pidx;
@@ -171,19 +119,19 @@ pub struct DisjointSet {
 impl DisjointSet {
     pub fn makeSet(this: Ptr<Self>) {
         {
-            let i: Value<i32> = Rc::new(RefCell::new(0));
-            'loop_: while ((*i.borrow()) < this.with(|__s| __s.n)) {
+            let mut i: i32 = 0;
+            'loop_: while (i < this.with(|__s| __s.n)) {
                 'for_body: {
                     this.with(|__s| __s.parent.clone())
                         .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                        .write({ (*i.borrow()) });
+                        .offset((i as usize))
+                        .write(i);
                     this.with(|__s| __s.rank.clone())
                         .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
+                        .offset((i as usize))
                         .write(1);
                 }
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
     }
@@ -316,23 +264,23 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ DisjointSet::makeSet(set.as_pointer()) });
     let mut total_weight: f64 = 0_f64;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ({ (*i.borrow()) } < { graph.with(|__s| __s.E) }) {
+        let mut i: i32 = 0;
+        'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
             'for_body: {
                 let mut x: i32 = graph
                     .with(|__s| __s.edges.clone())
                     .decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
+                    .offset((i as usize))
                     .with(|__s| __s.u);
                 let mut y: i32 = graph
                     .with(|__s| __s.edges.clone())
                     .decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
+                    .offset((i as usize))
                     .with(|__s| __s.v);
                 let mut w: f64 = graph
                     .with(|__s| __s.edges.clone())
                     .decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
+                    .offset((i as usize))
                     .with(|__s| __s.weight);
                 if (({ DisjointSet::find(set.as_pointer(), x) })
                     != ({ DisjointSet::find(set.as_pointer(), y) }))
@@ -341,7 +289,7 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
                     total_weight += w;
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return total_weight;

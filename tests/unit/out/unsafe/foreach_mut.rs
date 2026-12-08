@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
         let mut x: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        sum += (*(PrefixIncrement::prefix_increment((&mut x).bind_lvalue()).as_ptr() as *mut i32));
+        sum += TrivialPrefixIncrement::prefix_increment(&mut x);
     }
     'loop_: for __begin1 in Iterator::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),

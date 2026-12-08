@@ -41,23 +41,23 @@ fn main_0() -> i32 {
     if (ch != 0) {
         assert!(true);
     }
-    let loop_count: Value<i32> = Rc::new(RefCell::new(0));
-    let counter: Value<i32> = Rc::new(RefCell::new(3));
-    'loop_: while ((*counter.borrow()) != 0) {
-        PrefixDecrement::prefix_decrement((counter.as_pointer()).bind_lvalue());
-        PrefixIncrement::prefix_increment((loop_count.as_pointer()).bind_lvalue());
+    let mut loop_count: i32 = 0;
+    let mut counter: i32 = 3;
+    'loop_: while (counter != 0) {
+        TrivialPrefixDecrement::prefix_decrement(&mut counter);
+        TrivialPrefixIncrement::prefix_increment(&mut loop_count);
     }
-    assert!(({ ((*loop_count.borrow()) == 3) }));
+    assert!((loop_count == 3));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(5));
-        'loop_: while ((*i.borrow()) != 0) {
+        let mut i: i32 = 5;
+        'loop_: while (i != 0) {
             'for_body: {
-                PrefixIncrement::prefix_increment((loop_count.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut loop_count);
             }
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
-    assert!(({ ((*loop_count.borrow()) == 8) }));
+    assert!((loop_count == 8));
     let mut t: i32 = if (n != 0) { 100 } else { 200 };
     assert!((t == 100));
     let mut t2: i32 = if (zero != 0) { 100 } else { 200 };

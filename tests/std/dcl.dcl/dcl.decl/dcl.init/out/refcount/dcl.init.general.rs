@@ -86,11 +86,7 @@ thread_local!(
     pub static thread_local_long_9: Value<i64> = Rc::new(RefCell::new(0_i64));
 );
 pub fn next_count_10() -> i32 {
-    return (PrefixIncrement::prefix_increment(
-        (counter_11.with(|v| v.as_pointer())).bind_lvalue(),
-    )
-    .as_pointer()
-    .read());
+    return counter_11.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
 }
 pub fn test_12() {
     assert!((static_int_2.with(|rc| *rc.borrow()) == 0));
@@ -159,32 +155,23 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
     assert!((outer.with(|__s| __s.inner.real) == 0_f64));
     assert!((outer.with(|__s| __s.inner.pointer.clone())).is_null());
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                assert!(({ ((array_elem!(outer, numbers, (*i.borrow())).read()) == 0) }));
+                assert!(((array_elem!(outer, numbers, i).read()) == 0));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 2) {
             'for_body: {
-                assert!(
-                    ({ (array_elem!(outer, inners, (*i.borrow())).with(|__s| __s.number) == 0) })
-                );
-                assert!(
-                    ({ (array_elem!(outer, inners, (*i.borrow())).with(|__s| __s.real) == 0_f64) })
-                );
-                assert!(
-                    ({
-                        (array_elem!(outer, inners, (*i.borrow())).with(|__s| __s.pointer.clone()))
-                            .is_null()
-                    })
-                );
+                assert!((array_elem!(outer, inners, i).with(|__s| __s.number) == 0));
+                assert!((array_elem!(outer, inners, i).with(|__s| __s.real) == 0_f64));
+                assert!((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }
@@ -258,50 +245,50 @@ thread_local!(
 );
 pub fn test_21() {
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 4) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 4) {
             'for_body: {
                 assert!(
                     (({
-                        let __idx0 = (*i.borrow()) as usize;
+                        let __idx0 = (i) as usize;
                         static_numbers_18.with(|rc| rc.borrow()[__idx0])
                     }) == 0)
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 2) {
             'for_body: {
                 {
-                    let j: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*j.borrow()) < 3) {
+                    let mut j: i32 = 0;
+                    'loop_: while (j < 3) {
                         'for_body: {
                             assert!(
                                 (({
-                                    let __idx0 = (*i.borrow()) as usize;
-                                    let __idx1 = (*j.borrow()) as usize;
+                                    let __idx0 = (i) as usize;
+                                    let __idx1 = (j) as usize;
                                     static_matrix_19.with(|rc| rc.borrow()[__idx0][__idx1])
                                 }) == 0)
                             );
                         }
-                        PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 2) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 2) {
             'for_body: {
                 assert!(
                     ({
                         ({
-                            let __idx0 = (*i.borrow()) as usize;
+                            let __idx0 = (i) as usize;
                             static_pairs_20.with(|rc| rc.borrow()[__idx0])
                         })
                         .first
@@ -310,25 +297,25 @@ pub fn test_21() {
                 assert!(
                     ({
                         ({
-                            let __idx0 = (*i.borrow()) as usize;
+                            let __idx0 = (i) as usize;
                             static_pairs_20.with(|rc| rc.borrow()[__idx0])
                         })
                         .second
                     } == 0)
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut heap_numbers: Ptr<i32> =
         Ptr::alloc_array((0..3_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                assert!(({ ((elem!(heap_numbers, (*i.borrow())).read()) == 0) }));
+                assert!(((elem!(heap_numbers, i).read()) == 0));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     heap_numbers.delete();
@@ -350,7 +337,7 @@ pub struct p7_2_default_initialized_array_S {
 impl p7_2_default_initialized_array_S {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(7);
-        PrefixIncrement::prefix_increment((constructed_22.with(|v| v.as_pointer())).bind_lvalue());
+        constructed_22.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_2(
         this: Ptr<Self>,
@@ -358,7 +345,7 @@ impl p7_2_default_initialized_array_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        PrefixIncrement::prefix_increment((constructed_22.with(|v| v.as_pointer())).bind_lvalue());
+        constructed_22.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]

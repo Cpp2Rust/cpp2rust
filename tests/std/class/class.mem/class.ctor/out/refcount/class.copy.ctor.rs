@@ -131,7 +131,7 @@ impl p14_array_member_copied_elementwise_S {
     ) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
-        PrefixIncrement::prefix_increment((copies_4.with(|v| v.as_pointer())).bind_lvalue());
+        copies_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]

@@ -60,15 +60,12 @@ fn main_0() -> i32 {
     );
     let mut bz: Ptr<u8> = (field_ptr!(p, z)).reinterpret_cast::<u8>();
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 4) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 4) {
             'for_body: {
-                {
-                    let __place = elem!(bz, (*i.borrow()));
-                    __place.write(1_u8)
-                };
+                elem!(bz, i).write(1_u8);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!(((p.with(|__s| __s.z) == 16843009) && ((p.with(|__s| __s.in_.b) as i32) == 6)));

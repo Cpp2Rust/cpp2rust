@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 UnsafeCxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut sum: i32 = 0;

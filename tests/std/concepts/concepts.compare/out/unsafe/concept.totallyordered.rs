@@ -36,8 +36,8 @@ impl p1_each_relation_is_an_operator_Score {
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)),
         );
         return (((*this).points) > ((*other).points));
     }
@@ -45,9 +45,8 @@ impl p1_each_relation_is_an_operator_Score {
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)))
-                .bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)),
         );
         return (((*this).points) <= ((*other).points));
     }
@@ -55,9 +54,8 @@ impl p1_each_relation_is_an_operator_Score {
         this: *const Self,
         other: *const p1_each_relation_is_an_operator_Score,
     ) -> bool {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)))
-                .bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)),
         );
         return (((*this).points) >= ((*other).points));
     }
@@ -226,8 +224,8 @@ impl p1_operator_preferred_over_three_way_Level {
         this: *const Self,
         other: *const p1_operator_preferred_over_three_way_Level,
     ) -> bool {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)),
         );
         return (((*this).depth) > ((*other).depth));
     }

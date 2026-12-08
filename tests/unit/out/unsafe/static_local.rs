@@ -28,10 +28,9 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 pub struct S_8 {}
 impl S_8 {
     pub unsafe fn get(this: *const Self) -> i32 {
-        return (*(PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut x_7))).bind_lvalue(),
-        )
-        .as_ptr() as *mut i32));
+        return TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)),
+        );
     }
 }
 pub fn main() {

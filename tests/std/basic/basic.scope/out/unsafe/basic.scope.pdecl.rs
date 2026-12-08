@@ -117,7 +117,7 @@ pub unsafe fn test_7() {
     ) {
         let mut values: i32 = (*(*__begin1));
         values *= 2;
-        PrefixIncrement::prefix_increment((&mut steps).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut steps);
         sum += values;
     }
     assert!(((steps) == (3)));

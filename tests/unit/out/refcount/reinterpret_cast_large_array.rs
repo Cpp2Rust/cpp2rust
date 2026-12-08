@@ -15,15 +15,12 @@ fn main_0() -> i32 {
     let mut arr: Ptr<u32> =
         Ptr::alloc_array((0..(N as usize)).map(|_| 0_u32).collect::<Box<[u32]>>());
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < N) {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
             'for_body: {
-                {
-                    let __place = elem!(arr, (*i.borrow()));
-                    __place.write(0_u32)
-                };
+                elem!(arr, i).write(0_u32);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     elem!(arr, (N - 1)).write(3148519816_u32);

@@ -13,7 +13,9 @@ pub fn bar_1(x: Ptr<u32>) {
     x.write((x.read()).wrapping_add(1_u32));
 }
 pub fn inc_2(x: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((x).clone()).bind_lvalue());
+    {
+        x.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
@@ -315,7 +317,9 @@ fn main_0() -> i32 {
     );
     assert!(((p.read()) == 5_u32));
     assert!((x5 == 5_u32));
-    PrefixIncrement::prefix_increment(((p).clone()).bind_lvalue());
+    {
+        p.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
             (__tmp_26,) => {
@@ -566,10 +570,10 @@ fn main_0() -> i32 {
             == value)
     );
     assert!(({ ((*m.borrow()).len() == 3_usize) }));
-    let k: Value<i32> = Rc::new(RefCell::new(0));
+    let mut k: i32 = 0;
     assert!(
         ({
-            let __tmp_50: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
+            let __tmp_50: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
                 .get(&__tmp_50.as_pointer())
                 .expect("out of range!")
@@ -579,10 +583,10 @@ fn main_0() -> i32 {
                 .read())
         } == 5_u32)
     );
-    PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!(
         ({
-            let __tmp_51: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
+            let __tmp_51: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
                 .get(&__tmp_51.as_pointer())
                 .expect("out of range!")
@@ -592,10 +596,10 @@ fn main_0() -> i32 {
                 .read())
         } == 4_u32)
     );
-    PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!(
         ({
-            let __tmp_52: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
+            let __tmp_52: Value<i16> = Rc::new(RefCell::new((k as i16)));
             ((*m.borrow())
                 .get(&__tmp_52.as_pointer())
                 .expect("out of range!")
@@ -611,67 +615,64 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((indexes.clone()))
     });
     {
-        let i: Value<u32> = Rc::new(RefCell::new(60_u32));
-        'loop_: while ((*i.borrow()) > 30_u32) {
+        let mut i: u32 = 60_u32;
+        'loop_: while (i > 30_u32) {
             'for_body: {
                 ({
-                    let __tmp_53: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
+                    let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_53.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
-        let i: Value<u32> = Rc::new(RefCell::new(100_u32));
-        'loop_: while ((*i.borrow()) > 60_u32) {
+        let mut i: u32 = 100_u32;
+        'loop_: while (i > 60_u32) {
             'for_body: {
                 ({
-                    let __tmp_54: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
+                    let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_54.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
-        let i: Value<u32> = Rc::new(RefCell::new(30_u32));
-        'loop_: while ((*i.borrow()) > 0_u32) {
+        let mut i: u32 = 30_u32;
+        'loop_: while (i > 0_u32) {
             'for_body: {
                 ({
-                    let __tmp_55: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
+                    let __tmp_55: Value<i32> = Rc::new(RefCell::new((i as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_55.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize)
-            < CxxVector::size((indexes.as_pointer()).bind_lvalue_const()))
-        {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) {
             'for_body: {
-                let __rhs = ((*i.borrow()).wrapping_rem(2_u32) != 0);
                 match (CxxVector::element(
                     (indexes.as_pointer()).bind_lvalue(),
-                    ({ ((*i.borrow()) as usize) }),
+                    (i as usize),
                 ),)
                 {
                     (__tmp_56,) => ({ (*m2.borrow_mut()).subscript(__tmp_56, || false) }),
                 }
-                .write(__rhs);
+                .write(((i).wrapping_rem(2_u32) != 0));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(
@@ -999,9 +1000,9 @@ fn main_0() -> i32 {
                     == 1)
         })
     );
-    (*k.borrow_mut()) = 0;
+    k = 0;
     let value_0: Ptr<u32> = ({
-        let __tmp_71: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
+        let __tmp_71: Value<i16> = Rc::new(RefCell::new((k as i16)));
         (*m.borrow())
             .get(&__tmp_71.as_pointer())
             .expect("out of range!")
@@ -1068,12 +1069,12 @@ fn main_0() -> i32 {
             }
             .with_mut(|__v| *__v = *__v + 3)
         };
-        PrefixIncrement::prefix_increment(
-            (match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+        {
+            match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
                 (__tmp_76,) => ({ (*t.borrow_mut()).subscript_move(__tmp_76, || 0_i32) }),
-            })
-            .bind_lvalue(),
-        );
+            }
+            .with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
         let r: Ptr<i32> = match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
             (__tmp_77,) => ({ (*t.borrow_mut()).subscript_move(__tmp_77, || 0_i32) }),
         };

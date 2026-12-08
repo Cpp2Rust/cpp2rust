@@ -26,7 +26,7 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
-        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
+        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
@@ -34,18 +34,16 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((dtorCount_1.with(|v| v.as_pointer())).bind_lvalue());
+        dtorCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn test_2() {
-    let remaining: Value<i32> = Rc::new(RefCell::new(2));
-    let iterations: Value<i32> = Rc::new(RefCell::new(0));
+    let mut remaining: i32 = 2;
+    let mut iterations: i32 = 0;
     'loop_: loop {
         object!(
             condition,
-            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1({
-                (*remaining.borrow())
-            })
+            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
@@ -54,13 +52,13 @@ pub fn test_2() {
         }) {
             break;
         }
-        PrefixIncrement::prefix_increment((iterations.as_pointer()).bind_lvalue());
-        assert!(({ ({ (*condition.borrow()).value } == (*remaining.borrow())) }));
-        assert!(({ (ctorCount_0.with(|rc| *rc.borrow()) == (*iterations.borrow())) }));
-        assert!(({ (dtorCount_1.with(|rc| *rc.borrow()) == ((*iterations.borrow()) - 1)) }));
-        PrefixDecrement::prefix_decrement((remaining.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut iterations);
+        assert!(({ (*condition.borrow()).value } == remaining));
+        assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
+        assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
+        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
     }
-    assert!(({ ((*iterations.borrow()) == 2) }));
+    assert!((iterations == 2));
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 3));
     assert!((dtorCount_1.with(|rc| *rc.borrow()) == 3));
 }
@@ -84,7 +82,7 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
     pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
-        PrefixIncrement::prefix_increment((ctorCount_3.with(|v| v.as_pointer())).bind_lvalue());
+        ctorCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
         return (this.with(|__s| __s.value) != 0);
@@ -92,38 +90,36 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((dtorCount_4.with(|v| v.as_pointer())).bind_lvalue());
+        dtorCount_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 pub fn test_5() {
-    let remaining: Value<i32> = Rc::new(RefCell::new(3));
-    let continued: Value<i32> = Rc::new(RefCell::new(0));
-    let completed: Value<i32> = Rc::new(RefCell::new(0));
+    let mut remaining: i32 = 3;
+    let mut continued: i32 = 0;
+    let mut completed: i32 = 0;
     'loop_: loop {
         object!(
             condition,
-            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1({
-                (*remaining.borrow())
-            })
+            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
             break;
         }
-        PrefixDecrement::prefix_decrement((remaining.as_pointer()).bind_lvalue());
+        TrivialPrefixDecrement::prefix_decrement(&mut remaining);
         if ({ (*condition.borrow()).value } == 3) {
-            PrefixIncrement::prefix_increment((continued.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut continued);
             continue 'loop_;
         }
         assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
         assert!((dtorCount_4.with(|rc| *rc.borrow()) == 1));
-        PrefixIncrement::prefix_increment((completed.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut completed);
         break;
     }
-    assert!(({ ((*continued.borrow()) == 1) }));
-    assert!(({ ((*completed.borrow()) == 1) }));
-    assert!(({ ((*remaining.borrow()) == 1) }));
+    assert!((continued == 1));
+    assert!((completed == 1));
+    assert!((remaining == 1));
     assert!((ctorCount_3.with(|rc| *rc.borrow()) == 2));
     assert!((dtorCount_4.with(|rc| *rc.borrow()) == 2));
 }

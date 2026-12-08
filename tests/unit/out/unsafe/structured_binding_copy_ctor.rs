@@ -30,8 +30,8 @@ impl Counted {
         let other = (other.as_ptr() as *const Counted);
         (&raw mut (*this).x).write((((*other).x) * (2)));
         (&raw mut (*this).y).write((((*other).y) * (2)));
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)),
         );
     }
 }

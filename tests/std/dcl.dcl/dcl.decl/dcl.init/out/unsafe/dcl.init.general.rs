@@ -71,10 +71,9 @@ pub static mut static_function_pointer_8: std::cell::LazyCell<Option<unsafe fn()
 pub static mut thread_local_long_9: std::cell::LazyCell<i64> =
     std::cell::LazyCell::new(|| unsafe { 0_i64 });
 pub unsafe fn next_count_10() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_11))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_11)),
+    );
 }
 pub unsafe fn test_12() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_int_2)) == (0)));
@@ -143,7 +142,7 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
             'for_body: {
                 assert!((((*outer).numbers[(i) as usize]) == (0)));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
@@ -154,7 +153,7 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
                 assert!((((*outer).inners[(i) as usize].real) == (0_f64)));
                 assert!(((*outer).inners[(i) as usize].pointer).is_null());
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }
@@ -212,7 +211,7 @@ pub unsafe fn test_21() {
                         == (0))
                 );
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
@@ -230,11 +229,11 @@ pub unsafe fn test_21() {
                                     == (0))
                             );
                         }
-                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
@@ -254,7 +253,7 @@ pub unsafe fn test_21() {
                         == (0))
                 );
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let mut heap_numbers: *mut i32 =
@@ -265,7 +264,7 @@ pub unsafe fn test_21() {
             'for_body: {
                 assert!(((*heap_numbers.offset((i) as isize)) == (0)));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
@@ -293,8 +292,8 @@ pub struct p7_2_default_initialized_array_S {
 impl p7_2_default_initialized_array_S {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(7);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)),
         );
     }
     pub unsafe fn constructor_2(
@@ -303,8 +302,8 @@ impl p7_2_default_initialized_array_S {
     ) {
         let other = (other.as_ptr() as *const p7_2_default_initialized_array_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)),
         );
     }
 }

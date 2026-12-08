@@ -30,7 +30,7 @@ impl Tracked {
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_4(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
@@ -41,7 +41,7 @@ impl CopyAssignable for Tracked {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }

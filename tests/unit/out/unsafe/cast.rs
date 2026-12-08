@@ -71,7 +71,7 @@ pub unsafe fn adjacent_arrays_0() {
     assert!(((*last) == (4)));
     (*end.offset((-2_i32) as isize)) = 30;
     assert!(((a[(2) as usize]) == (30)));
-    PrefixDecrement::prefix_decrement((&mut end).bind_lvalue());
+    TrivialPrefixDecrement::prefix_decrement(&mut end);
     (*end) = 40;
     assert!(((a[(3) as usize]) == (40)));
     let mut pb: *mut i32 = (ib as *mut i32);

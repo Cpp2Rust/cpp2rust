@@ -14,7 +14,7 @@ pub unsafe fn bar_1(x: *mut u32) {
     (*x) = (*x).wrapping_add(1_u32);
 }
 pub unsafe fn inc_2(x: *mut i32) {
-    PrefixIncrement::prefix_increment((x).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*x));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
@@ -259,7 +259,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1) == (5_u32)));
     assert!(((*p) == (5_u32)));
     assert!(((x5) == (5_u32)));
-    PrefixIncrement::prefix_increment((p).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*p));
     {
         let mut __tmp_23: i16;
         assert!(
@@ -363,9 +363,9 @@ unsafe fn main_0() -> i32 {
     assert!(((m.len()) == (3_usize)));
     let mut k: i32 = 0;
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (5_u32)));
-    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
-    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut k);
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: UnsafeMap<i32, (i32, bool)> = UnsafeMap::new();
     assert!(((m2.len()) == (0_usize)));
@@ -381,7 +381,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
@@ -393,7 +393,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
@@ -405,7 +405,7 @@ unsafe fn main_0() -> i32 {
                     (&mut { (i as i32) }).bind_rvalue(),
                 );
             }
-            PrefixDecrement::prefix_decrement((&mut i).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut i);
         }
     }
     {
@@ -417,7 +417,7 @@ unsafe fn main_0() -> i32 {
                     || false,
                 )) = ((i).wrapping_rem(2_u32) != 0);
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(((m2.len()) == (UnsafeCxxVector::size((&mut indexes).bind_lvalue_const()))));
@@ -618,12 +618,11 @@ unsafe fn main_0() -> i32 {
         };
         {
             let mut __tmp_51: i64;
-            PrefixIncrement::prefix_increment(
-                ({
+            TrivialPostfixIncrement::postfix_increment(
+                &mut (*{
                     __tmp_51 = 3_i64;
-                    &mut (*t.subscript_move(&mut __tmp_51, || 0_i32))
-                })
-                .bind_lvalue(),
+                    &raw mut (*t.subscript_move(&mut __tmp_51, || 0_i32))
+                }),
             )
         };
         let r: *mut i32 = {

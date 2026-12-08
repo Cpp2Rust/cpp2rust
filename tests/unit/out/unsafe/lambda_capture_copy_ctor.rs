@@ -63,8 +63,8 @@ impl Dropped {
 }
 impl Destructible for Dropped {
     unsafe fn destroy(this: *mut Self) {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0))).bind_lvalue(),
+        TrivialPostfixIncrement::postfix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)),
         );
     }
 }

@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     __return.write({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
@@ -16,7 +18,9 @@ pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
     return;
 }
 pub fn counted_ref_1(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return (s).clone();
 }
 pub fn main() {
@@ -71,18 +75,15 @@ fn main_0() -> i32 {
     ));
     let mut p2: Ptr<i8> = s2.decay();
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize) < ((*s2.borrow()).len() - 1)) {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        (((elem!(p2, (*i.borrow())).read()) as i32) == (('a' as i8) as i32))
-                            && (({ (*s2.borrow())[((*i.borrow()) as usize)] } as i32)
-                                == (('a' as i8) as i32))
-                    })
+                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
+                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(({ (((*s2.borrow()).len() - 1) == 10_usize) }));
@@ -92,18 +93,15 @@ fn main_0() -> i32 {
     assert!((({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*s2.borrow())[1_usize] } as i32) == (('c' as i8) as i32)));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(2_u32));
-        'loop_: while (((*i.borrow()) as usize) < ((*s2.borrow()).len() - 1)) {
+        let mut i: u32 = 2_u32;
+        'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        (((elem!(p2, (*i.borrow())).read()) as i32) == (('a' as i8) as i32))
-                            && (({ (*s2.borrow())[((*i.borrow()) as usize)] } as i32)
-                                == (('a' as i8) as i32))
-                    })
+                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
+                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let s3: Value<Vec<i8>> = Rc::new(RefCell::new(s2.as_pointer().with(|__s: &Vec<i8>| {
@@ -116,18 +114,16 @@ fn main_0() -> i32 {
     assert!(({ (((*s3.borrow()).len() - 1) == ((*s3.borrow()).len() - 1)) }));
     let mut p3: Ptr<i8> = s3.decay();
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize) < ((*s3.borrow()).len() - 1)) {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < ((*s3.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p3, (*i.borrow())).read()) as i32) } == {
-                            ({ (*s3.borrow())[((*i.borrow()) as usize)] } as i32)
-                        })
+                    ({ ((elem!(p3, i).read()) as i32) } == {
+                        ({ (*s3.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let s4: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -152,18 +148,16 @@ fn main_0() -> i32 {
     assert!(({ (((*s4.borrow()).len() - 1) == ((*s4.borrow()).len() - 1)) }));
     let mut p4: Ptr<i8> = s4.decay();
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize) < ((*s4.borrow()).len() - 1)) {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < ((*s4.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p4, (*i.borrow())).read()) as i32) } == {
-                            ({ (*s4.borrow())[((*i.borrow()) as usize)] } as i32)
-                        })
+                    ({ ((elem!(p4, i).read()) as i32) } == {
+                        ({ (*s4.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let s5: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -177,18 +171,16 @@ fn main_0() -> i32 {
     assert!(({ (((*s5.borrow()).len() - 1) == ((*s5.borrow()).len() - 1)) }));
     let mut p5: Ptr<i8> = s5.decay();
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize) < ((*s5.borrow()).len() - 1)) {
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize) < ((*s5.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p5, (*i.borrow())).read()) as i32) } == {
-                            ({ (*s5.borrow())[((*i.borrow()) as usize)] } as i32)
-                        })
+                    ({ ((elem!(p5, i).read()) as i32) } == {
+                        ({ (*s5.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     let arr: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
@@ -405,18 +397,9 @@ fn main_0() -> i32 {
     assert!((diff < 0_i64));
     diff += 6_i64;
     assert!((diff == 3_i64));
-    let substr_pos: Value<usize> = Rc::new(RefCell::new(1_usize));
+    let mut substr_pos: usize = 1_usize;
     let once: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __tmp_1 = {
-            {
-                let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (substr_pos.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
+        let mut __tmp_1 = { TrivialPostfixIncrement::postfix_increment(&mut substr_pos) };
         s1.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [__tmp_1..::std::cmp::min(__tmp_1 + 2_usize, __s.len().saturating_sub(1))]
@@ -425,20 +408,11 @@ fn main_0() -> i32 {
             __tmp1
         })
     }));
-    printf!(b"position: %s %zu\n", once.decay(), (*substr_pos.borrow()));
-    let substr_count: Value<usize> = Rc::new(RefCell::new(2_usize));
+    printf!(b"position: %s %zu\n", once.decay(), substr_pos);
+    let mut substr_count: usize = 2_usize;
     {
         (*once.borrow_mut()) = {
-            let mut __tmp_2 = {
-                {
-                    let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (substr_count.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
-            };
+            let mut __tmp_2 = { TrivialPostfixIncrement::postfix_increment(&mut substr_count) };
             s1.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
                     [1_usize..::std::cmp::min(1_usize + __tmp_2, __s.len().saturating_sub(1))]
@@ -448,7 +422,7 @@ fn main_0() -> i32 {
             })
         };
     };
-    printf!(b"count: %s %zu\n", once.decay(), (*substr_count.borrow()));
+    printf!(b"count: %s %zu\n", once.decay(), substr_count);
     let receiver_calls: Value<i32> = Rc::new(RefCell::new(0));
     {
         let __tmp_3: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -514,15 +488,12 @@ fn main_0() -> i32 {
             __bytes
         },
     ])));
-    let target_index: Value<i32> = Rc::new(RefCell::new(0));
-    match (targets.decay().offset({
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(
-            __v.as_pointer(),
-            (target_index.as_pointer()).bind_lvalue(),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }),)
+    let mut target_index: i32 = 0;
+    match (targets
+        .decay()
+        .offset(TrivialPostfixIncrement::postfix_increment(
+            &mut target_index,
+        )),)
     {
         (__tmp_6,) => __tmp_6.with_mut(|__b0| {
             (*__b0).pop();
@@ -534,7 +505,7 @@ fn main_0() -> i32 {
         b"element receiver: %s %s %d\n",
         targets.decay().offset(0).decay(),
         targets.decay().offset(1).decay(),
-        (*target_index.borrow())
+        target_index
     );
     let chained: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     {

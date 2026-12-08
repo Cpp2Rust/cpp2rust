@@ -26,19 +26,10 @@ fn main_0() -> i32 {
     assert!(({ ({ (*p.borrow()).clone() } == { buf.decay() }) }));
     assert!(({ (q).clone() } == { buf.decay() }));
     (*p.borrow_mut()) += 1;
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     q = {
         match ({ 1 }, {
-            ((p.as_pointer()).offset(
-                ({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }) as isize,
-            ))
+            ((p.as_pointer()).offset((TrivialPostfixIncrement::postfix_increment(&mut i)) as isize))
         }) {
             (__tmp_0, __tmp_1) => __tmp_1.with_mut(|__tmp_1| {
                 (*__tmp_1) = (*__tmp_1).offset(-(__tmp_0 as isize));
@@ -46,7 +37,7 @@ fn main_0() -> i32 {
             }),
         }
     };
-    assert!(({ ((*i.borrow()) == 1) }));
+    assert!((i == 1));
     assert!(({ ({ (*p.borrow()).clone() } == { buf.decay() }) }));
     assert!(({ (q).clone() } == { buf.decay() }));
     let mut out: i8 = 0_i8;

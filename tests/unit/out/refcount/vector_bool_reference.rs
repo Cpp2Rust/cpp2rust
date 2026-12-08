@@ -60,17 +60,10 @@ fn main_0() -> i32 {
             .as_pointer())
             .bind_parameter_object(),)
         ));
-        let i: Value<i32> = Rc::new(RefCell::new(0));
+        let mut i: i32 = 0;
         let mut b: bool = match (Rc::new(RefCell::new(CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            } as usize),
+            (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
         )))
         .as_pointer(),)
         {
@@ -84,7 +77,7 @@ fn main_0() -> i32 {
             }
         }
         .read();
-        assert!(({ (b) && ((*i.borrow()) == 1) }));
+        assert!((b) && (i == 1));
     }
     return 0;
 }

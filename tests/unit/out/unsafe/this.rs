@@ -47,7 +47,7 @@ impl S {
         return this;
     }
     pub unsafe fn inc(this: *mut Self) -> *mut S {
-        PrefixIncrement::prefix_increment((&mut (*this).a_).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut (*this).a_);
         return &mut (*this);
     }
     pub unsafe fn set_from_this(this: *mut Self) {
@@ -104,7 +104,7 @@ impl S {
     }
 }
 pub unsafe fn bump_0(mut p: *mut S) {
-    PrefixIncrement::prefix_increment((&mut (*p).a_).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*p).a_);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
@@ -128,10 +128,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
     let ref_: *mut S = S::returns_this_reference(&raw mut s);
-    PrefixIncrement::prefix_increment((&mut (*ref_).a_).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*ref_).a_);
     assert!(((s.a_) == (2)));
     let mut ptr: *mut S = S::returns_this_pointer(&raw mut s);
-    PrefixIncrement::prefix_increment((&mut (*ptr).a_).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*ptr).a_);
     assert!(((s.a_) == (3)));
     S::inc(&raw mut (*S::inc(&raw mut (*S::inc(&raw mut s)))));
     assert!(((s.a_) == (6)));
@@ -140,7 +140,7 @@ unsafe fn main_0() -> i32 {
     assert!(((S::twice(&raw mut s,)) == (14)));
     S::link(&raw mut s);
     assert!(((s.self__) == (&mut s as *mut S)));
-    PrefixIncrement::prefix_increment((&mut (*s.self__).a_).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*s.self__).a_);
     assert!(((s.a_) == (8)));
     S::bump_me(&raw mut s);
     assert!(((s.a_) == (9)));
@@ -162,7 +162,7 @@ unsafe fn main_0() -> i32 {
         __p
     };
     let mut q: *mut S = S::returns_this_pointer(&raw mut (*p));
-    PrefixIncrement::prefix_increment((&mut (*q).a_).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*q).a_);
     assert!((((*p).a_) == (2)));
     {
         let __p = p;

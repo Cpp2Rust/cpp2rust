@@ -47,9 +47,8 @@ pub struct Mapped {
 impl Mapped {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(0);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)))
-                .bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)),
         );
     }
 }
@@ -146,7 +145,7 @@ unsafe fn main_0() -> i32 {
                 & (((((*entry).0.order) == (2)) && (((*entry).1.value) == (22))) as i32))
                 != 0;
         }
-        PrefixIncrement::prefix_increment((&mut distinct_count).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut distinct_count);
     }
     ok = ((ok as i32) & (((distinct_count) == (2_usize)) as i32)) != 0;
     let equivalent_a: Key = Key {
@@ -222,7 +221,7 @@ unsafe fn main_0() -> i32 {
             ok = ((ok as i32)
                 & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                 != 0;
-            PrefixIncrement::prefix_increment((&mut equivalent_count).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut equivalent_count);
         }
         ok = ((ok as i32) & (((equivalent_count) == (1_usize)) as i32)) != 0;
     }

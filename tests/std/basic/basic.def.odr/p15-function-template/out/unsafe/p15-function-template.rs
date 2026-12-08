@@ -36,28 +36,28 @@ impl LifetimeTracked {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).uses).write(0);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)),
         );
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)),
         );
     }
     pub unsafe fn use_(this: *const Self) {
-        PrefixIncrement::prefix_increment(((&raw const (*this).uses).cast_mut()).bind_lvalue());
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(&mut (*(&raw const (*this).uses).cast_mut()));
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)),
         );
     }
 }
 impl Destructible for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)),
         );
     }
 }
@@ -79,22 +79,19 @@ impl Destructible for AssertsDtorCountAtExit {
     }
 }
 pub unsafe fn count_4() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_6)),
+    );
 }
 pub unsafe fn count_7() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_9))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_9)),
+    );
 }
 pub unsafe fn count_10() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_12))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_12)),
+    );
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -173,10 +170,9 @@ unsafe fn main_0() -> i32 {
 #[conversions(copy, move)]
 pub struct S_14 {}
 pub unsafe fn count_18() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_20))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)),
+    );
 }
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {

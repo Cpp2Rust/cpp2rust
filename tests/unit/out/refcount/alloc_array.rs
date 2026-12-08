@@ -11,14 +11,12 @@ pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) 
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < N) {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
             'for_body: {
-                all.decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
-                    .write(element);
+                all.decay().offset((i as usize)).write(element);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     arr.with_mut(|__b0| {
@@ -28,18 +26,9 @@ pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) 
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
     let arr = arr.as_pointer();
     let mut sum: i32 = 0;
-    let i: Value<i32> = Rc::new(RefCell::new(-1_i32));
-    'loop_: while ((PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue())
-        .as_pointer()
-        .read())
-        < N)
-    {
-        sum += (({
-            (*arr.upgrade().deref())
-                .decay()
-                .offset(({ ((*i.borrow()) as usize) }))
-        })
-        .read());
+    let mut i: i32 = -1_i32;
+    'loop_: while (TrivialPrefixIncrement::prefix_increment(&mut i) < N) {
+        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
     }
     return sum;
 }

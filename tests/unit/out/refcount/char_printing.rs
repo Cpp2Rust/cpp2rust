@@ -10,7 +10,7 @@ thread_local!(
     pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
-    PrefixIncrement::prefix_increment((made_0.with(|v| v.as_pointer())).bind_lvalue());
+    made_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     __return.write({
         let mut __bytes = s.to_c_bytes();
         __bytes.push(0);

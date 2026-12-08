@@ -11,65 +11,62 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let out: Value<i32> = Rc::new(RefCell::new(0));
-    let i: Value<i32> = Rc::new(RefCell::new(0));
-    'loop_: while ((*i.borrow()) < 10) {
-        if (((*i.borrow()) % 2) == 0) {
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+    let mut out: i32 = 0;
+    let mut i: i32 = 0;
+    'loop_: while (i < 10) {
+        if ((i % 2) == 0) {
+            TrivialPrefixIncrement::prefix_increment(&mut i);
             continue 'loop_;
         }
-        PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
-        PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut out);
+        TrivialPrefixIncrement::prefix_increment(&mut i);
     }
     {
-        let j: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*j.borrow()) < 10) {
+        let mut j: i32 = 0;
+        'loop_: while (j < 10) {
             'for_body: {
-                if (((*i.borrow()) % 2) == 0) {
+                if ((i % 2) == 0) {
                     break 'for_body;
                 }
-                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut out);
             }
-            PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut j);
         }
     }
     {
-        let k1: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*k1.borrow()) < 5) {
+        let mut k1: i32 = 0;
+        'loop_: while (k1 < 5) {
             'for_body: {
                 {
-                    let k2: Value<i32> = Rc::new(RefCell::new(0));
-                    'loop_: while ((*k2.borrow()) < 5) {
+                    let mut k2: i32 = 0;
+                    'loop_: while (k2 < 5) {
                         'for_body: {
-                            let k3: Value<i32> = Rc::new(RefCell::new(0));
-                            'loop_: while ((*k3.borrow()) < 5) {
-                                if (((((*k1.borrow()) + (*k2.borrow())) + (*k3.borrow())) % 2) == 0)
-                                {
-                                    PrefixIncrement::prefix_increment(
-                                        (k3.as_pointer()).bind_lvalue(),
-                                    );
+                            let mut k3: i32 = 0;
+                            'loop_: while (k3 < 5) {
+                                if ((((k1 + k2) + k3) % 2) == 0) {
+                                    TrivialPostfixIncrement::postfix_increment(&mut k3);
                                     continue 'loop_;
                                 }
-                                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
-                                PrefixIncrement::prefix_increment((k3.as_pointer()).bind_lvalue());
+                                TrivialPrefixIncrement::prefix_increment(&mut out);
+                                TrivialPostfixIncrement::postfix_increment(&mut k3);
                             }
-                            if ((((*k1.borrow()) + (*k2.borrow())) % 2) == 0) {
+                            if (((k1 + k2) % 2) == 0) {
                                 break 'for_body;
                             }
-                            PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
+                            TrivialPrefixIncrement::prefix_increment(&mut out);
                         }
-                        PrefixIncrement::prefix_increment((k2.as_pointer()).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut k2);
                     }
                 }
-                if (((*k1.borrow()) % 2) == 0) {
+                if ((k1 % 2) == 0) {
                     break 'for_body;
                 }
-                PrefixIncrement::prefix_increment((out.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut out);
             }
-            PrefixIncrement::prefix_increment((k1.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut k1);
         }
     }
-    assert!(({ ((*out.borrow()) == 81) }));
+    assert!((out == 81));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

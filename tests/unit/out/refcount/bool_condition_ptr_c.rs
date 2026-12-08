@@ -27,12 +27,12 @@ fn main_0() -> i32 {
         assert!(true);
     }
     let mut iter: Ptr<i32> = (p).clone();
-    let iters: Value<i32> = Rc::new(RefCell::new(0));
+    let mut iters: i32 = 0;
     'loop_: while !(iter).is_null() {
-        PrefixIncrement::prefix_increment((iters.as_pointer()).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut iters);
         iter = Ptr::<i32>::null();
     }
-    assert!(({ ((*iters.borrow()) == 1) }));
+    assert!((iters == 1));
     let mut t3: i32 = if !(p).is_null() { 1 } else { 0 };
     assert!((t3 == 1));
     let mut t4: i32 = if !(np).is_null() { 1 } else { 0 };

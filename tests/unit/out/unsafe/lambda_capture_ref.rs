@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
             let counter: *mut i32 = &mut counter;
         },
         || {
-            PrefixIncrement::prefix_increment((counter).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut (*counter));
         }
     );
     bump.call();

@@ -44,28 +44,25 @@ fn main_0() -> i32 {
             .reinterpret_cast::<node>();
     field!(n, len).write(tail_size);
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < tail_size) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < tail_size) {
             'for_body: {
-                elem!(anon_0::bytes(field_ptr!(n, x)), (*i.borrow()))
-                    .write({ (((*i.borrow()) & 255_usize) as u8) });
+                elem!(anon_0::bytes(field_ptr!(n, x)), i).write(((i & 255_usize) as u8));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < tail_size) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < tail_size) {
             'for_body: {
                 assert!(
-                    ({
-                        ({
-                            ((elem!(anon_0::bytes(field_ptr!(n, x)), (*i.borrow())).read()) as i32)
-                        } == { ((((*i.borrow()) & 255_usize) as u8) as i32) })
+                    ({ ((elem!(anon_0::bytes(field_ptr!(n, x)), i).read()) as i32) } == {
+                        (((i & 255_usize) as u8) as i32)
                     })
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     let mut p: Ptr<u8> = (anon_0::bytes(field_ptr!(n, x)).offset((10) as isize));

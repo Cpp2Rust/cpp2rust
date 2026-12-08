@@ -40,14 +40,10 @@ fn main_0() -> i32 {
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
         CxxVector::end((v1.as_pointer()).bind_lvalue()),
     ) {
-        let x: Value<i32> = Rc::new(RefCell::new(
-            (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-                .as_pointer()
-                .read()),
-        ));
-        sum += (PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue())
+        let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()
             .read());
+        sum += TrivialPrefixIncrement::prefix_increment(&mut x);
     }
     'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),

@@ -11,7 +11,7 @@ pub unsafe fn select_rows_0(
     mut rows: *mut UnsafeCxxVector<UnsafeCxxVector<i32>>,
     mut calls: *mut i32,
 ) -> *mut UnsafeCxxVector<UnsafeCxxVector<i32>> {
-    PrefixIncrement::prefix_increment((calls).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
     (*UnsafeCxxVector::element(
         (&mut *UnsafeCxxVector::element((rows).bind_lvalue(), 0_usize)).bind_lvalue(),
         2_usize,
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
                     (calls),
                 );
             }
-            PrefixIncrement::prefix_increment((&mut bound).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut bound);
         }
     }
     0

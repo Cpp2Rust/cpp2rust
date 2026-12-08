@@ -33,7 +33,7 @@ impl Movable {
         let other = other.as_pointer();
         field!(this, x).write(other.with(|__s| __s.x));
         field!(this, y).write(other.with(|__s| __s.y));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable>) {
         let other = other.as_pointer();
@@ -41,7 +41,7 @@ impl Movable {
         field!(this, y).write(other.with(|__s| __s.y));
         field!(other, x).write(0);
         field!(other, y).write(0);
-        PrefixIncrement::prefix_increment((moves_1.with(|v| v.as_pointer())).bind_lvalue());
+        moves_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]

@@ -50,21 +50,23 @@ impl LifetimeTracked {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, uses).write(0);
-        PrefixIncrement::prefix_increment((ctorCount_0.with(|v| v.as_pointer())).bind_lvalue());
+        ctorCount_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
         field!(this, uses).write(0);
-        PrefixIncrement::prefix_increment((copyCount_1.with(|v| v.as_pointer())).bind_lvalue());
+        copyCount_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn use_(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((field_ptr!(this, uses)).bind_lvalue());
-        PrefixIncrement::prefix_increment((useCount_3.with(|v| v.as_pointer())).bind_lvalue());
+        {
+            field!(this, uses).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
+        useCount_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((dtorCount_2.with(|v| v.as_pointer())).bind_lvalue());
+        dtorCount_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 thread_local!(
@@ -95,7 +97,7 @@ impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((dtorCount_6.with(|v| v.as_pointer())).bind_lvalue());
+        dtorCount_6.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 operators!(
@@ -209,17 +211,15 @@ pub fn test_7() {
                 })
             } {
                 __v if __v == 2 => {
-                    PrefixIncrement::prefix_increment(
-                        (matching_case_runs_4.with(|v| v.as_pointer())).bind_lvalue(),
-                    );
+                    matching_case_runs_4
+                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
                     assert!(({ (*selector.borrow()).value } == 2));
                     assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
                 }
                 _ => {
-                    PrefixIncrement::prefix_increment(
-                        (other_case_runs_5.with(|v| v.as_pointer())).bind_lvalue(),
-                    );
+                    other_case_runs_5
+                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
                     break 'switch;
                 }
             }
@@ -244,9 +244,8 @@ pub fn test_10() {
         'switch: {
             match { selector } {
                 __v if __v == 2 => {
-                    PrefixIncrement::prefix_increment(
-                        (matching_case_runs_8.with(|v| v.as_pointer())).bind_lvalue(),
-                    );
+                    matching_case_runs_8
+                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
                     ({ LifetimeTracked::use_(guard.as_pointer()) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
@@ -254,9 +253,8 @@ pub fn test_10() {
                     break 'switch;
                 }
                 _ => {
-                    PrefixIncrement::prefix_increment(
-                        (other_case_runs_9.with(|v| v.as_pointer())).bind_lvalue(),
-                    );
+                    other_case_runs_9
+                        .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
                     break 'switch;
                 }
             }
@@ -268,11 +266,10 @@ pub fn test_10() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     assert!((selector == 9));
 }
-pub fn classify_11(x: i32) -> i32 {
-    let x: Value<i32> = Rc::new(RefCell::new(x));
+pub fn classify_11(mut x: i32) -> i32 {
     let mut r: i32 = 0;
     'switch: {
-        match { (*x.borrow()) } {
+        match { x } {
             __v if __v == 1 => {
                 std::hint::cold_path();
                 return -1_i32;
@@ -291,12 +288,7 @@ pub fn classify_11(x: i32) -> i32 {
             }
         }
     };
-    'loop_: while ({
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixDecrement::postfix_decrement(__v.as_pointer(), (x.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    } > 0)
-    {
+    'loop_: while (TrivialPostfixDecrement::postfix_decrement(&mut x) > 0) {
         std::hint::cold_path();
         {
             r += 10;

@@ -34,8 +34,12 @@ pub struct Pair {
 }
 impl Pair {
     pub fn method(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((field_ptr!(this, x)).bind_lvalue());
-        PrefixIncrement::prefix_increment((field_ptr!(this, y)).bind_lvalue());
+        {
+            field!(this, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
+        {
+            field!(this, y).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
         array_elem!(this, a, 4).write(1);
         this.with(|__s| __s.r.clone()).write(1);
         field!(this, p).write(Ptr::<i32>::null());
@@ -221,9 +225,9 @@ fn main_0() -> i32 {
     (*y1.borrow_mut()).x = new_y.x;
     let mut i: u32 = 1_u32;
     array_elem!(y1.as_pointer(), a, i).write(-1_i32);
-    PrefixIncrement::prefix_increment((x1.as_pointer()).bind_lvalue());
-    PrefixIncrement::prefix_increment((x1.as_pointer()).bind_lvalue());
-    PrefixIncrement::prefix_increment((field_ptr!(y1.as_pointer(), x)).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*x1.borrow_mut()));
+    TrivialPrefixIncrement::prefix_increment(&mut (*x1.borrow_mut()));
+    TrivialPostfixIncrement::postfix_increment(&mut (*y1.borrow_mut()).x);
     field!({ (*y1.borrow()).pair.clone() }, pair).write((y2.as_pointer()));
     field!(
         { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),

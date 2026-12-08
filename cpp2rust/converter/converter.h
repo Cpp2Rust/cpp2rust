@@ -709,6 +709,9 @@ public:
 
   bool ConvertIncAndDec(clang::UnaryOperator *expr);
 
+  virtual void EmitTrivialIncAndDec(clang::Expr *operand,
+                                    std::string_view call);
+
   virtual bool VisitUnaryOperator(clang::UnaryOperator *expr);
 
   virtual bool VisitStmtExpr(clang::StmtExpr *expr);

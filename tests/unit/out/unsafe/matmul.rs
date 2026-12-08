@@ -46,11 +46,11 @@ pub unsafe fn matalloc_0(
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                             .add((j as usize))) = e;
                         }
-                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     __return.write(m.take());
@@ -104,7 +104,7 @@ pub unsafe fn matmul_1(
                                             })
                                             .add((j as usize))));
                                     }
-                                    PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
+                                    TrivialPrefixIncrement::prefix_increment(&mut k);
                                 }
                             }
                             (*(*m3
@@ -117,11 +117,11 @@ pub unsafe fn matmul_1(
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                             .add((j as usize))) = sum;
                         }
-                        PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut j);
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     __return.write(m3.take());

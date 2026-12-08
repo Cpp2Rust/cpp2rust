@@ -11,17 +11,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<i32> = Rc::new(RefCell::new(0));
-    'loop_: while ({
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(__v.as_pointer(), (x.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    } < 100)
-        && ((*x.borrow()) != 50)
-    {
-        PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue());
+    let mut x: i32 = 0;
+    'loop_: while (TrivialPostfixIncrement::postfix_increment(&mut x) < 100) && (x != 50) {
+        TrivialPrefixIncrement::prefix_increment(&mut x);
     }
-    assert!(({ ((*x.borrow()) == 101) }));
+    assert!((x == 101));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

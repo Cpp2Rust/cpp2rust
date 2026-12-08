@@ -15,14 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
-    'loop_: while (({
-        let mut __v: i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (&mut x).bind_lvalue());
-        __v
-    }) < (100))
-        && ((x) != (50))
-    {
-        PrefixIncrement::prefix_increment((&mut x).bind_lvalue());
+    'loop_: while ((TrivialPostfixIncrement::postfix_increment(&mut x)) < (100)) && ((x) != (50)) {
+        TrivialPrefixIncrement::prefix_increment(&mut x);
     }
     assert!(((x) == (101)));
     return 0;

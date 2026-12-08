@@ -18,7 +18,7 @@ pub unsafe fn while_in_switch_break_0(mut n: i32) -> i32 {
                         break;
                     }
                     r += i;
-                    PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                    TrivialPrefixIncrement::prefix_increment(&mut i);
                 }
                 r += 1000;
                 break 'switch;

@@ -30,7 +30,7 @@ impl Tracked {
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_4(this: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
@@ -41,7 +41,7 @@ impl CopyAssignable for Tracked {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
@@ -145,25 +145,22 @@ impl CopyOnly {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment(
-            (copy_only_copies_1.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        copy_only_copies_1
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl Destructible for CopyOnly {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment(
-            (copy_only_dtors_2.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        copy_only_dtors_2
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl CopyAssignable for CopyOnly {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) -> Ptr<CopyOnly> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment(
-            (copy_only_copies_1.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        copy_only_copies_1
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
@@ -209,20 +206,20 @@ impl Moved {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Moved>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Moved>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        PrefixIncrement::prefix_increment((moves_3.with(|v| v.as_pointer())).bind_lvalue());
+        moves_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl CopyAssignable for Moved {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Moved>>) -> Ptr<Moved> {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
@@ -231,13 +228,13 @@ impl MoveAssignable for Moved {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
-        PrefixIncrement::prefix_increment((move_assigns_4.with(|v| v.as_pointer())).bind_lvalue());
+        move_assigns_4.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return (this).clone();
     }
 }
 impl Destructible for Moved {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((moved_dtors_5.with(|v| v.as_pointer())).bind_lvalue());
+        moved_dtors_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]

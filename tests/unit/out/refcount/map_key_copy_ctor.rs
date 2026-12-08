@@ -32,12 +32,12 @@ impl Key {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Key>>) {
         let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Key>) {
         let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
-        PrefixIncrement::prefix_increment((moves_1.with(|v| v.as_pointer())).bind_lvalue());
+        moves_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<Key>) -> bool {
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
@@ -48,7 +48,7 @@ operators!(
     is_less = |__lhs, __rhs| { ({ Key::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
-    PrefixIncrement::prefix_increment((made_2.with(|v| v.as_pointer())).bind_lvalue());
+    made_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     Key::constructor_1(__return.clone(), k);
     return;
 }

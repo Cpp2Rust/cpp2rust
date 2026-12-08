@@ -50,21 +50,29 @@ impl S {
         };
     }
     pub fn operator_inc_8(this: Ptr<Self>) -> Ptr<S> {
-        PrefixIncrement::prefix_increment((field_ptr!(this, v)).bind_lvalue());
+        {
+            field!(this, v).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
         return (this).clone();
     }
     pub fn operator_post_inc_9(this: Ptr<Self>, mut _a0: i32) -> S {
         let mut old: S = (*this.upgrade().deref());
-        PrefixIncrement::prefix_increment((field_ptr!(this, v)).bind_lvalue());
+        {
+            field!(this, v).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
         return old;
     }
     pub fn operator_dec_10(this: Ptr<Self>) -> Ptr<S> {
-        PrefixDecrement::prefix_decrement((field_ptr!(this, v)).bind_lvalue());
+        {
+            field!(this, v).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
+        };
         return (this).clone();
     }
     pub fn operator_post_dec_11(this: Ptr<Self>, mut _a0: i32) -> S {
         let mut old: S = (*this.upgrade().deref());
-        PrefixDecrement::prefix_decrement((field_ptr!(this, v)).bind_lvalue());
+        {
+            field!(this, v).with_mut(|__v| TrivialPrefixDecrement::prefix_decrement(__v))
+        };
         return old;
     }
 }

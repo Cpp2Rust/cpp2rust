@@ -15,22 +15,22 @@ pub fn sum_with_copy_0(count: i32, __args: Box<[VaArg]>) -> i32 {
     (*aq.borrow_mut()) = (*ap.borrow_mut()).clone();
     let mut sum1: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*count.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*count.borrow())) {
             'for_body: {
                 sum1 += (*ap.borrow_mut()).arg::<i32>();
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     };
     let mut sum2: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*count.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*count.borrow())) {
             'for_body: {
                 sum2 += (*aq.borrow_mut()).arg::<i32>();
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     };
     assert!((sum1 == sum2));

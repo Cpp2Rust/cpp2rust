@@ -30,19 +30,17 @@ impl p1_each_relation_is_an_operator_Score {
         return ({ this.with(|__s| __s.points) } < { other.with(|__s| __s.points) });
     }
     pub fn operator_gt(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        PrefixIncrement::prefix_increment((greater_calls_0.with(|v| v.as_pointer())).bind_lvalue());
+        greater_calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return ({ this.with(|__s| __s.points) } > { other.with(|__s| __s.points) });
     }
     pub fn operator_le(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        PrefixIncrement::prefix_increment(
-            (less_equal_calls_1.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        less_equal_calls_1
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return ({ this.with(|__s| __s.points) } <= { other.with(|__s| __s.points) });
     }
     pub fn operator_ge(this: Ptr<Self>, other: Ptr<p1_each_relation_is_an_operator_Score>) -> bool {
-        PrefixIncrement::prefix_increment(
-            (greater_equal_calls_2.with(|v| v.as_pointer())).bind_lvalue(),
-        );
+        greater_equal_calls_2
+            .with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
 }
@@ -231,7 +229,7 @@ impl p1_operator_preferred_over_three_way_Level {
         this: Ptr<Self>,
         other: Ptr<p1_operator_preferred_over_three_way_Level>,
     ) -> bool {
-        PrefixIncrement::prefix_increment((greater_calls_5.with(|v| v.as_pointer())).bind_lvalue());
+        greater_calls_5.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
 }

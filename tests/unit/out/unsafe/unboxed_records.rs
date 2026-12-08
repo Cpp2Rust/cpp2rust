@@ -33,7 +33,7 @@ pub struct Counter {
 }
 impl Counter {
     pub unsafe fn inc(this: *mut Self) {
-        PrefixIncrement::prefix_increment((&mut (*this).n).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut (*this).n);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -63,7 +63,7 @@ pub unsafe fn consume_3(cookie: *const Cookie) -> i32 {
                 (*c.data.offset((i) as isize)) = ((*c.in_.offset((i) as isize)) * (c.x));
                 sum += (*c.data.offset((i) as isize));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     c.x = sum;
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     let mut local: Inner = <Inner>::default();
     local.a = 4;
     local.b = ((local.a) * (2));
-    PrefixIncrement::prefix_increment((&mut local.a).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut local.a);
     assert!((((local.a) + (local.b)) == (13)));
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     set_0((&mut field_addr.b as *mut i32), 7);

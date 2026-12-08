@@ -77,16 +77,16 @@ pub fn adjacent_arrays_0() {
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
-    let end: Value<Ptr<i32>> = Rc::new(RefCell::new(<Ptr<i32>>::from_int(
+    let mut end: Ptr<i32> = <Ptr<i32>>::from_int(
         ((ia as u64).wrapping_add((::std::mem::size_of::<[i32; 4]>() as u64))) as usize,
-    )));
-    assert!(({ ({ (*end.borrow()).clone() } == { a.decay().offset((4) as isize) }) }));
-    let mut last: Ptr<i32> = (*end.borrow()).offset(-((1) as isize));
+    );
+    assert!(({ (end).clone() } == { a.decay().offset((4) as isize) }));
+    let mut last: Ptr<i32> = end.offset(-((1) as isize));
     assert!(((last.read()) == 4));
-    elem!((*end.borrow()), -2_i32).write(30);
+    elem!(end, -2_i32).write(30);
     assert!(({ ((*a.borrow())[(2) as usize] == 30) }));
-    PrefixDecrement::prefix_decrement((end.as_pointer()).bind_lvalue());
-    (*end.borrow()).write(40);
+    TrivialPrefixDecrement::prefix_decrement(&mut end);
+    end.write(40);
     assert!(({ ((*a.borrow())[(3) as usize] == 40) }));
     let mut pb: Ptr<i32> = <Ptr<i32>>::from_int(ib);
     elem!(pb, 3).write(80);

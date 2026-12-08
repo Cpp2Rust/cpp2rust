@@ -60,21 +60,18 @@ pub fn fft_3(
             .collect::<Box<[_]>>(),
     )));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < N) {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
             'for_body: {
-                let mut alpha: f64 = ((((-2_i32 as f64) * 3.141592653589793_f64)
-                    * ((*i.borrow()) as f64))
-                    / (N as f64));
+                let mut alpha: f64 =
+                    ((((-2_i32 as f64) * 3.141592653589793_f64) * (i as f64)) / (N as f64));
                 let __rhs = Complex {
                     re: alpha.cos(),
                     img: alpha.sin(),
                 };
-                w.decay()
-                    .offset(({ ((*i.borrow()) as usize) }))
-                    .write(__rhs);
+                w.decay().offset((i as usize)).write(__rhs);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     let A0: Value<Option<Value<Box<[Complex]>>>> =
@@ -90,49 +87,31 @@ pub fn fft_3(
                 .collect::<Box<[_]>>(),
         )))));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (N / 2)) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (N / 2)) {
             'for_body: {
-                ({
-                    (*A0.borrow())
-                        .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                })
-                .write(Complex {
-                    re: ({
-                        (*a.upgrade().deref())
-                            .decay()
-                            .offset(({ (((*i.borrow()) * 2) as usize) }))
-                    })
-                    .with(|__s| __s.re),
-                    img: ({
-                        (*a.upgrade().deref())
-                            .decay()
-                            .offset(({ (((*i.borrow()) * 2) as usize) }))
-                    })
-                    .with(|__s| __s.img),
+                ({ (*A0.borrow()).decay().offset((i as usize)) }).write(Complex {
+                    re: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                        .with(|__s| __s.re),
+                    img: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                        .with(|__s| __s.img),
                 });
-                ({
-                    (*A1.borrow())
-                        .decay()
-                        .offset(({ ((*i.borrow()) as usize) }))
-                })
-                .write(Complex {
+                ({ (*A1.borrow()).decay().offset((i as usize)) }).write(Complex {
                     re: ({
                         (*a.upgrade().deref())
                             .decay()
-                            .offset(({ ((((*i.borrow()) * 2) + 1) as usize) }))
+                            .offset((((i * 2) + 1) as usize))
                     })
                     .with(|__s| __s.re),
                     img: ({
                         (*a.upgrade().deref())
                             .decay()
-                            .offset(({ ((((*i.borrow()) * 2) + 1) as usize) }))
+                            .offset((((i * 2) + 1) as usize))
                     })
                     .with(|__s| __s.img),
                 });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     object!(y0, Option<Value<Box<[Complex]>>>, |y0| ({
@@ -142,76 +121,45 @@ pub fn fft_3(
         fft_3(y1.clone(), A1.as_pointer(), (N / 2))
     }));
     {
-        let k: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*k.borrow()) < (N / 2)) {
+        let mut k: i32 = 0;
+        'loop_: while (k < (N / 2)) {
             'for_body: {
                 let mut yk: Complex = ({
                     Sum_1(
                         {
-                            (*({
-                                (*y0.borrow())
-                                    .decay()
-                                    .offset(({ ((*k.borrow()) as usize) }))
-                            })
-                            .upgrade()
-                            .deref())
+                            (*({ (*y0.borrow()).decay().offset((k as usize)) })
+                                .upgrade()
+                                .deref())
                         },
                         ({
-                            Product_0(
-                                {
-                                    (*w.decay()
-                                        .offset(({ ((*k.borrow()) as usize) }))
-                                        .upgrade()
-                                        .deref())
-                                },
-                                {
-                                    (*({
-                                        (*y1.borrow())
-                                            .decay()
-                                            .offset(({ ((*k.borrow()) as usize) }))
-                                    })
+                            Product_0({ (*w.decay().offset((k as usize)).upgrade().deref()) }, {
+                                (*({ (*y1.borrow()).decay().offset((k as usize)) })
                                     .upgrade()
                                     .deref())
-                                },
-                            )
+                            })
                         }),
                     )
                 });
-                y.decay()
-                    .offset(({ ((*k.borrow()) as usize) }))
-                    .write(Complex {
-                        re: yk.re,
-                        img: yk.img,
-                    });
+                y.decay().offset((k as usize)).write(Complex {
+                    re: yk.re,
+                    img: yk.img,
+                });
                 let mut yk_n2: Complex = ({
                     Sum_1(
                         {
-                            (*({
-                                (*y0.borrow())
-                                    .decay()
-                                    .offset(({ ((*k.borrow()) as usize) }))
-                            })
-                            .upgrade()
-                            .deref())
+                            (*({ (*y0.borrow()).decay().offset((k as usize)) })
+                                .upgrade()
+                                .deref())
                         },
                         ({
                             Neg_2(
                                 ({
                                     Product_0(
+                                        { (*w.decay().offset((k as usize)).upgrade().deref()) },
                                         {
-                                            (*w.decay()
-                                                .offset(({ ((*k.borrow()) as usize) }))
+                                            (*({ (*y1.borrow()).decay().offset((k as usize)) })
                                                 .upgrade()
                                                 .deref())
-                                        },
-                                        {
-                                            (*({
-                                                (*y1.borrow())
-                                                    .decay()
-                                                    .offset(({ ((*k.borrow()) as usize) }))
-                                            })
-                                            .upgrade()
-                                            .deref())
                                         },
                                     )
                                 }),
@@ -219,14 +167,12 @@ pub fn fft_3(
                         }),
                     )
                 });
-                y.decay()
-                    .offset(({ (((*k.borrow()) + (N / 2)) as usize) }))
-                    .write(Complex {
-                        re: yk_n2.re,
-                        img: yk_n2.img,
-                    });
+                y.decay().offset(((k + (N / 2)) as usize)).write(Complex {
+                    re: yk_n2.re,
+                    img: yk_n2.img,
+                });
             }
-            PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut k);
         }
     }
     __return.write(y.take());
@@ -245,17 +191,15 @@ fn main_0() -> i32 {
                 .collect::<Box<[_]>>(),
         )))));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < N) {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
             'for_body: {
-                ({ (*a.borrow()).decay().offset(({ ((*i.borrow()) as usize) })) }).write({
-                    Complex {
-                        re: (((*i.borrow()) as f64) + 1_f64),
-                        img: 0_f64,
-                    }
+                ({ (*a.borrow()).decay().offset((i as usize)) }).write(Complex {
+                    re: ((i as f64) + 1_f64),
+                    img: 0_f64,
                 });
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     object!(b, Option<Value<Box<[Complex]>>>, |b| ({
@@ -268,21 +212,21 @@ fn main_0() -> i32 {
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < N) {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
             'for_body: {
-                reals.decay().offset(({ ((*i.borrow()) as usize) })).write(
-                    ((({ (*b.borrow()).decay().offset(({ ((*i.borrow()) as usize) })) })
+                reals.decay().offset((i as usize)).write(
+                    ((({ (*b.borrow()).decay().offset((i as usize)) })
                         .with(|__s| __s.re)
                         .round()) as i32),
                 );
-                imgs.decay().offset(({ ((*i.borrow()) as usize) })).write(
-                    ((({ (*b.borrow()).decay().offset(({ ((*i.borrow()) as usize) })) })
+                imgs.decay().offset((i as usize)).write(
+                    ((({ (*b.borrow()).decay().offset((i as usize)) })
                         .with(|__s| __s.img)
                         .round()) as i32),
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(

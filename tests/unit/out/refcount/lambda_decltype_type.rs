@@ -23,20 +23,21 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub fn insert(this: Ptr<Self>, mut v: i32) {
-        let i: Value<i32> = Rc::new(RefCell::new(this.with(|__s| __s.size)));
-        'loop_: while ((*i.borrow()) > 0)
+        let mut i: i32 = this.with(|__s| __s.size);
+        'loop_: while (i > 0)
             && ({
-                (*this.upgrade().deref()).cmp.call(v, {
-                    (array_elem!(this, items, ((*i.borrow()) - 1)).read())
-                })
+                (*this.upgrade().deref())
+                    .cmp
+                    .call(v, (array_elem!(this, items, (i - 1)).read()))
             })
         {
-            array_elem!(this, items, (*i.borrow()))
-                .write({ (array_elem!(this, items, ((*i.borrow()) - 1)).read()) });
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            array_elem!(this, items, i).write((array_elem!(this, items, (i - 1)).read()));
+            TrivialPostfixDecrement::postfix_decrement(&mut i);
         }
-        array_elem!(this, items, (*i.borrow())).write(v);
-        PrefixIncrement::prefix_increment((field_ptr!(this, size)).bind_lvalue());
+        array_elem!(this, items, i).write(v);
+        {
+            field!(this, size).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
@@ -67,20 +68,21 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub fn insert(this: Ptr<Self>, mut v: i32) {
-        let i: Value<i32> = Rc::new(RefCell::new(this.with(|__s| __s.size)));
-        'loop_: while ((*i.borrow()) > 0)
+        let mut i: i32 = this.with(|__s| __s.size);
+        'loop_: while (i > 0)
             && ({
-                (*this.upgrade().deref()).cmp.call(v, {
-                    (array_elem!(this, items, ((*i.borrow()) - 1)).read())
-                })
+                (*this.upgrade().deref())
+                    .cmp
+                    .call(v, (array_elem!(this, items, (i - 1)).read()))
             })
         {
-            array_elem!(this, items, (*i.borrow()))
-                .write({ (array_elem!(this, items, ((*i.borrow()) - 1)).read()) });
-            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
+            array_elem!(this, items, i).write((array_elem!(this, items, (i - 1)).read()));
+            TrivialPostfixDecrement::postfix_decrement(&mut i);
         }
-        array_elem!(this, items, (*i.borrow())).write(v);
-        PrefixIncrement::prefix_increment((field_ptr!(this, size)).bind_lvalue());
+        array_elem!(this, items, i).write(v);
+        {
+            field!(this, size).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());

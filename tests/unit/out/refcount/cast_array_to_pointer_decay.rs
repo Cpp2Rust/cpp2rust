@@ -9,20 +9,12 @@ use std::rc::{Rc, Weak};
 pub fn deref_0(mut p: Ptr<i32>) -> i32 {
     return (p.read());
 }
-pub fn strlen_1(s: Ptr<i8>) -> i32 {
-    let s: Value<Ptr<i8>> = Rc::new(RefCell::new(s));
-    let c: Value<i32> = Rc::new(RefCell::new(0));
-    'loop_: while (({
-        let __v: Value<Ptr<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(__v.as_pointer(), (s.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
+    let mut c: i32 = 0;
+    'loop_: while ((TrivialPostfixIncrement::postfix_increment(&mut s).read()) != 0) {
+        TrivialPrefixIncrement::prefix_increment(&mut c);
     }
-    .read())
-        != 0)
-    {
-        PrefixIncrement::prefix_increment((c.as_pointer()).bind_lvalue());
-    }
-    return (*c.borrow());
+    return c;
 }
 #[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]

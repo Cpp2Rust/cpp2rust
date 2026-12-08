@@ -9,13 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn strlen_0(mut s: *const libc::c_char) -> usize {
     let mut count: usize = 0_usize;
-    'loop_: while ((*{
-        let mut __v: *const libc::c_char = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (&mut s).bind_lvalue());
-        __v
-    }) != 0)
-    {
-        PrefixIncrement::prefix_increment((&mut count).bind_lvalue());
+    'loop_: while ((*TrivialPostfixIncrement::postfix_increment(&mut s)) != 0) {
+        TrivialPrefixIncrement::prefix_increment(&mut count);
     }
     return count;
 }

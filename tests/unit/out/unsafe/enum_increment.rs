@@ -24,38 +24,26 @@ unsafe fn main_0() -> i32 {
         let mut c: color = color_RED;
         'loop_: while ((c as u32) < ((color_COLOR_LAST as i32) as u32)) {
             'for_body: {
-                PrefixIncrement::prefix_increment((&mut count).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut count);
             }
-            PrefixIncrement::prefix_increment((&mut c).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut c);
         }
     }
     assert!(((count) == (3)));
     let mut c: color = color_RED;
     assert!(
-        (({
-            let mut __v: color = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut c).bind_lvalue());
-            __v
-        } as u32)
+        ((TrivialPostfixIncrement::postfix_increment(&mut c) as u32)
             == ((color_RED as i32) as u32))
     );
     assert!(
-        (((*(PrefixIncrement::prefix_increment((&mut c).bind_lvalue()).as_ptr() as *mut color))
-            as u32)
+        ((TrivialPrefixIncrement::prefix_increment(&mut c) as u32) == ((color_BLUE as i32) as u32))
+    );
+    assert!(
+        ((TrivialPostfixDecrement::postfix_decrement(&mut c) as u32)
             == ((color_BLUE as i32) as u32))
     );
     assert!(
-        (({
-            let mut __v: color = ZeroInitialization::zero_init();
-            PostfixDecrement::postfix_decrement(&raw mut __v, (&mut c).bind_lvalue());
-            __v
-        } as u32)
-            == ((color_BLUE as i32) as u32))
-    );
-    assert!(
-        (((*(PrefixDecrement::prefix_decrement((&mut c).bind_lvalue()).as_ptr() as *mut color))
-            as u32)
-            == ((color_RED as i32) as u32))
+        ((TrivialPrefixDecrement::prefix_decrement(&mut c) as u32) == ((color_RED as i32) as u32))
     );
     return 0;
 }

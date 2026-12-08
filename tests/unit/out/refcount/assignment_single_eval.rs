@@ -8,18 +8,11 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let mut a: [u32; 3] = [10_u32, 20_u32, 30_u32];
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     {
         match (
             { 5_u32 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_0, __tmp_1) => {
                 (*__tmp_1) = (*__tmp_1).wrapping_add(__tmp_0);
@@ -28,22 +21,15 @@ pub fn test_0() {
     };
     printf!(
         b"void %d %d %d\n",
-        (*i.borrow()),
+        i,
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let mut sum: u32 = ({
         match (
             { 2_u32 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_2, __tmp_3) => {
                 (*__tmp_3) = (*__tmp_3).wrapping_add(__tmp_2);
@@ -53,23 +39,16 @@ pub fn test_0() {
     });
     printf!(
         b"compound %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (sum as i32),
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let mut assigned: u32 = ({
         match (
             { 99_u32 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_4, __tmp_5) => {
                 (*__tmp_5) = __tmp_4;
@@ -79,7 +58,7 @@ pub fn test_0() {
     });
     printf!(
         b"simple %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (assigned as i32),
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
@@ -91,17 +70,17 @@ pub fn test_0() {
         plain
     });
     printf!(b"plain %d %d\n", (plain_result as i32), (plain as i32));
-    (*i.borrow_mut()) = 0;
+    i = 0;
     {
         let __tmp_6 = {
-            (*i.borrow_mut()) = 1;
+            i = 1;
             5_u32
         };
-        a[(*i.borrow()) as usize] = { a[(*i.borrow()) as usize].wrapping_add(__tmp_6) }
+        a[(i) as usize] = { a[(i) as usize].wrapping_add(__tmp_6) }
     };
     printf!(
         b"rhs target %d %d %d\n",
-        (*i.borrow()),
+        i,
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
@@ -138,18 +117,11 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let mut a: [i16; 3] = [10_i16, 20_i16, 30_i16];
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     {
         match (
             { 5 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_11, __tmp_12) => {
                 (*__tmp_12) = (((*__tmp_12) as i32) + __tmp_11) as i16;
@@ -158,22 +130,15 @@ pub fn test_1() {
     };
     printf!(
         b"void %d %d %d\n",
-        (*i.borrow()),
+        i,
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let mut sum: i16 = ({
         match (
             { 2 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_13, __tmp_14) => {
                 (*__tmp_14) = (((*__tmp_14) as i32) + __tmp_13) as i16;
@@ -183,23 +148,16 @@ pub fn test_1() {
     });
     printf!(
         b"compound %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (sum as i32),
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let mut assigned: i16 = ({
         match (
             { 99_i16 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_15, __tmp_16) => {
                 (*__tmp_16) = __tmp_15;
@@ -209,7 +167,7 @@ pub fn test_1() {
     });
     printf!(
         b"simple %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (assigned as i32),
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
@@ -221,17 +179,17 @@ pub fn test_1() {
         plain
     });
     printf!(b"plain %d %d\n", (plain_result as i32), (plain as i32));
-    (*i.borrow_mut()) = 0;
+    i = 0;
     {
         let __tmp_17 = ({
-            (*i.borrow_mut()) = 1;
+            i = 1;
             5_i16
         } as i32);
-        a[(*i.borrow()) as usize] = { ((a[(*i.borrow()) as usize] as i32) + __tmp_17) as i16 }
+        a[(i) as usize] = { ((a[(i) as usize] as i32) + __tmp_17) as i16 }
     };
     printf!(
         b"rhs target %d %d %d\n",
-        (*i.borrow()),
+        i,
         (a[(0) as usize] as i32),
         (a[(1) as usize] as i32)
     );
@@ -268,30 +226,14 @@ pub fn test_1() {
 }
 pub fn test_2() {
     let mut a: [i32; 3] = [10, 20, 30];
-    let i: Value<i32> = Rc::new(RefCell::new(0));
-    a[({
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        PostfixIncrement::postfix_increment(__v.as_pointer(), (i.as_pointer()).bind_lvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }) as usize] += 5;
-    printf!(
-        b"void %d %d %d\n",
-        (*i.borrow()),
-        a[(0) as usize],
-        a[(1) as usize]
-    );
-    (*i.borrow_mut()) = 0;
+    let mut i: i32 = 0;
+    a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize] += 5;
+    printf!(b"void %d %d %d\n", i, a[(0) as usize], a[(1) as usize]);
+    i = 0;
     let mut sum: i32 = ({
         match (
             { 2 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_22, __tmp_23) => {
                 (*__tmp_23) = (*__tmp_23) + __tmp_22;
@@ -301,23 +243,16 @@ pub fn test_2() {
     });
     printf!(
         b"compound %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         sum,
         a[(0) as usize],
         a[(1) as usize]
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let mut assigned: i32 = ({
         match (
             { 99 },
-            &mut (a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (i.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]),
+            &mut (a[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize]),
         ) {
             (__tmp_24, __tmp_25) => {
                 (*__tmp_25) = __tmp_24;
@@ -327,7 +262,7 @@ pub fn test_2() {
     });
     printf!(
         b"simple %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         assigned,
         a[(0) as usize],
         a[(1) as usize]
@@ -339,15 +274,15 @@ pub fn test_2() {
         plain
     });
     printf!(b"plain %d %d\n", plain_result, plain);
-    (*i.borrow_mut()) = 0;
+    i = 0;
     let __rhs = {
-        (*i.borrow_mut()) = 1;
+        i = 1;
         5
     };
-    a[(*i.borrow()) as usize] += __rhs;
+    a[(i) as usize] += __rhs;
     printf!(
         b"rhs target %d %d %d\n",
-        (*i.borrow()),
+        i,
         a[(0) as usize],
         a[(1) as usize]
     );
@@ -384,11 +319,11 @@ pub fn test_2() {
 }
 pub fn test_comma_3() {
     let x: Value<u32> = Rc::new(RefCell::new(10_u32));
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     {
         match ({ 5_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -397,15 +332,11 @@ pub fn test_comma_3() {
             }),
         }
     };
-    printf!(
-        b"direct void %d %d\n",
-        (*i.borrow()),
-        ((*x.borrow()) as i32)
-    );
+    printf!(b"direct void %d %d\n", i, ((*x.borrow()) as i32));
     let mut result: u32 = ({
         match ({ 2_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -417,14 +348,14 @@ pub fn test_comma_3() {
     });
     printf!(
         b"direct compound %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*x.borrow()) as i32)
     );
     result = ({
         match ({ 99_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -436,7 +367,7 @@ pub fn test_comma_3() {
     });
     printf!(
         b"direct simple %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*x.borrow()) as i32)
     );
@@ -444,7 +375,7 @@ pub fn test_comma_3() {
     {
         match ({ 5_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -453,11 +384,11 @@ pub fn test_comma_3() {
             }),
         }
     };
-    printf!(b"indirect void %d %d\n", (*i.borrow()), ((p.read()) as i32));
+    printf!(b"indirect void %d %d\n", i, ((p.read()) as i32));
     result = ({
         match ({ 2_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -469,14 +400,14 @@ pub fn test_comma_3() {
     });
     printf!(
         b"indirect compound %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((p.read()) as i32)
     );
     result = ({
         match ({ 99_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -488,18 +419,18 @@ pub fn test_comma_3() {
     });
     printf!(
         b"indirect simple %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((p.read()) as i32)
     );
 }
 pub fn test_comma_4() {
     let x: Value<i16> = Rc::new(RefCell::new(10_i16));
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     {
         match ({ 5 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -508,15 +439,11 @@ pub fn test_comma_4() {
             }),
         }
     };
-    printf!(
-        b"direct void %d %d\n",
-        (*i.borrow()),
-        ((*x.borrow()) as i32)
-    );
+    printf!(b"direct void %d %d\n", i, ((*x.borrow()) as i32));
     let mut result: i16 = ({
         match ({ 2 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -528,14 +455,14 @@ pub fn test_comma_4() {
     });
     printf!(
         b"direct compound %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*x.borrow()) as i32)
     );
     result = ({
         match ({ 99_i16 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 x.as_pointer()
             }
         }) {
@@ -547,7 +474,7 @@ pub fn test_comma_4() {
     });
     printf!(
         b"direct simple %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*x.borrow()) as i32)
     );
@@ -555,7 +482,7 @@ pub fn test_comma_4() {
     {
         match ({ 5 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -564,11 +491,11 @@ pub fn test_comma_4() {
             }),
         }
     };
-    printf!(b"indirect void %d %d\n", (*i.borrow()), ((p.read()) as i32));
+    printf!(b"indirect void %d %d\n", i, ((p.read()) as i32));
     result = ({
         match ({ 2 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -580,14 +507,14 @@ pub fn test_comma_4() {
     });
     printf!(
         b"indirect compound %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((p.read()) as i32)
     );
     result = ({
         match ({ 99_i16 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (p).clone()
             }
         }) {
@@ -599,7 +526,7 @@ pub fn test_comma_4() {
     });
     printf!(
         b"indirect simple %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((p.read()) as i32)
     );
@@ -656,18 +583,11 @@ pub fn test_reference_members_5() {
     );
     (*index.borrow_mut()) = 0_u32;
     result = ({
-        match (
-            { 1_u32 },
-            &(a[({
-                let __v: Value<u32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (index.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]
-                .value),
-        ) {
+        match ({ 1_u32 }, {
+            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
+                .value)
+                .clone()
+        }) {
             (__tmp_58, __tmp_59) => __tmp_59.with_mut(|__tmp_59| {
                 (*__tmp_59) = (*__tmp_59).wrapping_add(__tmp_58);
                 (*__tmp_59)
@@ -766,18 +686,11 @@ pub fn test_reference_members_7() {
     );
     (*index.borrow_mut()) = 0_i16;
     result = ({
-        match (
-            { 1 },
-            &(a[({
-                let __v: Value<i16> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (index.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]
-                .value),
-        ) {
+        match ({ 1 }, {
+            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
+                .value)
+                .clone()
+        }) {
             (__tmp_66, __tmp_67) => __tmp_67.with_mut(|__tmp_67| {
                 (*__tmp_67) = (((*__tmp_67) as i32) + __tmp_66) as i16;
                 (*__tmp_67)
@@ -876,18 +789,11 @@ pub fn test_reference_members_9() {
     );
     (*index.borrow_mut()) = 0;
     result = ({
-        match (
-            { 1 },
-            &(a[({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PostfixIncrement::postfix_increment(
-                    __v.as_pointer(),
-                    (index.as_pointer()).bind_lvalue(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) as usize]
-                .value),
-        ) {
+        match ({ 1 }, {
+            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
+                .value)
+                .clone()
+        }) {
             (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
                 (*__tmp_75) = (*__tmp_75) + __tmp_74;
                 (*__tmp_75)
@@ -996,20 +902,22 @@ pub fn test_pointer_elements_11() {
         __place.write(3)
     };
     printf!(b"pointer offsets %d\n", (*index.borrow()));
-    PrefixIncrement::prefix_increment(
-        ({ (ptrs[((*index.borrow()) - 3) as usize]).clone() }).bind_lvalue(),
-    );
-    PrefixIncrement::prefix_increment(
-        ({ (ptrs[((*index.borrow()) - 4) as usize]).clone() }).bind_lvalue(),
-    );
-    PrefixDecrement::prefix_decrement(
-        ({ self_.offset(((*index.borrow()) - 5) as isize) }).bind_lvalue(),
-    );
-    let mut value: i32 = (PrefixIncrement::prefix_increment(
-        ({ self_.offset(((*index.borrow()) - 4) as isize) }).bind_lvalue(),
-    )
-    .as_pointer()
-    .read());
+    {
+        let __place = &ptrs[((*index.borrow()) - 3) as usize];
+        __place.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
+    {
+        let __place = &ptrs[((*index.borrow()) - 4) as usize];
+        __place.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
+    {
+        let __place = elem!(self_, ((*index.borrow()) - 5));
+        __place.with_mut(|__v| TrivialPostfixDecrement::postfix_decrement(__v))
+    };
+    let mut value: i32 = {
+        let __place = elem!(self_, ((*index.borrow()) - 4));
+        __place.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
 #[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
@@ -1597,18 +1505,11 @@ pub fn test_alias_scopes_40(parameter: i16) {
 pub fn test_boxed_array_41() {
     let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
     let mut p: Ptr<u32> = a.decay();
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             a.decay().offset(
-                (*a.borrow())[({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }) as usize],
+                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
             )
         }) {
             (__tmp_106, __tmp_107) => __tmp_107.with_mut(|__tmp_107| {
@@ -1619,24 +1520,17 @@ pub fn test_boxed_array_41() {
     });
     printf!(
         b"boxed compound %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*a.borrow())[(0) as usize] as i32),
         ((p.read()) as i32)
     );
     (*a.borrow_mut())[(0) as usize] = 0_u32;
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 1_u32 }, {
             a.decay().offset(
-                (*a.borrow())[({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }) as usize],
+                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
             )
         }) {
             (__tmp_108, __tmp_109) => __tmp_109.with_mut(|__tmp_109| {
@@ -1647,7 +1541,7 @@ pub fn test_boxed_array_41() {
     });
     printf!(
         b"boxed simple %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*a.borrow())[(0) as usize] as i32),
         ((p.read()) as i32)
@@ -1679,18 +1573,11 @@ pub fn test_boxed_array_41() {
 pub fn test_boxed_array_43() {
     let a: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
     let mut p: Ptr<i16> = a.decay();
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: i16 = ({
         match ({ 1 }, {
             a.decay().offset(
-                (*a.borrow())[({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }) as usize],
+                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
             )
         }) {
             (__tmp_112, __tmp_113) => __tmp_113.with_mut(|__tmp_113| {
@@ -1701,24 +1588,17 @@ pub fn test_boxed_array_43() {
     });
     printf!(
         b"boxed compound %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*a.borrow())[(0) as usize] as i32),
         ((p.read()) as i32)
     );
     (*a.borrow_mut())[(0) as usize] = 0_i16;
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 1_i16 }, {
             a.decay().offset(
-                (*a.borrow())[({
-                    let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    PostfixIncrement::postfix_increment(
-                        __v.as_pointer(),
-                        (i.as_pointer()).bind_lvalue(),
-                    );
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }) as usize],
+                (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
             )
         }) {
             (__tmp_114, __tmp_115) => __tmp_115.with_mut(|__tmp_115| {
@@ -1729,7 +1609,7 @@ pub fn test_boxed_array_43() {
     });
     printf!(
         b"boxed simple %d %d %d %d\n",
-        (*i.borrow()),
+        i,
         (result as i32),
         ((*a.borrow())[(0) as usize] as i32),
         ((p.read()) as i32)
@@ -1813,21 +1693,12 @@ pub fn test_local_members_48() {
         },
     ])));
     let mut p: Ptr<IndexedMember> = a.decay();
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             field_ptr!(
                 a.decay().offset({
-                    (*a.borrow())[({
-                        let __v: Value<i32> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PostfixIncrement::postfix_increment(
-                            __v.as_pointer(),
-                            (i.as_pointer()).bind_lvalue(),
-                        );
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }) as usize]
-                        .key
+                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
                 }),
                 value
             )
@@ -1840,26 +1711,17 @@ pub fn test_local_members_48() {
     });
     printf!(
         b"member unsigned %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         { (*a.borrow())[(0) as usize].value },
         { (*a.borrow())[(1) as usize].value }
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     {
         match ({ 1 }, {
             field_ptr!(
                 a.decay().offset({
-                    (*a.borrow())[({
-                        let __v: Value<i32> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PostfixIncrement::postfix_increment(
-                            __v.as_pointer(),
-                            (i.as_pointer()).bind_lvalue(),
-                        );
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }) as usize]
-                        .key
+                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
                 }),
                 promoted
             )
@@ -1871,25 +1733,16 @@ pub fn test_local_members_48() {
     };
     printf!(
         b"member promoted %d %d %d\n",
-        (*i.borrow()),
+        i,
         ({ (*a.borrow())[(0) as usize].promoted } as i32),
         ({ (*a.borrow())[(1) as usize].promoted } as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 99_u32 }, {
             field_ptr!(
                 a.decay().offset({
-                    (*a.borrow())[({
-                        let __v: Value<i32> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        PostfixIncrement::postfix_increment(
-                            __v.as_pointer(),
-                            (i.as_pointer()).bind_lvalue(),
-                        );
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }) as usize]
-                        .key
+                    (*a.borrow())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize].key
                 }),
                 value
             )
@@ -1902,7 +1755,7 @@ pub fn test_local_members_48() {
     });
     printf!(
         b"member simple %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         { (*a.borrow())[(0) as usize].value },
         { (*a.borrow())[(1) as usize].value }
@@ -1910,21 +1763,13 @@ pub fn test_local_members_48() {
     printf!(b"member alias %u\n", p.with(|__s| __s.value));
 }
 pub fn test_global_members_49() {
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1940,7 +1785,7 @@ pub fn test_global_members_49() {
     });
     printf!(
         b"member unsigned %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         {
             ({
@@ -1957,21 +1802,13 @@ pub fn test_global_members_49() {
             .value
         }
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     {
         match ({ 1 }, {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -1986,7 +1823,7 @@ pub fn test_global_members_49() {
     };
     printf!(
         b"member promoted %d %d %d\n",
-        (*i.borrow()),
+        i,
         ({
             ({
                 let __idx0 = (0) as usize;
@@ -2002,21 +1839,13 @@ pub fn test_global_members_49() {
             .promoted
         } as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 99_u32 }, {
             field_ptr!(
                 global_members_47.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         global_members_47.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -2032,7 +1861,7 @@ pub fn test_global_members_49() {
     });
     printf!(
         b"member simple %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         {
             ({
@@ -2051,21 +1880,13 @@ pub fn test_global_members_49() {
     );
 }
 pub fn test_static_members_50() {
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -2081,7 +1902,7 @@ pub fn test_static_members_50() {
     });
     printf!(
         b"member unsigned %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         {
             ({
@@ -2098,21 +1919,13 @@ pub fn test_static_members_50() {
             .value
         }
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     {
         match ({ 1 }, {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -2127,7 +1940,7 @@ pub fn test_static_members_50() {
     };
     printf!(
         b"member promoted %d %d %d\n",
-        (*i.borrow()),
+        i,
         ({
             ({
                 let __idx0 = (0) as usize;
@@ -2143,21 +1956,13 @@ pub fn test_static_members_50() {
             .promoted
         } as i32)
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 99_u32 }, {
             field_ptr!(
                 a_51.with(|v| v.decay()).offset({
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         a_51.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
@@ -2173,7 +1978,7 @@ pub fn test_static_members_50() {
     });
     printf!(
         b"member simple %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         {
             ({
@@ -2795,11 +2600,11 @@ fn main_0() -> i32 {
     ({ test_comma_4() });
     let values: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
     let ref_: Ptr<u32> = values.decay();
-    let i: Value<i32> = Rc::new(RefCell::new(0));
+    let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 5_u32 }, {
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
                 (ref_).clone()
             }
             .offset((0) as isize)
@@ -2812,7 +2617,7 @@ fn main_0() -> i32 {
     });
     printf!(
         b"array reference %d %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         (*values.borrow())[(0) as usize]
     );
@@ -2845,22 +2650,14 @@ fn main_0() -> i32 {
             global_array_45.with(|rc| rc.borrow()[__idx0])
         })
     );
-    (*i.borrow_mut()) = 0;
+    i = 0;
     result = ({
         match ({ 1_u32 }, {
             global_rows_46
                 .with(|v| v.decay())
                 .offset(
                     ({
-                        let __idx0 = ({
-                            let __v: Value<i32> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            PostfixIncrement::postfix_increment(
-                                __v.as_pointer(),
-                                (i.as_pointer()).bind_lvalue(),
-                            );
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        }) as usize;
+                        let __idx0 = (TrivialPostfixIncrement::postfix_increment(&mut i)) as usize;
                         let __idx1 = (0) as usize;
                         global_rows_46.with(|rc| rc.borrow()[__idx0][__idx1])
                     }),
@@ -2876,7 +2673,7 @@ fn main_0() -> i32 {
     });
     printf!(
         b"nested array %d %u %u %u\n",
-        (*i.borrow()),
+        i,
         result,
         ({
             let __idx0 = (0) as usize;

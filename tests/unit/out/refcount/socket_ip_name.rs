@@ -39,12 +39,12 @@ pub fn check_buf_0(
     let mut copied: u32 = (if (cap < actual) { cap } else { actual } as u32);
     assert!(((buf).to_any().memcmp(&full, (copied as usize)) == 0));
     {
-        let j: Value<u32> = Rc::new(RefCell::new(copied));
-        'loop_: while ((*j.borrow()) < size) {
+        let mut j: u32 = copied;
+        'loop_: while (j < size) {
             'for_body: {
-                assert!(({ (((elem!(buf, (*j.borrow())).read()) as i32) == 165) }));
+                assert!((((elem!(buf, j).read()) as i32) == 165));
             }
-            PrefixIncrement::prefix_increment((j.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut j);
         }
     }
 }
@@ -115,8 +115,8 @@ pub fn check_name_1(mut family: i32) {
         (actual).wrapping_add((1 as libc::socklen_t)),
     ];
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while (((*i.borrow()) as usize)
+        let mut i: u32 = 0_u32;
+        'loop_: while ((i as usize)
             < (::std::mem::size_of::<[libc::socklen_t; 6]>() as usize)
                 .wrapping_div((::std::mem::size_of::<libc::socklen_t>() as usize)))
         {
@@ -128,13 +128,13 @@ pub fn check_name_1(mut family: i32) {
                         fd,
                         out.decay(),
                         (::std::mem::size_of::<[u8; 136]>() as u32),
-                        { capacities[(*i.borrow()) as usize] },
+                        capacities[(i) as usize],
                         (full.as_pointer()).to_any(),
                         actual,
                     )
                 });
-                let mut size: u32 = (if (capacities[(*i.borrow()) as usize] != 0) {
-                    capacities[(*i.borrow()) as usize]
+                let mut size: u32 = (if (capacities[(i) as usize] != 0) {
+                    capacities[(i) as usize]
                 } else {
                     (1 as libc::socklen_t)
                 } as u32);
@@ -146,14 +146,14 @@ pub fn check_name_1(mut family: i32) {
                         fd,
                         (small).clone(),
                         size,
-                        { capacities[(*i.borrow()) as usize] },
+                        capacities[(i) as usize],
                         (full.as_pointer()).to_any(),
                         actual,
                     )
                 });
                 libcc2rs::free_refcount((small).to_any());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!((FdRegistry::close(fd) == 0));

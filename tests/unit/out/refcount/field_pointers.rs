@@ -56,12 +56,7 @@ pub struct Outer {
 impl Outer {
     pub fn next(this: Ptr<Self>) -> i32 {
         return (array_elem!(this, buf, {
-            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                __v.as_pointer(),
-                (field_ptr!(this, x)).bind_lvalue(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            field!(this, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
         })
         .read());
     }
@@ -90,7 +85,9 @@ pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
     p.write(value);
 }
 pub fn bump_1(mut o: Ptr<Outer>) -> i32 {
-    PrefixIncrement::prefix_increment((field_ptr!(o, x)).bind_lvalue());
+    {
+        field!(o, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+    };
     return 1;
 }
 pub fn main() {
@@ -133,15 +130,12 @@ fn main_0() -> i32 {
     );
     let mut name: Ptr<i8> = array_field_ptr!(field_ptr!(o.as_pointer(), inner), name);
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 3) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 3) {
             'for_body: {
-                {
-                    let __place = elem!(name, (*i.borrow()));
-                    __place.write({ (((('a' as i8) as i32) + (*i.borrow())) as i8) })
-                };
+                elem!(name, i).write((((('a' as i8) as i32) + i) as i8));
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     assert!(

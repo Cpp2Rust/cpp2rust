@@ -45,7 +45,7 @@ fn main_0() -> i32 {
         let mut e: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()
             .read());
-        PrefixIncrement::prefix_increment((field_ptr!(s.as_pointer(), a)).bind_lvalue());
+        TrivialPostfixIncrement::postfix_increment(&mut (*s.borrow_mut()).a);
     }
     return 0;
 }

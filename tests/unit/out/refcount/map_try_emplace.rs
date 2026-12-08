@@ -35,17 +35,17 @@ impl Item {
     }
     pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
-        PrefixIncrement::prefix_increment((made_1.with(|v| v.as_pointer())).bind_lvalue());
+        made_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<Item>>) {
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
-        PrefixIncrement::prefix_increment((copies_2.with(|v| v.as_pointer())).bind_lvalue());
+        copies_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_4(this: Ptr<Self>, other: RvalueRef<Item>) {
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
-        PrefixIncrement::prefix_increment((moves_3.with(|v| v.as_pointer())).bind_lvalue());
+        moves_3.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
         field!(other, value).write(-1_i32);
     }
 }
@@ -55,7 +55,7 @@ impl Default for Item {
     }
 }
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
-    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
+    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return (item).clone();
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
@@ -79,7 +79,7 @@ impl RefItem {
             };
             (counter.read())
         });
-        PrefixIncrement::prefix_increment((made_1.with(|v| v.as_pointer())).bind_lvalue());
+        made_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 impl Default for RefItem {
@@ -88,7 +88,7 @@ impl Default for RefItem {
     }
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {
-    PrefixIncrement::prefix_increment((calls_0.with(|v| v.as_pointer())).bind_lvalue());
+    calls_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     return (counter).clone();
 }
 thread_local!(
@@ -158,34 +158,33 @@ fn main_0() -> i32 {
         .1
         .borrow())
             == 10);
-    let rows: Value<i32> = Rc::new(RefCell::new(0));
+    let mut rows: i32 = 0;
     {
-        let subset: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*subset.borrow()) < 8) {
+        let mut subset: i32 = 0;
+        'loop_: while (subset < 8) {
             'for_body: {
                 {
                     let key: Value<i32> = Rc::new(RefCell::new(0));
                     'loop_: while ((*key.borrow()) < 3) {
                         'for_body: {
                             {
-                                let initial: Value<i32> = Rc::new(RefCell::new(0));
-                                'loop_: while ((*initial.borrow()) < 3) {
+                                let mut initial: i32 = 0;
+                                'loop_: while (initial < 3) {
                                     'for_body: {
                                         {
-                                            let post: Value<i32> = Rc::new(RefCell::new(0));
-                                            'loop_: while ((*post.borrow()) < 2) {
+                                            let mut post: i32 = 0;
+                                            'loop_: while (post < 2) {
                                                 'for_body: {
                                                     let m: Value<
                                                         Map<i32, (Value<i32>, Value<i32>)>,
                                                     > = Rc::new(RefCell::new(Map::new()));
-                                                    let size: Value<i32> = Rc::new(RefCell::new(0));
+                                                    let mut size: i32 = 0;
                                                     {
                                                         let k: Value<i32> =
                                                             Rc::new(RefCell::new(0));
                                                         'loop_: while ((*k.borrow()) < 3) {
                                                             'for_body: {
-                                                                if (((*subset.borrow())
-                                                                    & (1 << (*k.borrow())))
+                                                                if ((subset & (1 << (*k.borrow())))
                                                                     != 0)
                                                                 {
                                                                     let __rhs =
@@ -197,16 +196,14 @@ fn main_0() -> i32 {
                                                                         )
                                                                     })
                                                                     .write(__rhs);
-                                                                    PrefixIncrement::prefix_increment((size .as_pointer() ).bind_lvalue()) ;
+                                                                    TrivialPrefixIncrement::prefix_increment(&mut size ) ;
                                                                 }
                                                             }
-                                                            PrefixIncrement::prefix_increment(
-                                                                (k.as_pointer()).bind_lvalue(),
-                                                            );
+                                                            TrivialPrefixIncrement::prefix_increment(&mut (*k.borrow_mut()) ) ;
                                                         }
                                                     }
                                                     let counter: Value<i32> =
-                                                        Rc::new(RefCell::new((*initial.borrow())));
+                                                        Rc::new(RefCell::new(initial));
                                                     let result: Value<(
                                                         Value<
                                                             BidirectionalIterator<(
@@ -217,16 +214,9 @@ fn main_0() -> i32 {
                                                         Value<bool>,
                                                     )> = Rc::new(RefCell::new({
                                                         let __tmp_2: Value<i32>;
-                                                        if ((*post.borrow()) != 0) {
+                                                        if (post != 0) {
                                                             match ({
-                                                                __tmp_2 = Rc::new(RefCell::new({
-                                                                    let __v: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                                                    PostfixIncrement::postfix_increment(__v.as_pointer(), (counter .as_pointer() ).bind_lvalue());
-                                                                    Rc::try_unwrap(__v)
-                                                                        .ok()
-                                                                        .unwrap()
-                                                                        .into_inner()
-                                                                }));
+                                                                __tmp_2 = Rc::new(RefCell::new(TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()) ) ));
                                                                 __tmp_2.as_pointer()
                                                             },)
                                                             {
@@ -274,13 +264,12 @@ fn main_0() -> i32 {
                                                             }
                                                         }
                                                     }));
-                                                    let mut hit: bool = (((*subset.borrow())
-                                                        & (1 << (*key.borrow())))
-                                                        != 0);
+                                                    let mut hit: bool =
+                                                        ((subset & (1 << (*key.borrow()))) != 0);
                                                     ok = {
                                                         ((ok as i32)
                                                             & (((*counter.borrow())
-                                                                == ((*initial.borrow()) + 1))
+                                                                == (initial + 1))
                                                                 as i32))
                                                             != 0
                                                     };
@@ -331,9 +320,8 @@ fn main_0() -> i32 {
                                                                 == (if hit {
                                                                     (10 + (*key.borrow()))
                                                                 } else {
-                                                                    ((*initial.borrow())
-                                                                        + (!((*post.borrow()) != 0)
-                                                                            as i32))
+                                                                    (initial
+                                                                        + (!(post != 0) as i32))
                                                                 }))
                                                                 as i32))
                                                             != 0
@@ -341,33 +329,28 @@ fn main_0() -> i32 {
                                                     ok = {
                                                         ((ok as i32)
                                                             & (((*m.borrow()).len()
-                                                                == (((*size.borrow())
-                                                                    + (!(hit) as i32))
+                                                                == ((size + (!(hit) as i32))
                                                                     as usize))
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    PrefixIncrement::prefix_increment(
-                                                        (rows.as_pointer()).bind_lvalue(),
+                                                    TrivialPrefixIncrement::prefix_increment(
+                                                        &mut rows,
                                                     );
                                                 }
-                                                PrefixIncrement::prefix_increment(
-                                                    (post.as_pointer()).bind_lvalue(),
-                                                );
+                                                TrivialPrefixIncrement::prefix_increment(&mut post);
                                             }
                                         }
                                     }
-                                    PrefixIncrement::prefix_increment(
-                                        (initial.as_pointer()).bind_lvalue(),
-                                    );
+                                    TrivialPrefixIncrement::prefix_increment(&mut initial);
                                 }
                             }
                         }
-                        PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
+                        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
                     }
                 }
             }
-            PrefixIncrement::prefix_increment((subset.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut subset);
         }
     }
     let items: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
@@ -487,7 +470,7 @@ fn main_0() -> i32 {
                 as i32))
             != 0
     };
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
     let copied: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -534,7 +517,7 @@ fn main_0() -> i32 {
                     == 20)) as i32))
             != 0
     };
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
     let moved: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -642,7 +625,7 @@ fn main_0() -> i32 {
                 && (!(*(*ref_hit.borrow()).1.borrow()))) as i32))
             != 0
     };
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
     let ref_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<RefItem>)>>,
         Value<bool>,
@@ -747,9 +730,9 @@ fn main_0() -> i32 {
                 && (!(*(*temporary_hit.borrow()).1.borrow()))) as i32))
             != 0
     };
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
-    PrefixIncrement::prefix_increment((key.as_pointer()).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
     let temporary_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -803,7 +786,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %d %d %d\n",
-        (*rows.borrow()),
+        rows,
         calls_0.with(|rc| *rc.borrow()),
         made_1.with(|rc| *rc.borrow()),
         copies_2.with(|rc| *rc.borrow()),

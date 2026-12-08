@@ -565,22 +565,22 @@ fn main_0() -> i32 {
     let mut count: usize = (::std::mem::size_of::<[i32; 8]>() as usize)
         .wrapping_div((::std::mem::size_of::<i32>() as usize));
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < count) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < count) {
             'for_body: {
-                data[(*i.borrow()) as usize] = (((*i.borrow()).wrapping_mul(2_usize)) as i32);
+                data[(i) as usize] = (((i).wrapping_mul(2_usize)) as i32);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     let mut total: usize = 0_usize;
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < count) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < count) {
             'for_body: {
-                total = { (total).wrapping_add((data[(*i.borrow()) as usize] as usize)) };
+                total = { (total).wrapping_add((data[(i) as usize] as usize)) };
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!((total == 56_usize));

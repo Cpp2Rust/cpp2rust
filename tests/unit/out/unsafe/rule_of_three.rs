@@ -30,11 +30,11 @@ impl Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
@@ -47,21 +47,21 @@ impl Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)),
         );
     }
 }
 impl Destructible for Buffer {
     unsafe fn destroy(this: *mut Self) {
-        PrefixDecrement::prefix_decrement(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixDecrement::prefix_decrement(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
     }
 }
@@ -78,11 +78,11 @@ impl CopyAssignable for Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)),
         );
         return &mut (*this);
     }
@@ -95,7 +95,7 @@ pub unsafe fn sum_2(b: *const Buffer) -> i32 {
             'for_body: {
                 s += (*b).data[(i) as usize];
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     return s;

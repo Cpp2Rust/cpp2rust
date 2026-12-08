@@ -11,7 +11,9 @@ pub fn receiver_0(
     mut v: Ptr<CxxVector<i32>>,
     mut calls: Ptr<i32>,
 ) -> Ptr<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(9);
     return m;
 }
@@ -20,7 +22,9 @@ pub fn hint_1(
     mut v: Ptr<CxxVector<i32>>,
     mut calls: Ptr<i32>,
 ) -> BidirectionalIterator<(Value<i32>, Value<CxxVector<i32>>)> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(7);
     return m.with(|__m: &Map<i32, (Value<i32>, Value<CxxVector<i32>>)>| __m.end());
 }
@@ -30,8 +34,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let select_receiver: Value<i32> = Rc::new(RefCell::new(1));
-        'loop_: while ((*select_receiver.borrow()) >= 0) {
+        let mut select_receiver: i32 = 1;
+        'loop_: while (select_receiver >= 0) {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
@@ -44,7 +48,7 @@ fn main_0() -> i32 {
                 ));
                 let a: Value<i32> = Rc::new(RefCell::new(0));
                 let b: Value<i32> = Rc::new(RefCell::new(0));
-                if ((*select_receiver.borrow()) != 0) {
+                if (select_receiver != 0) {
                     {
                         let mut __tmp_0 = {
                             ({ receiver_0((m.as_pointer()), (v.as_pointer()), (a.as_pointer())) })
@@ -98,7 +102,7 @@ fn main_0() -> i32 {
                         .read())
                 );
             }
-            PrefixDecrement::prefix_decrement((select_receiver.as_pointer()).bind_lvalue());
+            TrivialPrefixDecrement::prefix_decrement(&mut select_receiver);
         }
     }
     0

@@ -29,13 +29,13 @@ unsafe fn main_0() -> i32 {
         ((((r as usize - p as usize) / ::std::mem::size_of::<i32>()) as i64) as usize);
     assert!(((idx) == (3_usize)));
     let mut q2: *mut i32 = p;
-    PrefixIncrement::prefix_increment((&mut q2).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut q2);
     assert!(((*q2) == (11)));
-    PrefixIncrement::prefix_increment((&mut q2).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut q2);
     assert!(((*q2) == (12)));
-    PrefixDecrement::prefix_decrement((&mut q2).bind_lvalue());
+    TrivialPrefixDecrement::prefix_decrement(&mut q2);
     assert!(((*q2) == (11)));
-    PrefixDecrement::prefix_decrement((&mut q2).bind_lvalue());
+    TrivialPostfixDecrement::postfix_decrement(&mut q2);
     assert!(((*q2) == (10)));
     assert!(((q2) == (p)));
     let mut q3: *mut i32 = p;
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 sum += (*it);
             }
-            PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut it);
         }
     }
     assert!(((sum) == ((((((((10) + (11)) + (12)) + (13)) + (14)) + (99)) + (16)) + (17))));

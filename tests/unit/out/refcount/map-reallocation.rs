@@ -57,7 +57,7 @@ fn main_0() -> i32 {
                 let __rhs = (*i.borrow());
                 ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).write(__rhs);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()));
         }
     }
     {
@@ -67,7 +67,7 @@ fn main_0() -> i32 {
                 let __rhs = (*i.borrow());
                 ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).write(__rhs);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()));
         }
     }
     assert!(

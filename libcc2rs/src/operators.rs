@@ -242,10 +242,63 @@ macro_rules! increment_decrement_unsafe {
     )*};
 }
 
+pub trait TrivialPrefixIncrement: Sized {
+    fn prefix_increment(this: &mut Self) -> Self;
+}
+
+pub trait TrivialPostfixIncrement: Sized {
+    fn postfix_increment(this: &mut Self) -> Self;
+}
+
+pub trait TrivialPrefixDecrement: Sized {
+    fn prefix_decrement(this: &mut Self) -> Self;
+}
+
+pub trait TrivialPostfixDecrement: Sized {
+    fn postfix_decrement(this: &mut Self) -> Self;
+}
+
+macro_rules! trivial_increment_decrement {
+    ($v:ident => $inc:expr, $dec:expr; $([$($generics:tt)*] $ty:ty),*) => {$(
+        impl<$($generics)*> TrivialPrefixIncrement for $ty {
+            #[inline]
+            fn prefix_increment($v: &mut $ty) -> $ty {
+                *$v = $inc;
+                $v.clone()
+            }
+        }
+
+        impl<$($generics)*> TrivialPostfixIncrement for $ty {
+            #[inline]
+            fn postfix_increment($v: &mut $ty) -> $ty {
+                let new = $inc;
+                std::mem::replace($v, new)
+            }
+        }
+
+        impl<$($generics)*> TrivialPrefixDecrement for $ty {
+            #[inline]
+            fn prefix_decrement($v: &mut $ty) -> $ty {
+                *$v = $dec;
+                $v.clone()
+            }
+        }
+
+        impl<$($generics)*> TrivialPostfixDecrement for $ty {
+            #[inline]
+            fn postfix_decrement($v: &mut $ty) -> $ty {
+                let new = $dec;
+                std::mem::replace($v, new)
+            }
+        }
+    )*};
+}
+
 macro_rules! arithmetic_increment_decrement {
     ($v:ident => $inc:expr, $dec:expr; $($ty:ty),*) => {
         increment_decrement!($v => $inc, $dec; $(<> $ty),*);
         increment_decrement_unsafe!($v => $inc, $dec; $(<> $ty),*);
+        trivial_increment_decrement!($v => $inc, $dec; $([] $ty),*);
     };
 }
 
@@ -256,10 +309,15 @@ arithmetic_increment_decrement!(
 arithmetic_increment_decrement!(v => *v + 1.0, *v - 1.0; f32, f64);
 
 increment_decrement!(v => v.offset(1), v.offset(-1); <T> Ptr<T>);
+trivial_increment_decrement!(v => v.offset(1), v.offset(-1); [T: 'static] Ptr<T>);
 
 increment_decrement_unsafe!(
     v => v.wrapping_offset(1), v.wrapping_offset(-1);
     <T> *mut T, <T> *const T
+);
+trivial_increment_decrement!(
+    v => v.wrapping_offset(1), v.wrapping_offset(-1);
+    [T] *mut T, [T] *const T
 );
 
 impl<T: ByteRepr> Indirection for Ptr<T> {

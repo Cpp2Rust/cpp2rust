@@ -22,7 +22,7 @@ pub unsafe fn scan_0(mut n: i32) -> i32 {
                                 goto!('next);
                             }
                             total += 1;
-                            PrefixIncrement::prefix_increment((&mut j).bind_lvalue());
+                            TrivialPostfixIncrement::postfix_increment(&mut j);
                         }
                         total += 100;
                     }
@@ -31,7 +31,7 @@ pub unsafe fn scan_0(mut n: i32) -> i32 {
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return total;

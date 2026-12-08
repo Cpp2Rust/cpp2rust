@@ -61,8 +61,8 @@ pub struct p7_1_class_prvalue_operands_S {
 impl p7_1_class_prvalue_operands_S {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)),
         );
     }
     pub unsafe fn constructor_2(
@@ -71,8 +71,8 @@ impl p7_1_class_prvalue_operands_S {
     ) {
         let other = (other.as_ptr() as *const p7_1_class_prvalue_operands_S);
         (&raw mut (*this).value).write((((*other).value) + (100)));
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)),
         );
     }
 }

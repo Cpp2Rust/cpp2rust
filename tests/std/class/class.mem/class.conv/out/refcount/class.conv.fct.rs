@@ -16,9 +16,9 @@ pub struct p2_non_const_conversion_function_Gauge {
 }
 impl p2_non_const_conversion_function_Gauge {
     pub fn to_i64(this: Ptr<Self>) -> i64 {
-        return (PrefixIncrement::prefix_increment((field_ptr!(this, value)).bind_lvalue())
-            .as_pointer()
-            .read());
+        return {
+            field!(this, value).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
     }
 }
 pub fn test_0() {

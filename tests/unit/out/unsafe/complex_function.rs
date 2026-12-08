@@ -95,43 +95,28 @@ unsafe fn main_0() -> i32 {
     let r8: *mut i32 = &mut (*X2::get(&raw mut (*X3::get(&raw mut d.v)))).v;
     let mut x5: i32 = (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v;
     (*bar_2(&mut x1)) += 10;
-    PrefixIncrement::prefix_increment((bar_2(&mut x1)).bind_lvalue());
+    TrivialPostfixIncrement::postfix_increment(&mut (*bar_2(&mut x1)));
     let mut bar_out: i32 =
         (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
-    let mut bar_inc: i32 =
-        (*(PrefixIncrement::prefix_increment((bar_2(&mut x1)).bind_lvalue()).as_ptr() as *mut i32));
-    bar_inc = {
-        let mut __v: i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (bar_2(&mut x1)).bind_lvalue());
-        __v
-    };
+    let mut bar_inc: i32 = TrivialPrefixIncrement::prefix_increment(&mut (*bar_2(&mut x1)));
+    bar_inc = TrivialPostfixIncrement::postfix_increment(&mut (*bar_2(&mut x1)));
     bar_inc = (((*bar_2(&mut x1)) + (foo_0(x4))) + (1));
     (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)) += 10;
-    PrefixIncrement::prefix_increment(
-        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-            .bind_lvalue(),
+    TrivialPostfixIncrement::postfix_increment(
+        &mut (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)),
     );
-    let mut bar_inc2: i32 = (*(PrefixIncrement::prefix_increment(
-        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-            .bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
-    bar_inc2 = {
-        let mut __v: i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(
-            &raw mut __v,
-            (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-                .bind_lvalue(),
-        );
-        __v
-    };
-    PrefixIncrement::prefix_increment((ptr_1((&mut x1 as *mut i32))).bind_lvalue());
+    let mut bar_inc2: i32 = TrivialPrefixIncrement::prefix_increment(
+        &mut (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)),
+    );
+    bar_inc2 = TrivialPostfixIncrement::postfix_increment(
+        &mut (*bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v)),
+    );
+    TrivialPrefixIncrement::prefix_increment(&mut (*ptr_1((&mut x1 as *mut i32))));
     (*ptr_1((&mut x1 as *mut i32))) += 1;
-    PrefixIncrement::prefix_increment(
-        (ptr_1(
+    TrivialPrefixIncrement::prefix_increment(
+        &mut (*ptr_1(
             (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
-        ))
-        .bind_lvalue(),
+        )),
     );
     (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
@@ -139,18 +124,11 @@ unsafe fn main_0() -> i32 {
     (*(&mut (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     )) as *mut i32)) += 1;
-    let mut ptr1: i32 = {
-        let mut __v: i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(
-            &raw mut __v,
-            (ptr_1(
-                (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v
-                    as *mut i32),
-            ))
-            .bind_lvalue(),
-        );
-        __v
-    };
+    let mut ptr1: i32 = TrivialPostfixIncrement::postfix_increment(
+        &mut (*ptr_1(
+            (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
+        )),
+    );
     let ptr2: *mut i32 = &mut (*ptr_1(
         (&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v as *mut i32),
     ));
@@ -162,9 +140,8 @@ unsafe fn main_0() -> i32 {
     ));
     let mut pref: *mut i32 =
         (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v));
-    PrefixIncrement::prefix_increment(
-        (bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))
-            .bind_lvalue(),
+    TrivialPostfixIncrement::postfix_increment(
+        &mut (*(bar_2(&mut (*X2::get(&raw mut (*X3::get(&raw mut (*X4::get(&raw mut d)))))).v))),
     );
     assert!(
         ((((*ptr_1(

@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     (*arr.offset((i) as isize)) = ((i) * (10));
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
         assert!(((*arr.offset((0) as isize)) == (0)));
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((*zeros.offset((i) as isize)) == (0)));
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
         libcc2rs::free_unsafe((zeros as *mut ::libc::c_void));
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     (*arr.offset((i) as isize)) = ((i) * (10));
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
         assert!(((*arr.offset((0) as isize)) == (0)));
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
                 'for_body: {
                     assert!(((*zeros.offset((i) as isize)) == (0)));
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPostfixIncrement::postfix_increment(&mut i);
             }
         }
         (pfree).unwrap()((zeros as *mut ::libc::c_void));

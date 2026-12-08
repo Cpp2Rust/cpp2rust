@@ -15,10 +15,14 @@ pub struct Test {
 }
 impl Test {
     pub fn inc(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((field_ptr!(this, x)).bind_lvalue());
+        {
+            field!(this, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v))
+        };
     }
     pub fn dec(this: Ptr<Self>) {
-        PrefixDecrement::prefix_decrement((field_ptr!(this, x)).bind_lvalue());
+        {
+            field!(this, x).with_mut(|__v| TrivialPostfixDecrement::postfix_decrement(__v))
+        };
     }
     pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
         return (field_ptr!(this, x));
@@ -28,13 +32,13 @@ impl Test {
     }
 }
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
-    let x: Value<i32> = Rc::new(RefCell::new(1));
+    let mut x: i32 = 1;
     let mut y: i32 = 2;
-    PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue());
-    ({ Test::update((t).clone(), { (*x.borrow()) }, y) });
-    (*x.borrow_mut()) = t.with(|__s| (__s).x);
+    TrivialPrefixIncrement::prefix_increment(&mut x);
+    ({ Test::update((t).clone(), x, y) });
+    x = t.with(|__s| (__s).x);
     y = t.with(|__s| __s.x);
-    ({ Test::update((t).clone(), { (*x.borrow()) }, y) });
+    ({ Test::update((t).clone(), x, y) });
     return t;
 }
 pub fn main() {

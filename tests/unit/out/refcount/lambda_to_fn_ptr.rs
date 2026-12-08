@@ -81,12 +81,12 @@ fn main_0() -> i32 {
                     (*ap.borrow_mut()) = __args.decay();
                     let mut s: i32 = 0;
                     {
-                        let i: Value<i32> = Rc::new(RefCell::new(0));
-                        'loop_: while ((*i.borrow()) < (*n.borrow())) {
+                        let mut i: i32 = 0;
+                        'loop_: while (i < (*n.borrow())) {
                             'for_body: {
                                 s += (*ap.borrow_mut()).arg::<i32>();
                             }
-                            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                            TrivialPostfixIncrement::postfix_increment(&mut i);
                         }
                     };
                     return s;

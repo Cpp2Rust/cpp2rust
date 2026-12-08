@@ -35,28 +35,25 @@ pub struct S {
 }
 pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < n) {
             'for_body: {
-                {
-                    let __place = elem!(p, (*i.borrow()));
-                    __place.write(v)
-                };
+                elem!(p, i).write(v);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
 }
 pub fn all_bytes_1(mut p: Ptr<u8>, mut n: usize, mut v: u8) -> i32 {
     {
-        let i: Value<usize> = Rc::new(RefCell::new(0_usize));
-        'loop_: while ((*i.borrow()) < n) {
+        let mut i: usize = 0_usize;
+        'loop_: while (i < n) {
             'for_body: {
-                if ({ ((elem!(p, (*i.borrow())).read()) as i32) } != { (v as i32) }) {
+                if ({ ((elem!(p, i).read()) as i32) } != { (v as i32) }) {
                     return 0;
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return 1;

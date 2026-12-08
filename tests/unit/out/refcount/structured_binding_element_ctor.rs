@@ -29,13 +29,13 @@ impl Elem {
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Elem>>) {
         let other = other.as_pointer();
         field!(this, v).write((other.with(|__s| __s.v) + 100));
-        PrefixIncrement::prefix_increment((copies_0.with(|v| v.as_pointer())).bind_lvalue());
+        copies_0.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Elem>) {
         let other = other.as_pointer();
         field!(this, v).write((other.with(|__s| __s.v) + 1000));
         field!(other, v).write(-1_i32);
-        PrefixIncrement::prefix_increment((moves_1.with(|v| v.as_pointer())).bind_lvalue());
+        moves_1.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut()));
     }
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise)]

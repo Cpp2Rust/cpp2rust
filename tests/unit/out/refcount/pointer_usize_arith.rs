@@ -23,16 +23,16 @@ fn main_0() -> i32 {
     assert!((diff == 3_isize));
     let mut idx: usize = ((((r).clone() - (p).clone()) as i64) as usize);
     assert!((idx == 3_usize));
-    let q2: Value<Ptr<i32>> = Rc::new(RefCell::new((p).clone()));
-    PrefixIncrement::prefix_increment((q2.as_pointer()).bind_lvalue());
-    assert!(({ (((*q2.borrow()).read()) == 11) }));
-    PrefixIncrement::prefix_increment((q2.as_pointer()).bind_lvalue());
-    assert!(({ (((*q2.borrow()).read()) == 12) }));
-    PrefixDecrement::prefix_decrement((q2.as_pointer()).bind_lvalue());
-    assert!(({ (((*q2.borrow()).read()) == 11) }));
-    PrefixDecrement::prefix_decrement((q2.as_pointer()).bind_lvalue());
-    assert!(({ (((*q2.borrow()).read()) == 10) }));
-    assert!(({ ({ (*q2.borrow()).clone() } == { (p).clone() }) }));
+    let mut q2: Ptr<i32> = (p).clone();
+    TrivialPrefixIncrement::prefix_increment(&mut q2);
+    assert!(((q2.read()) == 11));
+    TrivialPostfixIncrement::postfix_increment(&mut q2);
+    assert!(((q2.read()) == 12));
+    TrivialPrefixDecrement::prefix_decrement(&mut q2);
+    assert!(((q2.read()) == 11));
+    TrivialPostfixDecrement::postfix_decrement(&mut q2);
+    assert!(((q2.read()) == 10));
+    assert!(({ (q2).clone() } == { (p).clone() }));
     let mut q3: Ptr<i32> = (p).clone();
     q3 += 4;
     assert!(((q3.read()) == 14));
@@ -51,12 +51,12 @@ fn main_0() -> i32 {
     let mut end: Ptr<i32> = p.offset((8) as isize);
     let mut sum: i32 = 0;
     {
-        let it: Value<Ptr<i32>> = Rc::new(RefCell::new((p).clone()));
-        'loop_: while ({ (*it.borrow()).clone() } != { (end).clone() }) {
+        let mut it: Ptr<i32> = (p).clone();
+        'loop_: while ({ (it).clone() } != { (end).clone() }) {
             'for_body: {
-                sum += ((*it.borrow()).read());
+                sum += (it.read());
             }
-            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut it);
         }
     }
     assert!((sum == (((((((10 + 11) + 12) + 13) + 14) + 99) + 16) + 17)));

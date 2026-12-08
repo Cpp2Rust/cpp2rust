@@ -13,8 +13,8 @@ pub fn mixed_args_0(count: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut total: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*count.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < (*count.borrow())) {
             'for_body: {
                 let mut tag: i32 = (*ap.borrow_mut()).arg::<i32>();
                 if (tag == 0) {
@@ -24,7 +24,7 @@ pub fn mixed_args_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (ptr.read());
                 }
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     };
     return total;

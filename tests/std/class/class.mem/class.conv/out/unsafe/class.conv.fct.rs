@@ -16,8 +16,7 @@ pub struct p2_non_const_conversion_function_Gauge {
 }
 impl p2_non_const_conversion_function_Gauge {
     pub unsafe fn to_i64(this: *mut Self) -> i64 {
-        return (*(PrefixIncrement::prefix_increment((&mut (*this).value).bind_lvalue()).as_ptr()
-            as *mut i64));
+        return TrivialPrefixIncrement::prefix_increment(&mut (*this).value);
     }
 }
 pub unsafe fn test_0() {

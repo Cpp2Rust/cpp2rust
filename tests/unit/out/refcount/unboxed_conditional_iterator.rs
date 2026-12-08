@@ -29,14 +29,14 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
         (b.as_pointer())
     }
     .write(v);
-    PrefixIncrement::prefix_increment(
-        (if c {
+    {
+        if c {
             (a.as_pointer())
         } else {
             (b.as_pointer())
-        })
-        .bind_lvalue(),
-    );
+        }
+        .with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
@@ -45,22 +45,17 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         ((len as usize),)
     ));
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while ((*i.borrow()) < len) {
+        let mut i: u32 = 0_u32;
+        'loop_: while (i < len) {
             'for_body: {
-                let __rhs = (*i.borrow());
-                CxxVector::element(
-                    (items.as_pointer()).bind_lvalue(),
-                    ({ ((*i.borrow()) as usize) }),
-                )
-                .write(__rhs);
+                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     {
-        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
-        'loop_: while ((*i.borrow()) < len) {
+        let mut i: u32 = 0_u32;
+        'loop_: while (i < len) {
             'for_body: {
                 object!(it, RandomAccessIterator<u32>, |it| {
                     let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
@@ -76,9 +71,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                             .as_pointer()
                             .bind_lvalue_const(),
-                        ({ sigma.offset((*i.borrow()) as isize) })
-                            .clone()
-                            .bind_lvalue_const(),
+                        sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
@@ -114,16 +107,13 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         __r.as_pointer().read()
                     }
                 }) as u32);
-                {
-                    let __place = elem!(code, (*i.borrow()));
-                    __place.write(__rhs)
-                };
+                elem!(code, i).write(__rhs);
                 CxxVector::erase(
                     (items.as_pointer()).bind_lvalue(),
                     <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })),
                 );
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
 }

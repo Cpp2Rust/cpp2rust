@@ -29,7 +29,7 @@ pub unsafe fn switch_in_dowhile_0(mut n: i32) -> i32 {
                 }
             }
         };
-        PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+        TrivialPrefixIncrement::prefix_increment(&mut i);
     }
     return r;
 }

@@ -30,11 +30,11 @@ impl Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
@@ -47,14 +47,14 @@ impl Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)),
         );
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Buffer>) {
@@ -68,22 +68,22 @@ impl Buffer {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
         (*o).size = 0;
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)),
         );
     }
 }
 impl Destructible for Buffer {
     unsafe fn destroy(this: *mut Self) {
-        PrefixDecrement::prefix_decrement(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0))).bind_lvalue(),
+        TrivialPrefixDecrement::prefix_decrement(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)),
         );
     }
 }
@@ -100,11 +100,11 @@ impl CopyAssignable for Buffer {
                 'for_body: {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)),
         );
         return &mut (*this);
     }
@@ -123,12 +123,12 @@ impl MoveAssignable for Buffer {
                     (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
-                PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+                TrivialPrefixIncrement::prefix_increment(&mut i);
             }
         }
         (*o).size = 0;
-        PrefixIncrement::prefix_increment(
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2))).bind_lvalue(),
+        TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)),
         );
         return &mut (*this);
     }

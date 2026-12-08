@@ -45,7 +45,9 @@ pub struct Counter {
 }
 impl Counter {
     pub fn inc(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((field_ptr!(this, n)).bind_lvalue());
+        {
+            field!(this, n).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+        };
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -69,16 +71,13 @@ pub fn consume_3(cookie: Ptr<Cookie>) -> i32 {
     let mut c: Cookie = (*cookie.upgrade().deref()).clone();
     let mut sum: i32 = 0;
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 4) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 4) {
             'for_body: {
-                {
-                    let __place = elem!(c.data, (*i.borrow()));
-                    __place.write({ ({ (elem!(c.in_, (*i.borrow())).read()) } * { c.x }) })
-                };
-                sum += (elem!(c.data, (*i.borrow())).read());
+                elem!(c.data, i).write(({ (elem!(c.in_, i).read()) } * { c.x }));
+                sum += (elem!(c.data, i).read());
             }
-            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut i);
         }
     }
     c.x = sum;
@@ -110,11 +109,11 @@ fn main_0() -> i32 {
         })
     );
     assert!((({ get_1(cookie.as_pointer(),) }) == 2));
-    let local: Value<Inner> = Rc::new(RefCell::new(<Inner>::default()));
-    (*local.borrow_mut()).a = 4;
-    (*local.borrow_mut()).b = ({ (*local.borrow()).a } * 2);
-    PrefixIncrement::prefix_increment((field_ptr!(local.as_pointer(), a)).bind_lvalue());
-    assert!((({ (*local.borrow()).a } + { (*local.borrow()).b }) == 13));
+    let mut local: Inner = <Inner>::default();
+    local.a = 4;
+    local.b = (local.a * 2);
+    TrivialPostfixIncrement::postfix_increment(&mut local.a);
+    assert!(((local.a + local.b) == 13));
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));

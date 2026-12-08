@@ -15,11 +15,15 @@ pub struct Text {
     pub value: Ptr<Vec<i8>>,
 }
 pub fn receiver_0(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     return (s).clone();
 }
 pub fn temporary_1(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
-    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
+    {
+        calls.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
     __return.write({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
@@ -200,16 +204,12 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    let index: Value<usize> = Rc::new(RefCell::new(0_usize));
+    let mut index: usize = 0_usize;
     {
-        (*out.borrow_mut()) = CxxVector::element((strings.as_pointer()).bind_lvalue(), {
-            let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                __v.as_pointer(),
-                (index.as_pointer()).bind_lvalue(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        (*out.borrow_mut()) = CxxVector::element(
+            (strings.as_pointer()).bind_lvalue(),
+            TrivialPostfixIncrement::postfix_increment(&mut index),
+        )
         .with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
@@ -218,7 +218,7 @@ fn main_0() -> i32 {
             __tmp1
         });
     };
-    printf!(b"element: %s %zu\n", out.decay(), (*index.borrow()));
+    printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

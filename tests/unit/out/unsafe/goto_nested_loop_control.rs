@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
                 goto_block!({
                     '__entry: {}
                     'outer: {
-                        PrefixIncrement::prefix_increment((&mut visits).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut visits);
                         {
                             goto_block!({
                                 '__entry: {}
@@ -34,11 +34,11 @@ unsafe fn main_0() -> i32 {
                                 }
                             });
                         }
-                        PrefixIncrement::prefix_increment((&mut tail).bind_lvalue());
+                        TrivialPostfixIncrement::postfix_increment(&mut tail);
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!(((visits) == (1)));
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
                             goto_block!({
                                 '__entry: {}
                                 'switch_outer: {
-                                    PrefixIncrement::prefix_increment((&mut visits).bind_lvalue());
+                                    TrivialPostfixIncrement::postfix_increment(&mut visits);
                                     {
                                         goto_block!({
                                             '__entry: {}
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         });
                                     }
-                                    PrefixIncrement::prefix_increment((&mut tail).bind_lvalue());
+                                    TrivialPostfixIncrement::postfix_increment(&mut tail);
                                 }
                             });
                         }
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
                     }
                 });
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     assert!(((visits) == (1)));

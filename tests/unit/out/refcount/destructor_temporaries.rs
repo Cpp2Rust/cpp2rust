@@ -30,7 +30,7 @@ impl S {
 }
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {
-        PrefixIncrement::prefix_increment((destroyed_0.with(|v| v.as_pointer())).bind_lvalue());
+        destroyed_0.with(|rc| TrivialPostfixIncrement::postfix_increment(&mut *rc.borrow_mut()));
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }

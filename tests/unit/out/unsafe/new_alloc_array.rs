@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 (*p1) = 1;
             }
-            PrefixIncrement::prefix_increment((&mut p1).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut p1);
         }
     }
     let mut out: i32 = 0;
@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 out += (*p1);
             }
-            PrefixIncrement::prefix_increment((&mut p1).bind_lvalue());
+            TrivialPrefixIncrement::prefix_increment(&mut p1);
         }
     }
     let mut p2: *mut i32 = array;

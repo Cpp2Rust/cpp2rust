@@ -3837,6 +3837,21 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
     return false;
   }
   auto *sub_expr = expr->getSubExpr();
+  if (sub_expr->getType()->isScalarType() && !isAddrOf() && !isLValue()) {
+    auto call = std::format(
+        "{}::{}",
+        expr->isPrefix() ? (expr->isIncrementOp() ? "TrivialPrefixIncrement"
+                                                  : "TrivialPrefixDecrement")
+                         : (expr->isIncrementOp() ? "TrivialPostfixIncrement"
+                                                  : "TrivialPostfixDecrement"),
+        expr->isPrefix()
+            ? (expr->isIncrementOp() ? "prefix_increment" : "prefix_decrement")
+            : (expr->isIncrementOp() ? "postfix_increment"
+                                     : "postfix_decrement"));
+    EmitTrivialIncAndDec(sub_expr, call);
+    MarkFresh();
+    return true;
+  }
   auto operand = std::format("({}).bind_lvalue()", ConvertArg(expr, [&] {
                                StrCat(ConvertFreshObject(sub_expr));
                              }));
@@ -3872,6 +3887,11 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
   StrCat(TakePlacementValue(expr->getType()));
   MarkFresh();
   return true;
+}
+
+void Converter::EmitTrivialIncAndDec(clang::Expr *operand,
+                                     std::string_view call) {
+  StrCat(std::format("{}(&mut {})", call, ConvertLValue(operand)));
 }
 
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {

@@ -14,15 +14,15 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        let k: Value<i32> = Rc::new(RefCell::new(100));
+        let mut k: i32 = 100;
         'loop_: while ((*i.borrow()) < 100) {
             'for_body: {
-                let __rhs = (((*k.borrow()) as f64) / 2_f64);
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) })
+                    .write(((k as f64) / 2_f64));
             }
             {
-                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
-                PrefixDecrement::prefix_decrement((k.as_pointer()).bind_lvalue())
+                TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()));
+                TrivialPrefixDecrement::prefix_decrement(&mut k)
             };
         }
     }

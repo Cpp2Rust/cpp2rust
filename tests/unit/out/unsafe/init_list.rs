@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 assert!(((sevens[(i) as usize].v) == (7)));
             }
-            PrefixIncrement::prefix_increment((&mut i).bind_lvalue());
+            TrivialPostfixIncrement::postfix_increment(&mut i);
         }
     }
     return 0;

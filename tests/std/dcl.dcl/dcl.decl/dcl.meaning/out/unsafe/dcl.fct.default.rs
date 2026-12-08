@@ -11,8 +11,8 @@ pub static mut scaled_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn scaled_2(mut amount: i32) -> i32 {
-    PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0))).bind_lvalue(),
+    TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut scaled_calls_0)),
     );
     return ((amount) * (10));
 }
@@ -37,11 +37,9 @@ pub unsafe fn test_4() {
 pub static mut next_ticket_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn next_ticket_6() -> i32 {
-    return ((*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5))).bind_lvalue(),
-    )
-    .as_ptr() as *mut i32))
-        * (100));
+    return ((TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut next_ticket_calls_5)),
+    )) * (100));
 }
 pub unsafe fn issue_7(mut ticket: i32) -> i32 {
     return ticket;
@@ -103,11 +101,9 @@ pub unsafe fn test_11() {
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn count_default_13() -> i32 {
-    return (*(PrefixIncrement::prefix_increment(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)))
-            .bind_lvalue(),
-    )
-    .as_ptr() as *mut i32));
+    return TrivialPrefixIncrement::prefix_increment(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)),
+    );
 }
 pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return (((first) * (100)) + (second));
@@ -168,7 +164,7 @@ pub unsafe fn test_17() {
     let mut first: i32 = 0;
     assert!(
         ((combine_14(
-            (*(PrefixIncrement::prefix_increment((&mut first).bind_lvalue()).as_ptr() as *mut i32)),
+            TrivialPrefixIncrement::prefix_increment(&mut first),
             count_default_13(),
         )) == (103))
     );

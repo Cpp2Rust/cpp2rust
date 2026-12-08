@@ -20,9 +20,8 @@ pub static mut bump_2: std::cell::LazyCell<FnPtr<fn() -> i32>> =
     std::cell::LazyCell::new(|| unsafe {
         FnPtr::<fn() -> i32>::new(|| -> i32 {
             unsafe {
-                PrefixIncrement::prefix_increment(
-                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)))
-                        .bind_lvalue(),
+                TrivialPostfixIncrement::postfix_increment(
+                    &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0)),
                 );
                 return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_0));
             }

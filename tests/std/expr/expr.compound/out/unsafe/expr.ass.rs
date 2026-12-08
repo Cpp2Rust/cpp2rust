@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn next_0(mut pp: *mut *mut i32, calls: *mut i32) -> *mut *mut i32 {
-    PrefixIncrement::prefix_increment((calls).bind_lvalue());
+    TrivialPrefixIncrement::prefix_increment(&mut (*calls));
     return pp;
 }
 pub unsafe fn test_1() {
