@@ -97,15 +97,7 @@ fn f70<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usi
     CxxVector::capacity(a0)
 }
 
-fn f71<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
-    T2: 'static,
->(
+fn f71<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
@@ -116,15 +108,7 @@ fn f72<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAcce
     CxxVector::begin(a0)
 }
 
-fn f73<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
-    T2: 'static,
->(
+fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
@@ -132,13 +116,7 @@ fn f73<
 }
 
 fn f74<
-    T1: Destructible
-        + DefaultConstructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
+    T1: Destructible + DefaultConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -158,13 +136,7 @@ fn f76<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAcce
 }
 
 fn f77<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -185,9 +157,7 @@ fn f78<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
 fn f79<
     T1: Destructible
         + CopyConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + ZeroInitialization,
     T2: 'static,
@@ -200,12 +170,7 @@ fn f79<
 }
 
 fn f80<
-    T1: Destructible
-        + CopyConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
+    T1: Destructible + CopyConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: 'static,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -223,10 +188,7 @@ fn f91<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
 
 fn f92<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
         + ZeroInitialization
@@ -282,10 +244,7 @@ fn f99<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr
 
 fn f101<
     T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
         + ZeroInitialization
@@ -307,9 +266,7 @@ fn f101<
 fn f102<
     T1: Destructible
         + CopyConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + ZeroInitialization,
     T2: 'static,
@@ -341,15 +298,7 @@ fn f105<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
     CopyAssignable::copy_assign(a0.as_pointer(), a1)
 }
 
-fn f106<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
-    T2: 'static,
->(
+fn f106<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     CxxVector::shrink_to_fit(a0)
@@ -366,15 +315,7 @@ fn f110<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-fn f114<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
-    T2: 'static,
->(
+fn f114<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) -> Ptr<T1> {
@@ -383,15 +324,7 @@ fn f114<
     CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
 }
 
-fn f122<
-    T1: Destructible
-        + MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
-        + ZeroInitialization,
-    T2: 'static,
->(
+fn f122<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) {
@@ -403,9 +336,7 @@ fn f122<
 fn f115<
     T1: Destructible
         + CopyConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + ZeroInitialization,
     T2: 'static,
@@ -421,9 +352,7 @@ fn f115<
 fn f116<
     T1: Destructible
         + CopyConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T1>,)>
+        + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + ZeroInitialization,
     T2: 'static,
