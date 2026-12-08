@@ -575,36 +575,6 @@ unsafe fn main_0() -> i32 {
         (targets[(1) as usize].as_ptr()),
         (target_index),
     );
-    receiver_calls = 0;
-    let mut before_end: libc::c_char = {
-        let mut __tmp_5: UnsafeRandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
-        (*Indirection::indirection(
-            ({
-                Subtraction::subtraction(
-                    (&raw mut __tmp_5),
-                    (&mut {
-                        match ((&mut { counted_string_0(&mut receiver_calls) }
-                            as *mut Vec<libc::c_char>),)
-                        {
-                            (__tmp_6,) => UnsafeRandomAccessIterator::Vec(
-                                (*__tmp_6).as_mut_ptr().add((*__tmp_6).len() - 1),
-                            ),
-                        }
-                    })
-                        .bind_lvalue_const(),
-                    (&2_isize).bind_lvalue_const(),
-                );
-                &mut __tmp_5
-            })
-            .bind_lvalue_const(),
-        )
-        .as_ptr())
-    };
-    libc::printf(
-        c"temporary end: %c %d\n".as_ptr() as *const libc::c_char,
-        (before_end as i32),
-        (receiver_calls),
-    );
     let mut chained: Vec<libc::c_char> = vec![0];
     {
         {
