@@ -44,9 +44,9 @@ fn main_0() -> i32 {
     let it2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (v.as_pointer()).bind_lvalue(),
     )));
-    {
-        (*r.borrow_mut()) = ({
-            let __tmp_0: Value<i32> = Rc::new(RefCell::new(9));
+    match (Rc::new(RefCell::new(
+        ({
+            let __tmp_1: Value<i32> = Rc::new(RefCell::new(9));
             CxxVector::insert_rvalue(
                 (v.as_pointer()).bind_lvalue(),
                 <RandomAccessIterator<i32>>::from({
@@ -58,9 +58,16 @@ fn main_0() -> i32 {
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
-                (__tmp_0.as_pointer()).bind_rvalue(),
+                (__tmp_1.as_pointer()).bind_rvalue(),
             )
-        });
+        }),
+    ))
+    .as_pointer(),)
+    {
+        (__tmp_0,) => MoveAssignable::move_assign(
+            (r.as_pointer()).bind_lvalue().as_pointer(),
+            ((__tmp_0).clone()).bind_rvalue(),
+        ),
     };
     assert!(
         (((Indirection::indirection((r.as_pointer()).bind_lvalue_const())

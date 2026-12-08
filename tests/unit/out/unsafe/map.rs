@@ -330,12 +330,18 @@ unsafe fn main_0() -> i32 {
         (&mut next).bind_lvalue_const(),
         (&mut { m.find(&8_i16) }).bind_lvalue_const()
     ));
-    {
-        next = m.erase(&{
+    match ((&mut {
+        m.erase(&{
             let mut __v: UnsafeBidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor((&raw mut __v), (&mut next).bind_lvalue_const());
             __v
-        });
+        })
+    } as *mut UnsafeBidirectionalIterator<(i16, u32)>),)
+    {
+        (__tmp_32,) => &mut *MoveAssignable::move_assign(
+            (&mut next).bind_lvalue().as_ptr(),
+            (__tmp_32).bind_rvalue(),
+        ),
     };
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut next).bind_lvalue_const(),
@@ -438,14 +444,14 @@ unsafe fn main_0() -> i32 {
     m3.emplace({
         let mut __v: (i32, i32) = ZeroInitialization::zero_init();
         match ((&mut { (4, 5) } as *mut (i32, i32)),) {
-            (__tmp_38,) => {
+            (__tmp_39,) => {
                 ConstructibleFrom::construct(
                     &raw mut (*(&raw mut __v)).0,
-                    ((&raw mut (*__tmp_38).0).bind_rvalue(),),
+                    ((&raw mut (*__tmp_39).0).bind_rvalue(),),
                 );
                 ConstructibleFrom::construct(
                     &raw mut (*(&raw mut __v)).1,
-                    ((&raw mut (*__tmp_38).1).bind_rvalue(),),
+                    ((&raw mut (*__tmp_39).1).bind_rvalue(),),
                 );
             }
         };
@@ -453,20 +459,20 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((m3.len()) == (2_usize)));
     {
-        let mut __tmp_39: i32;
+        let mut __tmp_40: i32;
         assert!(
             ((*{
-                __tmp_39 = 1;
-                &raw mut (*m3.subscript_move(&mut __tmp_39, || 0_i32))
+                __tmp_40 = 1;
+                &raw mut (*m3.subscript_move(&mut __tmp_40, || 0_i32))
             }) == (2))
         )
     };
     {
-        let mut __tmp_40: i32;
+        let mut __tmp_41: i32;
         assert!(
             ((*{
-                __tmp_40 = 4;
-                &raw mut (*m3.subscript_move(&mut __tmp_40, || 0_i32))
+                __tmp_41 = 4;
+                &raw mut (*m3.subscript_move(&mut __tmp_41, || 0_i32))
             }) == (5))
         )
     };
@@ -483,11 +489,11 @@ unsafe fn main_0() -> i32 {
     let mut tried_new: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.try_emplace(key8, || 9);
     assert!(((tried_new.1) as bool));
     {
-        let mut __tmp_41: i32;
+        let mut __tmp_42: i32;
         assert!(
             ((*{
-                __tmp_41 = 8;
-                &raw mut (*m3.subscript_move(&mut __tmp_41, || 0_i32))
+                __tmp_42 = 8;
+                &raw mut (*m3.subscript_move(&mut __tmp_42, || 0_i32))
             }) == (9))
         )
     };
@@ -501,20 +507,20 @@ unsafe fn main_0() -> i32 {
         });
     assert!(((point_new.1) as bool));
     {
-        let mut __tmp_42: i32;
-        assert!(
-            (({
-                __tmp_42 = 1;
-                (*points.subscript_move(&mut __tmp_42, || <Point>::default_constructed())).x
-            }) == (3))
-        )
-    };
-    {
         let mut __tmp_43: i32;
         assert!(
             (({
                 __tmp_43 = 1;
-                (*points.subscript_move(&mut __tmp_43, || <Point>::default_constructed())).y
+                (*points.subscript_move(&mut __tmp_43, || <Point>::default_constructed())).x
+            }) == (3))
+        )
+    };
+    {
+        let mut __tmp_44: i32;
+        assert!(
+            (({
+                __tmp_44 = 1;
+                (*points.subscript_move(&mut __tmp_44, || <Point>::default_constructed())).y
             }) == (4))
         )
     };
@@ -524,20 +530,20 @@ unsafe fn main_0() -> i32 {
         __v
     }));
     {
-        let mut __tmp_44: i32;
-        assert!(
-            (({
-                __tmp_44 = 8;
-                (*points.subscript_move(&mut __tmp_44, || <Point>::default_constructed())).x
-            }) == (5))
-        )
-    };
-    {
         let mut __tmp_45: i32;
         assert!(
             (({
                 __tmp_45 = 8;
-                (*points.subscript_move(&mut __tmp_45, || <Point>::default_constructed())).y
+                (*points.subscript_move(&mut __tmp_45, || <Point>::default_constructed())).x
+            }) == (5))
+        )
+    };
+    {
+        let mut __tmp_46: i32;
+        assert!(
+            (({
+                __tmp_46 = 8;
+                (*points.subscript_move(&mut __tmp_46, || <Point>::default_constructed())).y
             }) == (6))
         )
     };
@@ -578,18 +584,18 @@ unsafe fn main_0() -> i32 {
     ptr_key = (&mut pk1 as *mut i32);
     assert!(((*ptr_counts.subscript(&ptr_key, || 0_i32)) == (1)));
     {
-        let mut __tmp_46: *mut i32;
+        let mut __tmp_47: *mut i32;
         (*{
-            __tmp_46 = (&mut pk2 as *mut i32);
-            &raw mut (*ptr_counts.subscript_move(&mut __tmp_46, || 0_i32))
+            __tmp_47 = (&mut pk2 as *mut i32);
+            &raw mut (*ptr_counts.subscript_move(&mut __tmp_47, || 0_i32))
         }) += 1
     };
     {
-        let mut __tmp_47: *mut i32;
+        let mut __tmp_48: *mut i32;
         assert!(
             ((*{
-                __tmp_47 = (&mut pk2 as *mut i32);
-                &raw mut (*ptr_counts.subscript_move(&mut __tmp_47, || 0_i32))
+                __tmp_48 = (&mut pk2 as *mut i32);
+                &raw mut (*ptr_counts.subscript_move(&mut __tmp_48, || 0_i32))
             }) == (6))
         )
     };
@@ -597,102 +603,102 @@ unsafe fn main_0() -> i32 {
     {
         let mut t: UnsafeMap<i64, (i64, i32)> = UnsafeMap::new();
         {
-            let mut __tmp_48: i64;
+            let mut __tmp_49: i64;
             (*{
-                __tmp_48 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_48, || 0_i32))
+                __tmp_49 = 1_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_49, || 0_i32))
             }) = 5
         };
         {
-            let mut __tmp_49: i64;
+            let mut __tmp_50: i64;
             (*{
-                __tmp_49 = 2_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_49, || 0_i32))
+                __tmp_50 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_50, || 0_i32))
             }) += 3
         };
         {
-            let mut __tmp_50: i64;
+            let mut __tmp_51: i64;
             PrefixIncrement::prefix_increment(
                 ({
-                    __tmp_50 = 3_i64;
-                    &mut (*t.subscript_move(&mut __tmp_50, || 0_i32))
+                    __tmp_51 = 3_i64;
+                    &mut (*t.subscript_move(&mut __tmp_51, || 0_i32))
                 })
                 .bind_lvalue(),
             )
         };
         let r: *mut i32 = {
-            let mut __tmp_51: i64;
+            let mut __tmp_52: i64;
             &mut (*{
-                __tmp_51 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_51, || 0_i32))
+                __tmp_52 = 1_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_52, || 0_i32))
             })
         };
         (*r) = 6;
         let mut p: *mut i32 = {
-            let mut __tmp_52: i64;
+            let mut __tmp_53: i64;
             (&mut (*{
-                __tmp_52 = 2_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_52, || 0_i32))
+                __tmp_53 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_53, || 0_i32))
             }) as *mut i32)
         };
         (*p) = 4;
         {
-            let mut __tmp_53: i64;
+            let mut __tmp_54: i64;
             inc_2(
                 &mut (*{
-                    __tmp_53 = 3_i64;
-                    &raw mut (*t.subscript_move(&mut __tmp_53, || 0_i32))
+                    __tmp_54 = 3_i64;
+                    &raw mut (*t.subscript_move(&mut __tmp_54, || 0_i32))
                 }),
             )
         };
         {
-            let mut __tmp_54: i64;
             let mut __tmp_55: i64;
+            let mut __tmp_56: i64;
             Swappable::swap(
                 ({
-                    __tmp_54 = 1_i64;
-                    &mut (*t.subscript_move(&mut __tmp_54, || 0_i32))
+                    __tmp_55 = 1_i64;
+                    &mut (*t.subscript_move(&mut __tmp_55, || 0_i32))
                 })
                 .bind_lvalue(),
                 ({
-                    __tmp_55 = 2_i64;
-                    &mut (*t.subscript_move(&mut __tmp_55, || 0_i32))
+                    __tmp_56 = 2_i64;
+                    &mut (*t.subscript_move(&mut __tmp_56, || 0_i32))
                 })
                 .bind_lvalue(),
             )
         };
         let mut x: i32 = {
-            let mut __tmp_56: i64;
             let mut __tmp_57: i64;
+            let mut __tmp_58: i64;
             ((*{
-                __tmp_56 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_56, || 0_i32))
-            }) + (*{
-                __tmp_57 = 2_i64;
+                __tmp_57 = 1_i64;
                 &raw mut (*t.subscript_move(&mut __tmp_57, || 0_i32))
+            }) + (*{
+                __tmp_58 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_58, || 0_i32))
             }))
         };
         assert!(
             ((((x) == (10))
                 && ({
-                    let mut __tmp_58: i64;
-                    ((*{
-                        __tmp_58 = 1_i64;
-                        &raw mut (*t.subscript_move(&mut __tmp_58, || 0_i32))
-                    }) == (4))
-                }))
-                && ({
                     let mut __tmp_59: i64;
                     ((*{
-                        __tmp_59 = 2_i64;
+                        __tmp_59 = 1_i64;
                         &raw mut (*t.subscript_move(&mut __tmp_59, || 0_i32))
-                    }) == (6))
+                    }) == (4))
                 }))
                 && ({
                     let mut __tmp_60: i64;
                     ((*{
-                        __tmp_60 = 3_i64;
+                        __tmp_60 = 2_i64;
                         &raw mut (*t.subscript_move(&mut __tmp_60, || 0_i32))
+                    }) == (6))
+                }))
+                && ({
+                    let mut __tmp_61: i64;
+                    ((*{
+                        __tmp_61 = 3_i64;
+                        &raw mut (*t.subscript_move(&mut __tmp_61, || 0_i32))
                     }) == (2))
                 })
         );

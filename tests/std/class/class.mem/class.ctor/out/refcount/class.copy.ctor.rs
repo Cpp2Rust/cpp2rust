@@ -70,14 +70,28 @@ pub fn test_3() {
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (values.as_pointer()).bind_lvalue(),
     )));
-    assert!((({ read_by_value_2({ (*it.borrow()).clone() },) }) == 7));
+    assert!(
+        (({
+            read_by_value_2({
+                let __v: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                MoveConstructible::move_constructor(
+                    (__v.as_pointer()),
+                    (it.as_pointer()).bind_rvalue(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 7)
+    );
     assert!(
         ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
             .as_pointer()
             .read())
             == 7)
     );
-    let moved_it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*it.borrow()).clone()));
+    object!(moved_it, RandomAccessIterator<i32>, |moved_it| {
+        MoveConstructible::move_constructor((moved_it.clone()), (it.as_pointer()).bind_rvalue())
+    });
     assert!(
         ((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const())
             .as_pointer()

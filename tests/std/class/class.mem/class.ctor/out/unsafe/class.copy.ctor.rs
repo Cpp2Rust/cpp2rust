@@ -59,9 +59,17 @@ pub unsafe fn test_3() {
     });
     let mut it: UnsafeRandomAccessIterator<i32> =
         UnsafeCxxVector::begin((&mut values).bind_lvalue());
-    assert!(((read_by_value_2(it.clone(),)) == (7)));
+    assert!(
+        ((read_by_value_2({
+            let mut __v: UnsafeRandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            MoveConstructible::move_constructor((&raw mut __v), (&mut it).bind_rvalue());
+            __v
+        },)) == (7))
+    );
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
-    let mut moved_it: UnsafeRandomAccessIterator<i32> = it.clone();
+    object!(moved_it, UnsafeRandomAccessIterator<i32>, |moved_it| {
+        MoveConstructible::move_constructor((moved_it), (&mut it).bind_rvalue())
+    });
     assert!(((*Indirection::indirection((&mut moved_it).bind_lvalue_const()).as_ptr()) == (7)));
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
 }
