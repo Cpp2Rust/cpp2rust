@@ -7,14 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f_0(mut bytes: UnsafeCxxInitializerList<i32>) -> usize {
-    let mut buf: *mut UnsafeCxxVector<i32> = {
-        let __p: *mut UnsafeCxxVector<i32> =
-            Box::leak(Box::new(<UnsafeCxxVector<i32>>::zero_init()));
+pub unsafe fn f_0(mut bytes: CxxInitializerList<i32>) -> usize {
+    let mut buf: *mut CxxVector<i32> = {
+        let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
         Constructor::constructor((__p), ((&mut { bytes.clone() }).bind_parameter_object(),));
         __p
     };
-    let mut n: usize = UnsafeCxxInitializerList::size((&mut bytes).bind_lvalue_const());
+    let mut n: usize = CxxInitializerList::size((&mut bytes).bind_lvalue_const());
     {
         let __p = buf;
         if !__p.is_null() {
@@ -30,20 +29,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((f_0(UnsafeCxxInitializerList::new([1, 2, 3,]),)) == (3_usize)));
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    assert!(((f_0(CxxInitializerList::new([1, 2, 3,]),)) == (3_usize)));
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
     ));
-    assert!(((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
-        ((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
-            + (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)))
-            + (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)))
+        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
+            + (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))
+            + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
             == (15))
     );
-    let mut l: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([7, 8]);
-    assert!(((UnsafeCxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
+    let mut l: CxxInitializerList<i32> = CxxInitializerList::new([7, 8]);
+    assert!(((CxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

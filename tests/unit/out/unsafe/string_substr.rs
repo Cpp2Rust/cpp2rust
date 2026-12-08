@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Text {
     pub value: *mut Vec<libc::c_char>,
 }
@@ -237,11 +236,11 @@ unsafe fn main_0() -> i32 {
         (out.as_ptr()),
         ((*text.value).as_ptr()),
     );
-    object!(strings, UnsafeCxxVector<Vec<libc::c_char>>, |strings| {
+    object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
         Constructor::constructor(
             (strings),
             ((&mut {
-                UnsafeCxxInitializerList::new([
+                CxxInitializerList::new([
                     std::slice::from_raw_parts(
                         c"hello".as_ptr(),
                         (0..)
@@ -265,11 +264,10 @@ unsafe fn main_0() -> i32 {
     });
     let mut index: usize = 0_usize;
     {
-        out = match ((&mut *UnsafeCxxVector::element(
-            (&mut strings).bind_lvalue(),
-            index.postfix_inc(),
-        ) as *const Vec<libc::c_char>),)
-        {
+        out = match (
+            (&mut *CxxVector::element((&mut strings).bind_lvalue(), index.postfix_inc())
+                as *const Vec<libc::c_char>),
+        ) {
             (__tmp_7,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(

@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
 }
@@ -27,13 +26,13 @@ pub unsafe fn test_1() {
     let cpair: *const p4_reference_const_cast_Pair = &pair;
     (*(&raw const (*cpair)).cast_mut()).x = 2;
     assert!(((pair.x) == (2)));
-    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
-        ((&mut { UnsafeCxxInitializerList::new([1,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1,]) }).bind_parameter_object(),)
     ));
-    let cvec: *const UnsafeCxxVector<i32> = &vec_;
-    UnsafeCxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
-    assert!(((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
+    let cvec: *const CxxVector<i32> = &vec_;
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
+    assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {
     unsafe {

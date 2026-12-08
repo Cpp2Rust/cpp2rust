@@ -11,8 +11,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Key >>)]
 #[constructor(constructor_3, RvalueRef<Key >)]
@@ -54,7 +53,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
-    let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
+    let mut m: Map<Key, (Key, i32)> = Map::new();
     object!(a, Key::constructor_1(1));
     object!(b, Key::constructor_1(2));
     object!(c, Key::constructor_1(3));
@@ -129,7 +128,7 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
     ok = ((ok as i32) & (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32)) != 0;
-    object!(n, UnsafeMap<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), (&raw const *& mut m ).bind_lvalue_const()) );
+    object!(n, Map<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), (&raw const *& mut m ).bind_lvalue_const()) );
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;

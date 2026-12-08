@@ -8,9 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i64, LvalueRef<p2_non_const_conversion_function_Gauge >, i64 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
@@ -27,9 +25,7 @@ pub unsafe fn test_0() {
     assert!(((gauge.value) == (21_i64)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRef<Const<p2_implicit_conversion_function_Ratio >>, i32 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_implicit_conversion_function_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -87,21 +83,23 @@ pub unsafe fn test_1() {
         }),
     );
     object!(converted, (i32, i64), |converted| {
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).0,
-            ((&raw const source.0).bind_lvalue_const(),),
-        );
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).1,
-            ((&raw const source.1).bind_lvalue_const(),),
-        );
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw const source.0,));
+            __return.write(p2_implicit_conversion_function_Ratio::to_i32(
+                &raw const (*__arg0),
+            ));
+        };
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw const source.1,));
+            __return.write(
+                (p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__arg0)) as i64),
+            );
+        };
     });
     assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_bool, LvalueRef<Const<p2_explicit_conversion_function_Flag >>, bool , explicit)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
@@ -125,8 +123,7 @@ pub unsafe fn test_2() {
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p2_conversion_function_to_class_Celsius >>)]
 pub struct p2_conversion_function_to_class_Celsius {
@@ -145,9 +142,7 @@ impl p2_conversion_function_to_class_Celsius {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_p2_conversion_function_to_class_Celsius, LvalueRef<Const<p2_conversion_function_to_class_Kelvin >>, p2_conversion_function_to_class_Celsius , return_slot)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_conversion_function_to_class_Kelvin {
     pub degrees: i32,
 }
@@ -179,8 +174,7 @@ pub unsafe fn test_3() {
     assert!(((celsius.degrees) == (27)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }

@@ -31,8 +31,7 @@ pub unsafe fn test_double_cast_2() {
     assert!(((fn2) == (fn_)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Command {
     pub data: *mut ::libc::c_void,
 }

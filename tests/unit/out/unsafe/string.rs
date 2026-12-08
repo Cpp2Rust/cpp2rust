@@ -561,7 +561,7 @@ unsafe fn main_0() -> i32 {
     let mut before_end: libc::c_char =
         (*(match ((&mut { counted_string_0(&mut receiver_calls) } as *mut Vec<libc::c_char>),) {
             (__tmp_5,) => {
-                UnsafeRandomAccessIterator::Vec((*__tmp_5).as_mut_ptr().add((*__tmp_5).len() - 1))
+                RandomAccessIterator::Vec((*__tmp_5).as_mut_ptr().add((*__tmp_5).len() - 1))
             }
         }
         .iter_add(-2_isize))

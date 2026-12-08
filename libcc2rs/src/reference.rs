@@ -673,14 +673,18 @@ impl<T: Cv> Pointer<T> {
 
 pub trait CvUnsafe {
     type Object;
+    // The pointer to a `[const] Object`.
+    type Pointer;
 }
 
-impl<T: crate::ConversionsUnsafe> CvUnsafe for T {
+impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for T {
     type Object = T;
+    type Pointer = *mut T;
 }
 
-impl<T: crate::ConversionsUnsafe> CvUnsafe for Const<T> {
+impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Const<T> {
     type Object = T;
+    type Pointer = *const T;
 }
 
 pub struct PointerUnsafe<T: CvUnsafe>(*mut T::Object);

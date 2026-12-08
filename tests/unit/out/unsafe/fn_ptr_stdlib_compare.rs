@@ -31,14 +31,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut fn1: Option<unsafe fn(*mut ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize> =
-        Some(libcc2rs::fread_unsafe);
-    assert!(((fn1) == (Some(libcc2rs::fread_unsafe))));
+        Some(c_fread);
+    assert!(((fn1) == (Some(c_fread))));
     assert!(!((fn1).is_none()));
     let mut fn2: Option<unsafe fn(*mut libc::c_char, usize, usize, *mut ::libc::c_void) -> usize> =
         std::mem::transmute::<
             Option<unsafe fn(*mut ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize>,
             Option<unsafe fn(*mut libc::c_char, usize, usize, *mut ::libc::c_void) -> usize>,
-        >(Some(libcc2rs::fread_unsafe));
+        >(Some(c_fread));
     assert!(
         ((fn1)
             == (std::mem::transmute::<
@@ -69,7 +69,7 @@ unsafe fn main_0() -> i32 {
             }
             __tmp_0
         };
-        let mut n: usize = libcc2rs::fread_unsafe(
+        let mut n: usize = c_fread(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
             1_usize,
             10_usize,
@@ -139,15 +139,15 @@ unsafe fn main_0() -> i32 {
     }
     let mut gn1: Option<
         unsafe fn(*const ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize,
-    > = Some(libcc2rs::fwrite_unsafe);
-    assert!(((gn1) == (Some(libcc2rs::fwrite_unsafe))));
+    > = Some(c_fwrite);
+    assert!(((gn1) == (Some(c_fwrite))));
     assert!(!((gn1).is_none()));
     let mut gn2: Option<
         unsafe fn(*const libc::c_char, usize, usize, *mut ::libc::c_void) -> usize,
     > = std::mem::transmute::<
         Option<unsafe fn(*const ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize>,
         Option<unsafe fn(*const libc::c_char, usize, usize, *mut ::libc::c_void) -> usize>,
-    >(Some(libcc2rs::fwrite_unsafe));
+    >(Some(c_fwrite));
     assert!(
         ((gn1)
             == (std::mem::transmute::<
@@ -177,7 +177,7 @@ unsafe fn main_0() -> i32 {
             }
             __tmp_2
         };
-        let mut n: usize = libcc2rs::fwrite_unsafe(
+        let mut n: usize = c_fwrite(
             (buf.as_mut_ptr() as *const ::libc::c_void),
             1_usize,
             10_usize,

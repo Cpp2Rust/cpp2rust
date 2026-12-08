@@ -18,8 +18,6 @@ use std::rc::{Rc, Weak};
     Swappable,
 )]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(32)]
 pub struct Holder {
     #[offset(0)]

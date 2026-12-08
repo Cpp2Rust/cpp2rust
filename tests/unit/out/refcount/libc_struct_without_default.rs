@@ -8,8 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct UserDefined {
@@ -29,8 +28,7 @@ impl UserDefined {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]

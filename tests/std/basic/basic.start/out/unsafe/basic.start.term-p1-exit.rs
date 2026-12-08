@@ -10,9 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Constructors)]
+#[constructor(constructor_1, i32)]
 pub struct Tracker {
     pub tag: i32,
 }

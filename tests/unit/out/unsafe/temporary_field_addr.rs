@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    pub values: UnsafeCxxVector<i32>,
+    pub values: CxxVector<i32>,
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -24,11 +23,10 @@ impl Inner {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32>,
+    pub values: CxxVector<i32>,
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
@@ -44,23 +42,23 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     {
         Constructor::constructor(
             (&raw mut (*__return).values),
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
-                ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
+                ((&mut { CxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
             );
         };
         (&raw mut (*__return).name).write(std::mem::transmute(*b"abc\0\0\0\0\0"));
     };
     return;
 }
-pub unsafe fn sum_1(values: *const UnsafeCxxVector<i32>) -> i32 {
+pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
     'loop_: for __begin1 in IterRange::new(
-        UnsafeCxxVector::begin_const((values).bind_lvalue_const()),
-        UnsafeCxxVector::end_const((values).bind_lvalue_const()),
+        CxxVector::begin_const((values).bind_lvalue_const()),
+        CxxVector::end_const((values).bind_lvalue_const()),
     ) {
         let mut value: i32 = (*__begin1.iter_deref());
         total += value;
@@ -98,7 +96,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut element: i32 = {
         let mut __tmp_2: Outer = ZeroInitialization::zero_init();
-        (*UnsafeCxxVector::at(
+        (*CxxVector::at(
             (&mut (*{
                 make_0(&raw mut __tmp_2, &mut calls);
                 &mut __tmp_2
@@ -127,13 +125,12 @@ unsafe fn main_0() -> i32 {
                 {
                     Constructor::constructor(
                         (&raw mut (*&raw mut __tmp_4).values),
-                        ((&mut { UnsafeCxxInitializerList::new([7]) }).bind_parameter_object(),),
+                        ((&mut { CxxInitializerList::new([7]) }).bind_parameter_object(),),
                     );
                     {
                         Constructor::constructor(
                             (&raw mut (*&raw mut (*&raw mut __tmp_4).inner).values),
-                            ((&mut { UnsafeCxxInitializerList::new([8, 9]) })
-                                .bind_parameter_object(),),
+                            ((&mut { CxxInitializerList::new([8, 9]) }).bind_parameter_object(),),
                         );
                     };
                     (&raw mut (*&raw mut __tmp_4).name)

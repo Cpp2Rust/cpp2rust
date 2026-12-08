@@ -36,11 +36,11 @@ fn f4(a0: &mut CFile, a1: i64, a2: i32) -> i32 {
 }
 
 fn f5(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
-    libcc2rs::fread_refcount(a0, a1, a2, a3)
+    libcc2rs::c_fread(a0, a1, a2, a3)
 }
 
 fn f6(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
-    libcc2rs::fwrite_refcount(a0, a1, a2, a3)
+    libcc2rs::c_fwrite(a0, a1, a2, a3)
 }
 
 fn f7(a0: Ptr<CFile>) -> i32 {

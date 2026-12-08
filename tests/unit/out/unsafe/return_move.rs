@@ -8,15 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct node {
     pub value: i32,
     pub next: *mut node,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct pair_t {
     pub a: i32,
     pub n: *mut node,
@@ -69,20 +67,20 @@ pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
     return (*p);
 }
-pub unsafe fn ret_vec_12(mut v: UnsafeCxxVector<i32>) -> UnsafeCxxVector<i32> {
+pub unsafe fn ret_vec_12(mut v: CxxVector<i32>) -> CxxVector<i32> {
     return {
-        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
         MoveConstructible::move_constructor((&raw mut __v), (&mut v).bind_rvalue());
         __v
     };
 }
-pub unsafe fn ret_vec_local_13() -> UnsafeCxxVector<i32> {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+pub unsafe fn ret_vec_local_13() -> CxxVector<i32> {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     return {
-        let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
         MoveConstructible::move_constructor((&raw mut __v), (&mut v).bind_rvalue());
         __v
     };
@@ -130,7 +128,7 @@ unsafe fn main_0() -> i32 {
     let mut r: pair_t = ret_struct_ref_11(&mut q);
     assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
     assert!(
-        ((UnsafeCxxVector::size((&mut { ret_vec_12(ret_vec_local_13(),) }).bind_lvalue_const()))
+        ((CxxVector::size((&mut { ret_vec_12(ret_vec_local_13(),) }).bind_lvalue_const()))
             == (1_usize))
     );
     assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));

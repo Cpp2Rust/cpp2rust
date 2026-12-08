@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
@@ -17,8 +16,7 @@ pub struct Inner {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,

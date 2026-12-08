@@ -8,8 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Outer {
@@ -34,8 +33,7 @@ pub fn make_0(__return: Ptr<Outer>) {
     };
     return;
 }
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]

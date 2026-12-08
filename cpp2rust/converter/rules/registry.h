@@ -85,6 +85,4 @@ clang::Expr *BuildParamConversion(clang::ASTContext &ctx,
 bool MapsToPointer(clang::ASTContext &ctx, clang::QualType qual_type);
 bool MapsToRefcountPointer(clang::ASTContext &ctx, clang::QualType qual_type);
 
-Model CurrentModel();
-
 } // namespace cpp2rust::RuleRegistry

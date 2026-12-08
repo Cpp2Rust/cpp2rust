@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p1_convertible_to_Meters {
     pub value: i32,
@@ -20,9 +19,8 @@ impl p1_convertible_to_Meters {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, i32)]
 pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
@@ -32,9 +30,7 @@ impl p1_convertible_to_Celsius {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRef<Const<p1_convertible_to_Ratio >>, i32 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_convertible_to_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -111,14 +107,16 @@ pub unsafe fn test_1() {
         {
             (__tmp_0,) => {
                 {
-                    ConstructibleFrom::construct(
-                        &raw mut (*(converted)).0,
-                        ((&raw mut (*__tmp_0).0).bind_rvalue(),),
-                    );
-                    ConstructibleFrom::construct(
-                        &raw mut (*(converted)).1,
-                        ((&raw mut (*__tmp_0).1).bind_rvalue(),),
-                    );
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(converted)).0, (&raw mut (*__tmp_0).0,));
+                        p1_convertible_to_Meters::constructor_1(__return, (*__arg0));
+                    };
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(converted)).1, (&raw mut (*__tmp_0).1,));
+                        __return.write(p1_convertible_to_Ratio::to_i32(&(*__arg0)));
+                    };
                 }
             }
         }
@@ -128,14 +126,14 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
     object!(converted, (i64, i32), |converted| {
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).0,
-            ((&raw mut source.0).bind_lvalue(),),
-        );
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).1,
-            ((&raw mut source.1).bind_lvalue(),),
-        );
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+            __return.write(((*__arg0) as i64));
+        };
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+            __return.write(((*__arg0) as i32));
+        };
     });
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(
@@ -144,14 +142,16 @@ pub unsafe fn test_2() {
         |flags| match ((&mut { (3, 4) } as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 {
-                    ConstructibleFrom::construct(
-                        &raw mut (*(flags)).0,
-                        ((&raw mut (*__tmp_1).0).bind_rvalue(),),
-                    );
-                    ConstructibleFrom::construct(
-                        &raw mut (*(flags)).1,
-                        ((&raw mut (*__tmp_1).1).bind_rvalue(),),
-                    );
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(flags)).0, (&raw mut (*__tmp_1).0,));
+                        __return.write(((*__arg0) != 0));
+                    };
+                    {
+                        let (__return, (__arg0,)) =
+                            (&raw mut (*(flags)).1, (&raw mut (*__tmp_1).1,));
+                        __return.write(((*__arg0) as f64));
+                    };
                 }
             }
         }

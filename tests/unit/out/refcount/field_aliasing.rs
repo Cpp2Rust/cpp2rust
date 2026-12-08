@@ -43,7 +43,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<S> = libcc2rs::calloc_refcount(1_usize, 32usize).reinterpret_cast::<S>();
+    let mut p: Ptr<S> = libcc2rs::c_calloc(1_usize, 32usize).reinterpret_cast::<S>();
     assert!((!((p).is_null())));
     let mut q: Ptr<S> = (p).clone();
     field!(field!(p, in_), x).write(1);
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         ((((array_elem!(q, arr, 0).read()) == 3) && ((array_elem!(q, arr, 1).read()) == 4))
             && (q.with(|__s| __s.n) == 1))
     );
-    libcc2rs::free_refcount((p).to_any());
+    libcc2rs::c_free((p).to_any());
     let s: Value<Node> = <Value<Node>>::default();
     (*s.borrow_mut()).x = 1;
     (*s.borrow_mut()).self_ = (s.as_pointer());

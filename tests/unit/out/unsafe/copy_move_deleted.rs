@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Swappable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Swappable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<NoCopy >)]
 pub struct NoCopy {
@@ -34,8 +33,7 @@ impl MoveAssignable for NoCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Swappable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_2)]
 #[constructor(constructor_3, RvalueRef<PrivateCopy >)]
 pub struct PrivateCopy {
@@ -65,7 +63,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Conversions)]
+#[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 pub struct Immovable {
     pub v: i32,
@@ -83,8 +81,6 @@ impl Default for Immovable {
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
@@ -93,11 +89,10 @@ impl Container {}
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct VecHolder {
-    pub items: UnsafeCxxVector<NoCopy>,
+    pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -147,7 +142,7 @@ unsafe fn main_0() -> i32 {
     object!(h2, VecHolder, |h2| {
         <VecHolder as MoveConstructible>::move_constructor(h2, RvalueRef::bind(&mut h))
     });
-    assert!(((UnsafeCxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));
+    assert!(((CxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

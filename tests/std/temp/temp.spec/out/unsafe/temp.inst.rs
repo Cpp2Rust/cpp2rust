@@ -8,10 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
+#[constructor(constructor_2, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
 pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
@@ -35,8 +34,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
@@ -72,6 +70,6 @@ unsafe fn main_0() -> i32 {
     test_0();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, Conversions)]
+#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -17,12 +17,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    let b: *const i32 = foo_0(&(*UnsafeCxxVector::begin((&mut v).bind_lvalue()).iter_deref()));
-    UnsafeCxxVector::clear((&mut v).bind_lvalue());
+    let b: *const i32 = foo_0(&(*CxxVector::begin((&mut v).bind_lvalue()).iter_deref()));
+    CxxVector::clear((&mut v).bind_lvalue());
     return (*b);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

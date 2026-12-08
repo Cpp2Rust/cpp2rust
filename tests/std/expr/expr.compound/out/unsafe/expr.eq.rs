@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_1_both_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -21,8 +20,7 @@ pub unsafe fn test_0() {
     assert!(!((first_null) != (second_null)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -51,8 +49,7 @@ pub unsafe fn test_2() {
     assert!(!((first_pm) != (second_pm)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,
     pub second: i32,

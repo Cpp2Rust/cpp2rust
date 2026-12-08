@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Edge {
     pub u: i32,
     pub v: i32,
@@ -168,8 +167,7 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
@@ -289,8 +287,7 @@ impl DisjointSet {
 #[repr(C)]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,

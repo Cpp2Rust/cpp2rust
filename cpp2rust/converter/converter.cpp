@@ -130,11 +130,10 @@ void Converter::EmitOpaqueRecords(Model model, std::string &out) {
   record_decls_.ForEachUndefined([&](const std::string &name) {
     if (model == Model::kRefCount) {
       out += "#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, "
-             "ZeroInitialization, Destructible, Conversions)]";
+             "ZeroInitialization, Destructible)]";
       out += "#[byte_size(1)]";
     } else {
-      out += "#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, "
-             "Conversions)]";
+      out += "#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible)]";
     }
     out += "pub struct ";
     out += name;
@@ -1031,7 +1030,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   }
   EmitDerives(decl);
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
-    EmitConversionsAttrs(cxx);
+    EmitConstructorAttrs(cxx);
   }
   EmitByteSizeAttr(decl);
 
@@ -7273,11 +7272,10 @@ std::string Converter::GetParameterObjectType(clang::QualType type) {
                      GetUnboxedTypeAsString(type.getUnqualifiedType()));
 }
 
-void Converter::EmitConversionsAttrs(const clang::CXXRecordDecl *decl) {
-  if (!HasConversionsTable(ctx_.getCanonicalTagType(decl))) {
+void Converter::EmitConstructorAttrs(const clang::CXXRecordDecl *decl) {
+  if (!ImplementsConstructor(ctx_.getCanonicalTagType(decl))) {
     return;
   }
-  StrCat(std::format("#[derive({})]", GetConversionsTrait()));
   std::vector<clang::CXXConstructorDecl *> ctors;
   for (auto *ctor : decl->ctors()) {
     ctors.push_back(ctor);
@@ -7286,18 +7284,9 @@ void Converter::EmitConversionsAttrs(const clang::CXXRecordDecl *decl) {
        GetTemplateInstantiatedCtors(const_cast<clang::CXXRecordDecl *>(decl))) {
     ctors.push_back(ctor);
   }
-  std::vector<std::string> specials;
-  if (HasConstructor(decl, false)) {
-    specials.push_back("copy");
-  }
-  if (HasConstructor(decl, true)) {
-    specials.push_back("move");
-  }
-  if (!specials.empty()) {
-    StrCat(std::format("#[conversions({})]", llvm::join(specials, ", ")));
-  }
   auto record = GetRecordName(decl);
   std::unordered_set<std::string> arg_types;
+  std::string attrs;
   for (auto *ctor : ctors) {
     auto method = GetInitMethod(ctor);
     if (!method || !IsEmittedConstructor(ctor)) {
@@ -7305,50 +7294,27 @@ void Converter::EmitConversionsAttrs(const clang::CXXRecordDecl *decl) {
     }
     if (!llvm::all_of(ctor->parameters(), [](auto *param) {
           auto type = param->getType();
-          return HasConversionsTable(type) &&
+          return ImplementsConstructor(type) &&
                  !type.getNonReferenceType().isVolatileQualified();
         })) {
       continue;
     }
-    std::vector<std::string> types;
+    std::vector<std::string> params{*method};
     for (auto *param : ctor->parameters()) {
-      types.push_back(GetConstructorArgType(param));
+      params.push_back(GetConstructorArgType(param));
     }
     [[maybe_unused]] bool is_unique =
-        arg_types.insert(llvm::join(types, ",")).second;
+        arg_types.insert(llvm::join(llvm::drop_begin(params), ",")).second;
     assert(is_unique && "two constructors take the same Rust arguments");
-    std::vector<std::string> params{*method};
-    if (ctor->isExplicit()) {
-      params.push_back("explicit");
-    }
-    params.insert(params.end(), types.begin(), types.end());
     if (auto *trait = GetRecordTrait(ctor)) {
       converted_record_traits_.emplace(record, trait->name);
     }
-    StrCat(std::format("#[constructor({})]", llvm::join(params, ", ")));
+    attrs += std::format("#[constructor({})]", llvm::join(params, ", "));
   }
-  for (auto *candidate : decl->methods()) {
-    auto *conversion = clang::dyn_cast<clang::CXXConversionDecl>(candidate);
-    if (!conversion || !IsTableConversionFunction(conversion) ||
-        !IsEmittableMethod(conversion) || !conversion->isDefined()) {
-      continue;
-    }
-    auto to = conversion->getConversionType();
-    auto object = ctx_.getQualifiedType(ctx_.getCanonicalTagType(decl),
-                                        conversion->getMethodQualifiers());
-    StrCat(std::format("#[conversion_function({}, {}, {}{}{})]",
-                       GetMethodName(conversion),
-                       GetReferenceMarkerAsString(
-                           conversion->getRefQualifier() == clang::RQ_RValue
-                               ? ctx_.getRValueReferenceType(object)
-                               : ctx_.getLValueReferenceType(object)),
-                       GetUnboxedTypeAsString(to.getUnqualifiedType()),
-                       conversion->isExplicit() ? ", explicit" : "",
-                       UsesReturnSlot(to) ? ", return_slot" : ""));
+  if (!attrs.empty()) {
+    StrCat("#[derive(Constructors)]", attrs);
   }
 }
-
-const char *Converter::GetConversionsTrait() const { return "Conversions"; }
 
 std::string Converter::GetConstructorArgType(const clang::ParmVarDecl *param) {
   ScopedValue in_formals(in_function_formals_, true);
@@ -7484,14 +7450,144 @@ std::string Converter::ConvertGenericCall(
   for (const auto &arg : call.args) {
     call_args.push_back(ConvertIRFragment(arg, bindings, expr, args, ctx));
   }
-  clang::QualType type;
-  if (call.generic <= bindings.size() &&
-      bindings[call.generic - 1].getKind() == clang::TemplateArgument::Type) {
-    type = bindings[call.generic - 1].getAsType();
-  } else {
+  auto generic_type = [&](unsigned n) {
+    if (n <= bindings.size() &&
+        bindings[n - 1].getKind() == clang::TemplateArgument::Type) {
+      return bindings[n - 1].getAsType();
+    }
     assert(expr && "unbound generic outside an expression rule");
-    type = RuleRegistry::GetGenericType(ctx_, expr, call.generic);
+    return RuleRegistry::GetGenericType(ctx_, expr, n);
+  };
+  auto type = generic_type(call.generic);
+
+  // T::construct(this, (args,...)) and T::assign_from(this, rhs) do the
+  // initialization and the assignment that C++ does for the arguments that
+  // the ConstructibleFrom<(args,...)> or AssignableFrom<rhs> bound of T
+  // says, an lvalue or an xvalue of a generic each, as Sema resolves them.
+  // The arguments are pointers, which bind the references of the code.
+  bool is_construct = call.method == "construct";
+  if (is_construct || call.method == "assign_from") {
+    llvm::StringRef trait =
+        is_construct ? "ConstructibleFrom" : "AssignableFrom";
+    const TranslationRule::Bound *bound = nullptr;
+    assert(expr && "construct and assign_from outside an expression rule");
+    for (const auto &candidate :
+         RuleRegistry::GetExprRule(ctx_, expr)->generics[call.generic - 1]) {
+      if (candidate.trait_name == trait) {
+        bound = &candidate;
+      }
+    }
+    if (!bound || bound->types.size() != 1 || call_args.size() != 2) {
+      llvm::report_fatal_error(llvm::Twine("T::") + call.method + " needs a " +
+                               trait + " bound on T");
+    }
+    std::string spec = bound->types[0];
+    std::erase_if(spec, llvm::isSpace);
+    llvm::StringRef list = spec;
+    if (is_construct && (!list.consume_front("(") || !list.consume_back(")"))) {
+      llvm::report_fatal_error(
+          llvm::Twine("ConstructibleFrom takes a tuple: ") + bound->types[0]);
+    }
+    llvm::SmallVector<llvm::StringRef> items;
+    list.split(items, ',', /*MaxSplit=*/-1, /*KeepEmpty=*/false);
+
+    auto &sema = GetSema();
+    auto loc = expr->getExprLoc();
+    auto *context =
+        clang::BlockDecl::Create(ctx_, ctx_.getTranslationUnitDecl(), loc);
+    auto variable = [&](llvm::StringRef name, clang::QualType reference) {
+      return clang::VarDecl::Create(
+          ctx_, context, loc, loc, &ctx_.Idents.get(name), reference,
+          ctx_.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
+    };
+    auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
+      return clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc,
+                                        var->getType().getNonReferenceType(),
+                                        clang::VK_LValue);
+    };
+    std::vector<clang::VarDecl *> vars;
+    std::vector<clang::Expr *> operands;
+    for (auto item : items) {
+      bool is_lvalue = item.consume_front("LvalueRef<");
+      if (!is_lvalue && !item.consume_front("RvalueRef<")) {
+        llvm::report_fatal_error(llvm::Twine("not a reference marker: ") +
+                                 item);
+      }
+      bool is_const = item.consume_front("Const<");
+      unsigned n = 0;
+      if (!item.consume_front("T") || item.consumeInteger(10, n) ||
+          item != (is_const ? ">>" : ">")) {
+        llvm::report_fatal_error(llvm::Twine("not a reference to a generic: ") +
+                                 item);
+      }
+      auto object = generic_type(n);
+      if (is_const) {
+        object.addConst();
+      }
+      auto reference = sema.BuildReferenceType(object, is_lvalue, loc, {});
+      auto *var = variable(std::format("__arg{}", vars.size()), reference);
+      vars.push_back(var);
+      operands.push_back(refer(var));
+      // As std::declval<T &&>(), an xvalue.
+      if (reference->isRValueReferenceType()) {
+        operands.back() = sema.BuildCXXNamedCast(
+                                  loc, clang::tok::kw_static_cast,
+                                  ctx_.getTrivialTypeSourceInfo(reference, loc),
+                                  operands.back(), loc, loc)
+                              .get();
+      }
+    }
+
+    clang::VarDecl *lhs = nullptr;
+    clang::Expr *resolved = nullptr;
+    if (is_construct) {
+      resolved = BuildInTranslationUnit(sema, [&](clang::Scope *) {
+        auto *init = BuildInitExpr(sema, type, operands, loc);
+        return init ? clang::ExprResult(init) : clang::ExprError();
+      });
+    } else if (operands.size() == 1) {
+      lhs = variable("__lhs", sema.BuildReferenceType(type, true, loc, {}));
+      resolved = BuildInTranslationUnit(sema, [&](clang::Scope *scope) {
+        auto assign = sema.BuildBinOp(scope, loc, clang::BO_Assign, refer(lhs),
+                                      operands[0]);
+        if (assign.isUsable()) {
+          assign = sema.ActOnFinishFullExpr(assign.get(),
+                                            /*DiscardedValue=*/true);
+        }
+        return assign;
+      });
+    }
+    if (!resolved) {
+      llvm::report_fatal_error(llvm::Twine(type.getAsString()) + " is not " +
+                               trait + "<" + bound->types[0] + ">");
+    }
+
+    std::vector<std::string> names;
+    for (auto *var : vars) {
+      names.push_back(GetNamedDeclAsString(var));
+    }
+    Buffer buf(*this);
+    {
+      PushBrace brace(*this);
+      if (is_construct) {
+        StrCat(std::format(
+            "let (__return, ({}{})) = ({}, {});", llvm::join(names, ", "),
+            names.size() == 1 ? "," : "", call_args[0], call_args[1]));
+      } else {
+        StrCat(std::format("let ({}, {}) = ({}, {});",
+                           GetNamedDeclAsString(lhs), names[0], call_args[0],
+                           call_args[1]));
+      }
+      if (is_construct) {
+        PushExprKind push(*this, ExprKind::Void);
+        ConvertFullExpression([&] { InitializeReturnSlot(type, resolved); });
+      } else {
+        Convert(static_cast<clang::Stmt *>(resolved));
+      }
+    }
+    return std::move(buf).str();
   }
+
   if (call.method == "default_constructed") {
     assert(call_args.empty() && "default_constructed takes no arguments");
     auto *cxx = type->getAsCXXRecordDecl();

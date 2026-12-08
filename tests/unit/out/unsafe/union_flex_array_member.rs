@@ -28,7 +28,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut tail_size: usize = 32_usize;
-    let mut n: *mut node = ((libcc2rs::malloc_unsafe(
+    let mut n: *mut node = ((c_malloc(
         ((::std::mem::size_of::<node>() as u64).wrapping_add((tail_size as u64)) as usize),
     )) as *mut node);
     (*n).len = tail_size;
@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*q) as i32) == (20)));
     (*q) = 187_u8;
     assert!((((*q) as i32) == (187)));
-    libcc2rs::free_unsafe((n as *mut ::libc::c_void));
+    c_free((n as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

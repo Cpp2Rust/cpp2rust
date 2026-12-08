@@ -14,14 +14,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
-    let r: *const i32 = &(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize));
+    let mut p: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+    let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), 1_usize));
     (*p.iter_deref()) = (*r);
-    assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (2)));
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

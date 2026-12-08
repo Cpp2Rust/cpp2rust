@@ -6,8 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(144)]
 pub struct Pointers {
     #[offset(0)]
@@ -27,8 +26,7 @@ pub struct Pointers {
     #[offset(136)]
     pub x5: i32,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(440)]
 pub struct SmallArrays {
     #[offset(0)]
@@ -47,8 +45,7 @@ pub struct SmallArrays {
     #[array_len(2)]
     pub p: Box<[Pointers]>,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(132)]
 pub struct BigArray {
     #[offset(0)]

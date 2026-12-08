@@ -8,9 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Constructors)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]

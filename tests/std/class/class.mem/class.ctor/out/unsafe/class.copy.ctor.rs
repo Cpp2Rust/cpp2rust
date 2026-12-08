@@ -10,8 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
@@ -43,25 +42,22 @@ pub unsafe fn test_1() {
     });
     assert!(((result.value) == (7)));
 }
-pub unsafe fn read_by_value_2(mut it: UnsafeRandomAccessIterator<i32>) -> i32 {
+pub unsafe fn read_by_value_2(mut it: RandomAccessIterator<i32>) -> i32 {
     return (*it.iter_deref());
 }
 pub unsafe fn test_3() {
-    let mut source: UnsafeCxxInitializerList<i32> = UnsafeCxxInitializerList::new([1, 2, 3]);
-    let mut moved: UnsafeCxxInitializerList<i32> = source.clone();
-    assert!(((UnsafeCxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
-    assert!(((UnsafeCxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    object!(values, UnsafeCxxVector<i32>, |values| {
-        Constructor::constructor(
-            (values),
-            ((&mut { UnsafeCxxInitializerList::new([7, 8]) }).bind_parameter_object(),),
-        )
-    });
-    let mut it: UnsafeRandomAccessIterator<i32> =
-        UnsafeCxxVector::begin((&mut values).bind_lvalue());
+    let mut source: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3]);
+    let mut moved: CxxInitializerList<i32> = source.clone();
+    assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (values),
+        ((&mut { CxxInitializerList::new([7, 8,]) }).bind_parameter_object(),)
+    ));
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut values).bind_lvalue());
     assert!(((read_by_value_2(it.clone(),)) == (7)));
     assert!(((*it.iter_deref()) == (7)));
-    let mut moved_it: UnsafeRandomAccessIterator<i32> = it.clone();
+    let mut moved_it: RandomAccessIterator<i32> = it.clone();
     assert!(((*moved_it.iter_deref()) == (7)));
     assert!(((*it.iter_deref()) == (7)));
 }
@@ -71,8 +67,7 @@ pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<p14_array_member_copied_elementwise_S >>)]
 pub struct p14_array_member_copied_elementwise_S {
@@ -94,8 +89,6 @@ impl p14_array_member_copied_elementwise_S {
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: [p14_array_member_copied_elementwise_S; 2],
 }
@@ -103,8 +96,6 @@ impl p14_array_member_copied_elementwise_WithArray {}
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: [[p14_array_member_copied_elementwise_S; 2]; 2],
 }

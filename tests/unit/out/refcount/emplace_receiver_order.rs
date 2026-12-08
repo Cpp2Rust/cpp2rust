@@ -81,6 +81,10 @@ fn main_0() -> i32 {
                                         .bind_lvalue(),
                                     )
                                     .offset((3) as isize),
+                                    |__dst, __src| {
+                                        let (__return, (__arg0,)) = (__dst, (__src,));
+                                        __return.write((__arg0.read()));
+                                    },
                                 );
                             };
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -118,6 +122,10 @@ fn main_0() -> i32 {
                                         .bind_lvalue(),
                                     )
                                     .offset((3) as isize),
+                                    |__dst, __src| {
+                                        let (__return, (__arg0,)) = (__dst, (__src,));
+                                        __return.write((__arg0.read()));
+                                    },
                                 );
                             };
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()

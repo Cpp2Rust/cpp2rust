@@ -8,15 +8,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,
@@ -24,14 +22,13 @@ pub struct Header {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
     pub items: [Inner; 3],
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
     pub cursor: *mut i32,
     pub buf: [i32; 4],
 }
@@ -43,7 +40,7 @@ impl Outer {
         return (((*this).x) + ((*this).inner.a));
     }
     pub unsafe fn push(this: *mut Self, mut k: i32) {
-        UnsafeCxxVector::push_back_rvalue(
+        CxxVector::push_back_rvalue(
             (&mut (*this).v).bind_lvalue(),
             (&mut { ((k) + ((*this).x)) }).bind_rvalue(),
         );
@@ -121,8 +118,8 @@ unsafe fn main_0() -> i32 {
         Outer::push(&raw mut o, _k)
     });
     assert!(
-        ((UnsafeCxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
-            && ((*UnsafeCxxVector::element((&mut o.v).bind_lvalue(), 0_usize)) == (7))
+        ((CxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&mut o.v).bind_lvalue(), 0_usize)) == (7))
     );
     assert!(((Outer::sum(&raw const o,)) == (7)));
     let mut y: i32 = 0;

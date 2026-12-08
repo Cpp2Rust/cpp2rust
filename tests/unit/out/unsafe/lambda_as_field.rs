@@ -12,8 +12,6 @@ use std::rc::Rc;
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -23,8 +21,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable, Conversions)]
-#[conversions(copy)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Copyable)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -34,8 +31,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -47,8 +43,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -60,8 +55,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,

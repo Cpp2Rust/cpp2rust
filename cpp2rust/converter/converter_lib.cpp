@@ -1441,7 +1441,7 @@ bool IsReferenceToObject(clang::QualType type) {
          !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
 }
 
-bool HasConversionsTable(clang::QualType type) {
+bool ImplementsConstructor(clang::QualType type) {
   if (IsVaListType(type.getNonReferenceType())) {
     return false;
   }
@@ -1450,7 +1450,7 @@ bool HasConversionsTable(clang::QualType type) {
     return true;
   }
   if (type->isPointerType()) {
-    return HasConversionsTable(type->getPointeeType());
+    return ImplementsConstructor(type->getPointeeType());
   }
   auto *record = type->getAsCXXRecordDecl();
   return record && record->isCompleteDefinition() &&
@@ -1460,18 +1460,8 @@ bool HasConversionsTable(clang::QualType type) {
 }
 
 bool UsesPointerMarker(clang::QualType type) {
-  return type->isPointerType() && HasConversionsTable(type) &&
+  return type->isPointerType() && ImplementsConstructor(type) &&
          !type->getPointeeType().isVolatileQualified();
-}
-
-bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion) {
-  auto *record = conversion->getParent();
-  auto type = conversion->getConversionType();
-  return IsUserDefinedDecl(record) && !record->isLambda() &&
-         !record->isDependentContext() && !IsAbstractUserClass(record) &&
-         !conversion->isDeleted() && !conversion->isVirtual() &&
-         !type->isReferenceType() && HasConversionsTable(type) &&
-         !conversion->getMethodQualifiers().hasVolatile();
 }
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
@@ -2394,26 +2384,35 @@ private:
 };
 } // namespace
 
-static clang::Expr *BuildComparison(clang::Sema &sema,
-                                    clang::BinaryOperatorKind op,
-                                    clang::Expr *lhs, clang::Expr *rhs,
-                                    bool is_test) {
+clang::Expr *BuildInTranslationUnit(
+    clang::Sema &sema,
+    llvm::function_ref<clang::ExprResult(clang::Scope *)> build) {
   TranslationUnitScope tu_scope(sema);
   RuleDecls::Trial trial(sema);
   clang::ExprResult result;
   {
     clang::Sema::GlobalEagerInstantiationScope instantiations(
         sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
-    result = sema.BuildBinOp(tu_scope.get(), lhs->getExprLoc(), op, lhs, rhs);
+    result = build(tu_scope.get());
+    instantiations.perform();
+  }
+  return result.isUsable() && !trial.failed() ? result.get() : nullptr;
+}
+
+static clang::Expr *BuildComparison(clang::Sema &sema,
+                                    clang::BinaryOperatorKind op,
+                                    clang::Expr *lhs, clang::Expr *rhs,
+                                    bool is_test) {
+  return BuildInTranslationUnit(sema, [&](clang::Scope *scope) {
+    auto result = sema.BuildBinOp(scope, lhs->getExprLoc(), op, lhs, rhs);
     if (is_test && result.isUsable()) {
       result = sema.PerformContextuallyConvertToBool(result.get());
     }
     if (result.isUsable()) {
       result = sema.ActOnFinishFullExpr(result.get(), /*DiscardedValue=*/false);
     }
-    instantiations.perform();
-  }
-  return result.isUsable() && !trial.failed() ? result.get() : nullptr;
+    return result;
+  });
 }
 
 bool Comparisons::Has(const ComparisonTrait &trait) const {
@@ -3465,23 +3464,6 @@ const char *GetConstCastSuffix(clang::QualType to, clang::QualType from) {
     return nullptr;
   }
   return to.isConstQualified() ? ".cast_const()" : ".cast_mut()";
-}
-
-bool HasConstructor(const clang::CXXRecordDecl *decl, bool is_move) {
-  if (is_move ? decl->needsImplicitMoveConstructor()
-              : decl->needsImplicitCopyConstructor()) {
-    return is_move ? !decl->defaultedMoveConstructorIsDeleted()
-                   : !decl->defaultedCopyConstructorIsDeleted();
-  }
-  return llvm::any_of(decl->ctors(), [&](auto *ctor) {
-    if (ctor->isDeleted()) {
-      return false;
-    }
-    unsigned quals = 0;
-    return is_move ? ctor->isMoveConstructor()
-                   : ctor->isCopyConstructor(quals) &&
-                         (quals & clang::Qualifiers::Const);
-  });
 }
 
 } // namespace cpp2rust

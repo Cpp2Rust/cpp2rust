@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub a: i32,
     pub b: i32,
@@ -26,7 +25,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: *mut S = ((libcc2rs::calloc_unsafe(1_usize, ::std::mem::size_of::<S>())) as *mut S);
+    let mut s: *mut S = ((c_calloc(1_usize, ::std::mem::size_of::<S>())) as *mut S);
     assert!(!((s).is_null()));
     (*s).b = 1;
     (*s).a = bump_0(s);
@@ -57,7 +56,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*s).c) == (99)) && ((y) == (99)));
     (*s).a += bump_0(s);
     assert!(((((*s).a) == (18)) && (((*s).b) == (13))) && (((*s).c) == (99)));
-    libcc2rs::free_unsafe((s as *mut ::libc::c_void));
+    c_free((s as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

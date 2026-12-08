@@ -23,40 +23,40 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     'loop_: for __begin1 in IterRange::new(
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+        RandomAccessIterator::Vec(x.as_mut_ptr()),
+        RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let c: *mut libc::c_char = &mut (*__begin1.iter_deref());
         (*c).prefix_inc();
     }
     'loop_: for __begin1 in IterRange::new(
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+        RandomAccessIterator::Vec(x.as_mut_ptr()),
+        RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let c: *mut libc::c_char = &mut (*__begin1.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32));
     }
     'loop_: for __begin1 in IterRange::new(
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
-        UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
+        RandomAccessIterator::Vec(x.as_mut_ptr()),
+        RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let mut c: libc::c_char = (*__begin1.iter_deref());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
-    object!(v, UnsafeCxxVector<*mut i32>, |v| {
+    object!(v, CxxVector<*mut i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut { (Box::leak(Box::new(2)) as *mut i32) }).bind_rvalue(),
     );
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind_rvalue(),
     );
     'loop_: for __begin1 in IterRange::new(
-        UnsafeCxxVector::begin((&mut v).bind_lvalue()),
-        UnsafeCxxVector::end((&mut v).bind_lvalue()),
+        CxxVector::begin((&mut v).bind_lvalue()),
+        CxxVector::end((&mut v).bind_lvalue()),
     ) {
         let mut p: *mut i32 = (*__begin1.iter_deref());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));

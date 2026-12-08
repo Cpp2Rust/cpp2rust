@@ -23,7 +23,7 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!((4usize == ::std::mem::size_of::<i32>()));
     let mut f: Ptr<F> =
-        libcc2rs::malloc_refcount((4usize as usize).wrapping_add(4_usize)).reinterpret_cast::<F>();
+        libcc2rs::c_malloc((4usize as usize).wrapping_add(4_usize)).reinterpret_cast::<F>();
     assert!((!((f).is_null())));
     field!(f, n).write(4);
     {
@@ -49,9 +49,9 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!((((array_elem!(f, tail, 1).read()) as i32) == ('y' as i32)));
-    libcc2rs::free_refcount((f).to_any());
+    libcc2rs::c_free((f).to_any());
     let mut g: Ptr<F> =
-        libcc2rs::malloc_refcount((4usize as usize).wrapping_add(8_usize)).reinterpret_cast::<F>();
+        libcc2rs::c_malloc((4usize as usize).wrapping_add(8_usize)).reinterpret_cast::<F>();
     assert!((!((g).is_null())));
     field!(g, n).write(8);
     {
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     };
     assert!((((array_elem!(g, tail, 6).read()) as i32) == ('g' as i32)));
     assert!((((array_elem!(g, tail, 7).read()) as i32) == ('\0' as i32)));
-    libcc2rs::free_refcount((g).to_any());
+    libcc2rs::c_free((g).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

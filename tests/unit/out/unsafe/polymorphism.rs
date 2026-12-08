@@ -11,16 +11,14 @@ pub unsafe trait Animal {
     unsafe fn bark(&self) -> bool;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Dog {}
 impl Dog {
     pub unsafe fn constructor_1(this: *mut Self) {}
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {

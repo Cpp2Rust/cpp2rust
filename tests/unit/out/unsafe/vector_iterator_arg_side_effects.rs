@@ -14,83 +14,75 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3, 4,]) }).bind_parameter_object(),)
     ));
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     {
         it.iter_inc();
     };
-    let mut r: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::erase(
+    let mut r: RandomAccessIterator<i32> = CxxVector::erase(
         (&mut v).bind_lvalue(),
-        <UnsafeRandomAccessIterator<i32>>::from(it.iter_post_inc()),
+        <RandomAccessIterator<i32>>::from(it.iter_post_inc()),
     );
     assert!(((*r.iter_deref()) == (3)));
-    assert!(((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
-    let mut it2: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
+    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
+    let mut it2: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     {
         r = {
             let mut __tmp_0: i32 = 9;
-            UnsafeCxxVector::insert_rvalue(
+            CxxVector::insert_rvalue(
                 (&mut v).bind_lvalue(),
-                <UnsafeRandomAccessIterator<i32>>::from(it2.iter_post_inc()),
+                <RandomAccessIterator<i32>>::from(it2.iter_post_inc()),
                 (&mut __tmp_0).bind_rvalue(),
             )
         };
     };
     assert!(
         (((*r.iter_deref()) == (9))
-            && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)))
-            && ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)))
+            && ((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
     );
-    let c: *const UnsafeCxxVector<i32> = &v;
+    let c: *const CxxVector<i32> = &v;
     let mut i: i32 = 1;
     assert!(
-        ((*UnsafeCxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))) == (1))
+        ((*CxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))) == (1))
             && ((i) == (2))
     );
-    object!(w, UnsafeCxxVector<i32>, |w| Constructor::constructor(
+    object!(w, CxxVector<i32>, |w| Constructor::constructor(
         (w),
-        ((&mut { UnsafeCxxInitializerList::new([10, 20, 30, 40,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([10, 20, 30, 40,]) }).bind_parameter_object(),)
     ));
-    let mut a: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut w).bind_lvalue());
-    let ra: *mut UnsafeRandomAccessIterator<i32> = &mut (*{
+    let mut a: RandomAccessIterator<i32> = CxxVector::end((&mut w).bind_lvalue());
+    let ra: *mut RandomAccessIterator<i32> = &mut (*{
         a.iter_add_assign(-3_isize);
         &mut a
     });
-    assert!(
-        ((ra) == (&mut a as *mut UnsafeRandomAccessIterator<i32>)) && ((*a.iter_deref()) == (20))
-    );
-    let rb: *mut UnsafeRandomAccessIterator<i32> = &mut (*{
+    assert!(((ra) == (&mut a as *mut RandomAccessIterator<i32>)) && ((*a.iter_deref()) == (20)));
+    let rb: *mut RandomAccessIterator<i32> = &mut (*{
         a.iter_inc();
         &mut a
     });
-    assert!(
-        ((rb) == (&mut a as *mut UnsafeRandomAccessIterator<i32>)) && ((*a.iter_deref()) == (30))
-    );
-    let rc: *mut UnsafeRandomAccessIterator<i32> = &mut (*{
+    assert!(((rb) == (&mut a as *mut RandomAccessIterator<i32>)) && ((*a.iter_deref()) == (30)));
+    let rc: *mut RandomAccessIterator<i32> = &mut (*{
         a.iter_dec();
         &mut a
     });
-    assert!(
-        ((rc) == (&mut a as *mut UnsafeRandomAccessIterator<i32>)) && ((*a.iter_deref()) == (20))
-    );
-    let rd: *mut UnsafeRandomAccessIterator<i32> = &mut (*{
+    assert!(((rc) == (&mut a as *mut RandomAccessIterator<i32>)) && ((*a.iter_deref()) == (20)));
+    let rd: *mut RandomAccessIterator<i32> = &mut (*{
         a.iter_add_assign(2_isize);
         &mut a
     });
-    assert!(
-        ((rd) == (&mut a as *mut UnsafeRandomAccessIterator<i32>)) && ((*a.iter_deref()) == (40))
-    );
-    let mut b: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut w).bind_lvalue());
+    assert!(((rd) == (&mut a as *mut RandomAccessIterator<i32>)) && ((*a.iter_deref()) == (40)));
+    let mut b: RandomAccessIterator<i32> = CxxVector::begin((&mut w).bind_lvalue());
     let mut x: i32 = (*(*{
         b.iter_inc();
         &mut b
     })
     .iter_deref());
     assert!(((x) == (20)));
-    let mut k: UnsafeRandomAccessIterator<i32> = (*{
+    let mut k: RandomAccessIterator<i32> = (*{
         b.iter_inc();
         &mut b
     })

@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 pub struct MoveOnly {
@@ -26,8 +25,7 @@ impl MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<ConstMove >)]
 #[constructor(constructor_3, RvalueRef<Const<ConstMove >>)]
@@ -53,8 +51,7 @@ impl Default for ConstMove {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
 #[constructor(constructor_3, RvalueRef<ThrowingMove >)]
@@ -84,8 +81,7 @@ impl ThrowingMove {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
 #[constructor(constructor_3, RvalueRef<NoexceptMove >)]
@@ -157,18 +153,18 @@ unsafe fn main_0() -> i32 {
         }) == (5))
     );
     assert!(((e.v) == (0)));
-    object!(vec_, UnsafeCxxVector<MoveOnly>, |vec_| {
+    object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
         (temporary!(MoveOnly::constructor_1(7))).bind_rvalue(),
     );
     object!(f, MoveOnly::constructor_1(8));
-    UnsafeCxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut f).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut vec_).bind_lvalue(), (&mut f).bind_rvalue());
     assert!(
-        (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (7))
-            && (((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8))
+        (((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (7))
+            && (((*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).v) == (8))
     );
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::default();
@@ -193,17 +189,17 @@ unsafe fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
-    object!(nv, UnsafeCxxVector<NoexceptMove>, |nv| {
+    object!(nv, CxxVector<NoexceptMove>, |nv| {
         DefaultConstructible::default_constructor((nv))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut nv).bind_lvalue(),
         (temporary!(NoexceptMove::constructor_1(4))).bind_rvalue(),
     );
     assert!(
-        ((((*UnsafeCxxVector::element((&mut nv).bind_lvalue(), 0_usize)).v) == (4))
-            && (((*UnsafeCxxVector::element((&mut nv).bind_lvalue(), 0_usize)).moves) == (1)))
-            && (((*UnsafeCxxVector::element((&mut nv).bind_lvalue(), 0_usize)).copies) == (0))
+        ((((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).v) == (4))
+            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).moves) == (1)))
+            && (((*CxxVector::element((&mut nv).bind_lvalue(), 0_usize)).copies) == (0))
     );
     return 0;
 }

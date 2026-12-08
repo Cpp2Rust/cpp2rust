@@ -52,7 +52,7 @@ fn main_0() -> i32 {
         None => Ptr::null(),
     };
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([0_i8; 32])));
-    let mut n: usize = libcc2rs::fread_refcount(
+    let mut n: usize = libcc2rs::c_fread(
         (buf.decay()).to_any(),
         1_usize,
         ::std::mem::size_of::<[i8; 32]>(),

@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Swappable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Swappable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRef<MoveOnly >)]
 pub struct MoveOnly {
@@ -37,7 +36,7 @@ impl MoveAssignable for MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, Destructible, Conversions)]
+#[derive(CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 pub struct ConstMoveAssign {
     pub mark: i32,
@@ -108,16 +107,16 @@ unsafe fn main_0() -> i32 {
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
-    object!(vec_, UnsafeCxxVector<MoveOnly>, |vec_| {
+    object!(vec_, CxxVector<MoveOnly>, |vec_| {
         DefaultConstructible::default_constructor((vec_))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut vec_).bind_lvalue(),
         (temporary!(MoveOnly::constructor_1(7))).bind_rvalue(),
     );
     object!(d, MoveOnly::constructor_1(8));
-    assign!((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
-    assert!((((*UnsafeCxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8)));
+    assign!((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) = RvalueRef(d));
+    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();

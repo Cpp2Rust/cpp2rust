@@ -66,11 +66,9 @@ mod reference;
 pub use reference::*;
 
 mod conversion;
-pub mod overload;
-pub use conversion::{Constructor, ConstructorUnsafe};
-pub use overload::{
-    ConstructibleFrom, ConstructibleFromUnsafe, Conversions, ConversionsUnsafe, ConvertibleTo,
-    ConvertibleToUnsafe,
+pub use conversion::{
+    Argument, ArgumentUnsafe, Arguments, ArgumentsUnsafe, AssignableFrom, AssignableFromUnsafe,
+    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe,
 };
 
 mod initialization;
@@ -138,7 +136,7 @@ mod format;
 pub use format::*;
 
 pub use libcc2rs_macros::{
-    ByteRepr, Conversions, ConversionsUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
     CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, CppRecord,
     CppRecordUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
     DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
@@ -155,9 +153,12 @@ pub use libcc2rs_macros::{
 // uses them, so that it reads like that of the refcount model.
 #[allow(clippy::unsafe_removed_from_name)]
 pub mod unsafe_model {
+    pub use crate::ArgumentUnsafe as Argument;
+    pub use crate::ArgumentsUnsafe as Arguments;
+    pub use crate::AssignableFromUnsafe as AssignableFrom;
+    pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
     pub use crate::BindToUnsafe as BindTo;
     pub use crate::BindUnsafe as Bind;
-    pub use crate::BooleanTestableUnsafe as BooleanTestable;
     pub use crate::BrotliDecoderCreateInstance_unsafe as BrotliDecoderCreateInstance;
     pub use crate::BrotliDecoderDecompress_unsafe as BrotliDecoderDecompress;
     pub use crate::BrotliDecoderDecompressStream_unsafe as BrotliDecoderDecompressStream;
@@ -167,32 +168,44 @@ pub mod unsafe_model {
     pub use crate::BrotliEncoderCompress_unsafe as BrotliEncoderCompress;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
-    pub use crate::ConversionsUnsafe as Conversions;
-    pub use crate::ConvertibleToUnsafe as ConvertibleTo;
+    pub use crate::ConstructorsUnsafe as Constructors;
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
+    pub use crate::CppBidirectionalIteratorUnsafe as CppBidirectionalIterator;
+    pub use crate::CppInputIteratorUnsafe as CppInputIterator;
+    pub use crate::CppIteratorUnsafe as CppIterator;
+    pub use crate::CppRandomAccessIteratorUnsafe as CppRandomAccessIterator;
     pub use crate::CppRecordUnsafe as CppRecord;
     pub use crate::CvUnsafe as Cv;
+    pub use crate::CxxInitializerListUnsafe as CxxInitializerList;
+    pub use crate::CxxStdAllocatorUnsafe as CxxStdAllocator;
+    pub use crate::CxxVectorUnsafe as CxxVector;
     pub use crate::DefaultConstructibleUnsafe as DefaultConstructible;
     pub use crate::DefaultInitializableUnsafe as DefaultInitializable;
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::EqualityComparableUnsafe as EqualityComparable;
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
+    pub use crate::ForwardIteratorUnsafe as ForwardIterator;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
+    pub use crate::InputIteratorUnsafe as InputIterator;
     pub use crate::LessEqualComparableUnsafe as LessEqualComparable;
     pub use crate::LessThanComparableUnsafe as LessThanComparable;
     pub use crate::LvalueRefUnsafe as LvalueRef;
+    pub use crate::MapNodeUnsafe as MapNode;
+    pub use crate::MapUnsafe as Map;
     pub use crate::MemberwiseUnsafe as Memberwise;
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
     pub use crate::MoveConstructibleUnsafe as MoveConstructible;
     pub use crate::NotEqualComparableUnsafe as NotEqualComparable;
+    pub use crate::OutputIteratorUnsafe as OutputIterator;
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerUnsafe as Pointer;
+    pub use crate::RandomAccessIteratorUnsafe as RandomAccessIterator;
     pub use crate::RvalueRefUnsafe as RvalueRef;
     pub use crate::SwappableUnsafe as Swappable;
     pub use crate::ThreeWayComparableUnsafe as ThreeWayComparable;
@@ -210,6 +223,16 @@ pub mod unsafe_model {
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::assign_unsafe as assign;
+    pub use crate::c_calloc_unsafe as c_calloc;
+    pub use crate::c_fread_unsafe as c_fread;
+    pub use crate::c_free_unsafe as c_free;
+    pub use crate::c_fwrite_unsafe as c_fwrite;
+    pub use crate::c_malloc_unsafe as c_malloc;
+    pub use crate::c_realloc_unsafe as c_realloc;
+    pub use crate::c_stderr_unsafe as c_stderr;
+    pub use crate::c_stdin_unsafe as c_stdin;
+    pub use crate::c_stdout_unsafe as c_stdout;
+    pub use crate::c_strdup_unsafe as c_strdup;
     pub use crate::cerr_unsafe as cerr;
     pub use crate::cin_unsafe as cin;
     pub use crate::comparisons_unsafe as comparisons;

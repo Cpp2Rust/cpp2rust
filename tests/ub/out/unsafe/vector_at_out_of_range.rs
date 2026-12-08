@@ -14,12 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
-    let mut idx: usize = UnsafeCxxVector::size((&mut v).bind_lvalue_const());
-    let mut p: *mut i32 = (&mut *UnsafeCxxVector::at((&mut v).bind_lvalue(), idx));
+    let mut idx: usize = CxxVector::size((&mut v).bind_lvalue_const());
+    let mut p: *mut i32 = (&mut *CxxVector::at((&mut v).bind_lvalue(), idx));
     return (((p).is_null()) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

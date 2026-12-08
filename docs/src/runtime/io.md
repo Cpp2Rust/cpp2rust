@@ -14,21 +14,22 @@ values over descriptors 0, 1, and 2, returned by `c_stdin`, `c_stdout`, and
 `c_stderr`. `CFile` does no buffering at present: every read or write on it is a
 system call on the descriptor.
 
-In the unsafe model streams stay raw: `stdin_unsafe`, `stdout_unsafe`, and
-`stderr_unsafe` return the process's `*mut libc::FILE` handles, whose symbol
-names differ per platform (`stdin` on Linux, `__stdinp` on macOS).
+In the unsafe model streams stay raw: `c_stdin_unsafe`, `c_stdout_unsafe`, and
+`c_stderr_unsafe`, which `unsafe_model` exports as `c_stdin`, `c_stdout`, and
+`c_stderr`, return the process's `*mut libc::FILE` handles, whose symbol names
+differ per platform (`stdin` on Linux, `__stdinp` on macOS).
 
 `fread` and `fwrite` exist in both models as named functions, because translated
 programs take their address:
 
 ```rust
-pub fn fread_refcount(
+pub fn c_fread(
     a0: AnyPtr,
     a1: usize,
     a2: usize,
     a3: Ptr<CFile>,
 ) -> usize;
-pub unsafe fn fread_unsafe(
+pub unsafe fn c_fread_unsafe(
     a0: *mut c_void,
     a1: usize,
     a2: usize,

@@ -9,8 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Swappable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
@@ -59,8 +58,7 @@ impl Default for Tracked {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Pair {
@@ -88,8 +86,7 @@ impl Default for Pair {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Arrays {
@@ -128,9 +125,8 @@ thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Conversions,
+    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
 )]
-#[conversions(copy)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyOnly >>)]
 #[byte_size(4)]
@@ -163,8 +159,6 @@ impl CopyAssignable for CopyOnly {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct CopyOnlyPair {
     #[offset(0)]
@@ -186,8 +180,7 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultConstructible, Swappable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Moved >>)]
 #[constructor(constructor_3, RvalueRef<Moved >)]
@@ -236,8 +229,6 @@ impl Destructible for Moved {
 }
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct MovedPair {
     #[offset(0)]
@@ -269,8 +260,7 @@ pub fn swapped_once_6() -> bool {
 }
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Owner {

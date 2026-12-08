@@ -6,15 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -26,8 +24,7 @@ pub struct Writer {
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct JPEGData {
@@ -77,6 +74,10 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     CxxVector::end((__tmp_3.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
+                    |__dst, __src| {
+                        let (__return, (__arg0,)) = (__dst, (__src,));
+                        __return.write((__arg0.read()));
+                    },
                 );
             };
             __tmp_3.as_pointer()
@@ -116,6 +117,10 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     head.decay(),
                     head.decay().offset((3) as isize),
+                    |__dst, __src| {
+                        let (__return, (__arg0,)) = (__dst, (__src,));
+                        __return.write((__arg0.read()));
+                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -143,8 +148,7 @@ pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
         (CxxVector::front(((comps).clone()).bind_lvalue())).bind_lvalue_const(),
     );
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, i32, i32)]
@@ -347,8 +351,7 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct Bytes {
@@ -380,6 +383,10 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
+                    |__dst, __src| {
+                        let (__return, (__arg0,)) = (__dst, (__src,));
+                        __return.write((__arg0.read()));
+                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -391,8 +398,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         )
     };
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -422,9 +428,8 @@ thread_local!(
     pub static all_counted_16: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -465,6 +470,10 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                     CxxVector::end((__v.as_pointer()).bind_lvalue()),
                     ({ (*p.borrow()).clone() }),
                     (*p.borrow()).offset((3) as isize),
+                    |__dst, __src| {
+                        let (__return, (__arg0,)) = (__dst, (__src,));
+                        __return.write((__arg0.read()));
+                    },
                 );
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

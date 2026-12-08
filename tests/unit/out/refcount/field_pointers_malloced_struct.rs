@@ -6,8 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct S {
     #[offset(0)]
@@ -28,7 +27,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: Ptr<S> = libcc2rs::calloc_refcount(1_usize, 12usize).reinterpret_cast::<S>();
+    let mut s: Ptr<S> = libcc2rs::c_calloc(1_usize, 12usize).reinterpret_cast::<S>();
     assert!(!((s).is_null()));
     field!(s, b).write(1);
     let __rhs = ({ bump_0((s).clone()) });
@@ -72,7 +71,7 @@ fn main_0() -> i32 {
     assert!(
         ((s.with(|__s| __s.a) == 18) && (s.with(|__s| __s.b) == 13)) && (s.with(|__s| __s.c) == 99)
     );
-    libcc2rs::free_refcount((s).to_any());
+    libcc2rs::c_free((s).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

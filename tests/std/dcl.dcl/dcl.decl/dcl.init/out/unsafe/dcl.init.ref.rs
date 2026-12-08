@@ -16,8 +16,7 @@ pub unsafe fn test_0() {
     assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p5_3_reference_to_rvalue_Counter {
     pub count: i32,
 }

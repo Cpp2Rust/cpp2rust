@@ -11,8 +11,7 @@ pub unsafe fn operator_eq_0(_a0: *const Defaulted, _a1: *const Defaulted) -> boo
     return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
@@ -49,8 +48,7 @@ pub unsafe fn operator_eq_2(_a0: *const DefaultedOrd, _a1: *const DefaultedOrd) 
     return (((*_a0).a) == ((*_a1).a));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
@@ -119,8 +117,7 @@ pub unsafe fn operator_add_5(x: *const Inline, y: *const Inline) -> Inline {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inline {
     pub a: i32,
 }
@@ -146,8 +143,7 @@ comparisons!(
     },
 );
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct OutOfLine {
     pub a: i32,
 }
@@ -185,8 +181,7 @@ pub unsafe fn operator_eq_10(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool 
     return (((*x).v as i64) == ((*y).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
@@ -218,8 +213,7 @@ pub unsafe fn operator_lt_12(x: *const Tmpl_long_, y: *const Tmpl_long_) -> bool
     return (((*x).v) < ((*y).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
@@ -251,8 +245,7 @@ pub unsafe fn operator_eq_13(
     return (((*_a0).v) == ((*_a1).v));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }

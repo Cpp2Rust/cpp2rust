@@ -18,15 +18,12 @@ fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ByteRepr,
-    T4: MoveAssignable + ZeroInitialization,
+    T4: AssignableFrom<LvalueRef<T3>>,
 >(
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2
-where
-    LvalueRef<T3>: ConvertibleTo<T4>,
-{
+) -> T2 {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
@@ -34,11 +31,7 @@ where
         __first.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        object!(__value, T4, |__this| ConvertibleTo::convert(
-            LvalueRef::<T3>::bind(__first.borrow().iter_deref()),
-            __this
-        ));
-        MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
+        T4::assign_from(__out.iter_deref(), __first.borrow().iter_deref());
         __first.borrow_mut().iter_inc();
         __out.iter_inc();
     }

@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut fp: *mut ::libc::FILE = libcc2rs::stdout_unsafe();
+    let mut fp: *mut ::libc::FILE = c_stdout();
     let mut p: *mut ::libc::c_void = (fp as *mut ::libc::c_void);
     let mut fp2: *mut ::libc::FILE = (p as *mut ::libc::FILE);
     assert!(((fp) == (fp2)));

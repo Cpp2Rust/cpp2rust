@@ -10,18 +10,18 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    object!(pairs, UnsafeCxxVector<(Option<Box<i32>>, i32)>, |pairs| {
+    object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
-    UnsafeCxxVector::insert_rvalue(
+    CxxVector::insert_rvalue(
         (&mut pairs).bind_lvalue(),
-        <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(UnsafeCxxVector::end(
+        <RandomAccessIterator<(Option<Box<i32>>, i32)>>::from(CxxVector::end(
             (&mut pairs).bind_lvalue(),
         )),
         (&mut source).bind_rvalue(),
     );
     assert!(
-        ((*(*UnsafeCxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
@@ -33,12 +33,12 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    object!(pairs, UnsafeCxxVector<(Option<Box<i32>>, i32)>, |pairs| {
+    object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*(*UnsafeCxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
+        ((*(*CxxVector::element((&mut pairs).bind_lvalue(), 0_usize))
             .0
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))

@@ -12,8 +12,7 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -46,8 +45,7 @@ impl Movable {
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct Holder {

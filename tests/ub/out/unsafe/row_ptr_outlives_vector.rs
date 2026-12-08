@@ -8,22 +8,26 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
-    object!(rows, UnsafeCxxVector<UnsafeCxxVector<i32>>, |rows| {
+    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
         Constructor::constructor(
             (rows),
             ((&mut {
-                UnsafeCxxInitializerList::new({
-                    let mut __v: [UnsafeCxxVector<i32>; 2] = ZeroInitialization::zero_init();
+                CxxInitializerList::new({
+                    let mut __v: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
                     {
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[0]),
-                            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                                .bind_parameter_object(),),
+                            (
+                                (&mut { CxxInitializerList::new([1, 2, 3]) })
+                                    .bind_parameter_object(),
+                            ),
                         );
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[1]),
-                            ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) })
-                                .bind_parameter_object(),),
+                            (
+                                (&mut { CxxInitializerList::new([4, 5, 6]) })
+                                    .bind_parameter_object(),
+                            ),
                         );
                     };
                     __v
@@ -32,8 +36,8 @@ pub unsafe fn second_row_0() -> *mut i32 {
                 .bind_parameter_object(),),
         )
     });
-    return UnsafeCxxVector::data(
-        (&mut *UnsafeCxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
+    return CxxVector::data(
+        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
     );
 }
 pub fn main() {

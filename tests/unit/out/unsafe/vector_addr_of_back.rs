@@ -14,20 +14,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(outer, UnsafeCxxVector<UnsafeCxxVector<i32>>, |outer| {
+    object!(outer, CxxVector<CxxVector<i32>>, |outer| {
         DefaultConstructible::default_constructor((outer))
     });
-    object!(inner, UnsafeCxxVector<i32>, |inner| {
+    object!(inner, CxxVector<i32>, |inner| {
         DefaultConstructible::default_constructor((inner))
     });
-    UnsafeCxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
-    let mut sink: *mut UnsafeCxxVector<i32> =
-        (&mut *UnsafeCxxVector::back((&mut outer).bind_lvalue()));
-    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
-    let mut p: *mut UnsafeCxxVector<UnsafeCxxVector<i32>> =
-        (&mut outer as *mut UnsafeCxxVector<UnsafeCxxVector<i32>>);
-    sink = (&mut *UnsafeCxxVector::back((p).bind_lvalue()));
-    assert!(((UnsafeCxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
+    CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
+    let mut sink: *mut CxxVector<i32> = (&mut *CxxVector::back((&mut outer).bind_lvalue()));
+    assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
+    let mut p: *mut CxxVector<CxxVector<i32>> = (&mut outer as *mut CxxVector<CxxVector<i32>>);
+    sink = (&mut *CxxVector::back((p).bind_lvalue()));
+    assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

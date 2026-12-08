@@ -15,8 +15,7 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]
@@ -701,14 +700,20 @@ fn main_0() -> i32 {
                 .as_pointer(),)
                 {
                     (__tmp_58,) => {
-                        ConstructibleFrom::construct(
-                            (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_58.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        ConstructibleFrom::construct(
-                            (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_58.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
+                        {
+                            let (__return, (__arg0,)) = (
+                                (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
+                                ((*__tmp_58.upgrade().deref()).0.as_pointer(),),
+                            );
+                            __return.write((__arg0.read()));
+                        };
+                        {
+                            let (__return, (__arg0,)) = (
+                                (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
+                                ((*__tmp_58.upgrade().deref()).1.as_pointer(),),
+                            );
+                            __return.write((__arg0.read()));
+                        };
                     }
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

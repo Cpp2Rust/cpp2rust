@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn foo_0(mut a0: UnsafeRandomAccessIterator<i32>) {}
+pub unsafe fn foo_0(mut a0: RandomAccessIterator<i32>) {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -15,11 +15,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
         (4_usize,)
     ));
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut vec_).bind_lvalue());
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut vec_).bind_lvalue());
     foo_0((it).clone());
     return 0;
 }

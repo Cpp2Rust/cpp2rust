@@ -187,7 +187,7 @@ fn main_0() -> i32 {
                 }
             } == 0)
         );
-        libcc2rs::free_refcount((path).to_any());
+        libcc2rs::c_free((path).to_any());
         assert!(
             (match Ptr::<i8>::from_string_literal(b"unlink-\xfe.tmp")
                 .with_c_bytes(|__path| nix::unistd::unlink(__path))

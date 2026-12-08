@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, f64)> = Map::new();
     {
         let mut i: i32 = 0;
         let mut k: i32 = 100;

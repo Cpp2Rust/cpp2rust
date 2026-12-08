@@ -101,14 +101,20 @@ pub fn test_2() {
         converted,
         (Value<i64>, Value<Option<Value<i32>>>),
         |converted| {
-            ConstructibleFrom::construct(
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-            );
-            ConstructibleFrom::construct(
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-            );
+            {
+                let (__return, (__arg0,)) = (
+                    (converted.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*source.borrow()).0.as_pointer(),),
+                );
+                __return.write(((__arg0.read()) as i64));
+            };
+            {
+                let (__return, (__arg0,)) = (
+                    (converted.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*source.borrow()).1.as_pointer(),),
+                );
+                __return.write(__arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+            };
         }
     );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
@@ -127,24 +133,22 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     {
-        object!(__first, i64, |__this| ConvertibleTo::convert(
-            RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),
-            __this
-        ));
-        object!(__second, Option<Value<i32>>, |__this| {
-            ConvertibleTo::convert(
-                RvalueRef::<Option<Value<i32>>>::bind((*source.borrow()).1.as_pointer()),
-                __this,
-            )
-        });
-        MoveAssignable::move_assign(
-            (*target.borrow()).0.as_pointer(),
-            __first.as_pointer().bind_rvalue(),
-        );
-        MoveAssignable::move_assign(
-            (*target.borrow()).1.as_pointer(),
-            __second.as_pointer().bind_rvalue(),
-        );
+        {
+            let (__lhs, __arg0) = (
+                (*target.borrow()).0.as_pointer(),
+                (*source.borrow()).0.as_pointer(),
+            );
+            __lhs.write(((__arg0.read()) as i64));
+        };
+        {
+            let (__lhs, __arg0) = (
+                (*target.borrow()).1.as_pointer(),
+                (*source.borrow()).1.as_pointer(),
+            );
+            __lhs.with_mut(|__b0| {
+                (*__b0) = __arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            });
+        };
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));

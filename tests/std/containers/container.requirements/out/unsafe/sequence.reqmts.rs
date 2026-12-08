@@ -8,9 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio >>, i32 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
@@ -51,25 +49,29 @@ pub unsafe fn test_0() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    object!(longs, UnsafeCxxVector<i64>, |longs| {
+    object!(longs, CxxVector<i64>, |longs| {
         DefaultConstructible::default_constructor((longs))
     });
-    UnsafeCxxVector::insert_iterators(
+    CxxVector::insert_iterators(
         (&mut longs).bind_lvalue(),
-        <UnsafeRandomAccessIterator<i64>>::from(UnsafeCxxVector::end((&mut longs).bind_lvalue())),
+        <RandomAccessIterator<i64>>::from(CxxVector::end((&mut longs).bind_lvalue())),
         ratios.as_mut_ptr(),
         ratios.as_mut_ptr().offset((2) as isize),
+        |__dst, __src| {
+            let (__return, (__arg0,)) = (__dst, (__src,));
+            __return.write(
+                (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__arg0))
+                    as i64),
+            );
+        },
     );
     assert!(
-        ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
-            && ((*UnsafeCxxVector::element((&mut longs).bind_lvalue(), 1_usize)) == (2_i64))
+        ((*CxxVector::element((&mut longs).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*CxxVector::element((&mut longs).bind_lvalue(), 1_usize)) == (2_i64))
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i16, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i16 )]
-#[conversion_function(to_i64, LvalueRef<Const<p38_insert_range_best_conversion_function_Level >>, i64 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
@@ -86,18 +88,25 @@ pub unsafe fn test_1() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    object!(ints, UnsafeCxxVector<i32>, |ints| {
+    object!(ints, CxxVector<i32>, |ints| {
         DefaultConstructible::default_constructor((ints))
     });
-    UnsafeCxxVector::insert_iterators(
+    CxxVector::insert_iterators(
         (&mut ints).bind_lvalue(),
-        <UnsafeRandomAccessIterator<i32>>::from(UnsafeCxxVector::end((&mut ints).bind_lvalue())),
+        <RandomAccessIterator<i32>>::from(CxxVector::end((&mut ints).bind_lvalue())),
         levels.as_mut_ptr(),
         levels.as_mut_ptr().offset((2) as isize),
+        |__dst, __src| {
+            let (__return, (__arg0,)) = (__dst, (__src,));
+            __return.write(
+                (p38_insert_range_best_conversion_function_Level::to_i16(&raw const (*__arg0))
+                    as i32),
+            );
+        },
     );
     assert!(
-        ((*UnsafeCxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))
-            && ((*UnsafeCxxVector::element((&mut ints).bind_lvalue(), 1_usize)) == (4))
+        ((*CxxVector::element((&mut ints).bind_lvalue(), 0_usize)) == (3))
+            && ((*CxxVector::element((&mut ints).bind_lvalue(), 1_usize)) == (4))
     );
 }
 pub fn main() {

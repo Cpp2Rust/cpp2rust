@@ -34,7 +34,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: *mut S = (libcc2rs::calloc_unsafe(1_usize, ::std::mem::size_of::<S>()) as *mut S);
+    let mut p: *mut S = (c_calloc(1_usize, ::std::mem::size_of::<S>()) as *mut S);
     assert!((!((p).is_null())));
     let mut q: *mut S = p;
     (*p).in_.x = 1;
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
         (((((*q).arr[(0) as usize]) == (3)) && (((*q).arr[(1) as usize]) == (4)))
             && (((*q).n) == (1)))
     );
-    libcc2rs::free_unsafe((p as *mut ::libc::c_void));
+    c_free((p as *mut ::libc::c_void));
     let mut s: Node = <Node>::default();
     s.x = 1;
     s.self_ = (&mut s as *mut Node);

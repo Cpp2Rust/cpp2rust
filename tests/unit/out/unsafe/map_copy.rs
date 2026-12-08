@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
+    let mut a: Map<i32, (i32, i32)> = Map::new();
     {
         let mut __tmp_0: i32;
         (*{
@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
             &raw mut (*a.subscript_move(&mut __tmp_0, || 0_i32))
         }) = 10
     };
-    object!(b, UnsafeMap<i32, (i32, i32)> , |b| CopyConstructible::copy_constructor((b), (&raw const *& mut a ).bind_lvalue_const()) );
+    object!(b, Map<i32, (i32, i32)> , |b| CopyConstructible::copy_constructor((b), (&raw const *& mut a ).bind_lvalue_const()) );
     {
         let mut __tmp_1: i32;
         (*{
@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
             }) == (10))
         )
     };
-    let mut x: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
+    let mut x: Map<i32, (i32, i32)> = Map::new();
     {
         let mut __tmp_3: i32;
         (*{
@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
             &raw mut (*x.subscript_move(&mut __tmp_3, || 0_i32))
         }) = 3
     };
-    object!(y, UnsafeMap<i32, (i32, i32)> , |y| CopyConstructible::copy_constructor((y), (&raw const *& mut x ).bind_lvalue_const()) );
+    object!(y, Map<i32, (i32, i32)> , |y| CopyConstructible::copy_constructor((y), (&raw const *& mut x ).bind_lvalue_const()) );
     {
         let mut __tmp_4: i32;
         (*{

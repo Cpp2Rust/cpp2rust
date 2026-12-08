@@ -14,17 +14,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v1, UnsafeCxxVector<UnsafeCxxVector<i32>>, |v1| {
+    object!(v1, CxxVector<CxxVector<i32>>, |v1| {
         DefaultConstructible::default_constructor((v1))
     });
-    object!(v2, UnsafeCxxVector<i32>, |v2| Constructor::constructor(
+    object!(v2, CxxVector<i32>, |v2| Constructor::constructor(
         (v2),
-        ((&mut { UnsafeCxxInitializerList::new([1,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1,]) }).bind_parameter_object(),)
     ));
-    UnsafeCxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
+    CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!(
-        ((*UnsafeCxxVector::at(
-            (&mut *UnsafeCxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),
+        ((*CxxVector::at(
+            (&mut *CxxVector::back((&mut v1).bind_lvalue())).bind_lvalue(),
             0_usize
         )) == (1))
     );

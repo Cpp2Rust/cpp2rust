@@ -18,16 +18,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut fn1: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
-        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fread_refcount);
+        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fread);
     assert!(
         ({ (fn1).clone() } == {
-            FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fread_refcount)
+            FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fread)
         })
     );
     assert!(!((fn1).is_null()));
-    let mut fn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> =
-        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fread_refcount)
-            .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
+    let mut fn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> = FnPtr::<
+        fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize,
+    >::new(c_fread)
+    .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
     assert!(({ (fn1).clone() } == { fn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() }));
     let mut f3: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> = FnPtr::<
         fn(Ptr<i8>, usize, usize, AnyPtr) -> usize,
@@ -58,7 +59,7 @@ fn main_0() -> i32 {
             (__tmp_0).clone()
         };
         let mut n: usize =
-            libcc2rs::fread_refcount((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
+            libcc2rs::c_fread((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
         assert!((n == 10_usize));
         {
             let mut i: i32 = 0;
@@ -133,16 +134,17 @@ fn main_0() -> i32 {
         };
     }
     let mut gn1: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
-        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fwrite_refcount);
+        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fwrite);
     assert!(
         ({ (gn1).clone() } == {
-            FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fwrite_refcount)
+            FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(c_fwrite)
         })
     );
     assert!(!((gn1).is_null()));
-    let mut gn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> =
-        FnPtr::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>::new(libcc2rs::fwrite_refcount)
-            .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
+    let mut gn2: FnPtr<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize> = FnPtr::<
+        fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize,
+    >::new(c_fwrite)
+    .cast::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>();
     assert!(({ (gn1).clone() } == { gn2.cast::<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize>() }));
     let mut g3: FnPtr<fn(AnyPtr, usize, usize, Ptr<CFile>) -> usize> =
         FnPtr::<fn(Ptr<i8>, usize, usize, AnyPtr) -> usize>::new(my_alternative_fwrite_1)
@@ -170,7 +172,7 @@ fn main_0() -> i32 {
             (__tmp_2).clone()
         };
         let mut n: usize =
-            libcc2rs::fwrite_refcount((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
+            libcc2rs::c_fwrite((buf.decay()).to_any(), 1_usize, 10_usize, (stream).clone());
         assert!((n == 10_usize));
         {
             let __r = stream.with(|__f| __f.close());

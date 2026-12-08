@@ -8,10 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_libcc_char, LvalueRef<Const<S >>, libc::c_char )]
-#[conversion_function(to_u8, LvalueRef<Const<S >>, u8 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,
 }
@@ -24,10 +21,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i64_1, LvalueRef<Const<T >>, i64 )]
-#[conversion_function(to_i64_2, LvalueRef<Const<T >>, i64 )]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct T {
     pub v: i32,
 }

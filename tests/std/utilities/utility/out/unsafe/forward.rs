@@ -14,8 +14,7 @@ pub unsafe fn test_0() {
     assert!(((source) == (1)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
@@ -35,21 +34,20 @@ pub unsafe fn test_1() {
     assert!(((other.x) == (3)) && ((other.y) == (4)));
     object!(
         points,
-        UnsafeCxxVector<p9_move_trivially_copyable_Point>,
+        CxxVector<p9_move_trivially_copyable_Point>,
         |points| DefaultConstructible::default_constructor((points))
     );
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    UnsafeCxxVector::push_back_rvalue((&mut points).bind_lvalue(), (&mut element).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut points).bind_lvalue(), (&mut element).bind_rvalue());
     assert!(
-        (((*UnsafeCxxVector::element((&mut points).bind_lvalue(), 0_usize)).x) == (5))
-            && (((*UnsafeCxxVector::element((&mut points).bind_lvalue(), 0_usize)).y) == (6))
+        (((*CxxVector::element((&mut points).bind_lvalue(), 0_usize)).x) == (5))
+            && (((*CxxVector::element((&mut points).bind_lvalue(), 0_usize)).y) == (6))
     );
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
 pub struct p10_move_constructor_A {
@@ -73,12 +71,12 @@ pub unsafe fn test_2() {
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
-    object!(values, UnsafeCxxVector<p10_move_constructor_A>, |values| {
+    object!(values, CxxVector<p10_move_constructor_A>, |values| {
         DefaultConstructible::default_constructor((values))
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
-    UnsafeCxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
-    assert!((((*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)).value) == (2)));
+    CxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
+    assert!((((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)).value) == (2)));
     assert!(((element.value) == (0)));
 }
 pub fn main() {

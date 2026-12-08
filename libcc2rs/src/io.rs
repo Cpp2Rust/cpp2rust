@@ -114,7 +114,7 @@ pub fn istream_get(file: &mut std::fs::File) -> i32 {
     }
 }
 
-pub fn fread_refcount(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
+pub fn c_fread(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
     let total = a1.saturating_mul(a2);
     if total == 0 {
         return 0;
@@ -124,7 +124,7 @@ pub fn fread_refcount(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize
     read_bytes / a1
 }
 
-pub fn fwrite_refcount(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
+pub fn c_fwrite(a0: AnyPtr, a1: usize, a2: usize, a3: Ptr<CFile>) -> usize {
     let total = a1.saturating_mul(a2);
     if total == 0 {
         return 0;
@@ -160,28 +160,28 @@ unsafe extern "C" {
 ///
 /// Returns the libc `stdin` handle. The pointer is valid for the process
 /// lifetime.
-pub unsafe fn stdin_unsafe() -> *mut libc::FILE {
+pub unsafe fn c_stdin_unsafe() -> *mut libc::FILE {
     unsafe { LIBC_STDIN }
 }
 
 /// # Safety
 ///
 /// Returns the libc `stdout` handle.
-pub unsafe fn stdout_unsafe() -> *mut libc::FILE {
+pub unsafe fn c_stdout_unsafe() -> *mut libc::FILE {
     unsafe { LIBC_STDOUT }
 }
 
 /// # Safety
 ///
 /// Returns the libc `stderr` handle.
-pub unsafe fn stderr_unsafe() -> *mut libc::FILE {
+pub unsafe fn c_stderr_unsafe() -> *mut libc::FILE {
     unsafe { LIBC_STDERR }
 }
 
 /// # Safety
 ///
 /// Same contract as C's `fwrite`.
-pub unsafe fn fwrite_unsafe(
+pub unsafe fn c_fwrite_unsafe(
     a0: *const ::std::ffi::c_void,
     a1: usize,
     a2: usize,
@@ -193,7 +193,7 @@ pub unsafe fn fwrite_unsafe(
 /// # Safety
 ///
 /// Same contract as C's `fread`.
-pub unsafe fn fread_unsafe(
+pub unsafe fn c_fread_unsafe(
     a0: *mut ::std::ffi::c_void,
     a1: usize,
     a2: usize,

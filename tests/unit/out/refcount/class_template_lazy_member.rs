@@ -6,15 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Point {
     #[offset(0)]
     pub x: i32,
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Box_int_ {
     #[offset(0)]
@@ -25,8 +23,7 @@ impl Box_int_ {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Box_Point_ {
     #[offset(0)]
@@ -38,8 +35,7 @@ impl Box_Point_ {
         return this.with(|__s| __s.val);
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Deduced_int_ {
     #[offset(0)]
@@ -50,8 +46,7 @@ impl Deduced_int_ {
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Deduced_Point_ {
     #[offset(0)]

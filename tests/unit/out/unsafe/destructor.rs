@@ -13,8 +13,6 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct S {}
 impl Destructible for S {
     unsafe fn destroy(this: *mut Self) {
@@ -33,8 +31,6 @@ impl Destructible for S {
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Defaulted {
     #[destroy]
     pub s: S,
@@ -52,8 +48,6 @@ pub struct Defaulted {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct Middle {
     #[destroy]
     pub s: S,
@@ -71,8 +65,6 @@ pub struct Middle {
     Swappable,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct Outer {
     #[destroy]
     pub m: Middle,
@@ -90,8 +82,6 @@ pub struct Outer {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct ArrayMember {
     #[destroy]
     pub items: [S; 3],
@@ -101,8 +91,6 @@ pub struct ArrayMember {
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct EmptyBody {
     pub s: S,
 }
@@ -116,8 +104,6 @@ impl Destructible for EmptyBody {
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Templated_char_ {
     pub v: libc::c_char,
 }
@@ -133,8 +119,6 @@ impl Destructible for Templated_char_ {
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Templated_int_ {
     pub v: i32,
 }
@@ -150,8 +134,6 @@ impl Destructible for Templated_int_ {
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Copied {
     pub v: i32,
 }
@@ -168,8 +150,6 @@ pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct Tagged {
     pub tag: i32,
 }
@@ -193,8 +173,6 @@ impl Destructible for Tagged {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct Ordered {
     #[destroy]
     pub first: Tagged,

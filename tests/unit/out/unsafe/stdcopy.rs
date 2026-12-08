@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
@@ -36,42 +35,41 @@ unsafe fn main_0() -> i32 {
             (&__first).bind_lvalue_const(),
             (&__tmp_0).bind_lvalue_const(),
         ) {
-            object!(__value, i32, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
-                __this
-            ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
+            {
+                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                (*__lhs) = (*__arg0);
+            };
             __first.iter_inc();
             __out.iter_inc();
         }
         __out
     };
-    object!(widened, UnsafeCxxVector<i64>, |widened| {
-        Constructor::constructor((widened), (3_usize, (&mut 0_i64).bind_lvalue_const()))
-    });
+    object!(widened, CxxVector<i64>, |widened| Constructor::constructor(
+        (widened),
+        (3_usize, (&mut 0_i64).bind_lvalue_const())
+    ));
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin((&mut widened).bind_lvalue());
+        let mut __out = CxxVector::begin((&mut widened).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
             (&__tmp_1).bind_lvalue_const(),
         ) {
-            object!(__value, i64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
-                __this
-            ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
+            {
+                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                (*__lhs) = ((*__arg0) as i64);
+            };
             __first.iter_inc();
             __out.iter_inc();
         }
         __out
     };
     assert!(
-        ((*UnsafeCxxVector::element((&mut widened).bind_lvalue(), 0_usize)) == (1_i64))
-            && ((*UnsafeCxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
+        ((*CxxVector::element((&mut widened).bind_lvalue(), 0_usize)) == (1_i64))
+            && ((*CxxVector::element((&mut widened).bind_lvalue(), 2_usize)) == (3_i64))
     );
-    object!(constructed, UnsafeCxxVector<Degrees>, |constructed| {
+    object!(constructed, CxxVector<Degrees>, |constructed| {
         let mut __tmp_2: Degrees = ZeroInitialization::zero_init();
         Constructor::constructor(
             (constructed),
@@ -88,49 +86,50 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin((&mut constructed).bind_lvalue());
+        let mut __out = CxxVector::begin((&mut constructed).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
             (&__tmp_3).bind_lvalue_const(),
         ) {
-            object!(__value, Degrees, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.iter_deref()),
-                __this
-            ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
+            {
+                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                (*__lhs) = {
+                    let mut __v: Degrees = ZeroInitialization::zero_init();
+                    Degrees::constructor_1(&raw mut __v, (*__arg0));
+                    __v
+                };
+            };
             __first.iter_inc();
             __out.iter_inc();
         }
         __out
     };
     assert!(
-        (((*UnsafeCxxVector::element((&mut constructed).bind_lvalue(), 0_usize)).value) == (1))
-            && (((*UnsafeCxxVector::element((&mut constructed).bind_lvalue(), 2_usize)).value)
-                == (3))
+        (((*CxxVector::element((&mut constructed).bind_lvalue(), 0_usize)).value) == (1))
+            && (((*CxxVector::element((&mut constructed).bind_lvalue(), 2_usize)).value) == (3))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
-    object!(floating, UnsafeCxxVector<f64>, |floating| {
+    object!(floating, CxxVector<f64>, |floating| {
         Constructor::constructor((floating), (2_usize, (&mut 0_f64).bind_lvalue_const()))
     });
     {
         let mut __tmp_4 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
-        let mut __out = UnsafeCxxVector::begin((&mut floating).bind_lvalue());
+        let mut __out = CxxVector::begin((&mut floating).bind_lvalue());
         while NotEqualComparable::is_not_equal(
             (&__first).bind_lvalue_const(),
             (&__tmp_4).bind_lvalue_const(),
         ) {
-            object!(__value, f64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i64>::bind(__first.iter_deref()),
-                __this
-            ));
-            MoveAssignable::move_assign(__out.iter_deref(), (&raw mut __value).bind_rvalue());
+            {
+                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                (*__lhs) = ((*__arg0) as f64);
+            };
             __first.iter_inc();
             __out.iter_inc();
         }
         __out
     };
-    assert!(((*UnsafeCxxVector::element((&mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
+    assert!(((*CxxVector::element((&mut floating).bind_lvalue(), 1_usize)) == (8_f64)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1110,11 +1110,11 @@ fn main_0() -> i32 {
             )
         }) != 0)
     );
-    let mut heap: Ptr<S> = libcc2rs::calloc_refcount(1_usize, 40usize).reinterpret_cast::<S>();
+    let mut heap: Ptr<S> = libcc2rs::c_calloc(1_usize, 40usize).reinterpret_cast::<S>();
     assert!((!((heap).is_null())));
     ({ check_struct_3((heap).clone()) });
-    libcc2rs::free_refcount((heap).to_any());
-    let mut raw_: Ptr<u8> = libcc2rs::malloc_refcount(40usize).reinterpret_cast::<u8>();
+    libcc2rs::c_free((heap).to_any());
+    let mut raw_: Ptr<u8> = libcc2rs::c_malloc(40usize).reinterpret_cast::<u8>();
     assert!((!((raw_).is_null())));
     {
         let mut __tmp_5 = { (raw_).to_any() };
@@ -1137,7 +1137,7 @@ fn main_0() -> i32 {
     );
     array_elem!(view, bytes, 3).write(17_u8);
     assert!((((elem!(raw_, (12_usize as usize).wrapping_add(3_usize)).read()) as i32) == 17));
-    libcc2rs::free_refcount((raw_).to_any());
+    libcc2rs::c_free((raw_).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -6,10 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, explicit, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
+#[constructor(constructor_2, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -34,8 +33,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 }
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_constructor)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
@@ -72,9 +70,7 @@ fn main_0() -> i32 {
     ({ test_0() });
     return 0;
 }
-#[derive(
-    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
-)]
+#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
 pub fn __cpp2rust_init_globals() {}

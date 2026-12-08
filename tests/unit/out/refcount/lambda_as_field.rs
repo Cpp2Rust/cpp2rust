@@ -10,8 +10,6 @@ use std::rc::{Rc, Weak};
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
@@ -23,8 +21,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Copyable, Conversions)]
-#[conversions(copy)]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Copyable)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
@@ -36,8 +33,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -52,8 +48,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(0)]
@@ -68,8 +63,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
 }
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_2, RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__ >)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {

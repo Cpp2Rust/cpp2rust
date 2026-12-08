@@ -33,7 +33,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: *mut S = (libcc2rs::calloc_unsafe(
+    let mut s: *mut S = (c_calloc(
         1_usize,
         (::std::mem::size_of::<S>() as usize).wrapping_add(8_usize),
     ) as *mut S);
@@ -57,8 +57,8 @@ unsafe fn main_0() -> i32 {
             (c"abcdefg".as_ptr().cast_mut()).cast_const()
         )) == (0))
     );
-    libcc2rs::free_unsafe((s as *mut ::libc::c_void));
-    let mut t: *mut T = (libcc2rs::malloc_unsafe(
+    c_free((s as *mut ::libc::c_void));
+    let mut t: *mut T = (c_malloc(
         (::std::mem::size_of::<T>() as usize).wrapping_add((::std::mem::size_of::<E>() as usize)),
     ) as *mut T);
     assert!((!((t).is_null())));
@@ -80,7 +80,7 @@ unsafe fn main_0() -> i32 {
             && (((*(*t).a.as_mut_ptr().add((1) as usize)).w) == (20)))
     );
     assert!(((((*t).n) == (3)) && (((*t).cap) == (4))));
-    libcc2rs::free_unsafe((t as *mut ::libc::c_void));
+    c_free((t as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

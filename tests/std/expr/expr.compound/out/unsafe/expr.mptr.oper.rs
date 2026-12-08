@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -36,8 +35,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
@@ -74,8 +72,7 @@ pub unsafe fn test_7() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -106,8 +103,7 @@ pub unsafe fn test_8() {
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Constructors)]
 #[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
 #[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
@@ -130,8 +126,6 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
 #[repr(C)]
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }

@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32>,
+    pub values: CxxVector<i32>,
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -25,22 +24,21 @@ pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
             (&raw mut (*__return).values),
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
         );
     };
     return;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<UnsafeCxxVector<i32>>>) {
-        let values = (values.as_ptr() as *const UnsafeCxxVector<i32>);
+    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<CxxVector<i32>>>) {
+        let values = (values.as_ptr() as *const CxxVector<i32>);
         (&raw mut (*this).last)
-            .write((*UnsafeCxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
+            .write((*CxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
     }
 }
 pub fn main() {

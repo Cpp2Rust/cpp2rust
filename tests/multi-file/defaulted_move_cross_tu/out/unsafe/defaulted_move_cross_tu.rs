@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[derive(Conversions)]
-#[conversions(move)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct S {
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
     pub n: [i32; 2],
 }
 impl S {
@@ -29,23 +28,21 @@ impl S {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct T {
-    pub v: UnsafeCxxVector<i32>,
+    pub v: CxxVector<i32>,
 }
 impl T {
     pub unsafe fn size(this: *const Self) -> i32 {
-        return ((UnsafeCxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
+        return ((CxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
-    return ((((UnsafeCxxVector::size((&(*s).v).bind_lvalue_const())) as i32)
-        + ((*s).n[(0) as usize]))
+    return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32) + ((*s).n[(0) as usize]))
         + ((*s).n[(1) as usize]));
 }
 pub fn main() {
@@ -61,7 +58,7 @@ unsafe fn main_0() -> i32 {
     object!(t, T, |t| {
         Constructor::constructor(
             (&raw mut (*t).v),
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
         );
     });
     assert!(((T::size(&raw const t,)) == (2)));
@@ -75,14 +72,14 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         b,
         RvalueRef::bind(&mut a)
     ));
-    assert!(UnsafeCxxVector::empty((&mut a.v).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut a.v).bind_lvalue_const()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(UnsafeCxxVector::empty((&mut b.v).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut b.v).bind_lvalue_const()));
     object!(t, T, |t| {
         Constructor::constructor(
             (&raw mut (*t).v),
-            ((&mut { UnsafeCxxInitializerList::new([1]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1]) }).bind_parameter_object(),),
         );
     });
     object!(u, T, |u| <T as MoveConstructible>::move_constructor(

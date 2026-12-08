@@ -31,14 +31,12 @@ pub unsafe fn wrap_10(mut v: i64) -> i32 {
     return get_6(l);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Local_5 {
     pub x: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Local_7 {
     pub x: i64,
 }
@@ -47,8 +45,7 @@ pub unsafe fn other_11() -> i32 {
     return ((get_0(l)) + (l.y as i32));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Local_1 {
     pub x: i64,
     pub y: i64,
@@ -69,8 +66,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Local_3 {
     pub x: i32,
 }

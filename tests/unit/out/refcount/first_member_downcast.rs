@@ -26,7 +26,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut d: Ptr<derived> = libcc2rs::malloc_refcount(16usize).reinterpret_cast::<derived>();
+    let mut d: Ptr<derived> = libcc2rs::c_malloc(16usize).reinterpret_cast::<derived>();
     assert!((!((d).is_null())));
     field!(field!(d, head), kind).write(3);
     field!(d, value).write(7_usize);
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
     assert!((d.with(|__s| __s.value) == 8_usize));
     field!(b, kind).write(4);
     assert!((d.with(|__s| __s.head.kind) == 4));
-    libcc2rs::free_refcount((back).to_any());
+    libcc2rs::c_free((back).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

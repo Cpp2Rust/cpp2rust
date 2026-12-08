@@ -735,20 +735,17 @@ pub unsafe fn test_reference_members_9() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_6 {
     pub value: *mut u32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_8 {
     pub value: *mut i16,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_10 {
     pub value: *mut i32,
 }
@@ -791,8 +788,7 @@ pub unsafe fn test_pointer_elements_11() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder_12 {
     pub p: *mut i32,
 }
@@ -816,8 +812,7 @@ pub unsafe fn test_reference_pointer_13() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Node_14 {
     pub link: *mut *mut Node_14,
 }
@@ -882,26 +877,22 @@ pub unsafe fn test_reference_subfields_18() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_16 {
     pub value: u32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_17 {
     pub ref_: *mut Index_16,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_19 {
     pub value: i16,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_20 {
     pub ref_: *mut Index_19,
 }
@@ -939,14 +930,12 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
     return ((assigned) + (*stored));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
 }
@@ -1141,15 +1130,16 @@ pub unsafe fn test_borrows_29() {
         (((selected) == (&mut second as *mut Link_33)) as i32),
         (((first.next) == (&mut second as *mut Link_33)) as i32),
     );
-    object!(values, UnsafeCxxVector<i32>, |values| {
-        Constructor::constructor((values), (1_usize, (&mut 10).bind_lvalue_const()))
-    });
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (values),
+        (1_usize, (&mut 10).bind_lvalue_const())
+    ));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         ({
             let _assigned: i32 = match (
                 { 99 },
-                &mut (*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)),
+                &mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)),
             ) {
                 (__tmp_97, __tmp_98) => {
                     (*__tmp_98) = __tmp_97;
@@ -1157,8 +1147,7 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize))
-                    as *mut i32)
+                (&mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1168,7 +1157,7 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 5 },
-                &mut (*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize)),
+                &mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)),
             ) {
                 (__tmp_99, __tmp_100) => {
                     (*__tmp_100) = (*__tmp_100) + __tmp_99;
@@ -1176,8 +1165,7 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*UnsafeCxxVector::element((&mut values).bind_lvalue(), 0_usize))
-                    as *mut i32)
+                (&mut (*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1186,22 +1174,19 @@ pub unsafe fn test_borrows_29() {
 static mut promoted_30: std::cell::LazyCell<i16> = std::cell::LazyCell::new(|| unsafe { 10_i16 });
 static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Record_32 {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Link_33 {
     pub next: *mut Link_33,
 }
 pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
@@ -1400,8 +1385,7 @@ pub static mut global_array_45: std::cell::LazyCell<[u32; 3]> =
 pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedMember {
     pub key: i32,
     pub value: u32,
@@ -1636,8 +1620,7 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
         [(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_values_52)).as_mut_ptr()]
     });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
 }
@@ -1699,13 +1682,13 @@ static mut saved_record_57: std::cell::LazyCell<PointerSelector> =
 pub unsafe fn test_stable_containers_58() {
     let mut k: i32 = 1;
     let mut key: u8 = 3_u8;
-    object!(buf, UnsafeCxxVector<u8>, |buf| Constructor::constructor(
+    object!(buf, CxxVector<u8>, |buf| Constructor::constructor(
         (buf),
         (2_usize, (&mut 10_u8).bind_lvalue_const())
     ));
     match (
         { (key as i32) },
-        &mut (*UnsafeCxxVector::element((&mut buf).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&mut buf).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_136, __tmp_137) => {
             (*__tmp_137) = (((*__tmp_137) as i32) ^ __tmp_136) as u8;
@@ -1722,37 +1705,37 @@ pub unsafe fn test_stable_containers_58() {
     object!(owner, Counts_59, |owner| {
         Constructor::constructor(
             (&raw mut (*owner).counts),
-            ((&mut { UnsafeCxxInitializerList::new([10_u32, 20_u32]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([10_u32, 20_u32]) }).bind_parameter_object(),),
         );
     });
     match (
         { 1_u32 },
-        &mut (*UnsafeCxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_138, __tmp_139) => {
             (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
         }
     };
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
         (2_usize, (&mut 10).bind_lvalue_const())
     ));
-    object!(vector_values, UnsafeCxxVector<u32>, |vector_values| {
+    object!(vector_values, CxxVector<u32>, |vector_values| {
         Constructor::constructor(
             (vector_values),
             (2_usize, (&mut 10_u32).bind_lvalue_const()),
         )
     });
-    let vr: *mut UnsafeCxxVector<u32> = &mut vector_values;
+    let vr: *mut CxxVector<u32> = &mut vector_values;
     match (
         { 1_u32 },
-        &mut (*UnsafeCxxVector::element((vr).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_140, __tmp_141) => {
             (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
         }
     };
-    object!(ps, UnsafeCxxVector<Pair_60>, |ps| Constructor::constructor(
+    object!(ps, CxxVector<Pair_60>, |ps| Constructor::constructor(
         (ps),
         (
             2_usize,
@@ -1761,7 +1744,7 @@ pub unsafe fn test_stable_containers_58() {
     ));
     match (
         { 1_u32 },
-        &mut ((*UnsafeCxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
+        &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
     ) {
         (__tmp_142, __tmp_143) => {
             (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -1769,7 +1752,7 @@ pub unsafe fn test_stable_containers_58() {
     };
     let mut compound: i32 = (match (
         { 1 },
-        &mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_144, __tmp_145) => {
             (*__tmp_145) = (*__tmp_145) + __tmp_144;
@@ -1778,7 +1761,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut simple: i32 = (match (
         { 2 },
-        &mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), (k as usize))),
+        &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
     ) {
         (__tmp_146, __tmp_147) => {
             (*__tmp_147) = __tmp_146;
@@ -1787,15 +1770,15 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut member: i32 = (match (
         { 4 },
-        &mut ((*UnsafeCxxVector::element((&mut ps).bind_lvalue(), (k as usize))).f),
+        &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).f),
     ) {
         (__tmp_148, __tmp_149) => {
             (*__tmp_149) = __tmp_148;
             (*__tmp_149)
         }
     });
-    object!(g, UnsafeCxxVector<UnsafeCxxVector<i32>>, |g| {
-        let mut __tmp_150: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+    object!(g, CxxVector<CxxVector<i32>>, |g| {
+        let mut __tmp_150: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (g),
             (
@@ -1813,8 +1796,8 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut nested: i32 = (match (
         { 5 },
-        &mut (*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element((&mut g).bind_lvalue(), (k as usize))).bind_lvalue(),
+        &mut (*CxxVector::element(
+            (&mut *CxxVector::element((&mut g).bind_lvalue(), (k as usize))).bind_lvalue(),
             (k as usize),
         )),
     ) {
@@ -1834,26 +1817,26 @@ pub unsafe fn test_stable_containers_58() {
     });
     libc::printf(
         c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
-        ((*UnsafeCxxVector::element((&mut buf).bind_lvalue(), (k as usize))) as u32),
+        ((*CxxVector::element((&mut buf).bind_lvalue(), (k as usize))) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*UnsafeCxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
-        (*UnsafeCxxVector::element((vr).bind_lvalue(), (k as usize))),
-        ((*UnsafeCxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
+        (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
+        (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
+        ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
         (compound),
         (simple),
         (member),
         (nested),
         (indirect),
     );
-    let mut it: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let mut iterator_value: u32 = ((match ({ 1_u32 }, &mut (*it.iter_deref())) {
         (__tmp_153, __tmp_154) => {
             (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
             (*__tmp_154)
         }
     }) as u32);
-    let mut m: UnsafeMap<i32, (i32, u32)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, u32)> = Map::new();
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
         (__tmp_155, __tmp_156) => {
@@ -1870,11 +1853,10 @@ pub unsafe fn test_stable_containers_58() {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Counts_59 {
-    pub counts: UnsafeCxxVector<u32>,
+    pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1882,8 +1864,7 @@ impl Counts_59 {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair_60 {
     pub u: u32,
     pub f: i32,
@@ -2159,14 +2140,12 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_62 {
     pub value: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,

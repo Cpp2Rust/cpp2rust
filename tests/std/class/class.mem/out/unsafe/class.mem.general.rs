@@ -14,8 +14,7 @@ pub unsafe fn minimum_1() -> i32 {
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
@@ -54,8 +53,7 @@ pub unsafe fn test_3() {
 pub static mut step_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
@@ -99,8 +97,7 @@ pub unsafe fn scaled_9(mut amount: i32) -> i32 {
 }
 pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub first: i32,

@@ -3,7 +3,7 @@
 
 use libcc2rs::unsafe_model::*;
 
-unsafe fn t5<T1, T2>() -> UnsafeCxxVector<T1, T2> {
+unsafe fn t5<T1, T2>() -> CxxVector<T1, T2> {
     ZeroInitialization::zero_init()
 }
 
@@ -15,11 +15,11 @@ fn t10<T1>() -> T1 {
     unimplemented!()
 }
 
-unsafe fn t11<T1>() -> UnsafeCxxVector<T1> {
+unsafe fn t11<T1>() -> CxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 
-unsafe fn t17<T1>() -> UnsafeCxxStdAllocator<T1> {
+unsafe fn t17<T1>() -> CxxStdAllocator<T1> {
     ZeroInitialization::zero_init()
 }
 
@@ -44,7 +44,7 @@ fn t14<T1>() -> *const T1 {
 }
 
 unsafe fn f38(
-    ret: *mut UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>,
+    ret: *mut CxxVector<bool, CxxStdAllocator<bool>>,
     a0: usize,
     a1: LvalueRef<Const<bool>>,
 ) {
@@ -60,101 +60,101 @@ unsafe fn f47(a0: *mut bool) -> bool {
 }
 
 unsafe fn f60<T1: MoveAssignable + Destructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::erase(a0, a1)
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
+) -> RandomAccessIterator<T1> {
+    CxxVector::erase(a0, a1)
 }
 
-unsafe fn f61<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> usize {
-    UnsafeCxxVector::size(a0)
+unsafe fn f61<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
+    CxxVector::size(a0)
 }
 
-unsafe fn f62<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> bool {
-    UnsafeCxxVector::empty(a0)
+unsafe fn f62<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> bool {
+    CxxVector::empty(a0)
 }
 
-unsafe fn f63<T1, T2>(ret: *mut UnsafeCxxVector<T1, T2>) {
+unsafe fn f63<T1, T2>(ret: *mut CxxVector<T1, T2>) {
     DefaultConstructible::default_constructor(ret)
 }
 
-unsafe fn f64<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) {
-    UnsafeCxxVector::pop_back(a0)
+unsafe fn f64<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
+    CxxVector::pop_back(a0)
 }
 
-unsafe fn f65<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> *mut T1 {
-    UnsafeCxxVector::data(a0)
+unsafe fn f65<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> *mut T1 {
+    CxxVector::data(a0)
 }
 
-unsafe fn f66<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
-    &mut *UnsafeCxxVector::at(a0, a1)
+unsafe fn f66<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
+    &mut *CxxVector::at(a0, a1)
 }
 
 unsafe fn f67<T1: DefaultConstructible + ZeroInitialization, T2>(
-    ret: *mut UnsafeCxxVector<T1, T2>,
+    ret: *mut CxxVector<T1, T2>,
     a0: usize,
 ) {
     Constructor::constructor(ret, (a0,))
 }
 
-unsafe fn f68<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> &'a mut T1 {
-    &mut *UnsafeCxxVector::front(a0)
+unsafe fn f68<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> &'a mut T1 {
+    &mut *CxxVector::front(a0)
 }
 
-unsafe fn f69<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> &'a mut T1 {
-    &mut *UnsafeCxxVector::back(a0)
+unsafe fn f69<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> &'a mut T1 {
+    &mut *CxxVector::back(a0)
 }
 
-unsafe fn f70<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> usize {
-    UnsafeCxxVector::capacity(a0)
+unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
+    CxxVector::capacity(a0)
 }
 
 unsafe fn f71<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
-    UnsafeCxxVector::reserve(a0, a1)
+    CxxVector::reserve(a0, a1)
 }
 
-unsafe fn f72<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::begin(a0)
+unsafe fn f72<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
+    CxxVector::begin(a0)
 }
 
 unsafe fn f73<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<T1>,
 ) {
-    UnsafeCxxVector::push_back_rvalue(a0, a1)
+    CxxVector::push_back_rvalue(a0, a1)
 }
 
 unsafe fn f74<
     T1: Destructible + DefaultConstructible + MoveConstructible + ZeroInitialization,
     T2,
 >(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
-    UnsafeCxxVector::resize(a0, a1)
+    CxxVector::resize(a0, a1)
 }
 
-unsafe fn f75<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) {
-    UnsafeCxxVector::clear(a0)
+unsafe fn f75<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<CxxVector<T1, T2>>) {
+    CxxVector::clear(a0)
 }
 
-unsafe fn f76<T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::end(a0)
+unsafe fn f76<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
+    CxxVector::end(a0)
 }
 
 unsafe fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
     a2: RvalueRef<T1>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::insert_rvalue(a0, a1, a2)
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_rvalue(a0, a1, a2)
 }
 
 unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
-    ret: *mut UnsafeCxxVector<T1, T2>,
+    ret: *mut CxxVector<T1, T2>,
     a0: usize,
     a1: LvalueRef<Const<T1>>,
 ) {
@@ -162,23 +162,23 @@ unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f79<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
     a2: LvalueRef<Const<T1>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::insert(a0, a1, a2)
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert(a0, a1, a2)
 }
 
 unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T1>>,
 ) {
-    UnsafeCxxVector::push_back(a0, a1)
+    CxxVector::push_back(a0, a1)
 }
 
 unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
-    ret: *mut UnsafeCxxVector<T1, T2>,
-    a0: ParameterObject<UnsafeCxxInitializerList<T1>>,
+    ret: *mut CxxVector<T1, T2>,
+    a0: ParameterObject<CxxInitializerList<T1>>,
 ) {
     Constructor::constructor(ret, (a0,))
 }
@@ -190,51 +190,45 @@ unsafe fn f92<
         + Destructible
         + ZeroInitialization,
     T2,
-    T3: UnsafeCppInputIterator<T4>,
-    T4,
+    T3: CppInputIterator<T4>,
+    T4: ZeroInitialization,
 >(
-    ret: *mut UnsafeCxxVector<T1, T2>,
+    ret: *mut CxxVector<T1, T2>,
     a0: T3,
     a1: T3,
 ) {
     Constructor::constructor(ret, ());
-    UnsafeCxxVector::<T1, T2>::insert_iterators(
+    CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),
-        UnsafeCxxVector::<T1, T2>::end(ret.bind_lvalue()),
+        CxxVector::<T1, T2>::end(ret.bind_lvalue()),
         a0,
         a1,
+        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
-unsafe fn f93<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> *const T1 {
-    UnsafeCxxVector::data_const(a0)
+unsafe fn f93<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> *const T1 {
+    CxxVector::data_const(a0)
 }
 
-unsafe fn f95<T1, T2>(
-    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::begin_const(a0)
+unsafe fn f95<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessIterator<T1> {
+    CxxVector::begin_const(a0)
 }
 
-unsafe fn f96<T1, T2>(
-    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::end_const(a0)
+unsafe fn f96<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessIterator<T1> {
+    CxxVector::end_const(a0)
 }
 
-unsafe fn f97<T1, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: LvalueRef<UnsafeCxxVector<T1, T2>>,
-) {
+unsafe fn f97<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: LvalueRef<CxxVector<T1, T2>>) {
     Swappable::swap(a0, a1)
 }
 
-unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
-    &*UnsafeCxxVector::at_const(a0, a1)
+unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
+    &*CxxVector::at_const(a0, a1)
 }
 
-unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> &'a T1 {
-    &*UnsafeCxxVector::back_const(a0)
+unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
+    &*CxxVector::back_const(a0)
 }
 
 unsafe fn f101<
@@ -244,106 +238,106 @@ unsafe fn f101<
         + Destructible
         + ZeroInitialization,
     T2,
-    T3: UnsafeCppInputIterator<T4>,
-    T4,
+    T3: CppInputIterator<T4>,
+    T4: ZeroInitialization,
 >(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
     a2: T3,
     a3: T3,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::insert_iterators(a0, a1, a2, a3)
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
+        T1::construct(__dst, (__src,))
+    })
 }
 
 unsafe fn f102<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
 ) {
-    UnsafeCxxVector::resize_value(a0, a1, a2)
+    CxxVector::resize_value(a0, a1, a2)
 }
 
 unsafe fn f103<'a, T1: Destructible, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: RvalueRef<UnsafeCxxVector<T1, T2>>,
-) -> &'a mut UnsafeCxxVector<T1, T2> {
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RvalueRef<CxxVector<T1, T2>>,
+) -> &'a mut CxxVector<T1, T2> {
     MoveAssignable::move_assign(a0.as_ptr(), a1);
     &mut *a0.as_ptr()
 }
 
-unsafe fn f104<T1, T2>(
-    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::end_const(a0)
+unsafe fn f104<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessIterator<T1> {
+    CxxVector::end_const(a0)
 }
 
 unsafe fn f105<'a, T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
-) -> &'a mut UnsafeCxxVector<T1, T2> {
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> &'a mut CxxVector<T1, T2> {
     CopyAssignable::copy_assign(a0.as_ptr(), a1);
     &mut *a0.as_ptr()
 }
 
 unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    UnsafeCxxVector::shrink_to_fit(a0)
+    CxxVector::shrink_to_fit(a0)
 }
 
-unsafe fn f108<T1, T2>(ret: *mut UnsafeCxxVector<T1, T2>, a0: RvalueRef<UnsafeCxxVector<T1, T2>>) {
+unsafe fn f108<T1, T2>(ret: *mut CxxVector<T1, T2>, a0: RvalueRef<CxxVector<T1, T2>>) {
     MoveConstructible::move_constructor(ret, a0)
 }
 
 unsafe fn f110<T1: CopyConstructible + ZeroInitialization, T2>(
-    ret: *mut UnsafeCxxVector<T1, T2>,
-    a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
+    ret: *mut CxxVector<T1, T2>,
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
     CopyConstructible::copy_constructor(ret, a0)
 }
 
 unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) -> &'a mut T1 {
     let mut __init: T1 = init;
-    let __elem = UnsafeCxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
+    let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
     Destructible::destroy(&raw mut __init);
     &mut *__elem
 }
 
 unsafe fn f122<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
 ) {
     let mut __init: T1 = init;
-    UnsafeCxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
+    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
     Destructible::destroy(&raw mut __init);
 }
 
 unsafe fn f115<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
     a2: usize,
     a3: LvalueRef<Const<T1>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::insert_fill(a0, a1, a2, a3)
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_fill(a0, a1, a2, a3)
 }
 
 unsafe fn f116<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
-    a0: LvalueRef<UnsafeCxxVector<T1, T2>>,
-    a1: UnsafeRandomAccessIterator<T1>,
-    a2: ParameterObject<UnsafeCxxInitializerList<T1>>,
-) -> UnsafeRandomAccessIterator<T1> {
-    UnsafeCxxVector::insert_list(a0, a1, a2)
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: RandomAccessIterator<T1>,
+    a2: ParameterObject<CxxInitializerList<T1>>,
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_list(a0, a1, a2)
 }
 
 fn f117(a0: *mut bool) -> *mut bool {
     a0
 }
 
-unsafe fn f118<T1>(a0: LvalueRef<UnsafeCxxVector<bool, T1>>, a1: usize) -> *mut bool {
-    UnsafeCxxVector::element(a0, a1)
+unsafe fn f118<T1>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> *mut bool {
+    CxxVector::element(a0, a1)
 }
 
 unsafe fn f119(a0: *mut bool, a1: bool) -> *mut bool {
@@ -361,14 +355,14 @@ unsafe fn f121(a0: *mut bool, a1: *mut bool) -> *mut bool {
     a0
 }
 
-unsafe fn f123<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
-    &mut *UnsafeCxxVector::element(a0, a1)
+unsafe fn f123<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
+    &mut *CxxVector::element(a0, a1)
 }
 
-unsafe fn f124<'a, T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
-    &*UnsafeCxxVector::element_const(a0, a1)
+unsafe fn f124<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
+    &*CxxVector::element_const(a0, a1)
 }
 
-unsafe fn f125<T1>(a0: LvalueRef<Const<UnsafeCxxVector<bool, T1>>>, a1: usize) -> bool {
-    *UnsafeCxxVector::element_const(a0, a1)
+unsafe fn f125<T1>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
+    *CxxVector::element_const(a0, a1)
 }

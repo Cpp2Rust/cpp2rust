@@ -22,8 +22,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((::std::mem::size_of::<F>()) == (::std::mem::size_of::<i32>())));
     let mut f: *mut F =
-        (libcc2rs::malloc_unsafe((::std::mem::size_of::<F>() as usize).wrapping_add(4_usize))
-            as *mut F);
+        (c_malloc((::std::mem::size_of::<F>() as usize).wrapping_add(4_usize)) as *mut F);
     assert!((!((f).is_null())));
     (*f).n = 4;
     {
@@ -45,10 +44,9 @@ unsafe fn main_0() -> i32 {
         )) == (0))
     );
     assert!((((*(*f).tail.as_mut_ptr().add((1) as usize)) as i32) == ('y' as i32)));
-    libcc2rs::free_unsafe((f as *mut ::libc::c_void));
+    c_free((f as *mut ::libc::c_void));
     let mut g: *mut F =
-        (libcc2rs::malloc_unsafe((::std::mem::size_of::<F>() as usize).wrapping_add(8_usize))
-            as *mut F);
+        (c_malloc((::std::mem::size_of::<F>() as usize).wrapping_add(8_usize)) as *mut F);
     assert!((!((g).is_null())));
     (*g).n = 8;
     {
@@ -64,7 +62,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!((((*(*g).tail.as_mut_ptr().add((6) as usize)) as i32) == ('g' as i32)));
     assert!((((*(*g).tail.as_mut_ptr().add((7) as usize)) as i32) == ('\0' as i32)));
-    libcc2rs::free_unsafe((g as *mut ::libc::c_void));
+    c_free((g as *mut ::libc::c_void));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

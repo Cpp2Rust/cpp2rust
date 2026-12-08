@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P {
     pub x: i32,
 }
@@ -29,16 +28,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| {
+    object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v))
     });
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
-    UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
-    let mut v_begin: UnsafeRandomAccessIterator<i32> =
-        UnsafeCxxVector::begin((&mut v).bind_lvalue());
-    let mut v_end: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind_lvalue());
-    let mut it: UnsafeRandomAccessIterator<i32> = {
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
+    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
+    let mut v_begin: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+    let mut v_end: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
+    let mut it: RandomAccessIterator<i32> = {
         let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
         while NotEqualComparable::is_not_equal(
@@ -54,9 +52,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut v_result_true: bool = NotEqualComparable::is_not_equal(
         (&mut it).bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
     );
-    let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, f64)> = Map::new();
     {
         let mut __tmp_5: i32;
         (*{
@@ -78,8 +76,8 @@ unsafe fn main_0() -> i32 {
             &raw mut (*m.subscript_move(&mut __tmp_7, || 0_f64))
         }) = 3_f64
     };
-    let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();
-    let mut m_end: UnsafeBidirectionalIterator<(i32, f64)> = m.end();
+    let mut m_begin: BidirectionalIterator<(i32, f64)> = m.begin();
+    let mut m_end: BidirectionalIterator<(i32, f64)> = m.end();
     let mut m_result_true: bool = NotEqualComparable::is_not_equal(
         (&mut m_begin).bind_lvalue_const(),
         (&mut m_end).bind_lvalue_const(),
@@ -89,8 +87,8 @@ unsafe fn main_0() -> i32 {
             && (Cpp17EqualityComparable::is_equal(
                 (&mut {
                     {
-                        let mut __tmp_9 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
-                        let mut __tmp_10 = { UnsafeCxxVector::begin((&mut v).bind_lvalue()) };
+                        let mut __tmp_9 = { CxxVector::begin((&mut v).bind_lvalue()) };
+                        let mut __tmp_10 = { CxxVector::begin((&mut v).bind_lvalue()) };
                         let mut __it = (__tmp_9).clone();
                         while NotEqualComparable::is_not_equal(
                             (&__it).bind_lvalue_const(),
@@ -105,19 +103,18 @@ unsafe fn main_0() -> i32 {
                     }
                 })
                     .bind_lvalue_const(),
-                (&mut { UnsafeCxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const()
+                (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const()
             ))
     );
-    object!(w, UnsafeCxxVector<i32>, |w| Constructor::constructor(
+    object!(w, CxxVector<i32>, |w| Constructor::constructor(
         (w),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4, 5,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3, 4, 5,]) }).bind_parameter_object(),)
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_13 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
-                let mut __tmp_14 = { UnsafeCxxVector::end((&mut w).bind_lvalue()) };
+                let mut __tmp_13 = { CxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
+                let mut __tmp_14 = { CxxVector::end((&mut w).bind_lvalue()) };
                 let mut __it = (__tmp_13).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -132,15 +129,13 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(3_isize) })
-            .bind_lvalue_const()
+        (&mut { CxxVector::begin((&mut w).bind_lvalue()).iter_add(3_isize) }).bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_17 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
-                let mut __tmp_18 = { UnsafeCxxVector::end((&mut w).bind_lvalue()) };
+                let mut __tmp_17 = { CxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
+                let mut __tmp_18 = { CxxVector::end((&mut w).bind_lvalue()) };
                 let mut __it = (__tmp_17).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -155,15 +150,13 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::end((&mut w).bind_lvalue()) }).bind_lvalue_const()
+        (&mut { CxxVector::end((&mut w).bind_lvalue()) }).bind_lvalue_const()
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_21 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
-                let mut __tmp_22 =
-                    { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) };
+                let mut __tmp_21 = { CxxVector::begin((&mut w).bind_lvalue()).iter_add(2_isize) };
+                let mut __tmp_22 = { CxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) };
                 let mut __it = (__tmp_21).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -178,21 +171,20 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) })
-            .bind_lvalue_const()
+        (&mut { CxxVector::begin((&mut w).bind_lvalue()).iter_add(4_isize) }).bind_lvalue_const()
     ));
-    object!(p, UnsafeCxxVector<P>, |p| Constructor::constructor(
+    object!(p, CxxVector<P>, |p| Constructor::constructor(
         (p),
         (
-            (&mut { UnsafeCxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 },]) })
+            (&mut { CxxInitializerList::new([P { x: 0 }, P { x: 1 }, P { x: 2 },]) })
                 .bind_parameter_object(),
         )
     ));
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
-                let mut __tmp_25 = { UnsafeCxxVector::begin((&mut p).bind_lvalue()) };
-                let mut __tmp_26 = { UnsafeCxxVector::end((&mut p).bind_lvalue()) };
+                let mut __tmp_25 = { CxxVector::begin((&mut p).bind_lvalue()) };
+                let mut __tmp_26 = { CxxVector::end((&mut p).bind_lvalue()) };
                 let mut __it = (__tmp_25).clone();
                 while NotEqualComparable::is_not_equal(
                     (&__it).bind_lvalue_const(),
@@ -207,8 +199,7 @@ unsafe fn main_0() -> i32 {
             }
         })
             .bind_lvalue_const(),
-        (&mut { UnsafeCxxVector::begin((&mut p).bind_lvalue()).iter_add(1_isize) })
-            .bind_lvalue_const()
+        (&mut { CxxVector::begin((&mut p).bind_lvalue()).iter_add(1_isize) }).bind_lvalue_const()
     ));
     return 0;
 }

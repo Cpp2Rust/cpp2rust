@@ -63,14 +63,15 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    object!(values, UnsafeCxxVector<i32>, |values| {
-        Constructor::constructor((values), (2_usize, (&mut 7).bind_lvalue_const()))
-    });
-    let mut copied: (UnsafeCxxVector<i32>, i32) = ((values).clone(), 3);
-    assert!(((UnsafeCxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (values),
+        (2_usize, (&mut 7).bind_lvalue_const())
+    ));
+    let mut copied: (CxxVector<i32>, i32) = ((values).clone(), 3);
+    assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
-        ((UnsafeCxxVector::size((&mut copied.0).bind_lvalue_const())) == (2_usize))
-            && ((*UnsafeCxxVector::element((&mut copied.0).bind_lvalue(), 1_usize)) == (7))
+        ((CxxVector::size((&mut copied.0).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&mut copied.0).bind_lvalue(), 1_usize)) == (7))
     );
     let mut referent: i32 = 5;
     let mut bound: (LvalueRef<Const<i32>>, libc::c_char) =
@@ -90,14 +91,14 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, (i64, Option<Box<i32>>), |converted| {
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).0,
-            ((&raw mut source.0).bind_rvalue(),),
-        );
-        ConstructibleFrom::construct(
-            &raw mut (*(converted)).1,
-            ((&raw mut source.1).bind_rvalue(),),
-        );
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+            __return.write(((*__arg0) as i64));
+        };
+        {
+            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+            __return.write((*__arg0).take());
+        };
     });
     assert!(((converted.0) == (0_i64)));
     assert!(
@@ -131,16 +132,16 @@ pub unsafe fn test_3() {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
     {
-        object!(__first, i64, |__this| ConvertibleTo::convert(
-            RvalueRef::<i32>::bind(&raw mut source.0),
-            __this
-        ));
-        object!(__second, Option<Box<i32>>, |__this| ConvertibleTo::convert(
-            RvalueRef::<Option<Box<i32>>>::bind(&raw mut source.1),
-            __this
-        ));
-        MoveAssignable::move_assign(&raw mut target.0, (&raw mut __first).bind_rvalue());
-        MoveAssignable::move_assign(&raw mut target.1, (&raw mut __second).bind_rvalue());
+        {
+            let (__lhs, __arg0) = (&raw mut target.0, &raw mut source.0);
+            (*__lhs) = ((*__arg0) as i64);
+        };
+        {
+            let (__lhs, __arg0) = (&raw mut target.1, &raw mut source.1);
+            {
+                (*__lhs) = (*__arg0).take();
+            };
+        };
     };
     assert!(((target.0) == (4_i64)));
     assert!(

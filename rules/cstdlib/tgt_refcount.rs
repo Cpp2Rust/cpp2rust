@@ -4,19 +4,19 @@
 use libcc2rs::*;
 
 fn f2(a0: AnyPtr) {
-    libcc2rs::free_refcount(a0)
+    libcc2rs::c_free(a0)
 }
 
 fn f3(a0: usize) -> AnyPtr {
-    libcc2rs::malloc_refcount(a0)
+    libcc2rs::c_malloc(a0)
 }
 
 fn f4(a0: AnyPtr, a1: usize) -> AnyPtr {
-    libcc2rs::realloc_refcount(a0, a1)
+    libcc2rs::c_realloc(a0, a1)
 }
 
 fn f5(a0: usize, a1: usize) -> AnyPtr {
-    libcc2rs::calloc_refcount(a0, a1)
+    libcc2rs::c_calloc(a0, a1)
 }
 
 fn f6(a0: Ptr<i8>) -> Ptr<i8> {

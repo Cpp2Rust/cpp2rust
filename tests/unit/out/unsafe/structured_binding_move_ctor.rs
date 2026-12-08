@@ -10,8 +10,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Conversions)]
-#[conversions(copy, move)]
+#[derive(CppRecord, DefaultInitializable, Constructors)]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Movable >>)]
 #[constructor(constructor_3, RvalueRef<Movable >)]
@@ -42,12 +41,11 @@ impl Movable {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub xs: UnsafeCxxVector<i32>,
-    pub ys: UnsafeCxxVector<i32>,
+    pub xs: CxxVector<i32>,
+    pub ys: CxxVector<i32>,
 }
 impl Holder {
     pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
@@ -86,22 +84,22 @@ unsafe fn main_0() -> i32 {
     object!(h, Holder, |h| {
         Constructor::constructor(
             (&raw mut (*h).xs),
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         Constructor::constructor(
             (&raw mut (*h).ys),
-            ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
         );
     });
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));
-    assert!(((UnsafeCxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
-    assert!(((UnsafeCxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
-    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
-    assert!(((*UnsafeCxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
-    assert!(UnsafeCxxVector::empty((&mut h.xs).bind_lvalue_const()));
-    assert!(UnsafeCxxVector::empty((&mut h.ys).bind_lvalue_const()));
+    assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
+    assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), 2_usize)) == (3)));
+    assert!(((*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), 0_usize)) == (4)));
+    assert!(CxxVector::empty((&mut h.xs).bind_lvalue_const()));
+    assert!(CxxVector::empty((&mut h.ys).bind_lvalue_const()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

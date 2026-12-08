@@ -7,10 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f1_0(
-    mut first: UnsafeRandomAccessIterator<i32>,
-    mut last: UnsafeRandomAccessIterator<i32>,
-) {
+pub unsafe fn f1_0(mut first: RandomAccessIterator<i32>, mut last: RandomAccessIterator<i32>) {
     {
         let mut __tmp_0 = { (first).clone() };
         let __n = (last).clone().iter_distance(&__tmp_0);
@@ -70,14 +67,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 3, 0, 2, 8, 7,]) }).bind_parameter_object(),)
     ));
     ({
-        let _first: UnsafeRandomAccessIterator<i32> =
-            UnsafeCxxVector::begin((&mut v).bind_lvalue());
-        let _last: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::end((&mut v).bind_lvalue());
+        let _first: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+        let _last: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
         f1_0(_first, _last)
     });
     let mut a: [i32; 3] = [1, 2, 3];

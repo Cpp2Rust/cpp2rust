@@ -8,9 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, i32)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, i32)]
 pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
@@ -20,9 +19,7 @@ impl p1_constructible_from_Meters {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(to_i32, LvalueRef<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
     pub denominator: i32,
@@ -47,14 +44,14 @@ pub unsafe fn test_0() {
         converted,
         (p1_constructible_from_Meters, i32),
         |converted| {
-            ConstructibleFrom::construct(
-                &raw mut (*(converted)).0,
-                ((&raw mut source.0).bind_lvalue(),),
-            );
-            ConstructibleFrom::construct(
-                &raw mut (*(converted)).1,
-                ((&raw mut source.1).bind_lvalue(),),
-            );
+            {
+                let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+                p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
+            };
+            {
+                let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+                __return.write(p1_constructible_from_Ratio::to_i32(&raw const (*__arg0)));
+            };
         }
     );
     assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
@@ -62,7 +59,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
+#[derive(Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<p1_copy_constructible_NonConstCopy >)]
 pub struct p1_copy_constructible_NonConstCopy {

@@ -10,11 +10,10 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Inner {
-    pub values: UnsafeCxxVector<i32>,
+    pub values: CxxVector<i32>,
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -24,11 +23,10 @@ impl Inner {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Outer {
-    pub values: UnsafeCxxVector<i32>,
+    pub values: CxxVector<i32>,
     pub inner: Inner,
 }
 impl Outer {
@@ -41,20 +39,20 @@ pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::constructor(
             (&raw mut (*__return).values),
-            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+            ((&mut { CxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
         );
         {
             Constructor::constructor(
                 (&raw mut (*&raw mut (*__return).inner).values),
-                ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
+                ((&mut { CxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
             );
         };
     };
     return;
 }
-pub unsafe fn two_1(a: *const UnsafeCxxVector<i32>, b: *const UnsafeCxxVector<i32>) -> i32 {
-    return ((*UnsafeCxxVector::element_const((a).bind_lvalue_const(), 0_usize))
-        + (*UnsafeCxxVector::element_const((b).bind_lvalue_const(), 2_usize)));
+pub unsafe fn two_1(a: *const CxxVector<i32>, b: *const CxxVector<i32>) -> i32 {
+    return ((*CxxVector::element_const((a).bind_lvalue_const(), 0_usize))
+        + (*CxxVector::element_const((b).bind_lvalue_const(), 2_usize)));
 }
 pub fn main() {
     unsafe {
@@ -69,12 +67,12 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const UnsafeCxxVector<i32> = &(*{
+                let _a: *const CxxVector<i32> = &(*{
                     make_0(&raw mut __tmp_0);
                     &mut __tmp_0
                 })
                 .values;
-                let _b: *const UnsafeCxxVector<i32> = &(*{
+                let _b: *const CxxVector<i32> = &(*{
                     make_0(&raw mut __tmp_1);
                     &mut __tmp_1
                 })

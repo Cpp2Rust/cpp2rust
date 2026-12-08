@@ -7,7 +7,7 @@ mod assign;
 mod byte_repr;
 mod comparisons;
 mod constructor;
-mod conversions;
+mod constructors;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
@@ -409,17 +409,14 @@ pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(Conversions, attributes(conversions, constructor, conversion_function))]
-pub fn derive_conversions(input: TokenStream) -> TokenStream {
-    conversions::expand(input, false)
+#[proc_macro_derive(Constructors, attributes(constructor))]
+pub fn derive_constructors(input: TokenStream) -> TokenStream {
+    constructors::expand(input, false)
 }
 
-#[proc_macro_derive(
-    ConversionsUnsafe,
-    attributes(conversions, constructor, conversion_function)
-)]
-pub fn derive_conversions_unsafe(input: TokenStream) -> TokenStream {
-    conversions::expand(input, true)
+#[proc_macro_derive(ConstructorsUnsafe, attributes(constructor))]
+pub fn derive_constructors_unsafe(input: TokenStream) -> TokenStream {
+    constructors::expand(input, true)
 }
 
 #[proc_macro_derive(Destructible, attributes(destroy))]

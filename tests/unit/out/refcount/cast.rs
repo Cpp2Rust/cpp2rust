@@ -10,8 +10,7 @@ pub type E = u32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -19,16 +18,14 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
     #[offset(0)]
     pub c: i8,
 }
-#[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]
@@ -44,8 +41,7 @@ pub struct Grid {
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct Bag {
@@ -470,12 +466,12 @@ pub fn heap_7() {
     assert!(((elem!(h, 2).read()) == 9));
     <Ptr<i32>>::from_int(ih).delete();
     let mut l: Ptr<i64> =
-        libcc2rs::malloc_refcount((2_usize).wrapping_mul((::std::mem::size_of::<i64>() as usize)))
+        libcc2rs::c_malloc((2_usize).wrapping_mul((::std::mem::size_of::<i64>() as usize)))
             .reinterpret_cast::<i64>();
     elem!(l, 1).write(7_i64);
     let mut back: Ptr<i64> = <Ptr<i64>>::from_int((l.offset((1) as isize)).to_int());
     assert!(((back.read()) == 7_i64));
-    libcc2rs::free_refcount(<AnyPtr>::from_int(
+    libcc2rs::c_free(<AnyPtr>::from_int(
         ((back.to_int() as u64).wrapping_sub((::std::mem::size_of::<i64>() as u64))) as usize,
     ));
 }

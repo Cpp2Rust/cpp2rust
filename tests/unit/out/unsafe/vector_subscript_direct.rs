@@ -8,8 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -22,12 +21,11 @@ impl Point {
 #[repr(C)]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
+#[derive(Constructors)]
 #[constructor(constructor_1)]
 pub struct Holder {
-    pub values: UnsafeCxxVector<i32>,
-    pub points: UnsafeCxxVector<Point>,
+    pub values: CxxVector<i32>,
+    pub points: CxxVector<Point>,
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -35,17 +33,17 @@ impl Holder {
         DefaultConstructible::default_constructor((&raw mut (*this).points));
     }
 }
-pub unsafe fn push_and_index_0(v: *mut UnsafeCxxVector<i32>) -> i32 {
-    UnsafeCxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 42).bind_rvalue());
-    return (((UnsafeCxxVector::size((v).bind_lvalue_const())) as i32) - (1));
+pub unsafe fn push_and_index_0(v: *mut CxxVector<i32>) -> i32 {
+    CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 42).bind_rvalue());
+    return (((CxxVector::size((v).bind_lvalue_const())) as i32) - (1));
 }
-pub unsafe fn sum_ref_1(v: *const UnsafeCxxVector<i32>) -> i32 {
+pub unsafe fn sum_ref_1(v: *const CxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < (UnsafeCxxVector::size((v).bind_lvalue_const()))) {
+        'loop_: while ((i) < (CxxVector::size((v).bind_lvalue_const()))) {
             'for_body: {
-                s += (*UnsafeCxxVector::element_const((v).bind_lvalue_const(), i));
+                s += (*CxxVector::element_const((v).bind_lvalue_const(), i));
             }
             i.prefix_inc();
         }
@@ -59,125 +57,123 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
         (v),
-        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
-    assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)).postfix_inc();
+    (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
+    (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;
+    (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).postfix_inc();
     assert!(
-        ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
-            && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (4))
+        ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (4))
     );
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) =
-        (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize));
-    assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (7)));
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) = 0;
+    (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) =
+        (*CxxVector::element((&mut v).bind_lvalue(), 1_usize));
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (7)));
+    (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) = 0;
     assert!(
-        ((*UnsafeCxxVector::element(
+        ((*CxxVector::element(
             (&mut v).bind_lvalue(),
-            ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)) as usize)
+            ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) as usize)
         )) == (7))
     );
     let mut i: i32 = 0;
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))) = 3;
-    assert!(((i) == (1)) && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (3)));
+    (*CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))) = 3;
+    assert!(((i) == (1)) && ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (3)));
     assert!(
-        ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), (push_and_index_0(&mut v,) as usize)))
+        ((*CxxVector::element((&mut v).bind_lvalue(), (push_and_index_0(&mut v,) as usize)))
             == (42))
     );
-    (*UnsafeCxxVector::element((&mut v).bind_lvalue(), (push_and_index_0(&mut v) as usize))) = 5;
+    (*CxxVector::element((&mut v).bind_lvalue(), (push_and_index_0(&mut v) as usize))) = 5;
     assert!(
-        ((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 4_usize)) == (5))
+        ((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), 4_usize)) == (5))
     );
-    let mut p: *mut i32 =
-        (&mut (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32);
+    let mut p: *mut i32 = (&mut (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) as *mut i32);
     (*p) = 9;
-    assert!(((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (9)));
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)) == (9)));
     assert!(((sum_ref_1(&v,)) == (((((3) + (0)) + (9)) + (42)) + (5))));
     object!(h, Holder::constructor_1());
-    UnsafeCxxVector::resize((&mut h.values).bind_lvalue(), 2_usize);
-    (*UnsafeCxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) = 6;
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::resize((&mut h.values).bind_lvalue(), 2_usize);
+    (*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) = 6;
+    CxxVector::push_back_rvalue(
         (&mut h.points).bind_lvalue(),
         (&mut { Point { x: 1, y: 2 } }).bind_rvalue(),
     );
-    (*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).y = 5;
-    assert!(((*UnsafeCxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) == (6)));
+    (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).y = 5;
+    assert!(((*CxxVector::element((&mut h.values).bind_lvalue(), 1_usize)) == (6)));
     assert!(
-        ((Point::sum(
-            &raw const (*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)),
-        )) == (6))
+        ((Point::sum(&raw const (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)),))
+            == (6))
     );
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    (*UnsafeCxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize)) =
-        ((*UnsafeCxxVector::element((&mut (*hp).values).bind_lvalue(), 1_usize)) + (1));
-    (*UnsafeCxxVector::element((&mut (*hp).points).bind_lvalue(), 0_usize)).x =
-        (*UnsafeCxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize));
+    (*CxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize)) =
+        ((*CxxVector::element((&mut (*hp).values).bind_lvalue(), 1_usize)) + (1));
+    (*CxxVector::element((&mut (*hp).points).bind_lvalue(), 0_usize)).x =
+        (*CxxVector::element((&mut (*hp).values).bind_lvalue(), 0_usize));
     assert!(
-        ((*UnsafeCxxVector::element((&mut h.values).bind_lvalue(), 0_usize)) == (7))
-            && (((*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7))
+        ((*CxxVector::element((&mut h.values).bind_lvalue(), 0_usize)) == (7))
+            && (((*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7))
     );
-    let mut q: Point = (*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
+    let mut q: Point = (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
     q.x = 0;
-    assert!((((*UnsafeCxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
-    object!(grid, UnsafeCxxVector<UnsafeCxxVector<i32>>, |grid| {
+    assert!((((*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
+    object!(grid, CxxVector<CxxVector<i32>>, |grid| {
         DefaultConstructible::default_constructor((grid))
     });
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut grid).bind_lvalue(),
-        (temporary!(UnsafeCxxVector<i32>, |__this| Constructor::constructor(
+        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
             (__this),
             (3_usize, (&mut 0).bind_lvalue_const())
         )))
         .bind_rvalue(),
     );
-    UnsafeCxxVector::push_back_rvalue(
+    CxxVector::push_back_rvalue(
         (&mut grid).bind_lvalue(),
-        (temporary!(UnsafeCxxVector<i32>, |__this| Constructor::constructor(
+        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
             (__this),
             (3_usize, (&mut 0).bind_lvalue_const())
         )))
         .bind_rvalue(),
     );
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
         2_usize,
     )) = 8;
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+        ((*CxxVector::element(
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
             2_usize
         )) == (8))
-            && ((*UnsafeCxxVector::element(
-                (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+            && ((*CxxVector::element(
+                (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
                 2_usize
             )) == (0))
     );
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
         1_usize,
-    )) = (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+    )) = (*CxxVector::element(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
         2_usize,
     ));
-    (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+    (*CxxVector::element(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
-    )) += (*UnsafeCxxVector::element(
-        (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+    )) += (*CxxVector::element(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
         1_usize,
     ));
     assert!(
-        ((*UnsafeCxxVector::element(
-            (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
+        ((*CxxVector::element(
+            (&mut *CxxVector::element((&mut grid).bind_lvalue(), 0_usize)).bind_lvalue(),
             1_usize
         )) == (8))
-            && ((*UnsafeCxxVector::element(
-                (&mut *UnsafeCxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
+            && ((*CxxVector::element(
+                (&mut *CxxVector::element((&mut grid).bind_lvalue(), 1_usize)).bind_lvalue(),
                 0_usize
             )) == (8))
     );

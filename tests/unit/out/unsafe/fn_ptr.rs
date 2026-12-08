@@ -33,8 +33,7 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Conversions)]
-#[conversions(copy, move)]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
@@ -57,9 +56,9 @@ pub unsafe fn pair_sum_9(mut p: (i32, i32)) -> i32 {
 pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
     return (s.len() - 1);
 }
-pub unsafe fn vector_sum_11(mut v: UnsafeCxxVector<i32>) -> i32 {
-    return ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))
-        + (*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)));
+pub unsafe fn vector_sum_11(mut v: CxxVector<i32>) -> i32 {
+    return ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
+        + (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt(o);
@@ -113,13 +112,13 @@ unsafe fn main_0() -> i32 {
             .to_vec(),
         )) == (3_usize))
     );
-    let mut vf: Option<unsafe fn(UnsafeCxxVector<i32>) -> i32> = Some(vector_sum_11);
+    let mut vf: Option<unsafe fn(CxxVector<i32>) -> i32> = Some(vector_sum_11);
     assert!(
         (((vf).unwrap()({
-            let mut __v: UnsafeCxxVector<i32> = ZeroInitialization::zero_init();
+            let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
             Constructor::constructor(
                 (&raw mut __v),
-                ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
+                ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
             );
             __v
         },)) == (3))

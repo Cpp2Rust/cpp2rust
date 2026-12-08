@@ -40,7 +40,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut tail_size: usize = 32_usize;
     let mut n: Ptr<node> =
-        libcc2rs::malloc_refcount(((24usize as u64).wrapping_add((tail_size as u64)) as usize))
+        libcc2rs::c_malloc(((24usize as u64).wrapping_add((tail_size as u64)) as usize))
             .reinterpret_cast::<node>();
     field!(n, len).write(tail_size);
     {
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     assert!((((q.read()) as i32) == 20));
     q.write(187_u8);
     assert!((((q.read()) as i32) == 187));
-    libcc2rs::free_refcount((n).to_any());
+    libcc2rs::c_free((n).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

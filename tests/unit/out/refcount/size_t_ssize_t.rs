@@ -40,11 +40,10 @@ pub fn size_t_in_rules_3() {
             __first.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            object!(__value, u64, |__this| ConvertibleTo::convert(
-                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
-                __this
-            ));
-            MoveAssignable::move_assign(__out.iter_deref(), __value.as_pointer().bind_rvalue());
+            {
+                let (__lhs, __arg0) = (__out.iter_deref(), __first.borrow().iter_deref());
+                __lhs.write(((__arg0.read()) as u64));
+            };
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -151,14 +150,20 @@ pub fn size_t_in_rules_3() {
         {
             (__tmp_5,) => {
                 {
-                    ConstructibleFrom::construct(
-                        (p2.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_5.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    ConstructibleFrom::construct(
-                        (p2.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_5.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
+                    {
+                        let (__return, (__arg0,)) = (
+                            (p2.clone()).with(|__p| __p.0.as_pointer()),
+                            ((*__tmp_5.upgrade().deref()).0.as_pointer(),),
+                        );
+                        __return.write(((__arg0.read()) as u64));
+                    };
+                    {
+                        let (__return, (__arg0,)) = (
+                            (p2.clone()).with(|__p| __p.1.as_pointer()),
+                            ((*__tmp_5.upgrade().deref()).1.as_pointer(),),
+                        );
+                        __return.write(((__arg0.read()) as u64));
+                    };
                 }
             }
         }
@@ -168,32 +173,30 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(6)),
     )));
     object!(p3, (Value<u64>, Value<u64>), |p3| {
-        ConstructibleFrom::construct(
-            (p3.clone()).with(|__p| __p.0.as_pointer()),
-            ((*pi.borrow()).0.as_pointer().bind_lvalue_const(),),
-        );
-        ConstructibleFrom::construct(
-            (p3.clone()).with(|__p| __p.1.as_pointer()),
-            ((*pi.borrow()).1.as_pointer().bind_lvalue_const(),),
-        );
+        {
+            let (__return, (__arg0,)) = (
+                (p3.clone()).with(|__p| __p.0.as_pointer()),
+                ((*pi.borrow()).0.as_pointer(),),
+            );
+            __return.write(((__arg0.read()) as u64));
+        };
+        {
+            let (__return, (__arg0,)) = (
+                (p3.clone()).with(|__p| __p.1.as_pointer()),
+                ((*pi.borrow()).1.as_pointer(),),
+            );
+            __return.write(((__arg0.read()) as u64));
+        };
     });
     {
-        object!(__first, u64, |__this| ConvertibleTo::convert(
-            LvalueRef::<Const<i32>>::bind((*pi.borrow()).0.as_pointer()),
-            __this
-        ));
-        object!(__second, u64, |__this| ConvertibleTo::convert(
-            LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),
-            __this
-        ));
-        MoveAssignable::move_assign(
-            (*p.borrow()).0.as_pointer(),
-            __first.as_pointer().bind_rvalue(),
-        );
-        MoveAssignable::move_assign(
-            (*p.borrow()).1.as_pointer(),
-            __second.as_pointer().bind_rvalue(),
-        );
+        {
+            let (__lhs, __arg0) = ((*p.borrow()).0.as_pointer(), (*pi.borrow()).0.as_pointer());
+            __lhs.write(((__arg0.read()) as u64));
+        };
+        {
+            let (__lhs, __arg0) = ((*p.borrow()).1.as_pointer(), (*pi.borrow()).1.as_pointer());
+            __lhs.write(((__arg0.read()) as u64));
+        };
     };
     match (Rc::new(RefCell::new((
         Rc::new(RefCell::new(7)),
@@ -202,22 +205,20 @@ pub fn size_t_in_rules_3() {
     .as_pointer(),)
     {
         (__tmp_6,) => {
-            object!(__first, u64, |__this| ConvertibleTo::convert(
-                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).0.as_pointer()),
-                __this
-            ));
-            object!(__second, u64, |__this| ConvertibleTo::convert(
-                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).1.as_pointer()),
-                __this
-            ));
-            MoveAssignable::move_assign(
-                (*p.borrow()).0.as_pointer(),
-                __first.as_pointer().bind_rvalue(),
-            );
-            MoveAssignable::move_assign(
-                (*p.borrow()).1.as_pointer(),
-                __second.as_pointer().bind_rvalue(),
-            );
+            {
+                let (__lhs, __arg0) = (
+                    (*p.borrow()).0.as_pointer(),
+                    (*__tmp_6.upgrade().deref()).0.as_pointer(),
+                );
+                __lhs.write(((__arg0.read()) as u64));
+            };
+            {
+                let (__lhs, __arg0) = (
+                    (*p.borrow()).1.as_pointer(),
+                    (*__tmp_6.upgrade().deref()).1.as_pointer(),
+                );
+                __lhs.write(((__arg0.read()) as u64));
+            };
         }
     };
     assert!(
@@ -252,6 +253,10 @@ pub fn size_t_in_rules_3() {
             CxxVector::end((v2.clone()).bind_lvalue()),
             src.decay(),
             src.decay().offset((3) as isize),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                __return.write(((__arg0.read()) as u64));
+            },
         );
     });
     assert!(

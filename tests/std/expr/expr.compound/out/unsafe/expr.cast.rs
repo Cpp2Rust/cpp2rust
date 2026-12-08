@@ -20,13 +20,13 @@ pub unsafe fn test_2() {
     assert!(((v) == (7)));
     take_1((cr).cast_mut());
     assert!(((v) == (8)));
-    object!(vec_, UnsafeCxxVector<i32>, |vec_| Constructor::constructor(
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
         (vec_),
-        ((&mut { UnsafeCxxInitializerList::new([1,]) }).bind_parameter_object(),)
+        ((&mut { CxxInitializerList::new([1,]) }).bind_parameter_object(),)
     ));
-    let cvec: *const UnsafeCxxVector<i32> = &vec_;
-    UnsafeCxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
-    assert!(((UnsafeCxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
+    let cvec: *const CxxVector<i32> = &vec_;
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
+    assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {
     unsafe {

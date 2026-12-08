@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut buf: Ptr<i32> =
-        libcc2rs::malloc_refcount((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
+        libcc2rs::c_malloc((3_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
             .reinterpret_cast::<i32>();
     elem!(buf, 0).write(1);
     elem!(buf, 1).write(2);
@@ -37,7 +37,7 @@ fn main_0() -> i32 {
     );
     assert!(({ ((elem!(buf, 1).read()) == 4) && ((*local.borrow()) == 2) }));
     let mut other: Ptr<i32> =
-        libcc2rs::malloc_refcount(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
+        libcc2rs::c_malloc(::std::mem::size_of::<i32>()).reinterpret_cast::<i32>();
     other.write(5);
     Swappable::swap(
         ((buf).clone()).bind_lvalue(),
@@ -92,8 +92,8 @@ fn main_0() -> i32 {
                 && ((*sp.borrow()).is_null())
         })
     );
-    libcc2rs::free_refcount((other).to_any());
-    libcc2rs::free_refcount((buf).to_any());
+    libcc2rs::c_free((other).to_any());
+    libcc2rs::c_free((buf).to_any());
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

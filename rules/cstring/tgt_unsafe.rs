@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 unsafe fn f1(a0: *mut u8, a1: *const u8, a2: usize) -> *mut u8 {
     if a2 != 0 {
         ::std::ptr::copy_nonoverlapping(a1, a0, a2)
@@ -77,7 +79,7 @@ unsafe fn f14(a0: *mut libc::c_char, a1: i32) -> *mut libc::c_char {
 }
 
 unsafe fn f15(a0: *const libc::c_char) -> *mut libc::c_char {
-    libcc2rs::strdup_unsafe(a0)
+    c_strdup(a0)
 }
 
 unsafe fn f16(a0: *const libc::c_char, a1: *const libc::c_char) -> usize {

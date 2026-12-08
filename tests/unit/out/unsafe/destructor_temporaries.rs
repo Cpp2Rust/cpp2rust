@@ -14,8 +14,6 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }
@@ -43,8 +41,6 @@ impl Destructible for S {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Conversions)]
-#[conversions(copy, move)]
 pub struct Outer {
     #[destroy]
     pub inner: S,

@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let mut m: UnsafeMap<i32, (i32, Vec<libc::c_char>)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
     let mut key: i32 = 1;
     assert!((((*m.subscript(&key, || vec![0])).len() - 1) == (0_usize)));
     assert!(
@@ -17,7 +17,7 @@ pub unsafe fn test_0() {
     assert!(((m.len()) == (1_usize)));
 }
 pub unsafe fn test_1() {
-    let mut m: UnsafeMap<i32, (i32, Vec<libc::c_char>)> = UnsafeMap::new();
+    let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
     {
         let mut __tmp_0: i32;
         assert!(

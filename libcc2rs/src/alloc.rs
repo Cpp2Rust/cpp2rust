@@ -4,19 +4,19 @@
 use crate::rc::Ptr;
 use crate::void::AnyPtr;
 
-pub fn malloc_refcount(a0: usize) -> AnyPtr {
+pub fn c_malloc(a0: usize) -> AnyPtr {
     Ptr::alloc_array(vec![0u8; a0].into_boxed_slice()).to_any()
 }
 
-pub fn free_refcount(a0: AnyPtr) {
+pub fn c_free(a0: AnyPtr) {
     if !a0.is_null() {
         a0.reinterpret_cast::<u8>().delete();
     }
 }
 
-pub fn realloc_refcount(a0: AnyPtr, a1: usize) -> AnyPtr {
+pub fn c_realloc(a0: AnyPtr, a1: usize) -> AnyPtr {
     if a0.is_null() {
-        return malloc_refcount(a1);
+        return c_malloc(a1);
     }
     let __new = Ptr::alloc_array(vec![0u8; a1].into_boxed_slice()).to_any();
     let __src = a0.reinterpret_cast::<u8>();
@@ -26,11 +26,11 @@ pub fn realloc_refcount(a0: AnyPtr, a1: usize) -> AnyPtr {
     __new
 }
 
-pub fn calloc_refcount(a0: usize, a1: usize) -> AnyPtr {
+pub fn c_calloc(a0: usize, a1: usize) -> AnyPtr {
     Ptr::alloc_array(vec![0u8; a0 * a1].into_boxed_slice()).to_any()
 }
 
-pub fn strdup_refcount(a0: Ptr<i8>) -> Ptr<i8> {
+pub fn c_strdup(a0: Ptr<i8>) -> Ptr<i8> {
     let mut bytes = a0.to_c_bytes();
     bytes.push(0);
     Ptr::alloc_array(bytes.into_boxed_slice())
@@ -39,34 +39,34 @@ pub fn strdup_refcount(a0: Ptr<i8>) -> Ptr<i8> {
 /// # Safety
 ///
 /// Same contract as C's `malloc`.
-pub unsafe fn malloc_unsafe(a0: usize) -> *mut libc::c_void {
+pub unsafe fn c_malloc_unsafe(a0: usize) -> *mut libc::c_void {
     unsafe { libc::malloc(a0) }
 }
 
 /// # Safety
 ///
 /// Same contract as C's `free`.
-pub unsafe fn free_unsafe(a0: *mut libc::c_void) {
+pub unsafe fn c_free_unsafe(a0: *mut libc::c_void) {
     unsafe { libc::free(a0) }
 }
 
 /// # Safety
 ///
 /// Same contract as C's `realloc`.
-pub unsafe fn realloc_unsafe(a0: *mut libc::c_void, a1: usize) -> *mut libc::c_void {
+pub unsafe fn c_realloc_unsafe(a0: *mut libc::c_void, a1: usize) -> *mut libc::c_void {
     unsafe { libc::realloc(a0, a1) }
 }
 
 /// # Safety
 ///
 /// Same contract as C's `calloc`.
-pub unsafe fn calloc_unsafe(a0: usize, a1: usize) -> *mut libc::c_void {
+pub unsafe fn c_calloc_unsafe(a0: usize, a1: usize) -> *mut libc::c_void {
     unsafe { libc::calloc(a0, a1) }
 }
 
 /// # Safety
 ///
 /// Same contract as C's `strdup`.
-pub unsafe fn strdup_unsafe(a0: *const libc::c_char) -> *mut libc::c_char {
+pub unsafe fn c_strdup_unsafe(a0: *const libc::c_char) -> *mut libc::c_char {
     unsafe { libc::strdup(a0) }
 }
