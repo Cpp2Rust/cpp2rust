@@ -184,7 +184,7 @@ fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
 }
 
 unsafe fn f28(ret: *mut Vec<libc::c_char>, a0: &mut Vec<libc::c_char>) {
-    MoveConstructible::move_constructor(ret, (&raw mut *a0).bind_rvalue())
+    ret.write(std::mem::replace(&mut *a0, vec![0]))
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {

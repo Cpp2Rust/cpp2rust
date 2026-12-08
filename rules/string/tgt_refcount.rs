@@ -179,7 +179,7 @@ fn f27(a0: Vec<i8>) -> Vec<i8> {
 }
 
 fn f28(ret: Ptr<Vec<i8>>, a0: Ptr<Vec<i8>>) {
-    MoveConstructible::move_constructor(ret, a0.bind_rvalue())
+    ret.write(a0.with_mut(|__v| std::mem::replace(__v, vec![0])))
 }
 
 fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
