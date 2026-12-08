@@ -2638,7 +2638,7 @@ void Converter::EmitArgList(const CallInfo &info) {
 
   if (IsReturnSlotCall(info.expr)) {
     assert(in_place_.expr == info.expr);
-    StrCat(GetReturnSlotArg(in_place_.receiver), token::kComma);
+    StrCat(in_place_.receiver, token::kComma);
   }
 
   // The move operator= is picked by an rvalue reference source.
@@ -7454,7 +7454,7 @@ std::string Converter::ConvertIRFragment(
     } else if (std::get_if<TranslationRule::RetFragment>(&frag)) {
       assert(expr && in_place_.expr == expr &&
              "ret outside the storage of the result");
-      result += std::format("({})", GetReturnSlotArg(in_place_.receiver));
+      result += std::format("({})", in_place_.receiver);
     } else if (std::get_if<TranslationRule::InitFragment>(&frag)) {
       assert(expr && "init outside an expression rule");
       result += ConvertInitFragment(expr, all_args);
