@@ -29,14 +29,13 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut sum: f64 = 0_f64;
-    'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let i: *const (i32, f64) =
-            &(*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
+    'loop_: for i in Iterator::new(m.begin(), m.end()) {
+        let i: *const (i32, f64) = &(*Indirection::indirection((i).bind_lvalue_const()).as_ptr());
         sum += (*i).1;
     }
-    'loop_: for i in IterRange::new(m.begin(), m.end()) {
+    'loop_: for i in Iterator::new(m.begin(), m.end()) {
         let mut i: (i32, f64) = match (
-            (Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
+            (Indirection::indirection((i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
         ) {
             (__tmp_0,) => (
                 copy_constructed(&raw const (*__tmp_0).0),
@@ -46,9 +45,9 @@ unsafe fn main_0() -> i32 {
         sum += ((i.0) as f64);
     }
     assert!(((sum) == (7475_f64)));
-    'loop_: for i in IterRange::new(m.begin(), m.end()) {
+    'loop_: for i in Iterator::new(m.begin(), m.end()) {
         let mut i: (i32, f64) = match (
-            (Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
+            (Indirection::indirection((i).bind_lvalue_const()).as_ptr() as *const (i32, f64)),
         ) {
             (__tmp_1,) => (
                 copy_constructed(&raw const (*__tmp_1).0),
@@ -58,9 +57,8 @@ unsafe fn main_0() -> i32 {
         i.1 = (-1_i32 as f64);
         assert!(((i.1) == (-1_i32 as f64)));
     }
-    'loop_: for i in IterRange::new(m.begin(), m.end()) {
-        let i: *const (i32, f64) =
-            &(*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
+    'loop_: for i in Iterator::new(m.begin(), m.end()) {
+        let i: *const (i32, f64) = &(*Indirection::indirection((i).bind_lvalue_const()).as_ptr());
         assert!((((*i).1) != (-1_i32 as f64)));
     }
     return 0;

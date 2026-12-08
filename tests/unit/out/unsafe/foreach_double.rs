@@ -24,58 +24,55 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
     let mut square: i32 = 0;
-    'loop_: for e1 in IterRange::new(
+    'loop_: for e1 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut e1: i32 = (*Indirection::indirection((&mut e1).bind_lvalue_const()).as_ptr());
-        'loop_: for e2 in IterRange::new(
+        let mut e1: i32 = (*Indirection::indirection((e1).bind_lvalue_const()).as_ptr());
+        'loop_: for e2 in Iterator::new(
             UnsafeCxxVector::begin((&mut v).bind_lvalue()),
             UnsafeCxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let mut e2: i32 = (*Indirection::indirection((&mut e2).bind_lvalue_const()).as_ptr());
+            let mut e2: i32 = (*Indirection::indirection((e2).bind_lvalue_const()).as_ptr());
             square += ((e1) * (e2));
         }
     }
-    'loop_: for e1 in IterRange::new(
+    'loop_: for e1 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *mut i32 = &mut (*Indirection::indirection((&mut e1).bind_lvalue_const()).as_ptr());
-        'loop_: for e2 in IterRange::new(
+        let e1: *mut i32 = &mut (*Indirection::indirection((e1).bind_lvalue_const()).as_ptr());
+        'loop_: for e2 in Iterator::new(
             UnsafeCxxVector::begin((&mut v).bind_lvalue()),
             UnsafeCxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *const i32 =
-                &(*Indirection::indirection((&mut e2).bind_lvalue_const()).as_ptr());
+            let e2: *const i32 = &(*Indirection::indirection((e2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
-    'loop_: for e1 in IterRange::new(
+    'loop_: for e1 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *const i32 = &(*Indirection::indirection((&mut e1).bind_lvalue_const()).as_ptr());
-        'loop_: for e2 in IterRange::new(
+        let e1: *const i32 = &(*Indirection::indirection((e1).bind_lvalue_const()).as_ptr());
+        'loop_: for e2 in Iterator::new(
             UnsafeCxxVector::begin((&mut v).bind_lvalue()),
             UnsafeCxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *mut i32 =
-                &mut (*Indirection::indirection((&mut e2).bind_lvalue_const()).as_ptr());
+            let e2: *mut i32 = &mut (*Indirection::indirection((e2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
-    'loop_: for e1 in IterRange::new(
+    'loop_: for e1 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *mut i32 = &mut (*Indirection::indirection((&mut e1).bind_lvalue_const()).as_ptr());
-        'loop_: for e2 in IterRange::new(
+        let e1: *mut i32 = &mut (*Indirection::indirection((e1).bind_lvalue_const()).as_ptr());
+        'loop_: for e2 in Iterator::new(
             UnsafeCxxVector::begin((&mut v).bind_lvalue()),
             UnsafeCxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *mut i32 =
-                &mut (*Indirection::indirection((&mut e2).bind_lvalue_const()).as_ptr());
+            let e2: *mut i32 = &mut (*Indirection::indirection((e2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
@@ -108,18 +105,18 @@ unsafe fn main_0() -> i32 {
         __v
     };
     UnsafeCxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v3).bind_rvalue());
-    'loop_: for row in IterRange::new(
+    'loop_: for row in Iterator::new(
         UnsafeCxxVector::begin((&mut m).bind_lvalue()),
         UnsafeCxxVector::end((&mut m).bind_lvalue()),
     ) {
         let row: *mut UnsafeCxxVector<i32> =
-            &mut (*Indirection::indirection((&mut row).bind_lvalue_const()).as_ptr());
-        'loop_: for col in IterRange::new(
+            &mut (*Indirection::indirection((row).bind_lvalue_const()).as_ptr());
+        'loop_: for col in Iterator::new(
             UnsafeCxxVector::begin((row).bind_lvalue()),
             UnsafeCxxVector::end((row).bind_lvalue()),
         ) {
             let col: *mut i32 =
-                &mut (*Indirection::indirection((&mut col).bind_lvalue_const()).as_ptr());
+                &mut (*Indirection::indirection((col).bind_lvalue_const()).as_ptr());
             square += (*col);
         }
     }

@@ -26,11 +26,11 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 1).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
     let mut sum: i32 = 0;
-    'loop_: for elem in IterRange::new(
+    'loop_: for elem in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut elem: i32 = (*Indirection::indirection((&mut elem).bind_lvalue_const()).as_ptr());
+        let mut elem: i32 = (*Indirection::indirection((elem).bind_lvalue_const()).as_ptr());
         sum += elem;
     }
     assert!(((sum) == (3)));

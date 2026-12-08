@@ -54,9 +54,7 @@ impl Outer {
     }
 }
 pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
-    calls.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((calls).clone()).bind_lvalue());
     __return.write(Outer {
         values: {
             object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
@@ -91,11 +89,13 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
 }
 pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for value in IterRange::new(
+    'loop_: for value in Iterator::new(
         CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
         CxxVector::end_const(((values).clone()).bind_lvalue_const()),
     ) {
-        let mut value: i32 = (value.iter_deref().read());
+        let mut value: i32 = (Indirection::indirection(((value).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         total += value;
     }
     return total;

@@ -136,9 +136,9 @@ fn main_0() -> i32 {
                 }
                 let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
                 'loop_: for value in
-                    IterRange::new(values.decay(), values.decay().offset((2_i64) as isize))
+                    Iterator::new(values.decay(), values.decay().offset((2_i64) as isize))
                 {
-                    let mut value: i32 = (value.read());
+                    let mut value: i32 = ((value.read()).read());
                     let inner: Value<Guard> = Rc::new(RefCell::new(Guard { digit: value }));
                     let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
                         Destructible::destroy(__p.as_pointer())

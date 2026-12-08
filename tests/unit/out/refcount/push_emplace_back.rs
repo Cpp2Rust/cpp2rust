@@ -480,11 +480,12 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     };
 }
 pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVector<Chunk>>) {
-    'loop_: for chunk in IterRange::new(
+    'loop_: for chunk in Iterator::new(
         CxxVector::begin(((chunks).clone()).bind_lvalue()),
         CxxVector::end(((chunks).clone()).bind_lvalue()),
     ) {
-        let chunk: Ptr<Chunk> = chunk.iter_deref();
+        let chunk: Ptr<Chunk> =
+            Indirection::indirection(((chunk).clone()).bind_lvalue_const()).as_pointer();
         ({
             let __tmp_3: Value<Ptr<Chunk>> = Rc::new(RefCell::new((chunk).clone()));
             CxxVector::push_back_rvalue(

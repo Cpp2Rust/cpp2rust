@@ -407,9 +407,9 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((m2.len()) == (UnsafeCxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
-    'loop_: for pair in IterRange::new(m2.begin(), m2.end()) {
+    'loop_: for pair in Iterator::new(m2.begin(), m2.end()) {
         let pair: *mut (i32, bool) =
-            &mut (*Indirection::indirection((&mut pair).bind_lvalue_const()).as_ptr());
+            &mut (*Indirection::indirection((pair).bind_lvalue_const()).as_ptr());
         assert!((((*pair).0) > (last)));
         assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
         last = (*pair).0;

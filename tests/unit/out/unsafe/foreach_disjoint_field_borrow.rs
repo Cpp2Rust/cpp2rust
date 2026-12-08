@@ -37,11 +37,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
     UnsafeCxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut 1).bind_rvalue());
-    'loop_: for e in IterRange::new(
+    'loop_: for e in Iterator::new(
         UnsafeCxxVector::begin((&mut s.v).bind_lvalue()),
         UnsafeCxxVector::end((&mut s.v).bind_lvalue()),
     ) {
-        let mut e: i32 = (*Indirection::indirection((&mut e).bind_lvalue_const()).as_ptr());
+        let mut e: i32 = (*Indirection::indirection((e).bind_lvalue_const()).as_ptr());
         PrefixIncrement::prefix_increment((&mut s.a).bind_lvalue());
     }
     return 0;

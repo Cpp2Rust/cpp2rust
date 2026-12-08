@@ -43,36 +43,35 @@ unsafe fn main_0() -> i32 {
         (&mut *UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
         0_usize,
     )) = 6;
-    'loop_: for v2 in IterRange::new(
+    'loop_: for v2 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
         let v2: *mut UnsafeCxxVector<i32> =
-            &mut (*Indirection::indirection((&mut v2).bind_lvalue_const()).as_ptr());
-        'loop_: for i in IterRange::new(
+            &mut (*Indirection::indirection((v2).bind_lvalue_const()).as_ptr());
+        'loop_: for i in Iterator::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
         ) {
-            let i: *mut i32 =
-                &mut (*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
+            let i: *mut i32 = &mut (*Indirection::indirection((i).bind_lvalue_const()).as_ptr());
             PrefixIncrement::prefix_increment((i).bind_lvalue());
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for v2 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
         let v2: *mut UnsafeCxxVector<i32> =
-            &mut (*Indirection::indirection((&mut v2).bind_lvalue_const()).as_ptr());
-        'loop_: for i in IterRange::new(
+            &mut (*Indirection::indirection((v2).bind_lvalue_const()).as_ptr());
+        'loop_: for i in Iterator::new(
             UnsafeCxxVector::begin((v2).bind_lvalue()),
             UnsafeCxxVector::end((v2).bind_lvalue()),
         ) {
-            let mut i: i32 = (*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
+            let mut i: i32 = (*Indirection::indirection((i).bind_lvalue_const()).as_ptr());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((i) + (3)));
         }
     }
-    'loop_: for v2 in IterRange::new(
+    'loop_: for v2 in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
@@ -81,16 +80,15 @@ unsafe fn main_0() -> i32 {
                 ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 &raw mut __v,
-                (Indirection::indirection((&mut v2).bind_lvalue_const()).as_ptr())
-                    .bind_lvalue_const(),
+                (Indirection::indirection((v2).bind_lvalue_const()).as_ptr()).bind_lvalue_const(),
             );
             __v
         };
-        'loop_: for i in IterRange::new(
+        'loop_: for i in Iterator::new(
             UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
             UnsafeCxxVector::end((&mut v2).bind_lvalue()),
         ) {
-            let mut i: i32 = (*Indirection::indirection((&mut i).bind_lvalue_const()).as_ptr());
+            let mut i: i32 = (*Indirection::indirection((i).bind_lvalue_const()).as_ptr());
             libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
         }
     }

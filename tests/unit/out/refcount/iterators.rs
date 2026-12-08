@@ -16,27 +16,27 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let c: Ptr<i8> = c.iter_deref();
-        c.with_mut(|__v| {
-            __v.prefix_inc();
-        });
+        let c: Ptr<i8> = Indirection::indirection(((c).clone()).bind_lvalue_const()).as_pointer();
+        PrefixIncrement::prefix_increment(((c).clone()).bind_lvalue());
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let c: Ptr<i8> = c.iter_deref();
+        let c: Ptr<i8> = Indirection::indirection(((c).clone()).bind_lvalue_const()).as_pointer();
         printf!(b"%c\n", ((c.read()) as i32));
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         RandomAccessIterator::Vec(x.decay()),
         RandomAccessIterator::Vec(x.decay().to_last()),
     ) {
-        let mut c: i8 = (c.iter_deref().read());
+        let mut c: i8 = (Indirection::indirection(((c).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         printf!(b"%c\n", (c as i32));
     }
     let v: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
@@ -55,11 +55,13 @@ fn main_0() -> i32 {
             ((__tmp_1).clone()).bind_rvalue(),
         ),
     };
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (Indirection::indirection(((p).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         printf!(b"%d\n", (p.read()));
     }
     return 0;

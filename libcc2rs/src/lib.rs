@@ -146,8 +146,8 @@ pub use libcc2rs_macros::{
     MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial,
     TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
     TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
-    assign, assign_unsafe, operators, operators_unsafe, goto, goto_block, lambda,
-    lambda_unsafe, switch,
+    assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe, operators, operators_unsafe,
+    switch,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart
@@ -197,6 +197,7 @@ pub mod unsafe_model {
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
     pub use crate::IndirectionUnsafe as Indirection;
+    pub use crate::IteratorUnsafe as Iterator;
     pub use crate::LeftShiftAssignmentUnsafe as LeftShiftAssignment;
     pub use crate::LeftShiftUnsafe as LeftShift;
     pub use crate::LessEqualComparableUnsafe as LessEqualComparable;

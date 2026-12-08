@@ -41,12 +41,14 @@ fn main_0() -> i32 {
             (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
-    'loop_: for e in IterRange::new(
+    'loop_: for e in Iterator::new(
         CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
         CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
     ) {
-        let mut e: i32 = (e.iter_deref().read());
-        (*s.borrow_mut()).a.postfix_inc();
+        let mut e: i32 = (Indirection::indirection(((e).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
+        PrefixIncrement::prefix_increment((field_ptr!(s.as_pointer(), a)).bind_lvalue());
     }
     return 0;
 }

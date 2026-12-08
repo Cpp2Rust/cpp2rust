@@ -55,17 +55,17 @@ fn main_0() -> i32 {
         (-1_i32 as i8),
     ];
     let cases: Value<usize> = Rc::new(RefCell::new(0_usize));
-    'loop_: for length in IterRange::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
+    'loop_: for length in Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
     {
-        let mut length: usize = (length.read());
-        'loop_: for count in IterRange::new(counts.decay(), counts.decay().offset((6_i64) as isize))
+        let mut length: usize = ((length.read()).read());
+        'loop_: for count in Iterator::new(counts.decay(), counts.decay().offset((6_i64) as isize))
         {
-            let mut count: usize = (count.read());
-            'loop_: for character in IterRange::new(
+            let mut count: usize = ((count.read()).read());
+            'loop_: for character in Iterator::new(
                 characters.decay(),
                 characters.decay().offset((20_i64) as isize),
             ) {
-                let mut character: i8 = (character.read());
+                let mut character: i8 = ((character.read()).read());
                 {
                     let shrink: Value<i32> = Rc::new(RefCell::new(0));
                     'loop_: while ((*shrink.borrow()) < 2) {

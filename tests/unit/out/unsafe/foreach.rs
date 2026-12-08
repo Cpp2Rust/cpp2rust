@@ -30,11 +30,11 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut x: i32 = (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let mut x: i32 = (*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         sum += x;
     }
     assert!(((sum) == (45)));

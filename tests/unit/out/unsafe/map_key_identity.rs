@@ -134,9 +134,9 @@ unsafe fn main_0() -> i32 {
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
-    'loop_: for entry in IterRange::new(distinct.begin(), distinct.end()) {
+    'loop_: for entry in Iterator::new(distinct.begin(), distinct.end()) {
         let entry: *const (Key, Mapped) =
-            &(*Indirection::indirection((&mut entry).bind_lvalue_const()).as_ptr());
+            &(*Indirection::indirection((entry).bind_lvalue_const()).as_ptr());
         if ((distinct_count) == (0_usize)) {
             ok = ((ok as i32)
                 & (((((*entry).0.order) == (1)) && (((*entry).1.value) == (11))) as i32))
@@ -216,9 +216,9 @@ unsafe fn main_0() -> i32 {
                 && (((*second).value) == (31))) as i32))
             != 0;
         let mut equivalent_count: usize = 0_usize;
-        'loop_: for entry in IterRange::new(equivalent.begin(), equivalent.end()) {
+        'loop_: for entry in Iterator::new(equivalent.begin(), equivalent.end()) {
             let entry: *const (Key, Mapped) =
-                &(*Indirection::indirection((&mut entry).bind_lvalue_const()).as_ptr());
+                &(*Indirection::indirection((entry).bind_lvalue_const()).as_ptr());
             ok = ((ok as i32)
                 & (((((*entry).0.order) == (3)) && (((*entry).1.value) == (31))) as i32))
                 != 0;

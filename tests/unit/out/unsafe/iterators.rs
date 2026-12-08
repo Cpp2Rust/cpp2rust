@@ -22,28 +22,27 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let c: *mut libc::c_char =
-            &mut (*Indirection::indirection((&mut c).bind_lvalue_const()).as_ptr());
+            &mut (*Indirection::indirection((c).bind_lvalue_const()).as_ptr());
         PrefixIncrement::prefix_increment((c).bind_lvalue());
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
         let c: *mut libc::c_char =
-            &mut (*Indirection::indirection((&mut c).bind_lvalue_const()).as_ptr());
+            &mut (*Indirection::indirection((c).bind_lvalue_const()).as_ptr());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32));
     }
-    'loop_: for c in IterRange::new(
+    'loop_: for c in Iterator::new(
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr()),
         UnsafeRandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
-        let mut c: libc::c_char =
-            (*Indirection::indirection((&mut c).bind_lvalue_const()).as_ptr());
+        let mut c: libc::c_char = (*Indirection::indirection((c).bind_lvalue_const()).as_ptr());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
     let mut v: UnsafeCxxVector<*mut i32> = {
@@ -60,11 +59,11 @@ unsafe fn main_0() -> i32 {
         (&mut v).bind_lvalue(),
         (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind_rvalue(),
     );
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         UnsafeCxxVector::begin((&mut v).bind_lvalue()),
         UnsafeCxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr());
+        let mut p: *mut i32 = (*Indirection::indirection((p).bind_lvalue_const()).as_ptr());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
     }
     return 0;

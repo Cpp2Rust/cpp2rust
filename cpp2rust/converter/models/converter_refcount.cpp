@@ -910,10 +910,6 @@ ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
       GetNamedDeclAsString(decl));
 }
 
-void ConverterRefCount::EmitPointedToRangeIterator(std::string_view name) {
-  StrCat(std::format("let {0} = Rc::new(RefCell::new({0}));", name));
-}
-
 bool ConverterRefCount::ConvertLValueConditional(
     clang::ConditionalOperator *expr) {
   if (isRValue()) {

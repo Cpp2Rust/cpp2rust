@@ -477,12 +477,12 @@ pub unsafe fn push_addresses_19(
     mut dest: *mut UnsafeCxxVector<*mut Chunk>,
     chunks: *mut UnsafeCxxVector<Chunk>,
 ) {
-    'loop_: for chunk in IterRange::new(
+    'loop_: for chunk in Iterator::new(
         UnsafeCxxVector::begin((chunks).bind_lvalue()),
         UnsafeCxxVector::end((chunks).bind_lvalue()),
     ) {
         let chunk: *mut Chunk =
-            &mut (*Indirection::indirection((&mut chunk).bind_lvalue_const()).as_ptr());
+            &mut (*Indirection::indirection((chunk).bind_lvalue_const()).as_ptr());
         UnsafeCxxVector::push_back_rvalue((dest).bind_lvalue(), (&mut { (chunk) }).bind_rvalue());
     }
 }

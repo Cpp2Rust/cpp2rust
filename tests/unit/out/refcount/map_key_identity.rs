@@ -18,7 +18,7 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-comparisons!(
+operators!(
     Key,
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
@@ -40,7 +40,9 @@ pub struct Mapped {
 impl Mapped {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(0);
-        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
+        PrefixIncrement::prefix_increment(
+            (default_constructions_0.with(|v| v.as_pointer())).bind_lvalue(),
+        );
     }
 }
 pub fn main() {
@@ -71,7 +73,11 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(distinct.as_pointer().with(
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer()),
         )));
-    let mut a_value: Ptr<Mapped> = ((*({ (*a_it.borrow()).iter_deref() }).upgrade().deref())
+    let mut a_value: Ptr<Mapped> =
+        ((*Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
         .1
         .as_pointer());
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
@@ -139,24 +145,29 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*({ (*a_it.borrow()).iter_deref() }).upgrade().deref())
-                    .1
-                    .as_pointer())
+                ((*Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .1
+                .as_pointer())
             } == { (a_value).clone() }) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & ((({ (*a_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 11)
-                as i32))
+            & ((Indirection::indirection((a_it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                == 11) as i32))
             != 0
     };
     ok = {
         ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
-    let mut distinct_count: usize = 0_usize;
-    'loop_: for entry in IterRange::new(
+    let distinct_count: Value<usize> = Rc::new(RefCell::new(0_usize));
+    'loop_: for entry in Iterator::new(
         distinct
             .as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
@@ -164,8 +175,9 @@ fn main_0() -> i32 {
             .as_pointer()
             .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
     ) {
-        let entry: Ptr<(Value<Key>, Value<Mapped>)> = entry.iter_deref();
-        if (distinct_count == 0_usize) {
+        let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+            Indirection::indirection(((entry).clone()).bind_lvalue_const()).as_pointer();
+        if ((*distinct_count.borrow()) == 0_usize) {
             ok = {
                 ((ok as i32)
                     & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
@@ -173,7 +185,7 @@ fn main_0() -> i32 {
                         as i32))
                     != 0
             };
-        } else if (distinct_count == 1_usize) {
+        } else if ((*distinct_count.borrow()) == 1_usize) {
             ok = {
                 ((ok as i32)
                     & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
@@ -182,9 +194,9 @@ fn main_0() -> i32 {
                     != 0
             };
         }
-        distinct_count.prefix_inc();
+        PrefixIncrement::prefix_increment((distinct_count.as_pointer()).bind_lvalue());
     }
-    ok = { ((ok as i32) & ((distinct_count == 2_usize) as i32)) != 0 };
+    ok = { ((ok as i32) & (((*distinct_count.borrow()) == 2_usize) as i32)) != 0 };
     let equivalent_a: Value<Key> = Rc::new(RefCell::new(Key {
         order: 3,
         identity: 8,
@@ -212,9 +224,12 @@ fn main_0() -> i32 {
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&equivalent_a.as_pointer()),
         )));
     let mut first_value: Ptr<Mapped> =
-        ((*({ (*first_it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .as_pointer());
+        ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .as_pointer());
     ok = {
         ((ok as i32)
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_equivalent + 1)) as i32))
@@ -282,21 +297,26 @@ fn main_0() -> i32 {
         ok = {
             ((ok as i32)
                 & (({
-                    ((*({ (*first_it.borrow()).iter_deref() }).upgrade().deref())
-                        .1
-                        .as_pointer())
+                    ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                    .1
+                    .as_pointer())
                 } == { (first_value).clone() }) as i32))
                 != 0
         };
         ok = {
             ((ok as i32)
-                & (((({ (*first_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value)
+                & (((Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .with(|__s| (*__s.1.borrow()).value)
                     == 31)
                     && (second.with(|__s| __s.value) == 31)) as i32))
                 != 0
         };
-        let mut equivalent_count: usize = 0_usize;
-        'loop_: for entry in IterRange::new(
+        let equivalent_count: Value<usize> = Rc::new(RefCell::new(0_usize));
+        'loop_: for entry in Iterator::new(
             equivalent
                 .as_pointer()
                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
@@ -304,7 +324,8 @@ fn main_0() -> i32 {
                 .as_pointer()
                 .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
         ) {
-            let entry: Ptr<(Value<Key>, Value<Mapped>)> = entry.iter_deref();
+            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+                Indirection::indirection(((entry).clone()).bind_lvalue_const()).as_pointer();
             ok = {
                 ((ok as i32)
                     & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
@@ -312,9 +333,9 @@ fn main_0() -> i32 {
                         as i32))
                     != 0
             };
-            equivalent_count.prefix_inc();
+            PrefixIncrement::prefix_increment((equivalent_count.as_pointer()).bind_lvalue());
         }
-        ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
+        ok = { ((ok as i32) & (((*equivalent_count.borrow()) == 1_usize) as i32)) != 0 };
     }
     ok = {
         ((ok as i32)
@@ -356,15 +377,20 @@ fn main_0() -> i32 {
         ok = {
             ((ok as i32)
                 & (({
-                    ((*({ (*first_it.borrow()).iter_deref() }).upgrade().deref())
-                        .1
-                        .as_pointer())
+                    ((*Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                    .1
+                    .as_pointer())
                 } == { (first_value).clone() }) as i32))
                 != 0
         };
         ok = {
             ((ok as i32)
-                & ((({ (*first_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value)
+                & ((Indirection::indirection((first_it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .with(|__s| (*__s.1.borrow()).value)
                     == 31) as i32))
                 != 0
         };
@@ -393,9 +419,12 @@ fn main_0() -> i32 {
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer()),
         )));
     let mut matched_value: Ptr<Mapped> =
-        ((*({ (*matched_it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .as_pointer());
+        ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .as_pointer());
     ok = {
         ((ok as i32)
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 1)) as i32))
@@ -429,16 +458,21 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*({ (*matched_it.borrow()).iter_deref() }).upgrade().deref())
-                    .1
-                    .as_pointer())
+                ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .1
+                .as_pointer())
             } == { (matched_value).clone() }) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & ((({ (*matched_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 51)
-                as i32))
+            & ((Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                == 51) as i32))
             != 0
     };
     let other: Ptr<Mapped> = ({
@@ -469,16 +503,21 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (({
-                ((*({ (*matched_it.borrow()).iter_deref() }).upgrade().deref())
-                    .1
-                    .as_pointer())
+                ((*Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .1
+                .as_pointer())
             } == { (matched_value).clone() }) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & ((({ (*matched_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 51)
-                as i32))
+            & ((Indirection::indirection((matched_it.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .with(|__s| (*__s.1.borrow()).value)
+                == 51) as i32))
             != 0
     };
     return if ok { 0 } else { 1 };

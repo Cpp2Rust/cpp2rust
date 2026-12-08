@@ -24,15 +24,17 @@ fn main_0() -> i32 {
                     (i.as_pointer()).bind_lvalue_const(),
                 );
             }
-            (*i.borrow_mut()).prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut x: i32 = (x.iter_deref().read());
+        let mut x: i32 = (Indirection::indirection(((x).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         sum += x;
     }
     assert!((sum == 45));

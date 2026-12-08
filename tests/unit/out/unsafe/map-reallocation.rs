@@ -65,9 +65,9 @@ unsafe fn main_0() -> i32 {
     assert!(((*p) == (57005)));
     assert!(((m.len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;
-    'loop_: for pair in IterRange::new(m.begin(), m.end()) {
+    'loop_: for pair in Iterator::new(m.begin(), m.end()) {
         let pair: *mut (i32, i32) =
-            &mut (*Indirection::indirection((&mut pair).bind_lvalue_const()).as_ptr());
+            &mut (*Indirection::indirection((pair).bind_lvalue_const()).as_ptr());
         assert!((((*pair).0) > (prev)));
         prev = (*pair).0;
     }

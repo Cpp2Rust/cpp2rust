@@ -13,7 +13,7 @@ pub fn bar_1(x: Ptr<u32>) {
     x.write((x.read()).wrapping_add(1_u32));
 }
 pub fn inc_2(x: Ptr<i32>) {
-    x.with_mut(|__v| __v.postfix_inc());
+    PrefixIncrement::prefix_increment(((x).clone()).bind_lvalue());
 }
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Conversions)]
 #[conversions(copy, move)]
@@ -219,9 +219,12 @@ fn main_0() -> i32 {
     ) {
         0_u32
     } else {
-        (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
+        (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     };
     assert!((x1 == 4_u32));
     let mut x2: u32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
@@ -237,9 +240,12 @@ fn main_0() -> i32 {
     } {
         0_u32
     } else {
-        (*(*({ (*const_it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
+        (*(*Indirection::indirection((const_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     };
     assert!((x2 == 0_u32));
     let mut x3: u32 = if match (Rc::new(RefCell::new(
@@ -255,9 +261,12 @@ fn main_0() -> i32 {
     } {
         0_u32
     } else {
-        (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
+        (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     };
     assert!((x3 == 4_u32));
     let mut x4: u32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
@@ -276,9 +285,12 @@ fn main_0() -> i32 {
     } {
         0_u32
     } else {
-        (*(*({ (*const_it.borrow()).iter_deref() }).upgrade().deref())
-            .1
-            .borrow())
+        (*(*Indirection::indirection((const_it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
+        .borrow())
     };
     assert!((x4 == 0_u32));
     match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
@@ -294,9 +306,12 @@ fn main_0() -> i32 {
                 .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.find(&__tmp_24.as_pointer()))
         }),
     ));
-    let mut p: Ptr<u32> = ((*({ (*it4.borrow()).iter_deref() }).upgrade().deref())
-        .1
-        .as_pointer());
+    let mut p: Ptr<u32> = ((*Indirection::indirection((it4.as_pointer()).bind_lvalue_const())
+        .as_pointer()
+        .upgrade()
+        .deref())
+    .1
+    .as_pointer());
     let mut x5: u32 = (p.read());
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
@@ -309,17 +324,18 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((*(*({ (*it4.borrow()).iter_deref() }).upgrade().deref())
-                .1
-                .borrow())
+            ((*(*Indirection::indirection((it4.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
                 == 5_u32)
         })
     );
     assert!(((p.read()) == 5_u32));
     assert!((x5 == 5_u32));
-    p.with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    PrefixIncrement::prefix_increment(((p).clone()).bind_lvalue());
     assert!(
         ((match (Rc::new(RefCell::new(4_i16)).as_pointer(),) {
             (__tmp_26,) => {
@@ -331,9 +347,12 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((*(*({ (*it4.borrow()).iter_deref() }).upgrade().deref())
-                .1
-                .borrow())
+            ((*(*Indirection::indirection((it4.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
                 == 6_u32)
         })
     );
@@ -352,9 +371,12 @@ fn main_0() -> i32 {
     ));
     assert!(
         ({
-            ((*(*({ (*const_it4.borrow()).iter_deref() }).upgrade().deref())
-                .1
-                .borrow())
+            ((*(*Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
                 == 6_u32)
         })
     );
@@ -542,10 +564,10 @@ fn main_0() -> i32 {
             == value)
     );
     assert!(({ ((*m.borrow()).len() == 3_usize) }));
-    let mut k: i32 = 0;
+    let k: Value<i32> = Rc::new(RefCell::new(0));
     assert!(
         ({
-            let __tmp_49: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_49: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
             ((*m.borrow())
                 .get(&__tmp_49.as_pointer())
                 .expect("out of range!")
@@ -555,10 +577,10 @@ fn main_0() -> i32 {
                 .read())
         } == 5_u32)
     );
-    k.prefix_inc();
+    PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
     assert!(
         ({
-            let __tmp_50: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_50: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
             ((*m.borrow())
                 .get(&__tmp_50.as_pointer())
                 .expect("out of range!")
@@ -568,10 +590,10 @@ fn main_0() -> i32 {
                 .read())
         } == 4_u32)
     );
-    k.prefix_inc();
+    PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
     assert!(
         ({
-            let __tmp_51: Value<i16> = Rc::new(RefCell::new((k as i16)));
+            let __tmp_51: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
             ((*m.borrow())
                 .get(&__tmp_51.as_pointer())
                 .expect("out of range!")
@@ -588,77 +610,81 @@ fn main_0() -> i32 {
         move_constructed(&__v.as_pointer())
     }));
     {
-        let mut i: u32 = 60_u32;
-        'loop_: while (i > 30_u32) {
+        let i: Value<u32> = Rc::new(RefCell::new(60_u32));
+        'loop_: while ((*i.borrow()) > 30_u32) {
             'for_body: {
                 ({
-                    let __tmp_52: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_52: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_52.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut i: u32 = 100_u32;
-        'loop_: while (i > 60_u32) {
+        let i: Value<u32> = Rc::new(RefCell::new(100_u32));
+        'loop_: while ((*i.borrow()) > 60_u32) {
             'for_body: {
                 ({
-                    let __tmp_53: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_53: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_53.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut i: u32 = 30_u32;
-        'loop_: while (i > 0_u32) {
+        let i: Value<u32> = Rc::new(RefCell::new(30_u32));
+        'loop_: while ((*i.borrow()) > 0_u32) {
             'for_body: {
                 ({
-                    let __tmp_54: Value<i32> = Rc::new(RefCell::new((i as i32)));
+                    let __tmp_54: Value<i32> = Rc::new(RefCell::new(((*i.borrow()) as i32)));
                     CxxVector::push_back_rvalue(
                         (indexes.as_pointer()).bind_lvalue(),
                         (__tmp_54.as_pointer()).bind_rvalue(),
                     )
                 });
             }
-            i.prefix_dec();
+            PrefixDecrement::prefix_decrement((i.as_pointer()).bind_lvalue());
         }
     }
     {
-        let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) {
+        let i: Value<u32> = Rc::new(RefCell::new(0_u32));
+        'loop_: while (((*i.borrow()) as usize)
+            < CxxVector::size((indexes.as_pointer()).bind_lvalue_const()))
+        {
             'for_body: {
+                let __rhs = ((*i.borrow()).wrapping_rem(2_u32) != 0);
                 match (CxxVector::element(
                     (indexes.as_pointer()).bind_lvalue(),
-                    (i as usize),
+                    ({ ((*i.borrow()) as usize) }),
                 ),)
                 {
                     (__tmp_55,) => ({ (*m2.borrow_mut()).subscript(__tmp_55, || false) }),
                 }
-                .write(((i).wrapping_rem(2_u32) != 0));
+                .write(__rhs);
             }
-            i.prefix_inc();
+            PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
     assert!(
         ({ ((*m2.borrow()).len() == CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) })
     );
     let mut last: i32 = -1_i32;
-    'loop_: for pair in IterRange::new(
+    'loop_: for pair in Iterator::new(
         m2.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<bool>)>| __m.begin()),
         m2.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<bool>)>| __m.end()),
     ) {
-        let pair: Ptr<(Value<i32>, Value<bool>)> = pair.iter_deref();
+        let pair: Ptr<(Value<i32>, Value<bool>)> =
+            Indirection::indirection(((pair).clone()).bind_lvalue_const()).as_pointer();
         assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { last }) }));
         assert!(
             ({
@@ -685,9 +711,12 @@ fn main_0() -> i32 {
     assert!(({ ((*(*inserted.borrow()).1.borrow()) as bool) }));
     assert!(
         ({
-            ((*(*({ (*(*inserted.borrow()).0.borrow()).iter_deref() })
-                .upgrade()
-                .deref())
+            ((*(*Indirection::indirection(
+                ({ (*inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
             .1
             .borrow())
                 == 2)
@@ -708,9 +737,12 @@ fn main_0() -> i32 {
     assert!(({ !(*(*not_inserted.borrow()).1.borrow()) }));
     assert!(
         ({
-            ((*(*({ (*(*not_inserted.borrow()).0.borrow()).iter_deref() })
-                .upgrade()
-                .deref())
+            ((*(*Indirection::indirection(
+                ({ (*not_inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
             .1
             .borrow())
                 == 2)
@@ -783,9 +815,12 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            ((*(*({ (*hinted.borrow()).iter_deref() }).upgrade().deref())
-                .1
-                .borrow())
+            ((*(*Indirection::indirection((hinted.as_pointer()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
                 == 7)
         })
     );
@@ -808,9 +843,12 @@ fn main_0() -> i32 {
     assert!(({ !(*(*tried.borrow()).1.borrow()) }));
     assert!(
         ({
-            ((*(*({ (*(*tried.borrow()).0.borrow()).iter_deref() })
-                .upgrade()
-                .deref())
+            ((*(*Indirection::indirection(
+                ({ (*tried.borrow()).0.as_pointer() }).bind_lvalue_const(),
+            )
+            .as_pointer()
+            .upgrade()
+            .deref())
             .1
             .borrow())
                 == 2)
@@ -947,35 +985,37 @@ fn main_0() -> i32 {
         m3.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
     ));
-    let mr: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> = {
-        (*mi.borrow_mut()).iter_inc();
-        mi.as_pointer()
-    };
+    let mr: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+        PrefixIncrement::prefix_increment((mi.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ({
             ({ (mr).clone() } == { (mi.as_pointer()) })
-                && ((*(*({ (*mi.borrow()).iter_deref() }).upgrade().deref())
-                    .0
-                    .borrow())
+                && ((*(*Indirection::indirection((mi.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+                .borrow())
                     == 4)
         })
     );
-    let md: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> = {
-        (*mi.borrow_mut()).iter_dec();
-        mi.as_pointer()
-    };
+    let md: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+        PrefixDecrement::prefix_decrement((mi.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
         ({
             ({ (md).clone() } == { (mi.as_pointer()) })
-                && ((*(*({ (*mi.borrow()).iter_deref() }).upgrade().deref())
-                    .0
-                    .borrow())
+                && ((*(*Indirection::indirection((mi.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+                .borrow())
                     == 1)
         })
     );
-    k = 0;
+    (*k.borrow_mut()) = 0;
     let value_0: Ptr<u32> = ({
-        let __tmp_70: Value<i16> = Rc::new(RefCell::new((k as i16)));
+        let __tmp_70: Value<i16> = Rc::new(RefCell::new(((*k.borrow()) as i16)));
         (*m.borrow())
             .get(&__tmp_70.as_pointer())
             .expect("out of range!")
@@ -1060,12 +1100,14 @@ fn main_0() -> i32 {
             }
             .with_mut(|__v| *__v = *__v + 3)
         };
-        match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
-            (__tmp_75,) => {
-                ({ (*t.borrow_mut()).subscript_move(__tmp_75, |__k| cpp_move!(__k), || 0_i32) })
-            }
-        }
-        .with_mut(|__v| __v.postfix_inc());
+        PrefixIncrement::prefix_increment(
+            (match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+                (__tmp_75,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_75, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            })
+            .bind_lvalue(),
+        );
         let r: Ptr<i32> = match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
             (__tmp_76,) => {
                 ({ (*t.borrow_mut()).subscript_move(__tmp_76, |__k| cpp_move!(__k), || 0_i32) })

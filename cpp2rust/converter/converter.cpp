@@ -1835,23 +1835,16 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   auto name = GetNamedDeclAsString(stmt->getLoopVariable());
   range_iterator_names_[begin] = name;
   StrCat("'loop_:");
-  StrCat(keyword::kFor, name, keyword::kIn, "IterRange::new(",
+  StrCat(keyword::kFor, name, keyword::kIn, "Iterator::new(",
          ConvertFreshRValue(begin->getInit()), token::kComma,
          ConvertFreshRValue(end->getInit()), ')');
   {
     PushBrace brace(*this);
     ScopedValue no_inc(continue_for_, false);
-    if (MayBePointedTo(begin)) {
-      EmitPointedToRangeIterator(name);
-    }
     Convert(stmt->getLoopVarStmt());
     ConvertBodyStmts(stmt->getBody());
   }
   return false;
-}
-
-void Converter::EmitPointedToRangeIterator(std::string_view name) {
-  StrCat(std::format("let mut {0} = {0};", name));
 }
 
 bool Converter::VisitBreakStmt([[maybe_unused]] clang::BreakStmt *stmt) {

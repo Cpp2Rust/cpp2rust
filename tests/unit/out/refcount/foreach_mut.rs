@@ -37,34 +37,42 @@ fn main_0() -> i32 {
         )
     });
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
         CxxVector::end((v1.as_pointer()).bind_lvalue()),
     ) {
-        let mut x: i32 = (x.iter_deref().read());
-        sum += (*x.prefix_inc());
+        let x: Value<i32> = Rc::new(RefCell::new(
+            (Indirection::indirection(((x).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read()),
+        ));
+        sum += (PrefixIncrement::prefix_increment((x.as_pointer()).bind_lvalue())
+            .as_pointer()
+            .read());
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
         CxxVector::end((v1.as_pointer()).bind_lvalue()),
     ) {
-        let mut x: i32 = (x.iter_deref().read());
+        let mut x: i32 = (Indirection::indirection(((x).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         sum += x;
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
         CxxVector::end((v1.as_pointer()).bind_lvalue()),
     ) {
-        let x: Ptr<i32> = x.iter_deref();
+        let x: Ptr<i32> = Indirection::indirection(((x).clone()).bind_lvalue_const()).as_pointer();
         {
             x.with_mut(|__v| *__v = *__v + 10)
         };
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         CxxVector::begin((v1.as_pointer()).bind_lvalue()),
         CxxVector::end((v1.as_pointer()).bind_lvalue()),
     ) {
-        let x: Ptr<i32> = x.iter_deref();
+        let x: Ptr<i32> = Indirection::indirection(((x).clone()).bind_lvalue_const()).as_pointer();
         sum += (x.read());
     }
     let v2: Value<CxxVector<Ptr<i32>>> = Rc::new(RefCell::new({
@@ -101,36 +109,44 @@ fn main_0() -> i32 {
             ((__tmp_5).clone()).bind_rvalue(),
         ),
     };
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         CxxVector::begin((v2.as_pointer()).bind_lvalue()),
         CxxVector::end((v2.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (Indirection::indirection(((p).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         {
             p.with_mut(|__v| *__v = *__v + 5)
         };
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         CxxVector::begin((v2.as_pointer()).bind_lvalue()),
         CxxVector::end((v2.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (Indirection::indirection(((p).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         sum += (p.read());
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         CxxVector::begin((v2.as_pointer()).bind_lvalue()),
         CxxVector::end((v2.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (Indirection::indirection(((p).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         {
             p.with_mut(|__v| *__v = *__v + 5)
         };
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         CxxVector::begin((v2.as_pointer()).bind_lvalue()),
         CxxVector::end((v2.as_pointer()).bind_lvalue()),
     ) {
-        let mut p: Ptr<i32> = (p.iter_deref().read());
+        let mut p: Ptr<i32> = (Indirection::indirection(((p).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         sum += (p.read());
     }
     assert!((sum == 168));

@@ -2196,6 +2196,11 @@ clang::QualType GetConvertedVarType(const clang::ValueDecl *decl) {
   if (clang::isa<clang::ParmVarDecl>(decl)) {
     return GetPassedParamType(decl->getASTContext(), decl->getType());
   }
+  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+      var && var->isCXXForRangeImplicitVar() &&
+      !var->getType()->isReferenceType()) {
+    return decl->getASTContext().getLValueReferenceType(var->getType());
+  }
   return decl->getType();
 }
 

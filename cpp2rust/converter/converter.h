@@ -709,8 +709,6 @@ public:
 
   bool ConvertIncAndDec(clang::UnaryOperator *expr);
 
-  virtual void EmitPointedToRangeIterator(std::string_view name);
-
   virtual bool VisitUnaryOperator(clang::UnaryOperator *expr);
 
   virtual bool VisitStmtExpr(clang::StmtExpr *expr);

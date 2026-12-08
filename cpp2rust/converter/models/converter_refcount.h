@@ -193,8 +193,6 @@ public:
   bool CanBorrowPlace(const clang::Expr *expr) const override {
     return IsUnboxedPlace(expr);
   }
-  void EmitPointedToRangeIterator(std::string_view name) override;
-
   bool MayBePointedTo(const clang::VarDecl *var) override {
     return !IsUnboxedVar(var);
   }

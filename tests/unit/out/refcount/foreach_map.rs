@@ -14,73 +14,79 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
-        let mut k: i32 = 100;
+        let k: Value<i32> = Rc::new(RefCell::new(100));
         'loop_: while ((*i.borrow()) < 100) {
             'for_body: {
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) })
-                    .write(((k as f64) / 2_f64));
+                let __rhs = (((*k.borrow()) as f64) / 2_f64);
+                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) }).write(__rhs);
             }
             {
-                (*i.borrow_mut()).prefix_inc();
-                k.prefix_dec()
+                PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
+                PrefixDecrement::prefix_decrement((k.as_pointer()).bind_lvalue())
             };
         }
     }
     let mut sum: f64 = 0_f64;
-    'loop_: for i in IterRange::new(
+    'loop_: for i in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Ptr<(Value<i32>, Value<f64>)> = i.iter_deref();
+        let i: Ptr<(Value<i32>, Value<f64>)> =
+            Indirection::indirection(((i).clone()).bind_lvalue_const()).as_pointer();
         sum += (*(*i.upgrade().deref()).1.borrow());
     }
-    'loop_: for i in IterRange::new(
+    'loop_: for i in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(match (i.iter_deref(),) {
-            (__tmp_0,) => (
-                Rc::new(RefCell::new(copy_constructed(
-                    (*__tmp_0.upgrade().deref()).0.as_pointer(),
-                ))),
-                Rc::new(RefCell::new(copy_constructed(
-                    (*__tmp_0.upgrade().deref()).1.as_pointer(),
-                ))),
-            ),
-        }));
+        let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(
+            match (Indirection::indirection(((i).clone()).bind_lvalue_const()).as_pointer(),) {
+                (__tmp_0,) => (
+                    Rc::new(RefCell::new(copy_constructed(
+                        (*__tmp_0.upgrade().deref()).0.as_pointer(),
+                    ))),
+                    Rc::new(RefCell::new(copy_constructed(
+                        (*__tmp_0.upgrade().deref()).1.as_pointer(),
+                    ))),
+                ),
+            },
+        ));
         sum += ((*(*i.borrow()).0.borrow()) as f64);
     }
     assert!((sum == 7475_f64));
-    'loop_: for i in IterRange::new(
+    'loop_: for i in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(match (i.iter_deref(),) {
-            (__tmp_1,) => (
-                Rc::new(RefCell::new(copy_constructed(
-                    (*__tmp_1.upgrade().deref()).0.as_pointer(),
-                ))),
-                Rc::new(RefCell::new(copy_constructed(
-                    (*__tmp_1.upgrade().deref()).1.as_pointer(),
-                ))),
-            ),
-        }));
+        let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(
+            match (Indirection::indirection(((i).clone()).bind_lvalue_const()).as_pointer(),) {
+                (__tmp_1,) => (
+                    Rc::new(RefCell::new(copy_constructed(
+                        (*__tmp_1.upgrade().deref()).0.as_pointer(),
+                    ))),
+                    Rc::new(RefCell::new(copy_constructed(
+                        (*__tmp_1.upgrade().deref()).1.as_pointer(),
+                    ))),
+                ),
+            },
+        ));
         (*(*i.borrow()).1.borrow_mut()) = (-1_i32 as f64);
         assert!(({ ((*(*i.borrow()).1.borrow()) == (-1_i32 as f64)) }));
     }
-    'loop_: for i in IterRange::new(
+    'loop_: for i in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Ptr<(Value<i32>, Value<f64>)> = i.iter_deref();
+        let i: Ptr<(Value<i32>, Value<f64>)> =
+            Indirection::indirection(((i).clone()).bind_lvalue_const()).as_pointer();
         assert!(({ ((*(*i.upgrade().deref()).1.borrow()) != (-1_i32 as f64)) }));
     }
     return 0;

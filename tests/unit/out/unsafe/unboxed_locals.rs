@@ -22,11 +22,11 @@ pub struct Pair {
 }
 pub unsafe fn total_2(v: *const UnsafeCxxVector<i32>) -> i32 {
     let mut s: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin_const((v).bind_lvalue_const()),
         UnsafeCxxVector::end_const((v).bind_lvalue_const()),
     ) {
-        let mut x: i32 = (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let mut x: i32 = (*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         s += x;
     }
     return s;

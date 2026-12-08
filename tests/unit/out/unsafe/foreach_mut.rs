@@ -24,32 +24,32 @@ unsafe fn main_0() -> i32 {
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 2).bind_rvalue());
     UnsafeCxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 3).bind_rvalue());
     let mut sum: i32 = 0;
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let mut x: i32 = (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let mut x: i32 = (*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         sum += (*(PrefixIncrement::prefix_increment((&mut x).bind_lvalue()).as_ptr() as *mut i32));
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: i32 = (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let x: i32 = (*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         sum += x;
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: *mut i32 = &mut (*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let x: *mut i32 = &mut (*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         (*x) += 10;
     }
-    'loop_: for x in IterRange::new(
+    'loop_: for x in Iterator::new(
         UnsafeCxxVector::begin((&mut v1).bind_lvalue()),
         UnsafeCxxVector::end((&mut v1).bind_lvalue()),
     ) {
-        let x: *const i32 = &(*Indirection::indirection((&mut x).bind_lvalue_const()).as_ptr());
+        let x: *const i32 = &(*Indirection::indirection((x).bind_lvalue_const()).as_ptr());
         sum += (*x);
     }
     let mut v2: UnsafeCxxVector<*mut i32> = {
@@ -73,33 +73,33 @@ unsafe fn main_0() -> i32 {
         (&mut { (&mut (*UnsafeCxxVector::element((&mut v1).bind_lvalue(), 2_usize)) as *mut i32) })
             .bind_rvalue(),
     );
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr());
+        let mut p: *mut i32 = (*Indirection::indirection((p).bind_lvalue_const()).as_ptr());
         (*p) += 5;
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let p: *mut i32 = (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr());
+        let p: *mut i32 = (*Indirection::indirection((p).bind_lvalue_const()).as_ptr());
         sum += (*p);
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr());
+        let mut p: *mut i32 = (*Indirection::indirection((p).bind_lvalue_const()).as_ptr());
         (*p) += 5;
     }
-    'loop_: for p in IterRange::new(
+    'loop_: for p in Iterator::new(
         UnsafeCxxVector::begin((&mut v2).bind_lvalue()),
         UnsafeCxxVector::end((&mut v2).bind_lvalue()),
     ) {
         let mut p: *const i32 =
-            (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr()).cast_const();
+            (*Indirection::indirection((p).bind_lvalue_const()).as_ptr()).cast_const();
         sum += (*p);
     }
     assert!(((sum) == (168)));

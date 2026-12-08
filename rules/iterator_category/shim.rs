@@ -9,14 +9,15 @@ use std::rc::Rc;
 
 use crate::{
     Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
-    EqualityComparable, EqualityComparableUnsafe, GreaterEqualComparable,
-    GreaterEqualComparableUnsafe, GreaterThanComparable, GreaterThanComparableUnsafe, Indirection,
-    IndirectionUnsafe, LessEqualComparable, LessEqualComparableUnsafe, LessThanComparable,
-    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MapNode, PostfixDecrement,
-    PostfixDecrementUnsafe, PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement,
-    PrefixDecrementUnsafe, PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting,
-    SubscriptingUnsafe, Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe,
-    SubtractionUnsafe, TotallyOrdered, TotallyOrderedUnsafe, UnsafeMapNode, Value,
+    Destructible, DestructibleUnsafe, EqualityComparable, EqualityComparableUnsafe,
+    GreaterEqualComparable, GreaterEqualComparableUnsafe, GreaterThanComparable,
+    GreaterThanComparableUnsafe, Indirection, IndirectionUnsafe, LessEqualComparable,
+    LessEqualComparableUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
+    LvalueRefUnsafe, MapNode, PostfixDecrement, PostfixDecrementUnsafe, PostfixIncrement,
+    PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe, PrefixIncrement,
+    PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
+    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, TotallyOrdered,
+    TotallyOrderedUnsafe, UnsafeMapNode, Value,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -1022,111 +1023,98 @@ impl<T> GreaterEqualComparableUnsafe for UnsafeRandomAccessIterator<T> {
     }
 }
 
-pub trait IterStep: Clone {
-    type Var;
-    fn iter_var(self) -> Self::Var;
-    fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool;
-    fn iter_next(cur: &mut Self::Var) -> Self;
+pub struct Iterator<I: Destructible + ByteRepr, S: Destructible + ByteRepr = I> {
+    begin: Value<I>,
+    end: Value<S>,
+    started: bool,
 }
 
-fn postfix_increment<I: Clone + PostfixIncrement<PostfixIncrementResult = I>>(cur: &Value<I>) -> I {
-    let old: Value<I> = Rc::new(RefCell::new(cur.borrow().clone()));
-    PostfixIncrement::postfix_increment(
-        crate::AsPointer::<I>::as_pointer(&old),
-        LvalueRef::<I>::bind(crate::AsPointer::<I>::as_pointer(cur)),
-    );
-    old.borrow().clone()
-}
-
-macro_rules! iter_step {
-    ($name:ty) => {
-        impl<T: ByteRepr> IterStep for $name
-        where
-            $name: CppIterator<T> + EqualityComparable,
-        {
-            type Var = Value<Self>;
-            fn iter_var(self) -> Self::Var {
-                Rc::new(RefCell::new(self))
-            }
-            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
-                <Self as crate::NotEqualComparable>::is_not_equal(
-                    LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(cur)),
-                    LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(end)),
-                )
-            }
-            fn iter_next(cur: &mut Self::Var) -> Self {
-                postfix_increment(cur)
-            }
-        }
-    };
-}
-
-macro_rules! iter_step_unsafe {
-    ($name:ty) => {
-        impl<T> IterStep for $name
-        where
-            $name: UnsafeCppIterator<T> + EqualityComparableUnsafe,
-        {
-            type Var = Self;
-            fn iter_var(self) -> Self::Var {
-                self
-            }
-            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
-                unsafe {
-                    <Self as crate::NotEqualComparableUnsafe>::is_not_equal(
-                        LvalueRefUnsafe::<Const<Self>>::bind(&raw const *cur),
-                        LvalueRefUnsafe::<Const<Self>>::bind(&raw const *end),
-                    )
-                }
-            }
-            fn iter_next(cur: &mut Self::Var) -> Self {
-                let mut old = std::mem::MaybeUninit::<Self>::uninit();
-                unsafe {
-                    PostfixIncrementUnsafe::postfix_increment(
-                        old.as_mut_ptr(),
-                        LvalueRefUnsafe::<Self>::bind(&raw mut *cur),
-                    );
-                    old.assume_init()
-                }
-            }
-        }
-    };
-}
-
-iter_step!(Ptr<T>);
-iter_step_unsafe!(*mut T);
-iter_step_unsafe!(*const T);
-iter_step!(InputIterator<T>);
-iter_step!(ForwardIterator<T>);
-iter_step_unsafe!(UnsafeInputIterator<T>);
-iter_step_unsafe!(UnsafeForwardIterator<T>);
-iter_step!(BidirectionalIterator<T>);
-iter_step_unsafe!(UnsafeBidirectionalIterator<T>);
-iter_step!(RandomAccessIterator<T>);
-iter_step_unsafe!(UnsafeRandomAccessIterator<T>);
-
-pub struct IterRange<I: IterStep> {
-    cur: I::Var,
-    end: I::Var,
-}
-
-impl<I: IterStep> IterRange<I> {
-    pub fn new(cur: I, end: I) -> Self {
+impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
+    pub fn new(begin: I, end: S) -> Self {
         Self {
-            cur: cur.iter_var(),
-            end: end.iter_var(),
+            begin: Rc::new(RefCell::new(begin)),
+            end: Rc::new(RefCell::new(end)),
+            started: false,
         }
     }
 }
 
-impl<I: IterStep> Iterator for IterRange<I> {
-    type Item = I;
+impl<I, S> std::iter::Iterator for Iterator<I, S>
+where
+    I: Destructible + PrefixIncrement + crate::NotEqualComparable<S>,
+    S: Destructible + ByteRepr,
+{
+    type Item = Ptr<I>;
 
-    fn next(&mut self) -> Option<I> {
-        if !I::iter_not_equal(&self.cur, &self.end) {
+    fn next(&mut self) -> Option<Ptr<I>> {
+        let begin = crate::AsPointer::<I>::as_pointer(&self.begin);
+        if std::mem::replace(&mut self.started, true) {
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(begin.clone()));
+        }
+        let end = crate::AsPointer::<S>::as_pointer(&self.end);
+        if !crate::NotEqualComparable::is_not_equal(
+            LvalueRef::<Const<I>>::bind(begin.clone()),
+            LvalueRef::<Const<S>>::bind(end),
+        ) {
             return None;
         }
-        Some(I::iter_next(&mut self.cur))
+        Some(begin)
+    }
+}
+
+impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Drop for Iterator<I, S> {
+    fn drop(&mut self) {
+        Destructible::destroy(crate::AsPointer::<S>::as_pointer(&self.end));
+        Destructible::destroy(crate::AsPointer::<I>::as_pointer(&self.begin));
+    }
+}
+
+pub struct IteratorUnsafe<I: DestructibleUnsafe, S: DestructibleUnsafe = I> {
+    begin: I,
+    end: S,
+    started: bool,
+}
+
+impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
+    pub fn new(begin: I, end: S) -> Self {
+        Self {
+            begin,
+            end,
+            started: false,
+        }
+    }
+}
+
+impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
+where
+    I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
+    S: DestructibleUnsafe,
+{
+    type Item = *mut I;
+
+    fn next(&mut self) -> Option<*mut I> {
+        let begin = &raw mut self.begin;
+        unsafe {
+            if std::mem::replace(&mut self.started, true) {
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(begin));
+            }
+            if !crate::NotEqualComparableUnsafe::is_not_equal(
+                LvalueRefUnsafe::<Const<I>>::bind(begin),
+                LvalueRefUnsafe::<Const<S>>::bind(&raw const self.end),
+            ) {
+                return None;
+            }
+        }
+        Some(begin)
+    }
+}
+
+impl<I: DestructibleUnsafe, S: DestructibleUnsafe> Drop for IteratorUnsafe<I, S> {
+    fn drop(&mut self) {
+        unsafe {
+            DestructibleUnsafe::destroy(&raw mut self.end);
+            DestructibleUnsafe::destroy(&raw mut self.begin);
+        }
     }
 }
 

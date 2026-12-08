@@ -504,10 +504,8 @@ BoxedVars::BoxedVars(clang::ASTContext &ctx) : ctx_(ctx) {
 }
 
 bool BoxedVars::contains(const clang::VarDecl *decl) const {
-  if (range_iterators_.contains(decl)) {
-    return address_taken_.contains(decl);
-  }
-  return !CanUnbox(ctx_, decl) || address_taken_.contains(decl);
+  return !range_iterators_.contains(decl) &&
+         (!CanUnbox(ctx_, decl) || address_taken_.contains(decl));
 }
 
 namespace {
