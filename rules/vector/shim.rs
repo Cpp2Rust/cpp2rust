@@ -13,12 +13,12 @@ use crate::{
     Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe, CppRange,
     CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
     Destructible, DestructibleUnsafe, FnPtrArg, LessThanComparable, LessThanComparableUnsafe,
-    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe, ParameterObject, ParameterObjectUnsafe, Ptr, RandomAccessIterator,
-    RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
-    ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe, move_if_noexcept,
-    move_if_noexcept_unsafe, record_from_repr,
+    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveIfNoexceptType,
+    MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
+    ParameterObjectUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, RvalueRef,
+    RvalueRefUnsafe, Swappable, SwappableUnsafe, Value, ZeroInitialization,
+    ZeroInitializationUnsafe, copy_constructed_unsafe, move_if_noexcept, move_if_noexcept_unsafe,
+    record_from_repr,
 };
 
 // std::allocator<T> in the refcount model.
