@@ -13,23 +13,18 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_0,) => {
-            ({ (*a.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_0,) => ({ (*a.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
     }
     .write(10);
-    let b: Value<Map<i32, (Value<i32>, Value<i32>)>> =
-        Rc::new(RefCell::new(copy_constructed(a.as_pointer())));
+    object!(b, Map<i32, (Value<i32>, Value<i32>)> , |b| CopyConstructible::copy_constructor((b.clone()), a .as_pointer() .bind_lvalue_const()) );
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_1,) => {
-            ({ (*b.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_1,) => ({ (*b.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
     }
     .write(20);
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_2,) => {
-                ({ (*a.borrow_mut()).subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_i32) })
+                ({ (*a.borrow_mut()).subscript_move(__tmp_2, || 0_i32) })
             }
         }
         .read())
@@ -37,23 +32,18 @@ fn main_0() -> i32 {
     );
     let x: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_3,) => {
-            ({ (*x.borrow_mut()).subscript_move(__tmp_3, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_3,) => ({ (*x.borrow_mut()).subscript_move(__tmp_3, || 0_i32) }),
     }
     .write(3);
-    let y: Value<Map<i32, (Value<i32>, Value<i32>)>> =
-        Rc::new(RefCell::new(copy_constructed(x.as_pointer())));
+    object!(y, Map<i32, (Value<i32>, Value<i32>)> , |y| CopyConstructible::copy_constructor((y.clone()), x .as_pointer() .bind_lvalue_const()) );
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_4,) => {
-            ({ (*y.borrow_mut()).subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_4,) => ({ (*y.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
     }
     .write(4);
     assert!(
         ((match (Rc::new(RefCell::new(2)).as_pointer(),) {
             (__tmp_5,) => {
-                ({ (*x.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
+                ({ (*x.borrow_mut()).subscript_move(__tmp_5, || 0_i32) })
             }
         }
         .read())

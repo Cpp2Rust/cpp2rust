@@ -340,14 +340,14 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_13: Lt;
         (*{
             __tmp_13 = Lt { v: 2 };
-            &raw mut (*m.subscript_move((&mut __tmp_13), |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move((&mut __tmp_13), || 0_i32))
         }) = 20
     };
     {
         let mut __tmp_14: Lt;
         (*{
             __tmp_14 = Lt { v: 1 };
-            &raw mut (*m.subscript_move((&mut __tmp_14), |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move((&mut __tmp_14), || 0_i32))
         }) = 10
     };
     assert!((((*m.begin().iter_deref()).1) == (10)));
@@ -356,7 +356,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((*{
                 __tmp_15 = Lt { v: 2 };
-                &raw mut (*m.subscript_move((&mut __tmp_15), |__k| cpp_move!(__k), || 0_i32))
+                &raw mut (*m.subscript_move((&mut __tmp_15), || 0_i32))
             }) == (20))
         )
     };

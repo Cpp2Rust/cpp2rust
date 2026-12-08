@@ -549,9 +549,7 @@ fn main_0() -> i32 {
         2_usize,
     ),)
     {
-        (__tmp_12,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_12, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_12,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_12, || 0_i32) }),
     }
     .write(2);
     match (CxxVector::element(
@@ -559,9 +557,7 @@ fn main_0() -> i32 {
         0_usize,
     ),)
     {
-        (__tmp_13,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_13, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_13,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_13, || 0_i32) }),
     }
     .write(0);
     assert!(

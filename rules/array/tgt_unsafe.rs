@@ -55,8 +55,8 @@ unsafe fn f5<'a, T1: MoveAssignable, const T2: usize>(
     a0
 }
 
-unsafe fn f6<T1: CopyConstructible, const T2: usize>(a0: *const [T1; T2]) -> [T1; T2] {
-    copy_constructed(a0)
+unsafe fn f6<T1: CopyConstructible, const T2: usize>(ret: *mut [T1; T2], a0: *const [T1; T2]) {
+    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
 }
 
 unsafe fn f7<'a, T1: CopyAssignable, const T2: usize>(

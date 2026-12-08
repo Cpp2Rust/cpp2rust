@@ -517,11 +517,16 @@ fn main_0() -> i32 {
             && ({ (*cb.borrow())[1_usize].v } == 5))
             && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
-    let cc: Value<Box<[Counted]>> = Rc::new(RefCell::new(
-        (0..3)
-            .map(|__i| copy_constructed(cb.decay().offset(__i)))
-            .collect(),
-    ));
+    object!(cc, Box<[Counted]>, |cc| {
+        (cc.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
+        let __p: Ptr<Counted> = (cc.clone()).decay();
+        for __i in 0..3 {
+            CopyConstructible::copy_constructor(
+                __p.offset(__i),
+                cb.decay().offset(__i).bind_lvalue_const(),
+            );
+        }
+    });
     assert!(
         ((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))
             && ({ (*cb.borrow())[1_usize].v } == 5)

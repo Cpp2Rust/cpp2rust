@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
             &mut __tmp_1
         } as *mut Key),)
         {
-            (__tmp_0,) => &mut (*m.subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32)),
+            (__tmp_0,) => &mut (*m.subscript_move(__tmp_0, || 0_i32)),
         }) = 40
     };
     {
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
             &mut __tmp_3
         } as *mut Key),)
         {
-            (__tmp_2,) => &mut (*m.subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_i32)),
+            (__tmp_2,) => &mut (*m.subscript_move(__tmp_2, || 0_i32)),
         }) = 41
     };
     ok = ((ok as i32)
@@ -101,8 +101,8 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
             as i32))
         != 0;
-    (*m.subscript_move(&mut c, |__k| cpp_move!(__k), || 0_i32)) = 30;
-    (*m.subscript_move(&mut c, |__k| cpp_move!(__k), || 0_i32)) = 31;
+    (*m.subscript_move(&mut c, || 0_i32)) = 30;
+    (*m.subscript_move(&mut c, || 0_i32)) = 31;
     ok = ((ok as i32)
         & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
@@ -122,14 +122,14 @@ unsafe fn main_0() -> i32 {
             &mut __tmp_5
         } as *mut Key),)
         {
-            (__tmp_4,) => &mut (*m.subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_i32)),
+            (__tmp_4,) => &mut (*m.subscript_move(__tmp_4, || 0_i32)),
         }) = 0
     };
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
     ok = ((ok as i32) & (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32)) != 0;
-    let mut n: UnsafeMap<Key, (Key, i32)> = copy_constructed(&mut m);
+    object!(n, UnsafeMap<Key, (Key, i32)> , |n| CopyConstructible::copy_constructor((n), & mut m .bind_lvalue_const()) );
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;

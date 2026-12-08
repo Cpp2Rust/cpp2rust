@@ -109,13 +109,7 @@ fn main_0() -> i32 {
         CxxVector::push_back_rvalue(
             (match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_1,) => {
-                    ({
-                        (*m.borrow_mut()).subscript_move(
-                            __tmp_1,
-                            |__k| cpp_move!(__k),
-                            || CxxVector::zero_init(),
-                        )
-                    })
+                    ({ (*m.borrow_mut()).subscript_move(__tmp_1, || CxxVector::zero_init()) })
                 }
             })
             .bind_lvalue(),
@@ -126,13 +120,7 @@ fn main_0() -> i32 {
         ((CxxVector::begin(
             (match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_3,) => {
-                    ({
-                        (*m.borrow_mut()).subscript_move(
-                            __tmp_3,
-                            |__k| cpp_move!(__k),
-                            || CxxVector::zero_init(),
-                        )
-                    })
+                    ({ (*m.borrow_mut()).subscript_move(__tmp_3, || CxxVector::zero_init()) })
                 }
             })
             .bind_lvalue()

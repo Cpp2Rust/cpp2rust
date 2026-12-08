@@ -344,8 +344,7 @@ fn main_0() -> i32 {
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    let map2: Value<Map<i32, (Value<i32>, Value<i32>)>> =
-        Rc::new(RefCell::new(copy_constructed(map1.as_pointer())));
+    object!(map2, Map<i32, (Value<i32>, Value<i32>)> , |map2| CopyConstructible::copy_constructor((map2.clone()), map1 .as_pointer() .bind_lvalue_const()) );
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
@@ -387,14 +386,16 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new(2)),
     )));
-    let pair2: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair1.borrow()).0.as_pointer(),
-        ))),
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair1.borrow()).1.as_pointer(),
-        ))),
-    )));
+    object!(pair2, (Value<i32>, Value<i32>), |pair2| {
+        CopyConstructible::copy_constructor(
+            (pair2.clone()).with(|__p| __p.0.as_pointer()),
+            (*pair1.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            (pair2.clone()).with(|__p| __p.1.as_pointer()),
+            (*pair1.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
+    });
     (*(*pair2.borrow()).0.borrow_mut()) = { ((*(*pair2.borrow()).0.borrow()) * 10) };
     (*(*pair2.borrow()).1.borrow_mut()) = { ((*(*pair2.borrow()).1.borrow()) * 10) };
     assert!(({ ((*(*pair2.borrow()).0.borrow()) == 10) }));
@@ -409,14 +410,16 @@ fn main_0() -> i32 {
         })),
         Rc::new(RefCell::new(0)),
     )));
-    let pair4: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair3.borrow()).0.as_pointer(),
-        ))),
-        Rc::new(RefCell::new(copy_constructed(
-            (*pair3.borrow()).1.as_pointer(),
-        ))),
-    )));
+    object!(pair4, (Value<CxxVector<i32>>, Value<i32>), |pair4| {
+        CopyConstructible::copy_constructor(
+            (pair4.clone()).with(|__p| __p.0.as_pointer()),
+            (*pair3.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            (pair4.clone()).with(|__p| __p.1.as_pointer()),
+            (*pair3.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
+    });
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(

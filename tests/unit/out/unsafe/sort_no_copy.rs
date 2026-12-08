@@ -617,12 +617,10 @@ unsafe fn main_0() -> i32 {
     let mut bag_map: UnsafeMap<Bag, (Bag, i32)> = UnsafeMap::new();
     (*bag_map.subscript_move(
         &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
-        |__k| cpp_move!(__k),
         || 0_i32,
     )) = 2;
     (*bag_map.subscript_move(
         &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize),
-        |__k| cpp_move!(__k),
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));

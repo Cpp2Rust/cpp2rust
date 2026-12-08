@@ -85,11 +85,7 @@ unsafe fn main_0() -> i32 {
         UnsafeCxxVector::push_back_rvalue(
             ({
                 __tmp_1 = 1;
-                &mut (*m.subscript_move(
-                    &mut __tmp_1,
-                    |__k| cpp_move!(__k),
-                    || ZeroInitialization::zero_init(),
-                ))
+                &mut (*m.subscript_move(&mut __tmp_1, || ZeroInitialization::zero_init()))
             })
             .bind_lvalue(),
             (&mut 8).bind_rvalue(),
@@ -101,11 +97,7 @@ unsafe fn main_0() -> i32 {
             ((*UnsafeCxxVector::begin(
                 ({
                     __tmp_3 = 1;
-                    &mut (*m.subscript_move(
-                        &mut __tmp_3,
-                        |__k| cpp_move!(__k),
-                        || ZeroInitialization::zero_init(),
-                    ))
+                    &mut (*m.subscript_move(&mut __tmp_3, || ZeroInitialization::zero_init()))
                 })
                 .bind_lvalue()
             )

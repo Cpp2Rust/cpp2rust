@@ -19,15 +19,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0: i32;
         (*{
             __tmp_0 = 1;
-            &raw mut (*a.subscript_move(&mut __tmp_0, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*a.subscript_move(&mut __tmp_0, || 0_i32))
         }) = 10
     };
-    let mut b: UnsafeMap<i32, (i32, i32)> = copy_constructed(&mut a);
+    object!(b, UnsafeMap<i32, (i32, i32)> , |b| CopyConstructible::copy_constructor((b), & mut a .bind_lvalue_const()) );
     {
         let mut __tmp_1: i32;
         (*{
             __tmp_1 = 1;
-            &raw mut (*b.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*b.subscript_move(&mut __tmp_1, || 0_i32))
         }) = 20
     };
     {
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((*{
                 __tmp_2 = 1;
-                &raw mut (*a.subscript_move(&mut __tmp_2, |__k| cpp_move!(__k), || 0_i32))
+                &raw mut (*a.subscript_move(&mut __tmp_2, || 0_i32))
             }) == (10))
         )
     };
@@ -44,15 +44,15 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3: i32;
         (*{
             __tmp_3 = 2;
-            &raw mut (*x.subscript_move(&mut __tmp_3, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*x.subscript_move(&mut __tmp_3, || 0_i32))
         }) = 3
     };
-    let mut y: UnsafeMap<i32, (i32, i32)> = copy_constructed(&mut x);
+    object!(y, UnsafeMap<i32, (i32, i32)> , |y| CopyConstructible::copy_constructor((y), & mut x .bind_lvalue_const()) );
     {
         let mut __tmp_4: i32;
         (*{
             __tmp_4 = 2;
-            &raw mut (*y.subscript_move(&mut __tmp_4, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*y.subscript_move(&mut __tmp_4, || 0_i32))
         }) = 4
     };
     {
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((*{
                 __tmp_5 = 2;
-                &raw mut (*x.subscript_move(&mut __tmp_5, |__k| cpp_move!(__k), || 0_i32))
+                &raw mut (*x.subscript_move(&mut __tmp_5, || 0_i32))
             }) == (3))
         )
     };

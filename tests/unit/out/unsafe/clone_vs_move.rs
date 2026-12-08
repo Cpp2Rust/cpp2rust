@@ -302,7 +302,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut map2: UnsafeMap<i32, (i32, i32)> = copy_constructed(&mut map1);
+    object!(map2, UnsafeMap<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), & mut map1 .bind_lvalue_const()) );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -324,10 +324,16 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut pair1: (i32, i32) = (1, 2);
-    let mut pair2: (i32, i32) = (
-        copy_constructed(&raw const (*&mut pair1).0),
-        copy_constructed(&raw const (*&mut pair1).1),
-    );
+    object!(pair2, (i32, i32), |pair2| {
+        CopyConstructible::copy_constructor(
+            &raw mut (*(pair2)).0,
+            (&raw const (*&mut pair1).0).bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            &raw mut (*(pair2)).1,
+            (&raw const (*&mut pair1).1).bind_lvalue_const(),
+        );
+    });
     pair2.0 = ((pair2.0) * (10));
     pair2.1 = ((pair2.1) * (10));
     assert!(((pair2.0) == (10)));
@@ -342,10 +348,16 @@ unsafe fn main_0() -> i32 {
         },
         0,
     );
-    let mut pair4: (UnsafeCxxVector<i32>, i32) = (
-        copy_constructed(&raw const (*&mut pair3).0),
-        copy_constructed(&raw const (*&mut pair3).1),
-    );
+    object!(pair4, (UnsafeCxxVector<i32>, i32), |pair4| {
+        CopyConstructible::copy_constructor(
+            &raw mut (*(pair4)).0,
+            (&raw const (*&mut pair3).0).bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            &raw mut (*(pair4)).1,
+            (&raw const (*&mut pair3).1).bind_lvalue_const(),
+        );
+    });
     UnsafeCxxVector::push_back_rvalue((&mut pair4.0).bind_lvalue(), (&mut 1).bind_rvalue());
     pair4.1 = 1;
     assert!(((UnsafeCxxVector::size((&mut pair4.0).bind_lvalue_const())) == (1_usize)));

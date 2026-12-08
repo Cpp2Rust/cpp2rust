@@ -87,21 +87,15 @@ fn main_0() -> i32 {
         };
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_5,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_f64) })
-        }
+        (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_f64) }),
     }
     .write(1_f64);
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_6,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_f64) })
-        }
+        (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_f64) }),
     }
     .write(2_f64);
     match (Rc::new(RefCell::new(3)).as_pointer(),) {
-        (__tmp_7,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_f64) })
-        }
+        (__tmp_7,) => ({ (*m.borrow_mut()).subscript_move(__tmp_7, || 0_f64) }),
     }
     .write(3_f64);
     let m_begin: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(

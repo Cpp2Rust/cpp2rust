@@ -10,9 +10,9 @@ use std::rc::{Rc, Weak};
 use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, Ptr,
-    UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
-    copy_constructed_unsafe, cpp_cmp,
+    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization,
+    copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed, move_constructed_unsafe,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -297,17 +297,15 @@ impl<K: LessThanComparable + 'static, V: 'static> Map<K, Entry<K, V>> {
         }
     }
 
-    // operator[] with a key that is moved, by new_key, and a value made by
-    // new_value, if inserted.
-    pub fn subscript_move(
-        &mut self,
-        key: Ptr<K>,
-        new_key: impl FnOnce(Ptr<K>) -> K,
-        new_value: impl FnOnce() -> V,
-    ) -> Ptr<V> {
+    // operator[] with a key that is moved, and a value made by new_value, if
+    // inserted.
+    pub fn subscript_move(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
+    where
+        K: ZeroInitialization + MoveConstructible,
+    {
         match self.search(&key) {
             Ok(node) => Self::mapped(&node),
-            Err(prev) => self.insert_after(prev, new_key(key), new_value()),
+            Err(prev) => self.insert_after(prev, move_constructed(&key), new_value()),
         }
     }
 
@@ -593,20 +591,21 @@ impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
         }
     }
 
-    /// operator[] with a key that is moved, by new_key, and a value made by
-    /// new_value, if inserted.
+    /// operator[] with a key that is moved, and a value made by new_value, if
+    /// inserted.
     ///
     /// # Safety
     /// `key` must point to a live key.
-    pub unsafe fn subscript_move(
-        &mut self,
-        key: *mut K,
-        new_key: impl FnOnce(*mut K) -> K,
-        new_value: impl FnOnce() -> V,
-    ) -> *mut V {
+    pub unsafe fn subscript_move(&mut self, key: *mut K, new_value: impl FnOnce() -> V) -> *mut V
+    where
+        K: MoveConstructibleUnsafe,
+    {
         match self.search(unsafe { &*key }) {
             Ok(node) => Self::mapped(node),
-            Err(prev) => Self::mapped(self.link_after(prev, (new_key(key), new_value()))),
+            Err(prev) => {
+                let key = unsafe { move_constructed_unsafe(key) };
+                Self::mapped(self.link_after(prev, (key, new_value())))
+            }
         }
     }
 

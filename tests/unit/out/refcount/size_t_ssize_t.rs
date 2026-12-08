@@ -52,11 +52,16 @@ pub fn size_t_in_rules_3() {
     };
     assert!(({ ((*dst.borrow())[(2) as usize] == 3_usize) }));
     let ar: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[u64]>::from([1_u64, 2_u64, 3_u64])));
-    let ar2: Value<Box<[u64]>> = Rc::new(RefCell::new(
-        (0..3)
-            .map(|__i| copy_constructed(ar.decay().offset(__i)))
-            .collect(),
-    ));
+    object!(ar2, Box<[u64]>, |ar2| {
+        (ar2.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
+        let __p: Ptr<u64> = (ar2.clone()).decay();
+        for __i in 0..3 {
+            CopyConstructible::copy_constructor(
+                __p.offset(__i),
+                ar.decay().offset(__i).bind_lvalue_const(),
+            );
+        }
+    });
     {
         for __i in 0..3 {
             assign!(*ar2.as_pointer().decay().offset(__i) = *ar.decay().offset(__i));
@@ -82,16 +87,12 @@ pub fn size_t_in_rules_3() {
     assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1_u64)).as_pointer(),) {
-        (__tmp_0,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_u64) })
-        }
+        (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_u64) }),
     }
     .write(2_u64);
     let key: Value<usize> = Rc::new(RefCell::new(3_usize));
     match ((key.as_pointer()).reinterpret_cast::<u64>(),) {
-        (__tmp_1,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_u64) })
-        }
+        (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_u64) }),
     }
     .write(4_u64);
     assert!(match (

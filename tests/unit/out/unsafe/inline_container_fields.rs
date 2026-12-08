@@ -351,7 +351,10 @@ unsafe fn main_0() -> i32 {
             && ((cb[(1_usize)].v) == (5)))
             && ((ca[(1_usize)].v) == (-1_i32))
     );
-    let mut cc: [Counted; 3] = copy_constructed(&mut cb);
+    object!(cc, [Counted; 3], |cc| CopyConstructible::copy_constructor(
+        (cc),
+        &mut cb.bind_lvalue_const()
+    ));
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
             && ((cc[(1_usize)].v) == (5)))

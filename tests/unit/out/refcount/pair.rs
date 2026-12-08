@@ -124,10 +124,16 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(2)),
     )));
     let mut pa: Ptr<i32> = ((*a.borrow()).0.as_pointer());
-    let b: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(cpp_move!((*a.borrow()).0.as_pointer()))),
-        Rc::new(RefCell::new(cpp_move!((*a.borrow()).1.as_pointer()))),
-    )));
+    object!(b, (Value<i32>, Value<i32>), |b| {
+        MoveConstructible::move_constructor(
+            (b.clone()).with(|__p| __p.0.as_pointer()),
+            (*a.borrow()).0.as_pointer().bind_rvalue(),
+        );
+        MoveConstructible::move_constructor(
+            (b.clone()).with(|__p| __p.1.as_pointer()),
+            (*a.borrow()).1.as_pointer().bind_rvalue(),
+        );
+    });
     pa.write(9);
     assert!(({ ((*(*b.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*a.borrow()).0.borrow()) == 9) }));

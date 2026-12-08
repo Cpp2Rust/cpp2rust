@@ -42,20 +42,21 @@ fn f5<T1, T2>() -> UnsafeMap<T1, (T1, T2)> {
 }
 
 unsafe fn f6<T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(
+    ret: *mut UnsafeMap<T1, (T1, T2)>,
     a0: *const UnsafeMap<T1, (T1, T2)>,
-) -> UnsafeMap<T1, (T1, T2)> {
-    copy_constructed(a0)
+) {
+    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
 }
 
 unsafe fn f7<T1: LessThanComparable, T2>(a0: &mut UnsafeMap<T1, (T1, T2)>, a1: T1) -> *const T2 {
     &raw const (*a0.get(&a1).expect("out of range!")).1
 }
 
-unsafe fn f8<T1: LessThanComparable, T2: DefaultConstructible>(
+unsafe fn f8<T1: LessThanComparable + MoveConstructible, T2: DefaultConstructible>(
     a0: &mut UnsafeMap<T1, (T1, T2)>,
     a1: *mut T1,
 ) -> &mut T2 {
-    &mut (*a0.subscript_move(a1, |__k| cpp_move!(__k), || <T2>::default_constructed()))
+    &mut (*a0.subscript_move(a1, || <T2>::default_constructed()))
 }
 
 fn f9<T1, T2>(a0: UnsafeMap<T1, (T1, T2)>) -> UnsafeBidirectionalIterator<(T1, T2)> {
@@ -93,11 +94,14 @@ unsafe fn f24<T1, T2>(ret: *mut UnsafeMap<T1, (T1, T2)>, a0: &mut UnsafeMap<T1, 
 }
 
 unsafe fn f25<'a, T1, T2>(
-    a0: &'a mut UnsafeMap<T1, (T1, T2)>,
-    a1: &mut UnsafeMap<T1, (T1, T2)>,
-) -> &'a mut UnsafeMap<T1, (T1, T2)> {
-    *a0 = move_constructed(&mut *a1);
-    a0
+    a0: LvalueRef<UnsafeMap<T1, (T1, T2)>>,
+    a1: RvalueRef<UnsafeMap<T1, (T1, T2)>>,
+) -> &'a mut UnsafeMap<T1, (T1, T2)>
+where
+    UnsafeMap<T1, (T1, T2)>: MoveAssignable,
+{
+    MoveAssignable::move_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
 }
 
 unsafe fn f26<'a, T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(

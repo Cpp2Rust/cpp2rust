@@ -34,22 +34,46 @@ unsafe fn main_0() -> i32 {
         sum += (*i).1;
     }
     'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
-        let mut i: (i32, f64) = match ((__begin1.iter_deref() as *const (i32, f64)),) {
-            (__tmp_0,) => (
-                copy_constructed(&raw const (*__tmp_0).0),
-                copy_constructed(&raw const (*__tmp_0).1),
-            ),
-        };
+        object!(
+            i,
+            (i32, f64),
+            |i| match ((__begin1.iter_deref() as *const (i32, f64)),) {
+                (__tmp_0,) => {
+                    {
+                        CopyConstructible::copy_constructor(
+                            &raw mut (*(i)).0,
+                            (&raw const (*__tmp_0).0).bind_lvalue_const(),
+                        );
+                        CopyConstructible::copy_constructor(
+                            &raw mut (*(i)).1,
+                            (&raw const (*__tmp_0).1).bind_lvalue_const(),
+                        );
+                    }
+                }
+            }
+        );
         sum += ((i.0) as f64);
     }
     assert!(((sum) == (7475_f64)));
     'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
-        let mut i: (i32, f64) = match ((__begin1.iter_deref() as *const (i32, f64)),) {
-            (__tmp_1,) => (
-                copy_constructed(&raw const (*__tmp_1).0),
-                copy_constructed(&raw const (*__tmp_1).1),
-            ),
-        };
+        object!(
+            i,
+            (i32, f64),
+            |i| match ((__begin1.iter_deref() as *const (i32, f64)),) {
+                (__tmp_1,) => {
+                    {
+                        CopyConstructible::copy_constructor(
+                            &raw mut (*(i)).0,
+                            (&raw const (*__tmp_1).0).bind_lvalue_const(),
+                        );
+                        CopyConstructible::copy_constructor(
+                            &raw mut (*(i)).1,
+                            (&raw const (*__tmp_1).1).bind_lvalue_const(),
+                        );
+                    }
+                }
+            }
+        );
         i.1 = (-1_i32 as f64);
         assert!(((i.1) == (-1_i32 as f64)));
     }

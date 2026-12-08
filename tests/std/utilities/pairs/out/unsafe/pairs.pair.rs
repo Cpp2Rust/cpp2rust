@@ -10,7 +10,16 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut target: (Option<Box<i32>>, i32) = (cpp_move!(&mut source.0), cpp_move!(&mut source.1));
+    object!(target, (Option<Box<i32>>, i32), |target| {
+        MoveConstructible::move_constructor(
+            &raw mut (*(target)).0,
+            (&raw mut source.0).bind_rvalue(),
+        );
+        MoveConstructible::move_constructor(
+            &raw mut (*(target)).1,
+            (&raw mut source.1).bind_rvalue(),
+        );
+    });
     assert!(
         ((*target
             .0

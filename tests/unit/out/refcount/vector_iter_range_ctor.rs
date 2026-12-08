@@ -144,21 +144,15 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_0,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
     }
     .write(10);
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_1,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
     }
     .write(20);
     match (Rc::new(RefCell::new(3)).as_pointer(),) {
-        (__tmp_2,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_2,) => ({ (*m.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
     }
     .write(30);
     object!(v6, CxxVector<(Value<i32>, Value<i32>)>, |v6| {

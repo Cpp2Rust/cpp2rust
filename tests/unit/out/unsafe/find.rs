@@ -61,21 +61,21 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5: i32;
         (*{
             __tmp_5 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_5, |__k| cpp_move!(__k), || 0_f64))
+            &raw mut (*m.subscript_move(&mut __tmp_5, || 0_f64))
         }) = 1_f64
     };
     {
         let mut __tmp_6: i32;
         (*{
             __tmp_6 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move!(__k), || 0_f64))
+            &raw mut (*m.subscript_move(&mut __tmp_6, || 0_f64))
         }) = 2_f64
     };
     {
         let mut __tmp_7: i32;
         (*{
             __tmp_7 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_7, |__k| cpp_move!(__k), || 0_f64))
+            &raw mut (*m.subscript_move(&mut __tmp_7, || 0_f64))
         }) = 3_f64
     };
     let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();

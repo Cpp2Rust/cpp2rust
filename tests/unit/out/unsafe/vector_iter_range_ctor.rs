@@ -149,21 +149,21 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1: i32;
         (*{
             __tmp_1 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_i32))
         }) = 10
     };
     {
         let mut __tmp_2: i32;
         (*{
             __tmp_2 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_2, || 0_i32))
         }) = 20
     };
     {
         let mut __tmp_3: i32;
         (*{
             __tmp_3 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_3, || 0_i32))
         }) = 30
     };
     object!(v6, UnsafeCxxVector<(i32, i32)>, |v6| {

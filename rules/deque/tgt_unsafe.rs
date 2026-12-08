@@ -50,8 +50,8 @@ fn f7<T1>(a0: &mut Vec<T1>, a1: T1) {
     a0.push(a1)
 }
 
-unsafe fn f8<T1: CopyConstructible>(a0: *const Vec<T1>) -> Vec<T1> {
-    copy_constructed(a0)
+unsafe fn f8<T1: CopyConstructible>(ret: *mut Vec<T1>, a0: *const Vec<T1>) {
+    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
 }
 
 unsafe fn f9<T1>(ret: *mut Vec<T1>, a0: &mut Vec<T1>) {
@@ -66,9 +66,12 @@ unsafe fn f10<'a, T1: CopyConstructible>(
     a0
 }
 
-unsafe fn f11<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = move_constructed(&mut *a1);
-    a0
+unsafe fn f11<'a, T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> &'a mut Vec<T1>
+where
+    Vec<T1>: MoveAssignable,
+{
+    MoveAssignable::move_assign(a0.as_ptr(), a1);
+    &mut *a0.as_ptr()
 }
 
 fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {

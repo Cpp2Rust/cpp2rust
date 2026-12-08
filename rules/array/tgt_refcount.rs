@@ -50,10 +50,15 @@ fn f5<T1: MoveAssignable + ByteRepr, const T2: usize>(
     a0
 }
 
-fn f6<T1: ZeroInitialization + CopyConstructible, const T2: usize>(a0: Ptr<T1>) -> Box<[T1]> {
-    (0..T2)
-        .map(|__i| copy_constructed(a0.offset(__i)))
-        .collect()
+fn f6<T1: ZeroInitialization + CopyConstructible + ByteRepr, const T2: usize>(
+    ret: Ptr<Box<[T1]>>,
+    a0: Ptr<T1>,
+) {
+    ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
+    let __p: Ptr<T1> = ret.decay();
+    for __i in 0..T2 {
+        CopyConstructible::copy_constructor(__p.offset(__i), a0.offset(__i).bind_lvalue_const());
+    }
 }
 
 fn f7<T1: CopyAssignable + ByteRepr, const T2: usize>(

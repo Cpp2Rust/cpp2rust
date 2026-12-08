@@ -15,13 +15,18 @@ fn t1<
     )
 }
 
-fn f2<T1: CopyConstructible + ZeroInitialization, T2: CopyConstructible + ZeroInitialization>(
+fn f2<T1: CopyConstructible, T2: CopyConstructible>(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T1>, Value<T2>),
-) -> (Value<T1>, Value<T2>) {
-    (
-        Rc::new(RefCell::new(copy_constructed(a0.0.as_pointer()))),
-        Rc::new(RefCell::new(copy_constructed(a0.1.as_pointer()))),
-    )
+) {
+    CopyConstructible::copy_constructor(
+        ret.with(|__p| __p.0.as_pointer()),
+        a0.0.as_pointer().bind_lvalue_const(),
+    );
+    CopyConstructible::copy_constructor(
+        ret.with(|__p| __p.1.as_pointer()),
+        a0.1.as_pointer().bind_lvalue_const(),
+    );
 }
 
 fn f7<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
@@ -36,11 +41,18 @@ fn f10<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
     (Rc::new(RefCell::new(a0)), Rc::new(RefCell::new(a1)))
 }
 
-fn f12<T1, T2>(a0: &mut (Value<T1>, Value<T2>)) -> (Value<T1>, Value<T2>) {
-    (
-        Rc::new(RefCell::new(cpp_move!(a0.0.as_pointer()))),
-        Rc::new(RefCell::new(cpp_move!(a0.1.as_pointer()))),
-    )
+fn f12<T1: MoveConstructible, T2: MoveConstructible>(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
+    a0: &mut (Value<T1>, Value<T2>),
+) {
+    MoveConstructible::move_constructor(
+        ret.with(|__p| __p.0.as_pointer()),
+        a0.0.as_pointer().bind_rvalue(),
+    );
+    MoveConstructible::move_constructor(
+        ret.with(|__p| __p.1.as_pointer()),
+        a0.1.as_pointer().bind_rvalue(),
+    );
 }
 
 fn f13<T1: CopyAssignable, T2: CopyAssignable>(

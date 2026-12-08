@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1: i32;
         (*{
             __tmp_1 = 0;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_i32))
+            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_i32))
         }) = 1
     };
     let mut end: UnsafeBidirectionalIterator<(i32, i32)> = m.end();

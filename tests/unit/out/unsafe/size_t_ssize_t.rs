@@ -51,7 +51,10 @@ pub unsafe fn size_t_in_rules_3() {
     };
     assert!(((dst[(2) as usize]) == (3_usize)));
     let mut ar: [u64; 3] = [1_u64, 2_u64, 3_u64];
-    let mut ar2: [u64; 3] = copy_constructed(&mut ar);
+    object!(ar2, [u64; 3], |ar2| CopyConstructible::copy_constructor(
+        (ar2),
+        &mut ar.bind_lvalue_const()
+    ));
     {
         for __i in 0..3 {
             assign!(ar2[__i] = ar[__i]);
@@ -72,15 +75,11 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_1: u64;
         (*{
             __tmp_1 = 1_u64;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || 0_u64))
+            &raw mut (*m.subscript_move(&mut __tmp_1, || 0_u64))
         }) = 2_u64
     };
     let mut key: usize = 3_usize;
-    (*m.subscript_move(
-        (&mut key as *mut usize).cast::<u64>(),
-        |__k| cpp_move!(__k),
-        || 0_u64,
-    )) = 4_u64;
+    (*m.subscript_move((&mut key as *mut usize).cast::<u64>(), || 0_u64)) = 4_u64;
     assert!(NotEqualComparable::is_not_equal(
         (&mut { m.find(&1_u64) }).bind_lvalue_const(),
         (&mut { m.end() }).bind_lvalue_const()
