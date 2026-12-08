@@ -5179,7 +5179,8 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   auto *ctor = expr->getConstructor();
-  bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial();
+  bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial() &&
+                      !RuleRegistry::ReturnsInSlot(ctx_, expr);
   if (auto str = trivial_move ? std::string()
                               : GetMappedAsString(expr, expr->getArgs(),
                                                   expr->getNumArgs());

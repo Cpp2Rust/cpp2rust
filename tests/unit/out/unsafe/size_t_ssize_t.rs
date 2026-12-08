@@ -53,14 +53,19 @@ pub unsafe fn size_t_in_rules_3() {
     let mut ar: [u64; 3] = [1_u64, 2_u64, 3_u64];
     object!(ar2, [u64; 3], |ar2| CopyConstructible::copy_constructor(
         (ar2),
-        &mut ar.bind_lvalue_const()
+        (&raw const *&mut ar).bind_lvalue_const()
     ));
     {
         for __i in 0..3 {
             assign!(ar2[__i] = ar[__i]);
         }
     };
-    object!(ar3, [u64; 3], |ar3| ar2.clone());
+    object!(ar3, [u64; 3], |ar3| for __i in 0..3 {
+        MoveConstructible::move_constructor(
+            &raw mut (*(ar3))[__i],
+            (&raw mut ar2[__i]).bind_rvalue(),
+        );
+    });
     {
         for __i in 0..3 {
             assign!(ar3[__i] = RvalueRef(ar[__i]));

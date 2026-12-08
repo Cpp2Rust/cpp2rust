@@ -281,10 +281,7 @@ fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2: 'static>(
     CxxVector::shrink_to_fit(a0)
 }
 
-fn f108<T1: 'static, T2: 'static>(
-    ret: Ptr<CxxVector<T1, T2>>,
-    a0: RvalueRef<CxxVector<T1, T2>>,
-) {
+fn f108<T1: 'static, T2: 'static>(ret: Ptr<CxxVector<T1, T2>>, a0: RvalueRef<CxxVector<T1, T2>>) {
     MoveConstructible::move_constructor(ret, a0)
 }
 

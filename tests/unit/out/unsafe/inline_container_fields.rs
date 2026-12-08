@@ -353,7 +353,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(cc, [Counted; 3], |cc| CopyConstructible::copy_constructor(
         (cc),
-        &mut cb.bind_lvalue_const()
+        (&raw const *&mut cb).bind_lvalue_const()
     ));
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))

@@ -302,7 +302,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(map2, UnsafeMap<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), & mut map1 .bind_lvalue_const()) );
+    object!(map2, UnsafeMap<i32, (i32, i32)> , |map2| CopyConstructible::copy_constructor((map2), (&raw const *& mut map1 ).bind_lvalue_const()) );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

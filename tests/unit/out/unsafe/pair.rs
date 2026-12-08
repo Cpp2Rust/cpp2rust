@@ -86,7 +86,10 @@ unsafe fn main_0() -> i32 {
     assert!(((*f) == (3)));
     let mut a: (i32, i32) = (1, 2);
     let mut pa: *mut i32 = (&mut a.0 as *mut i32);
-    object!(b, (i32, i32), |b| a.clone());
+    object!(b, (i32, i32), |b| {
+        MoveConstructible::move_constructor(&raw mut (*(b)).0, (&raw mut a.0).bind_rvalue());
+        MoveConstructible::move_constructor(&raw mut (*(b)).1, (&raw mut a.1).bind_rvalue());
+    });
     (*pa) = 9;
     assert!(((b.0) == (1)));
     assert!(((a.0) == (9)));
