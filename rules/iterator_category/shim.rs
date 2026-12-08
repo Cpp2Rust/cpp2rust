@@ -6,17 +6,15 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    DefaultConstructible, DefaultConstructibleUnsafe,
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Swappable,
-    SwappableUnsafe,
     Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
-    Destructible, DestructibleUnsafe, EqualityComparable, EqualityComparableUnsafe,
-    Indirection, IndirectionUnsafe, LvalueRef,
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
+    EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
     LvalueRefUnsafe, MapNode, PostfixDecrement, PostfixDecrementUnsafe, PostfixIncrement,
     PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe, PrefixIncrement,
     PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
-    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, TotallyOrdered,
-    TotallyOrderedUnsafe, UnsafeMapNode, Value,
+    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, UnsafeMapNode, Value,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -33,49 +31,27 @@ pub trait CppIterator<T: ByteRepr>:
 
 impl<I, T: ByteRepr> CppIterator<T> for I where
     I: CopyConstructible
-    + CopyAssignable
-    + Destructible
-    + Swappable
-    + ByteRepr
-    + Indirection<IndirectionResult = LvalueRef<T>>
-    + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
-    + PostfixIncrement<PostfixIncrementResult = Self>
+        + CopyAssignable
+        + Destructible
+        + Swappable
+        + ByteRepr
+        + Indirection<IndirectionResult = LvalueRef<T>>
+        + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
+        + PostfixIncrement<PostfixIncrementResult = Self>
 {
 }
 
-pub trait CppInputIterator<T: ByteRepr>:
-    CppIterator<T>
-    + EqualityComparable
-{
-}
+pub trait CppInputIterator<T: ByteRepr>: CppIterator<T> + EqualityComparable {}
 
-impl<I, T: ByteRepr> CppInputIterator<T> for I where
-    I: CppIterator<T>
-    + EqualityComparable
-{
-}
+impl<I, T: ByteRepr> CppInputIterator<T> for I where I: CppIterator<T> + EqualityComparable {}
 
-pub trait CppOutputIterator<T: ByteRepr>:
-    CppIterator<T>
-{
-}
+pub trait CppOutputIterator<T: ByteRepr>: CppIterator<T> {}
 
-impl<I, T: ByteRepr> CppOutputIterator<T> for I where
-    I: CppIterator<T>
-{
-}
+impl<I, T: ByteRepr> CppOutputIterator<T> for I where I: CppIterator<T> {}
 
-pub trait CppForwardIterator<T: ByteRepr>:
-    CppInputIterator<T>
-    + DefaultConstructible
-{
-}
+pub trait CppForwardIterator<T: ByteRepr>: CppInputIterator<T> + DefaultConstructible {}
 
-impl<I, T: ByteRepr> CppForwardIterator<T> for I where
-    I: CppInputIterator<T>
-    + DefaultConstructible
-{
-}
+impl<I, T: ByteRepr> CppForwardIterator<T> for I where I: CppInputIterator<T> + DefaultConstructible {}
 
 pub trait CppBidirectionalIterator<T: ByteRepr>:
     CppForwardIterator<T>
@@ -86,8 +62,8 @@ pub trait CppBidirectionalIterator<T: ByteRepr>:
 
 impl<I, T: ByteRepr> CppBidirectionalIterator<T> for I where
     I: CppForwardIterator<T>
-    + PrefixDecrement<PrefixDecrementResult = LvalueRef<Self>>
-    + PostfixDecrement<PostfixDecrementResult = Self>
+        + PrefixDecrement<PrefixDecrementResult = LvalueRef<Self>>
+        + PostfixDecrement<PostfixDecrementResult = Self>
 {
 }
 
@@ -105,13 +81,13 @@ pub trait CppRandomAccessIterator<T: ByteRepr>:
 
 impl<I, T: ByteRepr> CppRandomAccessIterator<T> for I where
     I: CppBidirectionalIterator<T>
-    + TotallyOrdered
-    + AdditionAssignment<isize, AdditionAssignmentResult = LvalueRef<Self>>
-    + SubtractionAssignment<isize, SubtractionAssignmentResult = LvalueRef<Self>>
-    + Addition<isize, AdditionResult = Self>
-    + Subtraction<isize, SubtractionResult = Self>
-    + Subtraction<Self, SubtractionResult = isize>
-    + Subscripting<isize, SubscriptingResult = LvalueRef<T>>
+        + TotallyOrdered
+        + AdditionAssignment<isize, AdditionAssignmentResult = LvalueRef<Self>>
+        + SubtractionAssignment<isize, SubtractionAssignmentResult = LvalueRef<Self>>
+        + Addition<isize, AdditionResult = Self>
+        + Subtraction<isize, SubtractionResult = Self>
+        + Subtraction<Self, SubtractionResult = isize>
+        + Subscripting<isize, SubscriptingResult = LvalueRef<T>>
 {
 }
 
@@ -128,46 +104,30 @@ pub trait UnsafeCppIterator<T>:
 
 impl<I, T> UnsafeCppIterator<T> for I where
     I: CopyConstructibleUnsafe
-    + CopyAssignableUnsafe
-    + DestructibleUnsafe
-    + SwappableUnsafe
-    + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
-    + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
-    + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
+        + CopyAssignableUnsafe
+        + DestructibleUnsafe
+        + SwappableUnsafe
+        + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+        + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
+        + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
 }
 
-pub trait UnsafeCppInputIterator<T>:
-    UnsafeCppIterator<T>
-    + EqualityComparableUnsafe
-{
-}
+pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
 
-impl<I, T> UnsafeCppInputIterator<T> for I where
-    I: UnsafeCppIterator<T>
-    + EqualityComparableUnsafe
-{
-}
+impl<I, T> UnsafeCppInputIterator<T> for I where I: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
 
-pub trait UnsafeCppOutputIterator<T>:
-    UnsafeCppIterator<T>
-{
-}
+pub trait UnsafeCppOutputIterator<T>: UnsafeCppIterator<T> {}
 
-impl<I, T> UnsafeCppOutputIterator<T> for I where
-    I: UnsafeCppIterator<T>
-{
-}
+impl<I, T> UnsafeCppOutputIterator<T> for I where I: UnsafeCppIterator<T> {}
 
 pub trait UnsafeCppForwardIterator<T>:
-    UnsafeCppInputIterator<T>
-    + DefaultConstructibleUnsafe
+    UnsafeCppInputIterator<T> + DefaultConstructibleUnsafe
 {
 }
 
 impl<I, T> UnsafeCppForwardIterator<T> for I where
-    I: UnsafeCppInputIterator<T>
-    + DefaultConstructibleUnsafe
+    I: UnsafeCppInputIterator<T> + DefaultConstructibleUnsafe
 {
 }
 
@@ -180,8 +140,8 @@ pub trait UnsafeCppBidirectionalIterator<T>:
 
 impl<I, T> UnsafeCppBidirectionalIterator<T> for I where
     I: UnsafeCppForwardIterator<T>
-    + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
-    + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
+        + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
+        + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
 {
 }
 
@@ -199,13 +159,13 @@ pub trait UnsafeCppRandomAccessIterator<T>:
 
 impl<I, T> UnsafeCppRandomAccessIterator<T> for I where
     I: UnsafeCppBidirectionalIterator<T>
-    + TotallyOrderedUnsafe
-    + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
-    + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
-    + AdditionUnsafe<isize, AdditionResult = Self>
-    + SubtractionUnsafe<isize, SubtractionResult = Self>
-    + SubtractionUnsafe<Self, SubtractionResult = isize>
-    + SubscriptingUnsafe<isize, SubscriptingResult = LvalueRefUnsafe<T>>
+        + TotallyOrderedUnsafe
+        + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
+        + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
+        + AdditionUnsafe<isize, AdditionResult = Self>
+        + SubtractionUnsafe<isize, SubtractionResult = Self>
+        + SubtractionUnsafe<Self, SubtractionResult = isize>
+        + SubscriptingUnsafe<isize, SubscriptingResult = LvalueRefUnsafe<T>>
 {
 }
 
