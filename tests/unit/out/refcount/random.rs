@@ -225,9 +225,15 @@ fn main_0() -> i32 {
     (*y1.borrow_mut()).x = new_y.x;
     let mut i: u32 = 1_u32;
     array_elem!(y1.as_pointer(), a, i).write(-1_i32);
-    TrivialPostfixIncrement::postfix_increment(&mut (*x1.borrow_mut()));
-    TrivialPrefixIncrement::prefix_increment(&mut (*x1.borrow_mut()));
-    TrivialPostfixIncrement::postfix_increment(&mut (*y1.borrow_mut()).x);
+    {
+        TrivialPostfixIncrement::postfix_increment(&mut (*x1.borrow_mut()))
+    };
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*x1.borrow_mut()))
+    };
+    {
+        TrivialPostfixIncrement::postfix_increment(&mut (*y1.borrow_mut()).x)
+    };
     field!({ (*y1.borrow()).pair.clone() }, pair).write((y2.as_pointer()));
     field!(
         { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),

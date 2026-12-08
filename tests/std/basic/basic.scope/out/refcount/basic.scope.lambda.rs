@@ -13,7 +13,7 @@ pub fn test_0() {
             let total: Value<i32> = Rc::new(RefCell::new((total + 1)));
         },
         || -> i32 {
-            return TrivialPrefixIncrement::prefix_increment(&mut (*total.borrow_mut()));
+            return { TrivialPrefixIncrement::prefix_increment(&mut (*total.borrow_mut())) };
         }
     )));
     assert!((total == 4));

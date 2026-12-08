@@ -24,9 +24,11 @@ pub fn take_1(mut value: i32, mut seen: Ptr<i32>) -> i32 {
 }
 pub fn test_2() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
-    let mut old: i32 = TrivialPostfixIncrement::postfix_increment(&mut (*x.borrow_mut()));
+    let mut old: i32 = { TrivialPostfixIncrement::postfix_increment(&mut (*x.borrow_mut())) };
     assert!(({ (old == 0) && ((*x.borrow()) == 1) }));
-    TrivialPostfixIncrement::postfix_increment(&mut (*x.borrow_mut()));
+    {
+        TrivialPostfixIncrement::postfix_increment(&mut (*x.borrow_mut()))
+    };
     assert!(({ ((*x.borrow()) == 2) }));
     let r: Ptr<i32> = x.as_pointer();
     let mut via_ref: i32 = { r.with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v)) };
@@ -51,13 +53,17 @@ pub fn test_2() {
     let mut field_old: i32 =
         { field!(pp, x).with_mut(|__v| TrivialPostfixIncrement::postfix_increment(__v)) };
     assert!((field_old == 1) && ({ (*pt.borrow()).x } == 2));
-    TrivialPostfixIncrement::postfix_increment(&mut (*pt.borrow_mut()).y);
+    {
+        TrivialPostfixIncrement::postfix_increment(&mut (*pt.borrow_mut()).y)
+    };
     assert!(({ (*pt.borrow()).y } == 1.5_f64));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     let mut i: i32 = 0;
-    let mut elem_old: i32 = TrivialPostfixIncrement::postfix_increment(
-        &mut (*a.borrow_mut())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
-    );
+    let mut elem_old: i32 = {
+        TrivialPostfixIncrement::postfix_increment(
+            &mut (*a.borrow_mut())[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize],
+        )
+    };
     assert!(({ ((elem_old == 1) && ((*a.borrow())[(0) as usize] == 2)) && (i == 1) }));
     let mut p: Ptr<i32> = a.decay();
     let mut first: i32 = (TrivialPostfixIncrement::postfix_increment(&mut p).read());

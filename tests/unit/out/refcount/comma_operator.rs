@@ -66,8 +66,10 @@ fn main_0() -> i32 {
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     let mut w: i32 = {
         {
-            TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()));
-            TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()))
+            {
+                TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()))
+            };
+            { TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut())) }
         };
         (*counter.borrow())
     };

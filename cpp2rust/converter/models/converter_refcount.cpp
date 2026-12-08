@@ -2405,8 +2405,11 @@ void ConverterRefCount::EmitTrivialIncAndDec(clang::Expr *operand,
     }
   }
   bool bind = false;
+  bool outer_borrows = std::exchange(borrows_, false);
   auto place = ConvertWrittenLValue(operand, bind);
+  bool place_borrows = std::exchange(borrows_, outer_borrows);
   if (pending_deref_.empty()) {
+    PushBrace brace(*this, place_borrows);
     StrCat(std::format("{}(&mut {})", call, place));
     return;
   }

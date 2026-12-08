@@ -431,7 +431,9 @@ fn main_0() -> i32 {
                 && (!(*(*hit.borrow()).1.borrow()))
         })
     );
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let inserted: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -507,7 +509,9 @@ fn main_0() -> i32 {
                 && (!(*(*assigned.borrow()).1.borrow()))
         })
     );
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let compound: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -566,7 +570,9 @@ fn main_0() -> i32 {
     );
     let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
     let mut index: i32 = 0;
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     match (PrefixIncrement::prefix_increment(
         (array
             .decay()
@@ -603,7 +609,9 @@ fn main_0() -> i32 {
                 && (made_0.with(|rc| *rc.borrow()) == 3)
         })
     );
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     match (
         match (
             { 5 },
@@ -747,7 +755,9 @@ fn main_0() -> i32 {
         })
     );
     match ({
-        TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()));
+        {
+            TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()))
+        };
         counter.as_pointer()
     },)
     {
@@ -818,7 +828,9 @@ fn main_0() -> i32 {
     );
     let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([255_u8, 0_u8])));
     index = 0;
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let narrowed: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<u32>)>>,
         Value<bool>,
@@ -2524,7 +2536,9 @@ fn main_0() -> i32 {
                 }))
         })
     );
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let string_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Vec<i8>>)>>,
         Value<bool>,

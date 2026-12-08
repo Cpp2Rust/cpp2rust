@@ -21,7 +21,9 @@ fn main_0() -> i32 {
                     .write(((k as f64) / 2_f64));
             }
             {
-                TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()));
+                {
+                    TrivialPrefixIncrement::prefix_increment(&mut (*i.borrow_mut()))
+                };
                 TrivialPrefixDecrement::prefix_decrement(&mut k)
             };
         }

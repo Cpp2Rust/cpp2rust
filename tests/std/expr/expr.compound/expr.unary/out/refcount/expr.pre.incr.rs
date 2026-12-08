@@ -24,7 +24,7 @@ pub fn test_0() {
         .as_pointer()
         .write(7);
     assert!(({ ((*x.borrow()) == 7) }));
-    let mut y: i32 = TrivialPrefixIncrement::prefix_increment(&mut (*x.borrow_mut()));
+    let mut y: i32 = { TrivialPrefixIncrement::prefix_increment(&mut (*x.borrow_mut())) };
     assert!(({ (y == 8) && ((*x.borrow()) == 8) }));
     let s: Ptr<i32> = (r).clone();
     PrefixIncrement::prefix_increment(((s).clone()).bind_lvalue())
@@ -39,11 +39,11 @@ pub fn test_0() {
         PrefixIncrement::prefix_increment((p.as_pointer()).bind_lvalue()).as_pointer();
     assert!(({ (q).clone() } == { (p.as_pointer()) }));
     assert!((((q.read()).read()) == 2));
-    assert!(({ ((TrivialPrefixIncrement::prefix_increment(&mut (*p.borrow_mut())).read()) == 3) }));
+    assert!((({ TrivialPrefixIncrement::prefix_increment(&mut (*p.borrow_mut())) }.read()) == 3));
     let c: Value<p1_result_is_updated_operand_Counter> =
         Rc::new(RefCell::new(p1_result_is_updated_operand_Counter { n: 0 }));
     let mut pc: Ptr<p1_result_is_updated_operand_Counter> = (c.as_pointer());
-    let mut v: i32 = TrivialPrefixIncrement::prefix_increment(&mut (*c.borrow_mut()).n);
+    let mut v: i32 = { TrivialPrefixIncrement::prefix_increment(&mut (*c.borrow_mut()).n) };
     assert!((v == 1) && (pc.with(|__s| __s.n) == 1));
     PrefixIncrement::prefix_increment((field_ptr!(c.as_pointer(), n)).bind_lvalue())
         .as_pointer()
@@ -117,17 +117,19 @@ pub fn test_3() {
         ({ field!(pp, n).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v)) } == 2)
             && ({ (*pair.borrow()).n } == 2)
     );
-    TrivialPrefixIncrement::prefix_increment(&mut (*pair.borrow_mut()).d);
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*pair.borrow_mut()).d)
+    };
     assert!(({ (*pair.borrow()).d } == 3_f64));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
     let mut i: i32 = 0;
     assert!(
         ({
-            (TrivialPrefixIncrement::prefix_increment(
+            TrivialPrefixIncrement::prefix_increment(
                 &mut (*a.borrow_mut())[(TrivialPrefixIncrement::prefix_increment(&mut i)) as usize],
-            ) == 3)
-                && (i == 1)
-        })
+            )
+        } == 3)
+            && (i == 1)
     );
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));
     let mut qq: Ptr<Ptr<i32>> = (p.as_pointer());

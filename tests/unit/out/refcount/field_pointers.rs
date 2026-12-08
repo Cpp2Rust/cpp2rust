@@ -152,7 +152,7 @@ fn main_0() -> i32 {
     (*o.borrow_mut()).cursor = (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize));
     { (*o.borrow()).cursor.clone() }.write(5);
     {
-        TrivialPostfixIncrement::postfix_increment(&mut (*o.borrow_mut()).cursor)
+        { TrivialPostfixIncrement::postfix_increment(&mut (*o.borrow_mut()).cursor) }
             .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(

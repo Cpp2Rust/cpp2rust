@@ -583,11 +583,12 @@ pub fn test_reference_members_5() {
     );
     (*index.borrow_mut()) = 0_u32;
     result = ({
-        match ({ 1_u32 }, {
-            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
-                .value)
-                .clone()
-        }) {
+        match (
+            { 1_u32 },
+            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
+                as usize]
+                .value),
+        ) {
             (__tmp_58, __tmp_59) => __tmp_59.with_mut(|__tmp_59| {
                 (*__tmp_59) = (*__tmp_59).wrapping_add(__tmp_58);
                 (*__tmp_59)
@@ -686,11 +687,12 @@ pub fn test_reference_members_7() {
     );
     (*index.borrow_mut()) = 0_i16;
     result = ({
-        match ({ 1 }, {
-            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
-                .value)
-                .clone()
-        }) {
+        match (
+            { 1 },
+            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
+                as usize]
+                .value),
+        ) {
             (__tmp_66, __tmp_67) => __tmp_67.with_mut(|__tmp_67| {
                 (*__tmp_67) = (((*__tmp_67) as i32) + __tmp_66) as i16;
                 (*__tmp_67)
@@ -789,11 +791,12 @@ pub fn test_reference_members_9() {
     );
     (*index.borrow_mut()) = 0;
     result = ({
-        match ({ 1 }, {
-            (a[(TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut()))) as usize]
-                .value)
-                .clone()
-        }) {
+        match (
+            { 1 },
+            &(a[({ TrivialPostfixIncrement::postfix_increment(&mut (*index.borrow_mut())) })
+                as usize]
+                .value),
+        ) {
             (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
                 (*__tmp_75) = (*__tmp_75) + __tmp_74;
                 (*__tmp_75)

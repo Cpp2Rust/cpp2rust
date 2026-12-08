@@ -199,7 +199,9 @@ fn main_0() -> i32 {
                                                                     TrivialPrefixIncrement::prefix_increment(&mut size ) ;
                                                                 }
                                                             }
-                                                            TrivialPrefixIncrement::prefix_increment(&mut (*k.borrow_mut()) ) ;
+                                                            {
+                                                                TrivialPrefixIncrement::prefix_increment(&mut (*k.borrow_mut()) )
+                                                            };
                                                         }
                                                     }
                                                     let counter: Value<i32> =
@@ -216,7 +218,9 @@ fn main_0() -> i32 {
                                                         let __tmp_2: Value<i32>;
                                                         if (post != 0) {
                                                             match ({
-                                                                __tmp_2 = Rc::new(RefCell::new(TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()) ) ));
+                                                                __tmp_2 = Rc::new(RefCell::new({
+                                                                    TrivialPostfixIncrement::postfix_increment(&mut (*counter.borrow_mut()) )
+                                                                }));
                                                                 __tmp_2.as_pointer()
                                                             },)
                                                             {
@@ -346,7 +350,9 @@ fn main_0() -> i32 {
                                 }
                             }
                         }
-                        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+                        {
+                            TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+                        };
                     }
                 }
             }
@@ -470,7 +476,9 @@ fn main_0() -> i32 {
                 as i32))
             != 0
     };
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let copied: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -517,7 +525,9 @@ fn main_0() -> i32 {
                     == 20)) as i32))
             != 0
     };
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let moved: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
@@ -625,7 +635,9 @@ fn main_0() -> i32 {
                 && (!(*(*ref_hit.borrow()).1.borrow()))) as i32))
             != 0
     };
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let ref_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<RefItem>)>>,
         Value<bool>,
@@ -730,9 +742,15 @@ fn main_0() -> i32 {
                 && (!(*(*temporary_hit.borrow()).1.borrow()))) as i32))
             != 0
     };
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
-    TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()));
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
+    {
+        TrivialPrefixIncrement::prefix_increment(&mut (*key.borrow_mut()))
+    };
     let temporary_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
