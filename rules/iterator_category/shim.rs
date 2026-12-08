@@ -490,6 +490,12 @@ impl<T> Default for UnsafeBidirectionalIterator<T> {
     }
 }
 
+impl<T> crate::ZeroInitializationUnsafe for UnsafeBidirectionalIterator<T> {
+    unsafe fn zero_init() -> Self {
+        Self::default()
+    }
+}
+
 impl<T> Clone for UnsafeBidirectionalIterator<T> {
     fn clone(&self) -> Self {
         match self {
@@ -567,6 +573,12 @@ macro_rules! random_access_iterator {
 
         impl<T> crate::ZeroInitialization for $name<T> {
             fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+
+        impl<T> crate::ZeroInitializationUnsafe for $name<T> {
+            unsafe fn zero_init() -> Self {
                 Self::default()
             }
         }

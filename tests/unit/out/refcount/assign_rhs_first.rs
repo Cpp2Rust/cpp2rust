@@ -11,7 +11,7 @@ thread_local!(
 );
 pub fn advance_1() -> i32 {
     PrefixIncrement::prefix_increment(
-        ((*g_cursor_0.with(Value::clone).borrow()).clone()).bind_lvalue(),
+        ({ (*g_cursor_0.with(Value::clone).borrow()).clone() }).bind_lvalue(),
     );
     return 10;
 }

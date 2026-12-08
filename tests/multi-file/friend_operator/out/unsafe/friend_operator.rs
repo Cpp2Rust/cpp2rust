@@ -14,27 +14,6 @@ pub struct S {
     pub a: i32,
     pub b: i32,
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_eq_0(_x, __rhs)
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_ne_1(_x, __rhs)
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_lt_2(_x, __rhs)
-        })
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

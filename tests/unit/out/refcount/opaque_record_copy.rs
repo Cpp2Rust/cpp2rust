@@ -10,12 +10,6 @@ use std::rc::{Rc, Weak};
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Probe {}
-operators!(
-    Probe,
-    prefix_increment = |__lhs| -> LvalueRef<Probe> {
-        (LvalueRef::bind(({ Probe::operator_inc((__lhs).clone()) })))
-    },
-);
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
 #[conversions(copy, move)]
 #[byte_size(8)]

@@ -1000,16 +1000,16 @@ pub fn test_pointer_elements_11() {
     };
     printf!(b"pointer offsets %d\n", (*index.borrow()));
     PrefixIncrement::prefix_increment(
-        ((ptrs[((*index.borrow()) - 3) as usize]).clone()).bind_lvalue(),
+        ({ (ptrs[((*index.borrow()) - 3) as usize]).clone() }).bind_lvalue(),
     );
     PrefixIncrement::prefix_increment(
-        ((ptrs[((*index.borrow()) - 4) as usize]).clone()).bind_lvalue(),
+        ({ (ptrs[((*index.borrow()) - 4) as usize]).clone() }).bind_lvalue(),
     );
     PrefixDecrement::prefix_decrement(
-        (self_.offset(((*index.borrow()) - 5) as isize)).bind_lvalue(),
+        ({ self_.offset(((*index.borrow()) - 5) as isize) }).bind_lvalue(),
     );
     let mut value: i32 = (PrefixIncrement::prefix_increment(
-        (self_.offset(((*index.borrow()) - 4) as isize)).bind_lvalue(),
+        ({ self_.offset(((*index.borrow()) - 4) as isize) }).bind_lvalue(),
     )
     .as_pointer()
     .read());

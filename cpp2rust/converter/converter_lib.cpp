@@ -2460,8 +2460,13 @@ static clang::Expr *BuildOperator(clang::Sema &sema, const OperatorTrait &trait,
   if (!result.isUsable() || trial.failed()) {
     return nullptr;
   }
-  if (!trait.is_comparison &&
-      !clang::isa<clang::CXXOperatorCallExpr>(result.get()->IgnoreImplicit())) {
+  auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(
+      result.get()->IgnoreImplicit());
+  if (!trait.is_comparison && !call) {
+    return nullptr;
+  }
+  if (auto *callee = call ? call->getDirectCallee() : nullptr;
+      callee && !callee->isDefined() && !callee->isDefaulted()) {
     return nullptr;
   }
   if (trait.is_slot && result.get()->getType()->isVoidType()) {

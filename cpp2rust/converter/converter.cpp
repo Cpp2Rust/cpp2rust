@@ -3832,8 +3832,9 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
     return false;
   }
   auto *sub_expr = expr->getSubExpr();
-  auto operand =
-      std::format("({}).bind_lvalue()", ConvertFreshObject(sub_expr));
+  auto operand = std::format("({}).bind_lvalue()", ConvertArg(expr, [&] {
+                               StrCat(ConvertFreshObject(sub_expr));
+                             }));
   if (expr->isPrefix() || isVoid()) {
     auto call =
         std::format("{}({})",
