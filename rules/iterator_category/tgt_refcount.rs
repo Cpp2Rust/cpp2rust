@@ -25,8 +25,8 @@ fn t5<T1>() -> RandomAccessIterator<T1> {
     RandomAccessIterator::default()
 }
 
-fn f1<T1: CppIterator<T2>, T2: ByteRepr>(a0: T1) -> T1 {
-    (a0).clone()
+fn f1<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<Const<T1>>) {
+    CopyConstructible::copy_constructor(ret, a0)
 }
 
 fn f2<T1: CppIterator<T2>, T2: ByteRepr>(a0: T1) -> T1 {

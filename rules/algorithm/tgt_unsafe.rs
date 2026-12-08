@@ -123,7 +123,7 @@ where
 }
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
-    let mut __best = a0.clone();
+    let mut __best = copy_constructed(&raw const a0);
     if NotEqualComparable::is_not_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         let mut __it = a0;
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
@@ -139,7 +139,7 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1:
                     .as_ptr()
                     .bind_lvalue_const(),
             ) {
-                __best = __it.clone();
+                CopyAssignable::copy_assign(&raw mut __best, (&raw const __it).bind_lvalue_const());
             }
             PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
@@ -158,7 +158,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + 
     if Cpp17EqualityComparable::is_equal((&a0).bind_lvalue_const(), (&a1).bind_lvalue_const()) {
         a1
     } else {
-        let mut __write = a0.clone();
+        let mut __write = copy_constructed(&raw const a0);
         let mut __it = a0;
         PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         while NotEqualComparable::is_not_equal(

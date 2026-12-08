@@ -8,6 +8,9 @@ use std::marker::PhantomData;
 use std::rc::Rc;
 
 use crate::{
+    DefaultConstructible, DefaultConstructibleUnsafe,
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Swappable,
+    SwappableUnsafe,
     Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
     Destructible, DestructibleUnsafe, EqualityComparable, EqualityComparableUnsafe,
     Indirection, IndirectionUnsafe, LvalueRef,
@@ -19,7 +22,10 @@ use crate::{
 };
 
 pub trait CppIterator<T: ByteRepr>:
-    Clone
+    CopyConstructible
+    + CopyAssignable
+    + Destructible
+    + Swappable
     + ByteRepr
     + Indirection<IndirectionResult = LvalueRef<T>>
     + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
@@ -31,6 +37,7 @@ pub trait CppInputIterator<T: ByteRepr>: CppIterator<T> + EqualityComparable {}
 
 pub trait CppBidirectionalIterator<T: ByteRepr>:
     CppInputIterator<T>
+    + DefaultConstructible
     + PrefixDecrement<PrefixDecrementResult = LvalueRef<Self>>
     + PostfixDecrement<PostfixDecrementResult = Self>
 {
@@ -49,7 +56,10 @@ pub trait CppRandomAccessIterator<T: ByteRepr>:
 }
 
 pub trait UnsafeCppIterator<T>:
-    Clone
+    CopyConstructibleUnsafe
+    + CopyAssignableUnsafe
+    + DestructibleUnsafe
+    + SwappableUnsafe
     + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
     + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
     + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
@@ -60,6 +70,7 @@ pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + EqualityComparableUn
 
 pub trait UnsafeCppBidirectionalIterator<T>:
     UnsafeCppInputIterator<T>
+    + DefaultConstructibleUnsafe
     + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
     + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
 {
@@ -240,6 +251,42 @@ macro_rules! uninhabited_iterator {
             }
         }
 
+        impl<T: 'static> crate::MoveAssignable for $name<T> {
+            fn move_assign(this: Ptr<Self>, _: crate::RvalueRef<Self>) -> Ptr<Self> {
+                this.with(|it| it.never())
+            }
+        }
+
+        impl<T: 'static> crate::CopyAssignable for $name<T> {
+            fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
+                this.with(|it| it.never())
+            }
+        }
+
+        impl<T: 'static> crate::Swappable for $name<T> {
+            fn swap(this: LvalueRef<Self>, _: LvalueRef<Self>) {
+                this.as_pointer().with(|it| it.never())
+            }
+        }
+
+        impl<T> crate::MoveAssignableUnsafe for $name<T> {
+            unsafe fn move_assign(this: *mut Self, _: crate::RvalueRefUnsafe<Self>) -> *mut Self {
+                unsafe { (*this).never() }
+            }
+        }
+
+        impl<T> crate::CopyAssignableUnsafe for $name<T> {
+            unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+                unsafe { (*this).never() }
+            }
+        }
+
+        impl<T> crate::SwappableUnsafe for $name<T> {
+            unsafe fn swap(this: LvalueRefUnsafe<Self>, _: LvalueRefUnsafe<Self>) {
+                unsafe { (*this.as_ptr()).never() }
+            }
+        }
+
         impl<T> crate::Destructible for $name<T> {
             fn destroy(_: Ptr<Self>) {}
         }
@@ -311,6 +358,12 @@ impl<T> Default for BidirectionalIterator<T> {
     }
 }
 
+impl<T: 'static> crate::Constructor<()> for BidirectionalIterator<T> {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        this.write(Self::default());
+    }
+}
+
 impl<T> Clone for BidirectionalIterator<T> {
     fn clone(&self) -> Self {
         match self {
@@ -355,6 +408,12 @@ pub enum UnsafeBidirectionalIterator<T> {
 impl<T> Default for UnsafeBidirectionalIterator<T> {
     fn default() -> Self {
         Self::Map(std::ptr::null_mut())
+    }
+}
+
+impl<T> crate::ConstructorUnsafe<()> for UnsafeBidirectionalIterator<T> {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe { std::ptr::write(this, Self::default()) }
     }
 }
 
@@ -408,6 +467,18 @@ macro_rules! random_access_iterator {
         impl<T> Default for $name<T> {
             fn default() -> Self {
                 Self::Vec($null)
+            }
+        }
+
+        impl<T: 'static> crate::Constructor<()> for $name<T> {
+            fn constructor(this: Ptr<Self>, _: ()) {
+                this.write(Self::default());
+            }
+        }
+
+        impl<T> crate::ConstructorUnsafe<()> for $name<T> {
+            unsafe fn constructor(this: *mut Self, _: ()) {
+                unsafe { std::ptr::write(this, Self::default()) }
             }
         }
 

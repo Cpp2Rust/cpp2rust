@@ -23,8 +23,8 @@ fn t5<T1>() -> UnsafeRandomAccessIterator<T1> {
     UnsafeRandomAccessIterator::default()
 }
 
-fn f1<T1: UnsafeCppIterator<T2>, T2>(a0: T1) -> T1 {
-    (a0).clone()
+unsafe fn f1<T1: UnsafeCppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1>>) {
+    CopyConstructible::copy_constructor(ret, a0)
 }
 
 fn f2<T1: UnsafeCppIterator<T2>, T2>(a0: T1) -> T1 {

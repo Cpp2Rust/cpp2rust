@@ -36,11 +36,11 @@ fn f2<
     T3: ByteRepr,
     T4: MoveAssignable + ZeroInitialization + ByteRepr,
 >(
+    ret: Ptr<T2>,
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2
-where
+) where
     LvalueRef<T3>: ConvertibleTo<T4>,
 {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
@@ -61,14 +61,15 @@ where
         PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
         PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
     }
-    __out.borrow().clone()
+    MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
 }
 
 fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + ByteRepr>(
+    ret: Ptr<T1>,
     a0: T1,
     a1: T1,
     a2: Ptr<T2>,
-) -> T1 {
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while NotEqualComparable::is_not_equal(
@@ -82,7 +83,7 @@ fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + 
     ) {
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
-    __it.borrow().clone()
+    MoveConstructible::move_constructor(ret, __it.as_pointer().bind_rvalue());
 }
 
 fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2)
@@ -121,10 +122,17 @@ where
     reorder(__order, __at);
 }
 
-fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
+fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
+    ret: Ptr<T1>,
+    a0: T1,
+    a1: T1,
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    let __best: Value<T1> = Rc::new(RefCell::new(__it.borrow().clone()));
+    object!(__best, T1, |__this| CopyConstructible::copy_constructor(
+        __this,
+        __it.as_pointer().bind_lvalue_const()
+    ));
     if NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
@@ -142,31 +150,41 @@ fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
                     .as_pointer()
                     .bind_lvalue_const(),
             ) {
-                *__best.borrow_mut() = __it.borrow().clone();
+                CopyAssignable::copy_assign(
+                    __best.as_pointer(),
+                    __it.as_pointer().bind_lvalue_const(),
+                );
             }
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
     }
-    __best.borrow().clone()
+    MoveConstructible::move_constructor(ret, __best.as_pointer().bind_rvalue());
 }
 
 fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
     Swappable::swap(a0, a1)
 }
 
-fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(
+fn f10<
+    T1: CppInputIterator<T2> + ZeroInitialization,
+    T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr,
+>(
+    ret: Ptr<T1>,
     a0: T1,
     a1: T1,
-) -> T1 {
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     if Cpp17EqualityComparable::is_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __last.borrow().clone()
+        MoveConstructible::move_constructor(ret, __last.as_pointer().bind_rvalue());
     } else {
-        let __write: Value<T1> = Rc::new(RefCell::new(__it.borrow().clone()));
+        object!(__write, T1, |__this| CopyConstructible::copy_constructor(
+            __this,
+            __it.as_pointer().bind_lvalue_const()
+        ));
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
@@ -192,7 +210,7 @@ fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopy
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
         PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-        __write.borrow().clone()
+        MoveConstructible::move_constructor(ret, __write.as_pointer().bind_rvalue());
     }
 }
 
