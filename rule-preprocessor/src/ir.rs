@@ -164,7 +164,7 @@ impl FnIr {
                 .map(|p| p.keys())
                 .into_iter()
                 .flatten()
-                .filter(|key| *key != "init"),
+                .filter(|key| *key != "init" && *key != "ret"),
             'a',
             0,
             &format!("Rule {name} params"),
@@ -178,6 +178,11 @@ impl FnIr {
             'T',
             1,
             &format!("Rule {name} generics"),
+        );
+        assert!(
+            self.return_type.is_none()
+                || !self.params.as_ref().is_some_and(|p| p.contains_key("ret")),
+            "Rule {name}: a rule with `ret` returns ()"
         );
         assert!(
             self.is_extern == Some(true) || !self.body.is_empty(),
@@ -224,6 +229,9 @@ pub enum BodyFragment {
     },
     VaArgs {
         va_args: std::marker::PhantomData<()>,
+    },
+    Ret {
+        ret: std::marker::PhantomData<()>,
     },
     Init {
         init: std::marker::PhantomData<()>,

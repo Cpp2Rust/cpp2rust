@@ -21,10 +21,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
         field!(this, a).write(0_i32);
     }
 }
@@ -41,11 +38,11 @@ fn main_0() -> i32 {
             (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
-    'loop_: for e in Iterator::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
         CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
     ) {
-        let mut e: i32 = (Indirection::indirection(((e).clone()).bind_lvalue_const())
+        let mut e: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()
             .read());
         PrefixIncrement::prefix_increment((field_ptr!(s.as_pointer(), a)).bind_lvalue());

@@ -102,10 +102,7 @@ pub struct Bag {
 }
 impl Bag {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write({
-            object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
 operators!(
@@ -167,10 +164,9 @@ fn main_0() -> i32 {
             && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let vec_: Value<CxxVector<Tracked>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, CxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((vec_.clone()))
+    });
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -479,12 +475,10 @@ fn main_0() -> i32 {
                 == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_vec: Value<CxxVector<Bag>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Bag, CxxStdAllocator<Bag>>, |__this| {
-            Constructor::constructor(__this, (3_usize,))
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
+        (bag_vec.clone()),
+        (3_usize,)
+    ));
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -712,9 +706,7 @@ fn main_0() -> i32 {
         2_usize,
     ),)
     {
-        (__tmp_5,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_5,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_5, || 0_i32) }),
     }
     .write(2);
     match (CxxVector::element(
@@ -722,9 +714,7 @@ fn main_0() -> i32 {
         0_usize,
     ),)
     {
-        (__tmp_6,) => {
-            ({ (*bag_map.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_6,) => ({ (*bag_map.borrow_mut()).subscript_move(__tmp_6, || 0_i32) }),
     }
     .write(0);
     assert!(
@@ -762,10 +752,9 @@ fn main_0() -> i32 {
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let moves: Value<CxxVector<MoveOnly>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<MoveOnly, CxxStdAllocator<MoveOnly>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(moves, CxxVector<MoveOnly>, |moves| {
+        DefaultConstructible::default_constructor((moves.clone()))
+    });
     {
         let __init: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));

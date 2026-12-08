@@ -85,28 +85,20 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    let mut v1: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-        );
-        __v
-    };
-    let mut v2: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+    object!(v1, UnsafeCxxVector<i32>, |v1| Constructor::constructor(
+        (v1),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+    ));
+    object!(v2, UnsafeCxxVector<i32>, |v2| {
         CopyConstructible::copy_constructor(
-            &raw mut __v,
+            (v2),
             ({
                 a = 5;
                 &mut v1
             })
             .bind_lvalue_const(),
-        );
-        __v
-    };
+        )
+    });
     UnsafeCxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut 3).bind_rvalue());
     assert!(((a) == (5)));
     assert!(((UnsafeCxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));

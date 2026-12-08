@@ -42,16 +42,32 @@ pub unsafe fn return_local_1() -> Vec<libc::c_char> {
             + 1,
     )
     .to_vec();
-    return std::mem::take(&mut (word));
+    return {
+        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (&raw mut __v).write(std::mem::replace(&mut (word), vec![0]));
+        __v
+    };
 }
 pub unsafe fn return_parameter_2(mut word: Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return std::mem::take(&mut word);
+    return {
+        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (&raw mut __v).write(std::mem::replace(&mut word, vec![0]));
+        __v
+    };
 }
 pub unsafe fn return_reference_3(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return std::mem::replace(&mut (*word), vec![0]);
+    return {
+        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (&raw mut __v).write(std::mem::replace(&mut (*word), vec![0]));
+        __v
+    };
 }
 pub unsafe fn return_rvalue_reference_4(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return std::mem::replace(&mut (*word), vec![0]);
+    return {
+        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+        (&raw mut __v).write(std::mem::replace(&mut (*word), vec![0]));
+        __v
+    };
 }
 pub fn main() {
     unsafe {
@@ -61,7 +77,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
-    let mut from_empty: Vec<libc::c_char> = std::mem::replace(&mut empty, vec![0]);
+    object!(from_empty, Vec<libc::c_char>, |from_empty| (from_empty)
+        .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
     let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"hello".as_ptr(),
@@ -71,7 +88,8 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let mut from_word: Vec<libc::c_char> = std::mem::replace(&mut word, vec![0]);
+    object!(from_word, Vec<libc::c_char>, |from_word| (from_word)
+        .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
     let mut long_word: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"a string that does not fit in place".as_ptr(),

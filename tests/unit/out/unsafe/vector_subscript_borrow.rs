@@ -26,18 +26,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (4_usize, (&mut 1).bind_lvalue_const()));
-        __v
-    };
-    let mut items: UnsafeCxxVector<u32> = {
-        let mut __v: UnsafeCxxVector<u32, UnsafeCxxStdAllocator<u32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (3_usize,));
-        __v
-    };
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        (4_usize, (&mut 1).bind_lvalue_const())
+    ));
+    object!(items, UnsafeCxxVector<u32>, |items| {
+        Constructor::constructor((items), (3_usize,))
+    });
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < (UnsafeCxxVector::size((&mut items).bind_lvalue_const()))) {

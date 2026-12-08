@@ -233,18 +233,15 @@ pub unsafe fn test_20() {
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
-    let mut values: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
+    object!(values, UnsafeCxxVector<i32>, |values| {
         Constructor::constructor(
-            &raw mut __v,
+            (values),
             (
                 (&mut { UnsafeCxxInitializerList::new([3, -1_i32, 4, 1, 5]) })
                     .bind_parameter_object(),
             ),
-        );
-        __v
-    };
+        )
+    });
     {
         let mut __tmp_0 = { UnsafeCxxVector::begin((&mut values).bind_lvalue()) };
         object!(__distance, isize, |__this| Subtraction::subtraction(

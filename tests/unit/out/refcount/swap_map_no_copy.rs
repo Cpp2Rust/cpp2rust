@@ -310,11 +310,8 @@ fn main_0() -> i32 {
             *match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_0,) => {
                     ({
-                        (*m1.borrow_mut()).subscript_move(
-                            __tmp_0,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m1.borrow_mut())
+                            .subscript_move(__tmp_0, || <Tracked>::default_constructed())
                     })
                 }
             } = RvalueRef(_o)
@@ -327,11 +324,8 @@ fn main_0() -> i32 {
             *match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_1,) => {
                     ({
-                        (*m1.borrow_mut()).subscript_move(
-                            __tmp_1,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m1.borrow_mut())
+                            .subscript_move(__tmp_1, || <Tracked>::default_constructed())
                     })
                 }
             } = RvalueRef(_o)
@@ -345,11 +339,8 @@ fn main_0() -> i32 {
             *match (Rc::new(RefCell::new(3)).as_pointer(),) {
                 (__tmp_2,) => {
                     ({
-                        (*m2.borrow_mut()).subscript_move(
-                            __tmp_2,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m2.borrow_mut())
+                            .subscript_move(__tmp_2, || <Tracked>::default_constructed())
                     })
                 }
             } = RvalueRef(_o)
@@ -360,11 +351,7 @@ fn main_0() -> i32 {
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_3,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(
-                        __tmp_3,
-                        |__k| cpp_move!(__k),
-                        || <Tracked>::default_constructed(),
-                    )
+                    (*m1.borrow_mut()).subscript_move(__tmp_3, || <Tracked>::default_constructed())
                 })
             }
         })
@@ -372,11 +359,7 @@ fn main_0() -> i32 {
         (match (Rc::new(RefCell::new(2)).as_pointer(),) {
             (__tmp_4,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(
-                        __tmp_4,
-                        |__k| cpp_move!(__k),
-                        || <Tracked>::default_constructed(),
-                    )
+                    (*m1.borrow_mut()).subscript_move(__tmp_4, || <Tracked>::default_constructed())
                 })
             }
         })
@@ -386,11 +369,7 @@ fn main_0() -> i32 {
         (match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_5,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(
-                        __tmp_5,
-                        |__k| cpp_move!(__k),
-                        || <Tracked>::default_constructed(),
-                    )
+                    (*m1.borrow_mut()).subscript_move(__tmp_5, || <Tracked>::default_constructed())
                 })
             }
         }
@@ -399,11 +378,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_6,) => {
                     ({
-                        (*m1.borrow_mut()).subscript_move(
-                            __tmp_6,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m1.borrow_mut())
+                            .subscript_move(__tmp_6, || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -420,11 +396,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(3)).as_pointer(),) {
                 (__tmp_7,) => {
                     ({
-                        (*m1.borrow_mut()).subscript_move(
-                            __tmp_7,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m1.borrow_mut())
+                            .subscript_move(__tmp_7, || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -436,11 +409,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_8,) => {
                     ({
-                        (*m2.borrow_mut()).subscript_move(
-                            __tmp_8,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m2.borrow_mut())
+                            .subscript_move(__tmp_8, || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -449,11 +419,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_9,) => {
                     ({
-                        (*m2.borrow_mut()).subscript_move(
-                            __tmp_9,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*m2.borrow_mut())
+                            .subscript_move(__tmp_9, || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -482,10 +449,9 @@ fn main_0() -> i32 {
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let vec_: Value<CxxVector<Tracked>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Tracked, CxxStdAllocator<Tracked>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(vec_, CxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((vec_.clone()))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -585,14 +551,9 @@ fn main_0() -> i32 {
             && (array_elem!(arrays.as_pointer(), a, 1).with(|__s| __s.v) == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let grid: Value<CxxVector<CxxVector<Tracked>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<Tracked>, CxxStdAllocator<CxxVector<Tracked>>>,
-            |__this| Constructor::constructor(__this, (2_usize,))
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(grid, CxxVector<CxxVector<Tracked>>, |grid| {
+        Constructor::constructor((grid.clone()), (2_usize,))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -683,11 +644,8 @@ fn main_0() -> i32 {
             *match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_10,) => {
                     ({
-                        (*maps.borrow_mut())[(0) as usize].subscript_move(
-                            __tmp_10,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*maps.borrow_mut())[(0) as usize]
+                            .subscript_move(__tmp_10, || <Tracked>::default_constructed())
                     })
                 }
             } = RvalueRef(_o)
@@ -700,11 +658,8 @@ fn main_0() -> i32 {
             *match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_11,) => {
                     ({
-                        (*maps.borrow_mut())[(1) as usize].subscript_move(
-                            __tmp_11,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*maps.borrow_mut())[(1) as usize]
+                            .subscript_move(__tmp_11, || <Tracked>::default_constructed())
                     })
                 }
             } = RvalueRef(_o)
@@ -719,11 +674,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_12,) => {
                     ({
-                        (*maps.borrow_mut())[(0) as usize].subscript_move(
-                            __tmp_12,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*maps.borrow_mut())[(0) as usize]
+                            .subscript_move(__tmp_12, || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -735,11 +687,8 @@ fn main_0() -> i32 {
             && (match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_13,) => {
                     ({
-                        (*maps.borrow_mut())[(1) as usize].subscript_move(
-                            __tmp_13,
-                            |__k| cpp_move!(__k),
-                            || <Tracked>::default_constructed(),
-                        )
+                        (*maps.borrow_mut())[(1) as usize]
+                            .subscript_move(__tmp_13, || <Tracked>::default_constructed())
                     })
                 }
             }

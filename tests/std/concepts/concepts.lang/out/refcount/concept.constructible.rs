@@ -47,25 +47,20 @@ pub fn test_0() {
             }),
         )),
     )));
-    let converted: Value<(Value<p1_constructible_from_Meters>, Value<i32>)> =
-        Rc::new(RefCell::new({
-            object!(__first, p1_constructible_from_Meters, |__this| {
-                ConstructibleFrom::construct(
-                    __this,
-                    (LvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),),
-                )
-            });
-            object!(__second, i32, |__this| ConstructibleFrom::construct(
-                __this,
-                (LvalueRef::<p1_constructible_from_Ratio>::bind(
-                    (*source.borrow()).1.as_pointer()
-                ),)
-            ));
-            (
-                Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
-                Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
-            )
-        }));
+    object!(
+        converted,
+        (Value<p1_constructible_from_Meters>, Value<i32>),
+        |converted| {
+            ConstructibleFrom::construct(
+                (converted.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+            );
+            ConstructibleFrom::construct(
+                (converted.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+            );
+        }
+    );
     assert!(
         ({
             ({ (*(*converted.borrow()).0.borrow()).value } == 2)

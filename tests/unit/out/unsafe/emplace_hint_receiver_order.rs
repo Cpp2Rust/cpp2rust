@@ -37,16 +37,13 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: UnsafeMap<i32, (i32, UnsafeCxxVector<i32>)> = UnsafeMap::new();
-                let mut v: UnsafeCxxVector<i32> = {
-                    let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                        ZeroInitialization::zero_init();
-                    Constructor::constructor(
-                        &raw mut __v,
-                        ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) })
-                            .bind_parameter_object(),),
-                    );
-                    __v
-                };
+                object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+                    (v),
+                    (
+                        (&mut { UnsafeCxxInitializerList::new([1, 2, 3,]) })
+                            .bind_parameter_object(),
+                    )
+                ));
                 let mut a: i32 = 0;
                 let mut b: i32 = 0;
                 if (select_receiver != 0) {

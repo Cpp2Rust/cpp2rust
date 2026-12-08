@@ -11,10 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < 10) {
@@ -28,11 +27,11 @@ fn main_0() -> i32 {
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for x in Iterator::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut x: i32 = (Indirection::indirection(((x).clone()).bind_lvalue_const())
+        let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()
             .read());
         sum += x;

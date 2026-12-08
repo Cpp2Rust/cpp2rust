@@ -141,6 +141,7 @@ void checkGenerics(const std::string &dir, const std::string &name,
     collectGenerics(param.type, used);
   }
   collectGenerics(rule.init.type, used);
+  collectGenerics(rule.ret.type, used);
   for (unsigned i : used) {
     if (!declared.contains(std::format("T{}", i)) &&
         !isBoundArgument(rule, i)) {
@@ -649,6 +650,11 @@ clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr) {
   // The argument of a chain of such calls is that of the innermost one.
   auto *inner = GetReturnedArg(ctx, arg);
   return inner ? inner : arg;
+}
+
+bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr) {
+  auto rule = Search(ctx, expr).first;
+  return rule && rule->usesRet();
 }
 
 bool ReturnsReference(const clang::Expr *expr) {

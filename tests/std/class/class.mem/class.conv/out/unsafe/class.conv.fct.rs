@@ -87,28 +87,16 @@ pub unsafe fn test_1() {
             denominator: 3,
         }),
     );
-    let mut converted: (i32, i64) = {
-        object!(__first, i32, |__this| ConstructibleFrom::construct(
-            __this,
-            (
-                LvalueRef::<Const<p2_implicit_conversion_function_Ratio>>::bind(
-                    &raw const source.0
-                ),
-            )
-        ));
-        object!(__second, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (
-                LvalueRef::<Const<p2_implicit_conversion_function_Ratio>>::bind(
-                    &raw const source.1
-                ),
-            )
-        ));
-        (
-            move_constructed(&raw mut __first),
-            move_constructed(&raw mut __second),
-        )
-    };
+    object!(converted, (i32, i64), |converted| {
+        ConstructibleFrom::construct(
+            &raw mut (*(converted)).0,
+            ((&raw const source.0).bind_lvalue_const(),),
+        );
+        ConstructibleFrom::construct(
+            &raw mut (*(converted)).1,
+            ((&raw const source.1).bind_lvalue_const(),),
+        );
+    });
     assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
 }
 #[repr(C)]

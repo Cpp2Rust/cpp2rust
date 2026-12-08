@@ -60,37 +60,21 @@ pub struct Holder {
 }
 impl Holder {
     pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
-        __return.write(Holder {
-            xs: {
-                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                    MoveConstructible::move_constructor(
-                        __this,
-                        (field_ptr!(this, xs)).bind_rvalue(),
-                    )
-                });
-                move_constructed(&__v.as_pointer())
-            },
-            ys: {
-                object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                    MoveConstructible::move_constructor(
-                        __this,
-                        (field_ptr!(this, ys)).bind_rvalue(),
-                    )
-                });
-                move_constructed(&__v.as_pointer())
-            },
-        });
+        {
+            MoveConstructible::move_constructor(
+                (field_ptr!(__return.clone(), xs)),
+                (field_ptr!(this, xs)).bind_rvalue(),
+            );
+            MoveConstructible::move_constructor(
+                (field_ptr!(__return.clone(), ys)),
+                (field_ptr!(this, ys)).bind_rvalue(),
+            );
+        };
         return;
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, xs).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
-        field!(this, ys).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, xs)));
+        DefaultConstructible::default_constructor((field_ptr!(this, ys)));
     }
 }
 pub fn main() {
@@ -109,34 +93,24 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_2.borrow()).y } == 4));
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
-    let h: Value<Holder> = Rc::new(RefCell::new(Holder {
-        xs: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        },
-        ys: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                Constructor::constructor(
-                    __this,
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                )
-            });
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(h, Holder, |h| {
+        Constructor::constructor(
+            (field_ptr!(h.clone(), xs)),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+        Constructor::constructor(
+            (field_ptr!(h.clone(), ys)),
+            (
+                (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+    });
     object!(__decomp_3, Holder, |__decomp_3| ({
-        Holder::extract(h.as_pointer(), Ptr::clone(&__decomp_3.clone()))
+        Holder::extract(h.as_pointer(), __decomp_3.clone())
     }));
     assert!(
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)

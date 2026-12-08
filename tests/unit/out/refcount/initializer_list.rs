@@ -8,18 +8,17 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn f_0(bytes: CxxInitializerList<i32>) -> usize {
     let bytes: Value<CxxInitializerList<i32>> = Rc::new(RefCell::new(bytes));
-    let mut buf: Ptr<CxxVector<i32>> = Ptr::alloc({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new({ (*bytes.borrow()).clone() })).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    });
+    let mut buf: Ptr<CxxVector<i32>> = {
+        let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
+        Constructor::constructor(
+            (__p.clone()),
+            (
+                (Rc::new(RefCell::new({ (*bytes.borrow()).clone() })).as_pointer())
+                    .bind_parameter_object(),
+            ),
+        );
+        __p
+    };
     let mut n: usize = CxxInitializerList::size((bytes.as_pointer()).bind_lvalue_const());
     buf.delete();
     return n;
@@ -30,18 +29,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ f_0(CxxInitializerList::new([1, 2, 3,]),) }) == 3_usize));
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
         ((((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())

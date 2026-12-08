@@ -162,10 +162,7 @@ pub struct ExplicitOperatorCall {
 }
 impl ExplicitOperatorCall {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, w).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, w)));
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {

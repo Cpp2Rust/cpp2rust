@@ -24,10 +24,16 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new(2)),
     )));
-    let __decomp_2: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(copy_constructed((*p.borrow()).0.as_pointer()))),
-        Rc::new(RefCell::new(copy_constructed((*p.borrow()).1.as_pointer()))),
-    )));
+    object!(__decomp_2, (Value<i32>, Value<i32>), |__decomp_2| {
+        CopyConstructible::copy_constructor(
+            (__decomp_2.clone()).with(|__p| __p.0.as_pointer()),
+            (*p.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            (__decomp_2.clone()).with(|__p| __p.1.as_pointer()),
+            (*p.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
+    });
     let a: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<0>().as_pointer() });
     let b: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<1>().as_pointer() });
     a.write(10);

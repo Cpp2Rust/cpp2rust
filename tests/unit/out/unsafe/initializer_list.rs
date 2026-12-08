@@ -8,15 +8,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn f_0(mut bytes: UnsafeCxxInitializerList<i32>) -> usize {
-    let mut buf: *mut UnsafeCxxVector<i32> = (Box::leak(Box::new({
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { bytes.clone() }).bind_parameter_object(),),
-        );
-        __v
-    })) as *mut UnsafeCxxVector<i32>);
+    let mut buf: *mut UnsafeCxxVector<i32> = {
+        let __p: *mut UnsafeCxxVector<i32> =
+            Box::leak(Box::new(<UnsafeCxxVector<i32>>::zero_init()));
+        Constructor::constructor((__p), ((&mut { bytes.clone() }).bind_parameter_object(),));
+        __p
+    };
     let mut n: usize = UnsafeCxxInitializerList::size((&mut bytes).bind_lvalue_const());
     {
         let __p = buf;
@@ -34,15 +31,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((f_0(UnsafeCxxInitializerList::new([1, 2, 3,]),)) == (3_usize)));
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
+    ));
     assert!(((UnsafeCxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
         ((((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize))

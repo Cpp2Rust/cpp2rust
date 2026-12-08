@@ -51,12 +51,7 @@ impl S {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);
-        (&raw mut (*this).v).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).v));
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
@@ -99,30 +94,24 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = S {
-        tag: 0_i32,
-        c: <Counter>::default(),
-        arr: [<Counter>::default(); 2],
-        v: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        },
-    };
+    object!(local, S, |local| {
+        (&raw mut (*local).tag).write(0_i32);
+        (&raw mut (*local).c).write(<Counter>::default());
+        (&raw mut (*local).arr).write([<Counter>::default(); 2]);
+        DefaultConstructible::default_constructor((&raw mut (*local).v));
+    });
     local.tag = 1;
     run_0((&mut local as *mut S));
-    let mut heap: *mut S = (Box::leak(Box::new(S {
-        tag: 0_i32,
-        c: <Counter>::default(),
-        arr: [<Counter>::default(); 2],
-        v: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        },
-    })) as *mut S);
+    let mut heap: *mut S = {
+        let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
+        {
+            (&raw mut (*__p).tag).write(0_i32);
+            (&raw mut (*__p).c).write(<Counter>::default());
+            (&raw mut (*__p).arr).write([<Counter>::default(); 2]);
+            DefaultConstructible::default_constructor((&raw mut (*__p).v));
+        };
+        __p
+    };
     (*heap).tag = 1;
     run_0(heap);
     {

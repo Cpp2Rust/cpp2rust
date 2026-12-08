@@ -23,10 +23,16 @@ unsafe fn main_0() -> i32 {
     assert!(((*value) == (5)));
     assert!(((*positive) as bool));
     let mut p: (i32, i32) = (1, 2);
-    let mut __decomp_2: (i32, i32) = (
-        copy_constructed(&raw const (*&mut p).0),
-        copy_constructed(&raw const (*&mut p).1),
-    );
+    object!(__decomp_2, (i32, i32), |__decomp_2| {
+        CopyConstructible::copy_constructor(
+            &raw mut (*(__decomp_2)).0,
+            (&raw const (*&mut p).0).bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            &raw mut (*(__decomp_2)).1,
+            (&raw const (*&mut p).1).bind_lvalue_const(),
+        );
+    });
     let a: *mut i32 = &mut *__decomp_2.get_mut::<0>();
     let b: *mut i32 = &mut *__decomp_2.get_mut::<1>();
     (*a) = 10;

@@ -1939,7 +1939,7 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     PushBrace block(*this);
     StrCat(std::format(
         "let __p = Ptr::alloc(<{}>::zero_init());",
-        GetRecordName(expr->getAllocatedType()->getAsCXXRecordDecl())));
+        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
     ConstructInPlace(expr->getInitializer(), "__p.clone()");
     StrCat("__p");
   } else {
@@ -2015,6 +2015,10 @@ std::string ConverterRefCount::GetCStrBytes(std::string_view ptr) const {
 bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
     Convert(expr->getArg(0));
+    return false;
+  }
+
+  if (RuleRegistry::ReturnsInSlot(ctx_, expr) && ConvertInBlockStorage(expr)) {
     return false;
   }
 
@@ -3555,11 +3559,9 @@ ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
 std::string ConverterRefCount::CreatePlacementStorage(clang::QualType type,
                                                       std::string_view name) {
   std::string type_name;
-  if (auto *record = type->getAsRecordDecl()) {
-    type_name = GetRecordName(record);
-  } else {
+  {
     PushConversionKind push(*this, ConversionKind::Pointee);
-    type_name = ToString(type);
+    type_name = ToString(type.getUnqualifiedType());
   }
   return std::format("let {}: Value<{}> = Rc::new(RefCell::new({}));", name,
                      type_name, GetZeroStorageValue(type));
@@ -3611,8 +3613,14 @@ bool ConverterRefCount::CanConstructVarInPlace(
   return !IsUnboxedVar(decl);
 }
 
-const char *ConverterRefCount::TakePlacementValue() const {
-  return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
+std::string ConverterRefCount::TakePlacementValue(clang::QualType type) {
+  std::string value = "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
+  if (auto *array = ctx_.getAsConstantArrayType(type);
+      array && getConversionKind() == ConversionKind::Unboxed) {
+    return std::format("*Box::<[_; {}]>::try_from({}).ok().unwrap()",
+                       array->getSize().getZExtValue(), value);
+  }
+  return value;
 }
 
 std::string

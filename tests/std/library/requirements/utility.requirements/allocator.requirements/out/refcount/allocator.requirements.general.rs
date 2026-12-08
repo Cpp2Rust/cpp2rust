@@ -43,18 +43,17 @@ pub fn test_1() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let n: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_0,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
     }
     .write(2);
-    {
-        (*n.borrow_mut()) = ({ std::mem::take(&mut (*m.borrow_mut())) });
-    };
+    MoveAssignable::move_assign(
+        (n.as_pointer()).bind_lvalue().as_pointer(),
+        (m.as_pointer()).bind_rvalue(),
+    );
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_1,) => {
-                ({ (*n.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
+                ({ (*n.borrow_mut()).subscript_move(__tmp_1, || 0_i32) })
             }
         }
         .read())
@@ -69,15 +68,13 @@ pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub fn test_2() {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_2,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_i32) })
-        }
+        (__tmp_2,) => ({ (*m.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
     }
     .write(2);
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
             (__tmp_3,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_3, |__k| cpp_move!(__k), || 0_i32) })
+                ({ (*m.borrow_mut()).subscript_move(__tmp_3, || 0_i32) })
             }
         }
         .read())

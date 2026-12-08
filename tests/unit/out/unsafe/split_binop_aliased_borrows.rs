@@ -14,15 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
-            ((&mut { UnsafeCxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-        );
-        __v
-    };
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
+    ));
     let mut p: UnsafeRandomAccessIterator<i32> = UnsafeCxxVector::begin((&mut v).bind_lvalue());
     let r: *const i32 = &(*UnsafeCxxVector::element((&mut v).bind_lvalue(), 1_usize));
     (*Indirection::indirection((&mut p).bind_lvalue_const()).as_ptr()) = (*r);

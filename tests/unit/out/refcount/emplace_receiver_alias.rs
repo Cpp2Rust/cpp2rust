@@ -18,48 +18,55 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let rows: Value<CxxVector<CxxVector<i32>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>,
-            |__this| Constructor::constructor(
-                __this,
-                ((Rc::new(RefCell::new(CxxInitializerList::new([{
-                    object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                        Constructor::constructor(
-                            __this,
-                            ((Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
+    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+        Constructor::constructor(
+            (rows.clone()),
+            ((Rc::new(RefCell::new(CxxInitializerList::new({
+                let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+                    (0..1).map(|_| ZeroInitialization::zero_init()).collect(),
+                ));
+                {
+                    Constructor::constructor(
+                        (__v.as_pointer().decay().offset(0)),
+                        (
+                            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
                                 .as_pointer())
-                            .bind_parameter_object(),),
-                        )
-                    });
-                    move_constructed(&__v.as_pointer())
-                },])))
-                .as_pointer())
-                .bind_parameter_object(),)
-            )
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+                            .bind_parameter_object(),
+                        ),
+                    );
+                };
+                *Box::<[_; 1]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
+                    .ok()
+                    .unwrap()
+            })))
+            .as_pointer())
+            .bind_parameter_object(),),
+        )
+    });
     CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
         let mut __tmp_0 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
         let __init: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            CxxVector::insert_iterators(
-                LvalueRef::bind(__v.as_pointer()),
-                CxxVector::end(LvalueRef::bind(__v.as_pointer())),
-                CxxVector::data(
-                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
-                ),
-                CxxVector::data(
-                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize)).bind_lvalue(),
-                )
-                .offset((3) as isize),
-            );
-            move_constructed(&__v.as_pointer())
+            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                DefaultConstructible::default_constructor((__v.as_pointer()));
+                CxxVector::insert_iterators(
+                    (__v.as_pointer()).bind_lvalue(),
+                    CxxVector::end((__v.as_pointer()).bind_lvalue()),
+                    CxxVector::data(
+                        (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                    ),
+                    CxxVector::data(
+                        (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
+                            .bind_lvalue(),
+                    )
+                    .offset((3) as isize),
+                );
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
         CxxVector::push_back_rvalue(

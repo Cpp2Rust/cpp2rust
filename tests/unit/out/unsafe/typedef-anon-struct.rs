@@ -25,12 +25,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).runs).write({
-            let mut __v: UnsafeCxxVector<Outer_RunInfo, UnsafeCxxStdAllocator<Outer_RunInfo>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).runs));
     }
 }
 pub fn main() {

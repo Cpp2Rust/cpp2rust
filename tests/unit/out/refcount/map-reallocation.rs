@@ -119,14 +119,14 @@ fn main_0() -> i32 {
     assert!(((p.read()) == 57005));
     assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));
     let mut prev: i32 = -1_i32;
-    'loop_: for pair in Iterator::new(
+    'loop_: for __begin1 in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
     ) {
         let pair: Ptr<(Value<i32>, Value<i32>)> =
-            Indirection::indirection(((pair).clone()).bind_lvalue_const()).as_pointer();
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
         assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
         prev = (*(*pair.upgrade().deref()).0.borrow());
     }

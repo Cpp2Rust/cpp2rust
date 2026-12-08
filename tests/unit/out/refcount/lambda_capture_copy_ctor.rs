@@ -119,7 +119,7 @@ fn main_0() -> i32 {
                         return;
                     }
                 )
-                .call(Ptr::clone(&__tmp_0.as_pointer()))
+                .call(__tmp_0.as_pointer())
             });
             __tmp_0.as_pointer()
         }

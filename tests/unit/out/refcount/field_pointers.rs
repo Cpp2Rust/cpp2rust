@@ -81,10 +81,7 @@ impl Outer {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
@@ -101,17 +98,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Outer> = Rc::new(RefCell::new(Outer {
-        x: 0_i32,
-        inner: <Inner>::default(),
-        items: Box::new([<Inner>::default(), <Inner>::default(), <Inner>::default()]),
-        v: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        },
-        cursor: Ptr::<i32>::null(),
-        buf: Box::new([0; 4]),
-    }));
+    object!(o, Outer, |o| {
+        (field_ptr!(o.clone(), x)).write(0_i32);
+        (field_ptr!(o.clone(), inner)).write(<Inner>::default());
+        (field_ptr!(o.clone(), items)).write(Box::new([
+            <Inner>::default(),
+            <Inner>::default(),
+            <Inner>::default(),
+        ]));
+        DefaultConstructible::default_constructor((field_ptr!(o.clone(), v)));
+        (field_ptr!(o.clone(), cursor)).write(Ptr::<i32>::null());
+        (field_ptr!(o.clone(), buf)).write(Box::new([0; 4]));
+    });
     (*o.borrow_mut()).x = 1;
     let mut px: Ptr<i32> = (field_ptr!(o.as_pointer(), x));
     px.write(2);

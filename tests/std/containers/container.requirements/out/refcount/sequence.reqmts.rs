@@ -58,10 +58,9 @@ pub fn test_0() {
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
-    let longs: Value<CxxVector<i64>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i64, CxxStdAllocator<i64>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(longs, CxxVector<i64>, |longs| {
+        DefaultConstructible::default_constructor((longs.clone()))
+    });
     CxxVector::insert_iterators(
         (longs.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind_lvalue())),
@@ -96,10 +95,9 @@ pub fn test_1() {
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
-    let ints: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(ints, CxxVector<i32>, |ints| {
+        DefaultConstructible::default_constructor((ints.clone()))
+    });
     CxxVector::insert_iterators(
         (ints.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind_lvalue())),

@@ -22,11 +22,11 @@ fn f2<T1>(a0: &mut Vec<T1>) -> &mut T1 {
     &mut a0[0]
 }
 
-fn f8<T1>(a0: Ptr<Vec<T1>>) -> Vec<T1>
+fn f8<T1>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
-    Vec<T1>: CopyConstructible + ZeroInitialization,
+    Vec<T1>: CopyConstructible,
 {
-    copy_constructed(a0)
+    CopyConstructible::copy_constructor(ret, a0.bind_lvalue_const())
 }
 
 fn f10<T1>(a0: &mut Vec<T1>, a1: Ptr<Vec<T1>>) -> &mut Vec<T1>
@@ -37,12 +37,11 @@ where
     a0
 }
 
-fn f11<'a, T1>(a0: &'a mut Vec<T1>, a1: Ptr<Vec<T1>>) -> &'a mut Vec<T1>
+fn f11<T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> Ptr<Vec<T1>>
 where
-    Vec<T1>: MoveConstructible + ZeroInitialization,
+    Vec<T1>: MoveAssignable,
 {
-    *a0 = move_constructed(&a1);
-    a0
+    MoveAssignable::move_assign(a0.as_pointer(), a1)
 }
 
 fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
@@ -55,9 +54,9 @@ fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>)
     a0.push(move_constructed(&a1))
 }
 
-fn f9<T1>(a0: Ptr<Vec<T1>>) -> Vec<T1>
+fn f9<T1>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
-    Vec<T1>: MoveConstructible + ZeroInitialization,
+    Vec<T1>: MoveConstructible,
 {
-    move_constructed(&a0)
+    MoveConstructible::move_constructor(ret, a0.bind_rvalue())
 }

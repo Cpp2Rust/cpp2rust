@@ -111,12 +111,7 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write({
-            let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
 operators!(
@@ -197,12 +192,9 @@ unsafe fn main_0() -> i32 {
             && ((arr[(4) as usize].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut vec_: UnsafeCxxVector<Tracked> = {
-        let mut __v: UnsafeCxxVector<Tracked, UnsafeCxxStdAllocator<Tracked>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(vec_, UnsafeCxxVector<Tracked>, |vec_| {
+        DefaultConstructible::default_constructor((vec_))
+    });
     UnsafeCxxVector::reserve((&mut vec_).bind_lvalue(), 4_usize);
     {
         let mut __init: Tracked = {
@@ -524,12 +516,9 @@ unsafe fn main_0() -> i32 {
                 == (2_usize))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bag_vec: UnsafeCxxVector<Bag> = {
-        let mut __v: UnsafeCxxVector<Bag, UnsafeCxxStdAllocator<Bag>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (3_usize,));
-        __v
-    };
+    object!(bag_vec, UnsafeCxxVector<Bag>, |bag_vec| {
+        Constructor::constructor((bag_vec), (3_usize,))
+    });
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -731,12 +720,10 @@ unsafe fn main_0() -> i32 {
     let mut bag_map: UnsafeMap<Bag, (Bag, i32)> = UnsafeMap::new();
     (*bag_map.subscript_move(
         &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
-        |__k| cpp_move!(__k),
         || 0_i32,
     )) = 2;
     (*bag_map.subscript_move(
         &mut *UnsafeCxxVector::element((&mut bag_vec).bind_lvalue(), 0_usize),
-        |__k| cpp_move!(__k),
         || 0_i32,
     )) = 0;
     assert!(
@@ -751,12 +738,9 @@ unsafe fn main_0() -> i32 {
         (&mut { bag_map.end() }).bind_lvalue_const()
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut moves: UnsafeCxxVector<MoveOnly> = {
-        let mut __v: UnsafeCxxVector<MoveOnly, UnsafeCxxStdAllocator<MoveOnly>> =
-            ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor(&raw mut __v);
-        __v
-    };
+    object!(moves, UnsafeCxxVector<MoveOnly>, |moves| {
+        DefaultConstructible::default_constructor((moves))
+    });
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();

@@ -18,26 +18,16 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
-    __return.write(Outer {
-        values: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
-            );
-            __v
-        },
-    });
+    {
+        Constructor::constructor(
+            (&raw mut (*__return).values),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3, 4]) }).bind_parameter_object(),),
+        );
+    };
     return;
 }
 #[repr(C)]

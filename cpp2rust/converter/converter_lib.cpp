@@ -1212,6 +1212,13 @@ bool IsReturnSlotCall(const clang::Expr *expr) {
   return !callee || IsUserDefinedDecl(callee);
 }
 
+bool IsSlotRuleCall(const clang::Expr *expr) {
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  auto *callee = call ? call->getDirectCallee() : nullptr;
+  return callee && call->isPRValue() && !IsUserDefinedDecl(callee) &&
+         RuleRegistry::ReturnsInSlot(callee->getASTContext(), call);
+}
+
 static bool IsStorageConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
   if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
@@ -1291,7 +1298,9 @@ public:
   }
 
   bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
-    return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr);
+    return IsStorageConstruct(expr) || IsStorageArrayConstruct(expr) ||
+           RuleRegistry::ReturnsInSlot(expr->getConstructor()->getASTContext(),
+                                       expr);
   }
 
   bool VisitInitListExpr(const clang::InitListExpr *expr) {
@@ -1312,7 +1321,7 @@ public:
   }
 
   bool VisitCallExpr(const clang::CallExpr *expr) {
-    return IsReturnSlotCall(expr);
+    return IsReturnSlotCall(expr) || IsSlotRuleCall(expr);
   }
 };
 } // namespace

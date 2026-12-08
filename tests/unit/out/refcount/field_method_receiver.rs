@@ -65,10 +65,7 @@ impl S {
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -110,26 +107,24 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = Rc::new(RefCell::new(S {
-        tag: 0_i32,
-        c: <Counter>::default(),
-        arr: Box::new([<Counter>::default(); 2]),
-        v: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(local, S, |local| {
+        (field_ptr!(local.clone(), tag)).write(0_i32);
+        (field_ptr!(local.clone(), c)).write(<Counter>::default());
+        (field_ptr!(local.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
+        DefaultConstructible::default_constructor((field_ptr!(local.clone(), v)));
+    });
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
-    let mut heap: Ptr<S> = Ptr::alloc(S {
-        tag: 0_i32,
-        c: <Counter>::default(),
-        arr: Box::new([<Counter>::default(); 2]),
-        v: {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        },
-    });
+    let mut heap: Ptr<S> = {
+        let __p = Ptr::alloc(<S>::zero_init());
+        {
+            (field_ptr!(__p.clone(), tag)).write(0_i32);
+            (field_ptr!(__p.clone(), c)).write(<Counter>::default());
+            (field_ptr!(__p.clone(), arr)).write(Box::new([<Counter>::default(); 2]));
+            DefaultConstructible::default_constructor((field_ptr!(__p.clone(), v)));
+        };
+        __p
+    };
     field!(heap, tag).write(1);
     ({ run_0((heap).clone()) });
     heap.delete();

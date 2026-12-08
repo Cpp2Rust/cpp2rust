@@ -115,13 +115,11 @@ operators!(
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
 pub unsafe fn test_3() {
-    let mut lengths: UnsafeCxxVector<p1_different_types_Meters> = {
-        let mut __v: UnsafeCxxVector<
-            p1_different_types_Meters,
-            UnsafeCxxStdAllocator<p1_different_types_Meters>,
-        > = ZeroInitialization::zero_init();
-        Constructor::constructor(
-            &raw mut __v,
+    object!(
+        lengths,
+        UnsafeCxxVector<p1_different_types_Meters>,
+        |lengths| Constructor::constructor(
+            (lengths),
             ((&mut {
                 UnsafeCxxInitializerList::new([
                     p1_different_types_Meters { value: 1 },
@@ -129,10 +127,9 @@ pub unsafe fn test_3() {
                     p1_different_types_Meters { value: 3 },
                 ])
             })
-                .bind_parameter_object(),),
-        );
-        __v
-    };
+                .bind_parameter_object(),)
+        )
+    );
     let mut found: UnsafeRandomAccessIterator<p1_different_types_Meters> = {
         let mut __tmp_4 = { UnsafeCxxVector::begin((&mut lengths).bind_lvalue()) };
         let mut __tmp_5 = { UnsafeCxxVector::end((&mut lengths).bind_lvalue()) };

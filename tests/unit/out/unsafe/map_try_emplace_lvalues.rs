@@ -581,10 +581,10 @@ unsafe fn main_0() -> i32 {
                 let mut values: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                     {
-                        let mut k: i32 = (*(*k));
+                        let mut k: i32 = (*(*__begin3));
                         (*values.subscript(&k, || 0_i32)) = 42;
                     }
                 }
@@ -652,10 +652,10 @@ unsafe fn main_0() -> i32 {
                         && (((r4.1) as i32) == (!(hit != 0) as i32)))
                         && (((r5.1) as i32) == (!(hit != 0) as i32))
                 );
-                'loop_: for k in
+                'loop_: for __begin2 in
                     Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                 {
-                    let mut k: i32 = (*(*k));
+                    let mut k: i32 = (*(*__begin2));
                     assert!(
                         ((*values.subscript(&k, || 0_i32))
                             == (if (hit != 0) {
@@ -680,11 +680,11 @@ unsafe fn main_0() -> i32 {
                             let mut selected: UnsafeMap<i32, (i32, Item)> = UnsafeMap::new();
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
-                                'loop_: for k in Iterator::new(
+                                'loop_: for __begin4 in Iterator::new(
                                     keys.as_ptr(),
                                     keys.as_ptr().offset((3_i64) as isize),
                                 ) {
-                                    let mut k: i32 = (*(*k));
+                                    let mut k: i32 = (*(*__begin4));
                                     (*selected.subscript(&k, || <Item>::default_constructed()))
                                         .value = 42;
                                 }
@@ -853,10 +853,10 @@ unsafe fn main_0() -> i32 {
                 let mut values: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.as_ptr(), keys.as_ptr().offset((3_i64) as isize))
                     {
-                        let mut k: i32 = (*(*k));
+                        let mut k: i32 = (*(*__begin3));
                         (*values.subscript(&k, || 0_i32)) = 42;
                     }
                 }
@@ -1062,10 +1062,10 @@ unsafe fn main_0() -> i32 {
                 let mut values: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                     {
-                        let mut k: i32 = (*(*k));
+                        let mut k: i32 = (*(*__begin3));
                         (*values.subscript(&k, || 0_i32)) = 42;
                     }
                 }
@@ -1209,10 +1209,10 @@ unsafe fn main_0() -> i32 {
                         && (((deref.1) as i32) == (!(hit != 0) as i32)))
                         && (((indirect.1) as i32) == (!(hit != 0) as i32))
                 );
-                'loop_: for k in
+                'loop_: for __begin2 in
                     Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                 {
-                    let mut k: i32 = (*(*k));
+                    let mut k: i32 = (*(*__begin2));
                     assert!(
                         ((*values.subscript(&k, || 0_i32))
                             == (if (hit != 0) {
@@ -1413,7 +1413,11 @@ unsafe fn main_0() -> i32 {
     }
         as *mut Vec<libc::c_char>),)
     {
-        (__tmp_89,) => strings.try_emplace(key, || std::mem::replace(&mut (*__tmp_89), vec![0])),
+        (__tmp_89,) => strings.try_emplace(key, || {
+            let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+            (&raw mut __v).write(std::mem::replace(&mut (*__tmp_89), vec![0]));
+            __v
+        }),
     };
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (3)) && (!(string_hit.1)))
@@ -1437,7 +1441,11 @@ unsafe fn main_0() -> i32 {
     }
         as *mut Vec<libc::c_char>),)
     {
-        (__tmp_90,) => strings.try_emplace(key, || std::mem::replace(&mut (*__tmp_90), vec![0])),
+        (__tmp_90,) => strings.try_emplace(key, || {
+            let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
+            (&raw mut __v).write(std::mem::replace(&mut (*__tmp_90), vec![0]));
+            __v
+        }),
     };
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut visits_1)) == (4)) && (string_new.1))

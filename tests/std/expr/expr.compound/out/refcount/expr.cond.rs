@@ -81,7 +81,7 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
     if first {
         p7_1_class_prvalue_operands_S::constructor_1(__return.clone(), 1);
     } else {
-        ({ make_3(Ptr::clone(&__return.clone()), 2) });
+        ({ make_3(__return.clone(), 2) });
     };
     return;
 }
@@ -102,7 +102,7 @@ pub struct p7_1_class_prvalue_operands_Holder {
 impl p7_1_class_prvalue_operands_Holder {
     pub fn constructor_1(this: Ptr<Self>, mut first: bool) {
         if first {
-            ({ make_3(Ptr::clone(&field_ptr!(this, held)), 3) });
+            ({ make_3(field_ptr!(this, held), 3) });
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(this, held), 4);
         };
@@ -127,7 +127,7 @@ pub fn test_6() {
         |from_call| if no {
             p7_1_class_prvalue_operands_S::constructor_1(from_call.clone(), 7);
         } else {
-            ({ make_3(Ptr::clone(&from_call.clone()), 8) });
+            ({ make_3(from_call.clone(), 8) });
         }
     );
     assert!(({ (*from_call.borrow()).value } == 8));
@@ -135,7 +135,7 @@ pub fn test_6() {
         p7_1_class_prvalue_operands_S::constructor_1(nested.clone(), 9);
     } else {
         if yes {
-            ({ make_3(Ptr::clone(&nested.clone()), 10) });
+            ({ make_3(nested.clone(), 10) });
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(nested.clone(), 11);
         };
@@ -147,7 +147,7 @@ pub fn test_6() {
         |parenthesized| if yes {
             p7_1_class_prvalue_operands_S::constructor_1(parenthesized.clone(), 12);
         } else {
-            ({ make_3(Ptr::clone(&parenthesized.clone()), 13) });
+            ({ make_3(parenthesized.clone(), 13) });
         }
     );
     assert!(({ (*parenthesized.borrow()).value } == 12));
@@ -166,7 +166,7 @@ pub fn test_6() {
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
             ({
-                ({ pick_4(Ptr::clone(&__tmp_0.as_pointer()), true) });
+                ({ pick_4(__tmp_0.as_pointer(), true) });
                 __tmp_0.as_pointer()
             }
             .with(|__s| __s.value)
@@ -178,7 +178,7 @@ pub fn test_6() {
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         assert!(
             ({
-                ({ pick_4(Ptr::clone(&__tmp_1.as_pointer()), false) });
+                ({ pick_4(__tmp_1.as_pointer(), false) });
                 __tmp_1.as_pointer()
             }
             .with(|__s| __s.value)
@@ -216,7 +216,7 @@ pub fn test_6() {
             if no {
                 p7_1_class_prvalue_operands_S::constructor_1(_s.as_pointer(), 16);
             } else {
-                ({ make_3(Ptr::clone(&_s.as_pointer()), 17) });
+                ({ make_3(_s.as_pointer(), 17) });
             };
             read_5(_s.as_pointer())
         }) == 17)
@@ -227,7 +227,7 @@ pub fn test_6() {
         assert!(
             ({
                 if yes {
-                    ({ make_3(Ptr::clone(&__tmp_4.as_pointer()), 18) });
+                    ({ make_3(__tmp_4.as_pointer(), 18) });
                 } else {
                     p7_1_class_prvalue_operands_S::constructor_1(__tmp_4.as_pointer(), 19);
                 };

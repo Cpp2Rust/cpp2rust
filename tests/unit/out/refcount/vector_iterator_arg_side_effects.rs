@@ -11,18 +11,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+        (v.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3, 4,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (v.as_pointer()).bind_lvalue(),
     )));
@@ -92,18 +87,13 @@ fn main_0() -> i32 {
                 && ((*i.borrow()) == 2)
         })
     );
-    let w: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-            Constructor::constructor(
-                __this,
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([10, 20, 30, 40]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(w, CxxVector<i32>, |w| Constructor::constructor(
+        (w.clone()),
+        (
+            (Rc::new(RefCell::new(CxxInitializerList::new([10, 20, 30, 40,]))).as_pointer())
+                .bind_parameter_object(),
+        )
+    ));
     let a: Value<RandomAccessIterator<i32>> =
         Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
     let ra: Ptr<RandomAccessIterator<i32>> = ({

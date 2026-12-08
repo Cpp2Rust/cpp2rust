@@ -117,7 +117,9 @@ pub fn test_5() {
                             HasConstexprCtor::constructor_1(__v.as_pointer().decay().offset(0), 3);
                             HasConstexprCtor::constructor_1(__v.as_pointer().decay().offset(1), 4);
                         };
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        *Box::<[_; 2]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
+                            .ok()
+                            .unwrap()
                     })[(1) as usize]
                         .m
                 };

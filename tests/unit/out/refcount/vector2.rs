@@ -16,10 +16,9 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
         )
     });
     let mut x: i32 = 0_i32;
-    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v2, CxxVector<i32>, |v2| {
+        DefaultConstructible::default_constructor((v2.clone()))
+    });
     let mut v4: Ptr<CxxVector<i32>> = (v3.as_pointer());
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
@@ -77,14 +76,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
-    let v2: Value<CxxVector<i32>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<i32>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
+    object!(v2, CxxVector<i32>, |v2| {
+        DefaultConstructible::default_constructor((v2.clone()))
+    });
     ({
         let __tmp_5: Value<i32> = Rc::new(RefCell::new(4));
         CxxVector::push_back_rvalue(
@@ -122,10 +119,12 @@ fn main_0() -> i32 {
     });
     ({
         fn_0(v.as_pointer(), {
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
-                CopyConstructible::copy_constructor(__this, (v2.as_pointer()).bind_lvalue_const())
-            });
-            move_constructed(&__v.as_pointer())
+            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (v2.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
     return 0;

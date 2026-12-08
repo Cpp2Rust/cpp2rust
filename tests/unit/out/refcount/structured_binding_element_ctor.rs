@@ -98,7 +98,7 @@ fn main_0() -> i32 {
     let mut before_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut before_moves: i32 = moves_1.with(|rc| *rc.borrow());
     object!(__decomp_6, Two, |__decomp_6| ({
-        make_two_2(Ptr::clone(&__decomp_6.clone()))
+        make_two_2(__decomp_6.clone())
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
@@ -124,10 +124,16 @@ fn main_0() -> i32 {
         })),
     )));
     before_copies = copies_0.with(|rc| *rc.borrow());
-    let __decomp_7: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(copy_constructed((*p.borrow()).0.as_pointer()))),
-        Rc::new(RefCell::new(copy_constructed((*p.borrow()).1.as_pointer()))),
-    )));
+    object!(__decomp_7, (Value<Elem>, Value<Elem>), |__decomp_7| {
+        CopyConstructible::copy_constructor(
+            (__decomp_7.clone()).with(|__p| __p.0.as_pointer()),
+            (*p.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        CopyConstructible::copy_constructor(
+            (__decomp_7.clone()).with(|__p| __p.1.as_pointer()),
+            (*p.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
+    });
     let x: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<0>().as_pointer() });
     let y: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<1>().as_pointer() });
     assert!((copies_0.with(|rc| *rc.borrow()) == (before_copies + 2)));

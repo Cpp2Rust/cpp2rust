@@ -55,6 +55,9 @@ bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsReference(const clang::Expr *expr);
 
+// Whether the rule of expr constructs its result in storage, through ret.
+bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr);
+
 clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr);
 // The argument of expr, a call, that its rule returns a reference to, or to an
 // element of, which element is then set to.

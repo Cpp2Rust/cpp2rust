@@ -55,35 +55,21 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
-        __return.write(Holder {
-            xs: {
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).xs).bind_rvalue());
-                __v
-            },
-            ys: {
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                MoveConstructible::move_constructor(&raw mut __v, (&mut (*this).ys).bind_rvalue());
-                __v
-            },
-        });
+        {
+            MoveConstructible::move_constructor(
+                (&raw mut (*__return).xs),
+                (&mut (*this).xs).bind_rvalue(),
+            );
+            MoveConstructible::move_constructor(
+                (&raw mut (*__return).ys),
+                (&mut (*this).ys).bind_rvalue(),
+            );
+        };
         return;
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).xs).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
-        (&raw mut (*this).ys).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).xs));
+        DefaultConstructible::default_constructor((&raw mut (*this).ys));
     }
 }
 pub fn main() {
@@ -101,26 +87,16 @@ unsafe fn main_0() -> i32 {
     assert!(((__decomp_2.y) == (4)));
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
-    let mut h: Holder = Holder {
-        xs: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
-            );
-            __v
-        },
-        ys: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
-            );
-            __v
-        },
-    };
+    object!(h, Holder, |h| {
+        Constructor::constructor(
+            (&raw mut (*h).xs),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+        );
+        Constructor::constructor(
+            (&raw mut (*h).ys),
+            ((&mut { UnsafeCxxInitializerList::new([4, 5]) }).bind_parameter_object(),),
+        );
+    });
     object!(__decomp_3, Holder, |__decomp_3| Holder::extract(
         &raw mut h, __decomp_3,
     ));

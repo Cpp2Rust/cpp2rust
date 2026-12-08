@@ -11,13 +11,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<CxxVector<Vec<CxxVector<Vec<i8>>>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<Vec<CxxVector<Vec<i8>>>, CxxStdAllocator<Vec<CxxVector<Vec<i8>>>>>
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(v, CxxVector<Vec<CxxVector<Vec<i8>>>>, |v| {
+        DefaultConstructible::default_constructor((v.clone()))
+    });
     {
         let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
         object!(@guard __init);
@@ -38,10 +34,9 @@ fn main_0() -> i32 {
             ),),
         )
     };
-    let row: Value<CxxVector<Vec<i8>>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(row, CxxVector<Vec<i8>>, |row| {
+        DefaultConstructible::default_constructor((row.clone()))
+    });
     match (Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
         __bytes.push(0);
@@ -86,8 +81,10 @@ fn main_0() -> i32 {
         (__tmp_3,) => {
             __tmp_3.with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| {
                 __v.push({
-                    object!(__v, CxxVector::<Vec<i8>, CxxStdAllocator<Vec<i8>>>);
-                    move_constructed(&__v.as_pointer())
+                    let __v: Value<CxxVector<Vec<i8>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    DefaultConstructible::default_constructor((__v.as_pointer()));
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             });
         }
@@ -181,16 +178,9 @@ fn main_0() -> i32 {
             }
         })
     );
-    let copy: Value<CxxVector<Vec<CxxVector<Vec<i8>>>>> = Rc::new(RefCell::new({
-        object!(
-            __v,
-            CxxVector::<Vec<CxxVector<Vec<i8>>>, CxxStdAllocator<Vec<CxxVector<Vec<i8>>>>>,
-            |__this| {
-                CopyConstructible::copy_constructor(__this, (v.as_pointer()).bind_lvalue_const())
-            }
-        );
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(copy, CxxVector<Vec<CxxVector<Vec<i8>>>>, |copy| {
+        CopyConstructible::copy_constructor((copy.clone()), (v.as_pointer()).bind_lvalue_const())
+    });
     match (
         CxxVector::element(
             (match (CxxVector::element(

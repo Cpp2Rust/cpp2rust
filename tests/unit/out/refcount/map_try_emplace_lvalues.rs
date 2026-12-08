@@ -1015,10 +1015,10 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(Map::new()));
                 let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2, 3, 4, 5])));
                 if ((*hit.borrow()) != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                     {
-                        let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                        let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
                         ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) }).write(42);
                     }
                 }
@@ -1210,9 +1210,10 @@ fn main_0() -> i32 {
                                 == (!((*hit.borrow()) != 0) as i32))
                     })
                 );
-                'loop_: for k in Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
+                'loop_: for __begin2 in
+                    Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                 {
-                    let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                    let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
                     assert!(
                         ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) }).read())
                             == (if ((*hit.borrow()) != 0) {
@@ -1239,11 +1240,12 @@ fn main_0() -> i32 {
                             let keys: Value<Box<[i32]>> =
                                 Rc::new(RefCell::new(Box::new([0, 1, 2])));
                             if ((*hit.borrow()) != 0) {
-                                'loop_: for k in Iterator::new(
+                                'loop_: for __begin4 in Iterator::new(
                                     keys.decay(),
                                     keys.decay().offset((3_i64) as isize),
                                 ) {
-                                    let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                                    let k: Value<i32> =
+                                        Rc::new(RefCell::new(((__begin4.read()).read())));
                                     field!(
                                         ({
                                             (*selected.borrow_mut())
@@ -1526,10 +1528,10 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(Map::new()));
                 let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2])));
                 if ((*hit.borrow()) != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.decay(), keys.decay().offset((3_i64) as isize))
                     {
-                        let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                        let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
                         ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) }).write(42);
                     }
                 }
@@ -1933,10 +1935,10 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(Map::new()));
                 let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 1, 2, 3, 4, 5])));
                 if ((*hit.borrow()) != 0) {
-                    'loop_: for k in
+                    'loop_: for __begin3 in
                         Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                     {
-                        let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                        let k: Value<i32> = Rc::new(RefCell::new(((__begin3.read()).read())));
                         ({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) }).write(42);
                     }
                 }
@@ -2197,9 +2199,10 @@ fn main_0() -> i32 {
                                 == (!((*hit.borrow()) != 0) as i32))
                     })
                 );
-                'loop_: for k in Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
+                'loop_: for __begin2 in
+                    Iterator::new(keys.decay(), keys.decay().offset((6_i64) as isize))
                 {
-                    let k: Value<i32> = Rc::new(RefCell::new(((k.read()).read())));
+                    let k: Value<i32> = Rc::new(RefCell::new(((__begin2.read()).read())));
                     assert!(
                         ((({ (*values.borrow_mut()).subscript(k.as_pointer(), || 0_i32) }).read())
                             == (if ((*hit.borrow()) != 0) {
@@ -2570,9 +2573,16 @@ fn main_0() -> i32 {
                     Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new(
-                                __tmp_97.with_mut(|__v| std::mem::replace(__v, vec![0])),
-                            )),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Vec<i8>> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                (__v.as_pointer()).write(
+                                    (__tmp_97)
+                                        .clone()
+                                        .with_mut(|__v| std::mem::replace(__v, vec![0])),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
                         )
                     });
                 (
@@ -2605,9 +2615,16 @@ fn main_0() -> i32 {
                     Map::emplace(strings.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
-                            Rc::new(RefCell::new(
-                                __tmp_98.with_mut(|__v| std::mem::replace(__v, vec![0])),
-                            )),
+                            Rc::new(RefCell::new({
+                                let __v: Value<Vec<i8>> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                (__v.as_pointer()).write(
+                                    (__tmp_98)
+                                        .clone()
+                                        .with_mut(|__v| std::mem::replace(__v, vec![0])),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })),
                         )
                     });
                 (

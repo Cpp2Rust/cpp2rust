@@ -27,10 +27,7 @@ impl Elem {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(0_i32);
         field!(this, hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, coeffs).write({
-            object!(__v, CxxVector::<i16, CxxStdAllocator<i16>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, coeffs)));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
@@ -68,17 +65,8 @@ impl State {
         field!(this, arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
             0_i32
         })));
-        field!(this, elems).write({
-            object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
-            move_constructed(&__v.as_pointer())
-        });
-        field!(this, rows).write({
-            object!(
-                __v,
-                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-            );
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, elems)));
+        DefaultConstructible::default_constructor((field_ptr!(this, rows)));
     }
 }
 pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
@@ -157,24 +145,24 @@ pub fn fill_1(mut s: Ptr<State>) {
             PrefixIncrement::prefix_increment((i.as_pointer()).bind_lvalue());
         }
     }
-    match (Rc::new(RefCell::new({
-        object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>, |__this| {
+    {
+        let __tmp_2: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        match ({
             Constructor::constructor(
-                __this,
+                (__tmp_2.as_pointer()),
                 (
                     (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
                         .bind_parameter_object(),
                 ),
-            )
-        });
-        move_constructed(&__v.as_pointer())
-    }))
-    .as_pointer(),)
-    {
-        (__tmp_1,) => CxxVector::push_back_rvalue(
-            (field_ptr!(s, rows)).bind_lvalue(),
-            ((__tmp_1).clone()).bind_rvalue(),
-        ),
+            );
+            __tmp_2.as_pointer()
+        },)
+        {
+            (__tmp_1,) => CxxVector::push_back_rvalue(
+                (field_ptr!(s, rows)).bind_lvalue(),
+                ((__tmp_1).clone()).bind_rvalue(),
+            ),
+        }
     };
 }
 thread_local!(
@@ -242,24 +230,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<State> = Rc::new(RefCell::new(State {
-        count: 0_i32,
-        grid: (0..2)
-            .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-            .collect::<Box<[Box<[i32]>]>>(),
-        arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
-        elems: {
-            object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
-            move_constructed(&__v.as_pointer())
-        },
-        rows: {
-            object!(
-                __v,
-                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-            );
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(s, State, |s| {
+        (field_ptr!(s.clone(), count)).write(0_i32);
+        (field_ptr!(s.clone(), grid)).write(
+            (0..2)
+                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+                .collect::<Box<[Box<[i32]>]>>(),
+        );
+        (field_ptr!(s.clone(), arr)).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(
+            |_| 0_i32,
+        )));
+        DefaultConstructible::default_constructor((field_ptr!(s.clone(), elems)));
+        DefaultConstructible::default_constructor((field_ptr!(s.clone(), rows)));
+    });
     ({ fill_1((s.as_pointer())) });
     assert!(
         ({
@@ -418,12 +401,10 @@ fn main_0() -> i32 {
             .read())
                 == 100)
     );
-    let elems: Value<CxxVector<Elem>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>, |__this| {
-            Constructor::constructor(__this, (2_usize,))
-        });
-        move_constructed(&__v.as_pointer())
-    }));
+    object!(elems, CxxVector<Elem>, |elems| Constructor::constructor(
+        (elems.clone()),
+        (2_usize,)
+    ));
     let mut first: Ptr<Elem> = (CxxVector::element((elems.as_pointer()).bind_lvalue(), 0_usize));
     CxxVector::resize(
         (field_ptr!(
@@ -489,24 +470,19 @@ fn main_0() -> i32 {
         ((elem!(field_ref!(moved.as_pointer(), arr).decay(), 1_usize).read()) == 7)
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
-    let assigned: Value<State> = Rc::new(RefCell::new(State {
-        count: 0_i32,
-        grid: (0..2)
-            .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-            .collect::<Box<[Box<[i32]>]>>(),
-        arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
-        elems: {
-            object!(__v, CxxVector::<Elem, CxxStdAllocator<Elem>>);
-            move_constructed(&__v.as_pointer())
-        },
-        rows: {
-            object!(
-                __v,
-                CxxVector::<CxxVector<i32>, CxxStdAllocator<CxxVector<i32>>>
-            );
-            move_constructed(&__v.as_pointer())
-        },
-    }));
+    object!(assigned, State, |assigned| {
+        (field_ptr!(assigned.clone(), count)).write(0_i32);
+        (field_ptr!(assigned.clone(), grid)).write(
+            (0..2)
+                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+                .collect::<Box<[Box<[i32]>]>>(),
+        );
+        (field_ptr!(assigned.clone(), arr)).write(Box::<[i32]>::from(
+            std::array::from_fn::<_, 3, _>(|_| 0_i32),
+        ));
+        DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), elems)));
+        DefaultConstructible::default_constructor((field_ptr!(assigned.clone(), rows)));
+    });
     assign!(assigned = RvalueRef(moved));
     assert!(
         ({
@@ -543,29 +519,28 @@ fn main_0() -> i32 {
             <Counted>::default_constructed()
         }))));
     (*ca.borrow_mut())[1_usize].v = 5;
-    let cb: Value<Box<[Counted]>> = Rc::new(RefCell::new({
-        let __v: Value<Box<[Counted]>> = Rc::new(RefCell::new(
-            (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let __p: Ptr<Counted> = __v.decay();
+    object!(cb, Box<[Counted]>, |cb| {
+        (cb.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
+        let __p: Ptr<Counted> = (cb.clone()).decay();
         for __i in 0..3 {
-            Constructor::constructor(
-                __p.offset(__i),
-                (RvalueRef::<Counted>::bind(ca.decay().offset(__i)),),
-            );
+            Constructor::constructor(__p.offset(__i), (ca.decay().offset(__i).bind_rvalue(),));
         }
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    });
     assert!(
         (((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 0))
             && ({ (*cb.borrow())[1_usize].v } == 5))
             && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
-    let cc: Value<Box<[Counted]>> = Rc::new(RefCell::new(
-        (0..3)
-            .map(|__i| copy_constructed(cb.decay().offset(__i)))
-            .collect(),
-    ));
+    object!(cc, Box<[Counted]>, |cc| {
+        (cc.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
+        let __p: Ptr<Counted> = (cc.clone()).decay();
+        for __i in 0..3 {
+            CopyConstructible::copy_constructor(
+                __p.offset(__i),
+                cb.decay().offset(__i).bind_lvalue_const(),
+            );
+        }
+    });
     assert!(
         ((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))
             && ({ (*cb.borrow())[1_usize].v } == 5)
@@ -601,25 +576,19 @@ fn main_0() -> i32 {
         std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
     )));
     ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
             (va.decay().offset(0_usize)).bind_lvalue(),
-            (__tmp_2.as_pointer()).bind_rvalue(),
+            (__tmp_3.as_pointer()).bind_rvalue(),
         )
     });
-    let vb: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new({
-        let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let __p: Ptr<CxxVector<i32>> = __v.decay();
+    object!(vb, Box<[CxxVector<i32>]>, |vb| {
+        (vb.clone()).write((0..2).map(|_| ZeroInitialization::zero_init()).collect());
+        let __p: Ptr<CxxVector<i32>> = (vb.clone()).decay();
         for __i in 0..2 {
-            Constructor::constructor(
-                __p.offset(__i),
-                (RvalueRef::<CxxVector<i32>>::bind(va.decay().offset(__i)),),
-            );
+            Constructor::constructor(__p.offset(__i), (va.decay().offset(__i).bind_rvalue(),));
         }
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    });
     assert!(
         (CxxVector::size((vb.decay().offset(0_usize)).bind_lvalue_const()) == 1_usize)
             && (CxxVector::empty((va.decay().offset(0_usize)).bind_lvalue_const()))

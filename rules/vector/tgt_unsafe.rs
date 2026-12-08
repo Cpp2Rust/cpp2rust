@@ -44,13 +44,11 @@ fn t14<T1>() -> *const T1 {
 }
 
 unsafe fn f38(
+    ret: *mut UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>>,
     a0: usize,
     a1: LvalueRef<Const<bool>>,
-) -> UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> {
-    let mut __v: UnsafeCxxVector<bool, UnsafeCxxStdAllocator<bool>> =
-        ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (a0, a1));
-    __v
+) {
+    Constructor::constructor(ret, (a0, a1))
 }
 
 unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
@@ -76,10 +74,8 @@ unsafe fn f62<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> bool {
     UnsafeCxxVector::empty(a0)
 }
 
-unsafe fn f63<T1, T2>() -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    DefaultConstructible::default_constructor(&raw mut __v);
-    __v
+unsafe fn f63<T1, T2>(ret: *mut UnsafeCxxVector<T1, T2>) {
+    DefaultConstructible::default_constructor(ret)
 }
 
 unsafe fn f64<T1: Destructible + ZeroInitialization, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) {
@@ -95,11 +91,10 @@ unsafe fn f66<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>, a1: usize) -> 
 }
 
 unsafe fn f67<T1: DefaultConstructible + ZeroInitialization, T2>(
+    ret: *mut UnsafeCxxVector<T1, T2>,
     a0: usize,
-) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (a0,));
-    __v
+) {
+    Constructor::constructor(ret, (a0,))
 }
 
 unsafe fn f68<'a, T1, T2>(a0: LvalueRef<UnsafeCxxVector<T1, T2>>) -> &'a mut T1 {
@@ -159,12 +154,11 @@ unsafe fn f77<T1: Destructible + MoveConstructible + MoveAssignable + ZeroInitia
 }
 
 unsafe fn f78<T1: CopyConstructible + ZeroInitialization, T2>(
+    ret: *mut UnsafeCxxVector<T1, T2>,
     a0: usize,
     a1: LvalueRef<Const<T1>>,
-) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (a0, a1));
-    __v
+) {
+    Constructor::constructor(ret, (a0, a1))
 }
 
 unsafe fn f79<T1: Destructible + CopyConstructible + MoveAssignable + ZeroInitialization, T2>(
@@ -183,11 +177,10 @@ unsafe fn f80<T1: Destructible + CopyConstructible + ZeroInitialization, T2>(
 }
 
 unsafe fn f91<T1: CopyConstructible + ZeroInitialization, T2>(
+    ret: *mut UnsafeCxxVector<T1, T2>,
     a0: ParameterObject<UnsafeCxxInitializerList<T1>>,
-) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, (a0,));
-    __v
+) {
+    Constructor::constructor(ret, (a0,))
 }
 
 unsafe fn f92<
@@ -200,18 +193,17 @@ unsafe fn f92<
     T3: UnsafeCppInputIterator<T4>,
     T4,
 >(
+    ret: *mut UnsafeCxxVector<T1, T2>,
     a0: T3,
     a1: T3,
-) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    Constructor::constructor(&raw mut __v, ());
+) {
+    Constructor::constructor(ret, ());
     UnsafeCxxVector::<T1, T2>::insert_iterators(
-        LvalueRef::bind(&raw mut __v),
-        UnsafeCxxVector::<T1, T2>::end(LvalueRef::bind(&raw mut __v)),
+        ret.bind_lvalue(),
+        UnsafeCxxVector::<T1, T2>::end(ret.bind_lvalue()),
         a0,
         a1,
     );
-    __v
 }
 
 unsafe fn f93<T1, T2>(a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>) -> *const T1 {
@@ -299,18 +291,15 @@ unsafe fn f106<T1: Destructible + MoveConstructible + ZeroInitialization, T2>(
     UnsafeCxxVector::shrink_to_fit(a0)
 }
 
-unsafe fn f108<T1, T2>(a0: RvalueRef<UnsafeCxxVector<T1, T2>>) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    MoveConstructible::move_constructor(&raw mut __v, a0);
-    __v
+unsafe fn f108<T1, T2>(ret: *mut UnsafeCxxVector<T1, T2>, a0: RvalueRef<UnsafeCxxVector<T1, T2>>) {
+    MoveConstructible::move_constructor(ret, a0)
 }
 
 unsafe fn f110<T1: CopyConstructible + ZeroInitialization, T2>(
+    ret: *mut UnsafeCxxVector<T1, T2>,
     a0: LvalueRef<Const<UnsafeCxxVector<T1, T2>>>,
-) -> UnsafeCxxVector<T1, T2> {
-    let mut __v: UnsafeCxxVector<T1, T2> = ZeroInitialization::zero_init();
-    CopyConstructible::copy_constructor(&raw mut __v, a0);
-    __v
+) {
+    CopyConstructible::copy_constructor(ret, a0)
 }
 
 unsafe fn f114<'a, T1: Destructible + MoveConstructible + ZeroInitialization, T2>(

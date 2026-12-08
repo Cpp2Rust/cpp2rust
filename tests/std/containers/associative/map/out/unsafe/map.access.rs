@@ -23,7 +23,7 @@ pub unsafe fn test_1() {
         assert!(
             (((*{
                 __tmp_0 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move!(__k), || vec![0]))
+                &raw mut (*m.subscript_move(&mut __tmp_0, || vec![0]))
             })
             .len()
                 - 1)
@@ -35,7 +35,7 @@ pub unsafe fn test_1() {
         assert!(
             (((*(*{
                 __tmp_1 = 1;
-                &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move!(__k), || vec![0]))
+                &raw mut (*m.subscript_move(&mut __tmp_1, || vec![0]))
             })
             .as_ptr()) as i32)
                 == (('\0' as libc::c_char) as i32))

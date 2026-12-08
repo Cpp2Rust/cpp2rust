@@ -18,12 +18,7 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
     }
 }
 #[repr(C)]
@@ -38,38 +33,23 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).values).write({
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            DefaultConstructible::default_constructor(&raw mut __v);
-            __v
-        });
+        DefaultConstructible::default_constructor((&raw mut (*this).values));
         Inner::constructor_1(&raw mut (*this).inner);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
-    __return.write(Outer {
-        values: {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
+    {
+        Constructor::constructor(
+            (&raw mut (*__return).values),
+            ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+        );
+        {
             Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 2, 3]) }).bind_parameter_object(),),
+                (&raw mut (*&raw mut (*__return).inner).values),
+                ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
             );
-            __v
-        },
-        inner: Inner {
-            values: {
-                let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                    ZeroInitialization::zero_init();
-                Constructor::constructor(
-                    &raw mut __v,
-                    ((&mut { UnsafeCxxInitializerList::new([4, 5, 6]) }).bind_parameter_object(),),
-                );
-                __v
-            },
-        },
-    });
+        };
+    };
     return;
 }
 pub unsafe fn two_1(a: *const UnsafeCxxVector<i32>, b: *const UnsafeCxxVector<i32>) -> i32 {

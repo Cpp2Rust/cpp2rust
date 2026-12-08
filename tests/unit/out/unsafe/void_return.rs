@@ -88,17 +88,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: UnsafeCxxVector<i32> =
-        {
-            let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-                ZeroInitialization::zero_init();
-            Constructor::constructor(
-                &raw mut __v,
-                ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7]) })
-                    .bind_parameter_object(),),
-            );
-            __v
-        };
+    object!(v, UnsafeCxxVector<i32>, |v| Constructor::constructor(
+        (v),
+        ((&mut { UnsafeCxxInitializerList::new([1, 3, 0, 2, 8, 7,]) }).bind_parameter_object(),)
+    ));
     ({
         let _first: UnsafeRandomAccessIterator<i32> =
             UnsafeCxxVector::begin((&mut v).bind_lvalue());

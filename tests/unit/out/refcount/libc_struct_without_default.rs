@@ -26,10 +26,7 @@ impl UserDefined {
         field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
-        field!(this, v).write({
-            object!(__v, CxxVector::<i32, CxxStdAllocator<i32>>);
-            move_constructed(&__v.as_pointer())
-        });
+        DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
 #[derive(Clone, CppRecord, VaArg, Trivial, Conversions)]

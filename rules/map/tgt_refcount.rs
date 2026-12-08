@@ -38,9 +38,10 @@ fn f6<
     T1: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
     T2: CopyConstructible + ZeroInitialization + 'static,
 >(
+    ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> Map<T1, (Value<T1>, Value<T2>)> {
-    copy_constructed(a0)
+) {
+    CopyConstructible::copy_constructor(ret, a0.bind_lvalue_const())
 }
 
 fn f7<T1: LessThanComparable + 'static, T2>(
@@ -50,11 +51,14 @@ fn f7<T1: LessThanComparable + 'static, T2>(
     a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
 }
 
-fn f8<T1: LessThanComparable + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
+fn f8<
+    T1: LessThanComparable + MoveConstructible + ZeroInitialization + 'static,
+    T2: DefaultConstructible + ZeroInitialization + 'static,
+>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
-    a0.subscript_move(a1, |__k| cpp_move!(__k), || <T2>::default_constructed())
+    a0.subscript_move(a1, || <T2>::default_constructed())
 }
 
 fn f9<T1: 'static, T2: 'static>(
@@ -102,15 +106,14 @@ fn f24<T1: 'static, T2: 'static>(
     a0.with_mut(|__m: &mut Map<T1, (Value<T1>, Value<T2>)>| std::mem::take(__m))
 }
 
-fn f25<'a, T1: 'static, T2: 'static>(
-    a0: &'a mut Map<T1, (Value<T1>, Value<T2>)>,
-    a1: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> &'a mut Map<T1, (Value<T1>, Value<T2>)>
+fn f25<T1: 'static, T2: 'static>(
+    a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
+    a1: RvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
+) -> Ptr<Map<T1, (Value<T1>, Value<T2>)>>
 where
-    Map<T1, (Value<T1>, Value<T2>)>: MoveConstructible + ZeroInitialization,
+    Map<T1, (Value<T1>, Value<T2>)>: MoveAssignable,
 {
-    *a0 = move_constructed(&a1);
-    a0
+    MoveAssignable::move_assign(a0.as_pointer(), a1)
 }
 
 fn f26<

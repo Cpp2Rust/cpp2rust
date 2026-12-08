@@ -10,7 +10,16 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    let mut target: (Option<Box<i32>>, i32) = (cpp_move!(&mut source.0), cpp_move!(&mut source.1));
+    object!(target, (Option<Box<i32>>, i32), |target| {
+        MoveConstructible::move_constructor(
+            &raw mut (*(target)).0,
+            (&raw mut source.0).bind_rvalue(),
+        );
+        MoveConstructible::move_constructor(
+            &raw mut (*(target)).1,
+            (&raw mut source.1).bind_rvalue(),
+        );
+    });
     assert!(
         ((*target
             .0
@@ -54,12 +63,9 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    let values: UnsafeCxxVector<i32> = {
-        let mut __v: UnsafeCxxVector<i32, UnsafeCxxStdAllocator<i32>> =
-            ZeroInitialization::zero_init();
-        Constructor::constructor(&raw mut __v, (2_usize, (&mut 7).bind_lvalue_const()));
-        __v
-    };
+    object!(values, UnsafeCxxVector<i32>, |values| {
+        Constructor::constructor((values), (2_usize, (&mut 7).bind_lvalue_const()))
+    });
     let mut copied: (UnsafeCxxVector<i32>, i32) = ((values).clone(), 3);
     assert!(((UnsafeCxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
@@ -83,22 +89,16 @@ pub unsafe fn test_2() {
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    let mut converted: (i64, Option<Box<i32>>) = {
-        object!(__first, i64, |__this| ConstructibleFrom::construct(
-            __this,
-            (RvalueRef::<i32>::bind(&raw mut source.0),)
-        ));
-        object!(__second, Option<Box<i32>>, |__this| {
-            ConstructibleFrom::construct(
-                __this,
-                (RvalueRef::<Option<Box<i32>>>::bind(&raw mut source.1),),
-            )
-        });
-        (
-            move_constructed(&raw mut __first),
-            move_constructed(&raw mut __second),
-        )
-    };
+    object!(converted, (i64, Option<Box<i32>>), |converted| {
+        ConstructibleFrom::construct(
+            &raw mut (*(converted)).0,
+            ((&raw mut source.0).bind_rvalue(),),
+        );
+        ConstructibleFrom::construct(
+            &raw mut (*(converted)).1,
+            ((&raw mut source.1).bind_rvalue(),),
+        );
+    });
     assert!(((converted.0) == (0_i64)));
     assert!(
         ((converted

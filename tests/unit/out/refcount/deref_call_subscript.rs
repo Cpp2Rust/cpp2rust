@@ -8,10 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
     pub static g_0: Value<CxxVector<u8>> = Rc::new(RefCell::new({
-        object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
-            Constructor::constructor(__this, (3_usize,))
-        });
-        move_constructed(&__v.as_pointer())
+        let __v: Value<CxxVector<u8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Constructor::constructor((__v.as_pointer()), (3_usize,));
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 pub fn get_1() -> Ptr<CxxVector<u8>> {
@@ -23,12 +22,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).write(4_u8);
-    let mut v: Option<Value<CxxVector<u8>>> = Ptr::alloc({
-        object!(__v, CxxVector::<u8, CxxStdAllocator<u8>>, |__this| {
-            Constructor::constructor(__this, (3_usize,))
-        });
-        move_constructed(&__v.as_pointer())
-    })
+    let mut v: Option<Value<CxxVector<u8>>> = {
+        let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
+        Constructor::constructor((__p.clone()), (3_usize,));
+        __p
+    }
     .to_owned_opt();
     CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).write(5_u8);
     assert!((((CxxVector::element(({ get_1() }).bind_lvalue(), 1_usize).read()) as i32) == 4));

@@ -186,11 +186,11 @@ fn main_0() -> i32 {
             let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
-                    ({ make_5(Ptr::clone(&__tmp_7.as_pointer()), 1) });
+                    ({ make_5(__tmp_7.as_pointer(), 1) });
                     __tmp_7.as_pointer()
                 },
                 {
-                    ({ make_5(Ptr::clone(&__tmp_9.as_pointer()), 2) });
+                    ({ make_5(__tmp_9.as_pointer(), 2) });
                     __tmp_9.as_pointer()
                 },
             ) {
@@ -212,11 +212,11 @@ fn main_0() -> i32 {
             let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
-                    ({ make_5(Ptr::clone(&__tmp_11.as_pointer()), 1) });
+                    ({ make_5(__tmp_11.as_pointer(), 1) });
                     __tmp_11.as_pointer()
                 },
                 {
-                    ({ make_5(Ptr::clone(&__tmp_13.as_pointer()), 2) });
+                    ({ make_5(__tmp_13.as_pointer(), 2) });
                     __tmp_13.as_pointer()
                 },
             ) {
