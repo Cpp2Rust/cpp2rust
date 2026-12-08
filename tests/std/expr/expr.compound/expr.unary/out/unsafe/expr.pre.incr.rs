@@ -68,6 +68,73 @@ pub unsafe fn test_1() {
     let mut n: *mut i32 = TrivialPrefixDecrement::prefix_decrement(&mut p);
     assert!(((*n) == (2)) && ((n) == (p)));
 }
+pub static mut global_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Conversions)]
+#[conversions(copy, move)]
+pub struct p1_operand_kinds_Pair {
+    pub n: i32,
+    pub d: f64,
+}
+pub unsafe fn test_3() {
+    assert!(
+        ((TrivialPrefixIncrement::prefix_increment(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_2))
+        )) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)) == (1))
+    );
+    TrivialPrefixDecrement::prefix_decrement(
+        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)),
+    );
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)) == (0)));
+    let mut u: u32 = !0_u32;
+    assert!(((TrivialPrefixIncrement::prefix_increment(&mut u)) == (0_u32)));
+    assert!(((TrivialPrefixDecrement::prefix_decrement(&mut u)) == (!0_u32)));
+    let mut c: libc::c_char = ('a' as libc::c_char);
+    assert!(
+        ((TrivialPrefixIncrement::prefix_increment(&mut c) as i32)
+            == (('b' as libc::c_char) as i32))
+    );
+    let mut d: f64 = 0.5_f64;
+    assert!(((TrivialPrefixIncrement::prefix_increment(&mut d)) == (1.5_f64)));
+    assert!(((TrivialPrefixDecrement::prefix_decrement(&mut d)) == (0.5_f64)));
+    let mut pair: p1_operand_kinds_Pair = p1_operand_kinds_Pair { n: 1, d: 2_f64 };
+    let mut pp: *mut p1_operand_kinds_Pair = (&mut pair as *mut p1_operand_kinds_Pair);
+    assert!(((TrivialPrefixIncrement::prefix_increment(&mut (*pp).n)) == (2)) && ((pair.n) == (2)));
+    TrivialPrefixIncrement::prefix_increment(&mut pair.d);
+    assert!(((pair.d) == (3_f64)));
+    let mut a: [i32; 3] = [1, 2, 3];
+    let mut i: i32 = 0;
+    assert!(
+        ((TrivialPrefixIncrement::prefix_increment(
+            &mut a[(TrivialPrefixIncrement::prefix_increment(&mut i)) as usize]
+        )) == (3))
+            && ((i) == (1))
+    );
+    let mut p: *mut i32 = a.as_mut_ptr();
+    let mut qq: *mut *mut i32 = (&mut p as *mut *mut i32);
+    TrivialPrefixIncrement::prefix_increment(&mut (*qq));
+    assert!(((p) == (a.as_mut_ptr().offset((1) as isize))));
+    assert!(
+        ((*TrivialPrefixIncrement::prefix_increment(&mut (*qq))) == (3))
+            && ((p) == (a.as_mut_ptr().offset((2) as isize)))
+    );
+    let mut x: i32 = 0;
+    let mut px: *mut i32 = (&mut x as *mut i32);
+    TrivialPrefixIncrement::prefix_increment(&mut (*px));
+    assert!(((x) == (1)));
+    let mut count: i32 = 0;
+    {
+        let mut k: i32 = 0;
+        'loop_: while ((k) < (4)) {
+            'for_body: {
+                TrivialPrefixIncrement::prefix_increment(&mut count);
+            }
+            TrivialPrefixIncrement::prefix_increment(&mut k);
+        }
+    }
+    assert!(((count) == (4)));
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -77,6 +144,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     test_0();
     test_1();
+    test_3();
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const global_2);
+}

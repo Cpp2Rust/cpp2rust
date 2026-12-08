@@ -372,11 +372,7 @@ unsafe fn main_0() -> i32 {
     let mut index: i32 = 0;
     TrivialPrefixIncrement::prefix_increment(&mut key);
     match (((PrefixIncrement::prefix_increment(
-        (&mut array[({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut index).bind_lvalue());
-            __v
-        }) as usize])
+        (&mut array[(TrivialPostfixIncrement::postfix_increment(&mut index)) as usize])
             .bind_lvalue(),
     )
     .as_ptr() as *mut i32) as *mut i32),)
@@ -394,11 +390,7 @@ unsafe fn main_0() -> i32 {
     TrivialPrefixIncrement::prefix_increment(&mut key);
     match ((match (
         { 5 },
-        (&mut array[({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut index).bind_lvalue());
-            __v
-        }) as usize] as *mut i32),
+        (&mut array[(TrivialPostfixIncrement::postfix_increment(&mut index)) as usize] as *mut i32),
     ) {
         (__tmp_17, __tmp_16) => {
             __tmp_16.write(__tmp_17);
@@ -508,11 +500,7 @@ unsafe fn main_0() -> i32 {
     TrivialPrefixIncrement::prefix_increment(&mut key);
     let mut narrowed: (UnsafeBidirectionalIterator<(i32, u32)>, bool) = match ((match (
         { 2 },
-        (&mut bytes[({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut index).bind_lvalue());
-            __v
-        }) as usize] as *mut u8),
+        (&mut bytes[(TrivialPostfixIncrement::postfix_increment(&mut index)) as usize] as *mut u8),
     ) {
         (__tmp_29, __tmp_28) => {
             __tmp_28.write((((*__tmp_28) as i32) + __tmp_29) as u8);
@@ -889,14 +877,9 @@ unsafe fn main_0() -> i32 {
                         __tmp_61 = make_temporary_5();
                         &mut __tmp_61
                     })
-                    .data[({
-                        let mut __v: i32 = ZeroInitialization::zero_init();
-                        PostfixIncrement::postfix_increment(
-                            &raw mut __v,
-                            (&mut index).bind_lvalue(),
-                        );
-                        __v
-                    }) as usize] as *mut i32),)
+                    .data
+                        [(TrivialPostfixIncrement::postfix_increment(&mut index)) as usize]
+                        as *mut i32),)
                     {
                         (__tmp_60,) => values.try_emplace(keys[(2) as usize], || (*__tmp_60)),
                     }
@@ -955,14 +938,11 @@ unsafe fn main_0() -> i32 {
                                             __tmp_64 = make_temporary_5();
                                             &mut __tmp_64
                                         })
-                                        .data[({
-                                            let mut __v: i32 = ZeroInitialization::zero_init();
-                                            PostfixIncrement::postfix_increment(
-                                                &raw mut __v,
-                                                (&mut index).bind_lvalue(),
-                                            );
-                                            __v
-                                        }) as usize]
+                                        .data
+                                            [(TrivialPostfixIncrement::postfix_increment(
+                                                &mut index,
+                                            ))
+                                                as usize]
                                             as *mut i32)
                                     } as *mut i32),)
                                     {
@@ -1122,14 +1102,9 @@ unsafe fn main_0() -> i32 {
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Temporary as *mut Temporary
                     }))
-                    .data[({
-                        let mut __v: i32 = ZeroInitialization::zero_init();
-                        PostfixIncrement::postfix_increment(
-                            &raw mut __v,
-                            (&mut index).bind_lvalue(),
-                        );
-                        __v
-                    }) as usize] as *mut i32),)
+                    .data
+                        [(TrivialPostfixIncrement::postfix_increment(&mut index)) as usize]
+                        as *mut i32),)
                     {
                         (__tmp_72,) => values.try_emplace(keys[(2) as usize], || (*__tmp_72)),
                     }
@@ -1269,14 +1244,11 @@ unsafe fn main_0() -> i32 {
                                         .map_or(::std::ptr::null_mut(), |v| {
                                             v as *const Temporary as *mut Temporary
                                         }))
-                                        .data[({
-                                            let mut __v: i32 = ZeroInitialization::zero_init();
-                                            PostfixIncrement::postfix_increment(
-                                                &raw mut __v,
-                                                (&mut index).bind_lvalue(),
-                                            );
-                                            __v
-                                        }) as usize]
+                                        .data
+                                            [(TrivialPostfixIncrement::postfix_increment(
+                                                &mut index,
+                                            ))
+                                                as usize]
                                             as *mut i32)
                                     } as *mut i32),)
                                     {

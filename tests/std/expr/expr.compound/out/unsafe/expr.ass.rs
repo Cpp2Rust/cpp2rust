@@ -55,11 +55,7 @@ pub unsafe fn test_1() {
     let mut i: i32 = 0;
     (*(match (
         { 9 },
-        (&mut arr[({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut i).bind_lvalue());
-            __v
-        }) as usize] as *mut i32),
+        (&mut arr[(TrivialPostfixIncrement::postfix_increment(&mut i)) as usize] as *mut i32),
     ) {
         (__tmp_11, __tmp_10) => {
             __tmp_10.write(__tmp_11);

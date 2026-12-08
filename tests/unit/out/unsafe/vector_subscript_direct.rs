@@ -86,11 +86,7 @@ unsafe fn main_0() -> i32 {
     let mut i: i32 = 0;
     (*UnsafeCxxVector::element(
         (&mut v).bind_lvalue(),
-        ({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(&raw mut __v, (&mut i).bind_lvalue());
-            __v
-        } as usize),
+        (TrivialPostfixIncrement::postfix_increment(&mut i) as usize),
     )) = 3;
     assert!(((i) == (1)) && ((*UnsafeCxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (3)));
     assert!(

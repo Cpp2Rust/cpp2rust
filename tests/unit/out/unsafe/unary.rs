@@ -18,11 +18,7 @@ unsafe fn main_0() -> i32 {
     let mut a: [i32; 3] = [0, 1, 2];
     'loop_: while ((x) < (3)) {
         TrivialPrefixIncrement::prefix_increment(
-            &mut a[({
-                let mut __v: i32 = ZeroInitialization::zero_init();
-                PostfixIncrement::postfix_increment(&raw mut __v, (&mut x).bind_lvalue());
-                __v
-            }) as usize],
+            &mut a[(TrivialPostfixIncrement::postfix_increment(&mut x)) as usize],
         );
     }
     let mut out: i32 = 0;

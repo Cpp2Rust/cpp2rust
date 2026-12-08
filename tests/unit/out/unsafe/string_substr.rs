@@ -275,13 +275,11 @@ unsafe fn main_0() -> i32 {
     });
     let mut index: usize = 0_usize;
     {
-        out = match (
-            (&mut *UnsafeCxxVector::element((&mut strings).bind_lvalue(), {
-                let mut __v: usize = ZeroInitialization::zero_init();
-                PostfixIncrement::postfix_increment(&raw mut __v, (&mut index).bind_lvalue());
-                __v
-            }) as *const Vec<libc::c_char>),
-        ) {
+        out = match ((&mut *UnsafeCxxVector::element(
+            (&mut strings).bind_lvalue(),
+            TrivialPostfixIncrement::postfix_increment(&mut index),
+        ) as *const Vec<libc::c_char>),)
+        {
             (__tmp_8,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(

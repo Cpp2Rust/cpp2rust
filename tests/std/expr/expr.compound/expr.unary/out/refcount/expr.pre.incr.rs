@@ -83,6 +83,94 @@ pub fn test_1() {
     let mut n: Ptr<i32> = TrivialPrefixDecrement::prefix_decrement(&mut p);
     assert!(((n.read()) == 2) && ({ (n).clone() } == { (p).clone() }));
 }
+thread_local!(
+    pub static global_2: Value<i32> = Rc::new(RefCell::new(0));
+);
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Conversions)]
+#[conversions(copy, move)]
+#[byte_size(16)]
+pub struct p1_operand_kinds_Pair {
+    #[offset(0)]
+    pub n: i32,
+    #[offset(8)]
+    pub d: f64,
+}
+pub fn test_3() {
+    assert!(
+        (global_2.with(|rc| TrivialPrefixIncrement::prefix_increment(&mut *rc.borrow_mut())) == 1)
+            && (global_2.with(|rc| *rc.borrow()) == 1)
+    );
+    global_2.with(|rc| TrivialPrefixDecrement::prefix_decrement(&mut *rc.borrow_mut()));
+    assert!((global_2.with(|rc| *rc.borrow()) == 0));
+    let mut u: u32 = !0_u32;
+    assert!((TrivialPrefixIncrement::prefix_increment(&mut u) == 0_u32));
+    assert!((TrivialPrefixDecrement::prefix_decrement(&mut u) == !0_u32));
+    let mut c: i8 = ('a' as i8);
+    assert!(((TrivialPrefixIncrement::prefix_increment(&mut c) as i32) == (('b' as i8) as i32)));
+    let mut d: f64 = 0.5_f64;
+    assert!((TrivialPrefixIncrement::prefix_increment(&mut d) == 1.5_f64));
+    assert!((TrivialPrefixDecrement::prefix_decrement(&mut d) == 0.5_f64));
+    let pair: Value<p1_operand_kinds_Pair> =
+        Rc::new(RefCell::new(p1_operand_kinds_Pair { n: 1, d: 2_f64 }));
+    let mut pp: Ptr<p1_operand_kinds_Pair> = (pair.as_pointer());
+    assert!(
+        ({ field!(pp, n).with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v)) } == 2)
+            && ({ (*pair.borrow()).n } == 2)
+    );
+    TrivialPrefixIncrement::prefix_increment(&mut (*pair.borrow_mut()).d);
+    assert!(({ (*pair.borrow()).d } == 3_f64));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3])));
+    let mut i: i32 = 0;
+    assert!(
+        ({
+            (TrivialPrefixIncrement::prefix_increment(
+                &mut (*a.borrow_mut())[(TrivialPrefixIncrement::prefix_increment(&mut i)) as usize],
+            ) == 3)
+                && (i == 1)
+        })
+    );
+    let p: Value<Ptr<i32>> = Rc::new(RefCell::new(a.decay()));
+    let mut qq: Ptr<Ptr<i32>> = (p.as_pointer());
+    {
+        let _ptr = qq.clone();
+        let mut __v = _ptr.read();
+        let __r = TrivialPrefixIncrement::prefix_increment(&mut __v);
+        _ptr.write(__v);
+        __r
+    };
+    assert!(({ ({ (*p.borrow()).clone() } == { a.decay().offset((1) as isize) }) }));
+    assert!(
+        ({
+            (({
+                let _ptr = qq.clone();
+                let mut __v = _ptr.read();
+                let __r = TrivialPrefixIncrement::prefix_increment(&mut __v);
+                _ptr.write(__v);
+                __r
+            }
+            .read())
+                == 3)
+                && ({ (*p.borrow()).clone() } == { a.decay().offset((2) as isize) })
+        })
+    );
+    let x: Value<i32> = Rc::new(RefCell::new(0));
+    let mut px: Ptr<i32> = (x.as_pointer());
+    {
+        px.with_mut(|__v| TrivialPrefixIncrement::prefix_increment(__v))
+    };
+    assert!(({ ((*x.borrow()) == 1) }));
+    let mut count: i32 = 0;
+    {
+        let mut k: i32 = 0;
+        'loop_: while (k < 4) {
+            'for_body: {
+                TrivialPrefixIncrement::prefix_increment(&mut count);
+            }
+            TrivialPrefixIncrement::prefix_increment(&mut k);
+        }
+    }
+    assert!((count == 4));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -90,6 +178,9 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
+    ({ test_3() });
     return 0;
 }
-pub fn __cpp2rust_init_globals() {}
+pub fn __cpp2rust_init_globals() {
+    let _ = global_2.with(|_| ());
+}

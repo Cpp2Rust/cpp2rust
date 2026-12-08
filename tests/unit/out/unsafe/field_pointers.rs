@@ -107,11 +107,7 @@ unsafe fn main_0() -> i32 {
     );
     o.cursor = (&mut o.buf[(1) as usize] as *mut i32);
     (*o.cursor) = 5;
-    (*{
-        let mut __v: *mut i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (&mut o.cursor).bind_lvalue());
-        __v
-    }) += 1;
+    (*TrivialPostfixIncrement::postfix_increment(&mut o.cursor)) += 1;
     assert!(
         ((o.buf[(1) as usize]) == (6)) && ((o.cursor) == (&mut o.buf[(2) as usize] as *mut i32))
     );

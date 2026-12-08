@@ -152,15 +152,8 @@ fn main_0() -> i32 {
     (*o.borrow_mut()).cursor = (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize));
     { (*o.borrow()).cursor.clone() }.write(5);
     {
-        {
-            let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            PostfixIncrement::postfix_increment(
-                __v.as_pointer(),
-                (field_ptr!(o.as_pointer(), cursor)).bind_lvalue(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }
-        .with_mut(|__v| *__v = *__v + 1)
+        TrivialPostfixIncrement::postfix_increment(&mut (*o.borrow_mut()).cursor)
+            .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)

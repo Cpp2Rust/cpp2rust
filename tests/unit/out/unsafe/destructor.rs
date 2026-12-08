@@ -179,15 +179,10 @@ pub struct Tagged {
 }
 impl Destructible for Tagged {
     unsafe fn destroy(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[({
-            let mut __v: i32 = ZeroInitialization::zero_init();
-            PostfixIncrement::postfix_increment(
-                &raw mut __v,
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)))
-                    .bind_lvalue(),
-            );
-            __v
-        }) as usize] = (*this).tag;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))
+            [(TrivialPostfixIncrement::postfix_increment(
+                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)),
+            )) as usize] = (*this).tag;
     }
 }
 #[repr(C)]

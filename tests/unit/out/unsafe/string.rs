@@ -553,12 +553,10 @@ unsafe fn main_0() -> i32 {
         .to_vec(),
     ];
     let mut target_index: i32 = 0;
-    match ((&mut targets[({
-        let mut __v: i32 = ZeroInitialization::zero_init();
-        PostfixIncrement::postfix_increment(&raw mut __v, (&mut target_index).bind_lvalue());
-        __v
-    }) as usize] as *mut Vec<libc::c_char>),)
-    {
+    match (
+        (&mut targets[(TrivialPostfixIncrement::postfix_increment(&mut target_index)) as usize]
+            as *mut Vec<libc::c_char>),
+    ) {
         (__tmp_5,) => {
             (*__tmp_5).pop();
             (*__tmp_5).resize((1_usize) as usize, 0);
