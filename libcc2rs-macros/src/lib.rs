@@ -430,16 +430,10 @@ pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }
 
-#[proc_macro_derive(IsNothrowMoveConstructible, attributes(is_nothrow_move_constructible))]
-pub fn derive_is_nothrow_move_constructible(input: TokenStream) -> TokenStream {
-    type_traits::expand(
-        input,
-        "IsNothrowMoveConstructible",
-        "is_nothrow_move_constructible",
-    )
-}
-
-#[proc_macro_derive(IsCopyConstructible, attributes(is_copy_constructible))]
-pub fn derive_is_copy_constructible(input: TokenStream) -> TokenStream {
-    type_traits::expand(input, "IsCopyConstructible", "is_copy_constructible")
+#[proc_macro_derive(
+    TypeTraits,
+    attributes(is_nothrow_move_constructible, is_copy_constructible)
+)]
+pub fn derive_type_traits(input: TokenStream) -> TokenStream {
+    type_traits::expand(input)
 }

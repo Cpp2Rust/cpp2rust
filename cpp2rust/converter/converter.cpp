@@ -1177,18 +1177,18 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
 }
 
 void Converter::EmitDerives(const clang::RecordDecl *decl) {
-  auto type_traits = EvaluateTypeTraits(decl);
+  bool has_type_traits = clang::isa<clang::CXXRecordDecl>(decl);
   StrCat("#[derive(");
   for (auto *attr : GetStructAttributes(decl)) {
     StrCat(attr, ',');
   }
-  for (const auto &type_trait : type_traits) {
-    StrCat(type_trait.derive, ',');
+  if (has_type_traits) {
+    StrCat("TypeTraits,");
   }
   StrCat(")]");
-  for (const auto &type_trait : type_traits) {
-    if (!type_trait.value) {
-      StrCat(std::format("#[{}(false)]", type_trait.attribute));
+  if (has_type_traits) {
+    for (auto *attribute : GetTrueTypeTraits(decl)) {
+      StrCat(std::format("#[{}]", attribute));
     }
   }
   if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
@@ -6322,21 +6322,20 @@ void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
   }
 }
 
-std::vector<Converter::TypeTraitValue>
-Converter::EvaluateTypeTraits(const clang::RecordDecl *decl) {
-  if (!clang::isa<clang::CXXRecordDecl>(decl)) {
-    return {};
-  }
+std::vector<const char *>
+Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
   auto type = ctx_.getCanonicalTagType(decl);
-  return {
-      {"IsNothrowMoveConstructible", "is_nothrow_move_constructible",
-       EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
-                         {type, ctx_.getRValueReferenceType(type)})},
-      {"IsCopyConstructible", "is_copy_constructible",
-       EvaluateTypeTrait(
-           GetSema(), clang::TT_IsConstructible,
-           {type, ctx_.getLValueReferenceType(type.withConst())})},
-  };
+  std::vector<const char *> attributes;
+  if (EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
+                        {type, ctx_.getRValueReferenceType(type)})) {
+    attributes.push_back("is_nothrow_move_constructible");
+  }
+  if (EvaluateTypeTrait(
+          GetSema(), clang::TT_IsConstructible,
+          {type, ctx_.getLValueReferenceType(type.withConst())})) {
+    attributes.push_back("is_copy_constructible");
+  }
+  return attributes;
 }
 
 void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
