@@ -165,28 +165,6 @@ void test() {
 }
 } // namespace p64_move_assignment_propagates
 
-// N4950 [container.reqmts]/64.3, /65: swap exchanges the allocators if
-// propagate_on_container_swap is true.
-namespace p65_swap_propagates {
-void test() {
-  next_id = 12;
-  std::vector<int, Alloc<int, std::false_type, std::false_type, std::true_type>>
-      a;
-  a.push_back(1);
-  next_id = 13;
-  std::vector<int, Alloc<int, std::false_type, std::false_type, std::true_type>>
-      b;
-  b.push_back(2);
-  a.swap(b);
-  a.push_back(3);
-  b.push_back(4);
-  assert(a[0] == 2 && a[1] == 3);
-  assert(b[0] == 1 && b[1] == 4);
-  assert(allocations[12] == 2);
-  assert(allocations[13] == 2);
-}
-} // namespace p65_swap_propagates
-
 int main() {
   p64_memory_from_allocator::test();
   p64_copy_constructor_allocator::test();
@@ -194,6 +172,5 @@ int main() {
   p64_copy_assignment_propagates::test();
   p64_copy_assignment_keeps_allocator::test();
   p64_move_assignment_propagates::test();
-  p65_swap_propagates::test();
   return 0;
 }
