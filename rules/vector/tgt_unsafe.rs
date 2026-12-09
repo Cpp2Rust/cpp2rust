@@ -257,10 +257,7 @@ unsafe fn f101<
     })
 }
 
-unsafe fn f102<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
-    T2,
->(
+unsafe fn f102<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,

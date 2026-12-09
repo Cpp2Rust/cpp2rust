@@ -256,10 +256,7 @@ fn f101<
     })
 }
 
-fn f102<
-    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
-    T2: 'static,
->(
+fn f102<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
