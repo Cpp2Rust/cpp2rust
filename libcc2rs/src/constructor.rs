@@ -6,7 +6,7 @@ use crate::capture::{
 };
 use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::fn_ptr::{FnPtr, FnSig};
-use crate::initialization::ZeroInitialization;
+use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::member_ptr::DataMemberPointer;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
@@ -121,6 +121,17 @@ pub trait TriviallyDefaultConstructible: DefaultConstructible {}
 pub trait DefaultInitializable: DefaultConstructible + Destructible {}
 
 impl<T: DefaultConstructible + Destructible> DefaultInitializable for T {}
+
+// [dcl.init]/9: to value-initialize an object is to zero-initialize it and then
+// default-initialize it.
+pub trait ValueInitialization: ZeroInitialization + DefaultConstructible + ByteRepr {
+    fn value_init(this: Ptr<Self>) {
+        this.write(Self::zero_init());
+        Self::default_constructor(this);
+    }
+}
+
+impl<T: ZeroInitialization + DefaultConstructible + ByteRepr> ValueInitialization for T {}
 
 pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
@@ -263,6 +274,19 @@ pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
 pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleUnsafe {}
 
 impl<T: DefaultConstructibleUnsafe + DestructibleUnsafe> DefaultInitializableUnsafe for T {}
+
+pub trait ValueInitializationUnsafe: ZeroInitializationUnsafe + DefaultConstructibleUnsafe {
+    /// # Safety
+    /// `this` is storage for an object.
+    unsafe fn value_init(this: *mut Self) {
+        unsafe {
+            this.write(Self::zero_init());
+            Self::default_constructor(this);
+        }
+    }
+}
+
+impl<T: ZeroInitializationUnsafe + DefaultConstructibleUnsafe> ValueInitializationUnsafe for T {}
 
 pub trait MovableUnsafe:
     MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe

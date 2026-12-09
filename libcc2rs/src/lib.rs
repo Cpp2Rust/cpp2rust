@@ -58,6 +58,7 @@ pub use constructor::{
     TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
     TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
     TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
+    ValueInitialization, ValueInitializationUnsafe,
 };
 
 mod type_traits;
@@ -270,6 +271,7 @@ pub mod unsafe_model {
     pub use crate::TriviallyMoveConstructibleUnsafe as TriviallyMoveConstructible;
     pub use crate::UnaryMinusUnsafe as UnaryMinus;
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
+    pub use crate::ValueInitializationUnsafe as ValueInitialization;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::assign_unsafe as assign;
