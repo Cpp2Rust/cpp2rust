@@ -37,7 +37,7 @@ impl S {
         return (((*this).v) < (o));
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { S::operator_ne(&raw const (*__lhs), __rhs,) },
@@ -46,7 +46,7 @@ comparisons!(
     is_less_equal = |__lhs, __rhs| { S::operator_le(&raw const (*__lhs), __rhs,) },
     is_greater_equal = |__lhs, __rhs| { S::operator_ge(&raw const (*__lhs), __rhs,) },
 );
-comparisons!(
+operators!(
     S,
     i32,
     is_less = |__lhs, __rhs| { S::operator_lt_7(&raw const (*__lhs), (*__rhs),) },

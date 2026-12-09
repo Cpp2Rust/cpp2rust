@@ -27,16 +27,17 @@ fn main_0() -> i32 {
         }
     }
     let mut sum: f64 = 0_f64;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Ptr<(Value<i32>, Value<f64>)> = __begin1.iter_deref();
+        let i: Ptr<(Value<i32>, Value<f64>)> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
         sum += (*(*i.upgrade().deref()).1.borrow());
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
@@ -45,7 +46,9 @@ fn main_0() -> i32 {
         object!(
             i,
             (Value<i32>, Value<f64>),
-            |i| match (__begin1.iter_deref(),) {
+            |i| match (
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer(),
+            ) {
                 (__tmp_0,) => {
                     {
                         CopyConstructible::copy_constructor(
@@ -69,7 +72,7 @@ fn main_0() -> i32 {
         sum += ((*(*i.borrow()).0.borrow()) as f64);
     }
     assert!((sum == 7475_f64));
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
@@ -78,7 +81,9 @@ fn main_0() -> i32 {
         object!(
             i,
             (Value<i32>, Value<f64>),
-            |i| match (__begin1.iter_deref(),) {
+            |i| match (
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer(),
+            ) {
                 (__tmp_1,) => {
                     {
                         CopyConstructible::copy_constructor(
@@ -102,13 +107,14 @@ fn main_0() -> i32 {
         (*(*i.borrow()).1.borrow_mut()) = (-1_i32 as f64);
         assert!(({ ((*(*i.borrow()).1.borrow()) == (-1_i32 as f64)) }));
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()),
         m.as_pointer()
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ) {
-        let i: Ptr<(Value<i32>, Value<f64>)> = __begin1.iter_deref();
+        let i: Ptr<(Value<i32>, Value<f64>)> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
         assert!(({ ((*(*i.upgrade().deref()).1.borrow()) != (-1_i32 as f64)) }));
     }
     return 0;

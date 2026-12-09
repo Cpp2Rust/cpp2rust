@@ -25,11 +25,12 @@ pub unsafe fn All_0(arr: *mut Option<Box<[i32]>>, mut N: i32, mut element: i32) 
         (*arr) = all.take();
     };
 }
-pub unsafe fn Consume_1(mut arr: Option<Box<[i32]>>, mut N: i32) -> i32 {
+pub unsafe fn Consume_1(arr: ParameterObject<Option<Box<[i32]>>>, mut N: i32) -> i32 {
+    let arr = (arr.as_ptr() as *mut Option<Box<[i32]>>);
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < (N)) {
-        sum += (*arr
+        sum += (*(*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((i as usize)));
@@ -46,7 +47,12 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10;
     let mut arr: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     All_0(&mut arr, N, 1);
-    assert!(((Consume_1(arr.take(), N,)) == (10)));
+    assert!(
+        (({
+            let mut _arr: Option<Box<[i32]>> = arr.take();
+            Consume_1(ParameterObject::bind(&mut _arr), N)
+        }) == (10))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

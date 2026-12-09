@@ -21,6 +21,12 @@ impl Pair {
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
 }
+operators!(
+    Pair,
+    is_less = |__lhs: LvalueRef<Pair>, __rhs: LvalueRef<Const<Pair>>| {
+        Pair::operator_lt(&raw mut (*__lhs), __rhs)
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -306,7 +306,13 @@ impl MethodResolver {
             Some(RuleIr::Fn(fn_ir)) => f.resolve_unknowns(tcx, fn_ir),
             Some(RuleIr::Type(type_ir)) => {
                 let ret_ty = tcx.fn_sig(f.def_id).skip_binder().output().skip_binder();
-                type_ir.type_info.derives = type_derives(tcx, tcx.param_env(f.def_id), ret_ty);
+                let model = if f.source_file.ends_with(Model::Unsafe.src_filename()) {
+                    Model::Unsafe
+                } else {
+                    Model::Refcount
+                };
+                type_ir.type_info.derives =
+                    type_derives(tcx, tcx.param_env(f.def_id), ret_ty, model);
             }
             None => return,
         }
@@ -435,8 +441,11 @@ fn type_derives<'tcx>(
     tcx: rustc_middle::ty::TyCtxt<'tcx>,
     param_env: rustc_middle::ty::ParamEnv<'tcx>,
     ty: rustc_middle::ty::Ty<'tcx>,
+    model: Model,
 ) -> Vec<String> {
+    use rustc_hir::def::{DefKind, Res};
     use rustc_infer::infer::TyCtxtInferExt;
+    use rustc_middle::ty::GenericParamDefKind;
     use rustc_span::sym;
     use rustc_trait_selection::infer::InferCtxtExt;
 
@@ -453,6 +462,34 @@ fn type_derives<'tcx>(
         tcx.get_diagnostic_item(sym::Hash),
     ];
 
+    let libcc2rs = tcx
+        .crates(())
+        .iter()
+        .find(|&&krate| tcx.crate_name(krate).as_str() == "libcc2rs")
+        .map(|krate| krate.as_def_id());
+    let module = libcc2rs.map(|libcc2rs| match model {
+        Model::Refcount => libcc2rs,
+        Model::Unsafe => tcx
+            .module_children(libcc2rs)
+            .iter()
+            .find(|child| child.ident.name.as_str() == "unsafe_model")
+            .and_then(|child| child.res.opt_def_id())
+            .expect("libcc2rs has unsafe_model"),
+    });
+    let model_traits = module
+        .into_iter()
+        .flat_map(|module| tcx.module_children(module))
+        .filter_map(|child| match child.res {
+            Res::Def(DefKind::Trait, def_id) => Some((def_id, child.ident.name.to_string())),
+            _ => None,
+        })
+        .filter(|&(def_id, _)| {
+            tcx.generics_of(def_id)
+                .own_params
+                .iter()
+                .all(|param| matches!(param.kind, GenericParamDefKind::Type { .. }))
+        });
+
     let infcx = tcx
         .infer_ctxt()
         .build(rustc_middle::ty::TypingMode::non_body_analysis());
@@ -460,14 +497,16 @@ fn type_derives<'tcx>(
     derivable
         .into_iter()
         .flatten()
-        .filter(|&trait_def_id| {
+        .map(|def_id| (def_id, tcx.item_name(def_id).to_string()))
+        .chain(model_traits)
+        .filter(|&(trait_def_id, _)| {
             let arity = tcx.generics_of(trait_def_id).count();
             let args = std::iter::repeat_n(ty, arity);
             infcx
                 .type_implements_trait(trait_def_id, args, param_env)
                 .must_apply_modulo_regions()
         })
-        .map(|trait_def_id| tcx.item_name(trait_def_id).to_string())
+        .map(|(_, name)| name)
         .collect()
 }
 

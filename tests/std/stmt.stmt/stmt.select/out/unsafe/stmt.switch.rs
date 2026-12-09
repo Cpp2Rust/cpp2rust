@@ -77,7 +77,7 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
-comparisons!(
+operators!(
     p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
     is_equal = |__lhs, __rhs| {
         ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(

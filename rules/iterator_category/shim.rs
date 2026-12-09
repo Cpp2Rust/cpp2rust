@@ -2,319 +2,251 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use std::cell::RefCell;
-use std::convert::Infallible;
-use std::marker::PhantomData;
 
 use std::rc::Rc;
 
 use crate::{
-    ByteRepr, Const, EqualityComparable, EqualityComparableUnsafe, GreaterEqualComparable,
-    GreaterEqualComparableUnsafe, GreaterThanComparable, GreaterThanComparableUnsafe,
-    LessEqualComparable, LessEqualComparableUnsafe, LessThanComparable, LessThanComparableUnsafe,
-    LvalueRef, LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDec, PostfixInc, PrefixDec,
-    PrefixInc, Ptr, TotallyOrdered, TotallyOrderedUnsafe, Value,
+    Addition, AdditionAssignment, AdditionAssignmentUnsafe, AdditionUnsafe, ByteRepr, Const,
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
+    EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
+    LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDecrement, PostfixDecrementUnsafe,
+    PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
+    PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
+    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value,
 };
 
-pub trait CppIterator<T>: Clone {
-    fn iter_deref(&self) -> Ptr<T>;
-    fn iter_inc(&mut self) -> &mut Self;
-    fn iter_post_inc(&mut self) -> Self;
+pub trait CppIterator<T: ByteRepr>:
+    CopyConstructible
+    + CopyAssignable
+    + Destructible
+    + Swappable
+    + ByteRepr
+    + Indirection<IndirectionResult = LvalueRef<T>>
+    + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
+    + PostfixIncrement<PostfixIncrementResult = Self>
+{
 }
 
-pub trait CppInputIterator<T>: CppIterator<T> + EqualityComparable {}
-
-pub trait CppBidirectionalIterator<T>: CppInputIterator<T> {
-    fn iter_dec(&mut self) -> &mut Self;
-    fn iter_post_dec(&mut self) -> Self;
+impl<I, T: ByteRepr> CppIterator<T> for I where
+    I: CopyConstructible
+        + CopyAssignable
+        + Destructible
+        + Swappable
+        + ByteRepr
+        + Indirection<IndirectionResult = LvalueRef<T>>
+        + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
+        + PostfixIncrement<PostfixIncrementResult = Self>
+{
 }
 
-pub trait CppRandomAccessIterator<T>: CppBidirectionalIterator<T> + TotallyOrdered {
-    fn iter_add(&self, n: isize) -> Self;
-    fn iter_add_assign(&mut self, n: isize) -> Self;
-    fn iter_distance(&self, from: &Self) -> isize;
-    fn iter_at(&self, n: isize) -> Ptr<T>;
+pub trait CppInputIterator<T: ByteRepr>: CppIterator<T> + EqualityComparable {}
+
+impl<I, T: ByteRepr> CppInputIterator<T> for I where I: CppIterator<T> + EqualityComparable {}
+
+pub trait CppOutputIterator<T: ByteRepr>: CppIterator<T> {}
+
+impl<I, T: ByteRepr> CppOutputIterator<T> for I where I: CppIterator<T> {}
+
+pub trait CppForwardIterator<T: ByteRepr>: CppInputIterator<T> + DefaultConstructible {}
+
+impl<I, T: ByteRepr> CppForwardIterator<T> for I where I: CppInputIterator<T> + DefaultConstructible {}
+
+pub trait CppBidirectionalIterator<T: ByteRepr>:
+    CppForwardIterator<T>
+    + PrefixDecrement<PrefixDecrementResult = LvalueRef<Self>>
+    + PostfixDecrement<PostfixDecrementResult = Self>
+{
 }
 
-pub trait CppIteratorUnsafe<T>: Clone {
-    fn iter_deref(&self) -> *mut T;
-    fn iter_inc(&mut self) -> &mut Self;
-    fn iter_post_inc(&mut self) -> Self;
+impl<I, T: ByteRepr> CppBidirectionalIterator<T> for I where
+    I: CppForwardIterator<T>
+        + PrefixDecrement<PrefixDecrementResult = LvalueRef<Self>>
+        + PostfixDecrement<PostfixDecrementResult = Self>
+{
+}
+
+pub trait CppRandomAccessIterator<T: ByteRepr>:
+    CppBidirectionalIterator<T>
+    + TotallyOrdered
+    + AdditionAssignment<isize, AdditionAssignmentResult = LvalueRef<Self>>
+    + SubtractionAssignment<isize, SubtractionAssignmentResult = LvalueRef<Self>>
+    + Addition<isize, AdditionResult = Self>
+    + Subtraction<isize, SubtractionResult = Self>
+    + Subtraction<Self, SubtractionResult = isize>
+    + Subscripting<isize, SubscriptingResult = LvalueRef<T>>
+{
+}
+
+impl<I, T: ByteRepr> CppRandomAccessIterator<T> for I where
+    I: CppBidirectionalIterator<T>
+        + TotallyOrdered
+        + AdditionAssignment<isize, AdditionAssignmentResult = LvalueRef<Self>>
+        + SubtractionAssignment<isize, SubtractionAssignmentResult = LvalueRef<Self>>
+        + Addition<isize, AdditionResult = Self>
+        + Subtraction<isize, SubtractionResult = Self>
+        + Subtraction<Self, SubtractionResult = isize>
+        + Subscripting<isize, SubscriptingResult = LvalueRef<T>>
+{
+}
+
+pub trait CppIteratorUnsafe<T>:
+    CopyConstructibleUnsafe
+    + CopyAssignableUnsafe
+    + DestructibleUnsafe
+    + SwappableUnsafe
+    + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+    + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
+    + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
+{
+}
+
+impl<I, T> CppIteratorUnsafe<T> for I where
+    I: CopyConstructibleUnsafe
+        + CopyAssignableUnsafe
+        + DestructibleUnsafe
+        + SwappableUnsafe
+        + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+        + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
+        + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
+{
 }
 
 pub trait CppInputIteratorUnsafe<T>: CppIteratorUnsafe<T> + EqualityComparableUnsafe {}
 
-pub trait CppBidirectionalIteratorUnsafe<T>: CppInputIteratorUnsafe<T> {
-    fn iter_dec(&mut self) -> &mut Self;
-    fn iter_post_dec(&mut self) -> Self;
+impl<I, T> CppInputIteratorUnsafe<T> for I where I: CppIteratorUnsafe<T> + EqualityComparableUnsafe {}
+
+pub trait CppOutputIteratorUnsafe<T>: CppIteratorUnsafe<T> {}
+
+impl<I, T> CppOutputIteratorUnsafe<T> for I where I: CppIteratorUnsafe<T> {}
+
+pub trait CppForwardIteratorUnsafe<T>:
+    CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
+{
+}
+
+impl<I, T> CppForwardIteratorUnsafe<T> for I where
+    I: CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
+{
+}
+
+pub trait CppBidirectionalIteratorUnsafe<T>:
+    CppForwardIteratorUnsafe<T>
+    + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
+    + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
+{
+}
+
+impl<I, T> CppBidirectionalIteratorUnsafe<T> for I where
+    I: CppForwardIteratorUnsafe<T>
+        + PrefixDecrementUnsafe<PrefixDecrementResult = LvalueRefUnsafe<Self>>
+        + PostfixDecrementUnsafe<PostfixDecrementResult = Self>
+{
 }
 
 pub trait CppRandomAccessIteratorUnsafe<T>:
-    CppBidirectionalIteratorUnsafe<T> + TotallyOrderedUnsafe
+    CppBidirectionalIteratorUnsafe<T>
+    + TotallyOrderedUnsafe
+    + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
+    + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
+    + AdditionUnsafe<isize, AdditionResult = Self>
+    + SubtractionUnsafe<isize, SubtractionResult = Self>
+    + SubtractionUnsafe<Self, SubtractionResult = isize>
+    + SubscriptingUnsafe<isize, SubscriptingResult = LvalueRefUnsafe<T>>
 {
-    fn iter_add(&self, n: isize) -> Self;
-    fn iter_add_assign(&mut self, n: isize) -> Self;
-    fn iter_distance(&self, from: &Self) -> isize;
-    fn iter_at(&self, n: isize) -> *mut T;
 }
 
-impl<T> CppIterator<T> for Ptr<T> {
-    fn iter_deref(&self) -> Ptr<T> {
-        self.clone()
-    }
-    fn iter_inc(&mut self) -> &mut Self {
-        PrefixInc::prefix_inc(self)
-    }
-    fn iter_post_inc(&mut self) -> Self {
-        PostfixInc::postfix_inc(self)
-    }
+impl<I, T> CppRandomAccessIteratorUnsafe<T> for I where
+    I: CppBidirectionalIteratorUnsafe<T>
+        + TotallyOrderedUnsafe
+        + AdditionAssignmentUnsafe<isize, AdditionAssignmentResult = LvalueRefUnsafe<Self>>
+        + SubtractionAssignmentUnsafe<isize, SubtractionAssignmentResult = LvalueRefUnsafe<Self>>
+        + AdditionUnsafe<isize, AdditionResult = Self>
+        + SubtractionUnsafe<isize, SubtractionResult = Self>
+        + SubtractionUnsafe<Self, SubtractionResult = isize>
+        + SubscriptingUnsafe<isize, SubscriptingResult = LvalueRefUnsafe<T>>
+{
 }
 
-impl<T: ByteRepr> CppInputIterator<T> for Ptr<T> {}
-
-impl<T: ByteRepr> CppBidirectionalIterator<T> for Ptr<T> {
-    fn iter_dec(&mut self) -> &mut Self {
-        PrefixDec::prefix_dec(self)
-    }
-    fn iter_post_dec(&mut self) -> Self {
-        PostfixDec::postfix_dec(self)
-    }
-}
-
-impl<T: ByteRepr> CppRandomAccessIterator<T> for Ptr<T> {
-    fn iter_add(&self, n: isize) -> Self {
-        self.offset(n)
-    }
-    fn iter_add_assign(&mut self, n: isize) -> Self {
-        *self = self.offset(n);
-        self.clone()
-    }
-    fn iter_distance(&self, from: &Self) -> isize {
-        self.get_offset() as isize - from.get_offset() as isize
-    }
-    fn iter_at(&self, n: isize) -> Ptr<T> {
-        self.offset(n)
-    }
-}
-
-macro_rules! raw_pointer_iterator {
-    ($ptr:ty, $deref:expr) => {
-        impl<T> CppIteratorUnsafe<T> for $ptr {
-            fn iter_deref(&self) -> *mut T {
-                $deref(*self)
-            }
-            fn iter_inc(&mut self) -> &mut Self {
-                *self = self.wrapping_add(1);
-                self
-            }
-            fn iter_post_inc(&mut self) -> Self {
-                let old = *self;
-                *self = self.wrapping_add(1);
-                old
-            }
-        }
-
-        impl<T> CppInputIteratorUnsafe<T> for $ptr {}
-
-        impl<T> CppBidirectionalIteratorUnsafe<T> for $ptr {
-            fn iter_dec(&mut self) -> &mut Self {
-                *self = self.wrapping_sub(1);
-                self
-            }
-            fn iter_post_dec(&mut self) -> Self {
-                let old = *self;
-                *self = self.wrapping_sub(1);
-                old
-            }
-        }
-
-        impl<T> CppRandomAccessIteratorUnsafe<T> for $ptr {
-            fn iter_add(&self, n: isize) -> Self {
-                self.wrapping_offset(n)
-            }
-            fn iter_add_assign(&mut self, n: isize) -> Self {
-                *self = self.wrapping_offset(n);
-                *self
-            }
-            fn iter_distance(&self, from: &Self) -> isize {
-                unsafe { self.offset_from(*from) }
-            }
-            fn iter_at(&self, n: isize) -> *mut T {
-                $deref(self.wrapping_offset(n))
-            }
-        }
+macro_rules! step_operators {
+    (increment $($rest:tt)*) => {
+        step_operators!(@impl prefix_increment postfix_increment $($rest)*);
+    };
+    (decrement $($rest:tt)*) => {
+        step_operators!(@impl prefix_decrement postfix_decrement $($rest)*);
+    };
+    (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
+        crate::operators!(
+            <T: ByteRepr> $ty,
+            $prefix_fn = |this| -> LvalueRef<Self> {
+                this.with_mut(|$it: &mut Self| $step);
+                LvalueRef::bind(this)
+            },
+            $postfix_fn = |__return, this| -> Self {
+                __return.write(this.with_mut(|$it: &mut Self| {
+                    let old = $it.clone();
+                    $step;
+                    old
+                }));
+            },
+        );
     };
 }
 
-raw_pointer_iterator!(*mut T, |p: *mut T| p);
-raw_pointer_iterator!(*const T, |p: *const T| p.cast_mut());
-
-macro_rules! uninhabited_iterator {
-    ($name:ident, $what:literal) => {
-        pub enum $name<T> {
-            #[doc(hidden)]
-            None(Infallible, PhantomData<T>),
-        }
-
-        impl<T> $name<T> {
-            pub fn uninitialized() -> Self {
-                panic!(concat!("no container provides ", $what, " yet"))
-            }
-
-            fn never(&self) -> ! {
-                match self {
-                    Self::None(never, _) => match *never {},
-                }
-            }
-        }
-
-        impl<T> Clone for $name<T> {
-            fn clone(&self) -> Self {
-                self.never()
-            }
-        }
-
-        impl<T: 'static> ByteRepr for $name<T> {}
-
-        impl<T: 'static> crate::Cpp17EqualityComparable for $name<T> {
-            type EqualResult = bool;
-            fn equal(
-                __return: Ptr<bool>,
-                this: LvalueRef<Const<Self>>,
-                rhs: LvalueRef<Const<Self>>,
-            ) {
-                __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(
-                    this, rhs,
-                ));
-            }
-            fn is_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T: 'static> crate::NotEqualComparable for $name<T> {
-            type NotEqualResult = bool;
-            fn not_equal(
-                __return: Ptr<bool>,
-                this: LvalueRef<Const<Self>>,
-                rhs: LvalueRef<Const<Self>>,
-            ) {
-                __return.write(<Self as crate::NotEqualComparable>::is_not_equal(this, rhs));
-            }
-            fn is_not_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
-                this.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T> crate::Cpp17EqualityComparableUnsafe for $name<T> {
-            type EqualResult = bool;
-            unsafe fn equal(
-                __return: *mut bool,
-                this: LvalueRefUnsafe<Const<Self>>,
-                rhs: LvalueRefUnsafe<Const<Self>>,
-            ) {
-                unsafe {
-                    __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(
-                        this, rhs,
-                    ))
-                }
-            }
-            unsafe fn is_equal(
-                this: LvalueRefUnsafe<Const<Self>>,
-                _: LvalueRefUnsafe<Const<Self>>,
-            ) -> bool {
-                unsafe { (*this.as_const_ptr()).never() }
-            }
-        }
-
-        impl<T> crate::NotEqualComparableUnsafe for $name<T> {
-            type NotEqualResult = bool;
-            unsafe fn not_equal(
-                __return: *mut bool,
-                this: LvalueRefUnsafe<Const<Self>>,
-                rhs: LvalueRefUnsafe<Const<Self>>,
-            ) {
-                unsafe {
-                    __return.write(<Self as crate::NotEqualComparableUnsafe>::is_not_equal(
-                        this, rhs,
-                    ))
-                }
-            }
-            unsafe fn is_not_equal(
-                this: LvalueRefUnsafe<Const<Self>>,
-                _: LvalueRefUnsafe<Const<Self>>,
-            ) -> bool {
-                unsafe { (*this.as_const_ptr()).never() }
-            }
-        }
-
-        impl<T: 'static> crate::Constructor<(crate::RvalueRef<Self>,)> for $name<T> {
-            fn constructor(_: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
-                src.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T: 'static> crate::Constructor<(LvalueRef<Const<Self>>,)> for $name<T> {
-            fn constructor(_: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
-                src.as_pointer().with(|it| it.never())
-            }
-        }
-
-        impl<T> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $name<T> {
-            unsafe fn constructor(_: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
-                unsafe { (*src.as_ptr()).never() }
-            }
-        }
-
-        impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
-            unsafe fn constructor(_: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
-                unsafe { (*src.as_const_ptr()).never() }
-            }
-        }
-
-        impl<T> crate::Destructible for $name<T> {
-            fn destroy(_: Ptr<Self>) {}
-        }
-
-        impl<T> crate::DestructibleUnsafe for $name<T> {
-            unsafe fn destroy(_: *mut Self) {}
-        }
+macro_rules! step_operators_unsafe {
+    (increment $($rest:tt)*) => {
+        step_operators_unsafe!(@impl prefix_increment postfix_increment $($rest)*);
+    };
+    (decrement $($rest:tt)*) => {
+        step_operators_unsafe!(@impl prefix_decrement postfix_decrement $($rest)*);
+    };
+    (@impl $prefix_fn:ident $postfix_fn:ident $ty:ty, |$it:ident| $step:expr) => {
+        crate::operators_unsafe!(
+            <T> $ty,
+            $prefix_fn = |this| -> LvalueRefUnsafe<Self> {
+                let $it: &mut Self = unsafe { &mut *this };
+                $step;
+                LvalueRefUnsafe::bind(this)
+            },
+            $postfix_fn = |__return, this| -> Self {
+                let $it: &mut Self = unsafe { &mut *this };
+                let old = $it.clone();
+                $step;
+                unsafe { __return.write(old) };
+            },
+        );
     };
 }
 
-macro_rules! uninhabited_iterator_ops {
-    ($name:ident, $iter:ident, $ptr:ty) => {
-        impl<T> $iter<T> for $name<T> {
-            fn iter_deref(&self) -> $ptr {
-                self.never()
-            }
-            fn iter_inc(&mut self) -> &mut Self {
-                self.never()
-            }
-            fn iter_post_inc(&mut self) -> Self {
-                self.never()
-            }
-        }
+macro_rules! bidirectional_operators {
+    ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
+        crate::operators!(
+            <T: ByteRepr> $ty,
+            indirection = |this| -> LvalueRef<T> { LvalueRef::bind(this.with(|$it: &Self| $deref)) },
+        );
+
+        step_operators!(increment $ty, |$it| $next);
+        step_operators!(decrement $ty, |$it| $prev);
+
     };
 }
 
-uninhabited_iterator!(InputIterator, "input iterators");
-uninhabited_iterator!(OutputIterator, "output iterators");
-uninhabited_iterator!(ForwardIterator, "forward iterators");
-uninhabited_iterator!(InputIteratorUnsafe, "input iterators");
-uninhabited_iterator!(OutputIteratorUnsafe, "output iterators");
-uninhabited_iterator!(ForwardIteratorUnsafe, "forward iterators");
+macro_rules! bidirectional_operators_unsafe {
+    ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
+        crate::operators_unsafe!(
+            <T> $ty,
+            indirection = |this| -> LvalueRefUnsafe<T> {
+                let $it: &Self = unsafe { &*this };
+                LvalueRefUnsafe::bind($deref)
+            },
+        );
 
-uninhabited_iterator_ops!(InputIterator, CppIterator, Ptr<T>);
-uninhabited_iterator_ops!(OutputIterator, CppIterator, Ptr<T>);
-uninhabited_iterator_ops!(ForwardIterator, CppIterator, Ptr<T>);
-uninhabited_iterator_ops!(InputIteratorUnsafe, CppIteratorUnsafe, *mut T);
-uninhabited_iterator_ops!(OutputIteratorUnsafe, CppIteratorUnsafe, *mut T);
-uninhabited_iterator_ops!(ForwardIteratorUnsafe, CppIteratorUnsafe, *mut T);
+        step_operators_unsafe!(increment $ty, |$it| $next);
+        step_operators_unsafe!(decrement $ty, |$it| $prev);
 
-impl<T: 'static> CppInputIterator<T> for InputIterator<T> {}
-impl<T: 'static> CppInputIterator<T> for ForwardIterator<T> {}
-impl<T> CppInputIteratorUnsafe<T> for InputIteratorUnsafe<T> {}
-impl<T> CppInputIteratorUnsafe<T> for ForwardIteratorUnsafe<T> {}
+    };
+}
 
 pub enum BidirectionalIterator<T> {
     Map(Value<MapNode<T>>),
@@ -332,6 +264,12 @@ impl<T> Default for BidirectionalIterator<T> {
     }
 }
 
+impl<T: 'static> crate::Constructor<()> for BidirectionalIterator<T> {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        this.write(Self::default());
+    }
+}
+
 impl<T> Clone for BidirectionalIterator<T> {
     fn clone(&self) -> Self {
         match self {
@@ -342,68 +280,32 @@ impl<T> Clone for BidirectionalIterator<T> {
 
 impl<T: 'static> ByteRepr for BidirectionalIterator<T> {}
 
-impl<T: 'static> crate::Cpp17EqualityComparable for BidirectionalIterator<T> {
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(this, rhs));
-    }
-    fn is_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
-            })
+crate::operators!(
+    <T: 'static> BidirectionalIterator<T>,
+    is_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Map(a), Self::Map(b)) => Rc::ptr_eq(a, b),
         })
-    }
-}
-
-impl<T: 'static> crate::NotEqualComparable for BidirectionalIterator<T> {
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(this, rhs));
-    }
-    fn is_not_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Map(a), Self::Map(b)) => !Rc::ptr_eq(a, b),
-            })
+    }),
+    is_not_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Map(a), Self::Map(b)) => !Rc::ptr_eq(a, b),
         })
-    }
-}
+    }),
+);
 
-impl<T> CppIterator<T> for BidirectionalIterator<T> {
-    fn iter_deref(&self) -> Ptr<T> {
-        match self {
-            Self::Map(node) => MapNode::value(node),
-        }
+bidirectional_operators!(
+    BidirectionalIterator<T>,
+    |it| deref: match it {
+        Self::Map(node) => MapNode::value(node),
+    },
+    next: match it {
+        Self::Map(node) => *node = MapNode::next(node),
+    },
+    prev: match it {
+        Self::Map(node) => *node = MapNode::prev(node),
     }
-    fn iter_inc(&mut self) -> &mut Self {
-        match self {
-            Self::Map(node) => *node = MapNode::next(node),
-        }
-        self
-    }
-    fn iter_post_inc(&mut self) -> Self {
-        let old = self.clone();
-        self.iter_inc();
-        old
-    }
-}
-
-impl<T: 'static> CppInputIterator<T> for BidirectionalIterator<T> {}
-
-impl<T: 'static> CppBidirectionalIterator<T> for BidirectionalIterator<T> {
-    fn iter_dec(&mut self) -> &mut Self {
-        match self {
-            Self::Map(node) => *node = MapNode::prev(node),
-        }
-        self
-    }
-    fn iter_post_dec(&mut self) -> Self {
-        let old = self.clone();
-        self.iter_dec();
-        old
-    }
-}
+);
 
 pub enum BidirectionalIteratorUnsafe<T> {
     Map(*mut MapNodeUnsafe<T>),
@@ -415,6 +317,18 @@ impl<T> Default for BidirectionalIteratorUnsafe<T> {
     }
 }
 
+impl<T> crate::ConstructorUnsafe<()> for BidirectionalIteratorUnsafe<T> {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe { std::ptr::write(this, Self::default()) }
+    }
+}
+
+impl<T> crate::ZeroInitializationUnsafe for BidirectionalIteratorUnsafe<T> {
+    unsafe fn zero_init() -> Self {
+        Self::default()
+    }
+}
+
 impl<T> Clone for BidirectionalIteratorUnsafe<T> {
     fn clone(&self) -> Self {
         match self {
@@ -423,85 +337,35 @@ impl<T> Clone for BidirectionalIteratorUnsafe<T> {
     }
 }
 
-impl<T> crate::Cpp17EqualityComparableUnsafe for BidirectionalIteratorUnsafe<T> {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(this, rhs)) }
-    }
-    unsafe fn is_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Map(a), Self::Map(b)) => a == b,
-            }
+crate::operators_unsafe!(
+    <T> BidirectionalIteratorUnsafe<T>,
+    is_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Map(a), Self::Map(b)) => a == b,
         }
-    }
-}
+    },
+    is_not_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Map(a), Self::Map(b)) => a != b,
+        }
+    },
+);
 
-impl<T> crate::NotEqualComparableUnsafe for BidirectionalIteratorUnsafe<T> {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(this, rhs)) }
+bidirectional_operators_unsafe!(
+    BidirectionalIteratorUnsafe<T>,
+    |it| deref: match it {
+        Self::Map(node) => MapNodeUnsafe::value(*node),
+    },
+    next: match it {
+        Self::Map(node) => *node = MapNodeUnsafe::next(*node),
+    },
+    prev: match it {
+        Self::Map(node) => *node = MapNodeUnsafe::prev(*node),
     }
-    unsafe fn is_not_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Map(a), Self::Map(b)) => a != b,
-            }
-        }
-    }
-}
-
-impl<T> CppIteratorUnsafe<T> for BidirectionalIteratorUnsafe<T> {
-    fn iter_deref(&self) -> *mut T {
-        match self {
-            Self::Map(node) => MapNodeUnsafe::value(*node),
-        }
-    }
-    fn iter_inc(&mut self) -> &mut Self {
-        match self {
-            Self::Map(node) => *node = MapNodeUnsafe::next(*node),
-        }
-        self
-    }
-    fn iter_post_inc(&mut self) -> Self {
-        let old = self.clone();
-        self.iter_inc();
-        old
-    }
-}
-
-impl<T> CppInputIteratorUnsafe<T> for BidirectionalIteratorUnsafe<T> {}
-
-impl<T> CppBidirectionalIteratorUnsafe<T> for BidirectionalIteratorUnsafe<T> {
-    fn iter_dec(&mut self) -> &mut Self {
-        match self {
-            Self::Map(node) => *node = MapNodeUnsafe::prev(*node),
-        }
-        self
-    }
-    fn iter_post_dec(&mut self) -> Self {
-        let old = self.clone();
-        self.iter_dec();
-        old
-    }
-}
+);
 
 macro_rules! random_access_iterator {
-    ($name:ident, $ptr:ty, $iter:ident, $input:ident, $bidi:ident, $random:ident, $eq:ident, $ord:ident, $null:expr) => {
+    ($name:ident, $ptr:ty, $null:expr, $offset:expr, $distance:expr) => {
         pub enum $name<T> {
             Vec($ptr),
         }
@@ -512,8 +376,26 @@ macro_rules! random_access_iterator {
             }
         }
 
+        impl<T: 'static> crate::Constructor<()> for $name<T> {
+            fn constructor(this: Ptr<Self>, _: ()) {
+                this.write(Self::default());
+            }
+        }
+
+        impl<T> crate::ConstructorUnsafe<()> for $name<T> {
+            unsafe fn constructor(this: *mut Self, _: ()) {
+                unsafe { std::ptr::write(this, Self::default()) }
+            }
+        }
+
         impl<T> crate::ZeroInitialization for $name<T> {
             fn zero_init() -> Self {
+                Self::default()
+            }
+        }
+
+        impl<T> crate::ZeroInitializationUnsafe for $name<T> {
+            unsafe fn zero_init() -> Self {
                 Self::default()
             }
         }
@@ -528,77 +410,22 @@ macro_rules! random_access_iterator {
 
         impl<T: 'static> ByteRepr for $name<T> {}
 
-        impl<T> $iter<T> for $name<T> {
-            fn iter_deref(&self) -> $ptr {
+        impl<T> $name<T> {
+            fn pointer(&self) -> $ptr {
                 match self {
-                    Self::Vec(p) => $iter::<T>::iter_deref(p),
+                    Self::Vec(p) => p.clone(),
                 }
             }
-            fn iter_inc(&mut self) -> &mut Self {
-                match self {
-                    Self::Vec(p) => {
-                        $iter::<T>::iter_inc(p);
-                    }
-                }
-                self
-            }
-            fn iter_post_inc(&mut self) -> Self {
-                match self {
-                    Self::Vec(p) => Self::Vec($iter::<T>::iter_post_inc(p)),
-                }
-            }
-        }
 
-        impl<T> $input<T> for $name<T>
-        where
-            $ptr: $input<T>,
-            Self: $eq,
-        {
-        }
+            fn advanced(&self, n: isize) -> Self {
+                match self {
+                    Self::Vec(p) => Self::Vec(($offset)(p, n)),
+                }
+            }
 
-        impl<T> $bidi<T> for $name<T>
-        where
-            $ptr: $bidi<T>,
-            Self: $eq,
-        {
-            fn iter_dec(&mut self) -> &mut Self {
-                match self {
-                    Self::Vec(p) => {
-                        $bidi::<T>::iter_dec(p);
-                    }
-                }
-                self
-            }
-            fn iter_post_dec(&mut self) -> Self {
-                match self {
-                    Self::Vec(p) => Self::Vec($bidi::<T>::iter_post_dec(p)),
-                }
-            }
-        }
-
-        impl<T> $random<T> for $name<T>
-        where
-            $ptr: $random<T>,
-            Self: $ord,
-        {
-            fn iter_add(&self, n: isize) -> Self {
-                match self {
-                    Self::Vec(p) => Self::Vec($random::<T>::iter_add(p, n)),
-                }
-            }
-            fn iter_add_assign(&mut self, n: isize) -> Self {
-                match self {
-                    Self::Vec(p) => Self::Vec($random::<T>::iter_add_assign(p, n)),
-                }
-            }
-            fn iter_distance(&self, from: &Self) -> isize {
+            fn distance(&self, from: &Self) -> isize {
                 match (self, from) {
-                    (Self::Vec(a), Self::Vec(b)) => $random::<T>::iter_distance(a, b),
-                }
-            }
-            fn iter_at(&self, n: isize) -> $ptr {
-                match self {
-                    Self::Vec(p) => $random::<T>::iter_at(p, n),
+                    (Self::Vec(a), Self::Vec(b)) => ($distance)(a, b),
                 }
             }
         }
@@ -608,13 +435,9 @@ macro_rules! random_access_iterator {
 random_access_iterator!(
     RandomAccessIterator,
     Ptr<T>,
-    CppIterator,
-    CppInputIterator,
-    CppBidirectionalIterator,
-    CppRandomAccessIterator,
-    EqualityComparable,
-    TotallyOrdered,
-    Ptr::null()
+    Ptr::null(),
+    |p: &Ptr<T>, n: isize| p.offset(n),
+    |a: &Ptr<T>, b: &Ptr<T>| a.get_offset() as isize - b.get_offset() as isize
 );
 
 impl<T> RandomAccessIterator<T> {
@@ -628,13 +451,87 @@ impl<T> RandomAccessIterator<T> {
 random_access_iterator!(
     RandomAccessIteratorUnsafe,
     *mut T,
-    CppIteratorUnsafe,
-    CppInputIteratorUnsafe,
-    CppBidirectionalIteratorUnsafe,
-    CppRandomAccessIteratorUnsafe,
-    EqualityComparableUnsafe,
-    TotallyOrderedUnsafe,
-    std::ptr::null_mut()
+    std::ptr::null_mut(),
+    |p: &*mut T, n: isize| p.wrapping_offset(n),
+    |a: &*mut T, b: &*mut T| unsafe { a.offset_from(*b) }
+);
+
+bidirectional_operators!(
+    RandomAccessIterator<T>,
+    |it| deref: it.pointer(),
+    next: *it = it.advanced(1),
+    prev: *it = it.advanced(-1)
+);
+
+crate::operators!(
+    <T: ByteRepr> RandomAccessIterator<T>,
+    isize,
+    addition_assignment = |lhs, rhs| -> LvalueRef<Self> {
+        let n = rhs.read();
+        lhs.with_mut(|it| *it = it.advanced(n));
+        LvalueRef::bind(lhs)
+    },
+    subtraction_assignment = |lhs, rhs| -> LvalueRef<Self> {
+        let n = rhs.read();
+        lhs.with_mut(|it| *it = it.advanced(-n));
+        LvalueRef::bind(lhs)
+    },
+    addition = |__return, lhs, rhs| -> Self {
+        let n = rhs.read();
+        __return.write(lhs.with(|it| it.advanced(n)));
+    },
+    subtraction = |__return, lhs, rhs| -> Self {
+        let n = rhs.read();
+        __return.write(lhs.with(|it| it.advanced(-n)));
+    },
+    subscripting = |lhs, rhs| -> LvalueRef<T> {
+        let n = rhs.read();
+        LvalueRef::bind(lhs.with(|it| it.advanced(n).pointer()))
+    },
+);
+
+crate::operators!(
+    <T: ByteRepr> isize,
+    RandomAccessIterator<T>,
+    addition = |__return, lhs, rhs| -> RandomAccessIterator<T> {
+        let n = lhs.read();
+        __return.write(rhs.with(|it| it.advanced(n)));
+    },
+);
+
+bidirectional_operators_unsafe!(
+    RandomAccessIteratorUnsafe<T>,
+    |it| deref: it.pointer(),
+    next: *it = it.advanced(1),
+    prev: *it = it.advanced(-1)
+);
+
+crate::operators_unsafe!(
+    <T> RandomAccessIteratorUnsafe<T>,
+    isize,
+    addition_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+        unsafe { *lhs = (*lhs).advanced(*rhs) };
+        LvalueRefUnsafe::bind(lhs)
+    },
+    subtraction_assignment = |lhs, rhs| -> LvalueRefUnsafe<Self> {
+        unsafe { *lhs = (*lhs).advanced(-*rhs) };
+        LvalueRefUnsafe::bind(lhs)
+    },
+    addition = |__return, lhs, rhs| -> Self { unsafe { __return.write((*lhs).advanced(*rhs)) } },
+    subtraction = |__return, lhs, rhs| -> Self {
+        unsafe { __return.write((*lhs).advanced(-*rhs)) }
+    },
+    subscripting = |lhs, rhs| -> LvalueRefUnsafe<T> {
+        LvalueRefUnsafe::bind(unsafe { (*lhs).advanced(*rhs) }.pointer())
+    },
+);
+
+crate::operators_unsafe!(
+    <T> isize,
+    RandomAccessIteratorUnsafe<T>,
+    addition = |__return, lhs, rhs| -> RandomAccessIteratorUnsafe<T> {
+        unsafe { __return.write((*rhs).advanced(*lhs)) }
+    },
 );
 
 crate::constructor::impl_trivial_copy_move!(
@@ -642,309 +539,172 @@ crate::constructor::impl_trivial_copy_move!(
     <T> BidirectionalIteratorUnsafe<T>, <T> RandomAccessIteratorUnsafe<T>,
 );
 
-impl<T: ByteRepr> crate::Cpp17EqualityComparable for RandomAccessIterator<T> {
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_equal(this, rhs));
-    }
-    fn is_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a == b,
-            })
+crate::operators!(
+    <T: ByteRepr> RandomAccessIterator<T>,
+    subtraction = |__return, this, rhs| -> isize {
+        __return.write(this.with(|a| rhs.with(|b| a.distance(b))));
+    },
+    is_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a == b,
         })
-    }
-}
-
-impl<T: ByteRepr> crate::NotEqualComparable for RandomAccessIterator<T> {
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_not_equal(this, rhs));
-    }
-    fn is_not_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a != b,
-            })
+    }),
+    is_not_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a != b,
         })
-    }
-}
-
-impl<T: ByteRepr> LessThanComparable for RandomAccessIterator<T> {
-    type Result = bool;
-    fn less(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less(this, rhs));
-    }
-    fn is_less(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a < b,
-            })
+    }),
+    is_less = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a < b,
         })
-    }
-}
-
-impl<T: ByteRepr> GreaterThanComparable for RandomAccessIterator<T> {
-    type GreaterResult = bool;
-    fn greater(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_greater(this, rhs));
-    }
-    fn is_greater(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a > b,
-            })
+    }),
+    is_greater = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a > b,
         })
-    }
-}
-
-impl<T: ByteRepr> LessEqualComparable for RandomAccessIterator<T> {
-    type LessEqualResult = bool;
-    fn less_equal(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
-        __return.write(Self::is_less_equal(this, rhs));
-    }
-    fn is_less_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a <= b,
-            })
+    }),
+    is_less_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a <= b,
         })
-    }
-}
-
-impl<T: ByteRepr> GreaterEqualComparable for RandomAccessIterator<T> {
-    type GreaterEqualResult = bool;
-    fn greater_equal(
-        __return: Ptr<bool>,
-        this: LvalueRef<Const<Self>>,
-        rhs: LvalueRef<Const<Self>>,
-    ) {
-        __return.write(Self::is_greater_equal(this, rhs));
-    }
-    fn is_greater_equal(this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) -> bool {
-        this.as_pointer().with(|a| {
-            rhs.as_pointer().with(|b| match (a, b) {
-                (Self::Vec(a), Self::Vec(b)) => a >= b,
-            })
+    }),
+    is_greater_equal = |this, rhs| this.with(|a| {
+        rhs.with(|b| match (a, b) {
+            (Self::Vec(a), Self::Vec(b)) => a >= b,
         })
-    }
-}
+    }),
+);
 
-impl<T> crate::Cpp17EqualityComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_equal(this, rhs)) }
-    }
-    unsafe fn is_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a == b,
-            }
+crate::operators_unsafe!(
+    <T> RandomAccessIteratorUnsafe<T>,
+    subtraction = |__return, this, rhs| -> isize {
+        unsafe { __return.write((*this).distance(&*rhs)) }
+    },
+    is_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a == b,
         }
-    }
-}
-
-impl<T> crate::NotEqualComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_not_equal(this, rhs)) }
-    }
-    unsafe fn is_not_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a != b,
-            }
+    },
+    is_not_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a != b,
         }
-    }
-}
-
-impl<T> LessThanComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less(this, rhs)) }
-    }
-    unsafe fn is_less(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a < b,
-            }
+    },
+    is_less = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a < b,
         }
-    }
-}
-
-impl<T> GreaterThanComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_greater(this, rhs)) }
-    }
-    unsafe fn is_greater(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a > b,
-            }
+    },
+    is_greater = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a > b,
         }
-    }
-}
-
-impl<T> LessEqualComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type LessEqualResult = bool;
-    unsafe fn less_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_less_equal(this, rhs)) }
-    }
-    unsafe fn is_less_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a <= b,
-            }
+    },
+    is_less_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a <= b,
         }
-    }
-}
-
-impl<T> GreaterEqualComparableUnsafe for RandomAccessIteratorUnsafe<T> {
-    type GreaterEqualResult = bool;
-    unsafe fn greater_equal(
-        __return: *mut bool,
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) {
-        unsafe { __return.write(Self::is_greater_equal(this, rhs)) }
-    }
-    unsafe fn is_greater_equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
-        unsafe {
-            match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
-                (Self::Vec(a), Self::Vec(b)) => a >= b,
-            }
+    },
+    is_greater_equal = |this, rhs| unsafe {
+        match (&*this, &*rhs) {
+            (Self::Vec(a), Self::Vec(b)) => a >= b,
         }
-    }
+    },
+);
+
+pub struct Iterator<I: Destructible + ByteRepr, S: Destructible + ByteRepr = I> {
+    begin: Value<I>,
+    end: Value<S>,
+    started: bool,
 }
 
-pub trait IterStep: Clone {
-    type Var;
-    fn iter_var(self) -> Self::Var;
-    fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool;
-    fn iter_next(cur: &mut Self::Var) -> Self;
-}
-
-macro_rules! iter_step {
-    ($name:ty) => {
-        impl<T> IterStep for $name
-        where
-            $name: CppIterator<T> + EqualityComparable,
-        {
-            type Var = Value<Self>;
-            fn iter_var(self) -> Self::Var {
-                Rc::new(RefCell::new(self))
-            }
-            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
-                <Self as crate::NotEqualComparable>::is_not_equal(
-                    LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(cur)),
-                    LvalueRef::<Const<Self>>::bind(crate::AsPointer::<Self>::as_pointer(end)),
-                )
-            }
-            fn iter_next(cur: &mut Self::Var) -> Self {
-                CppIterator::<T>::iter_post_inc(&mut *cur.borrow_mut())
-            }
-        }
-    };
-}
-
-macro_rules! iter_step_unsafe {
-    ($name:ty) => {
-        impl<T> IterStep for $name
-        where
-            $name: CppIteratorUnsafe<T> + EqualityComparableUnsafe,
-        {
-            type Var = Self;
-            fn iter_var(self) -> Self::Var {
-                self
-            }
-            fn iter_not_equal(cur: &Self::Var, end: &Self::Var) -> bool {
-                unsafe {
-                    <Self as crate::NotEqualComparableUnsafe>::is_not_equal(
-                        LvalueRefUnsafe::<Const<Self>>::bind(&raw const *cur),
-                        LvalueRefUnsafe::<Const<Self>>::bind(&raw const *end),
-                    )
-                }
-            }
-            fn iter_next(cur: &mut Self::Var) -> Self {
-                CppIteratorUnsafe::<T>::iter_post_inc(cur)
-            }
-        }
-    };
-}
-
-iter_step!(Ptr<T>);
-iter_step_unsafe!(*mut T);
-iter_step_unsafe!(*const T);
-iter_step!(InputIterator<T>);
-iter_step!(ForwardIterator<T>);
-iter_step_unsafe!(InputIteratorUnsafe<T>);
-iter_step_unsafe!(ForwardIteratorUnsafe<T>);
-iter_step!(BidirectionalIterator<T>);
-iter_step_unsafe!(BidirectionalIteratorUnsafe<T>);
-iter_step!(RandomAccessIterator<T>);
-iter_step_unsafe!(RandomAccessIteratorUnsafe<T>);
-
-pub struct IterRange<I: IterStep> {
-    cur: I::Var,
-    end: I::Var,
-}
-
-impl<I: IterStep> IterRange<I> {
-    pub fn new(cur: I, end: I) -> Self {
+impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Iterator<I, S> {
+    pub fn new(begin: I, end: S) -> Self {
         Self {
-            cur: cur.iter_var(),
-            end: end.iter_var(),
+            begin: Rc::new(RefCell::new(begin)),
+            end: Rc::new(RefCell::new(end)),
+            started: false,
         }
     }
 }
 
-impl<I: IterStep> Iterator for IterRange<I> {
-    type Item = I;
+impl<I, S> std::iter::Iterator for Iterator<I, S>
+where
+    I: Destructible + PrefixIncrement + crate::NotEqualComparable<S>,
+    S: Destructible + ByteRepr,
+{
+    type Item = Ptr<I>;
 
-    fn next(&mut self) -> Option<I> {
-        if !I::iter_not_equal(&self.cur, &self.end) {
+    fn next(&mut self) -> Option<Ptr<I>> {
+        let begin = crate::AsPointer::<I>::as_pointer(&self.begin);
+        if std::mem::replace(&mut self.started, true) {
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(begin.clone()));
+        }
+        let end = crate::AsPointer::<S>::as_pointer(&self.end);
+        if !crate::NotEqualComparable::is_not_equal(
+            LvalueRef::<Const<I>>::bind(begin.clone()),
+            LvalueRef::<Const<S>>::bind(end),
+        ) {
             return None;
         }
-        Some(I::iter_next(&mut self.cur))
+        Some(begin)
+    }
+}
+
+impl<I: Destructible + ByteRepr, S: Destructible + ByteRepr> Drop for Iterator<I, S> {
+    fn drop(&mut self) {
+        Destructible::destroy(crate::AsPointer::<S>::as_pointer(&self.end));
+        Destructible::destroy(crate::AsPointer::<I>::as_pointer(&self.begin));
+    }
+}
+
+pub struct IteratorUnsafe<I: DestructibleUnsafe, S: DestructibleUnsafe = I> {
+    begin: I,
+    end: S,
+    started: bool,
+}
+
+impl<I: DestructibleUnsafe, S: DestructibleUnsafe> IteratorUnsafe<I, S> {
+    pub fn new(begin: I, end: S) -> Self {
+        Self {
+            begin,
+            end,
+            started: false,
+        }
+    }
+}
+
+impl<I, S> std::iter::Iterator for IteratorUnsafe<I, S>
+where
+    I: DestructibleUnsafe + PrefixIncrementUnsafe + crate::NotEqualComparableUnsafe<S>,
+    S: DestructibleUnsafe + crate::ZeroInitializationUnsafe,
+{
+    type Item = *mut I;
+
+    fn next(&mut self) -> Option<*mut I> {
+        let begin = &raw mut self.begin;
+        unsafe {
+            if std::mem::replace(&mut self.started, true) {
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(begin));
+            }
+            if !crate::NotEqualComparableUnsafe::is_not_equal(
+                LvalueRefUnsafe::<Const<I>>::bind(begin),
+                LvalueRefUnsafe::<Const<S>>::bind(&raw const self.end),
+            ) {
+                return None;
+            }
+        }
+        Some(begin)
+    }
+}
+
+impl<I: DestructibleUnsafe, S: DestructibleUnsafe> Drop for IteratorUnsafe<I, S> {
+    fn drop(&mut self) {
+        unsafe {
+            DestructibleUnsafe::destroy(&raw mut self.end);
+            DestructibleUnsafe::destroy(&raw mut self.begin);
+        }
     }
 }
 

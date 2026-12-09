@@ -57,6 +57,35 @@ impl S {
         return (array_field_ptr!(this, data).offset((0) as isize));
     }
 }
+operators!(
+    S,
+    indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
+        (LvalueRef::bind(({ S::operator_deref((__lhs).clone()) })))
+    },
+);
+operators!(
+    S,
+    class_member_access =
+        |__lhs: LvalueRef<S>| -> Ptr<Inner> { ({ S::operator_arrow((__lhs).clone(),) }) },
+);
+operators!(
+    S,
+    address_of = |__lhs: LvalueRef<S>| -> Ptr<i32> { ({ S::operator_addr((__lhs).clone(),) }) },
+);
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
+        (LvalueRef::bind(({ S::operator_index_2((__lhs).clone(), (__rhs.read())) })))
+    },
+);
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> LvalueRef<i32> {
+        (LvalueRef::bind(({ S::operator_index_1((__lhs).clone(), (__rhs.read())) })))
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

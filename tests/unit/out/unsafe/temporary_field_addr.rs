@@ -60,11 +60,11 @@ pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
 }
 pub unsafe fn sum_1(values: *const CxxVector<i32>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin_const((values).bind_lvalue_const()),
         CxxVector::end_const((values).bind_lvalue_const()),
     ) {
-        let mut value: i32 = (*__begin1.iter_deref());
+        let mut value: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         total += value;
     }
     return total;
@@ -80,20 +80,20 @@ unsafe fn main_0() -> i32 {
     let mut member: i32 = {
         let mut __tmp_0: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 make_0(&raw mut __tmp_0, &mut calls);
                 &mut __tmp_0
-            })
+            }))
             .values,
         )
     };
     let mut nested: i32 = {
         let mut __tmp_1: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 make_0(&raw mut __tmp_1, &mut calls);
                 &mut __tmp_1
-            })
+            }))
             .inner
             .values,
         )
@@ -113,10 +113,10 @@ unsafe fn main_0() -> i32 {
     let mut length: usize = {
         let mut __tmp_3: Outer = ZeroInitialization::zero_init();
         libc::strlen(
-            ((*{
+            ((*({
                 make_0(&raw mut __tmp_3, &mut calls);
                 &mut __tmp_3
-            })
+            }))
             .name
             .as_mut_ptr())
             .cast_const(),
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
     let mut aggregate: i32 = {
         let mut __tmp_4: Outer = ZeroInitialization::zero_init();
         sum_1(
-            &(*{
+            &(*({
                 {
                     Constructor::constructor(
                         (&raw mut (*&raw mut __tmp_4).values),
@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
                         .write(std::mem::transmute(*b"x\0\0\0\0\0\0\0"));
                 };
                 &mut __tmp_4
-            })
+            }))
             .inner
             .values,
         )

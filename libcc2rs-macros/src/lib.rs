@@ -5,7 +5,6 @@ use proc_macro::TokenStream;
 
 mod assign;
 mod byte_repr;
-mod comparisons;
 mod constructor;
 mod constructors;
 mod destructor;
@@ -13,6 +12,7 @@ mod fn_ptr_arg;
 mod goto;
 mod initialization;
 mod lambda;
+mod operators;
 mod record;
 mod state_machine;
 mod switch;
@@ -113,33 +113,34 @@ pub fn assign_unsafe(input: TokenStream) -> TokenStream {
     assign::expand(input, true)
 }
 
-//     comparisons!(
+//     operators!(
 //         S,
 //         is_equal = |a, b| { /* bool(a == b) */ },
 //         not_equal = |__return, a, b| -> T { /* write a != b to __return */ },
 //         is_not_equal = |a, b| { /* bool(a != b) */ },
-//         ...
 //         three_way = |a, b| -> std_strong_ordering { /* a <=> b */ },
+//         prefix_increment = |a| -> LvalueRef<S> { /* ++a */ },
+//         addition = |a, b| -> S { /* a + b */ },
+//         ...
 //     );
-//     comparisons!(S, U, ...);
+//     operators!(S, U, ...);
 //
-// Implements the comparison traits of libcc2rs for S against S, or against U,
-// with the methods that it is given: equal is Cpp17EqualityComparable,
-// not_equal NotEqualComparable, less LessThanComparable, greater
-// GreaterThanComparable, less_equal LessEqualComparable, greater_equal
-// GreaterEqualComparable, and three_way ThreeWayComparable. The operands a and b of each body are pointers to the
-// compared objects. A relation whose result is bool is given by its test
-// alone. Each argument is Rust syntax, so that rustfmt formats the call.
-// comparisons_unsafe! is the same in the unsafe model.
+// Implements the operator traits of libcc2rs for S, with U as the right
+// operand of the binary operators if it is given, with the methods that it is
+// given. Each method is named after its trait, e.g., less for
+// LessThanComparable and prefix_increment for PrefixIncrement. The operands a
+// and b of each body are pointers to the objects. A comparison whose result
+// is bool is given by its test alone. Each argument is Rust syntax, so that
+// rustfmt formats the call. operators_unsafe! is the same in the unsafe model.
 
 #[proc_macro]
-pub fn comparisons(input: TokenStream) -> TokenStream {
-    comparisons::expand(input, false)
+pub fn operators(input: TokenStream) -> TokenStream {
+    operators::expand(input, false)
 }
 
 #[proc_macro]
-pub fn comparisons_unsafe(input: TokenStream) -> TokenStream {
-    comparisons::expand(input, true)
+pub fn operators_unsafe(input: TokenStream) -> TokenStream {
+    operators::expand(input, true)
 }
 
 #[proc_macro]

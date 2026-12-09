@@ -10,20 +10,67 @@ pub fn f1_0(first: RandomAccessIterator<i32>, last: RandomAccessIterator<i32>) {
     let first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(first));
     let last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(last));
     {
-        let mut __tmp_0 = { (*first.borrow()).clone() };
-        let __n = ({ (*last.borrow()).clone() }).iter_distance(&__tmp_0);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (first.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (last.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_0.iter_at(__x), &__tmp_0.iter_at(__y)));
-        reorder(__order, |__i| __tmp_0.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     return;
 }
 pub fn f1_1(mut first: Ptr<i32>, mut last: Ptr<i32>) {
     {
-        let __n = last.iter_distance(&first);
+        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(first));
+        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(last));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&first.iter_at(__x), &first.iter_at(__y)));
-        reorder(__order, |__i| first.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     return;
 }

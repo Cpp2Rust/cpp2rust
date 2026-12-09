@@ -78,15 +78,12 @@ pub fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 pub fn ret_struct_ref_11(p: Ptr<pair_t>) -> pair_t {
     return (*p.upgrade().deref()).clone();
 }
-pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
-    return {
-        let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i32>>) {
+    let v = v.as_pointer();
+    MoveConstructible::move_constructor((__return.clone()), ((v).clone()).bind_rvalue());
+    return;
 }
-pub fn ret_vec_local_13() -> CxxVector<i32> {
+pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
     object!(v, CxxVector<i32>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
@@ -97,11 +94,8 @@ pub fn ret_vec_local_13() -> CxxVector<i32> {
             (__tmp_0.as_pointer()).bind_rvalue(),
         )
     });
-    return {
-        let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        MoveConstructible::move_constructor((__v.as_pointer()), (v.as_pointer()).bind_rvalue());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveConstructible::move_constructor((__return.clone()), (v.as_pointer()).bind_rvalue());
+    return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
     'loop_: while !(n.with(|__s| __s.next.clone())).is_null() {
@@ -145,12 +139,23 @@ fn main_0() -> i32 {
     );
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
     assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));
-    assert!(
-        (CxxVector::size(
-            (Rc::new(RefCell::new(({ ret_vec_12(({ ret_vec_local_13() }),) }))).as_pointer())
+    {
+        let __tmp_1: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
+            (CxxVector::size(
+                ({
+                    ({
+                        let _v: Value<CxxVector<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        ({ ret_vec_local_13(_v.as_pointer()) });
+                        ret_vec_12(__tmp_1.as_pointer(), ParameterObject::bind(_v.as_pointer()))
+                    });
+                    __tmp_1.as_pointer()
+                })
                 .bind_lvalue_const()
-        ) == 1_usize)
-    );
+            ) == 1_usize)
+        )
+    };
     assert!((({ ret_loop_14((a.as_pointer()),) }) == (b.as_pointer())));
     return 0;
 }

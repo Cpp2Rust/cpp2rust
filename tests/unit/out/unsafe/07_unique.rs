@@ -7,10 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn fn_0(mut u: Option<Box<i32>>) -> Option<Box<i32>> {
-    (*u.as_deref()
+pub unsafe fn fn_0(__return: *mut Option<Box<i32>>, u: ParameterObject<Option<Box<i32>>>) {
+    let u = (u.as_ptr() as *mut Option<Box<i32>>);
+    (*(*u)
+        .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 10;
-    return u.take();
+    __return.write((*u).take());
+    return;
 }
 pub fn main() {
     unsafe {
@@ -35,7 +38,17 @@ unsafe fn main_0() -> i32 {
         f = Some(Box::new(9)).take();
     };
     {
-        f = fn_0(f.take()).take();
+        let mut __tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init();
+        {
+            f = (*({
+                ({
+                    let mut _u: Option<Box<i32>> = f.take();
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut _u))
+                });
+                &mut __tmp_0
+            }))
+            .take();
+        }
     };
     assert!(
         ((*f.as_deref()

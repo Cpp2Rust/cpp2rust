@@ -60,6 +60,43 @@ impl S {
         return &mut (*this);
     }
 }
+operators!(
+    S,
+    multiplication_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_mul_assign(&raw mut (*__lhs), __rhs))))
+    },
+    division_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_div_assign(&raw mut (*__lhs), __rhs))))
+    },
+    remainder_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_rem_assign(&raw mut (*__lhs), __rhs))))
+    },
+    addition_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_add_assign(&raw mut (*__lhs), __rhs))))
+    },
+    subtraction_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_sub_assign(&raw mut (*__lhs), __rhs))))
+    },
+    bitwise_and_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_bitand_assign(&raw mut (*__lhs), __rhs))))
+    },
+    bitwise_xor_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_bitxor_assign(&raw mut (*__lhs), __rhs))))
+    },
+    bitwise_or_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_bitor_assign(&raw mut (*__lhs), __rhs))))
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_shl_assign(&raw mut (*__lhs), (*__rhs)))))
+    },
+    right_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(&mut (*S::operator_shr_assign(&raw mut (*__lhs), (*__rhs)))))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

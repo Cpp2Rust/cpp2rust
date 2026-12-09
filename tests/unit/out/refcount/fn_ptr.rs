@@ -49,17 +49,18 @@ thread_local!(
 pub fn add_to_total_8(mut x: i32) {
     total_7.with(|rc| *rc.borrow_mut() += x);
 }
-pub fn pair_sum_9(p: (Value<i32>, Value<i32>)) -> i32 {
-    let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new(p));
-    return ((*(*p.borrow()).0.borrow()) + (*(*p.borrow()).1.borrow()));
+pub fn pair_sum_9(p: ParameterObject<(Value<i32>, Value<i32>)>) -> i32 {
+    let p = p.as_pointer();
+    return ((*(*p.upgrade().deref()).0.borrow()) + (*(*p.upgrade().deref()).1.borrow()));
 }
-pub fn string_size_10(mut s: Vec<i8>) -> usize {
-    return (s.len() - 1);
+pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
+    let s = s.as_pointer();
+    return ((*s.upgrade().deref()).len() - 1);
 }
-pub fn vector_sum_11(v: CxxVector<i32>) -> i32 {
-    let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(v));
-    return ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())
-        + (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()));
+pub fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
+    let v = v.as_pointer();
+    return ((CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).read())
+        + (CxxVector::element(((v).clone()).bind_lvalue(), 1_usize).read()));
 }
 pub fn is_less_12(o: libcc2rs::StrongOrdering) -> bool {
     let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(o));
@@ -103,35 +104,43 @@ fn main_0() -> i32 {
     ({ handler.call(2) });
     ({ handler.call(3) });
     assert!((total_7.with(|rc| *rc.borrow()) == 5));
-    let mut pf: FnPtr<fn((Value<i32>, Value<i32>)) -> i32> =
-        FnPtr::<fn((Value<i32>, Value<i32>)) -> i32>::new(pair_sum_9);
-    assert!((({ pf.call((Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))),) }) == 3));
-    let mut sf: FnPtr<fn(Vec<i8>) -> usize> = FnPtr::<fn(Vec<i8>) -> usize>::new(string_size_10);
+    let mut pf: FnPtr<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32> =
+        FnPtr::<fn(ParameterObject<(Value<i32>, Value<i32>)>) -> i32>::new(pair_sum_9);
     assert!(
         (({
-            sf.call({
+            let _arg0: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(1)),
+                Rc::new(RefCell::new(2)),
+            )));
+            pf.call(ParameterObject::bind(_arg0.as_pointer()))
+        }) == 3)
+    );
+    let mut sf: FnPtr<fn(ParameterObject<Vec<i8>>) -> usize> =
+        FnPtr::<fn(ParameterObject<Vec<i8>>) -> usize>::new(string_size_10);
+    assert!(
+        (({
+            let _arg0: Value<Vec<i8>> = Rc::new(RefCell::new({
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
                 __bytes.push(0);
                 __bytes
-            })
+            }));
+            sf.call(ParameterObject::bind(_arg0.as_pointer()))
         }) == 3_usize)
     );
-    let mut vf: FnPtr<fn(CxxVector<i32>) -> i32> =
-        FnPtr::<fn(CxxVector<i32>) -> i32>::new(vector_sum_11);
+    let mut vf: FnPtr<fn(ParameterObject<CxxVector<i32>>) -> i32> =
+        FnPtr::<fn(ParameterObject<CxxVector<i32>>) -> i32>::new(vector_sum_11);
     assert!(
         (({
-            vf.call({
-                let __v: Value<CxxVector<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Constructor::constructor(
-                    (__v.as_pointer()),
-                    (
-                        (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                            .bind_parameter_object(),
-                    ),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+            let _arg0: Value<CxxVector<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Constructor::constructor(
+                (_arg0.as_pointer()),
+                (
+                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
+                        .bind_parameter_object(),
+                ),
+            );
+            vf.call(ParameterObject::bind(_arg0.as_pointer()))
         }) == 3)
     );
     let mut of: FnPtr<fn(libcc2rs::StrongOrdering) -> bool> =

@@ -6,9 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(mut u: Option<Value<i32>>) -> Option<Value<i32>> {
-    u.as_pointer().write(10);
-    return u.take();
+pub fn fn_0(__return: Ptr<Option<Value<i32>>>, u: ParameterObject<Option<Value<i32>>>) {
+    let u = u.as_pointer();
+    ({ (*u.upgrade().deref()).as_pointer() }).write(10);
+    __return.write(u.with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -25,7 +27,18 @@ fn main_0() -> i32 {
         f = Some(Rc::new(RefCell::new(9))).take();
     };
     {
-        f = ({ fn_0(f.take()) }).take();
+        let __tmp_0: Value<Option<Value<i32>>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            f = ({
+                ({
+                    let _u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(f.take()));
+                    fn_0(__tmp_0.as_pointer(), ParameterObject::bind(_u.as_pointer()))
+                });
+                __tmp_0.as_pointer()
+            })
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        }
     };
     assert!(((f.as_pointer().read()) == 10));
     return 0;

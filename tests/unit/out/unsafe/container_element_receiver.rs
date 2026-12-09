@@ -42,11 +42,9 @@ pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
             (&mut { CxxVector::end_const((v).bind_lvalue_const()) }).bind_lvalue_const(),
         ) {
             'for_body: {
-                total += (*it.iter_deref());
+                total += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             }
-            {
-                it.iter_inc();
-            };
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
     return ((total) + (*CxxVector::at_const((v).bind_lvalue_const(), 0_usize)));
@@ -93,14 +91,20 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3: i32;
         assert!(
-            ((*CxxVector::begin(
-                ({
-                    __tmp_3 = 1;
-                    &mut (*m.subscript_move(&mut __tmp_3, || ZeroInitialization::zero_init()))
+            ((*Indirection::indirection(
+                (&mut {
+                    CxxVector::begin(
+                        ({
+                            __tmp_3 = 1;
+                            &mut (*m
+                                .subscript_move(&mut __tmp_3, || ZeroInitialization::zero_init()))
+                        })
+                        .bind_lvalue(),
+                    )
                 })
-                .bind_lvalue()
+                    .bind_lvalue_const()
             )
-            .iter_deref())
+            .as_ptr())
                 == (8))
         )
     };

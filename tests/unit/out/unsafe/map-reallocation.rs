@@ -19,9 +19,10 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     (*m.subscript(&sentinel, || 0_i32)) = sentinel;
     let mut it: BidirectionalIterator<(i32, i32)> = m.find(&sentinel);
-    let mut p: *mut i32 = (&mut (*it.iter_deref()).1 as *mut i32);
+    let mut p: *mut i32 =
+        (&mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1 as *mut i32);
     assert!(
-        (((*it.iter_deref()).1) == (sentinel))
+        (((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1) == (sentinel))
             && (!(c"iterator does not have correct value before insert".as_ptr()).is_null())
     );
     assert!(
@@ -47,25 +48,26 @@ unsafe fn main_0() -> i32 {
         }
     }
     assert!(
-        (((*it.iter_deref()).1) != (0))
+        (((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1) != (0))
             && (!(c"in refcount, iterator points to index 0 instead of sentinel".as_ptr())
                 .is_null())
     );
     assert!(
-        (((*it.iter_deref()).1) == (sentinel))
+        (((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1) == (sentinel))
             && (!(c"iterator does not have correct value after insert".as_ptr()).is_null())
     );
     assert!(
         ((*p) == (sentinel))
             && (!(c"pointer does not have correct value after insert".as_ptr()).is_null())
     );
-    (*it.iter_deref()).1 = 57005;
+    (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1 = 57005;
     assert!(((*m.subscript(&sentinel, || 0_i32)) == (57005)));
     assert!(((*p) == (57005)));
     assert!(((m.len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;
-    'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
-        let pair: *mut (i32, i32) = &mut (*__begin1.iter_deref());
+    'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        let pair: *mut (i32, i32) =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         assert!((((*pair).0) > (prev)));
         prev = (*pair).0;
     }

@@ -150,11 +150,20 @@ pub unsafe fn order_physical_2() {
     let mut ps: [*mut i32; 4] = [py, qx, px, qy];
     {
         let mut __tmp_0 = { ps.as_mut_ptr() };
-        let __n = ps.as_mut_ptr().offset((4) as isize).iter_distance(&__tmp_0);
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&ps.as_mut_ptr().offset((4) as isize)).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut *mut i32 {
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const *mut i32;
-            let __b = __tmp_0.iter_at(__y) as *const *mut i32;
+            let __a = __at(__x) as *const *mut i32;
+            let __b = __at(__y) as *const *mut i32;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -166,10 +175,10 @@ pub unsafe fn order_physical_2() {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(

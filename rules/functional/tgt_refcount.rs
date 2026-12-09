@@ -3,7 +3,7 @@
 
 use libcc2rs::*;
 
-fn t1<T1>() -> Ptr<T1> {
+fn t1<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 

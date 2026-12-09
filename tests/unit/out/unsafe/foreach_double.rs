@@ -21,55 +21,60 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 2).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 3).bind_rvalue());
     let mut square: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut e1: i32 = (*__begin1.iter_deref());
-        'loop_: for __begin2 in IterRange::new(
+        let mut e1: i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let mut e2: i32 = (*__begin2.iter_deref());
+            let mut e2: i32 = (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             square += ((e1) * (e2));
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *mut i32 = &mut (*__begin1.iter_deref());
-        'loop_: for __begin2 in IterRange::new(
+        let e1: *mut i32 =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *const i32 = &(*__begin2.iter_deref());
+            let e2: *const i32 =
+                &(*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *const i32 = &(*__begin1.iter_deref());
-        'loop_: for __begin2 in IterRange::new(
+        let e1: *const i32 = &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *mut i32 = &mut (*__begin2.iter_deref());
+            let e2: *mut i32 =
+                &mut (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let e1: *mut i32 = &mut (*__begin1.iter_deref());
-        'loop_: for __begin2 in IterRange::new(
+        let e1: *mut i32 =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((&mut v).bind_lvalue()),
             CxxVector::end((&mut v).bind_lvalue()),
         ) {
-            let e2: *mut i32 = &mut (*__begin2.iter_deref());
+            let e2: *mut i32 =
+                &mut (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             square += ((*e1) * (*e2));
         }
     }
@@ -88,16 +93,18 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v3))
     });
     CxxVector::push_back_rvalue((&mut m).bind_lvalue(), (&mut v3).bind_rvalue());
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut m).bind_lvalue()),
         CxxVector::end((&mut m).bind_lvalue()),
     ) {
-        let row: *mut CxxVector<i32> = &mut (*__begin1.iter_deref());
-        'loop_: for __begin2 in IterRange::new(
+        let row: *mut CxxVector<i32> =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((row).bind_lvalue()),
             CxxVector::end((row).bind_lvalue()),
         ) {
-            let col: *mut i32 = &mut (*__begin2.iter_deref());
+            let col: *mut i32 =
+                &mut (*Indirection::indirection((__begin2).bind_lvalue_const()).as_ptr());
             square += (*col);
         }
     }

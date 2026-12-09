@@ -687,6 +687,16 @@ impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Const<T> {
     type Pointer = *const T;
 }
 
+impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Volatile<T> {
+    type Object = T;
+    type Pointer = *mut T;
+}
+
+impl<T: crate::ZeroInitializationUnsafe> CvUnsafe for Const<Volatile<T>> {
+    type Object = T;
+    type Pointer = *const T;
+}
+
 pub struct PointerUnsafe<T: CvUnsafe>(*mut T::Object);
 
 impl<T: CvUnsafe> PointerUnsafe<T> {
@@ -860,6 +870,34 @@ pub trait AddLvalueReference {
 
 pub trait AddRvalueReference {
     type Type;
+}
+
+pub trait RemoveCvref {
+    type Type;
+}
+
+impl<T: Cv> RemoveCvref for LvalueRef<T> {
+    type Type = T::Object;
+}
+
+impl<T: Cv> RemoveCvref for RvalueRef<T> {
+    type Type = T::Object;
+}
+
+impl<T> RemoveCvref for ParameterObject<T> {
+    type Type = T;
+}
+
+impl<T: CvUnsafe> RemoveCvref for LvalueRefUnsafe<T> {
+    type Type = T::Object;
+}
+
+impl<T: CvUnsafe> RemoveCvref for RvalueRefUnsafe<T> {
+    type Type = T::Object;
+}
+
+impl<T> RemoveCvref for ParameterObjectUnsafe<T> {
+    type Type = T;
 }
 
 impl<T: Cv> AddLvalueReference for LvalueRef<T> {

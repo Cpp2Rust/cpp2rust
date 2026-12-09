@@ -6,16 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn make_std_pair_0(mut x: i32) -> (Value<i32>, Value<bool>) {
-    return (Rc::new(RefCell::new(x)), Rc::new(RefCell::new((x > 0))));
+pub fn make_std_pair_0(__return: Ptr<(Value<i32>, Value<bool>)>, mut x: i32) {
+    __return.write((Rc::new(RefCell::new(x)), Rc::new(RefCell::new((x > 0)))));
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let __decomp_1: Value<(Value<i32>, Value<bool>)> =
-        Rc::new(RefCell::new(({ make_std_pair_0(5) })));
+    object!(__decomp_1, (Value<i32>, Value<bool>), |__decomp_1| ({
+        make_std_pair_0(__decomp_1.clone(), 5)
+    }));
     let value: Ptr<i32> = ({ (*__decomp_1.borrow()).get_value::<0>().as_pointer() });
     let positive: Ptr<bool> = ({ (*__decomp_1.borrow()).get_value::<1>().as_pointer() });
     assert!(((value.read()) == 5));

@@ -32,11 +32,14 @@ impl TestAllocator_double_ {
         p.delete();
     }
 }
-pub fn copy_0(copy_vector: CxxVector<i32, TestAllocator_int_>) {
-    let copy_vector: Value<CxxVector<i32, TestAllocator_int_>> = Rc::new(RefCell::new(copy_vector));
+pub fn copy_0(copy_vector: ParameterObject<CxxVector<i32, TestAllocator_int_>>) {
+    let copy_vector = copy_vector.as_pointer();
 }
-pub fn fn_1(v: Ptr<CxxVector<i32, TestAllocator_int_>>, v3: CxxVector<i32, TestAllocator_int_>) {
-    let v3: Value<CxxVector<i32, TestAllocator_int_>> = Rc::new(RefCell::new(v3));
+pub fn fn_1(
+    v: Ptr<CxxVector<i32, TestAllocator_int_>>,
+    v3: ParameterObject<CxxVector<i32, TestAllocator_int_>>,
+) {
+    let v3 = v3.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(20));
         CxxVector::push_back_rvalue(
@@ -45,7 +48,7 @@ pub fn fn_1(v: Ptr<CxxVector<i32, TestAllocator_int_>>, v3: CxxVector<i32, TestA
         )
     });
     let mut x: i32 = 0_i32;
-    let mut v4: Ptr<CxxVector<i32, TestAllocator_int_>> = (v3.as_pointer());
+    let mut v4: Ptr<CxxVector<i32, TestAllocator_int_>> = (v3).clone();
     object!(v2, CxxVector<i32, TestAllocator_int_> , |v2| DefaultConstructible::default_constructor((v2.clone())) );
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
@@ -71,7 +74,7 @@ pub fn fn_1(v: Ptr<CxxVector<i32, TestAllocator_int_>>, v3: CxxVector<i32, TestA
     x = (CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).read());
     CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).write(1);
     CxxVector::element(
-        (if true { (v3.as_pointer()) } else { (v).clone() }).bind_lvalue(),
+        (if true { (v3).clone() } else { (v).clone() }).bind_lvalue(),
         0_usize,
     )
     .write(7);
@@ -81,8 +84,8 @@ pub fn fn_1(v: Ptr<CxxVector<i32, TestAllocator_int_>>, v3: CxxVector<i32, TestA
     assert!(((CxxVector::element(((v).clone()).bind_lvalue(), 1_usize).read()) == 5));
     assert!(((CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).read()) == 6));
     assert!(((CxxVector::back(((v).clone()).bind_lvalue()).read()) == 20));
-    assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 7));
-    assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 13));
+    assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 0_usize).read()) == 7));
+    assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 1_usize).read()) == 13));
     ({
         let __tmp_4: Value<i32> = Rc::new(RefCell::new(20));
         CxxVector::push_back_rvalue(
@@ -141,10 +144,19 @@ fn main_0() -> i32 {
         )
     });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
-    CxxVector::erase(
-        (v2.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<i32>>::from(CxxVector::begin((v2.as_pointer()).bind_lvalue())),
-    );
+    CxxVector::erase((v2.as_pointer()).bind_lvalue(), {
+        let __v: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (__v.as_pointer()),
+            (Rc::new(RefCell::new(CxxVector::begin(
+                (v2.as_pointer()).bind_lvalue(),
+            )))
+            .as_pointer())
+            .bind_lvalue_const(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).read()) == 3));
@@ -152,20 +164,30 @@ fn main_0() -> i32 {
         let __tmp_9: Value<i32> = Rc::new(RefCell::new(100));
         CxxVector::insert_rvalue(
             (v2.as_pointer()).bind_lvalue(),
-            <RandomAccessIterator<i32>>::from(CxxVector::begin((v2.as_pointer()).bind_lvalue())),
+            {
+                let __v: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    (Rc::new(RefCell::new(CxxVector::begin(
+                        (v2.as_pointer()).bind_lvalue(),
+                    )))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
             (__tmp_9.as_pointer()).bind_rvalue(),
         )
     });
     ({
-        copy_0({
-            let __v: Value<CxxVector<i32, TestAllocator_int_>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (v2.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _copy_vector: Value<CxxVector<i32, TestAllocator_int_>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (_copy_vector.as_pointer()),
+            (v2.as_pointer()).bind_lvalue_const(),
+        );
+        copy_0(ParameterObject::bind(_copy_vector.as_pointer()))
     });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 100));
@@ -298,15 +320,13 @@ fn main_0() -> i32 {
         )
     });
     ({
-        fn_1(v7.as_pointer(), {
-            let __v: Value<CxxVector<i32, TestAllocator_int_>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (v8.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _v3: Value<CxxVector<i32, TestAllocator_int_>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (_v3.as_pointer()),
+            (v8.as_pointer()).bind_lvalue_const(),
+        );
+        fn_1(v7.as_pointer(), ParameterObject::bind(_v3.as_pointer()))
     });
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     object!(v9, CxxVector<u32>, |v9| {

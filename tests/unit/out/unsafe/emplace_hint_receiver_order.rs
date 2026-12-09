@@ -53,11 +53,22 @@ unsafe fn main_0() -> i32 {
                             )
                         };
                         let mut __tmp_1 = {
-                            <BidirectionalIterator<(i32, CxxVector<i32>)>>::from(hint_1(
-                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                (&mut v as *mut CxxVector<i32>),
-                                (&mut b as *mut i32),
-                            ))
+                            {
+                                let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
+                                    ZeroInitialization::zero_init();
+                                CopyConstructible::copy_constructor(
+                                    (&raw mut __v),
+                                    (&mut {
+                                        hint_1(
+                                            (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                            (&mut v as *mut CxxVector<i32>),
+                                            (&mut b as *mut i32),
+                                        )
+                                    })
+                                        .bind_lvalue_const(),
+                                );
+                                __v
+                            }
                         };
                         let mut __tmp_2 = { (1, (v).clone()) };
                         let _ = (__tmp_1).clone();
@@ -65,11 +76,22 @@ unsafe fn main_0() -> i32 {
                     };
                 } else {
                     {
-                        let _ = <BidirectionalIterator<(i32, CxxVector<i32>)>>::from(hint_1(
-                            (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                            (&mut v as *mut CxxVector<i32>),
-                            (&mut b as *mut i32),
-                        ));
+                        let _ = {
+                            let mut __v: BidirectionalIterator<(i32, CxxVector<i32>)> =
+                                ZeroInitialization::zero_init();
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __v),
+                                (&mut {
+                                    hint_1(
+                                        (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                        (&mut v as *mut CxxVector<i32>),
+                                        (&mut b as *mut i32),
+                                    )
+                                })
+                                    .bind_lvalue_const(),
+                            );
+                            __v
+                        };
                         m.emplace((1, (v).clone())).0
                     };
                 }

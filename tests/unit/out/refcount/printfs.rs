@@ -6,14 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(mut v: Vec<i8>) -> Vec<i8> {
-    return {
-        let mut r = (v).clone();
+pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
+    let v = v.as_pointer();
+    __return.write({
+        let mut r = ({ (*v.upgrade().deref()).clone() });
         r.pop();
         Ptr::<i8>::from_string_literal(b" str").with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
-    };
+    });
+    return;
 }
 pub fn fn2_1(v: Ptr<Vec<i8>>) -> Ptr<Vec<i8>> {
     return (v).clone();
@@ -71,19 +73,24 @@ fn main_0() -> i32 {
         __bytes
     }));
     printf!(b"%s\n", s.decay());
-    printf!(
-        b"%s\n",
-        Rc::new(RefCell::new(
-            ({
-                fn_0({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                })
-            })
-        ))
-        .decay()
-    );
+    {
+        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        printf!(
+            b"%s\n",
+            {
+                ({
+                    let _v: Value<Vec<i8>> = Rc::new(RefCell::new({
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    }));
+                    fn_0(__tmp_1.as_pointer(), ParameterObject::bind(_v.as_pointer()))
+                });
+                __tmp_1.as_pointer()
+            }
+            .decay()
+        )
+    };
     printf!(b"%s\n", ({ fn2_1(s.as_pointer(),) }).decay());
     ({
         log_to_2(

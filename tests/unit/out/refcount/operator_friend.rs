@@ -20,7 +20,7 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-comparisons!(
+operators!(
     Defaulted,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
@@ -48,7 +48,7 @@ pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
 }
-comparisons!(
+operators!(
     DefaultedOrd,
     is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
@@ -85,11 +85,14 @@ pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
-comparisons!(
+operators!(
     Inline,
     is_equal = |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
+    addition = |__return, __lhs, __rhs| -> Inline {
+        __return.write(({ operator_add_5((__lhs).clone(), (__rhs).clone()) }));
+    },
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -99,7 +102,7 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-comparisons!(
+operators!(
     OutOfLine,
     is_equal = |__lhs, __rhs| { ({ operator_eq_6((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ operator_ne_7((__lhs).clone(), (__rhs).clone(),) }) },
@@ -127,7 +130,7 @@ pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
 }
-comparisons!(
+operators!(
     Tmpl_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_8((__lhs).clone(), (__rhs).clone(),) }) },
@@ -147,7 +150,7 @@ pub struct Tmpl_long_ {
     #[offset(0)]
     pub v: i64,
 }
-comparisons!(
+operators!(
     Tmpl_long_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_11((__lhs).clone(), (__rhs).clone(),) }) },
@@ -164,7 +167,7 @@ pub struct TmplDefaulted_int_ {
     #[offset(0)]
     pub v: i32,
 }
-comparisons!(
+operators!(
     TmplDefaulted_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },

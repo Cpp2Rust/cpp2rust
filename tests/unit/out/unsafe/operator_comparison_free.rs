@@ -14,7 +14,7 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({
@@ -53,7 +53,7 @@ comparisons!(
         })
     },
 );
-comparisons!(
+operators!(
     S,
     i32,
     is_less = |__lhs, __rhs| {
@@ -63,7 +63,7 @@ comparisons!(
         })
     },
 );
-comparisons!(
+operators!(
     i32,
     S,
     is_less = |__lhs, __rhs| {
@@ -104,7 +104,7 @@ pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
 pub struct V {
     pub v: i32,
 }
-comparisons!(
+operators!(
     V,
     is_equal = |__lhs, __rhs| {
         ({
