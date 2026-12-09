@@ -3026,10 +3026,11 @@ GetMemberTypedef(const clang::CXXRecordDecl *decl, llvm::StringRef name) {
   return nullptr;
 }
 
-static bool HasMemberFunction(const clang::CXXRecordDecl *decl,
-                              llvm::StringRef name) {
+static bool HasDefinedMemberFunction(const clang::CXXRecordDecl *decl,
+                                     llvm::StringRef name) {
   for (auto *found : decl->lookup(&decl->getASTContext().Idents.get(name))) {
-    if (clang::isa<clang::FunctionDecl, clang::FunctionTemplateDecl>(found)) {
+    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(found);
+        function && function->isDefined()) {
       return true;
     }
   }
@@ -3059,8 +3060,8 @@ static bool GetAllocatorFact(clang::Sema &sema,
 
 bool IsCpp17Allocator(const clang::CXXRecordDecl *decl) {
   return GetMemberTypedef(decl, "value_type") &&
-         HasMemberFunction(decl, "allocate") &&
-         HasMemberFunction(decl, "deallocate");
+         HasDefinedMemberFunction(decl, "allocate") &&
+         HasDefinedMemberFunction(decl, "deallocate");
 }
 
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
