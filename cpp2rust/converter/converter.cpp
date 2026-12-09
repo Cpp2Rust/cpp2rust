@@ -4857,8 +4857,7 @@ void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
     auto type = ToString(destroyed_type);
     bool is_const = destroyed_type.isConstQualified();
     StrCat(std::format(
-        R"(
-        ::std::mem::drop(Box::from_raw(
+        R"(::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts{0}({1},
             libcc2rs::malloc_usable_size({1} as *mut ::libc::c_void) /
             ::std::mem::size_of::<{2}>()){3})))",

@@ -251,10 +251,10 @@ fn f96<T1: 'static, T2: 'static>(
     CxxVector::end_const(a0)
 }
 
-fn f97<T1: 'static, T2: 'static>(
-    a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: LvalueRef<CxxVector<T1, T2>>,
-) {
+fn f97<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: LvalueRef<CxxVector<T1, T2>>)
+where
+    CxxVector<T1, T2>: Swappable,
+{
     Swappable::swap(a0, a1)
 }
 
@@ -305,7 +305,10 @@ fn f102<
 fn f103<T1: Destructible + ByteRepr, T2: Cpp17Allocator<ValueType = T1, SizeType = usize>>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
-) -> Ptr<CxxVector<T1, T2>> {
+) -> Ptr<CxxVector<T1, T2>>
+where
+    CxxVector<T1, T2>: MoveAssignable,
+{
     MoveAssignable::move_assign(a0.as_pointer(), a1)
 }
 
@@ -321,7 +324,10 @@ fn f105<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> Ptr<CxxVector<T1, T2>> {
+) -> Ptr<CxxVector<T1, T2>>
+where
+    CxxVector<T1, T2>: CopyAssignable,
+{
     CopyAssignable::copy_assign(a0.as_pointer(), a1)
 }
 

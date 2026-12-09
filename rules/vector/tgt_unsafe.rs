@@ -260,7 +260,10 @@ unsafe fn f96<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessIt
     CxxVector::end_const(a0)
 }
 
-unsafe fn f97<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: LvalueRef<CxxVector<T1, T2>>) {
+unsafe fn f97<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: LvalueRef<CxxVector<T1, T2>>)
+where
+    CxxVector<T1, T2>: Swappable,
+{
     Swappable::swap(a0, a1)
 }
 
@@ -314,7 +317,10 @@ unsafe fn f103<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
-) -> &'a mut CxxVector<T1, T2> {
+) -> &'a mut CxxVector<T1, T2>
+where
+    CxxVector<T1, T2>: MoveAssignable,
+{
     MoveAssignable::move_assign(a0.as_ptr(), a1);
     &mut *a0.as_ptr()
 }
@@ -330,7 +336,10 @@ unsafe fn f105<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> &'a mut CxxVector<T1, T2> {
+) -> &'a mut CxxVector<T1, T2>
+where
+    CxxVector<T1, T2>: CopyAssignable,
+{
     CopyAssignable::copy_assign(a0.as_ptr(), a1);
     &mut *a0.as_ptr()
 }
