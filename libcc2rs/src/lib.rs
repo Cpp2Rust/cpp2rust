@@ -60,6 +60,9 @@ pub use constructor::{
     TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
 };
 
+mod allocator;
+pub use allocator::{Cpp17Allocator, Cpp17AllocatorUnsafe};
+
 mod type_traits;
 pub use type_traits::{
     BoolConstant, Conditional, Conjunction, FalseType, IsCopyConstructible,
@@ -145,15 +148,15 @@ pub use format::*;
 
 pub use libcc2rs_macros::{
     ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, CppRecord,
-    CppRecordUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
-    DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
-    MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial,
-    TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
-    TriviallyDefaultConstructibleUnsafe, TypeTraits, VaArg, ZeroInitialization,
-    ZeroInitializationUnsafe, assign, assign_unsafe, comparisons, comparisons_unsafe, goto,
-    goto_block, lambda, lambda_unsafe, switch,
+    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, Cpp17Allocator,
+    Cpp17AllocatorUnsafe, CppRecord, CppRecordUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
+    DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
+    Swappable, SwappableUnsafe, Trivial, TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
+    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TypeTraits, VaArg,
+    ZeroInitialization, ZeroInitializationUnsafe, assign, assign_unsafe, comparisons,
+    comparisons_unsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart
@@ -180,6 +183,7 @@ pub mod unsafe_model {
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
+    pub use crate::Cpp17AllocatorUnsafe as Cpp17Allocator;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
     pub use crate::Cpp17MoveInsertableUnsafe as Cpp17MoveInsertable;
     pub use crate::CppBidirectionalIteratorUnsafe as CppBidirectionalIterator;
@@ -188,8 +192,8 @@ pub mod unsafe_model {
     pub use crate::CppRandomAccessIteratorUnsafe as CppRandomAccessIterator;
     pub use crate::CppRecordUnsafe as CppRecord;
     pub use crate::CvUnsafe as Cv;
+    pub use crate::CxxAllocatorUnsafe as CxxAllocator;
     pub use crate::CxxInitializerListUnsafe as CxxInitializerList;
-    pub use crate::CxxStdAllocatorUnsafe as CxxStdAllocator;
     pub use crate::CxxVectorUnsafe as CxxVector;
     pub use crate::DefaultConstructibleUnsafe as DefaultConstructible;
     pub use crate::DefaultInitializableUnsafe as DefaultInitializable;

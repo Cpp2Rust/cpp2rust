@@ -187,9 +187,9 @@ pub unsafe fn size_t_in_rules_3() {
     );
     object!(v2, CxxVector<u64>, |v2| {
         Constructor::constructor((v2), ());
-        CxxVector::<u64, CxxStdAllocator<u64>>::insert_iterators(
+        CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
             (v2).bind_lvalue(),
-            CxxVector::<u64, CxxStdAllocator<u64>>::end((v2).bind_lvalue()),
+            CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
             |__dst, __src| {

@@ -223,9 +223,9 @@ unsafe fn main_0() -> i32 {
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
     object!(v9, CxxVector<u32>, |v9| {
         Constructor::constructor((v9), ());
-        CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
+        CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
             (v9).bind_lvalue(),
-            CxxVector::<u32, CxxStdAllocator<u32>>::end((v9).bind_lvalue()),
+            CxxVector::<u32, CxxAllocator<u32>>::end((v9).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
             |__dst, __src| {
@@ -242,9 +242,9 @@ unsafe fn main_0() -> i32 {
     );
     object!(v10, CxxVector<u64>, |v10| {
         Constructor::constructor((v10), ());
-        CxxVector::<u64, CxxStdAllocator<u64>>::insert_iterators(
+        CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
             (v10).bind_lvalue(),
-            CxxVector::<u64, CxxStdAllocator<u64>>::end((v10).bind_lvalue()),
+            CxxVector::<u64, CxxAllocator<u64>>::end((v10).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
             |__dst, __src| {
@@ -261,9 +261,9 @@ unsafe fn main_0() -> i32 {
     );
     object!(v11, CxxVector<i32>, |v11| {
         Constructor::constructor((v11), ());
-        CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+        CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
             (v11).bind_lvalue(),
-            CxxVector::<i32, CxxStdAllocator<i32>>::end((v11).bind_lvalue()),
+            CxxVector::<i32, CxxAllocator<i32>>::end((v11).bind_lvalue()),
             src.as_mut_ptr(),
             src.as_mut_ptr().offset((3) as isize),
             |__dst, __src| {
@@ -281,9 +281,9 @@ unsafe fn main_0() -> i32 {
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
     object!(v12, CxxVector<u32>, |v12| {
         Constructor::constructor((v12), ());
-        CxxVector::<u32, CxxStdAllocator<u32>>::insert_iterators(
+        CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
             (v12).bind_lvalue(),
-            CxxVector::<u32, CxxStdAllocator<u32>>::end((v12).bind_lvalue()),
+            CxxVector::<u32, CxxAllocator<u32>>::end((v12).bind_lvalue()),
             src1.as_ptr(),
             src1.as_ptr().add(src1.len()),
             |__dst, __src| {
@@ -303,9 +303,9 @@ unsafe fn main_0() -> i32 {
     let mut len: usize = 5_usize;
     object!(v13, CxxVector<u8>, |v13| {
         Constructor::constructor((v13), ());
-        CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+        CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
             (v13).bind_lvalue(),
-            CxxVector::<u8, CxxStdAllocator<u8>>::end((v13).bind_lvalue()),
+            CxxVector::<u8, CxxAllocator<u8>>::end((v13).bind_lvalue()),
             start,
             start.offset((len) as isize),
             |__dst, __src| {

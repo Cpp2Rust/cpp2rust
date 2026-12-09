@@ -60,9 +60,9 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         (dest).bind_lvalue(),
         (temporary!(CxxVector<u8>, |__this| {
             Constructor::constructor((__this), ());
-            CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+            CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                 (__this).bind_lvalue(),
-                CxxVector::<u8, CxxStdAllocator<u8>>::end((__this).bind_lvalue()),
+                CxxVector::<u8, CxxAllocator<u8>>::end((__this).bind_lvalue()),
                 head.as_mut_ptr(),
                 head.as_mut_ptr().offset((3) as isize),
                 |__dst, __src| {
@@ -96,9 +96,9 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
             {
                 Constructor::constructor((&raw mut __v), ());
-                CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+                CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                     (&raw mut __v).bind_lvalue(),
-                    CxxVector::<u8, CxxStdAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
+                    CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     head.as_mut_ptr(),
                     head.as_mut_ptr().offset((3) as isize),
                     |__dst, __src| {
@@ -351,9 +351,9 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
             {
                 Constructor::constructor((&raw mut __v), ());
-                CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+                CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                     (&raw mut __v).bind_lvalue(),
-                    CxxVector::<u8, CxxStdAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
+                    CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     p,
                     p.offset((3) as isize),
                     |__dst, __src| {
@@ -437,9 +437,9 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
             {
                 Constructor::constructor((&raw mut __v), ());
-                CxxVector::<u8, CxxStdAllocator<u8>>::insert_iterators(
+                CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                     (&raw mut __v).bind_lvalue(),
-                    CxxVector::<u8, CxxStdAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
+                    CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue()),
                     p,
                     p.offset((3) as isize),
                     |__dst, __src| {

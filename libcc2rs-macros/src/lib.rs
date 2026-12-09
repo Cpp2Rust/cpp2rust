@@ -3,6 +3,7 @@
 
 use proc_macro::TokenStream;
 
+mod allocator;
 mod assign;
 mod byte_repr;
 mod comparisons;
@@ -433,4 +434,32 @@ pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
 #[proc_macro_derive(TypeTraits, attributes(is_nothrow_move_constructible))]
 pub fn derive_type_traits(input: TokenStream) -> TokenStream {
     type_traits::expand(input)
+}
+
+#[proc_macro_derive(
+    Cpp17Allocator,
+    attributes(
+        value_type,
+        propagate_on_container_copy_assignment,
+        propagate_on_container_move_assignment,
+        propagate_on_container_swap,
+        is_always_equal
+    )
+)]
+pub fn derive_cpp17_allocator(input: TokenStream) -> TokenStream {
+    allocator::expand(input, false)
+}
+
+#[proc_macro_derive(
+    Cpp17AllocatorUnsafe,
+    attributes(
+        value_type,
+        propagate_on_container_copy_assignment,
+        propagate_on_container_move_assignment,
+        propagate_on_container_swap,
+        is_always_equal
+    )
+)]
+pub fn derive_cpp17_allocator_unsafe(input: TokenStream) -> TokenStream {
+    allocator::expand(input, true)
 }

@@ -14,6 +14,7 @@
 #include <clang/Basic/Version.h>
 #include <clang/Lex/Lexer.h>
 #include <clang/Sema/Initialization.h>
+#include <clang/Sema/Lookup.h>
 #include <clang/Sema/Sema.h>
 #include <llvm/Support/ConvertUTF.h>
 #include <llvm/Support/ErrorHandling.h>
@@ -3013,6 +3014,76 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
   auto result = sema.BuildTypeTrait(kind, {}, args, {});
   assert(result.isUsable());
   return clang::cast<clang::TypeTraitExpr>(result.get())->getBoolValue();
+}
+
+static const clang::TypedefNameDecl *
+GetMemberTypedef(const clang::CXXRecordDecl *decl, llvm::StringRef name) {
+  for (auto *found : decl->lookup(&decl->getASTContext().Idents.get(name))) {
+    if (auto *type = clang::dyn_cast<clang::TypedefNameDecl>(found)) {
+      return type;
+    }
+  }
+  return nullptr;
+}
+
+static bool HasMemberFunction(const clang::CXXRecordDecl *decl,
+                              llvm::StringRef name) {
+  for (auto *found : decl->lookup(&decl->getASTContext().Idents.get(name))) {
+    if (clang::isa<clang::FunctionDecl, clang::FunctionTemplateDecl>(found)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool GetAllocatorFact(clang::Sema &sema,
+                             const clang::CXXRecordDecl *decl,
+                             llvm::StringRef name, bool fallback) {
+  auto *member = GetMemberTypedef(decl, name);
+  if (!member) {
+    return fallback;
+  }
+  auto type = member->getUnderlyingType();
+  auto loc = member->getLocation();
+  [[maybe_unused]] bool complete = sema.isCompleteType(loc, type);
+  assert(complete);
+  clang::LookupResult result(sema, &sema.getASTContext().Idents.get("value"),
+                             loc, clang::Sema::LookupMemberName);
+  sema.LookupQualifiedName(result, type->getAsCXXRecordDecl());
+  auto *value = result.getAsSingle<clang::VarDecl>();
+  assert(value);
+  auto *evaluated = value->evaluateValue();
+  assert(evaluated);
+  return evaluated->getInt().getBoolValue();
+}
+
+bool IsCpp17Allocator(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
+  return GetMemberTypedef(decl, "value_type") &&
+         HasMemberFunction(decl, "allocate") &&
+         HasMemberFunction(decl, "deallocate") &&
+         GetRecordComparisons(sema, decl).self.Has(kCpp17EqualityComparable);
+}
+
+clang::QualType GetAllocatorValueType(const clang::CXXRecordDecl *decl) {
+  return GetMemberTypedef(decl, "value_type")->getUnderlyingType();
+}
+
+std::vector<const char *>
+GetTrueAllocatorFacts(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
+  auto is_empty =
+      EvaluateTypeTrait(sema, clang::UTT_IsEmpty,
+                        {sema.getASTContext().getCanonicalTagType(decl)});
+  std::vector<const char *> facts;
+  for (auto [name, fallback] :
+       {std::pair{"propagate_on_container_copy_assignment", false},
+        std::pair{"propagate_on_container_move_assignment", false},
+        std::pair{"propagate_on_container_swap", false},
+        std::pair{"is_always_equal", is_empty}}) {
+    if (GetAllocatorFact(sema, decl, name, fallback)) {
+      facts.push_back(name);
+    }
+  }
+  return facts;
 }
 
 clang::Expr *GetCallee(clang::CallExpr *expr) {

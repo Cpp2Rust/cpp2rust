@@ -9,22 +9,22 @@ use std::rc::Rc;
 use crate::{
     ArgRepr, AsPointer, BindTo, BindToUnsafe, ByteRepr, Const, Constructor, ConstructorUnsafe,
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17MoveInsertable,
-    Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe, CppRange,
-    CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
-    Destructible, DestructibleUnsafe, FnPtrArg, LessThanComparable, LessThanComparableUnsafe,
-    LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveIfNoexceptType,
-    MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, RvalueRef,
-    RvalueRefUnsafe, Swappable, SwappableUnsafe, Value, ZeroInitialization,
-    ZeroInitializationUnsafe, copy_constructed_unsafe, move_if_noexcept, move_if_noexcept_unsafe,
-    record_from_repr,
+    Cpp17Allocator, Cpp17AllocatorUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
+    Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
+    CppRange, CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
+    ParameterObject, ParameterObjectUnsafe, Pointer, PointerUnsafe, Ptr, RandomAccessIterator,
+    RandomAccessIteratorUnsafe, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
+    ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe, move_if_noexcept,
+    move_if_noexcept_unsafe, record_from_repr,
 };
 
 // std::allocator<T> in the refcount model.
-pub struct CxxStdAllocator<T>(PhantomData<T>);
+pub struct CxxAllocator<T>(PhantomData<T>);
 
-impl<T> ZeroInitialization for CxxStdAllocator<T> {
+impl<T> ZeroInitialization for CxxAllocator<T> {
     fn zero_init() -> Self {
         Self(PhantomData)
     }
@@ -33,7 +33,7 @@ impl<T> ZeroInitialization for CxxStdAllocator<T> {
 // std::vector<T, A> in the refcount model. The elements are in an array of
 // `cap` objects, of which the first `len` are alive and the others are zero
 // initialized. The allocator is not called yet.
-pub struct CxxVector<T, A = CxxStdAllocator<T>> {
+pub struct CxxVector<T, A = CxxAllocator<T>> {
     start: Ptr<T>,
     len: usize,
     cap: usize,
@@ -345,12 +345,54 @@ impl<T, A> crate::IsCopyConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
-impl<T> crate::IsNothrowMoveConstructible for CxxStdAllocator<T> {
+impl<T> crate::IsNothrowMoveConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
 
-impl<T> crate::IsCopyConstructible for CxxStdAllocator<T> {
+impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
+}
+
+impl<T: 'static> ByteRepr for CxxAllocator<T> {}
+
+impl<T: 'static> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
+    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
+        this.write(Self(PhantomData));
+    }
+}
+
+impl<T: 'static> Constructor<(LvalueRef<Const<Self>>,)> for CxxAllocator<T> {
+    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
+        this.write(Self(PhantomData));
+    }
+}
+
+impl<T: 'static> Cpp17EqualityComparable for CxxAllocator<T> {
+    type EqualResult = bool;
+
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        __return.write(Self::is_equal(a, b));
+    }
+
+    fn is_equal(_: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
+        true
+    }
+}
+
+impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
+    type ValueType = T;
+    type PropagateOnContainerCopyAssignment = crate::FalseType;
+    type PropagateOnContainerMoveAssignment = crate::TrueType;
+    type PropagateOnContainerSwap = crate::FalseType;
+    type IsAlwaysEqual = crate::TrueType;
+
+    fn allocate(_: LvalueRef<Self>, n: usize) -> Pointer<T> {
+        Pointer::bind(allocate(n))
+    }
+
+    fn deallocate(_: LvalueRef<Self>, p: Pointer<T>, _: usize) {
+        free(p.as_pointer());
+    }
 }
 
 // TODO: remove, once records and copies of library objects use
@@ -702,9 +744,9 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
 }
 
 // std::allocator<T> in the unsafe model.
-pub struct CxxStdAllocatorUnsafe<T>(PhantomData<T>);
+pub struct CxxAllocatorUnsafe<T>(PhantomData<T>);
 
-impl<T> ZeroInitializationUnsafe for CxxStdAllocatorUnsafe<T> {
+impl<T> ZeroInitializationUnsafe for CxxAllocatorUnsafe<T> {
     unsafe fn zero_init() -> Self {
         Self(PhantomData)
     }
@@ -713,7 +755,7 @@ impl<T> ZeroInitializationUnsafe for CxxStdAllocatorUnsafe<T> {
 // std::vector<T, A> in the unsafe model. The elements are in an allocation of
 // `cap` objects, of which the first `len` are alive and the others are
 // uninitialized. The allocator is not called yet.
-pub struct CxxVectorUnsafe<T, A = CxxStdAllocatorUnsafe<T>> {
+pub struct CxxVectorUnsafe<T, A = CxxAllocatorUnsafe<T>> {
     start: *mut T,
     len: usize,
     cap: usize,
@@ -1141,12 +1183,56 @@ impl<T, A> crate::IsCopyConstructible for CxxVectorUnsafe<T, A> {
     type Type = crate::TrueType;
 }
 
-impl<T> crate::IsNothrowMoveConstructible for CxxStdAllocatorUnsafe<T> {
+impl<T> crate::IsNothrowMoveConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
 }
 
-impl<T> crate::IsCopyConstructible for CxxStdAllocatorUnsafe<T> {
+impl<T> crate::IsCopyConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
+}
+
+impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxAllocatorUnsafe<T> {
+    unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
+        unsafe { this.write(Self(PhantomData)) }
+    }
+}
+
+impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxAllocatorUnsafe<T> {
+    unsafe fn constructor(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
+        unsafe { this.write(Self(PhantomData)) }
+    }
+}
+
+impl<T> Cpp17EqualityComparableUnsafe for CxxAllocatorUnsafe<T> {
+    type EqualResult = bool;
+
+    unsafe fn equal(
+        __return: *mut bool,
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) {
+        unsafe { __return.write(Self::is_equal(a, b)) }
+    }
+
+    unsafe fn is_equal(_: LvalueRefUnsafe<Const<Self>>, _: LvalueRefUnsafe<Const<Self>>) -> bool {
+        true
+    }
+}
+
+impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T> {
+    type ValueType = T;
+    type PropagateOnContainerCopyAssignment = crate::FalseType;
+    type PropagateOnContainerMoveAssignment = crate::TrueType;
+    type PropagateOnContainerSwap = crate::FalseType;
+    type IsAlwaysEqual = crate::TrueType;
+
+    unsafe fn allocate(_: LvalueRefUnsafe<Self>, n: usize) -> PointerUnsafe<T> {
+        PointerUnsafe::bind(allocate_unsafe(n))
+    }
+
+    unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: PointerUnsafe<T>, n: usize) {
+        unsafe { free_unsafe(p.as_ptr(), n) }
+    }
 }
 
 // TODO: remove, once records and copies of library objects use

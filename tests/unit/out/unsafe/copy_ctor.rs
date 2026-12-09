@@ -331,9 +331,9 @@ unsafe fn main_0() -> i32 {
     );
     object!(range, CxxVector<Counted>, |range| {
         Constructor::constructor((range), ());
-        CxxVector::<Counted, CxxStdAllocator<Counted>>::insert_iterators(
+        CxxVector::<Counted, CxxAllocator<Counted>>::insert_iterators(
             (range).bind_lvalue(),
-            CxxVector::<Counted, CxxStdAllocator<Counted>>::end((range).bind_lvalue()),
+            CxxVector::<Counted, CxxAllocator<Counted>>::end((range).bind_lvalue()),
             CxxVector::begin((&mut vec_).bind_lvalue()),
             CxxVector::end((&mut vec_).bind_lvalue()),
             |__dst, __src| {

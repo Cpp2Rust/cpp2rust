@@ -19,7 +19,7 @@ unsafe fn t11<T1>() -> CxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 
-unsafe fn t17<T1>() -> CxxStdAllocator<T1> {
+unsafe fn t17<T1>() -> CxxAllocator<T1> {
     ZeroInitialization::zero_init()
 }
 
@@ -44,7 +44,7 @@ fn t14<T1>() -> *const T1 {
 }
 
 unsafe fn f38(
-    ret: *mut CxxVector<bool, CxxStdAllocator<bool>>,
+    ret: *mut CxxVector<bool, CxxAllocator<bool>>,
     a0: usize,
     a1: LvalueRef<Const<bool>>,
 ) {

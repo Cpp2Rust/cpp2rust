@@ -60,9 +60,9 @@ unsafe fn main_0() -> i32 {
                             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                             {
                                 Constructor::constructor((&raw mut __v), ());
-                                CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+                                CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                                     (&raw mut __v).bind_lvalue(),
-                                    CxxVector::<i32, CxxStdAllocator<i32>>::end(
+                                    CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
                                     CxxVector::data(
@@ -106,9 +106,9 @@ unsafe fn main_0() -> i32 {
                             let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                             {
                                 Constructor::constructor((&raw mut __v), ());
-                                CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+                                CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                                     (&raw mut __v).bind_lvalue(),
-                                    CxxVector::<i32, CxxStdAllocator<i32>>::end(
+                                    CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     ),
                                     CxxVector::data(

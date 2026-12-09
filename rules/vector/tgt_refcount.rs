@@ -13,8 +13,8 @@ fn t11<T1>() -> CxxVector<T1> {
     CxxVector::zero_init()
 }
 
-fn t17<T1>() -> CxxStdAllocator<T1> {
-    CxxStdAllocator::zero_init()
+fn t17<T1>() -> CxxAllocator<T1> {
+    CxxAllocator::zero_init()
 }
 
 fn t6<T1>() -> Ptr<bool> {
@@ -33,7 +33,7 @@ fn t14<T1>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn f38(ret: Ptr<CxxVector<bool, CxxStdAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
+fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
     Constructor::constructor(ret, (a0, a1))
 }
 
