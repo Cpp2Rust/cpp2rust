@@ -73,8 +73,8 @@ fn f11(a0: Ptr<i8>) -> Ptr<i8> {
     a0
 }
 
-fn f12(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
-    RandomAccessIterator::Vec(a0)
+fn f12(ret: Ptr<RandomAccessIterator<i8>>, a0: Ptr<i8>) {
+    ret.write(RandomAccessIterator::Vec(a0))
 }
 
 fn f14(a0: &mut Vec<i8>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> &mut Vec<i8> {
@@ -85,8 +85,8 @@ fn f14(a0: &mut Vec<i8>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> &mut V
     a0
 }
 
-fn f15(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
-    RandomAccessIterator::Vec(a0.to_last())
+fn f15(ret: Ptr<RandomAccessIterator<i8>>, a0: Ptr<i8>) {
+    ret.write(RandomAccessIterator::Vec(a0.to_last()))
 }
 
 fn f16(a0: Vec<i8>, a1: Ptr<i8>) -> usize {

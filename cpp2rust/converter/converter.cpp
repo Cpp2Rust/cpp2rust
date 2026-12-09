@@ -6813,6 +6813,21 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   if (ph_ctx.needs_ptr_wrap()) {
+    // The rule may bind its parameter object to a local, so the object lives
+    // until the end of the full-expression.
+    if (arg->isPRValue() && full_expression_temporaries_ &&
+        RuleRegistry::GetParamReferenceMarker(ctx_, expr, ph_ctx.arg_idx) ==
+            TranslationRule::ReferenceMarker::kParameterObject) {
+      auto [binding, ref] = MaterializeTemp(
+          NewTempName(),
+          ctx_.getLValueReferenceType(
+              ph_ctx.implicit_convert_to.value_or(arg->getType())),
+          arg, full_expression_temporaries_);
+      if (binding.empty()) {
+        return ref;
+      }
+      return std::format("{{ {} {} }}", binding, ref);
+    }
     // A parameter object is initialized by a prvalue, and bound to.
     if (clang::isa<clang::MaterializeTemporaryExpr>(arg) ||
         (arg->isPRValue() &&

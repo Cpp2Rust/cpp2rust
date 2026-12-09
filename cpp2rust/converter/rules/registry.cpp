@@ -769,6 +769,12 @@ bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {
   }
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");
+  if (auto &params = match.rule_decl->rule.params;
+      index < params.size() &&
+      params[index].reference_marker ==
+          TranslationRule::ReferenceMarker::kParameterObject) {
+    return false;
+  }
   auto decl = match.rule_decl->decl;
   auto function = decl->getAsFunction();
   auto type =

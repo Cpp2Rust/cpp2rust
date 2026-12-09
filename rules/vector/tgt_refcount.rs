@@ -46,10 +46,11 @@ fn f47(a0: Ptr<bool>) -> bool {
 }
 
 fn f60<T1: MoveAssignable + Destructible + ZeroInitialization, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::erase(a0, a1)
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+) {
+    ret.write(CxxVector::erase(a0, a1))
 }
 
 fn f61<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
@@ -101,8 +102,11 @@ fn f71<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'sta
     CxxVector::reserve(a0, a1)
 }
 
-fn f72<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
-    CxxVector::begin(a0)
+fn f72<T1: 'static, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+) {
+    ret.write(CxxVector::begin(a0))
 }
 
 fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'static>(
@@ -125,19 +129,23 @@ fn f75<T1: Destructible + ZeroInitialization + ByteRepr, T2: 'static>(
     CxxVector::clear(a0)
 }
 
-fn f76<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
-    CxxVector::end(a0)
+fn f76<T1: 'static, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+) {
+    ret.write(CxxVector::end(a0))
 }
 
 fn f77<
     T1: Destructible + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: RvalueRef<T1>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::insert_rvalue(a0, a1, a2)
+) {
+    ret.write(CxxVector::insert_rvalue(a0, a1, a2))
 }
 
 fn f78<T1: CopyConstructible + ZeroInitialization, T2: 'static>(
@@ -152,11 +160,12 @@ fn f79<
     T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: LvalueRef<Const<T1>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::insert(a0, a1, a2)
+) {
+    ret.write(CxxVector::insert(a0, a1, a2))
 }
 
 fn f80<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
@@ -185,13 +194,15 @@ fn f92<
     T4: ByteRepr,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
-    a0: T3,
-    a1: T3,
+    a0: ParameterObject<T3>,
+    a1: ParameterObject<T3>,
 ) {
     DefaultConstructible::default_constructor(ret.clone());
+    let __pos: Value<RandomAccessIterator<T1>> =
+        Rc::new(RefCell::new(CxxVector::end(ret.clone().bind_lvalue())));
     CxxVector::insert_iterators(
         ret.clone().bind_lvalue(),
-        CxxVector::end(ret.clone().bind_lvalue()),
+        ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
         |__dst, __src| T1::construct(__dst, (__src,)),
@@ -203,15 +214,17 @@ fn f93<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr
 }
 
 fn f95<T1: 'static, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::begin_const(a0)
+) {
+    ret.write(CxxVector::begin_const(a0))
 }
 
 fn f96<T1: 'static, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::end_const(a0)
+) {
+    ret.write(CxxVector::end_const(a0))
 }
 
 fn f97<T1: 'static, T2: 'static>(
@@ -240,14 +253,19 @@ fn f101<
     T3: CppInputIterator<T4>,
     T4: ByteRepr,
 >(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
-    a2: T3,
-    a3: T3,
-) -> RandomAccessIterator<T1> {
-    CxxVector::insert_iterators(a0, a1, a2, a3, |__dst, __src| {
-        T1::construct(__dst, (__src,))
-    })
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: ParameterObject<T3>,
+    a3: ParameterObject<T3>,
+) {
+    ret.write(CxxVector::insert_iterators(
+        a0,
+        a1,
+        a2,
+        a3,
+        |__dst, __src| T1::construct(__dst, (__src,)),
+    ))
 }
 
 fn f102<T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization, T2: 'static>(
@@ -266,9 +284,10 @@ fn f103<T1: Destructible + 'static, T2: 'static>(
 }
 
 fn f104<T1: 'static, T2: 'static>(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::end_const(a0)
+) {
+    ret.write(CxxVector::end_const(a0))
 }
 
 fn f105<T1: Destructible + CopyConstructible + ZeroInitialization, T2: 'static>(
@@ -317,23 +336,25 @@ fn f115<
     T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: usize,
     a3: LvalueRef<Const<T1>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::insert_fill(a0, a1, a2, a3)
+) {
+    ret.write(CxxVector::insert_fill(a0, a1, a2, a3))
 }
 
 fn f116<
     T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: 'static,
 >(
+    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: RandomAccessIterator<T1>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<CxxInitializerList<T1>>,
-) -> RandomAccessIterator<T1> {
-    CxxVector::insert_list(a0, a1, a2)
+) {
+    ret.write(CxxVector::insert_list(a0, a1, a2))
 }
 
 fn f118<T1: 'static>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> Ptr<bool> {
