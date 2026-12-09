@@ -8,7 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
+#[value_type(i32)]
+#[is_always_equal]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
@@ -21,7 +23,9 @@ impl TestAllocator_int_ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
+#[value_type(f64)]
+#[is_always_equal]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {

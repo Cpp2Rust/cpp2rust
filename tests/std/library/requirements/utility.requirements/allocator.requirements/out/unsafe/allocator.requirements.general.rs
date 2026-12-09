@@ -81,7 +81,9 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
+#[value_type((i32, i32) )]
+#[is_always_equal]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_2() {
     let mut m: Map<i32, (i32, i32)> = Map::new();
