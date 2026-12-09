@@ -78,10 +78,7 @@ fn f66<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) ->
     CxxVector::at(a0, a1)
 }
 
-fn f67<T1: DefaultConstructible + ZeroInitialization + 'static, T2: 'static>(
-    ret: Ptr<CxxVector<T1, T2>>,
-    a0: usize,
-) {
+fn f67<T1: ValueInitializable + 'static, T2: 'static>(ret: Ptr<CxxVector<T1, T2>>, a0: usize) {
     Constructor::constructor(ret, (a0,))
 }
 
@@ -115,10 +112,7 @@ fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T2: 'sta
     CxxVector::push_back_rvalue(a0, a1)
 }
 
-fn f74<
-    T1: Destructible + DefaultConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
-    T2: 'static,
->(
+fn f74<T1: Destructible + ValueInitializable + Cpp17MoveInsertable<T2>, T2: 'static>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {
