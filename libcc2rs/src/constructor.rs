@@ -92,6 +92,10 @@ impl<T, A> Cpp17MoveInsertable<A> for T where
 {
 }
 
+pub trait Cpp17CopyInsertable<A>: Cpp17MoveInsertable<A> + CopyConstructible {}
+
+impl<T, A> Cpp17CopyInsertable<A> for T where T: Cpp17MoveInsertable<A> + CopyConstructible {}
+
 pub trait TriviallyCopyConstructible: CopyConstructible {
     fn trivial_copy(src: &Self) -> Self;
 }
@@ -204,6 +208,16 @@ impl<T, A> Cpp17MoveInsertableUnsafe<A> for T where
         + IsNothrowMoveConstructible
         + IsCopyConstructible
         + ConstructorUnsafe<(MoveIfNoexceptTypeUnsafe<T>,)>
+{
+}
+
+pub trait Cpp17CopyInsertableUnsafe<A>:
+    Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
+{
+}
+
+impl<T, A> Cpp17CopyInsertableUnsafe<A> for T where
+    T: Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
 {
 }
 

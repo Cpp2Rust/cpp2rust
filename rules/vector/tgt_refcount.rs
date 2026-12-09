@@ -176,11 +176,7 @@ fn f78<
 }
 
 fn f79<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -191,7 +187,7 @@ fn f79<
 }
 
 fn f80<
-    T1: Destructible + CopyConstructible + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -288,11 +284,7 @@ fn f101<
 }
 
 fn f102<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -382,11 +374,7 @@ fn f122<
 }
 
 fn f115<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -398,11 +386,7 @@ fn f115<
 }
 
 fn f116<
-    T1: Destructible
-        + CopyConstructible
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + ZeroInitialization,
+    T1: Destructible + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -459,7 +443,7 @@ fn f127<
 }
 
 fn f128<
-    T1: CopyConstructible,
+    T1: Cpp17CopyInsertable<T2>,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -471,7 +455,7 @@ fn f128<
 }
 
 fn f129<
-    T1: CopyConstructible,
+    T1: Cpp17CopyInsertable<T2>,
     T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
