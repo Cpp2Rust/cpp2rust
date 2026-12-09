@@ -43,6 +43,7 @@ operators!(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Cmp {
     pub v: i32,

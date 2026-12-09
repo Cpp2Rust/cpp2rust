@@ -63,8 +63,8 @@ pub use constructor::{
 mod type_traits;
 pub use type_traits::{
     BoolConstant, Conditional, Conjunction, FalseType, IsCopyConstructible,
-    IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, Negation, TrueType,
-    move_if_noexcept, move_if_noexcept_unsafe,
+    IsNothrowMoveConstructible, IsThreeWayComparable, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
+    Negation, TrueType, move_if_noexcept, move_if_noexcept_unsafe,
 };
 
 mod cmp;
@@ -256,6 +256,8 @@ pub mod unsafe_model {
     pub use crate::SubtractionAssignmentUnsafe as SubtractionAssignment;
     pub use crate::SubtractionUnsafe as Subtraction;
     pub use crate::SwappableUnsafe as Swappable;
+    pub use crate::SynthThreeWayResultUnsafe as SynthThreeWayResult;
+    pub use crate::SynthThreeWayUnsafe as SynthThreeWay;
     pub use crate::ThreeWayComparableUnsafe as ThreeWayComparable;
     pub use crate::ThreeWayComparableWithUnsafe as ThreeWayComparableWith;
     pub use crate::TotallyOrderedUnsafe as TotallyOrdered;

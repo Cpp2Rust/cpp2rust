@@ -58,6 +58,12 @@ pub fn expand(input: TokenStream) -> TokenStream {
             .iter()
             .any(|attr| attr.path().is_ident("is_nothrow_move_constructible")),
     );
+    let three_way = bool_constant(
+        input
+            .attrs
+            .iter()
+            .any(|attr| attr.path().is_ident("is_three_way_comparable")),
+    );
     let copy = bool_constant(
         input
             .attrs
@@ -71,6 +77,10 @@ pub fn expand(input: TokenStream) -> TokenStream {
 
         impl #impl_generics ::libcc2rs::IsCopyConstructible for #name #ty_generics #where_clause {
             type Type = #copy;
+        }
+
+        impl #impl_generics ::libcc2rs::IsThreeWayComparable for #name #ty_generics #where_clause {
+            type Type = #three_way;
         }
     }
     .into()

@@ -2782,6 +2782,16 @@ const RecordOperators &GetRecordOperators(clang::Sema &sema,
   return built.emplace(decl, std::move(operators)).first->second;
 }
 
+bool ModelsThreeWayComparable(clang::ASTContext &ctx,
+                              const Operators &operators) {
+  auto *three_way = operators.exprs.at(&kThreeWayComparable);
+  return three_way && three_way->isPRValue() &&
+         ctx.CompCategories.lookupInfoForType(three_way->getType()) &&
+         llvm::all_of(
+             kRelationalComparisonTraits,
+             [&](const OperatorTrait *trait) { return operators.Has(*trait); });
+}
+
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
   TranslationUnitScope tu_scope(sema);
   sema.ForceDeclarationOfImplicitMembers(decl);

@@ -300,3 +300,8 @@ template <typename T1>
 bool f125(const std::vector<bool, T1> &a0, std::size_t a1) {
   return a0.operator[](a1);
 }
+
+template <typename T1, typename T2 = std::allocator<T1>>
+bool f126(const std::vector<T1, T2> &a0, const std::vector<T1, T2> &a1) {
+  return a0 == a1;
+}
