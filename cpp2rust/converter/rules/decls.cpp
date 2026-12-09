@@ -5,6 +5,7 @@
 
 #include <clang/AST/DeclTemplate.h>
 #include <clang/AST/ExprCXX.h>
+#include <clang/Sema/Lookup.h>
 #include <clang/Sema/Template.h>
 #include <clang/Sema/TemplateDeduction.h>
 #include <llvm/ADT/STLExtras.h>
@@ -311,6 +312,57 @@ const clang::TypedefNameDecl *SpelledTypedef(clang::ASTContext &ctx,
   auto sugar = GetSugar(PeelSugar(ctx, use));
   auto typedef_type = llvm::dyn_cast_or_null<clang::TypedefType>(sugar);
   return typedef_type ? typedef_type->getDecl() : nullptr;
+}
+
+const clang::CXXRecordDecl *IteratorTraits(clang::Sema &sema,
+                                           clang::QualType iterator,
+                                           clang::SourceLocation loc) {
+  auto &ctx = sema.Context;
+  auto *std_namespace = sema.getStdNamespace();
+  if (!std_namespace) {
+    return nullptr;
+  }
+  clang::ClassTemplateDecl *traits = nullptr;
+  for (auto *decl : std_namespace->lookup(&ctx.Idents.get("iterator_traits"))) {
+    if ((traits = llvm::dyn_cast<clang::ClassTemplateDecl>(decl))) {
+      break;
+    }
+  }
+  if (!traits) {
+    return nullptr;
+  }
+  Trial trial(sema);
+  clang::TemplateArgumentListInfo args(loc, loc);
+  args.addArgument(
+      clang::TemplateArgumentLoc(clang::TemplateArgument(iterator),
+                                 ctx.getTrivialTypeSourceInfo(iterator, loc)));
+  auto instance = sema.CheckTemplateIdType(
+      clang::ElaboratedTypeKeyword::None, clang::TemplateName(traits), loc,
+      args, /*Scope=*/nullptr, /*ForNestedNameSpecifier=*/false);
+  if (instance.isNull() || !sema.isCompleteType(loc, instance) ||
+      trial.failed()) {
+    return nullptr;
+  }
+  auto *record = instance->getAsCXXRecordDecl();
+  if (!record ||
+      IteratorTraitsMember(sema, record, "iterator_category").isNull()) {
+    return nullptr;
+  }
+  return record;
+}
+
+clang::QualType IteratorTraitsMember(clang::Sema &sema,
+                                     const clang::CXXRecordDecl *traits,
+                                     llvm::StringRef name) {
+  clang::LookupResult member(sema, &sema.Context.Idents.get(name),
+                             traits->getLocation(),
+                             clang::Sema::LookupMemberName);
+  if (!sema.LookupQualifiedName(member,
+                                const_cast<clang::CXXRecordDecl *>(traits))) {
+    return {};
+  }
+  auto *alias = member.getAsSingle<clang::TypedefNameDecl>();
+  return alias ? alias->getUnderlyingType() : clang::QualType();
 }
 
 } // namespace cpp2rust::RuleDecls

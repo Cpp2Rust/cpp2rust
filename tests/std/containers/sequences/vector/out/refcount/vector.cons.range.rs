@@ -109,6 +109,88 @@ pub fn test_3() {
     assert!((constructions_0.with(|rc| *rc.borrow()) == 5));
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(8)]
+pub struct p10_input_iterators_Input {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub p: Ptr<i32>,
+}
+impl p10_input_iterators_Input {
+    pub fn operator_deref(this: Ptr<Self>) -> Ptr<i32> {
+        return this.with(|__s| __s.p.clone());
+    }
+    pub fn operator_inc_2(this: Ptr<Self>) -> Ptr<p10_input_iterators_Input> {
+        field!(this, p).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return (this).clone();
+    }
+    pub fn operator_post_inc_3(this: Ptr<Self>, mut _a0: i32) -> p10_input_iterators_Input {
+        let mut old: p10_input_iterators_Input = (*this.upgrade().deref()).clone();
+        field!(this, p).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return old;
+    }
+    pub fn operator_eq(this: Ptr<Self>, other: Ptr<p10_input_iterators_Input>) -> bool {
+        return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
+    }
+    pub fn operator_ne(this: Ptr<Self>, other: Ptr<p10_input_iterators_Input>) -> bool {
+        return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
+    }
+}
+operators!(
+    p10_input_iterators_Input,
+    is_equal = |__lhs, __rhs| {
+        ({ p10_input_iterators_Input::operator_eq((__lhs).clone(), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ p10_input_iterators_Input::operator_ne((__lhs).clone(), (__rhs).clone()) })
+    },
+    indirection = |__lhs| -> LvalueRef<i32> {
+        (LvalueRef::bind(({ p10_input_iterators_Input::operator_deref((__lhs).clone()) })))
+    },
+    prefix_increment = |__lhs| -> LvalueRef<p10_input_iterators_Input> {
+        (LvalueRef::bind(({ p10_input_iterators_Input::operator_inc_2((__lhs).clone()) })))
+    },
+    postfix_increment = |__return, __lhs| -> p10_input_iterators_Input {
+        __return.write(({ p10_input_iterators_Input::operator_post_inc_3((__lhs).clone(), 0) }));
+    },
+);
+impl IteratorTraits for p10_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = Ptr<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+pub fn test_4() {
+    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4, 5])));
+    constructions_0.with(|rc| *rc.borrow_mut() = 0);
+    object!(v, CxxVector<Foo>, |v| {
+        DefaultConstructible::default_constructor((v.clone()));
+        CxxVector::insert_iterators(
+            (v.clone()).bind_lvalue(),
+            CxxVector::end((v.clone()).bind_lvalue()),
+            (p10_input_iterators_Input { p: src.decay() }),
+            (p10_input_iterators_Input {
+                p: src.decay().offset((5) as isize),
+            }),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
+                Foo::constructor_1(__return.clone(), (__arg0.read()));
+            },
+        );
+    });
+    assert!(
+        ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v)
+                == 1))
+            && (CxxVector::element((v.as_pointer()).bind_lvalue(), 4_usize).with(|__s| __s.v) == 5)
+    );
+    assert!((constructions_0.with(|rc| *rc.borrow()) == 5));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -116,6 +198,7 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_2() });
     ({ test_3() });
+    ({ test_4() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -1011,6 +1011,8 @@ protected:
   // operator that isn't their method (GetWrappedCopyAssignment).
   void AddAssignmentTraits(const clang::CXXRecordDecl *decl);
 
+  void EmitIteratorTraits(const clang::CXXRecordDecl *decl);
+
   virtual std::string
   GetAssignmentTraitSignature(const RecordTrait &trait) const;
 
