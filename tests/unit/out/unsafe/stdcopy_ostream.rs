@@ -32,20 +32,36 @@ unsafe fn main_0() -> i32 {
             .unwrap()
         };
         {
-            let mut __tmp_0 = { RandomAccessIterator::Vec(str.as_mut_ptr()) };
-            let mut __tmp_1 = { RandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
-            let mut __it = (__tmp_0).clone();
-            let __out = &mut (ofs);
-            let mut __bytes: Vec<u8> = Vec::new();
-            while NotEqualComparable::is_not_equal(
-                (&__it).bind_lvalue_const(),
-                (&__tmp_1).bind_lvalue_const(),
-            ) {
-                __bytes.push(*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() as u8);
-                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+            let mut __tmp_0: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+            let mut __tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init();
+            {
+                let __it = ({
+                    (&raw mut __tmp_0).write(RandomAccessIterator::Vec(str.as_mut_ptr()));
+                    &mut __tmp_0
+                })
+                .bind_parameter_object()
+                .as_ptr();
+                let __last = ({
+                    (&raw mut __tmp_1).write(RandomAccessIterator::Vec(
+                        str.as_mut_ptr().add(str.len() - 1),
+                    ));
+                    &mut __tmp_1
+                })
+                .bind_parameter_object()
+                .as_ptr();
+                let __out = &mut (ofs);
+                let mut __bytes: Vec<u8> = Vec::new();
+                while NotEqualComparable::is_not_equal(
+                    __it.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) {
+                    __bytes
+                        .push(*Indirection::indirection(__it.bind_lvalue_const()).as_ptr() as u8);
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                }
+                __out.write_all(&__bytes);
+                __out.try_clone().unwrap()
             }
-            __out.write_all(&__bytes);
-            __out.try_clone().unwrap()
         };
         write!(ofs, "{:}", 42,);
     }

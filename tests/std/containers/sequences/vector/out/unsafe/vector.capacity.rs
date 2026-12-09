@@ -53,12 +53,14 @@ pub struct p18_copy_insertable_only_Fixed {
 }
 pub unsafe fn test_1() {
     object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
+        let mut __tmp_0: CxxInitializerList<p18_copy_insertable_only_Fixed>;
         Constructor::constructor(
             (v),
-            (
-                (&mut { CxxInitializerList::new([p18_copy_insertable_only_Fixed { v: 1 }]) })
-                    .bind_parameter_object(),
-            ),
+            (({
+                __tmp_0 = CxxInitializerList::new([p18_copy_insertable_only_Fixed { v: 1 }]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
         )
     });
     CxxVector::resize_value(
@@ -68,8 +70,18 @@ pub unsafe fn test_1() {
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
     'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((&mut v).bind_lvalue()),
-        CxxVector::end((&mut v).bind_lvalue()),
+        {
+            let mut __v: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
+                ZeroInitialization::zero_init();
+            (&raw mut __v).write(CxxVector::begin((&mut v).bind_lvalue()));
+            __v
+        },
+        {
+            let mut __v: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
+                ZeroInitialization::zero_init();
+            (&raw mut __v).write(CxxVector::end((&mut v).bind_lvalue()));
+            __v
+        },
     ) {
         let f: *const p18_copy_insertable_only_Fixed =
             &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());

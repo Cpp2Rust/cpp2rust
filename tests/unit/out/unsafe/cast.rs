@@ -149,36 +149,53 @@ pub unsafe fn order_physical_2() {
     assert!(((((py) < (px)) as i32) == (((qy) < (qx)) as i32)));
     let mut ps: [*mut i32; 4] = [py, qx, px, qy];
     {
-        let mut __tmp_0 = { ps.as_mut_ptr() };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&ps.as_mut_ptr().offset((4) as isize)).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut *mut i32 {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const *mut i32;
-            let __b = __at(__y) as *const *mut i32;
-            if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                std::cmp::Ordering::Less
-            } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-            {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        let mut __tmp_0: *mut *mut i32;
+        let mut __tmp_1: *mut *mut i32;
+        {
+            let __first = ({
+                __tmp_0 = ps.as_mut_ptr();
+                &mut __tmp_0
+            })
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = ({
+                __tmp_1 = ps.as_mut_ptr().offset((4) as isize);
+                &mut __tmp_1
+            })
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut *mut i32 {
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const *mut i32;
+                let __b = __at(__y) as *const *mut i32;
+                if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
+                    std::cmp::Ordering::Less
+                } else if LessThanComparable::is_less(
+                    __b.bind_lvalue_const(),
+                    __a.bind_lvalue_const(),
+                ) {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -323,17 +340,17 @@ pub unsafe fn nested_5() {
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        let mut __tmp_7: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_8: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (vv),
             (
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (&raw mut __tmp_7),
+                        (&raw mut __tmp_8),
                         (3_usize, (&mut 5).bind_lvalue_const()),
                     );
-                    &mut __tmp_7
+                    &mut __tmp_8
                 })
                 .bind_lvalue_const(),
             ),
@@ -426,17 +443,17 @@ pub unsafe fn c_strings_8() {
     assert!(((libc::strcmp((p).cast_const(), c"hello".as_ptr())) == (0)));
     let mut d: [libc::c_char; 6] = [(0 as libc::c_char); 6];
     {
-        let mut __tmp_8 =
+        let mut __tmp_9 =
             { (((d.as_mut_ptr() as usize) as *mut libc::c_char) as *mut ::libc::c_void) };
-        let mut __tmp_9 = { (p as *const ::libc::c_void) };
+        let mut __tmp_10 = { (p as *const ::libc::c_void) };
         if ::std::mem::size_of::<[libc::c_char; 6]>() != 0 {
             ::std::ptr::copy_nonoverlapping(
+                __tmp_10,
                 __tmp_9,
-                __tmp_8,
                 ::std::mem::size_of::<[libc::c_char; 6]>(),
             )
         }
-        __tmp_8
+        __tmp_9
     };
     assert!(
         (({

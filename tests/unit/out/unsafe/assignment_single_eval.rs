@@ -1735,17 +1735,24 @@ pub unsafe fn test_stable_containers_58() {
     .to_vec();
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, Counts_59, |owner| {
-        Constructor::constructor(
-            (&raw mut (*owner).counts),
-            ((&mut { CxxInitializerList::new([10_u32, 20_u32]) }).bind_parameter_object(),),
-        );
+        let mut __tmp_138: CxxInitializerList<u32>;
+        {
+            Constructor::constructor(
+                (&raw mut (*owner).counts),
+                (({
+                    __tmp_138 = CxxInitializerList::new([10_u32, 20_u32]);
+                    &mut __tmp_138
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     match (
         { 1_u32 },
         &mut (*CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))),
     ) {
-        (__tmp_138, __tmp_139) => {
-            (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
+        (__tmp_139, __tmp_140) => {
+            (*__tmp_140) = (*__tmp_140).wrapping_add(__tmp_139);
         }
     };
     object!(v, CxxVector<i32>, |v| Constructor::constructor(
@@ -1763,8 +1770,8 @@ pub unsafe fn test_stable_containers_58() {
         { 1_u32 },
         &mut (*CxxVector::element((vr).bind_lvalue(), (k as usize))),
     ) {
-        (__tmp_140, __tmp_141) => {
-            (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
+        (__tmp_141, __tmp_142) => {
+            (*__tmp_142) = (*__tmp_142).wrapping_add(__tmp_141);
         }
     };
     object!(ps, CxxVector<Pair_60>, |ps| Constructor::constructor(
@@ -1778,49 +1785,49 @@ pub unsafe fn test_stable_containers_58() {
         { 1_u32 },
         &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).u),
     ) {
-        (__tmp_142, __tmp_143) => {
-            (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
+        (__tmp_143, __tmp_144) => {
+            (*__tmp_144) = (*__tmp_144).wrapping_add(__tmp_143);
         }
     };
     let mut compound: i32 = (match (
         { 1 },
         &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
     ) {
-        (__tmp_144, __tmp_145) => {
-            (*__tmp_145) = (*__tmp_145) + __tmp_144;
-            (*__tmp_145)
+        (__tmp_145, __tmp_146) => {
+            (*__tmp_146) = (*__tmp_146) + __tmp_145;
+            (*__tmp_146)
         }
     });
     let mut simple: i32 = (match (
         { 2 },
         &mut (*CxxVector::element((&mut v).bind_lvalue(), (k as usize))),
     ) {
-        (__tmp_146, __tmp_147) => {
-            (*__tmp_147) = __tmp_146;
-            (*__tmp_147)
+        (__tmp_147, __tmp_148) => {
+            (*__tmp_148) = __tmp_147;
+            (*__tmp_148)
         }
     });
     let mut member: i32 = (match (
         { 4 },
         &mut ((*CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).f),
     ) {
-        (__tmp_148, __tmp_149) => {
-            (*__tmp_149) = __tmp_148;
-            (*__tmp_149)
+        (__tmp_149, __tmp_150) => {
+            (*__tmp_150) = __tmp_149;
+            (*__tmp_150)
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        let mut __tmp_150: CxxVector<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_151: CxxVector<i32> = ZeroInitialization::zero_init();
         Constructor::constructor(
             (g),
             (
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (&raw mut __tmp_150),
+                        (&raw mut __tmp_151),
                         (2_usize, (&mut 10).bind_lvalue_const()),
                     );
-                    &mut __tmp_150
+                    &mut __tmp_151
                 })
                 .bind_lvalue_const(),
             ),
@@ -1833,9 +1840,9 @@ pub unsafe fn test_stable_containers_58() {
             (k as usize),
         )),
     ) {
-        (__tmp_151, __tmp_152) => {
-            (*__tmp_152) = __tmp_151;
-            (*__tmp_152)
+        (__tmp_152, __tmp_153) => {
+            (*__tmp_153) = __tmp_152;
+            (*__tmp_153)
         }
     });
     let mut row: [u32; 2] = [10_u32, 20_u32];
@@ -1861,22 +1868,23 @@ pub unsafe fn test_stable_containers_58() {
         (nested),
         (indirect),
     );
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+    object!(it, RandomAccessIterator<i32>, |it| (it)
+        .write(CxxVector::begin((&mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
         &mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()),
     ) {
-        (__tmp_153, __tmp_154) => {
-            (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
-            (*__tmp_154)
+        (__tmp_154, __tmp_155) => {
+            (*__tmp_155) = (((*__tmp_155) as u32).wrapping_add(__tmp_154)) as i32;
+            (*__tmp_155)
         }
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
-        (__tmp_155, __tmp_156) => {
-            (*__tmp_156) = (*__tmp_156).wrapping_add(__tmp_155);
-            (*__tmp_156)
+        (__tmp_156, __tmp_157) => {
+            (*__tmp_157) = (*__tmp_157).wrapping_add(__tmp_156);
+            (*__tmp_157)
         }
     });
     libc::printf(
@@ -1965,9 +1973,9 @@ unsafe fn main_0() -> i32 {
     let alias: *mut i32 = &mut a[(0) as usize];
     (*alias) = 0;
     value = (match ({ 1 }, &mut (a[(*alias) as usize])) {
-        (__tmp_157, __tmp_158) => {
-            (*__tmp_158) = __tmp_157;
-            (*__tmp_158)
+        (__tmp_158, __tmp_159) => {
+            (*__tmp_159) = __tmp_158;
+            (*__tmp_159)
         }
     });
     libc::printf(
@@ -2026,9 +2034,9 @@ unsafe fn main_0() -> i32 {
         { 1 },
         &mut (owner.values[(owner.values[(0) as usize]) as usize]),
     ) {
-        (__tmp_159, __tmp_160) => {
-            (*__tmp_160) = __tmp_159;
-            (*__tmp_160)
+        (__tmp_160, __tmp_161) => {
+            (*__tmp_161) = __tmp_160;
+            (*__tmp_161)
         }
     });
     reference_value = ({
@@ -2048,9 +2056,9 @@ unsafe fn main_0() -> i32 {
         { 1 },
         &mut (*member_alias.offset((alias_selector.value) as isize)),
     ) {
-        (__tmp_161, __tmp_162) => {
-            (*__tmp_162) = __tmp_161;
-            (*__tmp_162)
+        (__tmp_162, __tmp_163) => {
+            (*__tmp_163) = __tmp_162;
+            (*__tmp_163)
         }
     });
     libc::printf(
@@ -2061,9 +2069,9 @@ unsafe fn main_0() -> i32 {
     let mut self_index: i32 = 0;
     let mut self_: *mut i32 = (&mut self_index as *mut i32);
     value = (match ({ 1 }, &mut (*self_.offset((self_index) as isize))) {
-        (__tmp_163, __tmp_164) => {
-            (*__tmp_164) = __tmp_163;
-            (*__tmp_164)
+        (__tmp_164, __tmp_165) => {
+            (*__tmp_165) = __tmp_164;
+            (*__tmp_165)
         }
     });
     libc::printf(
@@ -2083,9 +2091,9 @@ unsafe fn main_0() -> i32 {
                 { 10000 },
                 &mut (*(*captured_pointer).offset((*captured_index) as isize)),
             ) {
-                (__tmp_165, __tmp_166) => {
-                    (*__tmp_166) = __tmp_165;
-                    (*__tmp_166)
+                (__tmp_166, __tmp_167) => {
+                    (*__tmp_167) = __tmp_166;
+                    (*__tmp_167)
                 }
             });
         }
@@ -2122,9 +2130,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_167, __tmp_168) => {
-            (*__tmp_168) = (*__tmp_168).wrapping_add(__tmp_167);
-            (*__tmp_168)
+        (__tmp_168, __tmp_169) => {
+            (*__tmp_169) = (*__tmp_169).wrapping_add(__tmp_168);
+            (*__tmp_169)
         }
     });
     libc::printf(
@@ -2145,9 +2153,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_45))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_169, __tmp_170) => {
-            (*__tmp_170) = (*__tmp_170).wrapping_add(__tmp_169);
-            (*__tmp_170)
+        (__tmp_170, __tmp_171) => {
+            (*__tmp_171) = (*__tmp_171).wrapping_add(__tmp_170);
+            (*__tmp_171)
         }
     });
     libc::printf(
@@ -2162,9 +2170,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_46))
                 [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
     ) {
-        (__tmp_171, __tmp_172) => {
-            (*__tmp_172) = (*__tmp_172).wrapping_add(__tmp_171);
-            (*__tmp_172)
+        (__tmp_172, __tmp_173) => {
+            (*__tmp_173) = (*__tmp_173).wrapping_add(__tmp_172);
+            (*__tmp_173)
         }
     });
     libc::printf(

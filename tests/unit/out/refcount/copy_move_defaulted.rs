@@ -746,13 +746,17 @@ fn main_0() -> i32 {
             && (({ (*o2.borrow()).p.clone() }.as_pointer()).is_null())
     );
     object!(c1, Copyable, |c1| {
-        Constructor::constructor(
-            (field_ptr!(c1.clone(), data)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
-        );
+        let __tmp_3: Value<CxxInitializerList<i32>>;
+        {
+            Constructor::constructor(
+                (field_ptr!(c1.clone(), data)),
+                (({
+                    __tmp_3 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                    __tmp_3.as_pointer()
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
     object!(c3, Copyable, |c3| {
@@ -885,10 +889,10 @@ fn main_0() -> i32 {
         object!(a3, OutOfLineAssign::constructor_1());
         (*a1.borrow_mut()).v = 3;
         ({
-            let __tmp_3: Value<i32> = Rc::new(RefCell::new(4));
+            let __tmp_4: Value<i32> = Rc::new(RefCell::new(4));
             CxxVector::push_back_rvalue(
                 (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
-                (__tmp_3.as_pointer()).bind_rvalue(),
+                (__tmp_4.as_pointer()).bind_rvalue(),
             )
         });
         assign!(a2 = a1);

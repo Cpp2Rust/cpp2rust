@@ -9,31 +9,37 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        let mut __tmp_2: CxxInitializerList<i32>;
+        let mut __tmp_0: CxxInitializerList<CxxVector<i32>>;
         Constructor::constructor(
             (rows),
-            ((&mut {
-                CxxInitializerList::new({
+            (({
+                __tmp_0 = CxxInitializerList::new({
                     let mut __v: [CxxVector<i32>; 2] = ZeroInitialization::zero_init();
                     {
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[0]),
-                            (
-                                (&mut { CxxInitializerList::new([1, 2, 3]) })
-                                    .bind_parameter_object(),
-                            ),
+                            (({
+                                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
+                                &mut __tmp_1
+                            })
+                            .bind_parameter_object(),),
                         );
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[1]),
-                            (
-                                (&mut { CxxInitializerList::new([4, 5, 6]) })
-                                    .bind_parameter_object(),
-                            ),
+                            (({
+                                __tmp_2 = CxxInitializerList::new([4, 5, 6]);
+                                &mut __tmp_2
+                            })
+                            .bind_parameter_object(),),
                         );
                     };
                     __v
-                })
+                });
+                &mut __tmp_0
             })
-                .bind_parameter_object(),),
+            .bind_parameter_object(),),
         )
     });
     return CxxVector::data(

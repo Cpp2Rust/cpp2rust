@@ -7,16 +7,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
-        (src.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(src, CxxVector<i32>, |src| {
+        let __tmp_0: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (src.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (src.as_pointer()).bind_lvalue(),
-    )));
+    });
+    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+        .write(CxxVector::begin((src.as_pointer()).bind_lvalue())));
     object!(dst, CxxVector<i32>, |dst| {
         MoveConstructible::move_constructor((dst.clone()), (src.as_pointer()).bind_rvalue())
     });
@@ -32,19 +35,22 @@ pub fn test_0() {
     );
 }
 pub fn test_1() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
-        (src.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(src, CxxVector<i32>, |src| {
+        let __tmp_1: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (src.clone()),
+            (({
+                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                __tmp_1.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     object!(dst, CxxVector<i32>, |dst| {
         DefaultConstructible::default_constructor((dst.clone()))
     });
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (src.as_pointer()).bind_lvalue(),
-    )));
+    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+        .write(CxxVector::begin((src.as_pointer()).bind_lvalue())));
     MoveAssignable::move_assign(
         (dst.as_pointer()).bind_lvalue().as_pointer(),
         (src.as_pointer()).bind_rvalue(),
@@ -62,26 +68,32 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
-        (a.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(a, CxxVector<i32>, |a| {
+        let __tmp_2: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (a.clone()),
+            (({
+                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                __tmp_2.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
-        (b.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([3,]))).as_pointer())
-                .bind_parameter_object(),
+    });
+    object!(b, CxxVector<i32>, |b| {
+        let __tmp_3: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (b.clone()),
+            (({
+                __tmp_3 = Rc::new(RefCell::new(CxxInitializerList::new([3])));
+                __tmp_3.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
-    let it_a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (a.as_pointer()).bind_lvalue(),
-    )));
-    let it_b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (b.as_pointer()).bind_lvalue(),
-    )));
+    });
+    object!(it_a, RandomAccessIterator<i32>, |it_a| (it_a.clone())
+        .write(CxxVector::begin((a.as_pointer()).bind_lvalue())));
+    object!(it_b, RandomAccessIterator<i32>, |it_b| (it_b.clone())
+        .write(CxxVector::begin((b.as_pointer()).bind_lvalue())));
     Swappable::swap(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_lvalue(),

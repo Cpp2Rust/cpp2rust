@@ -652,10 +652,17 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object!(c1, Copyable, |c1| {
-        Constructor::constructor(
-            (&raw mut (*c1).data),
-            ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-        );
+        let mut __tmp_3: CxxInitializerList<i32>;
+        {
+            Constructor::constructor(
+                (&raw mut (*c1).data),
+                (({
+                    __tmp_3 = CxxInitializerList::new([1, 2]);
+                    &mut __tmp_3
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     let mut c2: Copyable = c1.clone();
     object!(c3, Copyable, |c3| {
@@ -674,11 +681,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(h1, Holder::constructor_1(4));
     {
-        let mut __tmp_3 = { (Box::leak(Box::new(9)) as *mut i32) };
-        h1.p = if __tmp_3.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(__tmp_3))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     object!(h2, Holder, |h2| {

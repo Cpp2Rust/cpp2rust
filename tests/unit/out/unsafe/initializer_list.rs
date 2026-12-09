@@ -36,10 +36,17 @@ unsafe fn main_0() -> i32 {
             f_0(ParameterObject::bind(&mut _bytes))
         }) == (3_usize))
     );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        ((&mut { CxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
-    ));
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v),
+            (({
+                __tmp_0 = CxxInitializerList::new([4, 5, 6]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))

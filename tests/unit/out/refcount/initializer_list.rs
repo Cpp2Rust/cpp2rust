@@ -29,13 +29,17 @@ fn main_0() -> i32 {
             f_0(ParameterObject::bind(_bytes.as_pointer()))
         }) == 3_usize)
     );
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(v, CxxVector<i32>, |v| {
+        let __tmp_0: Value<CxxInitializerList<i32>>;
+        Constructor::constructor(
+            (v.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
         ((((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read())

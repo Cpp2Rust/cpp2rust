@@ -61,10 +61,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
-        (v),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-    ));
+    object!(v, CxxVector<i32>, |v| {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v),
+            (({
+                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
+                &mut __tmp_1
+            })
+            .bind_parameter_object(),),
+        )
+    });
     (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) = 10;
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (10)));
     (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) += 5;

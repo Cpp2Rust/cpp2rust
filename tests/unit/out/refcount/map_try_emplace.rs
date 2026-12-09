@@ -288,7 +288,34 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool = match (Rc::new(RefCell::new(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal((({ (*result.borrow()) .0 .as_pointer()  })).bind_lvalue_const(), ((__tmp_6 ).clone()).bind_lvalue_const()) } } ;
+                                                    let mut found: bool = {
+                                                        let __tmp_7: Value<
+                                                            BidirectionalIterator<(
+                                                                Value<i32>,
+                                                                Value<i32>,
+                                                            )>,
+                                                        > = Rc::new(RefCell::new(
+                                                            ZeroInitialization::zero_init(),
+                                                        ));
+                                                        match ({
+                                                            (__tmp_7.as_pointer()).write(m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() ))) ;
+                                                            __tmp_7.as_pointer()
+                                                        },)
+                                                        {
+                                                            (__tmp_6,) => {
+                                                                Cpp17EqualityComparable::is_equal(
+                                                                    ({
+                                                                        (*result.borrow())
+                                                                            .0
+                                                                            .as_pointer()
+                                                                    })
+                                                                    .bind_lvalue_const(),
+                                                                    ((__tmp_6).clone())
+                                                                        .bind_lvalue_const(),
+                                                                )
+                                                            }
+                                                        }
+                                                    };
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)
@@ -393,7 +420,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_7,) => {
+            (__tmp_8,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -403,7 +430,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_3(
                                     __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_7).clone()),
+                                    LvalueRef::bind((__tmp_8).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -439,7 +466,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_8,) => {
+            (__tmp_9,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -449,7 +476,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_4(
                                     __v.as_pointer(),
-                                    RvalueRef::bind((__tmp_8).clone()),
+                                    RvalueRef::bind((__tmp_9).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -481,7 +508,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_9,) => {
+            (__tmp_10,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -491,7 +518,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_3(
                                     __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_9).clone()),
+                                    LvalueRef::bind((__tmp_10).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -528,7 +555,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_10,) => {
+            (__tmp_11,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -538,7 +565,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_4(
                                     __v.as_pointer(),
-                                    RvalueRef::bind((__tmp_10).clone()),
+                                    RvalueRef::bind((__tmp_11).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -600,7 +627,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ reference_5(counter.as_pointer()) }),) {
-            (__tmp_11,) => {
+            (__tmp_12,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
@@ -609,7 +636,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             RefItem::constructor_2(
                                 __v.as_pointer(),
-                                LvalueRef::bind((__tmp_11).clone()),
+                                LvalueRef::bind((__tmp_12).clone()),
                                 2,
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -636,7 +663,7 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ reference_5(counter.as_pointer()) }),) {
-            (__tmp_12,) => {
+            (__tmp_13,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
@@ -645,7 +672,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             RefItem::constructor_2(
                                 __v.as_pointer(),
-                                LvalueRef::bind((__tmp_12).clone()),
+                                LvalueRef::bind((__tmp_13).clone()),
                                 2,
                             );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -698,13 +725,13 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_14: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_15: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            Item::constructor_2(__tmp_14.as_pointer(), 30);
-            __tmp_14.as_pointer()
+            Item::constructor_2(__tmp_15.as_pointer(), 30);
+            __tmp_15.as_pointer()
         },)
         {
-            (__tmp_13,) => {
+            (__tmp_14,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -714,7 +741,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_4(
                                     __v.as_pointer(),
-                                    RvalueRef::bind((__tmp_13).clone()),
+                                    RvalueRef::bind((__tmp_14).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
@@ -742,13 +769,13 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_16: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_17: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            Item::constructor_2(__tmp_16.as_pointer(), 40);
-            __tmp_16.as_pointer()
+            Item::constructor_2(__tmp_17.as_pointer(), 40);
+            __tmp_17.as_pointer()
         },)
         {
-            (__tmp_15,) => {
+            (__tmp_16,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
@@ -758,7 +785,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 Item::constructor_4(
                                     __v.as_pointer(),
-                                    RvalueRef::bind((__tmp_15).clone()),
+                                    RvalueRef::bind((__tmp_16).clone()),
                                 );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),

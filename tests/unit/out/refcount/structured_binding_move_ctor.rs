@@ -94,20 +94,26 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
     object!(h, Holder, |h| {
-        Constructor::constructor(
-            (field_ptr!(h.clone(), xs)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
-        );
-        Constructor::constructor(
-            (field_ptr!(h.clone(), ys)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([4, 5]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
-        );
+        let __tmp_0: Value<CxxInitializerList<i32>>;
+        let __tmp_1: Value<CxxInitializerList<i32>>;
+        {
+            Constructor::constructor(
+                (field_ptr!(h.clone(), xs)),
+                (({
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                    __tmp_0.as_pointer()
+                })
+                .bind_parameter_object(),),
+            );
+            Constructor::constructor(
+                (field_ptr!(h.clone(), ys)),
+                (({
+                    __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5])));
+                    __tmp_1.as_pointer()
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     object!(__decomp_3, Holder, |__decomp_3| ({
         Holder::extract(h.as_pointer(), __decomp_3.clone())

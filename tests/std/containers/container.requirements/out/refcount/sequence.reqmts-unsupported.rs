@@ -16,23 +16,33 @@ pub fn test_0() {
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
         |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
-    CxxVector::insert_rvalue(
-        (pairs.as_pointer()).bind_lvalue(),
+    {
+        let __tmp_1: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             let __v: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end(
-                    (pairs.as_pointer()).bind_lvalue(),
-                )))
-                .as_pointer())
-                .bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        (source.as_pointer()).bind_rvalue(),
-    );
+            (__v.as_pointer()).write(CxxVector::insert_rvalue(
+                (pairs.as_pointer()).bind_lvalue(),
+                ({
+                    CopyConstructible::copy_constructor(
+                        (__tmp_0.as_pointer()),
+                        ({
+                            (__tmp_1.as_pointer())
+                                .write(CxxVector::end((pairs.as_pointer()).bind_lvalue()));
+                            __tmp_1.as_pointer()
+                        })
+                        .bind_lvalue_const(),
+                    );
+                    __tmp_0.as_pointer()
+                })
+                .bind_parameter_object(),
+                (source.as_pointer()).bind_rvalue(),
+            ));
+        }
+    };
     assert!(
         ((({
             (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)

@@ -204,8 +204,12 @@ unsafe fn main_0() -> i32 {
                                                     let mut found: bool =
                                                         Cpp17EqualityComparable::is_equal(
                                                             (&mut result.0).bind_lvalue_const(),
-                                                            (&mut { m.find(&key) })
-                                                                .bind_lvalue_const(),
+                                                            (temporary!(
+                                                                BidirectionalIterator<(i32, i32)>,
+                                                                |__this| (__this)
+                                                                    .write(m.find(&key))
+                                                            ))
+                                                            .bind_lvalue_const(),
                                                         );
                                                     ok = ((ok as i32) & (found as i32)) != 0;
                                                     ok = ((ok as i32)

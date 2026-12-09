@@ -2126,13 +2126,17 @@ pub fn test_stable_containers_58() {
     };
     s[((*k.borrow()) as usize)] = { ((s[((*k.borrow()) as usize)] as i32) + 1) as i8 };
     object!(owner, Counts_59, |owner| {
-        Constructor::constructor(
-            (field_ptr!(owner.clone(), counts)),
-            (
-                (Rc::new(RefCell::new(CxxInitializerList::new([10_u32, 20_u32]))).as_pointer())
-                    .bind_parameter_object(),
-            ),
-        );
+        let __tmp_138: Value<CxxInitializerList<u32>>;
+        {
+            Constructor::constructor(
+                (field_ptr!(owner.clone(), counts)),
+                (({
+                    __tmp_138 = Rc::new(RefCell::new(CxxInitializerList::new([10_u32, 20_u32])));
+                    __tmp_138.as_pointer()
+                })
+                .bind_parameter_object(),),
+            );
+        }
     });
     {
         match ({ 1_u32 }, {
@@ -2141,8 +2145,8 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_138, __tmp_139) => __tmp_139.with_mut(|__tmp_139| {
-                (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
+            (__tmp_139, __tmp_140) => __tmp_140.with_mut(|__tmp_140| {
+                (*__tmp_140) = (*__tmp_140).wrapping_add(__tmp_139);
             }),
         }
     };
@@ -2167,8 +2171,8 @@ pub fn test_stable_containers_58() {
         match ({ 1_u32 }, {
             CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
         }) {
-            (__tmp_140, __tmp_141) => __tmp_141.with_mut(|__tmp_141| {
-                (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
+            (__tmp_141, __tmp_142) => __tmp_142.with_mut(|__tmp_142| {
+                (*__tmp_142) = (*__tmp_142).wrapping_add(__tmp_141);
             }),
         }
     };
@@ -2189,8 +2193,8 @@ pub fn test_stable_containers_58() {
                 u
             )
         }) {
-            (__tmp_142, __tmp_143) => __tmp_143.with_mut(|__tmp_143| {
-                (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
+            (__tmp_143, __tmp_144) => __tmp_144.with_mut(|__tmp_144| {
+                (*__tmp_144) = (*__tmp_144).wrapping_add(__tmp_143);
             }),
         }
     };
@@ -2201,9 +2205,9 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_144, __tmp_145) => __tmp_145.with_mut(|__tmp_145| {
-                (*__tmp_145) = (*__tmp_145) + __tmp_144;
-                (*__tmp_145)
+            (__tmp_145, __tmp_146) => __tmp_146.with_mut(|__tmp_146| {
+                (*__tmp_146) = (*__tmp_146) + __tmp_145;
+                (*__tmp_146)
             }),
         }
     });
@@ -2214,9 +2218,9 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_146, __tmp_147) => __tmp_147.with_mut(|__tmp_147| {
-                (*__tmp_147) = __tmp_146;
-                (*__tmp_147)
+            (__tmp_147, __tmp_148) => __tmp_148.with_mut(|__tmp_148| {
+                (*__tmp_148) = __tmp_147;
+                (*__tmp_148)
             }),
         }
     });
@@ -2230,14 +2234,14 @@ pub fn test_stable_containers_58() {
                 f
             )
         }) {
-            (__tmp_148, __tmp_149) => __tmp_149.with_mut(|__tmp_149| {
-                (*__tmp_149) = __tmp_148;
-                (*__tmp_149)
+            (__tmp_149, __tmp_150) => __tmp_150.with_mut(|__tmp_150| {
+                (*__tmp_150) = __tmp_149;
+                (*__tmp_150)
             }),
         }
     });
     object!(g, CxxVector<CxxVector<i32>>, |g| {
-        let __tmp_150: Value<CxxVector<i32>> =
+        let __tmp_151: Value<CxxVector<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
             (g.clone()),
@@ -2245,13 +2249,13 @@ pub fn test_stable_containers_58() {
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (__tmp_150.as_pointer()),
+                        (__tmp_151.as_pointer()),
                         (
                             2_usize,
                             (Rc::new(RefCell::new(10)).as_pointer()).bind_lvalue_const(),
                         ),
                     );
-                    __tmp_150.as_pointer()
+                    __tmp_151.as_pointer()
                 })
                 .bind_lvalue_const(),
             ),
@@ -2268,9 +2272,9 @@ pub fn test_stable_containers_58() {
                 ({ ((*k.borrow()) as usize) }),
             )
         }) {
-            (__tmp_151, __tmp_152) => __tmp_152.with_mut(|__tmp_152| {
-                (*__tmp_152) = __tmp_151;
-                (*__tmp_152)
+            (__tmp_152, __tmp_153) => __tmp_153.with_mut(|__tmp_153| {
+                (*__tmp_153) = __tmp_152;
+                (*__tmp_153)
             }),
         }
     });
@@ -2310,16 +2314,15 @@ pub fn test_stable_containers_58() {
         nested,
         indirect
     );
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind_lvalue(),
-    )));
+    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
             Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
         }) {
-            (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
-                (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
-                (*__tmp_154)
+            (__tmp_154, __tmp_155) => __tmp_155.with_mut(|__tmp_155| {
+                (*__tmp_155) = (((*__tmp_155) as u32).wrapping_add(__tmp_154)) as i32;
+                (*__tmp_155)
             }),
         }
     }) as u32);
@@ -2329,9 +2332,9 @@ pub fn test_stable_containers_58() {
         match ({ 1_u32 }, {
             ({ (*m.borrow_mut()).subscript(k.as_pointer(), || 0_u32) })
         }) {
-            (__tmp_155, __tmp_156) => __tmp_156.with_mut(|__tmp_156| {
-                (*__tmp_156) = (*__tmp_156).wrapping_add(__tmp_155);
-                (*__tmp_156)
+            (__tmp_156, __tmp_157) => __tmp_157.with_mut(|__tmp_157| {
+                (*__tmp_157) = (*__tmp_157).wrapping_add(__tmp_156);
+                (*__tmp_157)
             }),
         }
     });
@@ -2429,9 +2432,9 @@ fn main_0() -> i32 {
     alias.write(0);
     value = ({
         match ({ 1 }, { a.decay().offset((alias.read())) }) {
-            (__tmp_157, __tmp_158) => __tmp_158.with_mut(|__tmp_158| {
-                (*__tmp_158) = __tmp_157;
-                (*__tmp_158)
+            (__tmp_158, __tmp_159) => __tmp_159.with_mut(|__tmp_159| {
+                (*__tmp_159) = __tmp_158;
+                (*__tmp_159)
             }),
         }
     });
@@ -2492,9 +2495,9 @@ fn main_0() -> i32 {
             { 1 },
             &mut (owner.values[(owner.values[(0) as usize]) as usize]),
         ) {
-            (__tmp_159, __tmp_160) => {
-                (*__tmp_160) = __tmp_159;
-                (*__tmp_160)
+            (__tmp_160, __tmp_161) => {
+                (*__tmp_161) = __tmp_160;
+                (*__tmp_161)
             }
         }
     });
@@ -2515,9 +2518,9 @@ fn main_0() -> i32 {
         match ({ 1 }, {
             member_alias.offset(({ (*alias_selector.borrow()).value }) as isize)
         }) {
-            (__tmp_161, __tmp_162) => __tmp_162.with_mut(|__tmp_162| {
-                (*__tmp_162) = __tmp_161;
-                (*__tmp_162)
+            (__tmp_162, __tmp_163) => __tmp_163.with_mut(|__tmp_163| {
+                (*__tmp_163) = __tmp_162;
+                (*__tmp_163)
             }),
         }
     });
@@ -2528,9 +2531,9 @@ fn main_0() -> i32 {
     let mut self_: Ptr<i32> = (self_index.as_pointer());
     value = ({
         match ({ 1 }, { self_.offset((*self_index.borrow()) as isize) }) {
-            (__tmp_163, __tmp_164) => __tmp_164.with_mut(|__tmp_164| {
-                (*__tmp_164) = __tmp_163;
-                (*__tmp_164)
+            (__tmp_164, __tmp_165) => __tmp_165.with_mut(|__tmp_165| {
+                (*__tmp_165) = __tmp_164;
+                (*__tmp_165)
             }),
         }
     });
@@ -2547,9 +2550,9 @@ fn main_0() -> i32 {
                 match ({ 10000 }, {
                     (captured_pointer.read()).offset((captured_index.read()) as isize)
                 }) {
-                    (__tmp_165, __tmp_166) => __tmp_166.with_mut(|__tmp_166| {
-                        (*__tmp_166) = __tmp_165;
-                        (*__tmp_166)
+                    (__tmp_166, __tmp_167) => __tmp_167.with_mut(|__tmp_167| {
+                        (*__tmp_167) = __tmp_166;
+                        (*__tmp_167)
                     }),
                 }
             });
@@ -2588,9 +2591,9 @@ fn main_0() -> i32 {
             }
             .offset((0) as isize)
         }) {
-            (__tmp_167, __tmp_168) => __tmp_168.with_mut(|__tmp_168| {
-                (*__tmp_168) = (*__tmp_168).wrapping_add(__tmp_167);
-                (*__tmp_168)
+            (__tmp_168, __tmp_169) => __tmp_169.with_mut(|__tmp_169| {
+                (*__tmp_169) = (*__tmp_169).wrapping_add(__tmp_168);
+                (*__tmp_169)
             }),
         }
     });
@@ -2615,9 +2618,9 @@ fn main_0() -> i32 {
                 }),
             )
         }) {
-            (__tmp_169, __tmp_170) => __tmp_170.with_mut(|__tmp_170| {
-                (*__tmp_170) = (*__tmp_170).wrapping_add(__tmp_169);
-                (*__tmp_170)
+            (__tmp_170, __tmp_171) => __tmp_171.with_mut(|__tmp_171| {
+                (*__tmp_171) = (*__tmp_171).wrapping_add(__tmp_170);
+                (*__tmp_171)
             }),
         }
     });
@@ -2644,9 +2647,9 @@ fn main_0() -> i32 {
                 .decay()
                 .offset(0)
         }) {
-            (__tmp_171, __tmp_172) => __tmp_172.with_mut(|__tmp_172| {
-                (*__tmp_172) = (*__tmp_172).wrapping_add(__tmp_171);
-                (*__tmp_172)
+            (__tmp_172, __tmp_173) => __tmp_173.with_mut(|__tmp_173| {
+                (*__tmp_173) = (*__tmp_173).wrapping_add(__tmp_172);
+                (*__tmp_173)
             }),
         }
     });

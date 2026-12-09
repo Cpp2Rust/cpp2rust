@@ -125,16 +125,23 @@ unsafe fn main_0() -> i32 {
         }) == (3_usize))
     );
     let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
-    assert!(
-        (({
-            let mut _arg0: CxxVector<i32> = ZeroInitialization::zero_init();
-            Constructor::constructor(
-                (&raw mut _arg0),
-                ((&mut { CxxInitializerList::new([1, 2]) }).bind_parameter_object(),),
-            );
-            (vf).unwrap()(ParameterObject::bind(&mut _arg0))
-        }) == (3))
-    );
+    {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        assert!(
+            (({
+                let mut _arg0: CxxVector<i32> = ZeroInitialization::zero_init();
+                Constructor::constructor(
+                    (&raw mut _arg0),
+                    (({
+                        __tmp_1 = CxxInitializerList::new([1, 2]);
+                        &mut __tmp_1
+                    })
+                    .bind_parameter_object(),),
+                );
+                (vf).unwrap()(ParameterObject::bind(&mut _arg0))
+            }) == (3))
+        )
+    };
     let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
     assert!((of).unwrap()(libcc2rs::StrongOrdering::from(
         std::cmp::Ord::cmp(&(1), &(2))

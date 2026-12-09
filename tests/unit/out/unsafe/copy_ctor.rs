@@ -330,17 +330,31 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1)))
     );
     object!(range, CxxVector<Counted>, |range| {
-        Constructor::constructor((range), ());
-        CxxVector::<Counted, CxxStdAllocator<Counted>>::insert_iterators(
-            (range).bind_lvalue(),
-            CxxVector::<Counted, CxxStdAllocator<Counted>>::end((range).bind_lvalue()),
-            CxxVector::begin((&mut vec_).bind_lvalue()),
-            CxxVector::end((&mut vec_).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
-        );
+        let mut __tmp_0: RandomAccessIterator<Counted> = ZeroInitialization::zero_init();
+        let mut __tmp_1: RandomAccessIterator<Counted> = ZeroInitialization::zero_init();
+        {
+            Constructor::constructor((range), ());
+            let mut __pos =
+                CxxVector::<Counted, CxxStdAllocator<Counted>>::end((range).bind_lvalue());
+            CxxVector::<Counted, CxxStdAllocator<Counted>>::insert_iterators(
+                (range).bind_lvalue(),
+                ParameterObject::bind(&raw mut __pos),
+                ({
+                    (&raw mut __tmp_0).write(CxxVector::begin((&mut vec_).bind_lvalue()));
+                    &mut __tmp_0
+                })
+                .bind_parameter_object(),
+                ({
+                    (&raw mut __tmp_1).write(CxxVector::end((&mut vec_).bind_lvalue()));
+                    &mut __tmp_1
+                })
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Counted::constructor_2(__return, LvalueRef::bind(__arg0));
+                },
+            );
+        }
     });
     assert!(
         (((*CxxVector::element((&mut range).bind_lvalue(), 0_usize)).v) == (1))

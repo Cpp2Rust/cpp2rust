@@ -49,36 +49,60 @@ fn main_0() -> i32 {
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
-    CxxVector::insert_rvalue(
-        (v.as_pointer()).bind_lvalue(),
+    {
+        let __tmp_1: Value<RandomAccessIterator<Elem>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_0: Value<RandomAccessIterator<Elem>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             let __v: Value<RandomAccessIterator<Elem>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    .as_pointer())
-                .bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        (a.as_pointer()).bind_rvalue(),
-    );
-    CxxVector::insert(
-        (v.as_pointer()).bind_lvalue(),
+            (__v.as_pointer()).write(CxxVector::insert_rvalue(
+                (v.as_pointer()).bind_lvalue(),
+                ({
+                    CopyConstructible::copy_constructor(
+                        (__tmp_0.as_pointer()),
+                        ({
+                            (__tmp_1.as_pointer())
+                                .write(CxxVector::end((v.as_pointer()).bind_lvalue()));
+                            __tmp_1.as_pointer()
+                        })
+                        .bind_lvalue_const(),
+                    );
+                    __tmp_0.as_pointer()
+                })
+                .bind_parameter_object(),
+                (a.as_pointer()).bind_rvalue(),
+            ));
+        }
+    };
+    {
+        let __tmp_3: Value<RandomAccessIterator<Elem>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_2: Value<RandomAccessIterator<Elem>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             let __v: Value<RandomAccessIterator<Elem>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
-                    .as_pointer())
-                .bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        },
-        (b.as_pointer()).bind_lvalue_const(),
-    );
+            (__v.as_pointer()).write(CxxVector::insert(
+                (v.as_pointer()).bind_lvalue(),
+                ({
+                    CopyConstructible::copy_constructor(
+                        (__tmp_2.as_pointer()),
+                        ({
+                            (__tmp_3.as_pointer())
+                                .write(CxxVector::end((v.as_pointer()).bind_lvalue()));
+                            __tmp_3.as_pointer()
+                        })
+                        .bind_lvalue_const(),
+                    );
+                    __tmp_2.as_pointer()
+                })
+                .bind_parameter_object(),
+                (b.as_pointer()).bind_lvalue_const(),
+            ));
+        }
+    };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
         && (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1))

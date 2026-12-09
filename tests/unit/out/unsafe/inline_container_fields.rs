@@ -100,14 +100,21 @@ pub unsafe fn fill_1(mut s: *mut State) {
             i.prefix_inc();
         }
     }
-    CxxVector::push_back_rvalue(
-        (&mut (*s).rows).bind_lvalue(),
-        (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
-            (__this),
-            ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-        )))
-        .bind_rvalue(),
-    );
+    {
+        let mut __tmp_2: CxxInitializerList<i32>;
+        CxxVector::push_back_rvalue(
+            (&mut (*s).rows).bind_lvalue(),
+            (temporary!(CxxVector<i32>, |__this| Constructor::constructor(
+                (__this),
+                (({
+                    __tmp_2 = CxxInitializerList::new([1, 2, 3]);
+                    &mut __tmp_2
+                })
+                .bind_parameter_object(),)
+            )))
+            .bind_rvalue(),
+        )
+    };
 }
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

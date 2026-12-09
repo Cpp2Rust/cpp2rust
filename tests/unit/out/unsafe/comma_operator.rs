@@ -91,10 +91,17 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, CxxVector<i32>, |v1| Constructor::constructor(
-        (v1),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
+    object!(v1, CxxVector<i32>, |v1| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (v1),
+            (({
+                __tmp_0 = CxxInitializerList::new([1, 2]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     object!(
         v2,
         CxxVector<i32>,

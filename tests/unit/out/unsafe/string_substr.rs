@@ -249,10 +249,11 @@ unsafe fn main_0() -> i32 {
         ((*text.value).as_ptr()),
     );
     object!(strings, CxxVector<Vec<libc::c_char>>, |strings| {
+        let mut __tmp_8: CxxInitializerList<Vec<libc::c_char>>;
         Constructor::constructor(
             (strings),
-            ((&mut {
-                CxxInitializerList::new([
+            (({
+                __tmp_8 = CxxInitializerList::new([
                     std::slice::from_raw_parts(
                         c"hello".as_ptr(),
                         (0..)
@@ -269,9 +270,10 @@ unsafe fn main_0() -> i32 {
                             + 1,
                     )
                     .to_vec(),
-                ])
+                ]);
+                &mut __tmp_8
             })
-                .bind_parameter_object(),),
+            .bind_parameter_object(),),
         )
     });
     let mut index: usize = 0_usize;
@@ -280,13 +282,13 @@ unsafe fn main_0() -> i32 {
             (&mut *CxxVector::element((&mut strings).bind_lvalue(), index.postfix_inc())
                 as *const Vec<libc::c_char>),
         ) {
-            (__tmp_8,) => {
+            (__tmp_9,) => {
                 let __range = 1_usize
                     ..::std::cmp::min(
                         1_usize + 2_usize,
-                        (*(__tmp_8 as *const Vec<libc::c_char>)).len() - 1,
+                        (*(__tmp_9 as *const Vec<libc::c_char>)).len() - 1,
                     );
-                let mut __tmp1 = (&*(__tmp_8 as *const Vec<libc::c_char>))[__range].to_vec();
+                let mut __tmp1 = (&*(__tmp_9 as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
                 __tmp1
             }

@@ -8,35 +8,40 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+        let __tmp_1: Value<CxxInitializerList<i32>>;
+        let __tmp_2: Value<CxxInitializerList<i32>>;
+        let __tmp_0: Value<CxxInitializerList<CxxVector<i32>>>;
         Constructor::constructor(
             (rows.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new({
-                let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
-                    (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-                ));
-                {
-                    Constructor::constructor(
-                        (__v.as_pointer().decay().offset(0)),
-                        (
-                            (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])))
-                                .as_pointer())
-                            .bind_parameter_object(),
-                        ),
-                    );
-                    Constructor::constructor(
-                        (__v.as_pointer().decay().offset(1)),
-                        (
-                            (Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])))
-                                .as_pointer())
-                            .bind_parameter_object(),
-                        ),
-                    );
-                };
-                *Box::<[_; 2]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
-                    .ok()
-                    .unwrap()
-            })))
-            .as_pointer())
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new({
+                    let __v: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+                        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+                    ));
+                    {
+                        Constructor::constructor(
+                            (__v.as_pointer().decay().offset(0)),
+                            (({
+                                __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3])));
+                                __tmp_1.as_pointer()
+                            })
+                            .bind_parameter_object(),),
+                        );
+                        Constructor::constructor(
+                            (__v.as_pointer().decay().offset(1)),
+                            (({
+                                __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new([4, 5, 6])));
+                                __tmp_2.as_pointer()
+                            })
+                            .bind_parameter_object(),),
+                        );
+                    };
+                    *Box::<[_; 2]>::try_from(Rc::try_unwrap(__v).ok().unwrap().into_inner())
+                        .ok()
+                        .unwrap()
+                })));
+                __tmp_0.as_pointer()
+            })
             .bind_parameter_object(),),
         )
     });

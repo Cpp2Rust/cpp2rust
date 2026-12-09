@@ -8,11 +8,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
-        (src),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-    ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
+    object!(src, CxxVector<i32>, |src| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (src),
+            (({
+                __tmp_0 = CxxInitializerList::new([1, 2, 3]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
+    object!(it, RandomAccessIterator<i32>, |it| (it)
+        .write(CxxVector::begin((&mut src).bind_lvalue())));
     object!(dst, CxxVector<i32>, |dst| {
         MoveConstructible::move_constructor((dst), (&mut src).bind_rvalue())
     });
@@ -23,14 +31,22 @@ pub unsafe fn test_0() {
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (1)));
 }
 pub unsafe fn test_1() {
-    object!(src, CxxVector<i32>, |src| Constructor::constructor(
-        (src),
-        ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
-    ));
+    object!(src, CxxVector<i32>, |src| {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (src),
+            (({
+                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
+                &mut __tmp_1
+            })
+            .bind_parameter_object(),),
+        )
+    });
     object!(dst, CxxVector<i32>, |dst| {
         DefaultConstructible::default_constructor((dst))
     });
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
+    object!(it, RandomAccessIterator<i32>, |it| (it)
+        .write(CxxVector::begin((&mut src).bind_lvalue())));
     {
         MoveAssignable::move_assign((&mut dst).bind_lvalue().as_ptr(), (&mut src).bind_rvalue());
         &mut *(&mut dst).bind_lvalue().as_ptr()
@@ -43,16 +59,32 @@ pub unsafe fn test_1() {
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (2)));
 }
 pub unsafe fn test_2() {
-    object!(a, CxxVector<i32>, |a| Constructor::constructor(
-        (a),
-        ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
-    ));
-    object!(b, CxxVector<i32>, |b| Constructor::constructor(
-        (b),
-        ((&mut { CxxInitializerList::new([3,]) }).bind_parameter_object(),)
-    ));
-    let mut it_a: RandomAccessIterator<i32> = CxxVector::begin((&mut a).bind_lvalue());
-    let mut it_b: RandomAccessIterator<i32> = CxxVector::begin((&mut b).bind_lvalue());
+    object!(a, CxxVector<i32>, |a| {
+        let mut __tmp_2: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (a),
+            (({
+                __tmp_2 = CxxInitializerList::new([1, 2]);
+                &mut __tmp_2
+            })
+            .bind_parameter_object(),),
+        )
+    });
+    object!(b, CxxVector<i32>, |b| {
+        let mut __tmp_3: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (b),
+            (({
+                __tmp_3 = CxxInitializerList::new([3]);
+                &mut __tmp_3
+            })
+            .bind_parameter_object(),),
+        )
+    });
+    object!(it_a, RandomAccessIterator<i32>, |it_a| (it_a)
+        .write(CxxVector::begin((&mut a).bind_lvalue())));
+    object!(it_b, RandomAccessIterator<i32>, |it_b| (it_b)
+        .write(CxxVector::begin((&mut b).bind_lvalue())));
     Swappable::swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
     assert!(
         ((&mut (*Indirection::indirection((&mut it_a).bind_lvalue_const()).as_ptr()) as *mut i32)

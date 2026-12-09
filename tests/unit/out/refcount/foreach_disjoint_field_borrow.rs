@@ -40,8 +40,22 @@ fn main_0() -> i32 {
         )
     });
     'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
-        CxxVector::end((field_ptr!(s.as_pointer(), v)).bind_lvalue()),
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::begin(
+                (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
+            ));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::end(
+                (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
+            ));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
     ) {
         let mut e: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()

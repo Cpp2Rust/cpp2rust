@@ -27,8 +27,18 @@ pub struct Pair {
 pub fn total_2(v: Ptr<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
-        CxxVector::end_const(((v).clone()).bind_lvalue_const()),
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::begin_const(((v).clone()).bind_lvalue_const()));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::end_const(((v).clone()).bind_lvalue_const()));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
     ) {
         let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
             .as_pointer()

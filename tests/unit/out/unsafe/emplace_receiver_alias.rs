@@ -22,58 +22,78 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+        let mut __tmp_1: CxxInitializerList<i32>;
+        let mut __tmp_0: CxxInitializerList<CxxVector<i32>>;
         Constructor::constructor(
             (rows),
-            ((&mut {
-                CxxInitializerList::new({
+            (({
+                __tmp_0 = CxxInitializerList::new({
                     let mut __v: [CxxVector<i32>; 1] = ZeroInitialization::zero_init();
                     {
                         Constructor::constructor(
                             (&raw mut (*&raw mut __v)[0]),
-                            (
-                                (&mut { CxxInitializerList::new([1, 2, 3]) })
-                                    .bind_parameter_object(),
-                            ),
+                            (({
+                                __tmp_1 = CxxInitializerList::new([1, 2, 3]);
+                                &mut __tmp_1
+                            })
+                            .bind_parameter_object(),),
                         );
                     };
                     __v
-                })
+                });
+                &mut __tmp_0
             })
-                .bind_parameter_object(),),
+            .bind_parameter_object(),),
         )
     });
     CxxVector::reserve((&mut rows).bind_lvalue(), 2_usize);
     let mut calls: i32 = 0;
     let mut alias: *mut CxxVector<CxxVector<i32>> = (&mut rows as *mut CxxVector<CxxVector<i32>>);
     {
-        let mut __tmp_0 = { select_rows_0(alias, (&mut calls as *mut i32)) };
-        let mut __init: CxxVector<i32> = {
-            let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
-            {
-                Constructor::constructor((&raw mut __v), ());
-                CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
-                    (&raw mut __v).bind_lvalue(),
-                    CxxVector::<i32, CxxStdAllocator<i32>>::end((&raw mut __v).bind_lvalue()),
-                    CxxVector::data(
-                        (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize)).bind_lvalue(),
-                    ),
-                    CxxVector::data(
-                        (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize)).bind_lvalue(),
-                    )
-                    .offset((3) as isize),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        __return.write((*__arg0));
-                    },
-                );
+        let mut __tmp_3: *mut i32;
+        let mut __tmp_4: *mut i32;
+        {
+            let mut __tmp_2 = { select_rows_0(alias, (&mut calls as *mut i32)) };
+            let mut __init: CxxVector<i32> = {
+                let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
+                {
+                    Constructor::constructor((&raw mut __v), ());
+                    let mut __pos =
+                        CxxVector::<i32, CxxStdAllocator<i32>>::end((&raw mut __v).bind_lvalue());
+                    CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
+                        (&raw mut __v).bind_lvalue(),
+                        ParameterObject::bind(&raw mut __pos),
+                        ({
+                            __tmp_3 = CxxVector::data(
+                                (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
+                                    .bind_lvalue(),
+                            );
+                            &mut __tmp_3
+                        })
+                        .bind_parameter_object(),
+                        ({
+                            __tmp_4 = CxxVector::data(
+                                (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
+                                    .bind_lvalue(),
+                            )
+                            .offset((3) as isize);
+                            &mut __tmp_4
+                        })
+                        .bind_parameter_object(),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            __return.write((*__arg0));
+                        },
+                    );
+                };
+                __v
             };
-            __v
-        };
-        CxxVector::push_back_rvalue(
-            (__tmp_0).bind_lvalue(),
-            RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
-        );
-        Destructible::destroy(&raw mut __init);
+            CxxVector::push_back_rvalue(
+                (__tmp_2).bind_lvalue(),
+                RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
+            );
+            Destructible::destroy(&raw mut __init);
+        }
     };
     libc::printf(
         c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,

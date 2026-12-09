@@ -129,20 +129,24 @@ fn main_0() -> i32 {
     );
     let mut vf: FnPtr<fn(ParameterObject<CxxVector<i32>>) -> i32> =
         FnPtr::<fn(ParameterObject<CxxVector<i32>>) -> i32>::new(vector_sum_11);
-    assert!(
-        (({
-            let _arg0: Value<CxxVector<i32>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Constructor::constructor(
-                (_arg0.as_pointer()),
-                (
-                    (Rc::new(RefCell::new(CxxInitializerList::new([1, 2]))).as_pointer())
-                        .bind_parameter_object(),
-                ),
-            );
-            vf.call(ParameterObject::bind(_arg0.as_pointer()))
-        }) == 3)
-    );
+    {
+        let __tmp_1: Value<CxxInitializerList<i32>>;
+        assert!(
+            (({
+                let _arg0: Value<CxxVector<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Constructor::constructor(
+                    (_arg0.as_pointer()),
+                    (({
+                        __tmp_1 = Rc::new(RefCell::new(CxxInitializerList::new([1, 2])));
+                        __tmp_1.as_pointer()
+                    })
+                    .bind_parameter_object(),),
+                );
+                vf.call(ParameterObject::bind(_arg0.as_pointer()))
+            }) == 3)
+        )
+    };
     let mut of: FnPtr<fn(libcc2rs::StrongOrdering) -> bool> =
         FnPtr::<fn(libcc2rs::StrongOrdering) -> bool>::new(is_less_12);
     assert!(

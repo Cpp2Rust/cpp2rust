@@ -187,21 +187,24 @@ fn main_0() -> i32 {
         { (*text.borrow()).value.clone() }.decay()
     );
     object!(strings, CxxVector<Vec<i8>>, |strings| {
+        let __tmp_6: Value<CxxInitializerList<Vec<i8>>>;
         Constructor::constructor(
             (strings.clone()),
-            ((Rc::new(RefCell::new(CxxInitializerList::new([
-                {
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                },
-                {
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                },
-            ])))
-            .as_pointer())
+            (({
+                __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new([
+                    {
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    },
+                    {
+                        let mut __bytes = Ptr::<i8>::from_string_literal(b"world").to_c_bytes();
+                        __bytes.push(0);
+                        __bytes
+                    },
+                ])));
+                __tmp_6.as_pointer()
+            })
             .bind_parameter_object(),),
         )
     });

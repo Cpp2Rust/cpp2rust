@@ -223,40 +223,64 @@ pub unsafe fn test_20() {
     let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
-        (values),
-        ((&mut { CxxInitializerList::new([3, -1_i32, 4, 1, 5,]) }).bind_parameter_object(),)
-    ));
+    object!(values, CxxVector<i32>, |values| {
+        let mut __tmp_0: CxxInitializerList<i32>;
+        Constructor::constructor(
+            (values),
+            (({
+                __tmp_0 = CxxInitializerList::new([3, -1_i32, 4, 1, 5]);
+                &mut __tmp_0
+            })
+            .bind_parameter_object(),),
+        )
+    });
     {
-        let mut __tmp_0 = { CxxVector::begin((&mut values).bind_lvalue()) };
-        let mut __n: isize = 0;
-        Subtraction::subtraction(
-            &raw mut __n,
-            (&CxxVector::end((&mut values).bind_lvalue())).bind_lvalue_const(),
-            (&__tmp_0).bind_lvalue_const(),
-        );
-        let __at = |__i: isize| -> *mut i32 {
-            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
-                .as_ptr()
-        };
-        let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| {
-            let __a = __at(__x) as *const _;
-            let __b = __at(__y) as *const _;
-            if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
-                std::cmp::Ordering::Less
-            } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__b, __a) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
+        let mut __tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+        let mut __tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+        {
+            let __first = ({
+                (&raw mut __tmp_1).write(CxxVector::begin((&mut values).bind_lvalue()));
+                &mut __tmp_1
+            })
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = ({
+                (&raw mut __tmp_2).write(CxxVector::end((&mut values).bind_lvalue()));
+                &mut __tmp_2
+            })
+            .bind_parameter_object()
+            .as_ptr();
+            let mut __n: isize = 0;
+            Subtraction::subtraction(
+                &raw mut __n,
+                __last.bind_lvalue_const(),
+                __first.bind_lvalue_const(),
+            );
+            let __at = |__i: isize| -> *mut i32 {
+                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
+                    .as_ptr()
+            };
+            let mut __order: Vec<isize> = (0..__n).collect();
+            __order.sort_by(|&__x, &__y| {
+                let __a = __at(__x) as *const _;
+                let __b = __at(__y) as *const _;
+                if (descending_19 as unsafe fn(*const i32, *const i32) -> bool).call(__a, __b) {
+                    std::cmp::Ordering::Less
+                } else if (descending_19 as unsafe fn(*const i32, *const i32) -> bool)
+                    .call(__b, __a)
+                {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            });
+            let __values: Vec<_> = __order
+                .iter()
+                .map(|&__i| std::ptr::read(__at(__i)))
+                .collect();
+            for (__i, __v) in (0..__n).zip(__values) {
+                std::ptr::write(__at(__i), __v);
             }
-        });
-        let __values: Vec<_> = __order
-            .iter()
-            .map(|&__i| std::ptr::read(__at(__i)))
-            .collect();
-        for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (5)));

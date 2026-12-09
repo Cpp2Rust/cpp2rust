@@ -23,13 +23,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
-        (vec_.clone()),
-        (
-            (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())
-                .bind_parameter_object(),
+    object!(vec_, CxxVector<u8>, |vec_| {
+        let __tmp_0: Value<CxxInitializerList<u8>>;
+        Constructor::constructor(
+            (vec_.clone()),
+            (({
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8])));
+                __tmp_0.as_pointer()
+            })
+            .bind_parameter_object(),),
         )
-    ));
+    });
     let mut i: i32 = 27;
     let str: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.").to_c_bytes();
@@ -78,17 +82,17 @@ fn main_0() -> i32 {
         .concat()),
     );
     {
-        let __tmp_0: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         libcc2rs::cout().write_all(
             &([
                 (&(*{
                     ({
                         make_1(
-                            __tmp_0.as_pointer(),
+                            __tmp_1.as_pointer(),
                             Ptr::<i8>::from_string_literal(b"once"),
                         )
                     });
-                    __tmp_0.as_pointer()
+                    __tmp_1.as_pointer()
                 }
                 .upgrade()
                 .deref())
@@ -104,16 +108,16 @@ fn main_0() -> i32 {
         );
     };
     {
-        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_2: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         libcc2rs::cout().write_all(
             &(*{
                 ({
                     make_1(
-                        __tmp_1.as_pointer(),
+                        __tmp_2.as_pointer(),
                         Ptr::<i8>::from_string_literal(b"alone"),
                     )
                 });
-                __tmp_1.as_pointer()
+                __tmp_2.as_pointer()
             }
             .upgrade()
             .deref())
