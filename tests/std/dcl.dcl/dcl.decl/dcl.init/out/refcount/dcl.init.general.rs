@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
@@ -14,6 +16,8 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
@@ -113,6 +117,8 @@ pub fn test_12() {
 thread_local!(
     static counter_11: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
@@ -124,6 +130,8 @@ pub struct p6_2_zero_initialized_class_Inner {
     #[byte_size(8)]
     pub pointer: Ptr<i32>,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
@@ -181,6 +189,8 @@ pub fn test_15() {
     ({ check_14((heap_outer).clone()) });
     heap_outer.delete();
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct p6_3_zero_initialized_union_Number {
@@ -211,6 +221,8 @@ pub fn test_17() {
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
     assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
@@ -318,7 +330,9 @@ pub fn test_21() {
 thread_local!(
     pub static constructed_22: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -342,7 +356,7 @@ impl p7_2_default_initialized_array_S {
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -410,6 +424,8 @@ pub fn test_23() {
     allocated.delete();
     assert!((constructed_22.with(|rc| *rc.borrow()) == 13));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
@@ -434,6 +450,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -451,6 +469,8 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         { p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 } }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]

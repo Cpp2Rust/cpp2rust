@@ -7,6 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn unused_param_0(mut x: i32) {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -31,12 +33,16 @@ pub fn bump_and_return_4() -> i32 {
     (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]

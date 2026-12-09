@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
@@ -48,6 +50,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         ));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(24)]

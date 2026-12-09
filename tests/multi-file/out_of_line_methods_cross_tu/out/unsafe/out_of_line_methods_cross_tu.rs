@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 pub struct S {
@@ -19,12 +21,14 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable)]
 pub struct M {
     pub v: i32,
 }
 impl M {}
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 pub struct D {
@@ -36,12 +40,16 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,

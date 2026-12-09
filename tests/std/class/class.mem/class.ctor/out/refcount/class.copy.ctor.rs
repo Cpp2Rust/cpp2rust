@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
@@ -108,7 +110,13 @@ thread_local!(
     pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -132,7 +140,7 @@ impl p14_array_member_copied_elementwise_S {
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p14_array_member_copied_elementwise_WithArray {
@@ -142,7 +150,7 @@ pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: Box<[p14_array_member_copied_elementwise_S]>,
 }
 impl p14_array_member_copied_elementwise_WithArray {}
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(16)]
 pub struct p14_array_member_copied_elementwise_WithGrid {

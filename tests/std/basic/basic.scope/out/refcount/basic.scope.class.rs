@@ -9,6 +9,8 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static balance_0: Value<i32> = Rc::new(RefCell::new(50));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -57,6 +59,8 @@ pub fn test_1() {
 thread_local!(
     pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]

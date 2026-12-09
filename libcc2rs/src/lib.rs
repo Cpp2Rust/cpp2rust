@@ -50,13 +50,21 @@ pub use capture::{
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
-    CopyableUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
-    DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
+    CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17MoveInsertable,
+    Cpp17MoveInsertableUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
+    DefaultInitializable, DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable,
+    MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
     TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
     TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
     TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
     TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
+};
+
+mod type_traits;
+pub use type_traits::{
+    BoolConstant, Conditional, Conjunction, FalseType, IsCopyConstructible,
+    IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, Negation, TrueType,
+    move_if_noexcept, move_if_noexcept_unsafe,
 };
 
 mod cmp;
@@ -146,9 +154,9 @@ pub use libcc2rs_macros::{
     MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial,
     TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
-    TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
-    assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe, operators, operators_unsafe,
-    switch,
+    TriviallyDefaultConstructibleUnsafe, TypeTraits, VaArg, ZeroInitialization,
+    ZeroInitializationUnsafe, assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe,
+    operators, operators_unsafe, switch,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart
@@ -187,7 +195,9 @@ pub mod unsafe_model {
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
+    pub use crate::Cpp17CopyInsertableUnsafe as Cpp17CopyInsertable;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
+    pub use crate::Cpp17MoveInsertableUnsafe as Cpp17MoveInsertable;
     pub use crate::CppBidirectionalIteratorUnsafe as CppBidirectionalIterator;
     pub use crate::CppForwardIteratorUnsafe as CppForwardIterator;
     pub use crate::CppInputIteratorUnsafe as CppInputIterator;
@@ -224,6 +234,7 @@ pub mod unsafe_model {
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
     pub use crate::MoveConstructibleUnsafe as MoveConstructible;
+    pub use crate::MoveIfNoexceptTypeUnsafe as MoveIfNoexceptType;
     pub use crate::MultiplicationAssignmentUnsafe as MultiplicationAssignment;
     pub use crate::MultiplicationUnsafe as Multiplication;
     pub use crate::NotEqualComparableUnsafe as NotEqualComparable;
@@ -280,6 +291,7 @@ pub mod unsafe_model {
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
     pub use crate::lambda_unsafe as lambda;
     pub use crate::move_constructed_unsafe as move_constructed;
+    pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
     pub use crate::swap_by_move_unsafe as swap_by_move;

@@ -17,6 +17,8 @@ pub unsafe fn inc_2(x: *mut i32) {
     (*x).postfix_inc();
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32, i32)]

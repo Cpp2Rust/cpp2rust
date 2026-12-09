@@ -54,6 +54,8 @@ thread_local!(
 thread_local!(
     pub static step_10: Value<i32> = Rc::new(RefCell::new(4));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -114,6 +116,8 @@ pub fn count_default_13() -> i32 {
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
@@ -136,6 +140,8 @@ thread_local!(
 );
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -217,6 +223,8 @@ pub fn test_17() {
 pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     return (a + b);
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p9_not_part_of_the_type_Scale {}

@@ -14,6 +14,8 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     return ((a) == (b));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct Bar {
@@ -56,6 +58,8 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     return (*r)[(0) as usize];
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct Holder_int_ {

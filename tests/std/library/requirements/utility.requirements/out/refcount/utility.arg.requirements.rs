@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_equal_operator_Ticket {
@@ -229,6 +231,8 @@ pub fn test_0() {
         }
     });
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct table28_result_convertible_to_bool_Truth {
@@ -279,6 +283,8 @@ operators!(
         ))
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Ticket {
@@ -323,6 +329,8 @@ operators!(
         })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Badge {
@@ -597,6 +605,8 @@ pub fn test_1() {
 thread_local!(
     pub static less_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct table29_member_operator_Version {
@@ -826,6 +836,8 @@ pub fn test_3() {
             == 8)
     );
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Weight {
@@ -847,6 +859,8 @@ operators!(
         })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Height {
@@ -863,6 +877,8 @@ pub fn operator_lt_4(
 ) -> bool {
     return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Depth {
@@ -911,6 +927,8 @@ operators!(
         )
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Length {
@@ -1065,6 +1083,8 @@ pub fn test_5() {
         } == 2)
     );
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct table29_result_convertible_to_bool_Truth {
@@ -1115,6 +1135,8 @@ operators!(
         ))
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_result_convertible_to_bool_Priority {
@@ -1326,6 +1348,8 @@ pub fn test_6() {
         )
     };
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {

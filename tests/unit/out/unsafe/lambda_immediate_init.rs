@@ -11,6 +11,8 @@ pub unsafe fn pick_0(mut x: i32) -> i32 {
     return x;
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct S {

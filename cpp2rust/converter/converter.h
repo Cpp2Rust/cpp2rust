@@ -1004,6 +1004,8 @@ protected:
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
+  std::vector<const char *> GetTrueTypeTraits(const clang::RecordDecl *decl);
+
   virtual void ConvertDefaultValue(const clang::CXXRecordDecl *decl,
                                    const clang::CXXConstructorDecl *ctor);
 

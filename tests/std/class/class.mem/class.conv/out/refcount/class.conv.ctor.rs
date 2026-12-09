@@ -15,6 +15,8 @@ impl p1_template_constructor_from_own_type_Probe {
         field!(this, value).write((u.with(|__s| __s.value) + 1));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2_1, LvalueRef<p1_template_constructor_from_own_type_Probe >)]
@@ -41,6 +43,8 @@ pub fn test_0() {
     );
     assert!(({ (*converted.borrow()).value } == 23));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
@@ -137,6 +141,8 @@ pub fn test_1() {
         })
     );
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[byte_size(4)]
@@ -193,12 +199,16 @@ pub fn test_2() {
         })
     );
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     #[offset(0)]
     pub value: i32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
 #[constructor(constructor_2, i32)]

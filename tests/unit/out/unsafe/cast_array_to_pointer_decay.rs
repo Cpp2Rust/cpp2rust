@@ -18,6 +18,8 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     return c;
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Row {
     pub a: [i32; 3],

@@ -12,6 +12,8 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -32,6 +34,8 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,

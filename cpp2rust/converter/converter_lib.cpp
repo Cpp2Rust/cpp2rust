@@ -3303,6 +3303,18 @@ clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
   return result.get();
 }
 
+bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
+                       llvm::ArrayRef<clang::QualType> types) {
+  auto &ctx = sema.getASTContext();
+  llvm::SmallVector<clang::TypeSourceInfo *, 2> args;
+  for (auto type : types) {
+    args.push_back(ctx.getTrivialTypeSourceInfo(type));
+  }
+  auto result = sema.BuildTypeTrait(kind, {}, args, {});
+  assert(result.isUsable());
+  return clang::cast<clang::TypeTraitExpr>(result.get())->getBoolValue();
+}
+
 clang::Expr *GetCallee(clang::CallExpr *expr) {
   if (auto op_call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
     if (op_call->getOperator() == clang::OO_Call) {

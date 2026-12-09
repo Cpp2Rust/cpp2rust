@@ -10,7 +10,13 @@ thread_local!(
     pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Constructors,
 )]
 #[constructor(constructor_1, i32, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Partial >>)]
@@ -43,6 +49,8 @@ impl CopyAssignable for Partial {
         return (this).clone();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -68,6 +76,8 @@ impl Default for NonConstAssign {
         { NonConstAssign { mark: 0 } }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -92,7 +102,7 @@ impl Default for RefQualified {
         { RefQualified { mark: 0 } }
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Holder {
@@ -109,7 +119,13 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -130,7 +146,7 @@ impl CopyCounted {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct HasCopyCounted {
@@ -143,7 +159,9 @@ pub struct HasCopyCounted {
     pub arr: Box<[CopyCounted]>,
 }
 impl HasCopyCounted {}
-#[derive(Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors)]
+#[derive(
+    TypeTraits, Clone, CppRecord, VaArg, Destructible, CopyConstructible, Movable, Constructors,
+)]
 #[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct ExplicitOperatorCall {
@@ -172,7 +190,9 @@ impl CopyAssignable for ExplicitOperatorCall {
 thread_local!(
     pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, MoveConstructible, Swappable, Constructors,
+)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
 #[byte_size(4)]
@@ -217,7 +237,7 @@ impl MoveAssignable for Swapped {
         Ptr::clone(&this.clone())
     }
 }
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(4)]
 pub struct HoldsSwapped {
@@ -226,6 +246,8 @@ pub struct HoldsSwapped {
     pub s: Swapped,
 }
 impl HoldsSwapped {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Copy,
     Clone,
@@ -268,6 +290,8 @@ impl Default for VoidAssign {
         { VoidAssign { x: 0 } }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]

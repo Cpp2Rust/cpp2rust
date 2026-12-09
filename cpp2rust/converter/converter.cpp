@@ -1177,6 +1177,12 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
 }
 
 void Converter::EmitDerives(const clang::RecordDecl *decl) {
+  if (clang::isa<clang::CXXRecordDecl>(decl)) {
+    StrCat("#[derive(TypeTraits)]");
+    for (auto *attribute : GetTrueTypeTraits(decl)) {
+      StrCat(std::format("#[{}]", attribute));
+    }
+  }
   StrCat("#[derive(");
   for (auto *attr : GetStructAttributes(decl)) {
     StrCat(attr, ',');
@@ -6442,6 +6448,17 @@ void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
     ConvertFieldInit(field, GetFieldInitializer(definition, field));
     StrCat(token::kComma);
   }
+}
+
+std::vector<const char *>
+Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
+  auto type = ctx_.getCanonicalTagType(decl);
+  std::vector<const char *> attributes;
+  if (EvaluateTypeTrait(GetSema(), clang::TT_IsNothrowConstructible,
+                        {type, ctx_.getRValueReferenceType(type)})) {
+    attributes.push_back("is_nothrow_move_constructible");
+  }
+  return attributes;
 }
 
 void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,

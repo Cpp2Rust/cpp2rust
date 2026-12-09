@@ -11,6 +11,9 @@ use crate::member_ptr::DataMemberPointer;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
+use crate::type_traits::{
+    IsCopyConstructible, IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
+};
 use crate::void::AnyPtr;
 
 pub trait DefaultConstructible: Constructor<()> + Sized {
@@ -72,6 +75,26 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 }
 
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
+
+pub trait Cpp17MoveInsertable<A>:
+    MoveConstructible
+    + IsNothrowMoveConstructible
+    + IsCopyConstructible
+    + Constructor<(MoveIfNoexceptType<Self>,)>
+{
+}
+
+impl<T, A> Cpp17MoveInsertable<A> for T where
+    T: MoveConstructible
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + Constructor<(MoveIfNoexceptType<T>,)>
+{
+}
+
+pub trait Cpp17CopyInsertable<A>: Cpp17MoveInsertable<A> + CopyConstructible {}
+
+impl<T, A> Cpp17CopyInsertable<A> for T where T: Cpp17MoveInsertable<A> + CopyConstructible {}
 
 pub trait TriviallyCopyConstructible: CopyConstructible {
     fn trivial_copy(src: &Self) -> Self;
@@ -169,6 +192,32 @@ pub trait CopyConstructibleUnsafe:
 
 impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)>>
     CopyConstructibleUnsafe for T
+{
+}
+
+pub trait Cpp17MoveInsertableUnsafe<A>:
+    MoveConstructibleUnsafe
+    + IsNothrowMoveConstructible
+    + IsCopyConstructible
+    + ConstructorUnsafe<(MoveIfNoexceptTypeUnsafe<Self>,)>
+{
+}
+
+impl<T, A> Cpp17MoveInsertableUnsafe<A> for T where
+    T: MoveConstructibleUnsafe
+        + IsNothrowMoveConstructible
+        + IsCopyConstructible
+        + ConstructorUnsafe<(MoveIfNoexceptTypeUnsafe<T>,)>
+{
+}
+
+pub trait Cpp17CopyInsertableUnsafe<A>:
+    Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
+{
+}
+
+impl<T, A> Cpp17CopyInsertableUnsafe<A> for T where
+    T: Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
 {
 }
 

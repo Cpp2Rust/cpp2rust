@@ -10,6 +10,8 @@ use std::rc::Rc;
 pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
@@ -42,6 +44,8 @@ pub unsafe fn test_1() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
@@ -83,6 +87,8 @@ pub unsafe fn test_2() {
     assert!(!(p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut 4,)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_different_types_Meters {
     pub value: i32,
@@ -171,6 +177,8 @@ pub unsafe fn test_3() {
     ));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_not_equal_only_Code {
     pub value: i32,

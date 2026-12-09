@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_1_both_null_HasTwoInts {
     pub first: i32,
@@ -20,6 +22,8 @@ pub unsafe fn test_0() {
     assert!(!((first_null) != (second_null)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
@@ -37,6 +41,8 @@ pub unsafe fn test_1() {
     assert!(!((null_pm) == (first_pm)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union p4_5_members_of_same_union_HasTwoIntMembers {
     pub first: i32,
@@ -49,6 +55,8 @@ pub unsafe fn test_2() {
     assert!(!((first_pm) != (second_pm)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,

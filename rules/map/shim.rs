@@ -109,6 +109,14 @@ impl<K, T> Default for Map<K, T> {
 
 impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
 
+impl<K, T> crate::IsNothrowMoveConstructible for Map<K, T> {
+    type Type = crate::TrueType;
+}
+
+impl<K, T> crate::IsCopyConstructible for Map<K, T> {
+    type Type = crate::TrueType;
+}
+
 // A map is copied by copying its keys and values, each with its copy
 // constructor.
 impl<K, V> Constructor<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
@@ -454,6 +462,14 @@ impl<K, T> crate::ZeroInitializationUnsafe for MapUnsafe<K, T> {
     unsafe fn zero_init() -> Self {
         Self::default()
     }
+}
+
+impl<K, T> crate::IsNothrowMoveConstructible for MapUnsafe<K, T> {
+    type Type = crate::TrueType;
+}
+
+impl<K, T> crate::IsCopyConstructible for MapUnsafe<K, T> {
+    type Type = crate::TrueType;
 }
 
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
