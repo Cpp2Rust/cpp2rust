@@ -23,11 +23,12 @@ pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) 
         (*__b0) = all.take();
     });
 }
-pub fn Consume_1(mut arr: Option<Value<Box<[i32]>>>, mut N: i32) -> i32 {
+pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
+    let arr = arr.as_pointer();
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < N) {
-        sum += (arr.decay().offset((i as usize)).read());
+        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
     }
     return sum;
 }
@@ -41,7 +42,15 @@ fn main_0() -> i32 {
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
     ({ All_0(arr.as_pointer(), N, 1) });
-    assert!((({ Consume_1({ (*arr.borrow_mut()).take() }, N,) }) == 10));
+    assert!(
+        ({
+            (({
+                let _arr: Value<Option<Value<Box<[i32]>>>> =
+                    Rc::new(RefCell::new((*arr.borrow_mut()).take()));
+                Consume_1(ParameterObject::bind(_arr.as_pointer()), N)
+            }) == 10)
+        })
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

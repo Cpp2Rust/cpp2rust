@@ -21,7 +21,18 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    let b: Ptr<i32> = ({ foo_0(CxxVector::begin((v.as_pointer()).bind_lvalue()).iter_deref()) });
+    let b: Ptr<i32> = ({
+        foo_0(
+            Indirection::indirection(
+                (Rc::new(RefCell::new(CxxVector::begin(
+                    (v.as_pointer()).bind_lvalue(),
+                )))
+                .as_pointer())
+                .bind_lvalue_const(),
+            )
+            .as_pointer(),
+        )
+    });
     CxxVector::clear((v.as_pointer()).bind_lvalue());
     return (b.read());
 }

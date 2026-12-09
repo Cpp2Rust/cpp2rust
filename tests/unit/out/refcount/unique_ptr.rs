@@ -102,8 +102,10 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
             } + { pair.as_pointer().with(|__s| (__s).y) }),
         );
 }
-pub fn Consume_1(mut safe_ptr: Option<Value<SafePointer>>) -> i32 {
-    let mut x: Option<Value<SafePointer>> = safe_ptr.take();
+pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
+    let safe_ptr = safe_ptr.as_pointer();
+    let mut x: Option<Value<SafePointer>> =
+        safe_ptr.with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take());
     let mut p: Option<Value<Pair>> = Ptr::alloc(<Pair>::default()).to_owned_opt();
     return ((x
         .as_pointer()
@@ -230,7 +232,15 @@ fn main_0() -> i32 {
             ptr: x.take(),
         })))));
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
-    assert!((({ Consume_1({ (*safe_ptr.borrow_mut()).take() },) }) == 60));
+    assert!(
+        ({
+            (({
+                let _safe_ptr: Value<Option<Value<SafePointer>>> =
+                    Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take()));
+                Consume_1(ParameterObject::bind(_safe_ptr.as_pointer()))
+            }) == 60)
+        })
+    );
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt()));
     p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));

@@ -48,7 +48,7 @@ impl Bag {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-comparisons!(
+operators!(
     Bag,
     is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
 );
@@ -121,31 +121,40 @@ fn main_0() -> i32 {
     };
     assert!((((((r1 + r2) + r3) + r4) + r5) == 56));
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 7, 7, 3])));
-    let mut max: Ptr<i32> = {
+    object!(max, (Ptr<i32>), |max| {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
-        let mut __best = __it.borrow().clone();
+        object!(__best, Ptr<i32>, |__this| {
+            CopyConstructible::copy_constructor(__this, __it.as_pointer().bind_lvalue_const())
+        });
         if NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
-            __it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             while NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
                 if LessThanComparable::is_less(
-                    __best.iter_deref().bind_lvalue_const(),
-                    __it.borrow().iter_deref().bind_lvalue_const(),
+                    Indirection::indirection(__best.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
                 ) {
-                    __best = __it.borrow().clone();
+                    CopyAssignable::copy_assign(
+                        __best.as_pointer(),
+                        __it.as_pointer().bind_lvalue_const(),
+                    );
                 }
-                __it.borrow_mut().iter_inc();
+                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
         }
-        __best
-    };
-    assert!(({ (max).clone() } == { values.decay().offset((1) as isize) }));
+        MoveConstructible::move_constructor((max.clone()), __best.as_pointer().bind_rvalue());
+    });
+    assert!(({ ({ (*max.borrow()).clone() } == { values.decay().offset((1) as isize) }) }));
     assert!(
         ((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
             (__tmp_2, __tmp_3) => {

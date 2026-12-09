@@ -57,7 +57,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                let it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
+                object!(it, (RandomAccessIterator<u32>), |it| {
                     let __it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(
                         CxxVector::begin((items.as_pointer()).bind_lvalue()),
                     ));
@@ -68,13 +68,18 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        __it.borrow().iter_deref().bind_lvalue_const(),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                            .as_pointer()
+                            .bind_lvalue_const(),
                         sigma.offset((i) as isize).clone().bind_lvalue_const(),
                     ) {
-                        __it.borrow_mut().iter_inc();
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    __it.borrow().clone()
-                }));
+                    MoveConstructible::move_constructor(
+                        (it.clone()),
+                        __it.as_pointer().bind_rvalue(),
+                    );
+                });
                 assert!(match (Rc::new(RefCell::new(CxxVector::end(
                     (items.as_pointer()).bind_lvalue()
                 )))
@@ -87,14 +92,31 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         )
                     }
                 });
-                let __rhs = (((*it.borrow())
-                    .iter_distance(&CxxVector::begin((items.as_pointer()).bind_lvalue())))
-                    as u32);
-                elem!(code, i).write(__rhs);
-                CxxVector::erase(
+                let __rhs = ((match (Rc::new(RefCell::new(CxxVector::begin(
                     (items.as_pointer()).bind_lvalue(),
-                    <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })),
-                );
+                )))
+                .as_pointer(),)
+                {
+                    (__tmp_1,) => {
+                        let __r: Value<isize> = Rc::new(RefCell::new(0));
+                        Subtraction::subtraction(
+                            __r.as_pointer(),
+                            (it.as_pointer()).bind_lvalue_const(),
+                            ((__tmp_1).clone()).bind_lvalue_const(),
+                        );
+                        __r.as_pointer().read()
+                    }
+                }) as u32);
+                elem!(code, i).write(__rhs);
+                CxxVector::erase((items.as_pointer()).bind_lvalue(), {
+                    let __v: Value<RandomAccessIterator<u32>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    CopyConstructible::copy_constructor(
+                        (__v.as_pointer()),
+                        (it.as_pointer()).bind_lvalue_const(),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                });
             }
             i.prefix_inc();
         }
@@ -108,17 +130,17 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
         'loop_: while match (
             Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue()))).as_pointer(),
         ) {
-            (__tmp_1,) => NotEqualComparable::is_not_equal(
+            (__tmp_2,) => NotEqualComparable::is_not_equal(
                 (it.as_pointer()).bind_lvalue_const(),
-                ((__tmp_1).clone()).bind_lvalue_const(),
+                ((__tmp_2).clone()).bind_lvalue_const(),
             ),
         } {
             'for_body: {
-                s += (({ (*it.borrow()).iter_deref() }).read());
+                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
             }
-            {
-                (*it.borrow_mut()).iter_inc();
-            };
+            PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }
     }
     return s;

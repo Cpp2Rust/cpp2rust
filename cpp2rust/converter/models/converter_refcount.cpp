@@ -932,7 +932,6 @@ bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
   auto str = ConvertWrittenLValue(sub_expr, bind);
 
   if (!pending_deref_.empty() && is_prefix && isLValue()) {
-    // The binding ends the borrows made to find the place.
     bool fresh = pending_deref_.is_fresh();
     auto ptr = pending_deref_.take();
     auto name = NewTempName();
@@ -956,8 +955,6 @@ bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
   } else if (!isVoid() &&
              clang::isa<clang::MemberExpr>(sub_expr->IgnoreParens()) &&
              !IsUnboxedPlace(sub_expr)) {
-    // The struct is borrowed in a block, which ends the borrow before the
-    // result is used, e.g., to write through a pointer into the struct.
     if (!is_prefix) {
       StrCat(std::format("{{ {}.{}() }}", str, method));
     } else if (isLValue()) {
@@ -2082,7 +2079,8 @@ std::string ConverterRefCount::GetCStrBytes(std::string_view ptr) const {
 
 bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
-    Convert(expr->getArg(0));
+    auto *source = expr->getArg(0)->IgnoreImplicit();
+    Convert(ForwardsStorage(expr, source) ? source : expr->getArg(0));
     return false;
   }
 

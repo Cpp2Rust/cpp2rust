@@ -7,8 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn make_std_pair_0(mut x: i32) -> (i32, bool) {
-    return (x, ((x) > (0)));
+pub unsafe fn make_std_pair_0(__return: *mut (i32, bool), mut x: i32) {
+    __return.write((x, ((x) > (0))));
+    return;
 }
 pub fn main() {
     unsafe {
@@ -17,7 +18,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut __decomp_1: (i32, bool) = make_std_pair_0(5);
+    object!(__decomp_1, ((i32, bool)), |__decomp_1| make_std_pair_0(
+        __decomp_1, 5,
+    ));
     let value: *mut i32 = &mut *__decomp_1.get_mut::<0>();
     let positive: *mut bool = &mut *__decomp_1.get_mut::<1>();
     assert!(((*value) == (5)));

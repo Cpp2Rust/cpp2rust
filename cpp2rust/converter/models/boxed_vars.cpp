@@ -266,9 +266,12 @@ public:
   }
 
   bool VisitUnaryOperator(clang::UnaryOperator *expr) {
-    if (expr->isIncrementDecrementOp() &&
-        (expr->isPostfix() || expr->isPRValue())) {
-      AddValueUse(expr->getSubExpr(), /*write=*/true);
+    if (expr->isIncrementDecrementOp()) {
+      if (expr->getSubExpr()->getType()->isScalarType()) {
+        AddValueUse(expr->getSubExpr(), /*write=*/true);
+      } else {
+        AddressUseVisitor(*this).Traverse(expr->getSubExpr());
+      }
     }
     return true;
   }
@@ -365,7 +368,7 @@ private:
     if (!rule) {
       return;
     }
-    auto all_args = BuildUnifiedArgs(expr, args, num_args);
+    auto all_args = RuleRegistry::GetRuleArgs(ctx_, expr, args, num_args);
     auto bound = rule->argsToBind(ctx_, expr, all_args,
                                   /*temporaries_in_place=*/false);
     // The use of the argument that the rule returns a reference to is that of

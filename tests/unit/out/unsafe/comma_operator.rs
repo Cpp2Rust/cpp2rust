@@ -122,10 +122,12 @@ unsafe fn main_0() -> i32 {
     assert!(((p2.first) == (10)));
     assert!(((twice_0(&mut { (a as i64) },)) == (10_i64)));
     assert!(
-        ((sum_1(&{
-            a = 7;
-            p1
-        },)) == (3))
+        ((sum_1(
+            &(*({
+                a = 7;
+                &mut p1
+            })),
+        )) == (3))
     );
     assert!(((a) == (7)));
     object!(c, (Counted), |c| {

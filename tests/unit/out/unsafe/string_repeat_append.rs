@@ -58,18 +58,18 @@ unsafe fn main_0() -> i32 {
     ];
     let mut cases: usize = 0_usize;
     'loop_: for __begin1 in
-        IterRange::new(lengths.as_ptr(), lengths.as_ptr().offset((10_i64) as isize))
+        Iterator::new(lengths.as_ptr(), lengths.as_ptr().offset((10_i64) as isize))
     {
-        let mut length: usize = (*__begin1);
+        let mut length: usize = (*(*__begin1));
         'loop_: for __begin2 in
-            IterRange::new(counts.as_ptr(), counts.as_ptr().offset((6_i64) as isize))
+            Iterator::new(counts.as_ptr(), counts.as_ptr().offset((6_i64) as isize))
         {
-            let mut count: usize = (*__begin2);
-            'loop_: for __begin3 in IterRange::new(
+            let mut count: usize = (*(*__begin2));
+            'loop_: for __begin3 in Iterator::new(
                 characters.as_ptr(),
                 characters.as_ptr().offset((20_i64) as isize),
             ) {
-                let mut character: libc::c_char = (*__begin3);
+                let mut character: libc::c_char = (*(*__begin3));
                 {
                     let mut shrink: i32 = 0;
                     'loop_: while ((shrink) < (2)) {

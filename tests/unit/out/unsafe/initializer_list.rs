@@ -7,13 +7,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn f_0(mut bytes: CxxInitializerList<i32>) -> usize {
+pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
+    let bytes = (bytes.as_ptr() as *mut CxxInitializerList<i32>);
     let mut buf: *mut CxxVector<i32> = {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
-        Constructor::constructor((__p), ((&mut { bytes.clone() }).bind_parameter_object(),));
+        Constructor::constructor((__p), ((bytes).bind_parameter_object(),));
         __p
     };
-    let mut n: usize = CxxInitializerList::size((&mut bytes).bind_lvalue_const());
+    let mut n: usize = CxxInitializerList::size((bytes).bind_lvalue_const());
     {
         let __p = buf;
         if !__p.is_null() {
@@ -29,7 +30,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((f_0(CxxInitializerList::new([1, 2, 3,]),)) == (3_usize)));
+    assert!(
+        (({
+            let mut _bytes: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3]);
+            f_0(ParameterObject::bind(&mut _bytes))
+        }) == (3_usize))
+    );
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         ((&mut { CxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)

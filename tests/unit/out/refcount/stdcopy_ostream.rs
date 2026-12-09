@@ -36,8 +36,12 @@ fn main_0() -> i32 {
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                __bytes.push(__it.borrow().iter_deref().read() as u8);
-                __it.borrow_mut().iter_inc();
+                __bytes.push(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .read() as u8,
+                );
+                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
             __out.write_all(&__bytes);
             __out.try_clone().unwrap()

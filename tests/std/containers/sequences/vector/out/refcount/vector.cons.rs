@@ -36,7 +36,7 @@ impl Alloc_int_ {
         p.delete();
     }
 }
-comparisons!(
+operators!(
     Alloc_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
 );
@@ -49,7 +49,7 @@ pub struct Alloc_int_ptr_ {
     pub id: i32,
 }
 impl Alloc_int_ptr_ {}
-comparisons!(
+operators!(
     Alloc_int_ptr_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
 );

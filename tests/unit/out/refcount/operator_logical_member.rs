@@ -25,6 +25,13 @@ impl S {
         return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
     }
 }
+operators!(
+    S,
+    logical_not = |__lhs| -> bool { ({ S::operator_not((__lhs).clone(),) }) },
+    logical_and =
+        |__lhs, __rhs| -> bool { ({ S::operator_and((__lhs).clone(), (__rhs).clone(),) }) },
+    logical_or = |__lhs, __rhs| -> bool { ({ S::operator_or((__lhs).clone(), (__rhs).clone(),) }) },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

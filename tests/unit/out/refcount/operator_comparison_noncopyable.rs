@@ -28,7 +28,7 @@ impl S {
         field!(this, data_).write(data);
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
     is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },

@@ -254,7 +254,7 @@ impl MinHeap {
         (&raw mut (*this).alloc).write(None);
     }
 }
-pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
+pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
     let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {
         size: 0,
         capacity: capacity,
@@ -270,14 +270,18 @@ pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
                 .collect::<Box<[_]>>(),
         ),
     }));
-    return minHeap.take();
+    __return.write(minHeap.take());
+    return;
 }
 pub unsafe fn Huffman_2(
+    __return: *mut Option<Box<MinHeap>>,
     data: *mut Option<Box<[libc::c_char]>>,
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
-) -> Option<Box<MinHeap>> {
-    let mut minHeap: Option<Box<MinHeap>> = AllocMinHeap_1(size);
+) {
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| AllocMinHeap_1(
+        minHeap, size,
+    ));
     MinHeap::Build(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
@@ -318,7 +322,8 @@ pub unsafe fn Huffman_2(
             top,
         );
     }
-    return minHeap.take();
+    __return.write(minHeap.take());
+    return;
 }
 pub unsafe fn CollectCode_3(
     arr: *mut Option<Box<[i32]>>,
@@ -385,11 +390,14 @@ pub unsafe fn CollectCodes_4(
     }
 }
 pub unsafe fn HuffmanCodes_5(
+    __return: *mut Option<Box<[i32]>>,
     data: *mut Option<Box<[libc::c_char]>>,
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
-) -> Option<Box<[i32]>> {
-    let mut minHeap: Option<Box<MinHeap>> = Huffman_2(data, freq, size);
+) {
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| Huffman_2(
+        minHeap, data, freq, size,
+    ));
     let mut root: *mut MinHeapNode = MinHeap::ExtractMin(
         &raw mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const MinHeap as *mut MinHeap
@@ -400,7 +408,8 @@ pub unsafe fn HuffmanCodes_5(
     let mut top: i32 = 0;
     let mut next: i32 = 0;
     CollectCodes_4(root, &mut arr, top, &mut out, &mut next);
-    return out.take();
+    __return.write(out.take());
+    return;
 }
 pub fn main() {
     unsafe {
@@ -442,7 +451,9 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut out: Option<Box<[i32]>> = HuffmanCodes_5(&mut data, &mut freq, size);
+    object!(out, (Option<Box<[i32]>>), |out| HuffmanCodes_5(
+        out, &mut data, &mut freq, size,
+    ));
     assert!(
         ((((((*out
             .as_deref()

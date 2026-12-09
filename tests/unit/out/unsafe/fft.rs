@@ -36,7 +36,11 @@ pub unsafe fn Neg_2(mut z1: Complex) -> Complex {
         img: -z1.img,
     };
 }
-pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[Complex]>> {
+pub unsafe fn fft_3(
+    __return: *mut Option<Box<[Complex]>>,
+    a: *mut Option<Box<[Complex]>>,
+    mut N: i32,
+) {
     let mut y: Option<Box<[Complex]>> = Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
@@ -57,7 +61,8 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
                 .add(0_usize))
             .img,
         };
-        return y.take();
+        __return.write(y.take());
+        return;
     }
     let mut w: Option<Box<[Complex]>> = Some(
         (0..(N as usize))
@@ -126,8 +131,16 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
             i.postfix_inc();
         }
     }
-    let mut y0: Option<Box<[Complex]>> = fft_3(&mut A0, ((N) / (2)));
-    let mut y1: Option<Box<[Complex]>> = fft_3(&mut A1, ((N) / (2)));
+    object!(y0, (Option<Box<[Complex]>>), |y0| fft_3(
+        y0,
+        &mut A0,
+        ((N) / (2)),
+    ));
+    object!(y1, (Option<Box<[Complex]>>), |y1| fft_3(
+        y1,
+        &mut A1,
+        ((N) / (2)),
+    ));
     {
         let mut k: i32 = 0;
         'loop_: while ((k) < ((N) / (2))) {
@@ -186,7 +199,8 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
             k.postfix_inc();
         }
     }
-    return y.take();
+    __return.write(y.take());
+    return;
 }
 pub fn main() {
     unsafe {
@@ -215,7 +229,7 @@ unsafe fn main_0() -> i32 {
             i.postfix_inc();
         }
     }
-    let mut b: Option<Box<[Complex]>> = fft_3(&mut a, N);
+    object!(b, (Option<Box<[Complex]>>), |b| fft_3(b, &mut a, N,));
     let mut reals: Option<Box<[i32]>> =
         Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
     let mut imgs: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());

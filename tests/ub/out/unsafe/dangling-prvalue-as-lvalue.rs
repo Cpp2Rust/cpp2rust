@@ -21,7 +21,12 @@ unsafe fn main_0() -> i32 {
         (v),
         ((&mut { CxxInitializerList::new([1, 2,]) }).bind_parameter_object(),)
     ));
-    let b: *const i32 = foo_0(&(*CxxVector::begin((&mut v).bind_lvalue()).iter_deref()));
+    let b: *const i32 = foo_0(
+        &(*Indirection::indirection(
+            (&mut { CxxVector::begin((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+        )
+        .as_ptr()),
+    );
     CxxVector::clear((&mut v).bind_lvalue());
     return (*b);
 }

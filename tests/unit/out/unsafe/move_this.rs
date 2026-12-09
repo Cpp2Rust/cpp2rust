@@ -74,10 +74,10 @@ unsafe fn main_0() -> i32 {
     object!(c, (Chain), |c| {
         let mut __tmp_0: Chain = ZeroInitialization::zero_init();
         Chain::take(
-            &mut (*{
+            &mut (*({
                 Chain::constructor_1(&raw mut __tmp_0, 10);
                 &mut __tmp_0
-            }),
+            })),
             c,
         )
     });

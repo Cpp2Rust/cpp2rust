@@ -24,51 +24,39 @@ pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8
         to.decay()
     );
 }
-pub fn return_local_1() -> Vec<i8> {
+pub fn return_local_1(__return: Ptr<Vec<i8>>) {
     let word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned local").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    return {
-        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer())
-            .write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    (__return.clone()).write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    return;
 }
-pub fn return_parameter_2(word: Vec<i8>) -> Vec<i8> {
-    let word: Value<Vec<i8>> = Rc::new(RefCell::new(word));
-    return {
-        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer()).write(
-            word.as_pointer()
-                .with_mut(|__v| std::mem::replace(__v, vec![0])),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn return_parameter_2(__return: Ptr<Vec<i8>>, word: ParameterObject<Vec<i8>>) {
+    let word = word.as_pointer();
+    (__return.clone()).write(
+        (word)
+            .clone()
+            .with_mut(|__v| std::mem::replace(__v, vec![0])),
+    );
+    return;
 }
-pub fn return_reference_3(word: Ptr<Vec<i8>>) -> Vec<i8> {
-    return {
-        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer()).write(
-            (word)
-                .clone()
-                .with_mut(|__v| std::mem::replace(__v, vec![0])),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: Ptr<Vec<i8>>) {
+    (__return.clone()).write(
+        (word)
+            .clone()
+            .with_mut(|__v| std::mem::replace(__v, vec![0])),
+    );
+    return;
 }
-pub fn return_rvalue_reference_4(word: Ptr<Vec<i8>>) -> Vec<i8> {
-    return {
-        let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer()).write(
-            (word)
-                .clone()
-                .with_mut(|__v| std::mem::replace(__v, vec![0])),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn return_rvalue_reference_4(__return: Ptr<Vec<i8>>, word: Ptr<Vec<i8>>) {
+    (__return.clone()).write(
+        (word)
+            .clone()
+            .with_mut(|__v| std::mem::replace(__v, vec![0])),
+    );
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -154,25 +142,26 @@ fn main_0() -> i32 {
         ((*word.borrow()).len() - 1),
         word.decay()
     );
-    let local: Value<Vec<i8>> = Rc::new(RefCell::new(({ return_local_1() })));
-    let parameter: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({
-            return_parameter_2({
-                let mut __bytes =
-                    Ptr::<i8>::from_string_literal(b"returned parameter").to_c_bytes();
-                __bytes.push(0);
-                __bytes
-            })
-        }),
-    ));
+    object!(local, (Vec<i8>), |local| ({
+        return_local_1(local.clone())
+    }));
+    object!(parameter, (Vec<i8>), |parameter| ({
+        let _word: Value<Vec<i8>> = Rc::new(RefCell::new({
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"returned parameter").to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        }));
+        return_parameter_2(parameter.clone(), ParameterObject::bind(_word.as_pointer()))
+    }));
     printf!(b"returns: %s %s\n", local.decay(), parameter.decay());
     let source: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned reference").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    let reference: Value<Vec<i8>> =
-        Rc::new(RefCell::new(({ return_reference_3(source.as_pointer()) })));
+    object!(reference, (Vec<i8>), |reference| ({
+        return_reference_3(reference.clone(), source.as_pointer())
+    }));
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return reference"),
@@ -186,9 +175,9 @@ fn main_0() -> i32 {
             .with_slice(16_usize, |__s| (*__b0).extend_from_slice(__s));
         (*__b0).push(0);
     });
-    let rvalue_reference: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({ return_rvalue_reference_4(source.as_pointer()) }),
-    ));
+    object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
+        return_rvalue_reference_4(rvalue_reference.clone(), source.as_pointer())
+    }));
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"return rvalue reference"),

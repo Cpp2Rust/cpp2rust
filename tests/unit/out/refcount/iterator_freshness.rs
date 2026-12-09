@@ -21,7 +21,17 @@ fn main_0() -> i32 {
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
         (vec_.as_pointer()).bind_lvalue(),
     )));
-    ({ foo_0({ (*it.borrow()).clone() }) });
+    ({
+        foo_0({
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (it.as_pointer()).bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

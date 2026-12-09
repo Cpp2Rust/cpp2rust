@@ -44,7 +44,7 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-comparisons!(
+operators!(
     p2_implicit_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {

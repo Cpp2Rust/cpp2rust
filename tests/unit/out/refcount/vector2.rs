@@ -6,8 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
-    let v3: Value<CxxVector<i32>> = Rc::new(RefCell::new(v3));
+pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
+    let v3 = v3.as_pointer();
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(20));
         CxxVector::push_back_rvalue(
@@ -19,7 +19,7 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
     object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
-    let mut v4: Ptr<CxxVector<i32>> = (v3.as_pointer());
+    let mut v4: Ptr<CxxVector<i32>> = (v3).clone();
     ({
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
         CxxVector::push_back_rvalue(
@@ -44,7 +44,7 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
     x = (CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).read());
     CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).write(1);
     CxxVector::element(
-        (if true { (v3.as_pointer()) } else { (v).clone() }).bind_lvalue(),
+        (if true { (v3).clone() } else { (v).clone() }).bind_lvalue(),
         0_usize,
     )
     .write(7);
@@ -61,8 +61,8 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: CxxVector<i32>) {
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 0_usize).read()) == 4));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).read()) == 5));
     assert!(((CxxVector::element((v2.as_pointer()).bind_lvalue(), 2_usize).read()) == 6));
-    assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 0_usize).read()) == 7));
-    assert!(((CxxVector::element((v3.as_pointer()).bind_lvalue(), 1_usize).read()) == 13));
+    assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 0_usize).read()) == 7));
+    assert!(((CxxVector::element(((v3).clone()).bind_lvalue(), 1_usize).read()) == 13));
     ({
         let __tmp_4: Value<i32> = Rc::new(RefCell::new(20));
         CxxVector::push_back_rvalue(
@@ -118,14 +118,12 @@ fn main_0() -> i32 {
         )
     });
     ({
-        fn_0(v.as_pointer(), {
-            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (v2.as_pointer()).bind_lvalue_const(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _v3: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CopyConstructible::copy_constructor(
+            (_v3.as_pointer()),
+            (v2.as_pointer()).bind_lvalue_const(),
+        );
+        fn_0(v.as_pointer(), ParameterObject::bind(_v3.as_pointer()))
     });
     return 0;
 }

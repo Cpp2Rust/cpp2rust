@@ -47,7 +47,7 @@ impl Alloc_int_ {
         p.delete();
     }
 }
-comparisons!(
+operators!(
     Alloc_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_3((__lhs).clone(), (__rhs).clone(),) }) },
@@ -331,7 +331,7 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-comparisons!(
+operators!(
     p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_10((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_10((__lhs).clone(), (__rhs).clone(),) }) },
@@ -400,7 +400,7 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         p.delete();
     }
 }
-comparisons!(
+operators!(
     p91_move_assignment_empty_allocator_EmptyAlloc_int_,
     is_equal = |__lhs, __rhs| { ({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ operator_eq_13((__lhs).clone(), (__rhs).clone(),) }) },

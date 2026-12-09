@@ -85,11 +85,29 @@ fn main_0() -> i32 {
         )
     });
     {
-        let mut __tmp_10 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_10);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (v.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_10.iter_at(__x), &__tmp_10.iter_at(__y)));
-        reorder(__order, |__i| __tmp_10.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     {
         let mut i: u32 = 0_u32;

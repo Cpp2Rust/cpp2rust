@@ -22,7 +22,7 @@ impl Eq {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-comparisons!(
+operators!(
     Eq,
     is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
@@ -64,7 +64,7 @@ impl Cmp {
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
 }
-comparisons!(
+operators!(
     Cmp,
     is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
@@ -109,7 +109,7 @@ impl Both {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-comparisons!(
+operators!(
     Both,
     is_equal = |__lhs, __rhs| { ({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Both::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
@@ -151,7 +151,7 @@ impl OrdOnly {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-comparisons!(
+operators!(
     OrdOnly,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
@@ -191,7 +191,7 @@ impl Inner {
         return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
     }
 }
-comparisons!(
+operators!(
     Inner,
     is_equal = |__lhs, __rhs| { ({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Inner::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
@@ -248,7 +248,7 @@ impl Outer {
             && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
     }
 }
-comparisons!(
+operators!(
     Outer,
     is_equal = |__lhs, __rhs| { ({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Outer::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
@@ -302,7 +302,7 @@ impl Secondary {
         return libcc2rs::is_gteq(({ Secondary::operator_cmp((this).clone(), (_a0).clone()) }));
     }
 }
-comparisons!(
+operators!(
     Secondary,
     is_equal = |__lhs, __rhs| { ({ Secondary::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal =
@@ -348,7 +348,7 @@ impl PtrMember {
         return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
     }
 }
-comparisons!(
+operators!(
     PtrMember,
     is_equal = |__lhs, __rhs| { ({ PtrMember::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal =

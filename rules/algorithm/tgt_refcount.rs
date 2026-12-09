@@ -7,65 +7,104 @@ use std::io::Write;
 use std::rc::Rc;
 
 fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr>(a0: T1, a1: T1) {
-    let __n = a1.iter_distance(&a0);
+    let __first: Value<T1> = Rc::new(RefCell::new(a0));
+    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
+        __last.as_pointer().bind_lvalue_const(),
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
+    let __at = |__i: isize| -> Ptr<T2> {
+        let __index: Value<isize> = Rc::new(RefCell::new(__i));
+        Subscripting::subscripting(
+            __first.as_pointer().bind_lvalue_const(),
+            __index.as_pointer().bind_lvalue_const(),
+        )
+        .as_pointer()
+    };
     let mut __order: Vec<isize> = (0..__n).collect();
     // TODO: C++ sort calls operator< once per comparison; this calls it twice.
-    __order.sort_by(|&__x, &__y| cpp_cmp(&a0.iter_at(__x), &a0.iter_at(__y)));
-    reorder(__order, |__i| a0.iter_at(__i));
+    __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+    reorder(__order, __at);
 }
 
 fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ByteRepr,
-    T4: AssignableFrom<LvalueRef<T3>>,
+    T4: AssignableFrom<LvalueRef<T3>> + ByteRepr,
 >(
+    ret: Ptr<T2>,
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2 {
+) {
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    let mut __out = a2;
+    let __out: Value<T2> = Rc::new(RefCell::new(a2));
     while NotEqualComparable::is_not_equal(
         __first.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        T4::assign_from(__out.iter_deref(), __first.borrow().iter_deref());
-        __first.borrow_mut().iter_inc();
-        __out.iter_inc();
+        T4::assign_from(
+            Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+            Indirection::indirection(__first.as_pointer().bind_lvalue_const()).as_pointer(),
+        );
+        PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+        PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
     }
-    __out
+    MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
 }
 
-fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
+fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + ByteRepr>(
+    ret: Ptr<T1>,
     a0: T1,
     a1: T1,
     a2: Ptr<T2>,
-) -> T1 {
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) && !Cpp17EqualityComparable::is_equal(
-        __it.borrow().iter_deref().bind_lvalue_const(),
+        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+            .as_pointer()
+            .bind_lvalue_const(),
         a2.clone().bind_lvalue_const(),
     ) {
-        __it.borrow_mut().iter_inc();
+        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
-    __it.borrow().clone()
+    MoveConstructible::move_constructor(ret, __it.as_pointer().bind_rvalue());
 }
 
 fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2)
 where
     T2: Callable2<Ptr<T3>, Ptr<T3>, bool>,
 {
-    let __n = a1.iter_distance(&a0);
+    let __first: Value<T1> = Rc::new(RefCell::new(a0));
+    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
+        __last.as_pointer().bind_lvalue_const(),
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
+    let __at = |__i: isize| -> Ptr<T3> {
+        let __index: Value<isize> = Rc::new(RefCell::new(__i));
+        Subscripting::subscripting(
+            __first.as_pointer().bind_lvalue_const(),
+            __index.as_pointer().bind_lvalue_const(),
+        )
+        .as_pointer()
+    };
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| {
-        let __a = a0.iter_at(__x);
-        let __b = a0.iter_at(__y);
+        let __a = __at(__x);
+        let __b = __at(__y);
         if a2.call(__a.clone(), __b.clone()) {
             std::cmp::Ordering::Less
         } else if a2.call(__b, __a) {
@@ -74,69 +113,98 @@ where
             std::cmp::Ordering::Equal
         }
     });
-    reorder(__order, |__i| a0.iter_at(__i));
+    reorder(__order, __at);
 }
 
-fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(a0: T1, a1: T1) -> T1 {
+fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
+    ret: Ptr<T1>,
+    a0: T1,
+    a1: T1,
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    let mut __best = __it.borrow().clone();
+    object!(__best, T1, |__this| CopyConstructible::copy_constructor(
+        __this,
+        __it.as_pointer().bind_lvalue_const()
+    ));
     if NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __it.borrow_mut().iter_inc();
+        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if LessThanComparable::is_less(
-                __best.iter_deref().bind_lvalue_const(),
-                __it.borrow().iter_deref().bind_lvalue_const(),
+                Indirection::indirection(__best.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .bind_lvalue_const(),
+                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .bind_lvalue_const(),
             ) {
-                __best = __it.borrow().clone();
+                CopyAssignable::copy_assign(
+                    __best.as_pointer(),
+                    __it.as_pointer().bind_lvalue_const(),
+                );
             }
-            __it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
     }
-    __best
+    MoveConstructible::move_constructor(ret, __best.as_pointer().bind_rvalue());
 }
 
 fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
     Swappable::swap(a0, a1)
 }
 
-fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(
+fn f10<
+    T1: CppInputIterator<T2> + ZeroInitialization,
+    T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr,
+>(
+    ret: Ptr<T1>,
     a0: T1,
     a1: T1,
-) -> T1 {
+) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     if Cpp17EqualityComparable::is_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __last.borrow().clone()
+        MoveConstructible::move_constructor(ret, __last.as_pointer().bind_rvalue());
     } else {
-        let mut __write = __it.borrow().clone();
-        __it.borrow_mut().iter_inc();
+        object!(__write, T1, |__this| CopyConstructible::copy_constructor(
+            __this,
+            __it.as_pointer().bind_lvalue_const()
+        ));
+        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
             __it.as_pointer().bind_lvalue_const(),
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if !Cpp17EqualityComparable::is_equal(
-                __write.iter_deref().bind_lvalue_const(),
-                __it.borrow().iter_deref().bind_lvalue_const(),
+                Indirection::indirection(__write.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .bind_lvalue_const(),
+                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .bind_lvalue_const(),
             ) {
-                __write.iter_inc();
-                __write
-                    .iter_deref()
-                    .write(__it.borrow().iter_deref().read());
+                PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
+                Indirection::indirection(__write.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .write(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                            .as_pointer()
+                            .read(),
+                    );
             }
-            __it.borrow_mut().iter_inc();
+            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
-        __write.iter_inc();
-        __write
+        PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
+        MoveConstructible::move_constructor(ret, __write.as_pointer().bind_rvalue());
     }
 }
 
@@ -147,8 +215,10 @@ fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __it.borrow().iter_deref().write(Clone::clone(&a2));
-        __it.borrow_mut().iter_inc();
+        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+            .as_pointer()
+            .write(Clone::clone(&a2));
+        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
 }
 
@@ -161,8 +231,12 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __bytes.push(__it.borrow().iter_deref().read() as u8);
-        __it.borrow_mut().iter_inc();
+        __bytes.push(
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                .as_pointer()
+                .read() as u8,
+        );
+        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
     __out.write_all(&__bytes);
     __out.try_clone().unwrap()
@@ -172,11 +246,27 @@ fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)
 where
     T2: Callable2<T1, T1, bool>,
 {
-    let __n = a1.iter_distance(&a0);
+    let __first: Value<Ptr<T1>> = Rc::new(RefCell::new(a0));
+    let __last: Value<Ptr<T1>> = Rc::new(RefCell::new(a1));
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
+        __last.as_pointer().bind_lvalue_const(),
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
+    let __at = |__i: isize| -> Ptr<T1> {
+        let __index: Value<isize> = Rc::new(RefCell::new(__i));
+        Subscripting::subscripting(
+            __first.as_pointer().bind_lvalue_const(),
+            __index.as_pointer().bind_lvalue_const(),
+        )
+        .as_pointer()
+    };
     let mut __order: Vec<isize> = (0..__n).collect();
     __order.sort_by(|&__x, &__y| {
-        let __a = a0.iter_at(__x);
-        let __b = a0.iter_at(__y);
+        let __a = __at(__x);
+        let __b = __at(__y);
         if a2.call(__a.read(), __b.read()) {
             std::cmp::Ordering::Less
         } else if a2.call(__b.read(), __a.read()) {
@@ -185,7 +275,7 @@ where
             std::cmp::Ordering::Equal
         }
     });
-    reorder(__order, |__i| a0.iter_at(__i));
+    reorder(__order, __at);
 }
 
 fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
@@ -211,10 +301,25 @@ fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
-    let __n = a1.iter_distance(&a0);
+    let __first: Value<T1> = Rc::new(RefCell::new(a0));
+    let __last: Value<T1> = Rc::new(RefCell::new(a1));
+    let __distance: Value<isize> = Rc::new(RefCell::new(0));
+    Subtraction::subtraction(
+        __distance.as_pointer(),
+        __last.as_pointer().bind_lvalue_const(),
+        __first.as_pointer().bind_lvalue_const(),
+    );
+    let __n: isize = __distance.as_pointer().read();
+    let __at = |__i: isize| -> LvalueRef<T2> {
+        let __index: Value<isize> = Rc::new(RefCell::new(__i));
+        Subscripting::subscripting(
+            __first.as_pointer().bind_lvalue_const(),
+            __index.as_pointer().bind_lvalue_const(),
+        )
+    };
     let __random = std::hash::RandomState::new();
     for __i in (1..__n).rev() {
         let __j = (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-        Swappable::swap(a0.iter_at(__i).bind_lvalue(), a0.iter_at(__j).bind_lvalue());
+        Swappable::swap(__at(__i), __at(__j));
     }
 }

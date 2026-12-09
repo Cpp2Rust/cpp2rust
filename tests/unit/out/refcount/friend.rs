@@ -26,7 +26,7 @@ pub struct V {
     #[offset(0)]
     pub x: i32,
 }
-comparisons!(
+operators!(
     V,
     is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
 );

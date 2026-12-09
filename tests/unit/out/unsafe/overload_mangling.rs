@@ -55,11 +55,13 @@ impl S {
     pub unsafe fn take_7(this: *const Self, x: *mut i32) -> i32 {
         return ((((*this).base) + (*x)) + (2));
     }
-    pub unsafe fn pick_8(this: *const Self, mut p: (i32, i32)) -> i32 {
-        return (((*this).base) + (p.0));
+    pub unsafe fn pick_8(this: *const Self, p: ParameterObject<(i32, i32)>) -> i32 {
+        let p = (p.as_ptr() as *mut (i32, i32));
+        return (((*this).base) + ((*p).0));
     }
-    pub unsafe fn pick_9(this: *const Self, mut p: (i32, i64)) -> i32 {
-        return (((*this).base) + ((p.1) as i32));
+    pub unsafe fn pick_9(this: *const Self, p: ParameterObject<(i32, i64)>) -> i32 {
+        let p = (p.as_ptr() as *mut (i32, i64));
+        return (((*this).base) + (((*p).1) as i32));
     }
     pub unsafe fn apply_10(
         this: *const Self,
@@ -148,8 +150,18 @@ unsafe fn main_0() -> i32 {
     let mut y: i32 = 1;
     assert!(((S::take_6(&raw const s, &mut y,)) == (102)));
     assert!(((S::take_7(&raw const s, &mut 5,)) == (107)));
-    assert!(((S::pick_8(&raw const s, (1, 2),)) == (101)));
-    assert!(((S::pick_9(&raw const s, (1, 2_i64),)) == (102)));
+    assert!(
+        (({
+            let mut _p: (i32, i32) = (1, 2);
+            S::pick_8(&raw const s, ParameterObject::bind(&mut _p))
+        }) == (101))
+    );
+    assert!(
+        (({
+            let mut _p: (i32, i64) = (1, 2_i64);
+            S::pick_9(&raw const s, ParameterObject::bind(&mut _p))
+        }) == (102))
+    );
     assert!(((S::apply_10(&raw const s, Some(inc_0), 1,)) == (102)));
     assert!(((S::apply_11(&raw const s, Some(add_1), 1,)) == (111)));
     assert!(((S::apply_12(&raw const s, Some(twice_2), 3,)) == (106)));

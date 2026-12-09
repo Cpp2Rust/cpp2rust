@@ -15,9 +15,15 @@ pub unsafe fn test_0() {
     });
     CxxVector::insert_rvalue(
         (&mut pairs).bind_lvalue(),
-        <RandomAccessIterator<(Option<Box<i32>>, i32)>>::from(CxxVector::end(
-            (&mut pairs).bind_lvalue(),
-        )),
+        {
+            let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
+                ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { CxxVector::end((&mut pairs).bind_lvalue()) }).bind_lvalue_const(),
+            );
+            __v
+        },
         (&mut source).bind_rvalue(),
     );
     assert!(

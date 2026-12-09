@@ -58,7 +58,7 @@ impl p1_memberwise_in_declaration_order_Date {
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
     }
 }
-comparisons!(
+operators!(
     p1_memberwise_in_declaration_order_Date,
     is_equal = |__lhs, __rhs| {
         ({ p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -253,7 +253,7 @@ impl p2_common_comparison_category_Reading {
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
 }
-comparisons!(
+operators!(
     p2_common_comparison_category_Reading,
     is_equal = |__lhs, __rhs| {
         ({ p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone()) })
@@ -364,7 +364,7 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-comparisons!(
+operators!(
     weak_ordering_from_user_operator_Fraction,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
@@ -525,7 +525,7 @@ impl partial_ordering_from_user_operator_Interval {
         return (*libcc2rs::partial_ordering_unordered().upgrade().deref());
     }
 }
-comparisons!(
+operators!(
     partial_ordering_from_user_operator_Interval,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(

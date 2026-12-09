@@ -255,12 +255,31 @@ pub fn test_20() {
         )
     ));
     {
-        let mut __tmp_0 = { CxxVector::begin((values.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((values.as_pointer()).bind_lvalue()).iter_distance(&__tmp_0);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (values.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::end(
+            (values.as_pointer()).bind_lvalue(),
+        )));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x);
-            let __b = __tmp_0.iter_at(__y);
+            let __a = __at(__x);
+            let __b = __at(__y);
             if descending_19.call(__a.clone(), __b.clone()) {
                 std::cmp::Ordering::Less
             } else if descending_19.call(__b, __a) {
@@ -269,7 +288,7 @@ pub fn test_20() {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_0.iter_at(__i));
+        reorder(__order, __at);
     };
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 4));

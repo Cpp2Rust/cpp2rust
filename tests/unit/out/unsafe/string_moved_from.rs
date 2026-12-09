@@ -33,7 +33,7 @@ pub unsafe fn print_moved_from_0(
         ((*to).as_ptr()),
     );
 }
-pub unsafe fn return_local_1() -> Vec<libc::c_char> {
+pub unsafe fn return_local_1(__return: *mut Vec<libc::c_char>) {
     let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"returned local".as_ptr(),
         (0..)
@@ -42,32 +42,27 @@ pub unsafe fn return_local_1() -> Vec<libc::c_char> {
             + 1,
     )
     .to_vec();
-    return {
-        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        (&raw mut __v).write(std::mem::replace(&mut (word), vec![0]));
-        __v
-    };
+    (__return).write(std::mem::replace(&mut (word), vec![0]));
+    return;
 }
-pub unsafe fn return_parameter_2(mut word: Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return {
-        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        (&raw mut __v).write(std::mem::replace(&mut word, vec![0]));
-        __v
-    };
+pub unsafe fn return_parameter_2(
+    __return: *mut Vec<libc::c_char>,
+    word: ParameterObject<Vec<libc::c_char>>,
+) {
+    let word = (word.as_ptr() as *mut Vec<libc::c_char>);
+    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    return;
 }
-pub unsafe fn return_reference_3(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return {
-        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        (&raw mut __v).write(std::mem::replace(&mut (*word), vec![0]));
-        __v
-    };
+pub unsafe fn return_reference_3(__return: *mut Vec<libc::c_char>, word: *mut Vec<libc::c_char>) {
+    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    return;
 }
-pub unsafe fn return_rvalue_reference_4(word: *mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    return {
-        let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-        (&raw mut __v).write(std::mem::replace(&mut (*word), vec![0]));
-        __v
-    };
+pub unsafe fn return_rvalue_reference_4(
+    __return: *mut Vec<libc::c_char>,
+    word: *mut Vec<libc::c_char>,
+) {
+    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    return;
 }
 pub fn main() {
     unsafe {
@@ -130,17 +125,18 @@ unsafe fn main_0() -> i32 {
         (word.len() - 1),
         (word.as_ptr()),
     );
-    let mut local: Vec<libc::c_char> = return_local_1();
-    let mut parameter: Vec<libc::c_char> = return_parameter_2(
-        std::slice::from_raw_parts(
+    object!(local, (Vec<libc::c_char>), |local| return_local_1(local,));
+    object!(parameter, (Vec<libc::c_char>), |parameter| ({
+        let mut _word: Vec<libc::c_char> = std::slice::from_raw_parts(
             c"returned parameter".as_ptr(),
             (0..)
                 .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
                 .count()
                 + 1,
         )
-        .to_vec(),
-    );
+        .to_vec();
+        return_parameter_2(parameter, ParameterObject::bind(&mut _word))
+    }));
     libc::printf(
         c"returns: %s %s\n".as_ptr() as *const libc::c_char,
         (local.as_ptr()),
@@ -154,7 +150,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let mut reference: Vec<libc::c_char> = return_reference_3(&mut source);
+    object!(reference, (Vec<libc::c_char>), |reference| {
+        return_reference_3(reference, &mut source)
+    });
     print_moved_from_0(c"return reference".as_ptr(), &source, &reference);
     {
         source.splice(source.len().saturating_sub(1)..source.len(), {
@@ -164,7 +162,9 @@ unsafe fn main_0() -> i32 {
             v
         });
     };
-    let mut rvalue_reference: Vec<libc::c_char> = return_rvalue_reference_4(&mut source);
+    object!(rvalue_reference, (Vec<libc::c_char>), |rvalue_reference| {
+        return_rvalue_reference_4(rvalue_reference, &mut source)
+    });
     print_moved_from_0(
         c"return rvalue reference".as_ptr(),
         &source,

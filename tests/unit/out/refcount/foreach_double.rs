@@ -36,55 +36,65 @@ fn main_0() -> i32 {
         )
     });
     let mut square: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut e1: i32 = (__begin1.iter_deref().read());
-        'loop_: for __begin2 in IterRange::new(
+        let mut e1: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut e2: i32 = (__begin2.iter_deref().read());
+            let mut e2: i32 = (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
             square += (e1 * e2);
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let e1: Ptr<i32> = __begin1.iter_deref();
-        'loop_: for __begin2 in IterRange::new(
+        let e1: Ptr<i32> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let e2: Ptr<i32> = __begin2.iter_deref();
+            let e2: Ptr<i32> =
+                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let e1: Ptr<i32> = __begin1.iter_deref();
-        'loop_: for __begin2 in IterRange::new(
+        let e1: Ptr<i32> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let e2: Ptr<i32> = __begin2.iter_deref();
+            let e2: Ptr<i32> =
+                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let e1: Ptr<i32> = __begin1.iter_deref();
-        'loop_: for __begin2 in IterRange::new(
+        let e1: Ptr<i32> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin((v.as_pointer()).bind_lvalue()),
             CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let e2: Ptr<i32> = __begin2.iter_deref();
+            let e2: Ptr<i32> =
+                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
@@ -112,16 +122,18 @@ fn main_0() -> i32 {
         (m.as_pointer()).bind_lvalue(),
         (v3.as_pointer()).bind_rvalue(),
     );
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((m.as_pointer()).bind_lvalue()),
         CxxVector::end((m.as_pointer()).bind_lvalue()),
     ) {
-        let row: Ptr<CxxVector<i32>> = __begin1.iter_deref();
-        'loop_: for __begin2 in IterRange::new(
+        let row: Ptr<CxxVector<i32>> =
+            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+        'loop_: for __begin2 in Iterator::new(
             CxxVector::begin(((row).clone()).bind_lvalue()),
             CxxVector::end(((row).clone()).bind_lvalue()),
         ) {
-            let col: Ptr<i32> = __begin2.iter_deref();
+            let col: Ptr<i32> =
+                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
             square += (col.read());
         }
     }

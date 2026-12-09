@@ -98,7 +98,7 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-comparisons!(
+operators!(
     p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
     is_equal = |__lhs, __rhs| {
         ({

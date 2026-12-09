@@ -49,12 +49,26 @@ unsafe fn main_0() -> i32 {
     object!(b, Elem::constructor_1(2));
     CxxVector::insert_rvalue(
         (&mut v).bind_lvalue(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end((&mut v).bind_lvalue())),
+        {
+            let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+            );
+            __v
+        },
         (&mut a).bind_rvalue(),
     );
     CxxVector::insert(
         (&mut v).bind_lvalue(),
-        <RandomAccessIterator<Elem>>::from(CxxVector::end((&mut v).bind_lvalue())),
+        {
+            let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { CxxVector::end((&mut v).bind_lvalue()) }).bind_lvalue_const(),
+            );
+            __v
+        },
         (&mut b).bind_lvalue_const(),
     );
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))

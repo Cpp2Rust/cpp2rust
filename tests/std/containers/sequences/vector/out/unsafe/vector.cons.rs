@@ -43,7 +43,7 @@ impl Alloc_int_ {
         };
     }
 }
-comparisons!(
+operators!(
     Alloc_int_,
     is_equal = |__lhs, __rhs| {
         ({

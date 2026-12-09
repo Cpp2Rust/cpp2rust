@@ -36,7 +36,7 @@ impl Key {
         return (((*this).k) < ((*o).k));
     }
 }
-comparisons!(
+operators!(
     Key,
     is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), __rhs,) },
 );
@@ -69,7 +69,10 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
-    ok = ((ok as i32) & ((((*m.find(&a).iter_deref()).1) == (11)) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((((*Indirection::indirection((&mut { m.find(&a) }).bind_lvalue_const()).as_ptr()).1)
+            == (11)) as i32))
+        != 0;
     ok = ((ok as i32) & ((((*m.get(&b).expect("out of range!")).1) == (20)) as i32)) != 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
@@ -108,12 +111,17 @@ unsafe fn main_0() -> i32 {
             && ((c.k) == (3))) as i32))
         != 0;
     ok = ((ok as i32) & (((m.len()) == (4_usize)) as i32)) != 0;
-    (*m.subscript(&(*m.begin().iter_deref()).0, || 0_i32)) += 1;
+    (*m.subscript(
+        &(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0,
+        || 0_i32,
+    )) += 1;
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
             && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
         != 0;
-    let mut first: *const Key = (&(*m.begin().iter_deref()).0 as *const Key);
+    let mut first: *const Key =
+        (&(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0
+            as *const Key);
     {
         let mut __tmp_5: Key = ZeroInitialization::zero_init();
         (*match (({
@@ -127,7 +135,11 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
-    ok = ((ok as i32) & (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32)) != 0;
+    ok = ((ok as i32)
+        & (((&(*Indirection::indirection((&mut { m.find(&a) }).bind_lvalue_const()).as_ptr()).0
+            as *const Key)
+            == (first)) as i32))
+        != 0;
     object!(n, (Map<Key, (Key, i32)>), |n| {
         CopyConstructible::copy_constructor((n), (&raw const *&mut m).bind_lvalue_const())
     });
@@ -140,7 +152,11 @@ unsafe fn main_0() -> i32 {
     m.erase(&m.find(&a));
     ok = ((ok as i32) & (((m.erase_key(&b)) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((m.erase_key(&b)) == (0_usize)) as i32)) != 0;
-    ok = ((ok as i32) & (((m.erase_key(&(*m.begin().iter_deref()).0)) == (1_usize)) as i32)) != 0;
+    ok = ((ok as i32)
+        & (((m.erase_key(
+            &(*Indirection::indirection((&mut { m.begin() }).bind_lvalue_const()).as_ptr()).0,
+        )) == (1_usize)) as i32))
+        != 0;
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))
@@ -148,8 +164,9 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32)) != 0;
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
-        let entry: *const (Key, i32) = &(*__begin1.iter_deref());
+    'loop_: for __begin1 in Iterator::new(m.begin(), m.end()) {
+        let entry: *const (Key, i32) =
+            &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         sum += (((*entry).0.k) * ((*entry).1));
     }
     ok = ((ok as i32) & (((sum) == (((3) * (31)) + ((4) * (41)))) as i32)) != 0;

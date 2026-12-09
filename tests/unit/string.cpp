@@ -177,9 +177,6 @@ int main() {
   targets[target_index++].resize(1);
   printf("element receiver: %s %s %d\n", targets[0].c_str(), targets[1].c_str(),
          target_index);
-  receiver_calls = 0;
-  char before_end = *(counted_string(receiver_calls).end() - 2);
-  printf("temporary end: %c %d\n", before_end, receiver_calls);
   std::string chained;
   (chained = target).append("bc", 2).replace(0, 1, "X", 1);
   assert(chained == "Xbc" && target == "A");
