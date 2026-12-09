@@ -124,14 +124,14 @@ impl<T: DefaultConstructible + Destructible> DefaultInitializable for T {}
 
 // [dcl.init]/9: to value-initialize an object is to zero-initialize it and then
 // default-initialize it.
-pub trait ValueInitializable: ZeroInitialization + DefaultConstructible + ByteRepr {
-    fn value_initialize(this: Ptr<Self>) {
+pub trait ValueInitialization: ZeroInitialization + DefaultConstructible + ByteRepr {
+    fn value_init(this: Ptr<Self>) {
         this.write(Self::zero_init());
         Self::default_constructor(this);
     }
 }
 
-impl<T: ZeroInitialization + DefaultConstructible + ByteRepr> ValueInitializable for T {}
+impl<T: ZeroInitialization + DefaultConstructible + ByteRepr> ValueInitialization for T {}
 
 pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
@@ -275,10 +275,10 @@ pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleU
 
 impl<T: DefaultConstructibleUnsafe + DestructibleUnsafe> DefaultInitializableUnsafe for T {}
 
-pub trait ValueInitializableUnsafe: ZeroInitializationUnsafe + DefaultConstructibleUnsafe {
+pub trait ValueInitializationUnsafe: ZeroInitializationUnsafe + DefaultConstructibleUnsafe {
     /// # Safety
     /// `this` is storage for an object.
-    unsafe fn value_initialize(this: *mut Self) {
+    unsafe fn value_init(this: *mut Self) {
         unsafe {
             this.write(Self::zero_init());
             Self::default_constructor(this);
@@ -286,7 +286,7 @@ pub trait ValueInitializableUnsafe: ZeroInitializationUnsafe + DefaultConstructi
     }
 }
 
-impl<T: ZeroInitializationUnsafe + DefaultConstructibleUnsafe> ValueInitializableUnsafe for T {}
+impl<T: ZeroInitializationUnsafe + DefaultConstructibleUnsafe> ValueInitializationUnsafe for T {}
 
 pub trait MovableUnsafe:
     MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe

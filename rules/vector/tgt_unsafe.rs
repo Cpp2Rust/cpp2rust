@@ -90,7 +90,7 @@ unsafe fn f66<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mu
     &mut *CxxVector::at(a0, a1)
 }
 
-unsafe fn f67<T1: ValueInitializable, T2>(ret: *mut CxxVector<T1, T2>, a0: usize) {
+unsafe fn f67<T1: ValueInitialization, T2>(ret: *mut CxxVector<T1, T2>, a0: usize) {
     Constructor::constructor(ret, (a0,))
 }
 
@@ -124,7 +124,7 @@ unsafe fn f73<T1: Destructible + Cpp17MoveInsertable<T2> + ZeroInitialization, T
     CxxVector::push_back_rvalue(a0, a1)
 }
 
-unsafe fn f74<T1: Destructible + ValueInitializable + Cpp17MoveInsertable<T2>, T2>(
+unsafe fn f74<T1: Destructible + ValueInitialization + Cpp17MoveInsertable<T2>, T2>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: usize,
 ) {

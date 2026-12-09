@@ -17,8 +17,8 @@ use crate::{
     MoveAssignable, MoveAssignableUnsafe, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
     NotEqualComparable, NotEqualComparableUnsafe, ParameterObject, ParameterObjectUnsafe,
     PrefixIncrement, PrefixIncrementUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe,
-    RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value, ValueInitializable,
-    ValueInitializableUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
+    RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value, ValueInitialization,
+    ValueInitializationUnsafe, ZeroInitialization, ZeroInitializationUnsafe,
     copy_constructed_unsafe, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
 };
 
@@ -153,7 +153,7 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
 
     pub fn resize(this: LvalueRef<Self>, n: usize)
     where
-        T: ValueInitializable + Cpp17MoveInsertable<A>,
+        T: ValueInitialization + Cpp17MoveInsertable<A>,
     {
         let this = this.as_pointer();
         let (_, len, cap) = Self::raw(LvalueRef::bind(this.clone()));
@@ -166,7 +166,7 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         }
         let start = Self::data(LvalueRef::bind(this.clone()));
         for i in len..n {
-            T::value_initialize(start.offset(i));
+            T::value_init(start.offset(i));
         }
         Self::set_len(LvalueRef::bind(this.clone()), n);
     }
@@ -397,11 +397,11 @@ impl<T: 'static, A: 'static> Constructor<()> for CxxVector<T, A> {
     }
 }
 
-impl<T: ValueInitializable + 'static, A: 'static> Constructor<(usize,)> for CxxVector<T, A> {
+impl<T: ValueInitialization + 'static, A: 'static> Constructor<(usize,)> for CxxVector<T, A> {
     fn constructor(this: Ptr<Self>, (n,): (usize,)) {
         let start = allocate::<T>(n);
         for i in 0..n {
-            T::value_initialize(start.offset(i));
+            T::value_init(start.offset(i));
         }
         Self::set(LvalueRef::bind(this.clone()), start, n, n);
     }
@@ -873,7 +873,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> 
     /// `this` points to a live vector.
     pub unsafe fn resize(this: LvalueRefUnsafe<Self>, n: usize)
     where
-        T: ValueInitializableUnsafe + Cpp17MoveInsertableUnsafe<A>,
+        T: ValueInitializationUnsafe + Cpp17MoveInsertableUnsafe<A>,
     {
         let this = this.as_ptr();
         unsafe {
@@ -886,7 +886,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> 
                 Self::reallocate(LvalueRefUnsafe::bind(this), grown_capacity(len, n - len));
             }
             for i in len..n {
-                T::value_initialize((*this).start.add(i));
+                T::value_init((*this).start.add(i));
             }
             (*this).len = n;
         }
@@ -1166,12 +1166,12 @@ impl<T, A> ConstructorUnsafe<()> for CxxVectorUnsafe<T, A> {
     }
 }
 
-impl<T: ValueInitializableUnsafe, A> ConstructorUnsafe<(usize,)> for CxxVectorUnsafe<T, A> {
+impl<T: ValueInitializationUnsafe, A> ConstructorUnsafe<(usize,)> for CxxVectorUnsafe<T, A> {
     unsafe fn constructor(this: *mut Self, (n,): (usize,)) {
         unsafe {
             let start = allocate_unsafe::<T>(n);
             for i in 0..n {
-                T::value_initialize(start.add(i));
+                T::value_init(start.add(i));
             }
             Self::set(LvalueRefUnsafe::bind(this), start, n, n);
         }
