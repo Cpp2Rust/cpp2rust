@@ -61,11 +61,15 @@ pub use constructor::{
 };
 
 mod allocator;
-pub use allocator::{AllocationResult, Cpp17Allocator, Cpp17AllocatorUnsafe};
+pub use allocator::{
+    AllocationResult, AllocatorsEqual, AllocatorsEqualUnsafe, Cpp17Allocator, Cpp17AllocatorUnsafe,
+    PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
+    PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
+};
 
 mod type_traits;
 pub use type_traits::{
-    BoolConstant, Conditional, Conjunction, FalseType, IsCopyConstructible,
+    BoolConstant, Conditional, Conjunction, Disjunction, FalseType, IsCopyConstructible,
     IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe, Negation, TrueType,
     move_if_noexcept, move_if_noexcept_unsafe,
 };
@@ -164,6 +168,7 @@ pub use libcc2rs_macros::{
 // uses them, so that it reads like that of the refcount model.
 #[allow(clippy::unsafe_removed_from_name)]
 pub mod unsafe_model {
+    pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
     pub use crate::ArgumentUnsafe as Argument;
     pub use crate::ArgumentsUnsafe as Arguments;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
@@ -219,6 +224,9 @@ pub mod unsafe_model {
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerUnsafe as Pointer;
+    pub use crate::PropagateCopyAssignmentUnsafe as PropagateCopyAssignment;
+    pub use crate::PropagateMoveAssignmentUnsafe as PropagateMoveAssignment;
+    pub use crate::PropagateSwapUnsafe as PropagateSwap;
     pub use crate::RandomAccessIteratorUnsafe as RandomAccessIterator;
     pub use crate::RvalueRefUnsafe as RvalueRef;
     pub use crate::SwappableUnsafe as Swappable;

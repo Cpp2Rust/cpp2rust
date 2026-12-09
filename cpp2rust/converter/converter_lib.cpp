@@ -3057,12 +3057,10 @@ static bool GetAllocatorFact(clang::Sema &sema,
   return evaluated->getInt().getBoolValue();
 }
 
-bool IsCpp17Allocator(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
+bool IsCpp17Allocator(const clang::CXXRecordDecl *decl) {
   return GetMemberTypedef(decl, "value_type") &&
          HasMemberFunction(decl, "allocate") &&
-         HasMemberFunction(decl, "deallocate") &&
-         GetRecordComparisons(sema, decl).self.Has(kCpp17EqualityComparable) &&
-         GetRecordComparisons(sema, decl).self.Has(kNotEqualComparable);
+         HasMemberFunction(decl, "deallocate");
 }
 
 clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,

@@ -3,21 +3,21 @@
 
 use crate::ZeroInitializationUnsafe;
 use crate::capture::{Destructible, DestructibleUnsafe};
-use crate::cmp::{
-    Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, NotEqualComparable,
-    NotEqualComparableUnsafe,
+use crate::cmp::{Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe};
+use crate::constructor::{
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, Swappable, SwappableUnsafe,
 };
-use crate::constructor::{CopyConstructible, CopyConstructibleUnsafe};
 use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::reference::{
     Const, LvalueRef, LvalueRefUnsafe, Pointer, PointerUnsafe, RvalueRef, RvalueRefUnsafe,
 };
 use crate::reinterpret::ByteRepr;
-use crate::type_traits::BoolConstant;
+use crate::type_traits::{BoolConstant, FalseType, TrueType};
 use crate::void::AnyPtr;
 
 // [allocator.requirements.general]
-pub trait Cpp17Allocator: CopyConstructible + Cpp17EqualityComparable + NotEqualComparable {
+pub trait Cpp17Allocator: ByteRepr + Sized {
     type ValueType: ByteRepr;
     type SizeType: Copy;
     type DifferenceType: Copy;
@@ -65,20 +65,14 @@ pub trait Cpp17Allocator: CopyConstructible + Cpp17EqualityComparable + NotEqual
     fn select_on_container_copy_construction(
         __return: crate::Ptr<Self>,
         this: LvalueRef<Const<Self>>,
-    ) {
+    ) where
+        Self: CopyConstructible,
+    {
         Self::copy_constructor(__return, this)
     }
-
-    fn propagate_on_container_copy_assignment(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>);
-
-    fn propagate_on_container_move_assignment(this: LvalueRef<Self>, src: RvalueRef<Self>);
-
-    fn propagate_on_container_swap(this: LvalueRef<Self>, other: LvalueRef<Self>);
 }
 
-pub trait Cpp17AllocatorUnsafe:
-    CopyConstructibleUnsafe + Cpp17EqualityComparableUnsafe + NotEqualComparableUnsafe
-{
+pub trait Cpp17AllocatorUnsafe: Sized {
     type ValueType: ZeroInitializationUnsafe;
     type SizeType: Copy;
     type DifferenceType: Copy;
@@ -153,34 +147,140 @@ pub trait Cpp17AllocatorUnsafe:
     unsafe fn select_on_container_copy_construction(
         __return: *mut Self,
         this: LvalueRefUnsafe<Const<Self>>,
-    ) {
+    ) where
+        Self: CopyConstructibleUnsafe,
+    {
         unsafe { Self::copy_constructor(__return, this) }
     }
-
-    /// # Safety
-    /// `this` and `src` must refer to live allocators.
-    unsafe fn propagate_on_container_copy_assignment(
-        this: LvalueRefUnsafe<Self>,
-        src: LvalueRefUnsafe<Const<Self>>,
-    );
-
-    /// # Safety
-    /// `this` and `src` must refer to live allocators.
-    unsafe fn propagate_on_container_move_assignment(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    );
-
-    /// # Safety
-    /// `this` and `other` must refer to live allocators.
-    unsafe fn propagate_on_container_swap(
-        this: LvalueRefUnsafe<Self>,
-        other: LvalueRefUnsafe<Self>,
-    );
 }
 
 // [allocator.traits.other]
 pub struct AllocationResult<Pointer, SizeType> {
     pub ptr: Pointer,
     pub count: SizeType,
+}
+
+// [container.reqmts]
+pub trait PropagateCopyAssignment<A: ByteRepr> {
+    fn propagate(this: LvalueRef<A>, src: LvalueRef<Const<A>>);
+}
+
+impl<A: ByteRepr> PropagateCopyAssignment<A> for FalseType {
+    fn propagate(_: LvalueRef<A>, _: LvalueRef<Const<A>>) {}
+}
+
+impl<A: CopyAssignable> PropagateCopyAssignment<A> for TrueType {
+    fn propagate(this: LvalueRef<A>, src: LvalueRef<Const<A>>) {
+        A::copy_assign(this.as_pointer(), src);
+    }
+}
+
+pub trait PropagateMoveAssignment<A: ByteRepr> {
+    fn propagate(this: LvalueRef<A>, src: RvalueRef<A>);
+}
+
+impl<A: ByteRepr> PropagateMoveAssignment<A> for FalseType {
+    fn propagate(_: LvalueRef<A>, _: RvalueRef<A>) {}
+}
+
+impl<A: MoveAssignable> PropagateMoveAssignment<A> for TrueType {
+    fn propagate(this: LvalueRef<A>, src: RvalueRef<A>) {
+        A::move_assign(this.as_pointer(), src);
+    }
+}
+
+pub trait PropagateSwap<A: ByteRepr> {
+    fn propagate(this: LvalueRef<A>, other: LvalueRef<A>);
+}
+
+impl<A: ByteRepr> PropagateSwap<A> for FalseType {
+    fn propagate(_: LvalueRef<A>, _: LvalueRef<A>) {}
+}
+
+impl<A: Swappable> PropagateSwap<A> for TrueType {
+    fn propagate(this: LvalueRef<A>, other: LvalueRef<A>) {
+        A::swap(this, other);
+    }
+}
+
+pub trait AllocatorsEqual<A: ByteRepr> {
+    fn equal(a: LvalueRef<Const<A>>, b: LvalueRef<Const<A>>) -> bool;
+}
+
+impl<A: ByteRepr> AllocatorsEqual<A> for TrueType {
+    fn equal(_: LvalueRef<Const<A>>, _: LvalueRef<Const<A>>) -> bool {
+        true
+    }
+}
+
+impl<A: Cpp17EqualityComparable> AllocatorsEqual<A> for FalseType {
+    fn equal(a: LvalueRef<Const<A>>, b: LvalueRef<Const<A>>) -> bool {
+        A::is_equal(a, b)
+    }
+}
+
+pub trait PropagateCopyAssignmentUnsafe<A> {
+    /// # Safety
+    /// `this` and `src` must refer to live allocators.
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, src: LvalueRefUnsafe<Const<A>>);
+}
+
+impl<A> PropagateCopyAssignmentUnsafe<A> for FalseType {
+    unsafe fn propagate(_: LvalueRefUnsafe<A>, _: LvalueRefUnsafe<Const<A>>) {}
+}
+
+impl<A: CopyAssignableUnsafe> PropagateCopyAssignmentUnsafe<A> for TrueType {
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, src: LvalueRefUnsafe<Const<A>>) {
+        unsafe { A::copy_assign(this.as_ptr(), src) };
+    }
+}
+
+pub trait PropagateMoveAssignmentUnsafe<A> {
+    /// # Safety
+    /// `this` and `src` must refer to live allocators.
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, src: RvalueRefUnsafe<A>);
+}
+
+impl<A> PropagateMoveAssignmentUnsafe<A> for FalseType {
+    unsafe fn propagate(_: LvalueRefUnsafe<A>, _: RvalueRefUnsafe<A>) {}
+}
+
+impl<A: MoveAssignableUnsafe> PropagateMoveAssignmentUnsafe<A> for TrueType {
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, src: RvalueRefUnsafe<A>) {
+        unsafe { A::move_assign(this.as_ptr(), src) };
+    }
+}
+
+pub trait PropagateSwapUnsafe<A> {
+    /// # Safety
+    /// `this` and `other` must refer to live allocators.
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, other: LvalueRefUnsafe<A>);
+}
+
+impl<A> PropagateSwapUnsafe<A> for FalseType {
+    unsafe fn propagate(_: LvalueRefUnsafe<A>, _: LvalueRefUnsafe<A>) {}
+}
+
+impl<A: SwappableUnsafe> PropagateSwapUnsafe<A> for TrueType {
+    unsafe fn propagate(this: LvalueRefUnsafe<A>, other: LvalueRefUnsafe<A>) {
+        unsafe { A::swap(this, other) };
+    }
+}
+
+pub trait AllocatorsEqualUnsafe<A> {
+    /// # Safety
+    /// `a` and `b` must refer to live allocators.
+    unsafe fn equal(a: LvalueRefUnsafe<Const<A>>, b: LvalueRefUnsafe<Const<A>>) -> bool;
+}
+
+impl<A> AllocatorsEqualUnsafe<A> for TrueType {
+    unsafe fn equal(_: LvalueRefUnsafe<Const<A>>, _: LvalueRefUnsafe<Const<A>>) -> bool {
+        true
+    }
+}
+
+impl<A: Cpp17EqualityComparableUnsafe> AllocatorsEqualUnsafe<A> for FalseType {
+    unsafe fn equal(a: LvalueRefUnsafe<Const<A>>, b: LvalueRefUnsafe<Const<A>>) -> bool {
+        unsafe { A::is_equal(a, b) }
+    }
 }

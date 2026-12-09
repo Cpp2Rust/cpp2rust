@@ -417,14 +417,6 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     fn max_size(_: LvalueRef<Const<Self>>) -> usize {
         usize::MAX / size_of::<T>().max(1)
     }
-
-    fn propagate_on_container_copy_assignment(_: LvalueRef<Self>, _: LvalueRef<Const<Self>>) {}
-
-    fn propagate_on_container_move_assignment(this: LvalueRef<Self>, src: RvalueRef<Self>) {
-        Self::move_assign(this.as_pointer(), src);
-    }
-
-    fn propagate_on_container_swap(_: LvalueRef<Self>, _: LvalueRef<Self>) {}
 }
 
 // TODO: remove, once records and copies of library objects use
@@ -1296,21 +1288,6 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     unsafe fn max_size(_: LvalueRefUnsafe<Const<Self>>) -> usize {
         usize::MAX / size_of::<T>().max(1)
     }
-
-    unsafe fn propagate_on_container_copy_assignment(
-        _: LvalueRefUnsafe<Self>,
-        _: LvalueRefUnsafe<Const<Self>>,
-    ) {
-    }
-
-    unsafe fn propagate_on_container_move_assignment(
-        this: LvalueRefUnsafe<Self>,
-        src: RvalueRefUnsafe<Self>,
-    ) {
-        unsafe { Self::move_assign(this.as_ptr(), src) };
-    }
-
-    unsafe fn propagate_on_container_swap(_: LvalueRefUnsafe<Self>, _: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: remove, once records and copies of library objects use
