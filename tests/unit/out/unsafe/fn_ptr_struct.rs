@@ -98,11 +98,11 @@ unsafe fn main_0() -> i32 {
     assert!((((h1.cb).unwrap()(3,)) == (-3_i32)));
     assert!(((h1.cb) == (h2.cb)));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
-    object!(m, MoveOnly, |m| (mk).unwrap()(m,));
+    object!(m, (MoveOnly), |m| (mk).unwrap()(m,));
     assert!(((MoveOnly::get(&raw const m,)) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
-    object!(n, MoveOnly, |n| ({
+    object!(n, (MoveOnly), |n| ({
         let mut _arg0: MoveOnly = ZeroInitialization::zero_init();
         MoveOnly::constructor_2(&raw mut _arg0, RvalueRef::bind(&mut m));
         (sc).unwrap()(n, ParameterObject::bind(&mut _arg0))

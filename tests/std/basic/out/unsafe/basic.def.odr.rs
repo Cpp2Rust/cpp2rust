@@ -371,7 +371,7 @@ pub unsafe fn test_20() {
     LifetimeTracked::reset();
     object!(
         p,
-        p6_unevaluated_binding_needs_no_capture_HasTwoMembers,
+        (p6_unevaluated_binding_needs_no_capture_HasTwoMembers),
         |p| {
             LifetimeTracked::constructor_1(&raw mut (*p).a);
             LifetimeTracked::constructor_1(&raw mut (*p).b);

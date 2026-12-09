@@ -97,7 +97,7 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        object!(h, Holder, |h| {
+        object!(h, (Holder), |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
             Holder::constructor_1(h.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         });

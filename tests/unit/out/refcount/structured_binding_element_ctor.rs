@@ -61,13 +61,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(t, Two, |t| {
+    object!(t, (Two), |t| {
         Elem::constructor_1(field_ptr!(t.clone(), a), 1);
         Elem::constructor_1(field_ptr!(t.clone(), b), 2);
     });
     let mut base_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut base_moves: i32 = moves_1.with(|rc| *rc.borrow());
-    object!(__decomp_3, Two, |__decomp_3| {
+    object!(__decomp_3, (Two), |__decomp_3| {
         <Two as CopyConstructible>::copy_constructor(
             __decomp_3.clone(),
             LvalueRef::bind(t.as_pointer()),
@@ -82,7 +82,7 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_4.upgrade().deref()).a.v } == 1));
     field!(field!(__decomp_4, a), v).write(50);
     assert!(({ (*t.borrow()).a.v } == 50));
-    object!(__decomp_5, Two, |__decomp_5| {
+    object!(__decomp_5, (Two), |__decomp_5| {
         <Two as MoveConstructible>::move_constructor(
             __decomp_5.clone(),
             RvalueRef::bind(t.as_pointer()),
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
     assert!(({ (*t.borrow()).a.v } == -1_i32));
     let mut before_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut before_moves: i32 = moves_1.with(|rc| *rc.borrow());
-    object!(__decomp_6, Two, |__decomp_6| ({
+    object!(__decomp_6, (Two), |__decomp_6| ({
         make_two_2(__decomp_6.clone())
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
@@ -121,7 +121,7 @@ fn main_0() -> i32 {
         })),
     )));
     before_copies = copies_0.with(|rc| *rc.borrow());
-    object!(__decomp_7, (Value<Elem>, Value<Elem>), |__decomp_7| {
+    object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {
         CopyConstructible::copy_constructor(
             (__decomp_7.clone()).with(|__p| __p.0.as_pointer()),
             (*p.borrow()).0.as_pointer().bind_lvalue_const(),

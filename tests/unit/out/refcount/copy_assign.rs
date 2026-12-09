@@ -346,7 +346,7 @@ fn main_0() -> i32 {
     assign!(*pa = b);
     assert!(({ (*a.borrow()).v } == 2));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 6));
-    object!(h, Holder, |h| {
+    object!(h, (Holder), |h| {
         Partial::constructor_1(field_ptr!(h.clone(), p), 4, 40);
         {
             Partial::constructor_1(field_ptr!(h.clone(), arr).decay().offset(0), 5, 50);
@@ -373,7 +373,7 @@ fn main_0() -> i32 {
     let r1: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::default()));
     assign!(r1 = r);
     assert!(({ (*r1.borrow()).mark } == 1));
-    object!(h2, Holder, |h2| {
+    object!(h2, (Holder), |h2| {
         Partial::constructor_1(field_ptr!(h2.clone(), p), 7, 70);
         {
             Partial::constructor_1(field_ptr!(h2.clone(), arr).decay().offset(0), 8, 80);
@@ -391,14 +391,14 @@ fn main_0() -> i32 {
     object!(cc2, CopyCounted::constructor_1(2));
     assign!(cc1 = cc2);
     assert!(({ (*cc1.borrow()).v } == 2));
-    object!(hc1, HasCopyCounted, |hc1| {
+    object!(hc1, (HasCopyCounted), |hc1| {
         CopyCounted::constructor_1(field_ptr!(hc1.clone(), c), 1);
         {
             CopyCounted::constructor_1(field_ptr!(hc1.clone(), arr).decay().offset(0), 2);
             CopyCounted::constructor_1(field_ptr!(hc1.clone(), arr).decay().offset(1), 3);
         };
     });
-    object!(hc2, HasCopyCounted, |hc2| {
+    object!(hc2, (HasCopyCounted), |hc2| {
         CopyCounted::constructor_1(field_ptr!(hc2.clone(), c), 4);
         {
             CopyCounted::constructor_1(field_ptr!(hc2.clone(), arr).decay().offset(0), 5);
@@ -437,10 +437,10 @@ fn main_0() -> i32 {
         Swapped::copy_assign(sw1.as_pointer(), ParameterObject::bind(_o.as_pointer()))
     });
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
-    object!(hs1, HoldsSwapped, |hs1| {
+    object!(hs1, (HoldsSwapped), |hs1| {
         Swapped::constructor_1(field_ptr!(hs1.clone(), s), 3);
     });
-    object!(hs2, HoldsSwapped, |hs2| {
+    object!(hs2, (HoldsSwapped), |hs2| {
         Swapped::constructor_1(field_ptr!(hs2.clone(), s), 4);
     });
     assign!(hs1 = hs2);

@@ -39,7 +39,7 @@ fn main_0() -> i32 {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
-                object!(v, CxxVector<i32>, |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v.clone()),
                     (
                         (Rc::new(RefCell::new(CxxInitializerList::new([1, 2, 3,]))).as_pointer())

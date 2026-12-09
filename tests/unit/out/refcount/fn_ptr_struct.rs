@@ -99,11 +99,11 @@ fn main_0() -> i32 {
     assert!((({ h1.cb.call(3,) }) == -3_i32));
     assert!(({ (h1.cb).clone() } == { (h2.cb).clone() }));
     let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
-    object!(m, MoveOnly, |m| ({ mk.call(m.clone(),) }));
+    object!(m, (MoveOnly), |m| ({ mk.call(m.clone(),) }));
     assert!((({ MoveOnly::get(m.as_pointer(),) }) == 4));
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)> =
         FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_3);
-    object!(n, MoveOnly, |n| ({
+    object!(n, (MoveOnly), |n| ({
         let _arg0: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MoveOnly::constructor_2(_arg0.as_pointer(), RvalueRef::bind(m.as_pointer()));
         sc.call(n.clone(), ParameterObject::bind(_arg0.as_pointer()))

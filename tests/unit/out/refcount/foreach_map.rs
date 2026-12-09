@@ -44,7 +44,7 @@ fn main_0() -> i32 {
     ) {
         object!(
             i,
-            (Value<i32>, Value<f64>),
+            ((Value<i32>, Value<f64>)),
             |i| match (__begin1.iter_deref(),) {
                 (__tmp_0,) => {
                     {
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
     ) {
         object!(
             i,
-            (Value<i32>, Value<f64>),
+            ((Value<i32>, Value<f64>)),
             |i| match (__begin1.iter_deref(),) {
                 (__tmp_1,) => {
                     {

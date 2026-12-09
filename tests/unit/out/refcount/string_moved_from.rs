@@ -76,7 +76,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    object!(from_empty, Vec<i8>, |from_empty| (from_empty.clone())
+    object!(from_empty, (Vec<i8>), |from_empty| (from_empty.clone())
         .write(
             empty
                 .as_pointer()
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    object!(from_word, Vec<i8>, |from_word| (from_word.clone()).write(
+    object!(from_word, (Vec<i8>), |from_word| (from_word.clone()).write(
         word.as_pointer()
             .with_mut(|__v| std::mem::replace(__v, vec![0]))
     ));

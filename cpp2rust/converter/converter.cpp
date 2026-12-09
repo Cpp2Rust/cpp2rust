@@ -5113,7 +5113,7 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
   }
   if (!tail) {
     tail = std::format(
-        "{}, |{}| {}",
+        "({}), |{}| {}",
         GetUnboxedTypeAsString(decl->getInit()->getType().getUnqualifiedType()),
         name,
         declarations.empty() ? init

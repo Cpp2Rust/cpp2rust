@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<u32>, |vec_| {
+    object!(vec_, (CxxVector<u32>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     ({

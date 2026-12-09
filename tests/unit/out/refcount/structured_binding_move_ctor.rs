@@ -93,7 +93,7 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_2.borrow()).y } == 4));
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
-    object!(h, Holder, |h| {
+    object!(h, (Holder), |h| {
         Constructor::constructor(
             (field_ptr!(h.clone(), xs)),
             (
@@ -109,7 +109,7 @@ fn main_0() -> i32 {
             ),
         );
     });
-    object!(__decomp_3, Holder, |__decomp_3| ({
+    object!(__decomp_3, (Holder), |__decomp_3| ({
         Holder::extract(h.as_pointer(), __decomp_3.clone())
     }));
     assert!(

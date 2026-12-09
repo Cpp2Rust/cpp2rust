@@ -1,3 +1,4 @@
+// ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 #include <cstddef>
 #include <type_traits>
@@ -15,6 +16,8 @@ template <class T> struct Alloc {
 
   Alloc() : id(next_id) {}
 
+  Alloc(int id) : id(id) {}
+
   T *allocate(std::size_t n) {
     ++allocations[id];
     return new T[n];
@@ -29,6 +32,52 @@ template <class T> struct Alloc {
 template <class T> bool operator==(const Alloc<T> &a, const Alloc<T> &b) {
   return a.id == b.id;
 }
+
+// N4950 [container.alloc.reqmts]/13-14: X u(t, m) copies the elements of t
+// using the allocator m.
+namespace p14_copy_with_allocator {
+void test() {
+  next_id = 5;
+  std::vector<int, Alloc<int>> t;
+  t.push_back(1);
+  std::vector<int, Alloc<int>> u(t, Alloc<int>(6));
+  assert(u.size() == 1 && u[0] == 1);
+  assert(allocations[5] == 1);
+  assert(allocations[6] == 1);
+}
+} // namespace p14_copy_with_allocator
+
+// N4950 [container.alloc.reqmts]/18-20: X u(rv, m) takes the storage of rv in
+// constant time if m == rv.get_allocator().
+namespace p20_move_with_equal_allocator {
+void test() {
+  next_id = 7;
+  std::vector<int, Alloc<int>> rv;
+  rv.push_back(1);
+  int *p = rv.data();
+  std::vector<int, Alloc<int>> u(std::move(rv), Alloc<int>(7));
+  assert(u.data() == p);
+  assert(u[0] == 1);
+  assert(allocations[7] == 1);
+}
+} // namespace p20_move_with_equal_allocator
+
+// N4950 [container.alloc.reqmts]/18-20: X u(rv, m) move constructs the
+// elements of rv into storage from m if m != rv.get_allocator().
+namespace p20_move_with_unequal_allocator {
+void test() {
+  next_id = 8;
+  std::vector<int, Alloc<int>> rv;
+  rv.push_back(1);
+  rv.push_back(2);
+  int *p = rv.data();
+  std::vector<int, Alloc<int>> u(std::move(rv), Alloc<int>(9));
+  assert(u.data() != p);
+  assert(u.size() == 2 && u[0] == 1 && u[1] == 2);
+  assert(allocations[8] == 2);
+  assert(allocations[9] == 1);
+}
+} // namespace p20_move_with_unequal_allocator
 
 // N4950 [container.alloc.reqmts]/26-27: a = rv with
 // propagate_on_container_move_assignment false move assigns or destroys the
@@ -145,6 +194,9 @@ void test() {
 } // namespace p91_move_assignment_empty_allocator
 
 int main() {
+  p14_copy_with_allocator::test();
+  p20_move_with_equal_allocator::test();
+  p20_move_with_unequal_allocator::test();
   p27_move_assignment_unequal_allocators::test();
   p27_move_assignment_equal_allocators::test();
   p90_move_assignment_always_equal::test();

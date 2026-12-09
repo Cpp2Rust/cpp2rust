@@ -89,7 +89,7 @@ fn main_0() -> i32 {
     assert!((q == 42_usize));
     assert!(({ ((*m.borrow()) == 42_usize) }));
     assert!((({ call_fn_5(FnPtr::<fn(i32) -> usize>::new(ret_size_4), 3,) }) == 8_usize));
-    object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
+    object!(hh, (HashHolder_unsigned_long__ptr__bool__), |hh| {
         let __tmp_0: Value<FnPtr<fn(bool) -> u64>> = Rc::new(RefCell::new(
             (FnPtr::<fn(bool) -> usize>::new(identity_hash_6)).cast::<fn(bool) -> u64>(),
         ));

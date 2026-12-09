@@ -348,7 +348,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: Map<i32, (i32, bool)> = Map::new();
     assert!(((m2.len()) == (0_usize)));
-    object!(indexes, CxxVector<i32>, |indexes| {
+    object!(indexes, (CxxVector<i32>), |indexes| {
         DefaultConstructible::default_constructor((indexes))
     });
     {

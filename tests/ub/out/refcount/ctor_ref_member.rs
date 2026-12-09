@@ -27,7 +27,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S, |s| {
+    object!(s, (S), |s| {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
         S::constructor_1(s.clone(), LvalueRef::bind(__tmp_0.as_pointer()))
     });

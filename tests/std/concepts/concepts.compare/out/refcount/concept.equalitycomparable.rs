@@ -144,7 +144,7 @@ comparisons!(
     },
 );
 pub fn test_3() {
-    object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+    object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
         Constructor::constructor(
             (lengths.clone()),
             ((Rc::new(RefCell::new(CxxInitializerList::new([

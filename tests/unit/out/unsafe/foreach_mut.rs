@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v1, CxxVector<i32>, |v1| {
+    object!(v1, (CxxVector<i32>), |v1| {
         DefaultConstructible::default_constructor((v1))
     });
     CxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut 1).bind_rvalue());
@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
         let x: *const i32 = &(*__begin1.iter_deref());
         sum += (*x);
     }
-    object!(v2, CxxVector<*mut i32>, |v2| {
+    object!(v2, (CxxVector<*mut i32>), |v2| {
         DefaultConstructible::default_constructor((v2))
     });
     CxxVector::push_back_rvalue(

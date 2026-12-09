@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         let mut bound: i32 = 0;
         'loop_: while (bound < 2) {
             'for_body: {
-                object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+                object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     Constructor::constructor(
                         (rows.clone()),
                         ((Rc::new(RefCell::new(CxxInitializerList::new({

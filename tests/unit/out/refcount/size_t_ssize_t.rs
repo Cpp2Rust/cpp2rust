@@ -51,7 +51,7 @@ pub fn size_t_in_rules_3() {
     };
     assert!(({ ((*dst.borrow())[(2) as usize] == 3_usize) }));
     let ar: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[u64]>::from([1_u64, 2_u64, 3_u64])));
-    object!(ar2, Box<[u64]>, |ar2| {
+    object!(ar2, (Box<[u64]>), |ar2| {
         (ar2.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<u64> = (ar2.clone()).decay();
         for __i in 0..3 {
@@ -67,7 +67,7 @@ pub fn size_t_in_rules_3() {
         }
         ar2.as_pointer()
     };
-    object!(ar3, Box<[u64]>, |ar3| {
+    object!(ar3, (Box<[u64]>), |ar3| {
         (ar3.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
         let __p: Ptr<u64> = (ar3.clone()).decay();
         for __i in 0..3 {
@@ -141,7 +141,7 @@ pub fn size_t_in_rules_3() {
     assert!(((({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) == 1_u64));
     object!(
         p2,
-        (Value<u64>, Value<u64>),
+        ((Value<u64>, Value<u64>)),
         |p2| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(4))
@@ -172,7 +172,7 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(5)),
         Rc::new(RefCell::new(6)),
     )));
-    object!(p3, (Value<u64>, Value<u64>), |p3| {
+    object!(p3, ((Value<u64>, Value<u64>)), |p3| {
         {
             let (__return, (__arg0,)) = (
                 (p3.clone()).with(|__p| __p.0.as_pointer()),
@@ -237,7 +237,7 @@ pub fn size_t_in_rules_3() {
         .write(Ptr::alloc((3_usize as u64)).to_owned_opt());
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
     assert!(((up.read()) == 3_usize) && ((({ (*u.borrow()).as_pointer() }).read()) == 3_u64));
-    object!(v, CxxVector<u64>, |v| Constructor::constructor(
+    object!(v, (CxxVector<u64>), |v| Constructor::constructor(
         (v.clone()),
         (3_usize,)
     ));
@@ -246,7 +246,7 @@ pub fn size_t_in_rules_3() {
         (v.as_pointer()).bind_lvalue(),
         <RandomAccessIterator<u64>>::from(CxxVector::begin((v.as_pointer()).bind_lvalue())),
     );
-    object!(v2, CxxVector<u64>, |v2| {
+    object!(v2, (CxxVector<u64>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()));
         CxxVector::insert_iterators(
             (v2.clone()).bind_lvalue(),
@@ -369,7 +369,7 @@ pub fn size_t_in_rules_3() {
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
     ua.decay().offset(0_usize).write({ ((*k.borrow()) as u64) });
-    object!(v3, CxxVector<u64>, |v3| Constructor::constructor(
+    object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
         (v3.clone()),
         ((Rc::new(RefCell::new({
             CxxInitializerList::new([((*k.borrow()) as u64), ((*k.borrow()) as u64)])

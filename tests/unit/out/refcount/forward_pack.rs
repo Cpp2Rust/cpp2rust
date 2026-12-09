@@ -155,7 +155,7 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
     object!(lhs, Tracked::constructor_1(6));
-    object!(p, Pair, |p| ({
+    object!(p, (Pair), |p| ({
         let _args_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Tracked::constructor_1(_args_1.as_pointer(), 7);
         forward_pack_into_ctor_8(p.clone(), lhs.as_pointer(), _args_1.as_pointer())

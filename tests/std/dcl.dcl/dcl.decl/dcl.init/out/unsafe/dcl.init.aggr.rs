@@ -136,7 +136,7 @@ pub unsafe fn sum_3(pair: *const p4_2_elements_from_initializer_clauses_Pair) ->
 pub unsafe fn test_4() {
     object!(
         local,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |local| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*local).first, 1);
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*local).second, 2);
@@ -146,7 +146,7 @@ pub unsafe fn test_4() {
     assert!(((local.second.value) == (2)));
     object!(
         copy_list,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |copy_list| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*copy_list).first, 3);
             p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -159,14 +159,14 @@ pub unsafe fn test_4() {
     assert!(((copy_list.second.value) == (4)));
     object!(
         from_explicit,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |from_explicit| make_explicit_1(from_explicit, 5,)
     );
     assert!(((from_explicit.first.value) == (5)));
     assert!(((from_explicit.second.value) == (6)));
     object!(
         from_braced,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |from_braced| make_braced_2(from_braced, 7,)
     );
     assert!(((from_braced.first.value) == (7)));
@@ -210,7 +210,7 @@ pub unsafe fn test_4() {
     );
     object!(
         mixed,
-        p4_2_elements_from_initializer_clauses_Mixed,
+        (p4_2_elements_from_initializer_clauses_Mixed),
         |mixed| {
             (&raw mut (*mixed).number).write(13);
             p4_2_elements_from_initializer_clauses_S::constructor_1(&raw mut (*mixed).object, 14);
@@ -220,7 +220,7 @@ pub unsafe fn test_4() {
     assert!(((mixed.object.value) == (14)));
     object!(
         outer,
-        p4_2_elements_from_initializer_clauses_Outer,
+        (p4_2_elements_from_initializer_clauses_Outer),
         |outer| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -240,7 +240,7 @@ pub unsafe fn test_4() {
     assert!(((outer.last.value) == (17)));
     object!(
         elided,
-        p4_2_elements_from_initializer_clauses_Outer,
+        (p4_2_elements_from_initializer_clauses_Outer),
         |elided| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -266,7 +266,7 @@ pub unsafe fn test_4() {
     let mut yes: bool = true;
     object!(
         chosen,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |chosen| if yes {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -462,7 +462,7 @@ pub unsafe fn test_7() {
     assert!(((grid[(1) as usize][(0) as usize].value) == (11)));
     object!(
         holder,
-        p4_2_array_elements_from_initializer_clauses_WithArray,
+        (p4_2_array_elements_from_initializer_clauses_WithArray),
         |holder| {
             {
                 p4_2_array_elements_from_initializer_clauses_S::constructor_1(
@@ -572,7 +572,7 @@ pub unsafe fn test_9() {
     assert!(((empty[(2) as usize].value) == (7)));
     object!(
         partial,
-        p5_2_remaining_elements_from_empty_list_Pair,
+        (p5_2_remaining_elements_from_empty_list_Pair),
         |partial| {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*partial).first, 2);
             p5_2_remaining_elements_from_empty_list_S::constructor_1(&raw mut (*partial).second, 7);

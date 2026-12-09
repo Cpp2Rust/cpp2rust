@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn fn_0(v: *mut CxxVector<i32>, mut v3: CxxVector<i32>) {
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut 20).bind_rvalue());
     let mut x: i32 = 0_i32;
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2))
     });
     let mut v4: *mut CxxVector<i32> = (&mut v3 as *mut CxxVector<i32>);
@@ -52,10 +52,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2))
     });
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut 4).bind_rvalue());

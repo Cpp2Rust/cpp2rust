@@ -33,7 +33,7 @@ comparisons!(
 pub unsafe fn test_0() {
     object!(
         tickets,
-        CxxVector<table28_equal_operator_Ticket>,
+        (CxxVector<table28_equal_operator_Ticket>),
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut {
@@ -249,7 +249,7 @@ comparisons!(
 pub unsafe fn test_1() {
     object!(
         tickets,
-        CxxVector<table28_result_convertible_to_bool_Ticket>,
+        (CxxVector<table28_result_convertible_to_bool_Ticket>),
         |tickets| Constructor::constructor(
             (tickets),
             ((&mut {
@@ -306,7 +306,7 @@ pub unsafe fn test_1() {
     ));
     object!(
         badges,
-        CxxVector<table28_result_convertible_to_bool_Badge>,
+        (CxxVector<table28_result_convertible_to_bool_Badge>),
         |badges| Constructor::constructor(
             (badges),
             ((&mut {
@@ -419,7 +419,7 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_2)) == (2)));
     object!(
         versions,
-        CxxVector<table29_member_operator_Version>,
+        (CxxVector<table29_member_operator_Version>),
         |versions| Constructor::constructor(
             (versions),
             ((&mut {
@@ -851,7 +851,7 @@ pub unsafe fn test_6() {
     );
     object!(
         priorities,
-        CxxVector<table29_result_convertible_to_bool_Priority>,
+        (CxxVector<table29_result_convertible_to_bool_Priority>),
         |priorities| Constructor::constructor(
             (priorities),
             ((&mut {

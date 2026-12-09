@@ -87,7 +87,7 @@ pub fn ret_vec_12(v: CxxVector<i32>) -> CxxVector<i32> {
     };
 }
 pub fn ret_vec_local_13() -> CxxVector<i32> {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     ({

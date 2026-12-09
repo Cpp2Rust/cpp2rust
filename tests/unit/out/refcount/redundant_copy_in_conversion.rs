@@ -78,7 +78,7 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    object!(values, CxxVector<u32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<u32>), |values| Constructor::constructor(
         (values.clone()),
         ((Rc::new(RefCell::new(CxxInitializerList::new(
             [7_u32, 8_u32, 9_u32,]

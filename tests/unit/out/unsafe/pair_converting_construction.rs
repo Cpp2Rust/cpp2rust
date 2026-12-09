@@ -230,7 +230,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
-    object!(from_moved_pair, (i64, f64), |from_moved_pair| match (
+    object!(from_moved_pair, ((i64, f64)), |from_moved_pair| match (
         (&mut { (3, 4) } as *mut (i32, i32)),
     ) {
         (__tmp_0,) => {
@@ -251,7 +251,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_pair.0) == (3_i64)));
     assert!(((from_moved_pair.1) == (4_f64)));
     let mut ints: (i32, i32) = (5, 6);
-    object!(from_copied_pair, (Celsius, i64), |from_copied_pair| {
+    object!(from_copied_pair, ((Celsius, i64)), |from_copied_pair| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(from_copied_pair)).0, (&raw const ints.0,));
             Celsius::constructor_1(__return, (*__arg0));
@@ -264,7 +264,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_copied_pair.0.degrees) == (5)));
     assert!(((from_copied_pair.1) == (6_i64)));
     let mut meters: (Meters, Meters) = ((Meters { value: 8 }), (Meters { value: 9 }));
-    object!(from_operator_pair, (i32, i32), |from_operator_pair| {
+    object!(from_operator_pair, ((i32, i32)), |from_operator_pair| {
         {
             let (__return, (__arg0,)) =
                 (&raw mut (*(from_operator_pair)).0, (&raw const meters.0,));
@@ -290,7 +290,7 @@ unsafe fn main_0() -> i32 {
             __v
         },
     );
-    object!(from_record_pair, (Label, Owner), |from_record_pair| {
+    object!(from_record_pair, ((Label, Owner)), |from_record_pair| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(from_record_pair)).0, (&raw const celsius.0,));
             Label::constructor_1(__return, LvalueRef::bind(__arg0));
@@ -305,7 +305,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_record_pair.1.taken) == (0)));
     object!(
         from_moved_record_pair,
-        (Label, Owner),
+        ((Label, Owner)),
         |from_moved_record_pair| match ((&mut {
             (
                 {
@@ -344,23 +344,27 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_record_pair.0.id) == (12)));
     assert!(((from_moved_record_pair.1.taken) == (13)));
     assert!(((from_moved_record_pair.1.copied) == (0)));
-    object!(from_by_value_pair, (Holder, Holder), |from_by_value_pair| {
-        {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(from_by_value_pair)).0, (&raw const celsius.0,));
-            Holder::constructor_1(__return, (*__arg0));
-        };
-        {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(from_by_value_pair)).1, (&raw const celsius.1,));
-            Holder::constructor_1(__return, (*__arg0));
-        };
-    });
+    object!(
+        from_by_value_pair,
+        ((Holder, Holder)),
+        |from_by_value_pair| {
+            {
+                let (__return, (__arg0,)) =
+                    (&raw mut (*(from_by_value_pair)).0, (&raw const celsius.0,));
+                Holder::constructor_1(__return, (*__arg0));
+            };
+            {
+                let (__return, (__arg0,)) =
+                    (&raw mut (*(from_by_value_pair)).1, (&raw const celsius.1,));
+                Holder::constructor_1(__return, (*__arg0));
+            };
+        }
+    );
     assert!(((from_by_value_pair.0.value) == (10)));
     assert!(((from_by_value_pair.1.value) == (11)));
     object!(
         from_moved_by_value_pair,
-        (Holder, Holder),
+        ((Holder, Holder)),
         |from_moved_by_value_pair| match ((&mut {
             (
                 {
@@ -402,7 +406,7 @@ unsafe fn main_0() -> i32 {
     assert!(((defaulted.value) == (-1_i32)));
     object!(
         from_defaulted_ctor,
-        (Fallback, i64),
+        ((Fallback, i64)),
         |from_defaulted_ctor| {
             {
                 let (__return, (__arg0,)) =
@@ -420,7 +424,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_defaulted_ctor.1) == (6_i64)));
     object!(
         from_default_argument,
-        (Span, i64),
+        ((Span, i64)),
         |from_default_argument| {
             {
                 let (__return, (__arg0,)) =
@@ -474,7 +478,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((forwarded_mutable_ref.0.seen) == (3)));
     assert!(((counter.hits) == (4)));
-    object!(from_template_ctor, (Tag, Tag), |from_template_ctor| {
+    object!(from_template_ctor, ((Tag, Tag)), |from_template_ctor| {
         {
             let (__return, (__arg0,)) =
                 (&raw mut (*(from_template_ctor)).0, (&raw const celsius.0,));

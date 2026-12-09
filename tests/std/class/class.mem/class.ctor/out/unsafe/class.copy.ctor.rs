@@ -52,7 +52,7 @@ pub unsafe fn test_3() {
     let mut moved: CxxInitializerList<i32> = source.clone();
     assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         ((&mut { CxxInitializerList::new([7, 8,]) }).bind_parameter_object(),)
     ));
@@ -122,7 +122,7 @@ pub unsafe fn pass_through_5(
 pub unsafe fn test_6() {
     object!(
         source,
-        p14_array_member_copied_elementwise_WithArray,
+        (p14_array_member_copied_elementwise_WithArray),
         |source| {
             {
                 p14_array_member_copied_elementwise_S::constructor_1(
@@ -138,7 +138,7 @@ pub unsafe fn test_6() {
     );
     object!(
         copy,
-        p14_array_member_copied_elementwise_WithArray,
+        (p14_array_member_copied_elementwise_WithArray),
         |copy| {
             <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(
                 copy,
@@ -151,7 +151,7 @@ pub unsafe fn test_6() {
     assert!(((source.items[(0) as usize].value) == (1)));
     object!(
         grid_source,
-        p14_array_member_copied_elementwise_WithGrid,
+        (p14_array_member_copied_elementwise_WithGrid),
         |grid_source| {
             {
                 {
@@ -179,7 +179,7 @@ pub unsafe fn test_6() {
     );
     object!(
         grid_copy,
-        p14_array_member_copied_elementwise_WithGrid,
+        (p14_array_member_copied_elementwise_WithGrid),
         |grid_copy| {
             <p14_array_member_copied_elementwise_WithGrid as CopyConstructible>::copy_constructor(
                 grid_copy,

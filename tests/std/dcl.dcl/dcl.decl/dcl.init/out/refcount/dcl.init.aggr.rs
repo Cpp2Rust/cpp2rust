@@ -151,7 +151,7 @@ pub fn sum_3(pair: Ptr<p4_2_elements_from_initializer_clauses_Pair>) -> i32 {
 pub fn test_4() {
     object!(
         local,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |local| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(local.clone(), first),
@@ -167,7 +167,7 @@ pub fn test_4() {
     assert!(({ (*local.borrow()).second.value } == 2));
     object!(
         copy_list,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |copy_list| {
             p4_2_elements_from_initializer_clauses_S::constructor_1(
                 field_ptr!(copy_list.clone(), first),
@@ -183,14 +183,14 @@ pub fn test_4() {
     assert!(({ (*copy_list.borrow()).second.value } == 4));
     object!(
         from_explicit,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |from_explicit| ({ make_explicit_1(from_explicit.clone(), 5,) })
     );
     assert!(({ (*from_explicit.borrow()).first.value } == 5));
     assert!(({ (*from_explicit.borrow()).second.value } == 6));
     object!(
         from_braced,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |from_braced| ({ make_braced_2(from_braced.clone(), 7,) })
     );
     assert!(({ (*from_braced.borrow()).first.value } == 7));
@@ -235,7 +235,7 @@ pub fn test_4() {
     );
     object!(
         mixed,
-        p4_2_elements_from_initializer_clauses_Mixed,
+        (p4_2_elements_from_initializer_clauses_Mixed),
         |mixed| {
             (field_ptr!(mixed.clone(), number)).write(13);
             p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -248,7 +248,7 @@ pub fn test_4() {
     assert!(({ (*mixed.borrow()).object.value } == 14));
     object!(
         outer,
-        p4_2_elements_from_initializer_clauses_Outer,
+        (p4_2_elements_from_initializer_clauses_Outer),
         |outer| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -271,7 +271,7 @@ pub fn test_4() {
     assert!(({ (*outer.borrow()).last.value } == 17));
     object!(
         elided,
-        p4_2_elements_from_initializer_clauses_Outer,
+        (p4_2_elements_from_initializer_clauses_Outer),
         |elided| {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -300,7 +300,7 @@ pub fn test_4() {
     let mut yes: bool = true;
     object!(
         chosen,
-        p4_2_elements_from_initializer_clauses_Pair,
+        (p4_2_elements_from_initializer_clauses_Pair),
         |chosen| if yes {
             {
                 p4_2_elements_from_initializer_clauses_S::constructor_1(
@@ -510,7 +510,7 @@ pub fn test_7() {
     assert!(({ (*grid.borrow())[(1) as usize][(0) as usize].value } == 11));
     object!(
         holder,
-        p4_2_array_elements_from_initializer_clauses_WithArray,
+        (p4_2_array_elements_from_initializer_clauses_WithArray),
         |holder| {
             {
                 p4_2_array_elements_from_initializer_clauses_S::constructor_1(
@@ -632,7 +632,7 @@ pub fn test_9() {
     assert!(({ (*empty.borrow())[(2) as usize].value } == 7));
     object!(
         partial,
-        p5_2_remaining_elements_from_empty_list_Pair,
+        (p5_2_remaining_elements_from_empty_list_Pair),
         |partial| {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
                 field_ptr!(partial.clone(), first),

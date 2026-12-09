@@ -102,7 +102,7 @@ pub fn test_1() {
             }),
         )),
     )));
-    object!(converted, (Value<i32>, Value<i64>), |converted| {
+    object!(converted, ((Value<i32>, Value<i64>)), |converted| {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
@@ -211,7 +211,7 @@ pub fn test_3() {
         }));
     object!(
         celsius,
-        p2_conversion_function_to_class_Celsius,
+        (p2_conversion_function_to_class_Celsius),
         |celsius| ({
             p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
                 kelvin.as_pointer(),

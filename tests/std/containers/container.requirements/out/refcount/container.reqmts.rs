@@ -123,7 +123,7 @@ pub fn operator_eq_5(
 pub fn test_7() {
     next_id_2.with(|rc| *rc.borrow_mut() = 1);
     {
-        object!(v, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |v| DefaultConstructible::default_constructor((v.clone())) );
+        object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
         CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
         ({
             let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
@@ -168,7 +168,7 @@ pub fn test_7() {
 }
 pub fn test_8() {
     next_id_2.with(|rc| *rc.borrow_mut() = 2);
-    object!(v, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |v| DefaultConstructible::default_constructor((v.clone())) );
+    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     ({
         let __tmp_3: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -177,7 +177,7 @@ pub fn test_8() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 3);
-    object!(w, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |w| CopyConstructible::copy_constructor((w.clone()), (v .as_pointer() ).bind_lvalue_const()) );
+    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| CopyConstructible::copy_constructor((w.clone()), (v .as_pointer() ).bind_lvalue_const()) );
     assert!(((CxxVector::element((w.as_pointer()).bind_lvalue(), 0_usize).read()) == 1));
     assert!(
         (({
@@ -194,7 +194,7 @@ pub fn test_8() {
 }
 pub fn test_9() {
     next_id_2.with(|rc| *rc.borrow_mut() = 4);
-    object!(v, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |v| DefaultConstructible::default_constructor((v.clone())) );
+    object!(v, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |v| DefaultConstructible::default_constructor((v.clone())) );
     ({
         let __tmp_4: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -203,7 +203,7 @@ pub fn test_9() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 5);
-    object!(w, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |w| MoveConstructible::move_constructor((w.clone()), (v .as_pointer() ).bind_rvalue()) );
+    object!(w, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |w| MoveConstructible::move_constructor((w.clone()), (v .as_pointer() ).bind_rvalue()) );
     assert!(
         (({
             let __idx0 = (4) as usize;
@@ -236,7 +236,7 @@ pub fn test_9() {
 }
 pub fn test_10() {
     next_id_2.with(|rc| *rc.borrow_mut() = 6);
-    object!(a, CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |a| DefaultConstructible::default_constructor((a.clone())) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     ({
         let __tmp_6: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -245,7 +245,7 @@ pub fn test_10() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 7);
-    object!(b, CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |b| DefaultConstructible::default_constructor((b.clone())) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b.clone())) );
     ({
         let __tmp_7: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
@@ -289,7 +289,7 @@ pub fn test_10() {
 }
 pub fn test_11() {
     next_id_2.with(|rc| *rc.borrow_mut() = 8);
-    object!(a, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |a| DefaultConstructible::default_constructor((a.clone())) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     ({
         let __tmp_9: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -298,7 +298,7 @@ pub fn test_11() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 9);
-    object!(b, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> , |b| DefaultConstructible::default_constructor((b.clone())) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b.clone())) );
     ({
         let __tmp_10: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
@@ -342,7 +342,7 @@ pub fn test_11() {
 }
 pub fn test_12() {
     next_id_2.with(|rc| *rc.borrow_mut() = 10);
-    object!(a, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> , |a| DefaultConstructible::default_constructor((a.clone())) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     ({
         let __tmp_12: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -351,7 +351,7 @@ pub fn test_12() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 11);
-    object!(b, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> , |b| DefaultConstructible::default_constructor((b.clone())) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b.clone())) );
     ({
         let __tmp_13: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
@@ -398,7 +398,7 @@ pub fn test_12() {
 }
 pub fn test_13() {
     next_id_2.with(|rc| *rc.borrow_mut() = 12);
-    object!(a, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__true__> , |a| DefaultConstructible::default_constructor((a.clone())) );
+    object!(a, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__true__> ), |a| DefaultConstructible::default_constructor((a.clone())) );
     ({
         let __tmp_15: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
@@ -407,7 +407,7 @@ pub fn test_13() {
         )
     });
     next_id_2.with(|rc| *rc.borrow_mut() = 13);
-    object!(b, CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__true__> , |b| DefaultConstructible::default_constructor((b.clone())) );
+    object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__true__> ), |b| DefaultConstructible::default_constructor((b.clone())) );
     ({
         let __tmp_16: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(

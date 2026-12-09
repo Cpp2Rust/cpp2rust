@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
     assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));
-    object!(hh, HashHolder_unsigned_long__ptr__bool__, |hh| {
+    object!(hh, (HashHolder_unsigned_long__ptr__bool__), |hh| {
         let mut __tmp_0: Option<unsafe fn(bool) -> u64> = std::mem::transmute::<
             Option<unsafe fn(bool) -> usize>,
             Option<unsafe fn(bool) -> u64>,

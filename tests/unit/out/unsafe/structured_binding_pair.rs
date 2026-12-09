@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*value) == (5)));
     assert!(((*positive) as bool));
     let mut p: (i32, i32) = (1, 2);
-    object!(__decomp_2, (i32, i32), |__decomp_2| {
+    object!(__decomp_2, ((i32, i32)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_2)).0,
             (&raw const (*&mut p).0).bind_lvalue_const(),

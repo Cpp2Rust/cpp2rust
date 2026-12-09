@@ -30,7 +30,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((f_0(CxxInitializerList::new([1, 2, 3,]),)) == (3_usize)));
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         ((&mut { CxxInitializerList::new([4, 5, 6,]) }).bind_parameter_object(),)
     ));

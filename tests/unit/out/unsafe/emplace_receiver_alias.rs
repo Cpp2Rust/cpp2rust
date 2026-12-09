@@ -21,7 +21,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(rows, CxxVector<CxxVector<i32>>, |rows| {
+    object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
         Constructor::constructor(
             (rows),
             ((&mut {

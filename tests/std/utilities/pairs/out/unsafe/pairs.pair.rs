@@ -10,7 +10,7 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
-    object!(target, (Option<Box<i32>>, i32), |target| {
+    object!(target, ((Option<Box<i32>>, i32)), |target| {
         MoveConstructible::move_constructor(
             &raw mut (*(target)).0,
             (&raw mut source.0).bind_rvalue(),
@@ -63,7 +63,7 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         (2_usize, (&mut 7).bind_lvalue_const())
     ));
@@ -90,7 +90,7 @@ pub unsafe fn test_2() {
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    object!(converted, (i64, Option<Box<i32>>), |converted| {
+    object!(converted, ((i64, Option<Box<i32>>)), |converted| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
             __return.write(((*__arg0) as i64));

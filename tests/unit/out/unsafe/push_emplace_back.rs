@@ -477,7 +477,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vecs, CxxVector<CxxVector<u8>>, |vecs| {
+    object!(vecs, (CxxVector<CxxVector<u8>>), |vecs| {
         DefaultConstructible::default_constructor((vecs))
     });
     push_param_0((&mut vecs as *mut CxxVector<CxxVector<u8>>));
@@ -516,7 +516,7 @@ unsafe fn main_0() -> i32 {
             == (3))
     );
     assert!(CxxVector::empty((&mut jpg.app_data).bind_lvalue_const()));
-    object!(chunks, CxxVector<Chunk>, |chunks| {
+    object!(chunks, (CxxVector<Chunk>), |chunks| {
         DefaultConstructible::default_constructor((chunks))
     });
     shrink_through_ptr_2((&mut chunks as *mut CxxVector<Chunk>));
@@ -558,7 +558,7 @@ unsafe fn main_0() -> i32 {
     self_ref_push_6((&mut chunks as *mut CxxVector<Chunk>));
     assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (3_usize)));
     assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), 2_usize)).data) == (42)));
-    object!(pairs, CxxVector<Pair>, |pairs| {
+    object!(pairs, (CxxVector<Pair>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
     emplace_ctor_args_7((&mut pairs as *mut CxxVector<Pair>));
@@ -592,14 +592,14 @@ unsafe fn main_0() -> i32 {
             .second)
                 == (-1_i32))
     );
-    object!(values, CxxVector<i64>, |values| {
+    object!(values, (CxxVector<i64>), |values| {
         DefaultConstructible::default_constructor((values))
     });
     emplace_scalar_9((&mut values as *mut CxxVector<i64>), 7);
     assert!(((CxxVector::size((&mut values).bind_lvalue_const())) == (2_usize)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (0_i64)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), 1_usize)) == (7_i64)));
-    object!(ints, CxxVector<i32>, |ints| {
+    object!(ints, (CxxVector<i32>), |ints| {
         DefaultConstructible::default_constructor((ints))
     });
     {
@@ -631,7 +631,7 @@ unsafe fn main_0() -> i32 {
     let mut ints_queue: Vec<i32> = Vec::new();
     (*ints_queue.push_mut(2)) += 3;
     assert!(((ints_queue[0]) == (5)));
-    object!(more_pairs, CxxVector<Pair>, |more_pairs| {
+    object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
         DefaultConstructible::default_constructor((more_pairs))
     });
     emplace_ref_through_ptr_10((&mut more_pairs as *mut CxxVector<Pair>));
@@ -643,13 +643,13 @@ unsafe fn main_0() -> i32 {
         (((*CxxVector::element((&mut more_pairs).bind_lvalue(), 1_usize)).first) == (4))
             && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), 1_usize)).second) == (1))
     );
-    object!(self_values, CxxVector<i64>, |self_values| {
+    object!(self_values, (CxxVector<i64>), |self_values| {
         Constructor::constructor(
             (self_values),
             ((&mut { CxxInitializerList::new([7_i64]) }).bind_parameter_object(),),
         )
     });
-    object!(self_pairs, CxxVector<Pair>, |self_pairs| {
+    object!(self_pairs, (CxxVector<Pair>), |self_pairs| {
         DefaultConstructible::default_constructor((self_pairs))
     });
     {
@@ -683,7 +683,7 @@ unsafe fn main_0() -> i32 {
         (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).first) == (1))
             && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), 2_usize)).second) == (4))
     );
-    object!(rows, CxxVector<CxxVector<u8>>, |rows| {
+    object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
         Constructor::constructor(
             (rows),
             ((&mut {
@@ -711,7 +711,7 @@ unsafe fn main_0() -> i32 {
             )) as i32)
                 == (3))
     );
-    object!(bytes, Bytes, |bytes| {
+    object!(bytes, (Bytes), |bytes| {
         DefaultConstructible::default_constructor((&raw mut (*bytes).v));
         (&raw mut (*bytes).b).write([4_u8, 5_u8, 6_u8]);
     });
@@ -724,7 +724,7 @@ unsafe fn main_0() -> i32 {
             )) as i32)
                 == (6))
     );
-    object!(plains, CxxVector<Plain>, |plains| {
+    object!(plains, (CxxVector<Plain>), |plains| {
         DefaultConstructible::default_constructor((plains))
     });
     emplace_plain_15((&mut plains as *mut CxxVector<Plain>));
@@ -733,7 +733,7 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut plains).bind_lvalue(), 0_usize)).b[(1) as usize])
                 == (3_f64))
     );
-    object!(counted, CxxVector<Counted>, |counted| {
+    object!(counted, (CxxVector<Counted>), |counted| {
         DefaultConstructible::default_constructor((counted))
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)) =
@@ -744,7 +744,7 @@ unsafe fn main_0() -> i32 {
         (((*CxxVector::element((&mut counted).bind_lvalue(), 0_usize)).seen) == (0_usize))
             && (((*CxxVector::element((&mut counted).bind_lvalue(), 1_usize)).seen) == (1_usize))
     );
-    object!(pointers, CxxVector<*mut Chunk>, |pointers| {
+    object!(pointers, (CxxVector<*mut Chunk>), |pointers| {
         DefaultConstructible::default_constructor((pointers))
     });
     push_addresses_19((&mut pointers as *mut CxxVector<*mut Chunk>), &mut chunks);

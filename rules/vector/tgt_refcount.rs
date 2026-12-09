@@ -442,3 +442,88 @@ fn f124<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: u
 fn f125<T1: 'static>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
     CxxVector::element_const(a0, a1).read()
 }
+
+fn f126<T1: 'static, T2: CopyConstructible>(ret: Ptr<CxxVector<T1, T2>>, a0: LvalueRef<Const<T2>>) {
+    Constructor::constructor(ret, (a0,))
+}
+
+fn f127<
+    T1: DefaultConstructible + ByteRepr,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
+>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: usize,
+    a1: LvalueRef<Const<T2>>,
+) {
+    CxxVector::constructor_count_allocator(ret, a0, a1)
+}
+
+fn f128<
+    T1: CopyConstructible,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
+>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: usize,
+    a1: LvalueRef<Const<T1>>,
+    a2: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret, (a0, a1, a2))
+}
+
+fn f129<
+    T1: CopyConstructible,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
+>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret, (a0, a1))
+}
+
+fn f130<T1: 'static, T2: ByteRepr>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: RvalueRef<CxxVector<T1, T2>>,
+    a1: LvalueRef<Const<T2>>,
+) where
+    CxxVector<T1, T2>: Constructor<(RvalueRef<CxxVector<T1, T2>>, LvalueRef<Const<T2>>)>,
+{
+    Constructor::constructor(ret, (a0, a1))
+}
+
+fn f131<
+    T1: CopyConstructible,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
+>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: ParameterObject<CxxInitializerList<T1>>,
+    a1: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret, (a0, a1))
+}
+
+fn f132<
+    T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + Destructible
+        + ZeroInitialization
+        + ByteRepr,
+    T2: Cpp17Allocator<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T3: CppInputIterator<T4>,
+    T4: ByteRepr,
+>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: T3,
+    a1: T3,
+    a2: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret.clone(), (a2,));
+    CxxVector::insert_iterators(
+        ret.clone().bind_lvalue(),
+        CxxVector::end(ret.clone().bind_lvalue()),
+        a0,
+        a1,
+        |__dst, __src| T1::construct(__dst, (__src,)),
+    );
+}

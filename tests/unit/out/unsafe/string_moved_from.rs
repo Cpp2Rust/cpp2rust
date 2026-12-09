@@ -77,7 +77,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
-    object!(from_empty, Vec<libc::c_char>, |from_empty| (from_empty)
+    object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
         .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
     let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    object!(from_word, Vec<libc::c_char>, |from_word| (from_word)
+    object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
         .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
     let mut long_word: Vec<libc::c_char> = std::slice::from_raw_parts(

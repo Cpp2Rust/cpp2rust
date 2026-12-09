@@ -153,7 +153,7 @@ fn main_0() -> i32 {
             && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(vec_, CxxVector<Tracked>, |vec_| {
+    object!(vec_, (CxxVector<Tracked>), |vec_| {
         DefaultConstructible::default_constructor((vec_.clone()))
     });
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), 4_usize);
@@ -366,10 +366,9 @@ fn main_0() -> i32 {
                 == 2_usize)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(bag_vec, CxxVector<Bag>, |bag_vec| Constructor::constructor(
-        (bag_vec.clone()),
-        (3_usize,)
-    ));
+    object!(bag_vec, (CxxVector<Bag>), |bag_vec| {
+        Constructor::constructor((bag_vec.clone()), (3_usize,))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -594,7 +593,7 @@ fn main_0() -> i32 {
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(moves, CxxVector<MoveOnly>, |moves| {
+    object!(moves, (CxxVector<MoveOnly>), |moves| {
         DefaultConstructible::default_constructor((moves.clone()))
     });
     {

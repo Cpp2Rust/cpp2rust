@@ -100,7 +100,7 @@ pub unsafe fn test_1() {
     assert!(((value) == (2)));
     object!(
         converted,
-        (p1_convertible_to_Meters, i32),
+        ((p1_convertible_to_Meters, i32)),
         |converted| match ((&mut {
             (
                 3,
@@ -131,7 +131,7 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
-    object!(converted, (i64, i32), |converted| {
+    object!(converted, ((i64, i32)), |converted| {
         {
             let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
             __return.write(((*__arg0) as i64));
@@ -144,7 +144,7 @@ pub unsafe fn test_2() {
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     object!(
         flags,
-        (bool, f64),
+        ((bool, f64)),
         |flags| match ((&mut { (3, 4) } as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 {

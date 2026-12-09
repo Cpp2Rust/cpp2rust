@@ -115,7 +115,7 @@ comparisons!(
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs,)) },
 );
 pub unsafe fn test_3() {
-    object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
+    object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
         Constructor::constructor(
             (lengths),
             ((&mut {

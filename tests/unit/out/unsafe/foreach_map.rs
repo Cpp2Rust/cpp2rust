@@ -36,7 +36,7 @@ unsafe fn main_0() -> i32 {
     'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
         object!(
             i,
-            (i32, f64),
+            ((i32, f64)),
             |i| match ((__begin1.iter_deref() as *const (i32, f64)),) {
                 (__tmp_0,) => {
                     {
@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
     'loop_: for __begin1 in IterRange::new(m.begin(), m.end()) {
         object!(
             i,
-            (i32, f64),
+            ((i32, f64)),
             |i| match ((__begin1.iter_deref() as *const (i32, f64)),) {
                 (__tmp_1,) => {
                     {

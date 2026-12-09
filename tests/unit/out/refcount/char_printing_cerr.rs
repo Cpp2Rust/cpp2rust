@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, CxxVector<u8>, |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<u8>), |vec_| Constructor::constructor(
         (vec_.clone()),
         (
             (Rc::new(RefCell::new(CxxInitializerList::new([195_u8, 167_u8,]))).as_pointer())

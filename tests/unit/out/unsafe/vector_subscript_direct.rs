@@ -61,7 +61,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         ((&mut { CxxInitializerList::new([1, 2, 3,]) }).bind_parameter_object(),)
     ));
@@ -124,7 +124,7 @@ unsafe fn main_0() -> i32 {
     let mut q: Point = (*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize));
     q.x = 0;
     assert!((((*CxxVector::element((&mut h.points).bind_lvalue(), 0_usize)).x) == (7)));
-    object!(grid, CxxVector<CxxVector<i32>>, |grid| {
+    object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
         DefaultConstructible::default_constructor((grid))
     });
     CxxVector::push_back_rvalue(

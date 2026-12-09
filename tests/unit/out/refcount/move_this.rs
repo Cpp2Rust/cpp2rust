@@ -72,7 +72,7 @@ fn main_0() -> i32 {
         ))
     );
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
-    object!(c, Chain, |c| {
+    object!(c, (Chain), |c| {
         let __tmp_0: Value<Chain> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({
             Chain::take(
@@ -85,7 +85,9 @@ fn main_0() -> i32 {
         })
     });
     assert!(({ (*c.borrow()).v } == 11));
-    object!(d, Chain, |d| ({ Chain::copy(c.as_pointer(), d.clone(),) }));
+    object!(d, (Chain), |d| ({
+        Chain::copy(c.as_pointer(), d.clone())
+    }));
     assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     object!(g, Chain::constructor_1(20));
     assert!(
@@ -99,7 +101,9 @@ fn main_0() -> i32 {
         }) == 21)
     );
     object!(e, Chain::constructor_1(30));
-    object!(f, Chain, |f| ({ Chain::take(e.as_pointer(), f.clone(),) }));
+    object!(f, (Chain), |f| ({
+        Chain::take(e.as_pointer(), f.clone())
+    }));
     assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }

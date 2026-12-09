@@ -112,7 +112,7 @@ pub fn test_1() {
     assert!((value == 2));
     object!(
         converted,
-        (Value<p1_convertible_to_Meters>, Value<i32>),
+        ((Value<p1_convertible_to_Meters>, Value<i32>)),
         |converted| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(
@@ -156,7 +156,7 @@ pub fn test_2() {
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new((2 as i16))),
     )));
-    object!(converted, (Value<i64>, Value<i32>), |converted| {
+    object!(converted, ((Value<i64>, Value<i32>)), |converted| {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
@@ -180,7 +180,7 @@ pub fn test_2() {
     );
     object!(
         flags,
-        (Value<bool>, Value<f64>),
+        ((Value<bool>, Value<f64>)),
         |flags| match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(3)),
             Rc::new(RefCell::new(4))

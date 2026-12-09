@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, CxxVector<i32>, |v| {
+    object!(v, (CxxVector<i32>), |v| {
         DefaultConstructible::default_constructor((v.clone()))
     });
     ({
@@ -88,24 +88,24 @@ fn main_0() -> i32 {
             square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
-    object!(m, CxxVector<CxxVector<i32>>, |m| {
+    object!(m, (CxxVector<CxxVector<i32>>), |m| {
         DefaultConstructible::default_constructor((m.clone()))
     });
-    object!(v1, CxxVector<i32>, |v1| {
+    object!(v1, (CxxVector<i32>), |v1| {
         DefaultConstructible::default_constructor((v1.clone()))
     });
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
         (v1.as_pointer()).bind_rvalue(),
     );
-    object!(v2, CxxVector<i32>, |v2| {
+    object!(v2, (CxxVector<i32>), |v2| {
         DefaultConstructible::default_constructor((v2.clone()))
     });
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_rvalue(),
     );
-    object!(v3, CxxVector<i32>, |v3| {
+    object!(v3, (CxxVector<i32>), |v3| {
         DefaultConstructible::default_constructor((v3.clone()))
     });
     CxxVector::push_back_rvalue(
