@@ -614,11 +614,7 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
 
-    // Inserts at pos n elements that construct constructs, in order. Unless
-    // they are appended, they are constructed in temporary storage first,
-    // since construct may read the elements that the insertion moves.
-    // Constructs n elements at the end. When the storage grows, they are
-    // constructed before the old elements move, so construct may read one.
+    // [vector.capacity]/18: appends sz - size() copies of c to the sequence.
     fn append_with(this: LvalueRef<Self>, n: usize, mut construct: impl FnMut(Ptr<T>))
     where
         T: Cpp17MoveInsertable<A>,
@@ -642,6 +638,7 @@ impl<T: Destructible + ZeroInitialization + ByteRepr, A: 'static> CxxVector<T, A
         }
     }
 
+    // [sequence.reqmts]/34: inserts n copies of t before p.
     fn insert_with(this: LvalueRef<Self>, pos: usize, n: usize, mut construct: impl FnMut(Ptr<T>))
     where
         T: MoveAssignable + Cpp17MoveInsertable<A>,
@@ -1436,9 +1433,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> 
         }
     }
 
-    // Inserts at pos n elements that construct constructs, in order. Unless
-    // they are appended, they are constructed in temporary storage first,
-    // since construct may read the elements that the insertion moves.
+    // [vector.capacity]/18: appends sz - size() copies of c to the sequence.
     unsafe fn append_with(this: LvalueRefUnsafe<Self>, n: usize, mut construct: impl FnMut(*mut T))
     where
         T: Cpp17MoveInsertableUnsafe<A>,
@@ -1466,6 +1461,7 @@ impl<T: DestructibleUnsafe + ZeroInitializationUnsafe, A> CxxVectorUnsafe<T, A> 
         }
     }
 
+    // [sequence.reqmts]/34: inserts n copies of t before p.
     unsafe fn insert_with(
         this: LvalueRefUnsafe<Self>,
         pos: usize,
