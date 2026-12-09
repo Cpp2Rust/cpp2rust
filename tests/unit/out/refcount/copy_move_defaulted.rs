@@ -6,12 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone,
     CppRecord,
@@ -47,6 +51,8 @@ impl Explicit {
 impl Destructible for Explicit {
     fn destroy(this: Ptr<Self>) {}
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Implicit {
@@ -61,7 +67,15 @@ pub struct Implicit {
     pub arr: Box<[i32]>,
 }
 #[derive(
-    Copy, Clone, CppRecord, VaArg, DefaultInitializable, Memberwise, CopyConstructible, Swappable,
+    TypeTraits,
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    DefaultInitializable,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
@@ -90,6 +104,8 @@ impl MoveAssignable for DefaultCopyUserMove {
         return (this).clone();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -119,6 +135,8 @@ impl CopyAssignable for UserCopyDefaultMove {
         return (this).clone();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -157,6 +175,8 @@ impl Buffer {
         );
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -184,6 +204,8 @@ impl Owner {
         field!(this, p).write(None);
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -199,6 +221,8 @@ impl Copyable {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
@@ -229,7 +253,7 @@ pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
         && ({ (array_elem!(a, arr, 0).read()) } == { (array_elem!(b, arr, 0).read()) }))
         && ({ (array_elem!(a, arr, 1).read()) } == { (array_elem!(b, arr, 1).read()) });
 }
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct SeesThis {
@@ -265,7 +289,7 @@ impl Default for SeesThis {
         }
     }
 }
-#[derive(CppRecord, Destructible, Memberwise)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -284,7 +308,7 @@ impl HasSeesThis {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, RvalueRef<Counted_int_ >)]
 #[byte_size(8)]
@@ -317,7 +341,7 @@ impl Default for Counted_int_ {
         { Counted_int_ { v: 0_i32, moves: 0 } }
     }
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -336,7 +360,7 @@ impl HasCounted {
         DefaultConstructible::default_constructor((field_ptr!(this, w)));
     }
 }
-#[derive(CppRecord, Destructible, Swappable, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 #[constructor(constructor_3, LvalueRef<Const<CtorSeesThis >>)]
@@ -381,7 +405,7 @@ impl MoveAssignable for CtorSeesThis {
         return (this).clone();
     }
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -400,7 +424,7 @@ impl HasCtorSeesThis {
         DefaultConstructible::default_constructor((field_ptr!(this, v)));
     }
 }
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -419,7 +443,9 @@ impl InitsCtorSeesThis {
         CtorSeesThis::constructor_2(field_ptr!(this, y), 2);
     }
 }
-#[derive(CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, Destructible, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_2, LvalueRef<Const<OutOfLineDefaulted >>)]
@@ -449,7 +475,7 @@ impl Constructor<()> for OutOfLineDefaulted {
 }
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
-#[derive(CppRecord, Destructible, Constructors)]
+#[derive(TypeTraits, CppRecord, Destructible, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(40)]
 pub struct OutOfLineAssign {

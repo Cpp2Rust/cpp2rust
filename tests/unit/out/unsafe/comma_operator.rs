@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
@@ -15,7 +17,13 @@ pub struct Pair {
 }
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultInitializable, Memberwise, MoveConstructible, MoveAssignable, Swappable,
+    TypeTraits,
+    CppRecord,
+    DefaultInitializable,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]

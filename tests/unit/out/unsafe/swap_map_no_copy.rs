@@ -9,6 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Swappable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
@@ -55,6 +57,8 @@ impl Default for Tracked {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -79,6 +83,8 @@ impl Default for Pair {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -108,7 +114,13 @@ pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    CppRecord, DefaultConstructible, MoveConstructible, MoveAssignable, Swappable, Constructors,
+    TypeTraits,
+    CppRecord,
+    DefaultConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+    Constructors,
 )]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<CopyOnly >>)]
@@ -139,7 +151,7 @@ impl CopyAssignable for CopyOnly {
     }
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct CopyOnlyPair {
     #[destroy]
@@ -152,6 +164,8 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultConstructible, Swappable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRef<Const<Moved >>)]
@@ -198,6 +212,8 @@ impl Destructible for Moved {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 pub struct MovedPair {
@@ -221,6 +237,8 @@ pub unsafe fn swapped_once_6() -> bool {
     return ok;
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Constructors)]

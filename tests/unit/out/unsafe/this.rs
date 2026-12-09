@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, i32 , Pointer<S >)]
@@ -106,6 +108,8 @@ pub unsafe fn bump_0(mut p: *mut S) {
     (*p).a_.postfix_inc();
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct D {

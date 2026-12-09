@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Eq {
@@ -25,6 +27,8 @@ operators!(
     is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Cmp {
@@ -80,6 +84,8 @@ operators!(
         ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Both {
@@ -123,6 +129,8 @@ operators!(
         ({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct OrdOnly {
@@ -158,6 +166,8 @@ operators!(
         libcc2rs::is_gteq(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inner {
@@ -201,6 +211,8 @@ operators!(
         ({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer {
@@ -256,6 +268,8 @@ operators!(
         ({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Secondary {
@@ -306,6 +320,8 @@ operators!(
         ({ Secondary::operator_cmp((__lhs).clone(), (__rhs).clone()) })
     },
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PtrMember {

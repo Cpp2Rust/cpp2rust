@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
@@ -43,6 +45,8 @@ impl Pair {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Route {
     pub path: Pair,
@@ -56,6 +60,8 @@ impl Route {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub v: i32,
@@ -76,6 +82,8 @@ operators!(
     is_equal = |__lhs, __rhs| { Counter::operator_eq(&raw const (*__lhs), __rhs,) },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tally {
     pub calls: i32,

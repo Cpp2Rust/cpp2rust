@@ -9,6 +9,8 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static default_constructions_0: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Key {
@@ -28,6 +30,8 @@ pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
 pub fn operator_eq_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]

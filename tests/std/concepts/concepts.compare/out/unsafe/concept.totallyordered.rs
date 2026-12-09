@@ -14,6 +14,8 @@ pub static mut less_equal_calls_1: std::cell::LazyCell<i32> =
 pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_each_relation_is_an_operator_Score {
     pub points: i32,
@@ -107,6 +109,8 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_equal_calls_2)) == (2)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
@@ -197,6 +201,8 @@ pub unsafe fn test_4() {
 pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_operator_preferred_over_three_way_Level {
     pub depth: i32,
@@ -262,6 +268,8 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_some_relations_Deadline {
     pub day: i32,
@@ -302,6 +310,8 @@ pub unsafe fn test_7() {
     );
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_one_direction_with_other_type_Temperature {
     pub degrees: i32,

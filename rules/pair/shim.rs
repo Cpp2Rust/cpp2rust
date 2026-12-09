@@ -79,6 +79,18 @@ impl_tuple_get!((T0, T1); 0 T0, 1 T1);
 
 impl<A: ByteRepr, B: ByteRepr> ByteRepr for (A, B) {}
 
+impl<A: crate::IsNothrowMoveConstructible, B: crate::IsNothrowMoveConstructible>
+    crate::IsNothrowMoveConstructible for (A, B)
+{
+    type Type = crate::Conjunction<A::Type, B::Type>;
+}
+
+impl<A: crate::IsCopyConstructible, B: crate::IsCopyConstructible> crate::IsCopyConstructible
+    for (A, B)
+{
+    type Type = crate::Conjunction<A::Type, B::Type>;
+}
+
 impl<A: 'static, B: 'static> FnPtrArg for (A, B) {
     #[inline]
     fn to_repr(self) -> ArgRepr {

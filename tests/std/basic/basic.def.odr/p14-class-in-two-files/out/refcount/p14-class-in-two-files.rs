@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(TypeTraits, CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1)]
@@ -68,6 +68,8 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -105,6 +107,8 @@ thread_local!(
         __static
     };
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct HasInlineMembers {}

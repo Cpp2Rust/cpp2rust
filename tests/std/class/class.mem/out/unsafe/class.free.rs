@@ -9,6 +9,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut allocations_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_allocation_function_is_static_Allocates {}
 impl p1_allocation_function_is_static_Allocates {
@@ -41,6 +43,8 @@ pub unsafe fn test_1() {
 pub static mut deallocations_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_deallocation_function_is_static_Deallocates {}
 impl p3_deallocation_function_is_static_Deallocates {

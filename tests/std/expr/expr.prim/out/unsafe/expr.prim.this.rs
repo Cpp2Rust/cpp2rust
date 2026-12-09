@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p1_default_member_initializer_names_object_Holder {
@@ -30,6 +32,8 @@ pub unsafe fn test_0() {
     assert!(((holder.value) == (4)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p1_mem_initializer_names_object_Holder {
@@ -53,6 +57,8 @@ pub unsafe fn test_1() {
     assert!(((holder.value) == (5)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     pub value: i32,

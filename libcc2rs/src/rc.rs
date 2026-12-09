@@ -17,6 +17,14 @@ use crate::reinterpret::{ByteRepr, OriginalAlloc, with_scratch};
 
 pub type Value<T> = Rc<RefCell<T>>;
 
+impl<T: crate::IsNothrowMoveConstructible> crate::IsNothrowMoveConstructible for Value<T> {
+    type Type = T::Type;
+}
+
+impl<T: crate::IsCopyConstructible> crate::IsCopyConstructible for Value<T> {
+    type Type = T::Type;
+}
+
 // The allocation that holds a nested container, which a Nested pointer
 // borrows the container from. It is either a Value, or the struct that holds
 // the container in a field.

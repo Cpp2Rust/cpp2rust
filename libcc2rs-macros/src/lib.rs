@@ -16,6 +16,7 @@ mod operators;
 mod record;
 mod state_machine;
 mod switch;
+mod type_traits;
 mod va_arg;
 
 //     switch!(match <condition> {
@@ -428,4 +429,9 @@ pub fn derive_destructible(input: TokenStream) -> TokenStream {
 #[proc_macro_derive(DestructibleUnsafe, attributes(destroy))]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
+}
+
+#[proc_macro_derive(TypeTraits, attributes(is_nothrow_move_constructible))]
+pub fn derive_type_traits(input: TokenStream) -> TokenStream {
+    type_traits::expand(input)
 }

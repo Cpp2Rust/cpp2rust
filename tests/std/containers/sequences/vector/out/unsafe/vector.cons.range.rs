@@ -11,6 +11,8 @@ pub static mut constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -101,6 +103,8 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_input_iterators_Input {
     pub p: *mut i32,

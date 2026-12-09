@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
 pub struct p1_constructible_from_Meters {
@@ -19,6 +21,8 @@ impl p1_constructible_from_Meters {
     }
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
@@ -57,7 +61,7 @@ pub unsafe fn test_0() {
     assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
 }
 #[repr(C)]
-#[derive(CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
+#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]

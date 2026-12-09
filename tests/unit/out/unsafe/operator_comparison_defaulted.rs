@@ -8,6 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Eq {
     pub a: i32,
@@ -24,6 +26,8 @@ operators!(
     is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Cmp {
     pub a: i32,
@@ -66,6 +70,8 @@ operators!(
     },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Both {
     pub a: i32,
@@ -101,6 +107,8 @@ operators!(
     },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct OrdOnly {
     pub a: i32,
@@ -129,6 +137,8 @@ operators!(
         |__lhs, __rhs| { libcc2rs::is_gteq(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inner {
     pub x: i32,
@@ -164,6 +174,8 @@ operators!(
     },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer {
     pub i: Inner,
@@ -212,6 +224,8 @@ operators!(
     },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Secondary {
     pub a: i32,
@@ -258,6 +272,8 @@ operators!(
     },
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct PtrMember {
     pub p: *mut i32,

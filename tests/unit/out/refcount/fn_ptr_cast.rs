@@ -24,6 +24,8 @@ pub fn test_double_cast_2() {
     assert!((({ fn2.call(5,) }) == 10));
     assert!(({ (fn2).clone() } == { (fn_).clone() }));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Command {

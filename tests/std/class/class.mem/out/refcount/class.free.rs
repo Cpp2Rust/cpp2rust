@@ -9,6 +9,8 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static allocations_0: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p1_allocation_function_is_static_Allocates {}
@@ -46,6 +48,8 @@ pub fn test_1() {
 thread_local!(
     pub static deallocations_2: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p3_deallocation_function_is_static_Deallocates {}

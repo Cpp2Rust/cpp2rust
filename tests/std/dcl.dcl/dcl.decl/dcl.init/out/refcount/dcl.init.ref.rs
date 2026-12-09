@@ -14,6 +14,8 @@ pub fn test_0() {
     assert!(((read_only.read()) == 2));
     assert!(({ (read_only).clone() } == { (x.as_pointer()) }));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p5_3_reference_to_rvalue_Counter {

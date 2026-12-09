@@ -6,6 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_Padded {
@@ -14,6 +16,8 @@ pub struct p6_2_zero_initialized_padding_Padded {
     #[offset(4)]
     pub number: i32,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
@@ -22,6 +26,8 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     #[offset(4)]
     pub letter: i8,
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {

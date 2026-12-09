@@ -13,6 +13,8 @@ const _: () = assert!(
     "sizeof(int) == 4"
 );
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Sized {}
 impl Sized {

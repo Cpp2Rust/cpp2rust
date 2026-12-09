@@ -10,6 +10,8 @@ use std::rc::Rc;
 pub static mut global_counter_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 10 });
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Point {
     pub x: i32,

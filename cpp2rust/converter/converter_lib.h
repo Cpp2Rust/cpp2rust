@@ -10,6 +10,7 @@
 #include <clang/AST/Mangle.h>
 #include <clang/AST/StmtCXX.h>
 #include <clang/AST/Type.h>
+#include <clang/Basic/TypeTraits.h>
 #include <clang/Sema/Ownership.h>
 #include <llvm/ADT/APSInt.h>
 #include <llvm/ADT/STLFunctionalExtras.h>
@@ -696,6 +697,9 @@ BuildUnifiedArgs(clang::Expr *expr, clang::Expr **args, unsigned num_args);
 clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
                            llvm::ArrayRef<clang::Expr *> args,
                            clang::SourceLocation loc);
+
+bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
+                       llvm::ArrayRef<clang::QualType> types);
 
 bool IsVaListType(clang::QualType type);
 

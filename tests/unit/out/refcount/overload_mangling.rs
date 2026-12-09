@@ -19,6 +19,8 @@ pub fn add_1(mut p: Ptr<i32>, mut n: i32) {
 pub fn twice_2(mut n: i32) -> i32 {
     return (n * 2);
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Access_S_ {}
@@ -36,6 +38,8 @@ impl Access_S_ {
         return (r.with(|__s| __s.base) + 3);
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -119,6 +123,8 @@ impl S {
         return ((this.with(|__s| __s.base) + x) + (2 as i32));
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Box_ {

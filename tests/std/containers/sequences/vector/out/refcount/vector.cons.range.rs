@@ -12,6 +12,8 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(CppRecord, DefaultInitializable, Memberwise, Swappable)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Constructors)]
@@ -109,6 +111,8 @@ pub fn test_3() {
     assert!((constructions_0.with(|rc| *rc.borrow()) == 5));
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p10_input_iterators_Input {

@@ -8,6 +8,30 @@ use crate::{
 
 pub trait CppArray<T> {}
 
+impl<T> crate::IsNothrowMoveConstructible for Option<Value<T>> {
+    type Type = crate::TrueType;
+}
+
+impl<T> crate::IsCopyConstructible for Option<Value<T>> {
+    type Type = crate::FalseType;
+}
+
+impl<T> crate::IsNothrowMoveConstructible for Option<Box<T>> {
+    type Type = crate::TrueType;
+}
+
+impl<T> crate::IsCopyConstructible for Option<Box<T>> {
+    type Type = crate::FalseType;
+}
+
+impl<T> crate::IsNothrowMoveConstructible for Option<Box<[T]>> {
+    type Type = crate::TrueType;
+}
+
+impl<T> crate::IsCopyConstructible for Option<Box<[T]>> {
+    type Type = crate::FalseType;
+}
+
 // TODO: destroy the owned object; this destructor does nothing.
 impl<T> crate::Destructible for Option<Value<T>> {
     fn destroy(_this: Ptr<Self>) {}
