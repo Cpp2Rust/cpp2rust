@@ -1198,8 +1198,11 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
   if (auto *record = clang::dyn_cast<clang::CXXRecordDecl>(decl);
       record && IsCpp17Allocator(GetSema(), record)) {
     StrCat("#[derive(Cpp17Allocator)]");
-    StrCat(std::format("#[value_type({})]",
-                       GetUnboxedTypeAsString(GetAllocatorValueType(record))));
+    for (auto *name : {"value_type", "size_type", "difference_type"}) {
+      if (auto type = GetAllocatorMemberType(record, name); !type.isNull()) {
+        StrCat(std::format("#[{}({})]", name, GetUnboxedTypeAsString(type)));
+      }
+    }
     for (auto *fact : GetTrueAllocatorFacts(GetSema(), record)) {
       StrCat(std::format("#[{}]", fact));
     }

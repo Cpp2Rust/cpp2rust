@@ -61,7 +61,7 @@ pub use constructor::{
 };
 
 mod allocator;
-pub use allocator::{Cpp17Allocator, Cpp17AllocatorUnsafe};
+pub use allocator::{AllocationResult, Cpp17Allocator, Cpp17AllocatorUnsafe};
 
 mod type_traits;
 pub use type_traits::{

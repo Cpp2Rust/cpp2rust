@@ -379,8 +379,28 @@ impl<T: 'static> Cpp17EqualityComparable for CxxAllocator<T> {
     }
 }
 
+impl<T: 'static> NotEqualComparable for CxxAllocator<T> {
+    type NotEqualResult = bool;
+
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        __return.write(Self::is_not_equal(a, b));
+    }
+
+    fn is_not_equal(_: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
+        false
+    }
+}
+
+impl<T: 'static> MoveAssignable for CxxAllocator<T> {
+    fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self> {
+        this
+    }
+}
+
 impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     type ValueType = T;
+    type SizeType = usize;
+    type DifferenceType = isize;
     type PropagateOnContainerCopyAssignment = crate::FalseType;
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
@@ -393,6 +413,18 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     fn deallocate(_: LvalueRef<Self>, p: Pointer<T>, _: usize) {
         free(p.as_pointer());
     }
+
+    fn max_size(_: LvalueRef<Const<Self>>) -> usize {
+        usize::MAX / size_of::<T>().max(1)
+    }
+
+    fn propagate_on_container_copy_assignment(_: LvalueRef<Self>, _: LvalueRef<Const<Self>>) {}
+
+    fn propagate_on_container_move_assignment(this: LvalueRef<Self>, src: RvalueRef<Self>) {
+        Self::move_assign(this.as_pointer(), src);
+    }
+
+    fn propagate_on_container_swap(_: LvalueRef<Self>, _: LvalueRef<Self>) {}
 }
 
 // TODO: remove, once records and copies of library objects use
@@ -1219,8 +1251,35 @@ impl<T> Cpp17EqualityComparableUnsafe for CxxAllocatorUnsafe<T> {
     }
 }
 
+impl<T> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
+    type NotEqualResult = bool;
+
+    unsafe fn not_equal(
+        __return: *mut bool,
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) {
+        unsafe { __return.write(Self::is_not_equal(a, b)) }
+    }
+
+    unsafe fn is_not_equal(
+        _: LvalueRefUnsafe<Const<Self>>,
+        _: LvalueRefUnsafe<Const<Self>>,
+    ) -> bool {
+        false
+    }
+}
+
+impl<T> MoveAssignableUnsafe for CxxAllocatorUnsafe<T> {
+    unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> *mut Self {
+        this
+    }
+}
+
 impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T> {
     type ValueType = T;
+    type SizeType = usize;
+    type DifferenceType = isize;
     type PropagateOnContainerCopyAssignment = crate::FalseType;
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
@@ -1233,6 +1292,25 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     unsafe fn deallocate(_: LvalueRefUnsafe<Self>, p: PointerUnsafe<T>, n: usize) {
         unsafe { free_unsafe(p.as_ptr(), n) }
     }
+
+    unsafe fn max_size(_: LvalueRefUnsafe<Const<Self>>) -> usize {
+        usize::MAX / size_of::<T>().max(1)
+    }
+
+    unsafe fn propagate_on_container_copy_assignment(
+        _: LvalueRefUnsafe<Self>,
+        _: LvalueRefUnsafe<Const<Self>>,
+    ) {
+    }
+
+    unsafe fn propagate_on_container_move_assignment(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) {
+        unsafe { Self::move_assign(this.as_ptr(), src) };
+    }
+
+    unsafe fn propagate_on_container_swap(_: LvalueRefUnsafe<Self>, _: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: remove, once records and copies of library objects use

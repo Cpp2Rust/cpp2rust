@@ -440,6 +440,8 @@ pub fn derive_type_traits(input: TokenStream) -> TokenStream {
     Cpp17Allocator,
     attributes(
         value_type,
+        size_type,
+        difference_type,
         propagate_on_container_copy_assignment,
         propagate_on_container_move_assignment,
         propagate_on_container_swap,
@@ -454,6 +456,8 @@ pub fn derive_cpp17_allocator(input: TokenStream) -> TokenStream {
     Cpp17AllocatorUnsafe,
     attributes(
         value_type,
+        size_type,
+        difference_type,
         propagate_on_container_copy_assignment,
         propagate_on_container_move_assignment,
         propagate_on_container_swap,

@@ -3061,11 +3061,14 @@ bool IsCpp17Allocator(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
   return GetMemberTypedef(decl, "value_type") &&
          HasMemberFunction(decl, "allocate") &&
          HasMemberFunction(decl, "deallocate") &&
-         GetRecordComparisons(sema, decl).self.Has(kCpp17EqualityComparable);
+         GetRecordComparisons(sema, decl).self.Has(kCpp17EqualityComparable) &&
+         GetRecordComparisons(sema, decl).self.Has(kNotEqualComparable);
 }
 
-clang::QualType GetAllocatorValueType(const clang::CXXRecordDecl *decl) {
-  return GetMemberTypedef(decl, "value_type")->getUnderlyingType();
+clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
+                                       llvm::StringRef name) {
+  auto *member = GetMemberTypedef(decl, name);
+  return member ? member->getUnderlyingType() : clang::QualType();
 }
 
 std::vector<const char *>
