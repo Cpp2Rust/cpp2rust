@@ -18,7 +18,7 @@ impl Eq {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
-comparisons!(
+operators!(
     Eq,
     is_equal = |__lhs, __rhs| { Eq::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Eq::operator_eq(&raw const (*__lhs), __rhs,)) },
@@ -51,7 +51,7 @@ impl Cmp {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
-comparisons!(
+operators!(
     Cmp,
     is_equal = |__lhs, __rhs| { Cmp::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Cmp::operator_eq(&raw const (*__lhs), __rhs,)) },
@@ -85,7 +85,7 @@ impl Both {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
-comparisons!(
+operators!(
     Both,
     is_equal = |__lhs, __rhs| { Both::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Both::operator_eq(&raw const (*__lhs), __rhs,)) },
@@ -117,7 +117,7 @@ impl OrdOnly {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
 }
-comparisons!(
+operators!(
     OrdOnly,
     is_less =
         |__lhs, __rhs| { libcc2rs::is_lt(OrdOnly::operator_cmp(&raw const (*__lhs), __rhs,)) },
@@ -148,7 +148,7 @@ impl Inner {
         return (((*this).x) == ((*_a0).x));
     }
 }
-comparisons!(
+operators!(
     Inner,
     is_equal = |__lhs, __rhs| { Inner::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Inner::operator_eq(&raw const (*__lhs), __rhs,)) },
@@ -196,7 +196,7 @@ impl Outer {
         }) && (((*this).y) == ((*_a0).y));
     }
 }
-comparisons!(
+operators!(
     Outer,
     is_equal = |__lhs, __rhs| { Outer::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(Outer::operator_eq(&raw const (*__lhs), __rhs,)) },
@@ -243,7 +243,7 @@ impl Secondary {
         return libcc2rs::is_gteq(Secondary::operator_cmp(&raw const (*this), _a0));
     }
 }
-comparisons!(
+operators!(
     Secondary,
     is_equal = |__lhs, __rhs| { Secondary::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { Secondary::operator_ne(&raw const (*__lhs), __rhs,) },
@@ -280,7 +280,7 @@ impl PtrMember {
         return (((*this).p) == ((*_a0).p));
     }
 }
-comparisons!(
+operators!(
     PtrMember,
     is_equal = |__lhs, __rhs| { PtrMember::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(PtrMember::operator_eq(&raw const (*__lhs), __rhs,)) },

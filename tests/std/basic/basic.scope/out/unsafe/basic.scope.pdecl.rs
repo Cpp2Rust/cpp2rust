@@ -109,11 +109,11 @@ pub unsafe fn test_7() {
     let mut values: [i32; 3] = [2, 5, 9];
     let mut steps: i32 = 0;
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         values.as_mut_ptr(),
         values.as_mut_ptr().offset((3_i64) as isize),
     ) {
-        let mut values: i32 = (*__begin1);
+        let mut values: i32 = (*(*__begin1));
         values *= 2;
         steps.prefix_inc();
         sum += values;

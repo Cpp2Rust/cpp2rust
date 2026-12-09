@@ -71,6 +71,43 @@ impl S {
         return (this).clone();
     }
 }
+operators!(
+    S,
+    multiplication_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_mul_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    division_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_div_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    remainder_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_rem_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    addition_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_add_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    subtraction_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_sub_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    bitwise_and_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_bitand_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    bitwise_xor_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_bitxor_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+    bitwise_or_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_bitor_assign((__lhs).clone(), (__rhs).clone()) })))
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_shl_assign((__lhs).clone(), (__rhs.read())) })))
+    },
+    right_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
+        (LvalueRef::bind(({ S::operator_shr_assign((__lhs).clone(), (__rhs.read())) })))
+    },
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

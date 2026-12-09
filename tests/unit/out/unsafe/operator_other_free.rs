@@ -12,6 +12,15 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
+operators!(
+    S,
+    comma = |__lhs, __rhs| -> S {
+        ({
+            let _a: *const S = __lhs;
+            operator_comma_0(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_comma_0(a: *const S, b: *const S) -> S {
     return S {
         v: ((((*a).v) * (10)) + ((*b).v)),

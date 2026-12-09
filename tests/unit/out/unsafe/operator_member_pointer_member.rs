@@ -45,6 +45,35 @@ impl S {
         return (&mut (*this).data[(0) as usize] as *mut i32);
     }
 }
+operators!(
+    S,
+    indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
+        (LvalueRef::bind(&mut (*S::operator_deref(&raw mut (*__lhs)))))
+    },
+);
+operators!(
+    S,
+    class_member_access =
+        |__lhs: LvalueRef<S>| -> *mut Inner { S::operator_arrow(&raw mut (*__lhs),) },
+);
+operators!(
+    S,
+    address_of = |__lhs: LvalueRef<S>| -> *mut i32 { S::operator_addr(&raw mut (*__lhs),) },
+);
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
+        (LvalueRef::bind(&(*S::operator_index_2(&raw const (*__lhs), (*__rhs)))))
+    },
+);
+operators!(
+    S,
+    i32,
+    subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> LvalueRef<i32> {
+        (LvalueRef::bind(&mut (*S::operator_index_1(&raw mut (*__lhs), (*__rhs)))))
+    },
+);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

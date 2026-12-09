@@ -26,7 +26,7 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({

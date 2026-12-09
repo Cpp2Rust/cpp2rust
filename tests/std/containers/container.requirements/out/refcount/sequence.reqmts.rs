@@ -17,7 +17,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
-comparisons!(
+operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
@@ -61,7 +61,19 @@ pub fn test_0() {
     });
     CxxVector::insert_iterators(
         (longs.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<i64>>::from(CxxVector::end((longs.as_pointer()).bind_lvalue())),
+        {
+            let __v: Value<RandomAccessIterator<i64>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (Rc::new(RefCell::new(CxxVector::end(
+                    (longs.as_pointer()).bind_lvalue(),
+                )))
+                .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
         ratios.decay(),
         ratios.decay().offset((2) as isize),
         |__dst, __src| {
@@ -102,7 +114,19 @@ pub fn test_1() {
     });
     CxxVector::insert_iterators(
         (ints.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<i32>>::from(CxxVector::end((ints.as_pointer()).bind_lvalue())),
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            CopyConstructible::copy_constructor(
+                (__v.as_pointer()),
+                (Rc::new(RefCell::new(CxxVector::end(
+                    (ints.as_pointer()).bind_lvalue(),
+                )))
+                .as_pointer())
+                .bind_lvalue_const(),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
         levels.decay(),
         levels.decay().offset((2) as isize),
         |__dst, __src| {

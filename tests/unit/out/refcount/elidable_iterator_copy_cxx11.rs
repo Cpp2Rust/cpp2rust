@@ -28,28 +28,28 @@ fn main_0() -> i32 {
             (__tmp_1.as_pointer()).bind_rvalue(),
         )
     });
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-        ({
-            let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
-            {
-                let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-                    CxxVector::begin((v.as_pointer()).bind_lvalue()),
-                ));
-                let __last: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
-                while NotEqualComparable::is_not_equal(
-                    __it.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    __it.borrow().iter_deref().bind_lvalue_const(),
-                    __tmp_2.as_pointer().clone().bind_lvalue_const(),
-                ) {
-                    __it.borrow_mut().iter_inc();
-                }
-                __it.borrow().clone()
+    object!(it, RandomAccessIterator<i32>, |it| ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
+        {
+            let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+                (v.as_pointer()).bind_lvalue(),
+            )));
+            let __last: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+            while NotEqualComparable::is_not_equal(
+                __it.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) && !Cpp17EqualityComparable::is_equal(
+                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                    .as_pointer()
+                    .bind_lvalue_const(),
+                __tmp_2.as_pointer().clone().bind_lvalue_const(),
+            ) {
+                PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
-        }),
-    ));
+            MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
+        }
+    }));
     assert!(match (
         Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))).as_pointer(),
     ) {
@@ -60,26 +60,63 @@ fn main_0() -> i32 {
             )
         }
     });
-    assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
+    assert!(
+        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .read())
+            == 7)
+    );
     {
-        let mut __tmp_4 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_4);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (v.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> LvalueRef<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+        };
         let __random = std::hash::RandomState::new();
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            Swappable::swap(
-                __tmp_4.iter_at(__i).bind_lvalue(),
-                __tmp_4.iter_at(__j).bind_lvalue(),
-            );
+            Swappable::swap(__at(__i), __at(__j));
         }
     };
     {
-        let mut __tmp_5 = { CxxVector::begin((v.as_pointer()).bind_lvalue()) };
-        let __n = CxxVector::end((v.as_pointer()).bind_lvalue()).iter_distance(&__tmp_5);
+        let __first: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (v.as_pointer()).bind_lvalue(),
+        )));
+        let __last: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<i32> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_5.iter_at(__x), &__tmp_5.iter_at(__y)));
-        reorder(__order, |__i| __tmp_5.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 4)

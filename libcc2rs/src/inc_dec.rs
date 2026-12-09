@@ -17,7 +17,6 @@ pub trait PostfixDec {
     fn postfix_dec(&mut self) -> Self;
 }
 
-// The postfix operators return the old value; the prefix ones the new one.
 macro_rules! inc_dec_impl {
     ($inc:expr, $dec:expr; $($type:ty),*) => {
         $(impl PrefixInc for $type {

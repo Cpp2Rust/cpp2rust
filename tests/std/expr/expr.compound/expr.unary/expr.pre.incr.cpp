@@ -63,8 +63,64 @@ void test() {
 }
 } // namespace p2_decrement_result_is_updated_operand
 
+// N4950 [expr.pre.incr]/1-2: the operand may be any modifiable lvalue of
+// arithmetic or pointer type.
+namespace p1_operand_kinds {
+int global = 0;
+
+struct Pair {
+  int n;
+  double d;
+};
+
+void test() {
+  assert(++global == 1 && global == 1);
+  --global;
+  assert(global == 0);
+
+  unsigned u = ~0u;
+  assert(++u == 0u);
+  assert(--u == ~0u);
+
+  char c = 'a';
+  assert(++c == 'b');
+
+  double d = 0.5;
+  assert(++d == 1.5);
+  assert(--d == 0.5);
+
+  Pair pair{1, 2.0};
+  Pair *pp = &pair;
+  assert(++pp->n == 2 && pair.n == 2);
+  ++pair.d;
+  assert(pair.d == 3.0);
+
+  int a[3] = {1, 2, 3};
+  int i = 0;
+  assert(++a[++i] == 3 && i == 1);
+
+  int *p = a;
+  int **qq = &p;
+  ++*qq;
+  assert(p == a + 1);
+  assert(*++*qq == 3 && p == a + 2);
+
+  int x = 0;
+  int *px = &x;
+  ++*px;
+  assert(x == 1);
+
+  int count = 0;
+  for (int k = 0; k < 4; ++k) {
+    ++count;
+  }
+  assert(count == 4);
+}
+} // namespace p1_operand_kinds
+
 int main() {
   p1_result_is_updated_operand::test();
   p2_decrement_result_is_updated_operand::test();
+  p1_operand_kinds::test();
   return 0;
 }

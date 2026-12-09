@@ -148,6 +148,27 @@ impl PartialEq for AnyPtr {
     }
 }
 
+impl AnyPtr {
+    fn order_key(&self) -> (Option<usize>, usize) {
+        match self.ptr.address_only() {
+            Some(address) => (Some(address), 0),
+            None => (None, self.ptr.byte_address()),
+        }
+    }
+}
+
+crate::operators!(
+    AnyPtr,
+    is_less = |a, b| a.with(|a| b.with(|b| a.order_key() < b.order_key())),
+    is_greater = |a, b| a.with(|a| b.with(|b| a.order_key() > b.order_key())),
+    is_less_equal = |a, b| a.with(|a| b.with(|b| a.order_key() <= b.order_key())),
+    is_greater_equal = |a, b| a.with(|a| b.with(|b| a.order_key() >= b.order_key())),
+    three_way = |a, b| -> crate::StrongOrdering {
+        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.order_key().cmp(&b.order_key()))))
+    },
+    logical_not = |a| -> bool { a.with(AnyPtr::is_null) },
+);
+
 impl crate::Cpp17EqualityComparable for AnyPtr {
     type EqualResult = bool;
 

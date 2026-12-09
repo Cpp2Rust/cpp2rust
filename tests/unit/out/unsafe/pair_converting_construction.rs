@@ -28,7 +28,7 @@ impl Meters {
         return (*this).value;
     }
 }
-comparisons!(
+operators!(
     Meters,
     is_equal = |__lhs, __rhs| {
         ((Meters::to_i32(&raw const (*__lhs))) == (Meters::to_i32(&raw const (*__rhs))))

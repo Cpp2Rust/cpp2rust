@@ -29,7 +29,7 @@ impl Reading {
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
-comparisons!(
+operators!(
     Reading,
     is_equal = |__lhs, __rhs| {
         ({ ({ Reading::to_i64((__lhs).clone()) }) } == { ({ Reading::to_i64((__rhs).clone()) }) })
@@ -235,35 +235,60 @@ fn main_0() -> i32 {
                     == 30)
         })
     );
-    CxxVector::insert_iterators(
-        (v6.as_pointer()).bind_lvalue(),
-        <RandomAccessIterator<(Value<i32>, Value<i32>)>>::from(
-            CxxVector::begin((v6.as_pointer()).bind_lvalue()).iter_add(1_isize),
-        ),
-        m.as_pointer()
-            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
-        m.as_pointer()
-            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-        |__dst, __src| {
-            let (__return, (__arg0,)) = (__dst, (__src,));
+    {
+        let __tmp_3: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        CxxVector::insert_iterators(
+            (v6.as_pointer()).bind_lvalue(),
             {
+                let __v: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CopyConstructible::copy_constructor(
+                    (__v.as_pointer()),
+                    ({
+                        {
+                            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                            Addition::addition(
+                                (__tmp_3.as_pointer()),
+                                (Rc::new(RefCell::new(CxxVector::begin(
+                                    (v6.as_pointer()).bind_lvalue(),
+                                )))
+                                .as_pointer())
+                                .bind_lvalue_const(),
+                                __n.as_pointer().bind_lvalue_const(),
+                            )
+                        };
+                        __tmp_3.as_pointer()
+                    })
+                    .bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
+            |__dst, __src| {
+                let (__return, (__arg0,)) = (__dst, (__src,));
                 {
-                    let (__return, (__arg0,)) = (
-                        (__return.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__arg0.upgrade().deref()).0.as_pointer(),),
-                    );
-                    __return.write((__arg0.read()));
+                    {
+                        let (__return, (__arg0,)) = (
+                            (__return.clone()).with(|__p| __p.0.as_pointer()),
+                            ((*__arg0.upgrade().deref()).0.as_pointer(),),
+                        );
+                        __return.write((__arg0.read()));
+                    };
+                    {
+                        let (__return, (__arg0,)) = (
+                            (__return.clone()).with(|__p| __p.1.as_pointer()),
+                            ((*__arg0.upgrade().deref()).1.as_pointer(),),
+                        );
+                        __return.write((__arg0.read()));
+                    };
                 };
-                {
-                    let (__return, (__arg0,)) = (
-                        (__return.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__arg0.upgrade().deref()).1.as_pointer(),),
-                    );
-                    __return.write((__arg0.read()));
-                };
-            };
-        },
-    );
+            },
+        )
+    };
     assert!((CxxVector::size((v6.as_pointer()).bind_lvalue_const()) == 6_usize));
     assert!(
         ({

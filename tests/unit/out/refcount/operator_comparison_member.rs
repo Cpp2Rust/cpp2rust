@@ -35,7 +35,7 @@ impl S {
         return (this.with(|__s| __s.v) < o);
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
     is_not_equal = |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs).clone(),) }) },
@@ -44,7 +44,7 @@ comparisons!(
     is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs).clone(),) }) },
     is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs).clone(),) }) },
 );
-comparisons!(
+operators!(
     S,
     i32,
     is_less = |__lhs, __rhs| { ({ S::operator_lt_7((__lhs).clone(), (__rhs.read()),) }) },

@@ -23,7 +23,7 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) != ((*other).value));
     }
 }
-comparisons!(
+operators!(
     p1_3_not_equal_Meters,
     is_equal = |__lhs, __rhs| { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal =
@@ -51,7 +51,7 @@ impl p1_2_reversed_operands_Meters {
         return (((*this).value) == (*other));
     }
 }
-comparisons!(
+operators!(
     p1_2_reversed_operands_Meters,
     i32,
     is_equal =
@@ -60,7 +60,7 @@ comparisons!(
         !(p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs))
     },
 );
-comparisons!(
+operators!(
     i32,
     p1_2_reversed_operands_Meters,
     is_equal =
@@ -92,7 +92,7 @@ impl p1_different_types_Meters {
         return (((*this).value) == (*other));
     }
 }
-comparisons!(
+operators!(
     p1_different_types_Meters,
     i32,
     is_equal =
@@ -100,7 +100,7 @@ comparisons!(
     is_not_equal =
         |__lhs, __rhs| { !(p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs,)) },
 );
-comparisons!(
+operators!(
     i32,
     p1_different_types_Meters,
     is_equal =
@@ -130,10 +130,12 @@ pub unsafe fn test_3() {
             (&__it).bind_lvalue_const(),
             (&__tmp_5).bind_lvalue_const(),
         ) && !Cpp17EqualityComparable::is_equal(
-            __it.iter_deref().bind_lvalue_const(),
+            Indirection::indirection((&__it).bind_lvalue_const())
+                .as_ptr()
+                .bind_lvalue_const(),
             (&2).bind_lvalue_const(),
         ) {
-            __it.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
         }
         __it
     };
@@ -141,7 +143,9 @@ pub unsafe fn test_3() {
         (&mut found).bind_lvalue_const(),
         (&mut { CxxVector::end((&mut lengths).bind_lvalue()) }).bind_lvalue_const()
     ));
-    assert!((((*found.iter_deref()).value) == (2)));
+    assert!(
+        (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
+    );
     assert!(Cpp17EqualityComparable::is_equal(
         (&mut {
             {
@@ -152,10 +156,12 @@ pub unsafe fn test_3() {
                     (&__it).bind_lvalue_const(),
                     (&__tmp_8).bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    __it.iter_deref().bind_lvalue_const(),
+                    Indirection::indirection((&__it).bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
                     (&7).bind_lvalue_const(),
                 ) {
-                    __it.iter_inc();
+                    PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                 }
                 __it
             }
@@ -174,7 +180,7 @@ impl p1_not_equal_only_Code {
         return (((*this).value) != ((*other).value));
     }
 }
-comparisons!(
+operators!(
     p1_not_equal_only_Code,
     is_not_equal =
         |__lhs, __rhs| { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs,) },

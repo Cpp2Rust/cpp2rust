@@ -12,6 +12,61 @@ use std::rc::Rc;
 pub struct S {
     pub v: u32,
 }
+operators!(
+    S,
+    bitwise_not = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitnot_0(_a)
+            }),
+        );
+    },
+    bitwise_and = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitand_1(_a, __rhs)
+            }),
+        );
+    },
+    bitwise_xor = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitxor_2(_a, __rhs)
+            }),
+        );
+    },
+    bitwise_or = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_bitor_3(_a, __rhs)
+            }),
+        );
+    },
+);
+operators!(
+    S,
+    i32,
+    left_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_shl_4(_a, (*__rhs))
+            }),
+        );
+    },
+    right_shift = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_shr_5(_a, (*__rhs))
+            }),
+        );
+    },
+);
 pub unsafe fn operator_bitnot_0(a: *const S) -> S {
     return S { v: !(*a).v };
 }
@@ -20,12 +75,12 @@ pub unsafe fn operator_bitand_1(a: *const S, b: *const S) -> S {
         v: (((*a).v) & ((*b).v)),
     };
 }
-pub unsafe fn operator_bitor_2(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_bitor_3(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) | ((*b).v)),
     };
 }
-pub unsafe fn operator_bitxor_3(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_bitxor_2(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) ^ ((*b).v)),
     };
@@ -66,14 +121,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_bitor_2(_a, &b)
+            operator_bitor_3(_a, &b)
         })
         .v) == (14_u32))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_bitxor_3(_a, &b)
+            operator_bitxor_2(_a, &b)
         })
         .v) == (6_u32))
     );

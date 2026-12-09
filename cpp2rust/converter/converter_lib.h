@@ -91,7 +91,6 @@ bool IsMutatingCall(const clang::CallExpr *expr);
 
 // The method of a prefix or postfix increment or decrement, or nullptr if
 // opcode is neither.
-const char *GetIncDecMethod(clang::UnaryOperatorKind opcode);
 
 // Calls fn on the methods of decl and on the instantiations of its method
 // templates.
@@ -101,6 +100,8 @@ void ForEachMethod(const clang::CXXRecordDecl *decl,
 void ForEachTemplateInstantiatedMethod(
     const clang::CXXRecordDecl *decl,
     llvm::function_ref<void(clang::CXXMethodDecl *)> fn);
+
+const char *GetIncDecMethod(clang::UnaryOperatorKind opcode);
 
 bool IsOverloadedMethod(const clang::CXXMethodDecl *decl);
 
@@ -190,60 +191,149 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
-struct ComparisonTrait {
-  clang::BinaryOperatorKind op;
+enum class OperatorForm { kBinary, kUnary, kArrow, kSubscript };
+
+struct OperatorTrait {
+  OperatorForm form;
+  int opcode;
   const char *name;
-  bool has_test = true;
+  bool is_comparison = false;
+  bool has_test = false;
+  bool is_mutable = false;
+  bool is_slot = false;
 };
 
-inline constexpr ComparisonTrait kCpp17EqualityComparable{clang::BO_EQ,
-                                                          "equal"};
-inline constexpr ComparisonTrait kNotEqualComparable{clang::BO_NE, "not_equal"};
-inline constexpr ComparisonTrait kLessThanComparable{clang::BO_LT, "less"};
-inline constexpr ComparisonTrait kGreaterThanComparable{clang::BO_GT,
-                                                        "greater"};
-inline constexpr ComparisonTrait kLessEqualComparable{clang::BO_LE,
-                                                      "less_equal"};
-inline constexpr ComparisonTrait kGreaterEqualComparable{clang::BO_GE,
-                                                         "greater_equal"};
-inline constexpr ComparisonTrait kThreeWayComparable{clang::BO_Cmp, "three_way",
-                                                     false};
+inline constexpr OperatorTrait kCpp17EqualityComparable{
+    OperatorForm::kBinary, clang::BO_EQ, "equal", true, true};
+inline constexpr OperatorTrait kNotEqualComparable{
+    OperatorForm::kBinary, clang::BO_NE, "not_equal", true, true};
+inline constexpr OperatorTrait kLessThanComparable{
+    OperatorForm::kBinary, clang::BO_LT, "less", true, true};
+inline constexpr OperatorTrait kGreaterThanComparable{
+    OperatorForm::kBinary, clang::BO_GT, "greater", true, true};
+inline constexpr OperatorTrait kLessEqualComparable{
+    OperatorForm::kBinary, clang::BO_LE, "less_equal", true, true};
+inline constexpr OperatorTrait kGreaterEqualComparable{
+    OperatorForm::kBinary, clang::BO_GE, "greater_equal", true, true};
+inline constexpr OperatorTrait kThreeWayComparable{
+    OperatorForm::kBinary, clang::BO_Cmp, "three_way", true};
 
-inline constexpr const ComparisonTrait *kRelationalComparisonTraits[] = {
+inline constexpr const OperatorTrait *kRelationalComparisonTraits[] = {
     &kCpp17EqualityComparable, &kNotEqualComparable,  &kLessThanComparable,
     &kGreaterThanComparable,   &kLessEqualComparable, &kGreaterEqualComparable};
 
-clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
+inline constexpr OperatorTrait kUnaryOperatorTraits[] = {
+    {OperatorForm::kUnary, clang::UO_Deref, "indirection"},
+    {OperatorForm::kArrow, 0, "class_member_access"},
+    {OperatorForm::kUnary, clang::UO_AddrOf, "address_of"},
+    {OperatorForm::kUnary, clang::UO_Plus, "unary_plus", false, false, false,
+     true},
+    {OperatorForm::kUnary, clang::UO_Minus, "unary_minus", false, false, false,
+     true},
+    {OperatorForm::kUnary, clang::UO_Not, "bitwise_not", false, false, false,
+     true},
+    {OperatorForm::kUnary, clang::UO_LNot, "logical_not"},
+    {OperatorForm::kUnary, clang::UO_PreInc, "prefix_increment", false, false,
+     true},
+    {OperatorForm::kUnary, clang::UO_PostInc, "postfix_increment", false, false,
+     true, true},
+    {OperatorForm::kUnary, clang::UO_PreDec, "prefix_decrement", false, false,
+     true},
+    {OperatorForm::kUnary, clang::UO_PostDec, "postfix_decrement", false, false,
+     true, true},
+};
 
-const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
+inline constexpr OperatorTrait kBinaryOperatorTraits[] = {
+    {OperatorForm::kBinary, clang::BO_Mul, "multiplication", false, false,
+     false, true},
+    {OperatorForm::kBinary, clang::BO_Div, "division", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Rem, "remainder", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Add, "addition", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Sub, "subtraction", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Shl, "left_shift", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Shr, "right_shift", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_And, "bitwise_and", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Xor, "bitwise_xor", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_Or, "bitwise_or", false, false, false,
+     true},
+    {OperatorForm::kBinary, clang::BO_LAnd, "logical_and"},
+    {OperatorForm::kBinary, clang::BO_LOr, "logical_or"},
+    {OperatorForm::kBinary, clang::BO_Comma, "comma"},
+    {OperatorForm::kBinary, clang::BO_PtrMemI, "pointer_to_member"},
+    {OperatorForm::kSubscript, 0, "subscripting"},
+    {OperatorForm::kBinary, clang::BO_MulAssign, "multiplication_assignment",
+     false, false, true},
+    {OperatorForm::kBinary, clang::BO_DivAssign, "division_assignment", false,
+     false, true},
+    {OperatorForm::kBinary, clang::BO_RemAssign, "remainder_assignment", false,
+     false, true},
+    {OperatorForm::kBinary, clang::BO_AddAssign, "addition_assignment", false,
+     false, true},
+    {OperatorForm::kBinary, clang::BO_SubAssign, "subtraction_assignment",
+     false, false, true},
+    {OperatorForm::kBinary, clang::BO_ShlAssign, "left_shift_assignment", false,
+     false, true},
+    {OperatorForm::kBinary, clang::BO_ShrAssign, "right_shift_assignment",
+     false, false, true},
+    {OperatorForm::kBinary, clang::BO_AndAssign, "bitwise_and_assignment",
+     false, false, true},
+    {OperatorForm::kBinary, clang::BO_XorAssign, "bitwise_xor_assignment",
+     false, false, true},
+    {OperatorForm::kBinary, clang::BO_OrAssign, "bitwise_or_assignment", false,
+     false, true},
+};
+
+clang::QualType GetOperatorRhsType(const clang::FunctionDecl *fn);
+
+const clang::CXXRecordDecl *GetOperatorRecord(const clang::FunctionDecl *fn);
 
 std::vector<clang::QualType>
-GetComparisonOperandTypes(const clang::CXXRecordDecl *decl);
+GetOperatorOperandTypes(const clang::CXXRecordDecl *decl);
 
-struct Comparisons {
+struct DeclaredOperator {
+  const OperatorTrait *trait;
+  clang::VarDecl *lhs;
+  clang::VarDecl *rhs;
+  clang::Expr *expr;
+  clang::Expr *test;
+  bool lhs_parameter_object = false;
+  bool rhs_parameter_object = false;
+};
+
+struct Operators {
   clang::QualType lhs_type;
   clang::QualType rhs_type;
   clang::VarDecl *lhs;
+  clang::VarDecl *mutable_lhs;
   clang::VarDecl *rhs;
-  std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> exprs;
-  std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> tests;
+  std::unordered_map<const OperatorTrait *, clang::Expr *> exprs;
+  std::unordered_map<const OperatorTrait *, clang::Expr *> tests;
+  std::vector<DeclaredOperator> declared;
 
-  bool Has(const ComparisonTrait &trait) const;
+  bool Has(const OperatorTrait &trait) const;
 };
 
-struct HeterogeneousComparisons {
+struct HeterogeneousOperators {
   clang::QualType other;
-  Comparisons forward;
-  Comparisons reverse;
+  Operators forward;
+  Operators reverse;
 };
 
-struct RecordComparisons {
-  Comparisons self;
-  std::vector<HeterogeneousComparisons> others;
+struct RecordOperators {
+  Operators self;
+  std::vector<HeterogeneousOperators> others;
 };
 
-const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
-                                              const clang::CXXRecordDecl *decl);
+const RecordOperators &GetRecordOperators(clang::Sema &sema,
+                                          const clang::CXXRecordDecl *decl);
 
 // The expression that build builds, as at the end of the translation unit,
 // with the templates that it uses instantiated; null if it is ill-formed.
@@ -354,6 +444,8 @@ bool IsConvertibleCXXRecordDecl(const clang::CXXRecordDecl *decl);
 bool IsConvertibleCXXMethodDecl(const clang::CXXMethodDecl *decl);
 
 bool IsComparisonOperator(const clang::FunctionDecl *fn);
+
+bool IsBinaryTraitOperator(const clang::FunctionDecl *fn);
 
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
 

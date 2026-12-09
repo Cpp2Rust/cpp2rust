@@ -17,7 +17,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-comparisons!(
+operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
         ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
@@ -54,7 +54,14 @@ pub unsafe fn test_0() {
     });
     CxxVector::insert_iterators(
         (&mut longs).bind_lvalue(),
-        <RandomAccessIterator<i64>>::from(CxxVector::end((&mut longs).bind_lvalue())),
+        {
+            let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { CxxVector::end((&mut longs).bind_lvalue()) }).bind_lvalue_const(),
+            );
+            __v
+        },
         ratios.as_mut_ptr(),
         ratios.as_mut_ptr().offset((2) as isize),
         |__dst, __src| {
@@ -93,7 +100,14 @@ pub unsafe fn test_1() {
     });
     CxxVector::insert_iterators(
         (&mut ints).bind_lvalue(),
-        <RandomAccessIterator<i32>>::from(CxxVector::end((&mut ints).bind_lvalue())),
+        {
+            let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            CopyConstructible::copy_constructor(
+                (&raw mut __v),
+                (&mut { CxxVector::end((&mut ints).bind_lvalue()) }).bind_lvalue_const(),
+            );
+            __v
+        },
         levels.as_mut_ptr(),
         levels.as_mut_ptr().offset((2) as isize),
         |__dst, __src| {

@@ -42,7 +42,7 @@ impl S {
         return (this.with(|__s| __s.v) != 0);
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| {
         ({ ({ S::to_i32((__lhs).clone()) }) } == { ({ S::to_i32((__rhs).clone()) }) })
@@ -62,6 +62,7 @@ comparisons!(
     is_greater_equal = |__lhs, __rhs| {
         ({ ({ S::to_i32((__lhs).clone()) }) } >= { ({ S::to_i32((__rhs).clone()) }) })
     },
+    comma = |__lhs, __rhs| -> S { ({ S::operator_comma((__lhs).clone(), (__rhs).clone(),) }) },
 );
 pub fn main() {
     __cpp2rust_init_globals();

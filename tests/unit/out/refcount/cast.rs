@@ -184,11 +184,26 @@ pub fn order_physical_2() {
         (qy).clone(),
     ])));
     {
-        let mut __tmp_0 = { ps.decay() };
-        let __n = ps.decay().offset((4) as isize).iter_distance(&__tmp_0);
+        let __first: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay()));
+        let __last: Value<Ptr<Ptr<i32>>> = Rc::new(RefCell::new(ps.decay().offset((4) as isize)));
+        let __distance: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __distance.as_pointer(),
+            __last.as_pointer().bind_lvalue_const(),
+            __first.as_pointer().bind_lvalue_const(),
+        );
+        let __n: isize = __distance.as_pointer().read();
+        let __at = |__i: isize| -> Ptr<Ptr<i32>> {
+            let __index: Value<isize> = Rc::new(RefCell::new(__i));
+            Subscripting::subscripting(
+                __first.as_pointer().bind_lvalue_const(),
+                __index.as_pointer().bind_lvalue_const(),
+            )
+            .as_pointer()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_0.iter_at(__x), &__tmp_0.iter_at(__y)));
-        reorder(__order, |__i| __tmp_0.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+        reorder(__order, __at);
     };
     assert!(
         ({
@@ -227,25 +242,25 @@ pub fn vector_capacity_4() {
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 4_usize);
     ({
-        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (__tmp_0.as_pointer()).bind_rvalue(),
+        )
+    });
+    let mut i0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (__tmp_1.as_pointer()).bind_rvalue(),
         )
     });
-    let mut i0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
     ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(2));
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (__tmp_2.as_pointer()).bind_rvalue(),
-        )
-    });
-    ({
-        let __tmp_3: Value<i32> = Rc::new(RefCell::new(3));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (__tmp_3.as_pointer()).bind_rvalue(),
         )
     });
     assert!(
@@ -330,17 +345,17 @@ pub fn nested_5() {
     object!(b, Bag::constructor_1());
     CxxVector::reserve((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 4_usize);
     ({
-        let __tmp_4: Value<i32> = Rc::new(RefCell::new(1));
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(1));
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            (__tmp_4.as_pointer()).bind_rvalue(),
+            (__tmp_3.as_pointer()).bind_rvalue(),
         )
     });
     ({
-        let __tmp_5: Value<i32> = Rc::new(RefCell::new(2));
+        let __tmp_4: Value<i32> = Rc::new(RefCell::new(2));
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            (__tmp_5.as_pointer()).bind_rvalue(),
+            (__tmp_4.as_pointer()).bind_rvalue(),
         )
     });
     let mut ib: usize =
@@ -350,10 +365,10 @@ pub fn nested_5() {
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     ({
-        let __tmp_6: Value<i32> = Rc::new(RefCell::new(3));
+        let __tmp_5: Value<i32> = Rc::new(RefCell::new(3));
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            (__tmp_6.as_pointer()).bind_rvalue(),
+            (__tmp_5.as_pointer()).bind_rvalue(),
         )
     });
     assert!(
@@ -376,20 +391,20 @@ pub fn nested_5() {
     );
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, CxxVector<CxxVector<i32>>, |vv| {
-        let __tmp_7: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_6: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Constructor::constructor(
             (vv.clone()),
             (
                 2_usize,
                 ({
                     Constructor::constructor(
-                        (__tmp_7.as_pointer()),
+                        (__tmp_6.as_pointer()),
                         (
                             3_usize,
                             (Rc::new(RefCell::new(5)).as_pointer()).bind_lvalue_const(),
                         ),
                     );
-                    __tmp_7.as_pointer()
+                    __tmp_6.as_pointer()
                 })
                 .bind_lvalue_const(),
             ),
@@ -497,9 +512,9 @@ pub fn c_strings_8() {
     );
     let d: Value<Box<[i8]>> = Rc::new(RefCell::new((0..6).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
-        let mut __tmp_8 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
-        __tmp_8.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
-        (__tmp_8).clone()
+        let mut __tmp_7 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
+        __tmp_7.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
+        (__tmp_7).clone()
     };
     assert!(
         ((<Ptr<i8>>::from_int(d.decay().to_int()))

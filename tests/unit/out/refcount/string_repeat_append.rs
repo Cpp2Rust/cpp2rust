@@ -56,18 +56,18 @@ fn main_0() -> i32 {
     ];
     let mut cases: usize = 0_usize;
     'loop_: for __begin1 in
-        IterRange::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
+        Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
     {
-        let mut length: usize = (__begin1.read());
+        let mut length: usize = ((__begin1.read()).read());
         'loop_: for __begin2 in
-            IterRange::new(counts.decay(), counts.decay().offset((6_i64) as isize))
+            Iterator::new(counts.decay(), counts.decay().offset((6_i64) as isize))
         {
-            let mut count: usize = (__begin2.read());
-            'loop_: for __begin3 in IterRange::new(
+            let mut count: usize = ((__begin2.read()).read());
+            'loop_: for __begin3 in Iterator::new(
                 characters.decay(),
                 characters.decay().offset((20_i64) as isize),
             ) {
-                let mut character: i8 = (__begin3.read());
+                let mut character: i8 = ((__begin3.read()).read());
                 {
                     let mut shrink: i32 = 0;
                     'loop_: while (shrink < 2) {

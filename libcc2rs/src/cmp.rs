@@ -6,81 +6,96 @@
 
 use std::cmp::Ordering;
 
+use crate::ZeroInitializationUnsafe;
 use crate::rc::{AsPointer, Ptr, Value};
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe};
+use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
 use crate::reinterpret::ByteRepr;
 
-pub trait LessThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait LessThanComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type Result;
 
-    fn less(__return: Ptr<Self::Result>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
-    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn less(__return: Ptr<Self::Result>, a: L, b: R);
+    fn is_less(a: L, b: R) -> bool;
 }
 
-pub trait LessThanComparableUnsafe<U = Self>: Sized {
+pub trait LessThanComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type Result;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn less(
-        __return: *mut Self::Result,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn less(__return: *mut Self::Result, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
+    unsafe fn is_less(a: L, b: R) -> bool;
 }
 
-pub trait Cpp17EqualityComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait Cpp17EqualityComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type EqualResult;
 
-    fn equal(__return: Ptr<Self::EqualResult>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
-    fn is_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn equal(__return: Ptr<Self::EqualResult>, a: L, b: R);
+    fn is_equal(a: L, b: R) -> bool;
 }
 
-pub trait Cpp17EqualityComparableUnsafe<U = Self>: Sized {
+pub trait Cpp17EqualityComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type EqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn equal(
-        __return: *mut Self::EqualResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn equal(__return: *mut Self::EqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
+    unsafe fn is_equal(a: L, b: R) -> bool;
 }
 
-pub trait NotEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait NotEqualComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type NotEqualResult;
 
-    fn not_equal(
-        __return: Ptr<Self::NotEqualResult>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<U>>,
-    );
-    fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn not_equal(__return: Ptr<Self::NotEqualResult>, a: L, b: R);
+    fn is_not_equal(a: L, b: R) -> bool;
 }
 
-pub trait NotEqualComparableUnsafe<U = Self>: Sized {
+pub trait NotEqualComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type NotEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn not_equal(
-        __return: *mut Self::NotEqualResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn not_equal(__return: *mut Self::NotEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
+    unsafe fn is_not_equal(a: L, b: R) -> bool;
 }
 
 pub trait WeaklyEqualityComparableWith<U: ByteRepr = Self>:
@@ -95,12 +110,12 @@ where
 {
 }
 
-pub trait WeaklyEqualityComparableWithUnsafe<U = Self>:
+pub trait WeaklyEqualityComparableWithUnsafe<U: ZeroInitializationUnsafe = Self>:
     Cpp17EqualityComparableUnsafe<U> + NotEqualComparableUnsafe<U>
 {
 }
 
-impl<T, U> WeaklyEqualityComparableWithUnsafe<U> for T
+impl<T, U: ZeroInitializationUnsafe> WeaklyEqualityComparableWithUnsafe<U> for T
 where
     T: Cpp17EqualityComparableUnsafe<U> + NotEqualComparableUnsafe<U>,
     U: Cpp17EqualityComparableUnsafe<T> + NotEqualComparableUnsafe<T>,
@@ -783,88 +798,91 @@ impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe> NotEqua
     }
 }
 
-pub trait GreaterThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait GreaterThanComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type GreaterResult;
 
-    fn greater(
-        __return: Ptr<Self::GreaterResult>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<U>>,
-    );
-    fn is_greater(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn greater(__return: Ptr<Self::GreaterResult>, a: L, b: R);
+    fn is_greater(a: L, b: R) -> bool;
 }
 
-pub trait GreaterThanComparableUnsafe<U = Self>: Sized {
+pub trait GreaterThanComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type GreaterResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn greater(
-        __return: *mut Self::GreaterResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn greater(__return: *mut Self::GreaterResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_greater(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
+    unsafe fn is_greater(a: L, b: R) -> bool;
 }
 
-pub trait LessEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait LessEqualComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type LessEqualResult;
 
-    fn less_equal(
-        __return: Ptr<Self::LessEqualResult>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<U>>,
-    );
-    fn is_less_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn less_equal(__return: Ptr<Self::LessEqualResult>, a: L, b: R);
+    fn is_less_equal(a: L, b: R) -> bool;
 }
 
-pub trait LessEqualComparableUnsafe<U = Self>: Sized {
+pub trait LessEqualComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type LessEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn less_equal(
-        __return: *mut Self::LessEqualResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn less_equal(__return: *mut Self::LessEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_less_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
+    unsafe fn is_less_equal(a: L, b: R) -> bool;
 }
 
-pub trait GreaterEqualComparable<U: ByteRepr = Self>: ByteRepr + Sized {
+pub trait GreaterEqualComparable<
+    U: ByteRepr = Self,
+    L: RemoveCvref<Type = Self> = LvalueRef<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
+>: ByteRepr + Sized
+{
     type GreaterEqualResult;
 
-    fn greater_equal(
-        __return: Ptr<Self::GreaterEqualResult>,
-        a: LvalueRef<Const<Self>>,
-        b: LvalueRef<Const<U>>,
-    );
-    fn is_greater_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
+    fn greater_equal(__return: Ptr<Self::GreaterEqualResult>, a: L, b: R);
+    fn is_greater_equal(a: L, b: R) -> bool;
 }
 
-pub trait GreaterEqualComparableUnsafe<U = Self>: Sized {
+pub trait GreaterEqualComparableUnsafe<
+    U: ZeroInitializationUnsafe = Self,
+    L: RemoveCvref<Type = Self> = LvalueRefUnsafe<Const<Self>>,
+    R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
+>: ZeroInitializationUnsafe + Sized
+{
     type GreaterEqualResult;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
-    unsafe fn greater_equal(
-        __return: *mut Self::GreaterEqualResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
+    unsafe fn greater_equal(__return: *mut Self::GreaterEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_greater_equal(
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    ) -> bool;
+    unsafe fn is_greater_equal(a: L, b: R) -> bool;
 }
 
 pub trait PartiallyOrderedWith<U: ByteRepr = Self>:
@@ -888,7 +906,7 @@ where
 {
 }
 
-pub trait PartiallyOrderedWithUnsafe<U = Self>:
+pub trait PartiallyOrderedWithUnsafe<U: ZeroInitializationUnsafe = Self>:
     LessThanComparableUnsafe<U>
     + GreaterThanComparableUnsafe<U>
     + LessEqualComparableUnsafe<U>
@@ -896,7 +914,7 @@ pub trait PartiallyOrderedWithUnsafe<U = Self>:
 {
 }
 
-impl<T, U> PartiallyOrderedWithUnsafe<U> for T
+impl<T, U: ZeroInitializationUnsafe> PartiallyOrderedWithUnsafe<U> for T
 where
     T: LessThanComparableUnsafe<U>
         + GreaterThanComparableUnsafe<U>

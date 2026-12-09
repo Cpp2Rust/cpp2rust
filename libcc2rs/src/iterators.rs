@@ -7,7 +7,7 @@ pub struct CStringIterator<T: CChar = u8> {
     pub(crate) ptr: Ptr<T>,
 }
 
-impl<T: CChar> Iterator for CStringIterator<T> {
+impl<T: CChar> std::iter::Iterator for CStringIterator<T> {
     type Item = T;
 
     fn count(self) -> usize {

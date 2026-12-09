@@ -53,7 +53,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) >= ((*other).points));
     }
 }
-comparisons!(
+operators!(
     p1_each_relation_is_an_operator_Score,
     is_equal = |__lhs, __rhs| {
         p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
@@ -128,7 +128,7 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_relations_from_three_way_Level,
     is_equal = |__lhs, __rhs| {
         p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs)
@@ -219,7 +219,7 @@ impl p1_operator_preferred_over_three_way_Level {
         return (((*this).depth) > ((*other).depth));
     }
 }
-comparisons!(
+operators!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
@@ -274,7 +274,7 @@ impl p1_some_relations_Deadline {
         return (((*this).day) <= ((*other).day));
     }
 }
-comparisons!(
+operators!(
     p1_some_relations_Deadline,
     is_greater =
         |__lhs, __rhs| { p1_some_relations_Deadline::operator_gt(&raw const (*__lhs), __rhs,) },
@@ -314,7 +314,7 @@ impl p1_one_direction_with_other_type_Temperature {
         return (((*this).degrees) >= (*other));
     }
 }
-comparisons!(
+operators!(
     p1_one_direction_with_other_type_Temperature,
     i32,
     is_less = |__lhs, __rhs| {

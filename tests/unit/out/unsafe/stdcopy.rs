@@ -36,11 +36,14 @@ unsafe fn main_0() -> i32 {
             (&__tmp_0).bind_lvalue_const(),
         ) {
             {
-                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                let (__lhs, __arg0) = (
+                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+                );
                 (*__lhs) = (*__arg0);
             };
-            __first.iter_inc();
-            __out.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -57,11 +60,14 @@ unsafe fn main_0() -> i32 {
             (&__tmp_1).bind_lvalue_const(),
         ) {
             {
-                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                let (__lhs, __arg0) = (
+                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+                );
                 (*__lhs) = ((*__arg0) as i64);
             };
-            __first.iter_inc();
-            __out.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -92,15 +98,18 @@ unsafe fn main_0() -> i32 {
             (&__tmp_3).bind_lvalue_const(),
         ) {
             {
-                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                let (__lhs, __arg0) = (
+                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+                );
                 (*__lhs) = {
                     let mut __v: Degrees = ZeroInitialization::zero_init();
                     Degrees::constructor_1(&raw mut __v, (*__arg0));
                     __v
                 };
             };
-            __first.iter_inc();
-            __out.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };
@@ -121,11 +130,14 @@ unsafe fn main_0() -> i32 {
             (&__tmp_4).bind_lvalue_const(),
         ) {
             {
-                let (__lhs, __arg0) = (__out.iter_deref(), __first.iter_deref());
+                let (__lhs, __arg0) = (
+                    Indirection::indirection((&__out).bind_lvalue_const()).as_ptr(),
+                    Indirection::indirection((&__first).bind_lvalue_const()).as_ptr(),
+                );
                 (*__lhs) = ((*__arg0) as f64);
             };
-            __first.iter_inc();
-            __out.iter_inc();
+            PrefixIncrement::prefix_increment((&raw mut __first).bind_lvalue());
+            PrefixIncrement::prefix_increment((&raw mut __out).bind_lvalue());
         }
         __out
     };

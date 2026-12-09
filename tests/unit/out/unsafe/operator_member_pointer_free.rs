@@ -18,6 +18,26 @@ pub struct S {
     pub data: [i32; 3],
     pub inner: Inner,
 }
+operators!(
+    S,
+    indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
+        (LvalueRef::bind(
+            &mut (*({
+                let _s: *mut S = __lhs;
+                operator_deref_0(_s)
+            })),
+        ))
+    },
+);
+operators!(
+    S,
+    address_of = |__lhs: LvalueRef<S>| -> *mut i32 {
+        ({
+            let _s: *mut S = __lhs;
+            operator_addr_1(_s)
+        })
+    },
+);
 pub unsafe fn operator_deref_0(s: *mut S) -> *mut Inner {
     return &mut (*s).inner;
 }

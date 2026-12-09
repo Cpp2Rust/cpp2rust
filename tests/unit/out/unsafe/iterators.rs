@@ -22,25 +22,28 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         RandomAccessIterator::Vec(x.as_mut_ptr()),
         RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
-        let c: *mut libc::c_char = &mut (*__begin1.iter_deref());
+        let c: *mut libc::c_char =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         (*c).prefix_inc();
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         RandomAccessIterator::Vec(x.as_mut_ptr()),
         RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
-        let c: *mut libc::c_char = &mut (*__begin1.iter_deref());
+        let c: *mut libc::c_char =
+            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, ((*c) as i32));
     }
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         RandomAccessIterator::Vec(x.as_mut_ptr()),
         RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)),
     ) {
-        let mut c: libc::c_char = (*__begin1.iter_deref());
+        let mut c: libc::c_char =
+            (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
     }
     object!(v, CxxVector<*mut i32>, |v| {
@@ -54,11 +57,11 @@ unsafe fn main_0() -> i32 {
         (&mut v).bind_lvalue(),
         (&mut { (Box::leak(Box::new(3)) as *mut i32) }).bind_rvalue(),
     );
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((&mut v).bind_lvalue()),
         CxxVector::end((&mut v).bind_lvalue()),
     ) {
-        let mut p: *mut i32 = (*__begin1.iter_deref());
+        let mut p: *mut i32 = (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*p));
     }
     return 0;

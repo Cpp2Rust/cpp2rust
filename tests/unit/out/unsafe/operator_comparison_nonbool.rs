@@ -12,7 +12,7 @@ use std::rc::Rc;
 pub struct X {
     pub v: i32,
 }
-comparisons!(
+operators!(
     X,
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(
@@ -152,7 +152,7 @@ impl Mixed {
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
-comparisons!(
+operators!(
     Mixed,
     equal = |__return, __lhs, __rhs| -> i32 {
         __return.write(Mixed::operator_eq(&raw const (*__lhs), __rhs));
@@ -177,7 +177,7 @@ impl MyBool {
         return (*this).value;
     }
 }
-comparisons!(
+operators!(
     MyBool,
     is_equal = |__lhs, __rhs| {
         ((MyBool::to_bool(&raw const (*__lhs)) as i32)
@@ -215,7 +215,7 @@ comparisons!(
 pub struct Boolish {
     pub v: i32,
 }
-comparisons!(
+operators!(
     Boolish,
     equal = |__return, __lhs, __rhs| -> MyBool {
         __return.write(
@@ -280,7 +280,7 @@ impl RefBool {
         return (*this).value;
     }
 }
-comparisons!(
+operators!(
     RefBool,
     is_equal = |__lhs, __rhs| {
         ((RefBool::to_bool(&raw const (*__lhs)) as i32)
@@ -330,7 +330,7 @@ impl RefInt {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
     }
 }
-comparisons!(
+operators!(
     RefInt,
     equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
         __return.write(LvalueRef::bind(
@@ -396,11 +396,20 @@ unsafe fn main_0() -> i32 {
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
     {
         let mut __tmp_0 = { xs.as_mut_ptr() };
-        let __n = xs.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_0);
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&xs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
+            (&__tmp_0).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut X {
+            Subscripting::subscripting((&__tmp_0).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const X;
-            let __b = __tmp_0.iter_at(__y) as *const X;
+            let __a = __at(__x) as *const X;
+            let __b = __at(__y) as *const X;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -412,10 +421,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -433,11 +442,20 @@ unsafe fn main_0() -> i32 {
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
         let mut __tmp_1 = { ms.as_mut_ptr() };
-        let __n = ms.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_1);
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&ms.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
+            (&__tmp_1).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut Mixed {
+            Subscripting::subscripting((&__tmp_1).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_1.iter_at(__x) as *const Mixed;
-            let __b = __tmp_1.iter_at(__y) as *const Mixed;
+            let __a = __at(__x) as *const Mixed;
+            let __b = __at(__y) as *const Mixed;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -449,10 +467,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_1.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_1.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -489,11 +507,20 @@ unsafe fn main_0() -> i32 {
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
         let mut __tmp_2 = { bs.as_mut_ptr() };
-        let __n = bs.as_mut_ptr().offset((3) as isize).iter_distance(&__tmp_2);
+        let mut __n: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __n,
+            (&bs.as_mut_ptr().offset((3) as isize)).bind_lvalue_const(),
+            (&__tmp_2).bind_lvalue_const(),
+        );
+        let __at = |__i: isize| -> *mut Boolish {
+            Subscripting::subscripting((&__tmp_2).bind_lvalue_const(), (&__i).bind_lvalue_const())
+                .as_ptr()
+        };
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_2.iter_at(__x) as *const Boolish;
-            let __b = __tmp_2.iter_at(__y) as *const Boolish;
+            let __a = __at(__x) as *const Boolish;
+            let __b = __at(__y) as *const Boolish;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 std::cmp::Ordering::Less
             } else if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
@@ -505,10 +532,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_2.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_2.iter_at(__i), __v);
+            std::ptr::write(__at(__i), __v);
         }
     };
     assert!(
@@ -529,10 +556,12 @@ unsafe fn main_0() -> i32 {
                 (&__it).bind_lvalue_const(),
                 (&__tmp_3).bind_lvalue_const(),
             ) && !Cpp17EqualityComparable::is_equal(
-                __it.iter_deref().bind_lvalue_const(),
+                Indirection::indirection((&__it).bind_lvalue_const())
+                    .as_ptr()
+                    .bind_lvalue_const(),
                 (&ri2).bind_lvalue_const(),
             ) {
-                __it.iter_inc();
+                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
             }
             __it
         }) == (ris.as_mut_ptr()))

@@ -26,7 +26,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     let mut it: RandomAccessIterator<bool> = CxxVector::begin((&mut v1).bind_lvalue());
-    let mut r2: *mut bool = it.iter_deref();
+    let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
     {
         *r2 = true;
         r2

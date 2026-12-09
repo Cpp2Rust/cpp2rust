@@ -29,7 +29,7 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-comparisons!(
+operators!(
     Meters,
     is_equal = |__lhs, __rhs| {
         ({ ({ Meters::to_i32((__lhs).clone()) }) } == { ({ Meters::to_i32((__rhs).clone()) }) })

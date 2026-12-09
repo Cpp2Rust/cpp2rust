@@ -9,13 +9,14 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static made_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn make_1(mut s: Ptr<i8>) -> Vec<i8> {
+pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
     (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
-    return {
+    __return.write({
         let mut __bytes = s.to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
+    });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -76,28 +77,54 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    libcc2rs::cout().write_all(
-        &([
-            (&({ make_1(Ptr::<i8>::from_string_literal(b"once")) })
+    {
+        let __tmp_0: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        libcc2rs::cout().write_all(
+            &([
+                (&(*{
+                    ({
+                        make_1(
+                            __tmp_0.as_pointer(),
+                            Ptr::<i8>::from_string_literal(b"once"),
+                        )
+                    });
+                    __tmp_0.as_pointer()
+                }
+                .upgrade()
+                .deref())
                 .split_last()
                 .unwrap()
                 .1
                 .iter()
                 .map(|&c| c as u8)
                 .collect::<Vec<u8>>() as &[u8]),
-            (&[('\n' as i8) as u8] as &[u8]),
-        ]
-        .concat()),
-    );
-    libcc2rs::cout().write_all(
-        &({ make_1(Ptr::<i8>::from_string_literal(b"alone")) })
+                (&[('\n' as i8) as u8] as &[u8]),
+            ]
+            .concat()),
+        );
+    };
+    {
+        let __tmp_1: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        libcc2rs::cout().write_all(
+            &(*{
+                ({
+                    make_1(
+                        __tmp_1.as_pointer(),
+                        Ptr::<i8>::from_string_literal(b"alone"),
+                    )
+                });
+                __tmp_1.as_pointer()
+            }
+            .upgrade()
+            .deref())
             .split_last()
             .unwrap()
             .1
             .iter()
             .map(|&c| c as u8)
             .collect::<Vec<u8>>(),
-    );
+        );
+    };
     write!(libcc2rs::cout(), "\n",);
     assert!((made_0.with(|rc| *rc.borrow()) == 2));
     let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9");

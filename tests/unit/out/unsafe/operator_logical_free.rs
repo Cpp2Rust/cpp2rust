@@ -12,6 +12,27 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
+operators!(
+    S,
+    logical_not = |__lhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_not_0(_a)
+        })
+    },
+    logical_and = |__lhs, __rhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_and_1(_a, __rhs)
+        })
+    },
+    logical_or = |__lhs, __rhs| -> bool {
+        ({
+            let _a: *const S = __lhs;
+            operator_or_2(_a, __rhs)
+        })
+    },
+);
 pub unsafe fn operator_not_0(a: *const S) -> bool {
     return (((*a).v) == (0));
 }

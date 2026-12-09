@@ -26,7 +26,7 @@ impl S {
         return (((*this).v) == ((*o).v));
     }
 }
-comparisons!(
+operators!(
     S,
     is_equal = |__lhs, __rhs| { S::operator_eq(&raw const (*__lhs), __rhs,) },
     is_not_equal = |__lhs, __rhs| { !(S::operator_eq(&raw const (*__lhs), __rhs,)) },

@@ -12,51 +12,166 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-pub unsafe fn operator_add_0(a: *const S, b: *const S) -> S {
+operators!(
+    S,
+    unary_plus = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_pos_0(_a)
+            }),
+        );
+    },
+    unary_minus = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_neg_1(_a)
+            }),
+        );
+    },
+    prefix_increment = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(
+            &mut (*({
+                let _a: *mut S = __lhs;
+                operator_inc_2(_a)
+            })),
+        ))
+    },
+    postfix_increment = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *mut S = __lhs;
+                operator_post_inc_3(_a, 0)
+            }),
+        );
+    },
+    prefix_decrement = |__lhs| -> LvalueRef<S> {
+        (LvalueRef::bind(
+            &mut (*({
+                let _a: *mut S = __lhs;
+                operator_dec_4(_a)
+            })),
+        ))
+    },
+    postfix_decrement = |__return, __lhs| -> S {
+        __return.write(
+            ({
+                let _a: *mut S = __lhs;
+                operator_post_dec_5(_a, 0)
+            }),
+        );
+    },
+    multiplication = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_mul_6(_a, __rhs)
+            }),
+        );
+    },
+    division = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_div_7(_a, __rhs)
+            }),
+        );
+    },
+    remainder = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_rem_8(_a, __rhs)
+            }),
+        );
+    },
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_add_9(_a, __rhs)
+            }),
+        );
+    },
+    subtraction = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_sub_10(_a, __rhs)
+            }),
+        );
+    },
+);
+operators!(
+    S,
+    i32,
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: *const S = __lhs;
+                operator_add_11(_a, (*__rhs))
+            }),
+        );
+    },
+);
+operators!(
+    i32,
+    S,
+    addition = |__return, __lhs, __rhs| -> S {
+        __return.write(
+            ({
+                let _a: i32 = (*__lhs);
+                operator_add_12(_a, __rhs)
+            }),
+        );
+    },
+);
+pub unsafe fn operator_add_9(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) + ((*b).v)),
     };
 }
-pub unsafe fn operator_sub_1(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_sub_10(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) - ((*b).v)),
     };
 }
-pub unsafe fn operator_mul_2(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_mul_6(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) * ((*b).v)),
     };
 }
-pub unsafe fn operator_div_3(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_div_7(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) / ((*b).v)),
     };
 }
-pub unsafe fn operator_rem_4(a: *const S, b: *const S) -> S {
+pub unsafe fn operator_rem_8(a: *const S, b: *const S) -> S {
     return S {
         v: (((*a).v) % ((*b).v)),
     };
 }
-pub unsafe fn operator_pos_5(a: *const S) -> S {
+pub unsafe fn operator_pos_0(a: *const S) -> S {
     return S { v: (*a).v };
 }
-pub unsafe fn operator_neg_6(a: *const S) -> S {
+pub unsafe fn operator_neg_1(a: *const S) -> S {
     return S { v: -(*a).v };
 }
-pub unsafe fn operator_inc_7(a: *mut S) -> *mut S {
+pub unsafe fn operator_inc_2(a: *mut S) -> *mut S {
     (*a).v.prefix_inc();
     return a;
 }
-pub unsafe fn operator_post_inc_8(a: *mut S, mut _a1: i32) -> S {
+pub unsafe fn operator_post_inc_3(a: *mut S, mut _a1: i32) -> S {
     let mut old: S = (*a);
     (*a).v.prefix_inc();
     return old;
 }
-pub unsafe fn operator_dec_9(a: *mut S) -> *mut S {
+pub unsafe fn operator_dec_4(a: *mut S) -> *mut S {
     (*a).v.prefix_dec();
     return a;
 }
-pub unsafe fn operator_post_dec_10(a: *mut S, mut _a1: i32) -> S {
+pub unsafe fn operator_post_dec_5(a: *mut S, mut _a1: i32) -> S {
     let mut old: S = (*a);
     (*a).v.prefix_dec();
     return old;
@@ -83,63 +198,63 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_add_0(_a, &b)
+            operator_add_9(_a, &b)
         })
         .v) == (9))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_sub_1(_a, &b)
+            operator_sub_10(_a, &b)
         })
         .v) == (5))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_mul_2(_a, &b)
+            operator_mul_6(_a, &b)
         })
         .v) == (14))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_div_3(_a, &b)
+            operator_div_7(_a, &b)
         })
         .v) == (3))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_rem_4(_a, &b)
+            operator_rem_8(_a, &b)
         })
         .v) == (1))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_pos_5(_a)
+            operator_pos_0(_a)
         })
         .v) == (7))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_neg_6(_a)
+            operator_neg_1(_a)
         })
         .v) == (-7_i32))
     );
     assert!(
         (((*({
             let _a: *mut S = &mut a;
-            operator_inc_7(_a)
+            operator_inc_2(_a)
         }))
         .v) == (8))
     );
     assert!(
         ((({
             let _a: *mut S = &mut a;
-            operator_post_inc_8(_a, 0)
+            operator_post_inc_3(_a, 0)
         })
         .v) == (8))
     );
@@ -147,14 +262,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*({
             let _a: *mut S = &mut a;
-            operator_dec_9(_a)
+            operator_dec_4(_a)
         }))
         .v) == (8))
     );
     assert!(
         ((({
             let _a: *mut S = &mut a;
-            operator_post_dec_10(_a, 0)
+            operator_post_dec_5(_a, 0)
         })
         .v) == (8))
     );

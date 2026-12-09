@@ -24,7 +24,7 @@ pub unsafe fn scaled_3(v: *const V, mut k: f64) -> f64 {
 pub struct V {
     pub x: i32,
 }
-comparisons!(
+operators!(
     V,
     is_equal = |__lhs, __rhs| {
         ({

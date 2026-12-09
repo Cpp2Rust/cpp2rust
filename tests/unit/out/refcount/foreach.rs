@@ -27,11 +27,13 @@ fn main_0() -> i32 {
         }
     }
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in IterRange::new(
+    'loop_: for __begin1 in Iterator::new(
         CxxVector::begin((v.as_pointer()).bind_lvalue()),
         CxxVector::end((v.as_pointer()).bind_lvalue()),
     ) {
-        let mut x: i32 = (__begin1.iter_deref().read());
+        let mut x: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+            .as_pointer()
+            .read());
         sum += x;
     }
     assert!((sum == 45));

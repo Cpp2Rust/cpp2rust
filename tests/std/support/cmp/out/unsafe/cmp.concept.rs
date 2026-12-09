@@ -43,7 +43,7 @@ impl p1_defaulted_three_way_Version {
         return (((*this).major) == ((*_a0).major)) && (((*this).minor) == ((*_a0).minor));
     }
 }
-comparisons!(
+operators!(
     p1_defaulted_three_way_Version,
     is_equal =
         |__lhs, __rhs| { p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs,) },
@@ -138,7 +138,7 @@ impl p1_user_written_three_way_Money {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_user_written_three_way_Money,
     is_equal = |__lhs, __rhs| {
         p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs)
@@ -227,7 +227,7 @@ impl p1_weaker_category_Temperature {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_weaker_category_Temperature,
     is_equal =
         |__lhs, __rhs| { p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs,) },
@@ -298,7 +298,7 @@ impl p1_three_way_without_equality_Rank {
         ));
     }
 }
-comparisons!(
+operators!(
     p1_three_way_without_equality_Rank,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(p1_three_way_without_equality_Rank::operator_cmp(

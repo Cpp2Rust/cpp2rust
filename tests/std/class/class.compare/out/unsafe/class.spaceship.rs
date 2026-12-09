@@ -51,7 +51,7 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-comparisons!(
+operators!(
     p1_memberwise_in_declaration_order_Date,
     is_equal = |__lhs, __rhs| {
         p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
@@ -180,7 +180,7 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-comparisons!(
+operators!(
     p2_common_comparison_category_Reading,
     is_equal = |__lhs, __rhs| {
         p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
@@ -261,7 +261,7 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-comparisons!(
+operators!(
     weak_ordering_from_user_operator_Fraction,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(weak_ordering_from_user_operator_Fraction::operator_cmp(
@@ -372,7 +372,7 @@ impl partial_ordering_from_user_operator_Interval {
         return (libcc2rs::PARTIAL_ORDERING_UNORDERED);
     }
 }
-comparisons!(
+operators!(
     partial_ordering_from_user_operator_Interval,
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
