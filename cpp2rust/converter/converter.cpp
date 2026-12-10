@@ -4457,6 +4457,23 @@ bool Converter::VisitInitListExpr(clang::InitListExpr *expr) {
   return false;
 }
 
+bool Converter::VisitCXXParenListInitExpr(clang::CXXParenListInitExpr *expr) {
+  auto *list = new (ctx_) clang::InitListExpr(
+      ctx_, expr->getBeginLoc(), expr->getInitExprs(), expr->getEndLoc(),
+      /*isExplicit=*/false);
+  list->setType(expr->getType());
+  if (auto *field = expr->getInitializedFieldInUnion()) {
+    list->setInitializedFieldInUnion(field);
+  } else if (auto *filler = expr->getArrayFiller()) {
+    list->setArrayFiller(filler);
+  }
+  if (in_place_.expr == expr) {
+    in_place_.expr = list;
+  }
+  Convert(list);
+  return false;
+}
+
 void Converter::ConvertScalarInitList(clang::InitListExpr *expr) {
   assert(expr->getNumInits() < 2 && "Excess elements in scalar initializer");
   if (expr->getNumInits() > 0) {

@@ -749,6 +749,9 @@ public:
   virtual bool VisitCXXThisExpr(clang::CXXThisExpr *expr);
 
   virtual bool VisitInitListExpr(clang::InitListExpr *expr);
+
+  bool VisitCXXParenListInitExpr(clang::CXXParenListInitExpr *expr);
+
   virtual void ConvertScalarInitList(clang::InitListExpr *expr);
   // is_empty: whether the list, as written, has no initializers.
   virtual void ConvertRecordInitList(clang::InitListExpr *expr, bool is_empty);
