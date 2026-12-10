@@ -577,23 +577,25 @@ pub unsafe fn push_addresses_19(
     mut dest: *mut CxxVector<*mut Chunk>,
     chunks: *mut CxxVector<Chunk>,
 ) {
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((chunks).bind_lvalue()),
-        CxxVector::end((chunks).bind_lvalue()),
-    ) {
-        let chunk: *mut Chunk =
-            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        {
-            let mut __tmp_17: *mut Chunk;
-            CxxVector::push_back_rvalue(
-                (dest).bind_lvalue(),
-                ({
-                    __tmp_17 = (chunk);
-                    &mut __tmp_17
-                })
-                .bind_rvalue(),
-            )
-        };
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((chunks).bind_lvalue()),
+            CxxVector::end((chunks).bind_lvalue()),
+        ) {
+            let chunk: *mut Chunk =
+                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            {
+                let mut __tmp_17: *mut Chunk;
+                CxxVector::push_back_rvalue(
+                    (dest).bind_lvalue(),
+                    ({
+                        __tmp_17 = (chunk);
+                        &mut __tmp_17
+                    })
+                    .bind_rvalue(),
+                )
+            };
+        }
     }
 }
 pub fn main() {

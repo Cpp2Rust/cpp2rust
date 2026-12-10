@@ -96,14 +96,17 @@ pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
 }
 pub fn sum_1(values: Ptr<CxxVector<i32>>) -> i32 {
     let mut total: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
-        CxxVector::end_const(((values).clone()).bind_lvalue_const()),
-    ) {
-        let mut value: i32 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-            .as_pointer()
-            .read());
-        total += value;
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin_const(((values).clone()).bind_lvalue_const()),
+            CxxVector::end_const(((values).clone()).bind_lvalue_const()),
+        ) {
+            let mut value: i32 =
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
+            total += value;
+        }
     }
     return total;
 }

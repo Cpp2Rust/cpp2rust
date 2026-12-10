@@ -180,34 +180,36 @@ fn main_0() -> i32 {
             != 0
     };
     let mut distinct_count: usize = 0_usize;
-    'loop_: for __begin1 in Iterator::new(
-        distinct
-            .as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-        distinct
-            .as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-    ) {
-        let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        if (distinct_count == 0_usize) {
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 11))
-                        as i32))
-                    != 0
-            };
-        } else if (distinct_count == 1_usize) {
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 22))
-                        as i32))
-                    != 0
-            };
+    {
+        'loop_: for __begin1 in Iterator::new(
+            distinct
+                .as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
+            distinct
+                .as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+        ) {
+            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            if (distinct_count == 0_usize) {
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 1)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 11))
+                            as i32))
+                        != 0
+                };
+            } else if (distinct_count == 1_usize) {
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 2)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 22))
+                            as i32))
+                        != 0
+                };
+            }
+            distinct_count.prefix_inc();
         }
-        distinct_count.prefix_inc();
     }
     ok = { ((ok as i32) & ((distinct_count == 2_usize) as i32)) != 0 };
     let equivalent_a: Value<Key> = Rc::new(RefCell::new(Key {
@@ -337,24 +339,26 @@ fn main_0() -> i32 {
                 != 0
         };
         let mut equivalent_count: usize = 0_usize;
-        'loop_: for __begin2 in Iterator::new(
-            equivalent
-                .as_pointer()
-                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
-            equivalent
-                .as_pointer()
-                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-        ) {
-            let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
-            ok = {
-                ((ok as i32)
-                    & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
-                        && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 31))
-                        as i32))
-                    != 0
-            };
-            equivalent_count.prefix_inc();
+        {
+            'loop_: for __begin2 in Iterator::new(
+                equivalent
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin()),
+                equivalent
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+            ) {
+                let entry: Ptr<(Value<Key>, Value<Mapped>)> =
+                    Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
+                ok = {
+                    ((ok as i32)
+                        & ((({ (*(*entry.upgrade().deref()).0.borrow()).order } == 3)
+                            && ({ (*(*entry.upgrade().deref()).1.borrow()).value } == 31))
+                            as i32))
+                        != 0
+                };
+                equivalent_count.prefix_inc();
+            }
         }
         ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
     }

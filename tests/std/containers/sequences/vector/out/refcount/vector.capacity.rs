@@ -89,13 +89,15 @@ pub fn test_1() {
         (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue_const(),
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let f: Ptr<p18_copy_insertable_only_Fixed> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        assert!((f.with(|__s| __s.v) == 1));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
+            let f: Ptr<p18_copy_insertable_only_Fixed> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            assert!((f.with(|__s| __s.v) == 1));
+        }
     }
     {
         let mut __tmp_2: Value<p18_copy_insertable_only_Fixed>;

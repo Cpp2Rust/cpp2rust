@@ -305,17 +305,19 @@ fn main_0() -> i32 {
             != 0
     };
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        m.as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
-        m.as_pointer()
-            .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
-    ) {
-        let entry: Ptr<(Value<Key>, Value<i32>)> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
-            (*(*entry.upgrade().deref()).1.borrow())
-        });
+    {
+        'loop_: for __begin1 in Iterator::new(
+            m.as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()),
+            m.as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()),
+        ) {
+            let entry: Ptr<(Value<Key>, Value<i32>)> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
+                (*(*entry.upgrade().deref()).1.borrow())
+            });
+        }
     }
     ok = { ((ok as i32) & ((sum == ((3 * 31) + (4 * 41))) as i32)) != 0 };
     ok = {

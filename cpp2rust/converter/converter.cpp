@@ -286,18 +286,12 @@ std::string Converter::ConvertFreshObject(clang::Expr *expr) {
 std::string Converter::ConvertPointerReceiver(
     clang::Expr *arg, std::string_view param_type,
     std::optional<clang::QualType> implicit_convert_to) {
-  auto *temporary =
-      clang::dyn_cast<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts());
-  auto ptr =
-      temporary
-          ? CreateTemporary(arg,
-                            ctx_.getLValueReferenceType(
-                                implicit_convert_to.value_or(arg->getType())),
-                            IsExtendedTemporary(temporary)
-                                ? TemporaryLifetime::kExtended
-                                : TemporaryLifetime::kFullExpression)
-                .Expression()
-          : ConvertFreshObject(arg);
+  auto ptr = clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())
+                 ? CreateTemporary(
+                       arg, ctx_.getLValueReferenceType(
+                                implicit_convert_to.value_or(arg->getType())))
+                       .Expression()
+                 : ConvertFreshObject(arg);
   if (param_type.empty()) {
     return ptr;
   }
@@ -312,15 +306,13 @@ std::string Converter::ConvertElementPtr(clang::Expr *arg) {
 
 Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
                                                 clang::QualType bound_type,
-                                                TemporaryLifetime lifetime,
                                                 bool place) {
-  auto *declarations = lifetime == TemporaryLifetime::kExtended
-                           ? materialized_temp_bindings_
-                           : full_expression_temporaries_;
+  bool extended = IsExtendedTemporary(init->IgnoreImpCasts());
+  auto *declarations =
+      extended ? materialized_temp_bindings_ : full_expression_temporaries_;
   assert(declarations && "temporary outside the scope of its lifetime");
   auto type = bound_type.getNonReferenceType();
-  bool is_static =
-      lifetime == TemporaryLifetime::kExtended && in_const_initializer_;
+  bool is_static = extended && in_const_initializer_;
   Temporary temporary{.name = NewTempName()};
   const auto &name = temporary.name;
   bool outer_borrows = std::exchange(borrows_, false);
@@ -1850,6 +1842,7 @@ bool Converter::VisitForStmt(clang::ForStmt *stmt) {
 
 bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
   ScopedValue break_loop(break_label_, "");
+  PushBrace scope(*this);
   Convert(stmt->getInit());
   Convert(stmt->getRangeStmt());
   auto *begin =
@@ -1966,11 +1959,9 @@ bool Converter::VisitMaterializeTemporaryExpr(
     SetValueFreshness(expr->getType());
     return false;
   }
-  auto temporary = CreateTemporary(
-      expr->getSubExpr(), ctx_.getLValueReferenceType(expr->getType()),
-      extended ? TemporaryLifetime::kExtended
-               : TemporaryLifetime::kFullExpression,
-      /*place=*/!pointer);
+  auto temporary =
+      CreateTemporary(expr, ctx_.getLValueReferenceType(expr->getType()),
+                      /*place=*/!pointer);
   if (pointer) {
     EmitFresh(temporary.Expression());
   } else {
@@ -2537,8 +2528,7 @@ void Converter::EmitHoistedArgs(CallInfo &info) {
         ca.ref_temp_name = GetNamedDeclAsString(operand);
         break;
       }
-      auto temporary = CreateTemporary(ca.expr, ca.param_type,
-                                       TemporaryLifetime::kFullExpression);
+      auto temporary = CreateTemporary(ca.expr, ca.param_type);
       StrCat(temporary.binding);
       ca.param_name = std::move(temporary.name);
       ca.ref_temp_name = std::move(temporary.ref);
@@ -3069,8 +3059,7 @@ bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
   }
   if (isVoid() && full_expression_temporaries_) {
     auto temporary = CreateTemporary(
-        expr->getSubExpr(), ctx_.getLValueReferenceType(expr->getType()),
-        TemporaryLifetime::kFullExpression);
+        expr->getSubExpr(), ctx_.getLValueReferenceType(expr->getType()));
     PushBrace block(*this);
     StrCat(temporary.binding);
     MarkFresh();
@@ -4858,10 +4847,8 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     auto converted = ConvertArg(expr, [&] {
       auto type = ctor->getParamDecl(i)->getType();
       if (UsesReturnSlot(type)) {
-        StrCat(std::format(
-            "{}::bind({})", GetParameterObjectMarker(),
-            CreateTemporary(arg, type, TemporaryLifetime::kFullExpression)
-                .Expression()));
+        StrCat(std::format("{}::bind({})", GetParameterObjectMarker(),
+                           CreateTemporary(arg, type).Expression()));
       } else {
         ConvertVarInit(type, arg);
       }
@@ -5743,9 +5730,7 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
       return;
     }
     if (llvm::isa<clang::MaterializeTemporaryExpr>(temp)) {
-      StrCat(
-          CreateTemporary(expr, qual_type, TemporaryLifetime::kFullExpression)
-              .Expression());
+      StrCat(CreateTemporary(expr, qual_type).Expression());
       return;
     }
     auto *inner = expr->IgnoreParenImpCasts();
@@ -6710,8 +6695,7 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
     auto materialized = ph_ctx.materialize_ctx->GetOrMaterialize(
         static_cast<unsigned>(ph_ctx.materialize_idx),
         [this, arg, &ph_ctx](clang::QualType type) {
-          auto temporary =
-              CreateTemporary(arg, type, TemporaryLifetime::kFullExpression);
+          auto temporary = CreateTemporary(arg, type);
           if (rule_temporaries_in_place_ && !ph_ctx.conditional) {
             return std::pair(std::string(), temporary.Expression());
           }
@@ -6766,10 +6750,8 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
         (arg->isPRValue() &&
          RuleRegistry::ParamBindsReference(ctx_, expr, ph_ctx.arg_idx))) {
       return CreateTemporary(
-                 arg,
-                 ctx_.getLValueReferenceType(
-                     ph_ctx.implicit_convert_to.value_or(arg->getType())),
-                 TemporaryLifetime::kFullExpression)
+                 arg, ctx_.getLValueReferenceType(
+                          ph_ctx.implicit_convert_to.value_or(arg->getType())))
           .Expression();
     }
     // A reference parameter binds to an object of the same C++ type, whose

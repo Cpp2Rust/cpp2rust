@@ -756,12 +756,14 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((m2.len()) == (CxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
-    'loop_: for __begin1 in Iterator::new(m2.begin(), m2.end()) {
-        let pair: *mut (i32, bool) =
-            &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        assert!((((*pair).0) > (last)));
-        assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
-        last = (*pair).0;
+    {
+        'loop_: for __begin1 in Iterator::new(m2.begin(), m2.end()) {
+            let pair: *mut (i32, bool) =
+                &mut (*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            assert!((((*pair).0) > (last)));
+            assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
+            last = (*pair).0;
+        }
     }
     let mut m3: Map<i32, (i32, i32)> = Map::new();
     let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) = m3.emplace((1, 2));

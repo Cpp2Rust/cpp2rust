@@ -16,32 +16,38 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    'loop_: for __begin1 in Iterator::new(
-        RandomAccessIterator::Vec(x.decay()),
-        RandomAccessIterator::Vec(x.decay().to_last()),
-    ) {
-        let c: Ptr<i8> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        c.with_mut(|__v| {
-            __v.prefix_inc();
-        });
+    {
+        'loop_: for __begin1 in Iterator::new(
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
+        ) {
+            let c: Ptr<i8> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            c.with_mut(|__v| {
+                __v.prefix_inc();
+            });
+        }
     }
-    'loop_: for __begin1 in Iterator::new(
-        RandomAccessIterator::Vec(x.decay()),
-        RandomAccessIterator::Vec(x.decay().to_last()),
-    ) {
-        let c: Ptr<i8> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        printf!(b"%c\n", ((c.read()) as i32));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
+        ) {
+            let c: Ptr<i8> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            printf!(b"%c\n", ((c.read()) as i32));
+        }
     }
-    'loop_: for __begin1 in Iterator::new(
-        RandomAccessIterator::Vec(x.decay()),
-        RandomAccessIterator::Vec(x.decay().to_last()),
-    ) {
-        let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-            .as_pointer()
-            .read());
-        printf!(b"%c\n", (c as i32));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            RandomAccessIterator::Vec(x.decay()),
+            RandomAccessIterator::Vec(x.decay().to_last()),
+        ) {
+            let mut c: i8 = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                .as_pointer()
+                .read());
+            printf!(b"%c\n", (c as i32));
+        }
     }
     object!(v, CxxVector<Ptr<i32>>, |v| {
         DefaultConstructible::default_constructor((v.clone()))
@@ -68,14 +74,17 @@ fn main_0() -> i32 {
             .bind_rvalue(),
         )
     };
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let mut p: Ptr<i32> = (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
-            .as_pointer()
-            .read());
-        printf!(b"%d\n", (p.read()));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
+            let mut p: Ptr<i32> =
+                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                    .as_pointer()
+                    .read());
+            printf!(b"%d\n", (p.read()));
+        }
     }
     return 0;
 }

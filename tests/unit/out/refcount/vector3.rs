@@ -38,60 +38,76 @@ fn main_0() -> i32 {
         0_usize,
     )
     .write(6);
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let v2: Ptr<CxxVector<i32>> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        'loop_: for __begin2 in Iterator::new(
-            CxxVector::begin(((v2).clone()).bind_lvalue()),
-            CxxVector::end(((v2).clone()).bind_lvalue()),
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let i: Ptr<i32> =
-                Indirection::indirection(((__begin2).clone()).bind_lvalue_const()).as_pointer();
-            i.with_mut(|__v| {
-                __v.prefix_inc();
-            });
+            let v2: Ptr<CxxVector<i32>> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            {
+                'loop_: for __begin2 in Iterator::new(
+                    CxxVector::begin(((v2).clone()).bind_lvalue()),
+                    CxxVector::end(((v2).clone()).bind_lvalue()),
+                ) {
+                    let i: Ptr<i32> =
+                        Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                            .as_pointer();
+                    i.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                }
+            }
         }
     }
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        let v2: Ptr<CxxVector<i32>> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        'loop_: for __begin2 in Iterator::new(
-            CxxVector::begin(((v2).clone()).bind_lvalue()),
-            CxxVector::end(((v2).clone()).bind_lvalue()),
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
         ) {
-            let mut i: i32 = (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
-                .as_pointer()
-                .read());
-            printf!(b"%d\n", (i + 3));
+            let v2: Ptr<CxxVector<i32>> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            {
+                'loop_: for __begin2 in Iterator::new(
+                    CxxVector::begin(((v2).clone()).bind_lvalue()),
+                    CxxVector::end(((v2).clone()).bind_lvalue()),
+                ) {
+                    let mut i: i32 =
+                        (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                            .as_pointer()
+                            .read());
+                    printf!(b"%d\n", (i + 3));
+                }
+            }
         }
     }
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        CxxVector::end((v.as_pointer()).bind_lvalue()),
-    ) {
-        object!(
-            v2,
-            CxxVector<i32>,
-            |v2| CopyConstructible::copy_constructor(
-                (v2.clone()),
-                (Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer())
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((v.as_pointer()).bind_lvalue()),
+            CxxVector::end((v.as_pointer()).bind_lvalue()),
+        ) {
+            object!(
+                v2,
+                CxxVector<i32>,
+                |v2| CopyConstructible::copy_constructor(
+                    (v2.clone()),
+                    (Indirection::indirection(((__begin1).clone()).bind_lvalue_const())
+                        .as_pointer())
                     .bind_lvalue_const()
-            )
-        );
-        'loop_: for __begin2 in Iterator::new(
-            CxxVector::begin((v2.as_pointer()).bind_lvalue()),
-            CxxVector::end((v2.as_pointer()).bind_lvalue()),
-        ) {
-            let mut i: i32 = (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
-                .as_pointer()
-                .read());
-            printf!(b"%d\n", i);
+                )
+            );
+            {
+                'loop_: for __begin2 in Iterator::new(
+                    CxxVector::begin((v2.as_pointer()).bind_lvalue()),
+                    CxxVector::end((v2.as_pointer()).bind_lvalue()),
+                ) {
+                    let mut i: i32 =
+                        (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
+                            .as_pointer()
+                            .read());
+                    printf!(b"%d\n", i);
+                }
+            }
         }
     }
     return 0;

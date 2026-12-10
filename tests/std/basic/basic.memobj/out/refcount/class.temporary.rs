@@ -426,12 +426,14 @@ pub fn test_16() {
 pub fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
     let list = list.as_pointer();
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxInitializerList::begin(((list).clone()).bind_lvalue_const()),
-        CxxInitializerList::end(((list).clone()).bind_lvalue_const()),
-    ) {
-        let tracked: Ptr<Tracked> = (__begin1.read());
-        sum += tracked.with(|__s| __s.id);
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxInitializerList::begin(((list).clone()).bind_lvalue_const()),
+            CxxInitializerList::end(((list).clone()).bind_lvalue_const()),
+        ) {
+            let tracked: Ptr<Tracked> = (__begin1.read());
+            sum += tracked.with(|__s| __s.id);
+        }
     }
     return sum;
 }
@@ -2782,11 +2784,11 @@ impl p7_range_initializer_Holder {
 pub fn test_88() {
     ({ reset_3() });
     let mut sum: i32 = 0;
-    let __range1: Ptr<i32> = {
+    {
         let __tmp_123: Value<p7_range_initializer_Holder> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_123_dtor = None;
-        array_field_ptr!(
+        let __range1: Ptr<i32> = array_field_ptr!(
             ({
                 p7_range_initializer_Holder::self_({
                     {
@@ -2800,12 +2802,13 @@ pub fn test_88() {
                 })
             }),
             values
-        )
-    };
-    'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize)) {
-        let mut value: i32 = ((__begin1.read()).read());
-        assert!((({ count_4() }) == 0));
-        sum += value;
+        );
+        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
+        {
+            let mut value: i32 = ((__begin1.read()).read());
+            assert!((({ count_4() }) == 0));
+            sum += value;
+        }
     }
     assert!(
         ((sum == 5) && (({ count_4() }) == 1))
@@ -2845,11 +2848,11 @@ pub fn values_in_89(holder: Ptr<p7_reference_argument_extended_Holder>) -> Ptr<i
 pub fn test_90() {
     ({ reset_3() });
     let mut sum: i32 = 0;
-    let __range1: Ptr<i32> = {
+    {
         let __tmp_124: Value<p7_reference_argument_extended_Holder> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         let mut __tmp_124_dtor = None;
-        ({
+        let __range1: Ptr<i32> = ({
             {
                 Tracked::constructor_1(field_ptr!(__tmp_124.as_pointer(), tracked), 1);
                 (field_ptr!(__tmp_124.as_pointer(), values)).write(Box::new([2, 3]));
@@ -2858,46 +2861,49 @@ pub fn test_90() {
                 Destructible::destroy(__p.as_pointer())
             }));
             values_in_89(__tmp_124.as_pointer())
-        })
-    };
-    'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize)) {
-        let mut value: i32 = ((__begin1.read()).read());
-        assert!((({ count_4() }) == 0));
-        sum += value;
+        });
+        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
+        {
+            let mut value: i32 = ((__begin1.read()).read());
+            assert!((({ count_4() }) == 0));
+            sum += value;
+        }
     }
     assert!((sum == 5) && (({ count_4() }) == 1));
 }
 pub fn test_91() {
     ({ reset_3() });
     let mut sum: i32 = 0;
-    let __tmp_126: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
-        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-    ));
-    let mut __tmp_126_dtor = None;
-    let mut __tmp_125: Value<CxxInitializerList<Tracked>>;
-    let __range1: Ptr<CxxInitializerList<Tracked>> = {
-        __tmp_125 = Rc::new(RefCell::new(CxxInitializerList::new(
-            {
+    {
+        let __tmp_126: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
+        let mut __tmp_126_dtor = None;
+        let mut __tmp_125: Value<CxxInitializerList<Tracked>>;
+        let __range1: Ptr<CxxInitializerList<Tracked>> = {
+            __tmp_125 = Rc::new(RefCell::new(CxxInitializerList::new(
                 {
-                    Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(0), 1);
-                    Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(1), 2);
-                };
-                __tmp_126_dtor = Some(std::mem::DropGuard::new(__tmp_126.clone(), |__p| {
-                    Destructible::destroy(__p.as_pointer())
-                }));
-                __tmp_126.decay()
-            },
-            2,
-        )));
-        __tmp_125.as_pointer()
-    };
-    'loop_: for __begin1 in Iterator::new(
-        CxxInitializerList::begin(((__range1).clone()).bind_lvalue_const()),
-        CxxInitializerList::end(((__range1).clone()).bind_lvalue_const()),
-    ) {
-        let tracked: Ptr<Tracked> = (__begin1.read());
-        assert!((({ count_4() }) == 0));
-        sum += tracked.with(|__s| __s.id);
+                    {
+                        Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(0), 1);
+                        Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(1), 2);
+                    };
+                    __tmp_126_dtor = Some(std::mem::DropGuard::new(__tmp_126.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_126.decay()
+                },
+                2,
+            )));
+            __tmp_125.as_pointer()
+        };
+        'loop_: for __begin1 in Iterator::new(
+            CxxInitializerList::begin(((__range1).clone()).bind_lvalue_const()),
+            CxxInitializerList::end(((__range1).clone()).bind_lvalue_const()),
+        ) {
+            let tracked: Ptr<Tracked> = (__begin1.read());
+            assert!((({ count_4() }) == 0));
+            sum += tracked.with(|__s| __s.id);
+        }
     }
     assert!((sum == 3) && (({ count_4() }) == 2));
 }
@@ -2928,24 +2934,27 @@ pub fn values_of_92(holder: ParameterObject<p7_parameter_object_not_extended_Hol
 pub fn test_94() {
     ({ reset_3() });
     let mut sum: i32 = 0;
-    let __range1: Ptr<i32> = {
-        let __tmp_127: Value<p7_parameter_object_not_extended_Holder> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_127_dtor = None;
-        ({
-            {
-                Tracked::constructor_1(field_ptr!(__tmp_127.as_pointer(), tracked), 1);
-            };
-            __tmp_127_dtor = Some(std::mem::DropGuard::new(__tmp_127.clone(), |__p| {
-                Destructible::destroy(__p.as_pointer())
-            }));
-            values_of_92(ParameterObject::bind(__tmp_127.as_pointer()))
-        })
-    };
-    'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize)) {
-        let mut value: i32 = ((__begin1.read()).read());
-        assert!((({ count_4() }) == 1));
-        sum += value;
+    {
+        let __range1: Ptr<i32> = {
+            let __tmp_127: Value<p7_parameter_object_not_extended_Holder> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_127_dtor = None;
+            ({
+                {
+                    Tracked::constructor_1(field_ptr!(__tmp_127.as_pointer(), tracked), 1);
+                };
+                __tmp_127_dtor = Some(std::mem::DropGuard::new(__tmp_127.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                values_of_92(ParameterObject::bind(__tmp_127.as_pointer()))
+            })
+        };
+        'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize))
+        {
+            let mut value: i32 = ((__begin1.read()).read());
+            assert!((({ count_4() }) == 1));
+            sum += value;
+        }
     }
     assert!((sum == 5) && (({ count_4() }) == 1));
 }

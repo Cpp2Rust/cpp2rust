@@ -611,23 +611,25 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     };
 }
 pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVector<Chunk>>) {
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin(((chunks).clone()).bind_lvalue()),
-        CxxVector::end(((chunks).clone()).bind_lvalue()),
-    ) {
-        let chunk: Ptr<Chunk> =
-            Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
-        {
-            let mut __tmp_18: Value<Ptr<Chunk>>;
-            CxxVector::push_back_rvalue(
-                ((dest).clone()).bind_lvalue(),
-                ({
-                    __tmp_18 = Rc::new(RefCell::new((chunk).clone()));
-                    __tmp_18.as_pointer()
-                })
-                .bind_rvalue(),
-            )
-        };
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin(((chunks).clone()).bind_lvalue()),
+            CxxVector::end(((chunks).clone()).bind_lvalue()),
+        ) {
+            let chunk: Ptr<Chunk> =
+                Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
+            {
+                let mut __tmp_18: Value<Ptr<Chunk>>;
+                CxxVector::push_back_rvalue(
+                    ((dest).clone()).bind_lvalue(),
+                    ({
+                        __tmp_18 = Rc::new(RefCell::new((chunk).clone()));
+                        __tmp_18.as_pointer()
+                    })
+                    .bind_rvalue(),
+                )
+            };
+        }
     }
 }
 pub fn main() {

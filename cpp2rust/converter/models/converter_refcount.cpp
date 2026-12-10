@@ -1834,8 +1834,7 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
       PushParen paren(*this);
       StrCat("match", CreateTemporary(temporary.temporary,
                                       ctx_.getLValueReferenceType(
-                                          temporary.temporary->getType()),
-                                      TemporaryLifetime::kFullExpression)
+                                          temporary.temporary->getType()))
                           .Expression());
       PushBrace brace(*this);
       StrCat(temporary.var, "=>", str);
@@ -2322,9 +2321,7 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
     if (auto *temp = expr->IgnoreImpCasts();
         llvm::isa<clang::MaterializeTemporaryExpr>(temp) &&
         !IsExtendedTemporary(temp)) {
-      return CreateTemporary(expr, qual_type,
-                             TemporaryLifetime::kFullExpression)
-          .Expression();
+      return CreateTemporary(expr, qual_type).Expression();
     }
     if (auto pointee = qual_type.getNonReferenceType();
         pointee->isArrayType() && !IsVaListType(pointee)) {
@@ -3542,8 +3539,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
       !IsReferenceType(base->IgnoreImplicit())) {
     if (full_expression_temporaries_) {
       ufcs_receiver_ =
-          CreateTemporary(base, ctx_.getLValueReferenceType(base->getType()),
-                          TemporaryLifetime::kFullExpression)
+          CreateTemporary(base, ctx_.getLValueReferenceType(base->getType()))
               .Expression();
       return;
     }

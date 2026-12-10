@@ -55,83 +55,98 @@ fn main_0() -> i32 {
         (-1_i32 as i8),
     ];
     let mut cases: usize = 0_usize;
-    'loop_: for __begin1 in
-        Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
     {
-        let mut length: usize = ((__begin1.read()).read());
-        'loop_: for __begin2 in
-            Iterator::new(counts.decay(), counts.decay().offset((6_i64) as isize))
+        'loop_: for __begin1 in
+            Iterator::new(lengths.decay(), lengths.decay().offset((10_i64) as isize))
         {
-            let mut count: usize = ((__begin2.read()).read());
-            'loop_: for __begin3 in Iterator::new(
-                characters.decay(),
-                characters.decay().offset((20_i64) as isize),
-            ) {
-                let mut character: i8 = ((__begin3.read()).read());
+            let mut length: usize = ((__begin1.read()).read());
+            {
+                'loop_: for __begin2 in
+                    Iterator::new(counts.decay(), counts.decay().offset((6_i64) as isize))
                 {
-                    let mut shrink: i32 = 0;
-                    'loop_: while (shrink < 2) {
-                        'for_body: {
-                            let s: Value<Vec<i8>> = Rc::new(RefCell::new(
-                                vec![('x' as i8); (length) as usize]
-                                    .iter()
-                                    .cloned()
-                                    .chain(std::iter::once(0))
-                                    .collect(),
-                            ));
+                    let mut count: usize = ((__begin2.read()).read());
+                    {
+                        'loop_: for __begin3 in Iterator::new(
+                            characters.decay(),
+                            characters.decay().offset((20_i64) as isize),
+                        ) {
+                            let mut character: i8 = ((__begin3.read()).read());
                             {
-                                let mut i: usize = 0_usize;
-                                'loop_: while (i < length) {
+                                let mut shrink: i32 = 0;
+                                'loop_: while (shrink < 2) {
                                     'for_body: {
-                                        (*s.borrow_mut())[i] = initial[((i).wrapping_rem(
-                                            (::std::mem::size_of::<[i8; 5]>() as usize),
-                                        ))
-                                            as usize];
-                                    }
-                                    i.prefix_inc();
-                                }
-                            }
-                            if (shrink != 0) {
-                                (*s.borrow_mut()).shrink_to_fit();
-                            }
-                            s.with_mut(|__b0| {
-                                (*__b0).pop();
-                                (*__b0).resize((*__b0).len() + count, character);
-                                (*__b0).push(0);
-                            });
-                            assert!(
-                                ({ (((*s.borrow()).len() - 1) == (length).wrapping_add(count)) })
-                            );
-                            let mut data: Ptr<i8> = s.decay();
-                            {
-                                let mut i: usize = 0_usize;
-                                'loop_: while (i < (length).wrapping_add(count)) {
-                                    'for_body: {
+                                        let s: Value<Vec<i8>> = Rc::new(RefCell::new(
+                                            vec![('x' as i8); (length) as usize]
+                                                .iter()
+                                                .cloned()
+                                                .chain(std::iter::once(0))
+                                                .collect(),
+                                        ));
+                                        {
+                                            let mut i: usize = 0_usize;
+                                            'loop_: while (i < length) {
+                                                'for_body: {
+                                                    (*s.borrow_mut())[i] = initial[((i)
+                                                        .wrapping_rem(
+                                                            (::std::mem::size_of::<[i8; 5]>()
+                                                                as usize),
+                                                        ))
+                                                        as usize];
+                                                }
+                                                i.prefix_inc();
+                                            }
+                                        }
+                                        if (shrink != 0) {
+                                            (*s.borrow_mut()).shrink_to_fit();
+                                        }
+                                        s.with_mut(|__b0| {
+                                            (*__b0).pop();
+                                            (*__b0).resize((*__b0).len() + count, character);
+                                            (*__b0).push(0);
+                                        });
                                         assert!(
-                                            ({ ((elem!(data, i).read()) as i32) } == {
-                                                ((if (i < length) {
-                                                    initial[((i).wrapping_rem(
-                                                        (::std::mem::size_of::<[i8; 5]>() as usize),
-                                                    ))
-                                                        as usize]
-                                                } else {
-                                                    character
-                                                })
-                                                    as i32)
+                                            ({
+                                                (((*s.borrow()).len() - 1)
+                                                    == (length).wrapping_add(count))
                                             })
                                         );
+                                        let mut data: Ptr<i8> = s.decay();
+                                        {
+                                            let mut i: usize = 0_usize;
+                                            'loop_: while (i < (length).wrapping_add(count)) {
+                                                'for_body: {
+                                                    assert!(
+                                                        ({ ((elem!(data, i).read()) as i32) } == {
+                                                            ((if (i < length) {
+                                                                initial[((i).wrapping_rem(
+                                                                    (::std::mem::size_of::<[i8; 5]>(
+                                                                    )
+                                                                        as usize),
+                                                                ))
+                                                                    as usize]
+                                                            } else {
+                                                                character
+                                                            })
+                                                                as i32)
+                                                        })
+                                                    );
+                                                }
+                                                i.prefix_inc();
+                                            }
+                                        }
+                                        assert!(
+                                            ({
+                                                (((elem!(data, ((*s.borrow()).len() - 1)).read())
+                                                    as i32)
+                                                    == 0)
+                                            })
+                                        );
+                                        cases.prefix_inc();
                                     }
-                                    i.prefix_inc();
+                                    shrink.prefix_inc();
                                 }
                             }
-                            assert!(
-                                ({
-                                    (((elem!(data, ((*s.borrow()).len() - 1)).read()) as i32) == 0)
-                                })
-                            );
-                            cases.prefix_inc();
                         }
-                        shrink.prefix_inc();
                     }
                 }
             }

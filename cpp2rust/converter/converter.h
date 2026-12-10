@@ -1487,11 +1487,6 @@ protected:
   // A pointer to the elements of the container arg.
   virtual std::string ConvertElementPtr(clang::Expr *arg);
 
-  enum class TemporaryLifetime {
-    kFullExpression,
-    kExtended,
-  };
-
   struct Temporary {
     std::string name;
     std::string binding;
@@ -1503,7 +1498,7 @@ protected:
   };
 
   Temporary CreateTemporary(clang::Expr *init, clang::QualType bound_type,
-                            TemporaryLifetime lifetime, bool place = false);
+                            bool place = false);
 
   virtual std::string TemporaryType(clang::QualType type);
 

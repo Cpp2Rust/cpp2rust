@@ -76,13 +76,15 @@ pub unsafe fn test_1() {
         (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue_const(),
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
-    'loop_: for __begin1 in Iterator::new(
-        CxxVector::begin((&mut v).bind_lvalue()),
-        CxxVector::end((&mut v).bind_lvalue()),
-    ) {
-        let f: *const p18_copy_insertable_only_Fixed =
-            &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
-        assert!((((*f).v) == (1)));
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxVector::begin((&mut v).bind_lvalue()),
+            CxxVector::end((&mut v).bind_lvalue()),
+        ) {
+            let f: *const p18_copy_insertable_only_Fixed =
+                &(*Indirection::indirection((__begin1).bind_lvalue_const()).as_ptr());
+            assert!((((*f).v) == (1)));
+        }
     }
     {
         let mut __tmp_2: p18_copy_insertable_only_Fixed;

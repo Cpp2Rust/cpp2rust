@@ -650,11 +650,13 @@ unsafe fn main_0() -> i32 {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
-                    'loop_: for __begin3 in
-                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                     {
-                        let mut k: i32 = (*(*__begin3));
-                        (*values.subscript(&k, || 0_i32)) = 42;
+                        'loop_: for __begin3 in
+                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
+                        {
+                            let mut k: i32 = (*(*__begin3));
+                            (*values.subscript(&k, || 0_i32)) = 42;
+                        }
                     }
                 }
                 let mut moved: i32 = 0;
@@ -733,18 +735,20 @@ unsafe fn main_0() -> i32 {
                         && (((r4.1) as i32) == (!(hit != 0) as i32)))
                         && (((r5.1) as i32) == (!(hit != 0) as i32))
                 );
-                'loop_: for __begin2 in
-                    Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                 {
-                    let mut k: i32 = (*(*__begin2));
-                    assert!(
-                        ((*values.subscript(&k, || 0_i32))
-                            == (if (hit != 0) {
-                                42
-                            } else {
-                                if ((k) == (4)) { 5 } else { 1 }
-                            }))
-                    );
+                    'loop_: for __begin2 in
+                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
+                    {
+                        let mut k: i32 = (*(*__begin2));
+                        assert!(
+                            ((*values.subscript(&k, || 0_i32))
+                                == (if (hit != 0) {
+                                    42
+                                } else {
+                                    if ((k) == (4)) { 5 } else { 1 }
+                                }))
+                        );
+                    }
                 }
             }
             hit.prefix_inc();
@@ -761,13 +765,16 @@ unsafe fn main_0() -> i32 {
                             let mut selected: Map<i32, (i32, Item)> = Map::new();
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
-                                'loop_: for __begin4 in Iterator::new(
-                                    keys.as_ptr(),
-                                    keys.as_ptr().offset((3_i64) as isize),
-                                ) {
-                                    let mut k: i32 = (*(*__begin4));
-                                    (*selected.subscript(&k, || <Item>::default_constructed()))
+                                {
+                                    'loop_: for __begin4 in Iterator::new(
+                                        keys.as_ptr(),
+                                        keys.as_ptr().offset((3_i64) as isize),
+                                    ) {
+                                        let mut k: i32 = (*(*__begin4));
+                                        (*selected
+                                            .subscript(&k, || <Item>::default_constructed()))
                                         .value = 42;
+                                    }
                                 }
                             }
                             let mut a: i32 = 0;
@@ -957,11 +964,13 @@ unsafe fn main_0() -> i32 {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
-                    'loop_: for __begin3 in
-                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((3_i64) as isize))
                     {
-                        let mut k: i32 = (*(*__begin3));
-                        (*values.subscript(&k, || 0_i32)) = 42;
+                        'loop_: for __begin3 in
+                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((3_i64) as isize))
+                        {
+                            let mut k: i32 = (*(*__begin3));
+                            (*values.subscript(&k, || 0_i32)) = 42;
+                        }
                     }
                 }
                 let mut before: i32 =
@@ -1177,11 +1186,13 @@ unsafe fn main_0() -> i32 {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
-                    'loop_: for __begin3 in
-                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                     {
-                        let mut k: i32 = (*(*__begin3));
-                        (*values.subscript(&k, || 0_i32)) = 42;
+                        'loop_: for __begin3 in
+                            Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
+                        {
+                            let mut k: i32 = (*(*__begin3));
+                            (*values.subscript(&k, || 0_i32)) = 42;
+                        }
                     }
                 }
                 let mut before: i32 =
@@ -1317,18 +1328,20 @@ unsafe fn main_0() -> i32 {
                         && (((deref.1) as i32) == (!(hit != 0) as i32)))
                         && (((indirect.1) as i32) == (!(hit != 0) as i32))
                 );
-                'loop_: for __begin2 in
-                    Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
                 {
-                    let mut k: i32 = (*(*__begin2));
-                    assert!(
-                        ((*values.subscript(&k, || 0_i32))
-                            == (if (hit != 0) {
-                                42
-                            } else {
-                                if ((k) == (2)) { 6 } else { 5 }
-                            }))
-                    );
+                    'loop_: for __begin2 in
+                        Iterator::new(keys.as_ptr(), keys.as_ptr().offset((6_i64) as isize))
+                    {
+                        let mut k: i32 = (*(*__begin2));
+                        assert!(
+                            ((*values.subscript(&k, || 0_i32))
+                                == (if (hit != 0) {
+                                    42
+                                } else {
+                                    if ((k) == (2)) { 6 } else { 5 }
+                                }))
+                        );
+                    }
                 }
                 {
                     let mut choose: i32 = 0;

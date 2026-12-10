@@ -397,12 +397,14 @@ pub unsafe fn test_16() {
 pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
     let list = (list.as_ptr() as *mut CxxInitializerList<Tracked>);
     let mut sum: i32 = 0;
-    'loop_: for __begin1 in Iterator::new(
-        CxxInitializerList::begin((list).bind_lvalue_const()),
-        CxxInitializerList::end((list).bind_lvalue_const()),
-    ) {
-        let tracked: *const Tracked = &(*(*__begin1));
-        sum += (*tracked).id;
+    {
+        'loop_: for __begin1 in Iterator::new(
+            CxxInitializerList::begin((list).bind_lvalue_const()),
+            CxxInitializerList::end((list).bind_lvalue_const()),
+        ) {
+            let tracked: *const Tracked = &(*(*__begin1));
+            sum += (*tracked).id;
+        }
     }
     return sum;
 }
@@ -2613,28 +2615,30 @@ impl p7_range_initializer_Holder {
 pub unsafe fn test_88() {
     reset_3();
     let mut sum: i32 = 0;
-    let mut __tmp_123: p7_range_initializer_Holder = ZeroInitialization::zero_init();
-    let mut __tmp_123_dtor = None;
-    let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(
-        &(*({
-            {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_123).tracked, 1);
-                (&raw mut (*&raw mut __tmp_123).values).write([2, 3]);
-            };
-            __tmp_123_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_123, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-            &mut __tmp_123
-        })),
-    ))
-    .values;
-    'loop_: for __begin1 in Iterator::new(
-        (*__range1).as_ptr(),
-        (*__range1).as_ptr().offset((2_i64) as isize),
-    ) {
-        let mut value: i32 = (*(*__begin1));
-        assert!(((count_4()) == (0)));
-        sum += value;
+    {
+        let mut __tmp_123: p7_range_initializer_Holder = ZeroInitialization::zero_init();
+        let mut __tmp_123_dtor = None;
+        let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(
+            &(*({
+                {
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_123).tracked, 1);
+                    (&raw mut (*&raw mut __tmp_123).values).write([2, 3]);
+                };
+                __tmp_123_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_123, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                &mut __tmp_123
+            })),
+        ))
+        .values;
+        'loop_: for __begin1 in Iterator::new(
+            (*__range1).as_ptr(),
+            (*__range1).as_ptr().offset((2_i64) as isize),
+        ) {
+            let mut value: i32 = (*(*__begin1));
+            assert!(((count_4()) == (0)));
+            sum += value;
+        }
     }
     assert!(
         (((sum) == (5)) && ((count_4()) == (1)))
@@ -2669,10 +2673,10 @@ pub unsafe fn values_in_89(
 pub unsafe fn test_90() {
     reset_3();
     let mut sum: i32 = 0;
-    let __range1: *const [i32; 2] = {
+    {
         let mut __tmp_124: p7_reference_argument_extended_Holder = ZeroInitialization::zero_init();
         let mut __tmp_124_dtor = None;
-        ({
+        let __range1: *const [i32; 2] = ({
             {
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_124).tracked, 1);
                 (&raw mut (*&raw mut __tmp_124).values).write([2, 3]);
@@ -2681,47 +2685,50 @@ pub unsafe fn test_90() {
                 Destructible::destroy(__p)
             }));
             values_in_89(&mut __tmp_124)
-        })
-    };
-    'loop_: for __begin1 in Iterator::new(
-        (*__range1).as_ptr(),
-        (*__range1).as_ptr().offset((2_i64) as isize),
-    ) {
-        let mut value: i32 = (*(*__begin1));
-        assert!(((count_4()) == (0)));
-        sum += value;
+        });
+        'loop_: for __begin1 in Iterator::new(
+            (*__range1).as_ptr(),
+            (*__range1).as_ptr().offset((2_i64) as isize),
+        ) {
+            let mut value: i32 = (*(*__begin1));
+            assert!(((count_4()) == (0)));
+            sum += value;
+        }
     }
     assert!(((sum) == (5)) && ((count_4()) == (1)));
 }
 pub unsafe fn test_91() {
     reset_3();
     let mut sum: i32 = 0;
-    let mut __tmp_126: [Tracked; 2] = ZeroInitialization::zero_init();
-    let mut __tmp_126_dtor = None;
-    let mut __tmp_125: CxxInitializerList<Tracked>;
-    let __range1: *mut CxxInitializerList<Tracked> = {
-        __tmp_125 = CxxInitializerList::new(
-            ({
-                {
-                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_126)[0], 1);
-                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_126)[1], 2);
-                };
-                __tmp_126_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_126, |__p| unsafe {
-                    Destructible::destroy(__p)
-                }));
-                &mut __tmp_126
-            } as *const Tracked),
-            2,
-        );
-        &mut __tmp_125
-    };
-    'loop_: for __begin1 in Iterator::new(
-        CxxInitializerList::begin((__range1).bind_lvalue_const()),
-        CxxInitializerList::end((__range1).bind_lvalue_const()),
-    ) {
-        let tracked: *const Tracked = &(*(*__begin1));
-        assert!(((count_4()) == (0)));
-        sum += (*tracked).id;
+    {
+        let mut __tmp_126: [Tracked; 2] = ZeroInitialization::zero_init();
+        let mut __tmp_126_dtor = None;
+        let mut __tmp_125: CxxInitializerList<Tracked>;
+        let __range1: *mut CxxInitializerList<Tracked> = {
+            __tmp_125 = CxxInitializerList::new(
+                ({
+                    {
+                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_126)[0], 1);
+                        Tracked::constructor_1(&raw mut (*&raw mut __tmp_126)[1], 2);
+                    };
+                    __tmp_126_dtor =
+                        Some(std::mem::DropGuard::new(&raw mut __tmp_126, |__p| unsafe {
+                            Destructible::destroy(__p)
+                        }));
+                    &mut __tmp_126
+                } as *const Tracked),
+                2,
+            );
+            &mut __tmp_125
+        };
+        'loop_: for __begin1 in Iterator::new(
+            CxxInitializerList::begin((__range1).bind_lvalue_const()),
+            CxxInitializerList::end((__range1).bind_lvalue_const()),
+        ) {
+            let tracked: *const Tracked = &(*(*__begin1));
+            assert!(((count_4()) == (0)));
+            sum += (*tracked).id;
+        }
     }
     assert!(((sum) == (3)) && ((count_4()) == (2)));
 }
@@ -2752,27 +2759,29 @@ pub unsafe fn values_of_92(
 pub unsafe fn test_94() {
     reset_3();
     let mut sum: i32 = 0;
-    let __range1: *const [i32; 2] = {
-        let mut __tmp_127: p7_parameter_object_not_extended_Holder =
-            ZeroInitialization::zero_init();
-        let mut __tmp_127_dtor = None;
-        ({
-            {
-                Tracked::constructor_1(&raw mut (*&raw mut __tmp_127).tracked, 1);
-            };
-            __tmp_127_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_127, |__p| unsafe {
-                Destructible::destroy(__p)
-            }));
-            values_of_92(ParameterObject::bind(&mut __tmp_127))
-        })
-    };
-    'loop_: for __begin1 in Iterator::new(
-        (*__range1).as_ptr(),
-        (*__range1).as_ptr().offset((2_i64) as isize),
-    ) {
-        let mut value: i32 = (*(*__begin1));
-        assert!(((count_4()) == (1)));
-        sum += value;
+    {
+        let __range1: *const [i32; 2] = {
+            let mut __tmp_127: p7_parameter_object_not_extended_Holder =
+                ZeroInitialization::zero_init();
+            let mut __tmp_127_dtor = None;
+            ({
+                {
+                    Tracked::constructor_1(&raw mut (*&raw mut __tmp_127).tracked, 1);
+                };
+                __tmp_127_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_127, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
+                values_of_92(ParameterObject::bind(&mut __tmp_127))
+            })
+        };
+        'loop_: for __begin1 in Iterator::new(
+            (*__range1).as_ptr(),
+            (*__range1).as_ptr().offset((2_i64) as isize),
+        ) {
+            let mut value: i32 = (*(*__begin1));
+            assert!(((count_4()) == (1)));
+            sum += value;
+        }
     }
     assert!(((sum) == (5)) && ((count_4()) == (1)));
 }
