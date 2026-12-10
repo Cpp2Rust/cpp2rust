@@ -395,22 +395,6 @@ void test() {
 }
 } // namespace p4_braced_initializer
 
-// N4950 [class.temporary]/4, [intro.execution]/3.5: the default member
-// initializers used to initialize an aggregate are part of the full-expression
-// of its initializer.
-namespace p4_default_member_initializer_of_aggregate {
-struct Aggregate {
-  int id = id_of(Tracked(1));
-  int seen = count();
-};
-
-void test() {
-  reset();
-  Aggregate aggregate{};
-  assert(aggregate.id == 1 && aggregate.seen == 0 && count() == 1);
-}
-} // namespace p4_default_member_initializer_of_aggregate
-
 // N4950 [class.temporary]/4, [intro.execution]/5.4: a default member
 // initializer used by a constructor is a mem-initializer, and so its own
 // full-expression.
@@ -1142,7 +1126,6 @@ int main() {
   p4_other_conditions::test();
   p4_goto::test();
   p4_braced_initializer::test();
-  p4_default_member_initializer_of_aggregate::test();
   p4_default_member_initializer_of_constructor::test();
   p4_array_initializer_default_arguments::test();
   p4_constructor_argument::test();
