@@ -11,33 +11,34 @@ pub fn test_0() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
+    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,
         |pairs| DefaultConstructible::default_constructor((pairs.clone()))
     );
     {
-        let __tmp_1: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        temporary!(__tmp_1: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(CxxVector::insert_rvalue(
                 (pairs.as_pointer()).bind_lvalue(),
-                ({
+                (temporary!(
+                    __tmp_0,
                     CopyConstructible::copy_constructor(
                         (__tmp_0.as_pointer()),
-                        ({
+                        (temporary!(
+                            __tmp_1,
                             (__tmp_1.as_pointer())
-                                .write(CxxVector::end((pairs.as_pointer()).bind_lvalue()));
-                            __tmp_1.as_pointer()
-                        })
-                        .bind_lvalue_const(),
-                    );
-                    __tmp_0.as_pointer()
-                })
+                                .write(CxxVector::end((pairs.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
                 .bind_parameter_object(),
                 (source.as_pointer()).bind_rvalue(),
             ));
@@ -63,6 +64,9 @@ pub fn test_1() {
         Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt())),
         Rc::new(RefCell::new(2)),
     )));
+    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     object!(
         pairs,
         CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>,

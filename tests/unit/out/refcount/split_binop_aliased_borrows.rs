@@ -20,9 +20,8 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let p: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind_lvalue(),
-    )));
+    object!(p, RandomAccessIterator<i32>, |p| (p.clone())
+        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize);
     Indirection::indirection((p.as_pointer()).bind_lvalue_const())
         .as_pointer()

@@ -23,11 +23,19 @@ unsafe fn main_0() -> i32 {
     ));
     object!(it, RandomAccessIterator<i32>, |it| (it)
         .write(CxxVector::begin((&mut vec_).bind_lvalue())));
-    ({
-        let mut _a0: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor((&raw mut _a0), (&mut it).bind_lvalue_const());
-        foo_0(ParameterObject::bind(&mut _a0))
-    });
+    {
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_0),
+                    (&mut it).bind_lvalue_const()
+                )
+            );
+            foo_0(ParameterObject::bind(&mut __tmp_0))
+        })
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

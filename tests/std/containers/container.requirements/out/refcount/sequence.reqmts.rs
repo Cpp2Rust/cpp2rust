@@ -54,7 +54,7 @@ operators!(
 );
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
-        Rc::new(RefCell::new(Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
@@ -62,40 +62,29 @@ pub fn test_0() {
         DefaultConstructible::default_constructor((longs.clone()))
     });
     {
-        let __tmp_1: Value<RandomAccessIterator<i64>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_0: Value<RandomAccessIterator<i64>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_2: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>>;
-        let __tmp_3: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>>;
+        temporary!(__tmp_1: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(CxxVector::insert_iterators(
                 (longs.as_pointer()).bind_lvalue(),
-                ({
+                (temporary!(
+                    __tmp_0,
                     CopyConstructible::copy_constructor(
                         (__tmp_0.as_pointer()),
-                        ({
+                        (temporary!(
+                            __tmp_1,
                             (__tmp_1.as_pointer())
-                                .write(CxxVector::end((longs.as_pointer()).bind_lvalue()));
-                            __tmp_1.as_pointer()
-                        })
-                        .bind_lvalue_const(),
-                    );
-                    __tmp_0.as_pointer()
-                })
+                                .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
                 .bind_parameter_object(),
-                ({
-                    __tmp_2 = Rc::new(RefCell::new(ratios.decay()));
-                    __tmp_2.as_pointer()
-                })
-                .bind_parameter_object(),
-                ({
-                    __tmp_3 = Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
-                    __tmp_3.as_pointer()
-                })
-                .bind_parameter_object(),
+                ((Rc::new(RefCell::new(ratios.decay()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new(ratios.decay().offset((2) as isize)))).as_pointer())
+                    .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     __return.write(
@@ -130,7 +119,7 @@ impl p38_insert_range_best_conversion_function_Level {
 }
 pub fn test_1() {
     let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =
-        Rc::new(RefCell::new(Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
@@ -138,40 +127,29 @@ pub fn test_1() {
         DefaultConstructible::default_constructor((ints.clone()))
     });
     {
-        let __tmp_5: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_4: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_6: Value<Ptr<p38_insert_range_best_conversion_function_Level>>;
-        let __tmp_7: Value<Ptr<p38_insert_range_best_conversion_function_Level>>;
+        temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(CxxVector::insert_iterators(
                 (ints.as_pointer()).bind_lvalue(),
-                ({
+                (temporary!(
+                    __tmp_2,
                     CopyConstructible::copy_constructor(
-                        (__tmp_4.as_pointer()),
-                        ({
-                            (__tmp_5.as_pointer())
-                                .write(CxxVector::end((ints.as_pointer()).bind_lvalue()));
-                            __tmp_5.as_pointer()
-                        })
-                        .bind_lvalue_const(),
-                    );
-                    __tmp_4.as_pointer()
-                })
+                        (__tmp_2.as_pointer()),
+                        (temporary!(
+                            __tmp_3,
+                            (__tmp_3.as_pointer())
+                                .write(CxxVector::end((ints.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
                 .bind_parameter_object(),
-                ({
-                    __tmp_6 = Rc::new(RefCell::new(levels.decay()));
-                    __tmp_6.as_pointer()
-                })
-                .bind_parameter_object(),
-                ({
-                    __tmp_7 = Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
-                    __tmp_7.as_pointer()
-                })
-                .bind_parameter_object(),
+                ((Rc::new(RefCell::new(levels.decay()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new(levels.decay().offset((2) as isize)))).as_pointer())
+                    .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     __return.write(

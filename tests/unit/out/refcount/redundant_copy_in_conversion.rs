@@ -6,14 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
-    let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(it));
+pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)>>) -> i32 {
+    let it = it.as_pointer();
     object!(
         cit,
         BidirectionalIterator<(Value<i32>, Value<i32>)>,
         |cit| CopyConstructible::copy_constructor(
             (cit.clone()),
-            (it.as_pointer()).bind_lvalue_const()
+            ((it).clone()).bind_lvalue_const()
         )
     );
     return if {
@@ -24,13 +24,13 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
                 __tmp_0,
                 CopyConstructible::copy_constructor(
                     (__tmp_0.as_pointer()),
-                    (it.as_pointer()).bind_lvalue_const()
+                    ((it).clone()).bind_lvalue_const()
                 )
             ))
             .bind_lvalue_const(),
         )
     } {
-        (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (*(*Indirection::indirection(((it).clone()).bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref())
@@ -55,18 +55,28 @@ fn main_0() -> i32 {
         }
         .write(1)
     };
-    let end: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
-        m.as_pointer()
-            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-    ));
-    let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
-        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))),) {
-            (__tmp_3,) => m
-                .as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&(__tmp_3).clone())),
+    object!(
+        end,
+        BidirectionalIterator<(Value<i32>, Value<i32>)>,
+        |end| (end.clone()).write(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
+        )
+    );
+    object!(
+        it0,
+        BidirectionalIterator<(Value<i32>, Value<i32>)>,
+        |it0| {
+            temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))),) {
+                (__tmp_3,) => {
+                    (it0.clone()).write(m.as_pointer().with(
+                        |__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&(__tmp_3).clone()),
+                    ))
+                }
+            }
         }
-    }));
+    );
     object!(
         const_it,
         BidirectionalIterator<(Value<i32>, Value<i32>)>,
@@ -93,17 +103,19 @@ fn main_0() -> i32 {
     } else {
         1
     };
-    r += ({
-        sink_0({
-            let __v: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            CopyConstructible::copy_constructor(
-                (__v.as_pointer()),
-                (it0.as_pointer()).bind_lvalue_const(),
+    {
+        temporary!(__tmp_6: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        r += ({
+            temporary!(
+                __tmp_6,
+                CopyConstructible::copy_constructor(
+                    (__tmp_6.as_pointer()),
+                    (it0.as_pointer()).bind_lvalue_const()
+                )
             );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            sink_0(ParameterObject::bind(__tmp_6.as_pointer()))
         })
-    });
+    };
     r += if Cpp17EqualityComparable::is_equal(
         (end.as_pointer()).bind_lvalue_const(),
         (end.as_pointer()).bind_lvalue_const(),
@@ -123,15 +135,15 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     object!(middle, RandomAccessIterator<u32>, |middle| {
-        temporary!(__tmp_6: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
             Addition::addition(
                 (middle.clone()),
                 (temporary!(
-                    __tmp_6 = Rc::new(RefCell::new(CxxVector::begin(
-                        (values.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_7,
+                    (__tmp_7.as_pointer())
+                        .write(CxxVector::begin((values.as_pointer()).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),

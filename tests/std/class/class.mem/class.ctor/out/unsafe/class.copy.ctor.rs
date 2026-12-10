@@ -10,7 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, Memberwise)]
+#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Constructors)]
 #[constructor(constructor_1, i32)]
@@ -49,30 +49,36 @@ pub unsafe fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) ->
     return (*Indirection::indirection((it).bind_lvalue_const()).as_ptr());
 }
 pub unsafe fn test_3() {
-    let mut source: CxxInitializerList<i32> = CxxInitializerList::new([1, 2, 3]);
+    temporary!(__tmp_0: [ i32 ; 3] = ZeroInitialization::zero_init());
+    let mut source: CxxInitializerList<i32> =
+        CxxInitializerList::new((temporary!(__tmp_0 = [1, 2, 3,]) as *const i32), 3);
     let mut moved: CxxInitializerList<i32> = source.clone();
     assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
-    object!(values, CxxVector<i32>, |values| {
-        let mut __tmp_0: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (values),
-            (({
-                __tmp_0 = CxxInitializerList::new([7, 8]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+    object!(values, CxxVector<i32>, |values| Constructor::constructor(
+        (values),
+        (
+            (&mut (CxxInitializerList::new((&mut ([7, 8,]) as *const i32), 2)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     object!(it, RandomAccessIterator<i32>, |it| (it)
         .write(CxxVector::begin((&mut values).bind_lvalue())));
-    assert!(
-        (({
-            let mut _it: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-            MoveConstructible::move_constructor((&raw mut _it), (&mut it).bind_rvalue());
-            read_by_value_2(ParameterObject::bind(&mut _it))
-        }) == (7))
-    );
+    {
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(
+                    __tmp_1,
+                    MoveConstructible::move_constructor(
+                        (&raw mut __tmp_1),
+                        (&mut it).bind_rvalue()
+                    )
+                );
+                read_by_value_2(ParameterObject::bind(&mut __tmp_1))
+            }) == (7))
+        )
+    };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     object!(moved_it, RandomAccessIterator<i32>, |moved_it| {
         MoveConstructible::move_constructor((moved_it), (&mut it).bind_rvalue())
@@ -86,6 +92,7 @@ pub static mut copies_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     TypeTraits,
     CppRecord,
     DefaultInitializable,
+    TriviallyDestructible,
     Memberwise,
     MoveConstructible,
     MoveAssignable,
@@ -112,14 +119,18 @@ impl p14_array_member_copied_elementwise_S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithArray {
     pub items: [p14_array_member_copied_elementwise_S; 2],
 }
 impl p14_array_member_copied_elementwise_WithArray {}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
+#[derive(
+    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
+)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct p14_array_member_copied_elementwise_WithGrid {
     pub grid: [[p14_array_member_copied_elementwise_S; 2]; 2],
@@ -207,9 +218,8 @@ pub unsafe fn test_6() {
     assert!(((grid_copy.grid[(0) as usize][(1) as usize].value) == (104)));
     assert!(((grid_copy.grid[(1) as usize][(0) as usize].value) == (105)));
     {
-        let mut __tmp_1: p14_array_member_copied_elementwise_WithArray =
-            ZeroInitialization::zero_init();
-        assert!(( ( (*{ <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_1, LvalueRef::bind(& source )) ; & mut __tmp_1 } ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
+        temporary!(__tmp_2: p14_array_member_copied_elementwise_WithArray = ZeroInitialization::zero_init());
+        assert!(( ( (*temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_2, LvalueRef::bind(& source )) ) ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8)));
 }

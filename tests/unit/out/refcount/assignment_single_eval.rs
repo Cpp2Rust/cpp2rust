@@ -2320,9 +2320,8 @@ pub fn test_stable_containers_58() {
         nested,
         indirect
     );
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind_lvalue(),
-    )));
+    object!(it, RandomAccessIterator<i32>, |it| (it.clone())
+        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
             Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()

@@ -40,15 +40,35 @@ fn main_0() -> i32 {
     .write(6);
     {
         'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-            CxxVector::end((v.as_pointer()).bind_lvalue()),
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
         ) {
             let v2: Ptr<CxxVector<i32>> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
             {
                 'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin(((v2).clone()).bind_lvalue()),
-                    CxxVector::end(((v2).clone()).bind_lvalue()),
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::begin(((v2).clone()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::end(((v2).clone()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
                 ) {
                     let i: Ptr<i32> =
                         Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
@@ -62,15 +82,35 @@ fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-            CxxVector::end((v.as_pointer()).bind_lvalue()),
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
         ) {
             let v2: Ptr<CxxVector<i32>> =
                 Indirection::indirection(((__begin1).clone()).bind_lvalue_const()).as_pointer();
             {
                 'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin(((v2).clone()).bind_lvalue()),
-                    CxxVector::end(((v2).clone()).bind_lvalue()),
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::begin(((v2).clone()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::end(((v2).clone()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
                 ) {
                     let mut i: i32 =
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())
@@ -83,8 +123,18 @@ fn main_0() -> i32 {
     }
     {
         'loop_: for __begin1 in Iterator::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-            CxxVector::end((v.as_pointer()).bind_lvalue()),
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            {
+                let __v: Value<RandomAccessIterator<CxxVector<i32>>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
         ) {
             object!(
                 v2,
@@ -98,8 +148,18 @@ fn main_0() -> i32 {
             );
             {
                 'loop_: for __begin2 in Iterator::new(
-                    CxxVector::begin((v2.as_pointer()).bind_lvalue()),
-                    CxxVector::end((v2.as_pointer()).bind_lvalue()),
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::begin((v2.as_pointer()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    {
+                        let __v: Value<RandomAccessIterator<i32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::end((v2.as_pointer()).bind_lvalue()));
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
                 ) {
                     let mut i: i32 =
                         (Indirection::indirection(((__begin2).clone()).bind_lvalue_const())

@@ -7,9 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn sink_0(mut it: BidirectionalIterator<(i32, i32)>) -> i32 {
+pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> i32 {
+    let it = (it.as_ptr() as *mut BidirectionalIterator<(i32, i32)>);
     object!(cit, BidirectionalIterator<(i32, i32)>, |cit| {
-        CopyConstructible::copy_constructor((cit), (&mut it).bind_lvalue_const())
+        CopyConstructible::copy_constructor((cit), (it).bind_lvalue_const())
     });
     return if {
         temporary!(__tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
@@ -17,15 +18,12 @@ pub unsafe fn sink_0(mut it: BidirectionalIterator<(i32, i32)>) -> i32 {
             (&mut cit).bind_lvalue_const(),
             (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (&mut it).bind_lvalue_const()
-                )
+                CopyConstructible::copy_constructor((&raw mut __tmp_0), (it).bind_lvalue_const())
             ))
             .bind_lvalue_const(),
         )
     } {
-        (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
+        (*Indirection::indirection((it).bind_lvalue_const()).as_ptr()).1
     } else {
         0
     };
@@ -40,8 +38,10 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
     (*m.subscript_move(&mut (0), || 0_i32)) = 1;
-    let mut end: BidirectionalIterator<(i32, i32)> = m.end();
-    let mut it0: BidirectionalIterator<(i32, i32)> = m.find(&0);
+    object!(end, BidirectionalIterator<(i32, i32)>, |end| (end)
+        .write(m.end()));
+    object!(it0, BidirectionalIterator<(i32, i32)>, |it0| (it0)
+        .write(m.find(&0)));
     object!(const_it, BidirectionalIterator<(i32, i32)>, |const_it| {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
@@ -63,11 +63,19 @@ unsafe fn main_0() -> i32 {
     } else {
         1
     };
-    r += sink_0({
-        let mut __v: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init();
-        CopyConstructible::copy_constructor((&raw mut __v), (&mut it0).bind_lvalue_const());
-        __v
-    });
+    {
+        temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        r += ({
+            temporary!(
+                __tmp_2,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_2),
+                    (&mut it0).bind_lvalue_const()
+                )
+            );
+            sink_0(ParameterObject::bind(&mut __tmp_2))
+        })
+    };
     r += if Cpp17EqualityComparable::is_equal(
         (&mut end).bind_lvalue_const(),
         (&mut end).bind_lvalue_const(),
@@ -85,9 +93,14 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(middle, RandomAccessIterator<u32>, |middle| {
+        temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         Addition::addition(
             (middle),
-            (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_lvalue_const(),
+            (temporary!(
+                __tmp_3,
+                (&raw mut __tmp_3).write(CxxVector::begin((&mut values).bind_lvalue()))
+            ))
+            .bind_lvalue_const(),
             (&1_isize).bind_lvalue_const(),
         )
     });

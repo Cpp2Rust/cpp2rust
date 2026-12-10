@@ -75,16 +75,42 @@ operators!(
 );
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
-    assert!(p1_2_reversed_operands_Meters::operator_eq(
-        &raw const three,
-        &mut 3,
-    ));
-    assert!(p1_2_reversed_operands_Meters::operator_eq(
-        &raw const three,
-        &mut 3,
-    ));
-    assert!(!(p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut 4,)));
-    assert!(!(p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut 4,)));
+    {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(__tmp_0 = 3);
+                p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_0)
+            })
+        )
+    };
+    {
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+        assert!(
+            ({
+                temporary!(__tmp_1 = 3);
+                p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_1)
+            })
+        )
+    };
+    {
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        assert!(
+            !({
+                temporary!(__tmp_2 = 4);
+                p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_2)
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
+        assert!(
+            !({
+                temporary!(__tmp_3 = 4);
+                p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_3)
+            })
+        )
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -116,102 +142,119 @@ operators!(
 );
 pub unsafe fn test_3() {
     object!(lengths, CxxVector<p1_different_types_Meters>, |lengths| {
-        let mut __tmp_4: CxxInitializerList<p1_different_types_Meters>;
         Constructor::constructor(
             (lengths),
-            (({
-                __tmp_4 = CxxInitializerList::new([
+            ((&mut (CxxInitializerList::new(
+                (&mut ([
                     p1_different_types_Meters { value: 1 },
                     p1_different_types_Meters { value: 2 },
                     p1_different_types_Meters { value: 3 },
-                ]);
-                &mut __tmp_4
-            })
-            .bind_parameter_object(),),
+                ]) as *const p1_different_types_Meters),
+                3,
+            )))
+                .bind_parameter_object(),),
         )
     });
     object!(
         found,
         RandomAccessIterator<p1_different_types_Meters>,
         |found| {
-            let mut __tmp_5: RandomAccessIterator<p1_different_types_Meters> =
-                ZeroInitialization::zero_init();
-            let mut __tmp_6: RandomAccessIterator<p1_different_types_Meters> =
-                ZeroInitialization::zero_init();
-            {
-                let __it = ({
-                    (&raw mut __tmp_5).write(CxxVector::begin((&mut lengths).bind_lvalue()));
-                    &mut __tmp_5
-                })
-                .bind_parameter_object()
-                .as_ptr();
-                let __last = ({
-                    (&raw mut __tmp_6).write(CxxVector::end((&mut lengths).bind_lvalue()));
-                    &mut __tmp_6
-                })
-                .bind_parameter_object()
-                .as_ptr();
-                while NotEqualComparable::is_not_equal(
-                    __it.bind_lvalue_const(),
-                    __last.bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
-                    (&2).bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+            temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+            temporary!(__tmp_7: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+            match ((temporary!(__tmp_5 = 2) as *const i32),) {
+                (__tmp_4,) => {
+                    let __it = (temporary!(
+                        __tmp_6,
+                        (&raw mut __tmp_6).write(CxxVector::begin((&mut lengths).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    let __last = (temporary!(
+                        __tmp_7,
+                        (&raw mut __tmp_7).write(CxxVector::end((&mut lengths).bind_lvalue()))
+                    ))
+                    .bind_parameter_object()
+                    .as_ptr();
+                    while NotEqualComparable::is_not_equal(
+                        __it.bind_lvalue_const(),
+                        __last.bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection(__it.bind_lvalue_const())
+                            .as_ptr()
+                            .bind_lvalue_const(),
+                        (&(*__tmp_4)).bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                    }
+                    MoveConstructible::move_constructor((found), __it.bind_rvalue());
                 }
-                MoveConstructible::move_constructor((found), __it.bind_rvalue());
             }
         }
     );
-    assert!(NotEqualComparable::is_not_equal(
-        (&mut found).bind_lvalue_const(),
-        (temporary!(RandomAccessIterator<p1_different_types_Meters>, |__this| {
-            (__this).write(CxxVector::end((&mut lengths).bind_lvalue()))
-        }))
-        .bind_lvalue_const()
-    ));
+    {
+        temporary!(__tmp_8: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        assert!(NotEqualComparable::is_not_equal(
+            (&mut found).bind_lvalue_const(),
+            (temporary!(
+                __tmp_8,
+                (&raw mut __tmp_8).write(CxxVector::end((&mut lengths).bind_lvalue()))
+            ))
+            .bind_lvalue_const()
+        ))
+    };
     assert!(
         (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
     );
     {
-        let mut __tmp_9: RandomAccessIterator<p1_different_types_Meters> =
-            ZeroInitialization::zero_init();
-        let mut __tmp_10: RandomAccessIterator<p1_different_types_Meters> =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_11: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
-            (temporary!(RandomAccessIterator<p1_different_types_Meters>, |__this| {
-                let __it = ({
-                    (&raw mut __tmp_9).write(CxxVector::begin((&mut lengths).bind_lvalue()));
-                    &mut __tmp_9
-                })
-                .bind_parameter_object()
-                .as_ptr();
-                let __last = ({
-                    (&raw mut __tmp_10).write(CxxVector::end((&mut lengths).bind_lvalue()));
-                    &mut __tmp_10
-                })
-                .bind_parameter_object()
-                .as_ptr();
-                while NotEqualComparable::is_not_equal(
-                    __it.bind_lvalue_const(),
-                    __last.bind_lvalue_const(),
-                ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
-                    (&7).bind_lvalue_const(),
-                ) {
-                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+            (temporary!(
+                __tmp_9,
+                match ((&mut (7) as *const i32),) {
+                    (__tmp_10,) => {
+                        {
+                            let __it = (temporary!(
+                                __tmp_11,
+                                (&raw mut __tmp_11)
+                                    .write(CxxVector::begin((&mut lengths).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_12,
+                                (&raw mut __tmp_12)
+                                    .write(CxxVector::end((&mut lengths).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            while NotEqualComparable::is_not_equal(
+                                __it.bind_lvalue_const(),
+                                __last.bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
+                                (&(*__tmp_10)).bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (&raw mut __tmp_9),
+                                __it.bind_rvalue(),
+                            );
+                        }
+                    }
                 }
-                MoveConstructible::move_constructor((__this), __it.bind_rvalue());
-            }))
+            ))
             .bind_lvalue_const(),
-            (temporary!(RandomAccessIterator<p1_different_types_Meters>, |__this| {
-                (__this).write(CxxVector::end((&mut lengths).bind_lvalue()))
-            }))
+            (temporary!(
+                __tmp_13,
+                (&raw mut __tmp_13).write(CxxVector::end((&mut lengths).bind_lvalue()))
+            ))
             .bind_lvalue_const()
         ))
     };

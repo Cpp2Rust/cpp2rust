@@ -36,21 +36,39 @@ unsafe fn main_0() -> i32 {
         let _dtor_ofs =
             std::mem::DropGuard::new(&raw mut ofs, |__p| unsafe { Destructible::destroy(__p) });
         {
-            let mut __tmp_0 = { RandomAccessIterator::Vec(str.as_mut_ptr()) };
-            let mut __tmp_1 = { RandomAccessIterator::Vec(str.as_mut_ptr().add(str.len() - 1)) };
-            let mut __tmp_2 = { &mut ofs };
-            let mut __it = (__tmp_0).clone();
-            let __out = &mut *__tmp_2;
-            let mut __bytes: Vec<u8> = Vec::new();
-            while NotEqualComparable::is_not_equal(
-                (&__it).bind_lvalue_const(),
-                (&__tmp_1).bind_lvalue_const(),
+            temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            match (
+                (temporary!(
+                    __tmp_1,
+                    (&raw mut __tmp_1).write(RandomAccessIterator::Vec(str.as_mut_ptr()))
+                ) as *mut RandomAccessIterator<libc::c_char>),
+                (temporary!(
+                    __tmp_3,
+                    (&raw mut __tmp_3).write(RandomAccessIterator::Vec(
+                        str.as_mut_ptr().add(str.len() - 1)
+                    ))
+                ) as *mut RandomAccessIterator<libc::c_char>),
+                { &mut ofs },
             ) {
-                __bytes.push(*Indirection::indirection((&__it).bind_lvalue_const()).as_ptr() as u8);
-                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                (__tmp_0, __tmp_2, mut __tmp_4) => {
+                    let __it = (__tmp_0).bind_parameter_object().as_ptr();
+                    let __last = (__tmp_2).bind_parameter_object().as_ptr();
+                    let __out = &mut *__tmp_4;
+                    let mut __bytes: Vec<u8> = Vec::new();
+                    while NotEqualComparable::is_not_equal(
+                        __it.bind_lvalue_const(),
+                        __last.bind_lvalue_const(),
+                    ) {
+                        __bytes.push(
+                            *Indirection::indirection(__it.bind_lvalue_const()).as_ptr() as u8
+                        );
+                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                    }
+                    __out.write_all(&__bytes);
+                    __tmp_4
+                }
             }
-            __out.write_all(&__bytes);
-            __tmp_2
         };
         write!(ofs, "{:}", 42,);
     }

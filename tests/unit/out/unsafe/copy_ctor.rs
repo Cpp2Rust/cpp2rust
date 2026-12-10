@@ -354,17 +354,31 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1)))
     );
     object!(range, CxxVector<Counted>, |range| {
-        Constructor::constructor((range), ());
-        CxxVector::<Counted, CxxStdAllocator<Counted>>::insert_iterators(
-            (range).bind_lvalue(),
-            CxxVector::<Counted, CxxStdAllocator<Counted>>::end((range).bind_lvalue()),
-            CxxVector::begin((&mut vec_).bind_lvalue()),
-            CxxVector::end((&mut vec_).bind_lvalue()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
-        );
+        temporary!(__tmp_1: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
+        {
+            Constructor::constructor((range), ());
+            let mut __pos =
+                CxxVector::<Counted, CxxStdAllocator<Counted>>::end((range).bind_lvalue());
+            CxxVector::<Counted, CxxStdAllocator<Counted>>::insert_iterators(
+                (range).bind_lvalue(),
+                ParameterObject::bind(&raw mut __pos),
+                (temporary!(
+                    __tmp_1,
+                    (&raw mut __tmp_1).write(CxxVector::begin((&mut vec_).bind_lvalue()))
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_2,
+                    (&raw mut __tmp_2).write(CxxVector::end((&mut vec_).bind_lvalue()))
+                ))
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Counted::constructor_2(__return, LvalueRef::bind(__arg0));
+                },
+            );
+        }
     });
     assert!(
         (((*CxxVector::element((&mut range).bind_lvalue(), 0_usize)).v) == (1))
@@ -375,10 +389,10 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut selfs).bind_lvalue(), 2_usize);
     {
-        temporary!(__tmp_1: SelfPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: SelfPtr = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut selfs).bind_lvalue(),
-            (temporary!(__tmp_1, SelfPtr::constructor_1(&raw mut __tmp_1))).bind_rvalue(),
+            (temporary!(__tmp_3, SelfPtr::constructor_1(&raw mut __tmp_3))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
@@ -398,10 +412,10 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::reserve((&mut temps).bind_lvalue(), 1_usize);
     {
-        temporary!(__tmp_2: Counted = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Counted = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut temps).bind_lvalue(),
-            (temporary!(__tmp_2, Counted::constructor_1(&raw mut __tmp_2, 30))).bind_rvalue(),
+            (temporary!(__tmp_4, Counted::constructor_1(&raw mut __tmp_4, 30))).bind_rvalue(),
         )
     };
     assert!(

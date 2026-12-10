@@ -28,19 +28,15 @@ pub unsafe fn test_1() {
     let cpair: *const p4_reference_const_cast_Pair = &pair;
     (*(&raw const (*cpair)).cast_mut()).x = 2;
     assert!(((pair.x) == (2)));
-    object!(vec_, CxxVector<i32>, |vec_| {
-        let mut __tmp_0: CxxInitializerList<i32>;
-        Constructor::constructor(
-            (vec_),
-            (({
-                __tmp_0 = CxxInitializerList::new([1]);
-                &mut __tmp_0
-            })
-            .bind_parameter_object(),),
+    object!(vec_, CxxVector<i32>, |vec_| Constructor::constructor(
+        (vec_),
+        (
+            (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))
+                .bind_parameter_object(),
         )
-    });
+    ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut 2).bind_rvalue());
+    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {

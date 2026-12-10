@@ -20,15 +20,19 @@ fn main_0() -> i32 {
     ));
     object!(it, RandomAccessIterator<i32>, |it| (it.clone())
         .write(CxxVector::begin((vec_.as_pointer()).bind_lvalue())));
-    ({
-        let _a0: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        CopyConstructible::copy_constructor(
-            (_a0.as_pointer()),
-            (it.as_pointer()).bind_lvalue_const(),
-        );
-        foo_0(ParameterObject::bind(_a0.as_pointer()))
-    });
+    {
+        temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_0,
+                CopyConstructible::copy_constructor(
+                    (__tmp_0.as_pointer()),
+                    (it.as_pointer()).bind_lvalue_const()
+                )
+            );
+            foo_0(ParameterObject::bind(__tmp_0.as_pointer()))
+        })
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -10,30 +10,30 @@ use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });
     {
-        let mut __tmp_1: RandomAccessIterator<(Option<Box<i32>>, i32)> =
-            ZeroInitialization::zero_init();
-        let mut __tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> =
-            ZeroInitialization::zero_init();
+        temporary!(__tmp_1: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
                 ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_rvalue(
                 (&mut pairs).bind_lvalue(),
-                ({
+                (temporary!(
+                    __tmp_0,
                     CopyConstructible::copy_constructor(
                         (&raw mut __tmp_0),
-                        ({
-                            (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()));
-                            &mut __tmp_1
-                        })
-                        .bind_lvalue_const(),
-                    );
-                    &mut __tmp_0
-                })
+                        (temporary!(
+                            __tmp_1,
+                            (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
                 .bind_parameter_object(),
                 (&mut source).bind_rvalue(),
             ));
@@ -52,6 +52,8 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
+    let _dtor_source =
+        std::mem::DropGuard::new(&raw mut source, |__p| unsafe { Destructible::destroy(__p) });
     object!(pairs, CxxVector<(Option<Box<i32>>, i32)>, |pairs| {
         DefaultConstructible::default_constructor((pairs))
     });

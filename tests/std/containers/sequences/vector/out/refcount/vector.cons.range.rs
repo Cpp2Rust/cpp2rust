@@ -51,17 +51,24 @@ pub fn test_2() {
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
     object!(v, CxxVector<Foo>, |v| {
-        DefaultConstructible::default_constructor((v.clone()));
-        CxxVector::insert_iterators(
-            (v.clone()).bind_lvalue(),
-            CxxVector::end((v.clone()).bind_lvalue()),
-            src.decay(),
-            src.decay().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
-        );
+        temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            DefaultConstructible::default_constructor((v.clone()));
+            let __pos: Value<RandomAccessIterator<Foo>> =
+                Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
+            CxxVector::insert_iterators(
+                (v.clone()).bind_lvalue(),
+                ParameterObject::bind(__pos.as_pointer()),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
+                (temporary!(__tmp_1 = Rc::new(RefCell::new(src.decay().offset((5) as isize)))))
+                    .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_1(__return.clone(), (__arg0.read()));
+                },
+            );
+        }
     });
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
@@ -89,19 +96,37 @@ pub fn test_3() {
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     moves_1.with(|rc| *rc.borrow_mut() = 0);
     object!(v, CxxVector<Foo>, |v| {
-        DefaultConstructible::default_constructor((v.clone()));
-        CxxVector::insert_iterators(
-            (v.clone()).bind_lvalue(),
-            CxxVector::end((v.clone()).bind_lvalue()),
-            src.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
-            src.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            },
-        );
+        temporary!(__tmp_2: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            DefaultConstructible::default_constructor((v.clone()));
+            let __pos: Value<RandomAccessIterator<Foo>> =
+                Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
+            CxxVector::insert_iterators(
+                (v.clone()).bind_lvalue(),
+                ParameterObject::bind(__pos.as_pointer()),
+                (temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(
+                        src.as_pointer()
+                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
+                    )
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(
+                        src.as_pointer()
+                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
+                    )
+                ))
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
+                },
+            );
+        }
     });
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
@@ -175,19 +200,31 @@ pub fn test_4() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
     object!(v, CxxVector<Foo>, |v| {
-        DefaultConstructible::default_constructor((v.clone()));
-        CxxVector::insert_iterators(
-            (v.clone()).bind_lvalue(),
-            CxxVector::end((v.clone()).bind_lvalue()),
-            (p10_input_iterators_Input { p: src.decay() }),
-            (p10_input_iterators_Input {
-                p: src.decay().offset((5) as isize),
-            }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return.clone(), (__arg0.read()));
-            },
-        );
+        temporary!(__tmp_4: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            DefaultConstructible::default_constructor((v.clone()));
+            let __pos: Value<RandomAccessIterator<Foo>> =
+                Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
+            CxxVector::insert_iterators(
+                (v.clone()).bind_lvalue(),
+                ParameterObject::bind(__pos.as_pointer()),
+                (temporary!(
+                    __tmp_4 = Rc::new(RefCell::new(p10_input_iterators_Input { p: src.decay() }))
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_5 = Rc::new(RefCell::new(p10_input_iterators_Input {
+                        p: src.decay().offset((5) as isize),
+                    }))
+                ))
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_1(__return.clone(), (__arg0.read()));
+                },
+            );
+        }
     });
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)

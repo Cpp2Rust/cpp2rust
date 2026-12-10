@@ -48,17 +48,23 @@ pub unsafe fn test_2() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
     object!(v, CxxVector<Foo>, |v| {
-        Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
-            (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
-            src.as_mut_ptr(),
-            src.as_mut_ptr().offset((5) as isize),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
-        );
+        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
+        {
+            Constructor::constructor((v), ());
+            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+                (v).bind_lvalue(),
+                ParameterObject::bind(&raw mut __pos),
+                (temporary!(__tmp_0 = src.as_mut_ptr())).bind_parameter_object(),
+                (temporary!(__tmp_1 = src.as_mut_ptr().offset((5) as isize)))
+                    .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_1(__return, (*__arg0));
+                },
+            );
+        }
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
@@ -84,17 +90,23 @@ pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) = 0;
     object!(v, CxxVector<Foo>, |v| {
-        Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
-            (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
-            src.begin(),
-            src.end(),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_2(__return, LvalueRef::bind(__arg0));
-            },
-        );
+        temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        {
+            Constructor::constructor((v), ());
+            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+                (v).bind_lvalue(),
+                ParameterObject::bind(&raw mut __pos),
+                (temporary!(__tmp_2, (&raw mut __tmp_2).write(src.begin())))
+                    .bind_parameter_object(),
+                (temporary!(__tmp_3, (&raw mut __tmp_3).write(src.end()))).bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_2(__return, LvalueRef::bind(__arg0));
+                },
+            );
+        }
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
@@ -161,21 +173,32 @@ pub unsafe fn test_4() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
     object!(v, CxxVector<Foo>, |v| {
-        Constructor::constructor((v), ());
-        CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
-            (v).bind_lvalue(),
-            CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue()),
-            (p10_input_iterators_Input {
-                p: src.as_mut_ptr(),
-            }),
-            (p10_input_iterators_Input {
-                p: src.as_mut_ptr().offset((5) as isize),
-            }),
-            |__dst, __src| {
-                let (__return, (__arg0,)) = (__dst, (__src,));
-                Foo::constructor_1(__return, (*__arg0));
-            },
-        );
+        temporary!(__tmp_4: p10_input_iterators_Input = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: p10_input_iterators_Input = ZeroInitialization::zero_init());
+        {
+            Constructor::constructor((v), ());
+            let mut __pos = CxxVector::<Foo, CxxStdAllocator<Foo>>::end((v).bind_lvalue());
+            CxxVector::<Foo, CxxStdAllocator<Foo>>::insert_iterators(
+                (v).bind_lvalue(),
+                ParameterObject::bind(&raw mut __pos),
+                (temporary!(
+                    __tmp_4 = p10_input_iterators_Input {
+                        p: src.as_mut_ptr(),
+                    }
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_5 = p10_input_iterators_Input {
+                        p: src.as_mut_ptr().offset((5) as isize),
+                    }
+                ))
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    Foo::constructor_1(__return, (*__arg0));
+                },
+            );
+        }
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
