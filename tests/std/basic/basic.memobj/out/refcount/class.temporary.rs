@@ -14,10 +14,10 @@ use std::rc::{Rc, Weak};
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Constructors)]
 #[constructor(constructor_1, Pointer<Const<i8 >>)]
-#[byte_size(32)]
+#[byte_size(24)]
 pub struct p4_pointer_into_argument_temporary_Text {
     #[offset(0)]
-    #[byte_size(32)]
+    #[byte_size(24)]
     pub chars: Vec<i8>,
 }
 impl p4_pointer_into_argument_temporary_Text {
