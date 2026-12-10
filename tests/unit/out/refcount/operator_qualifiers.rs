@@ -114,10 +114,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 S::operator_sub_5(
-                    {
-                        temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 10 })));
-                        __tmp_0.as_pointer()
-                    },
+                    temporary!(__tmp_0 = Rc::new(RefCell::new(S { v: 10 }))).as_pointer(),
                     1,
                 )
             }) == 8)
@@ -130,10 +127,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 S::operator_mul_7(
-                    {
-                        temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 10 })));
-                        __tmp_1.as_pointer()
-                    },
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 10 }))).as_pointer(),
                     3,
                 )
             }) == 60)

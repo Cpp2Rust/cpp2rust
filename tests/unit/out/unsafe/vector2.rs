@@ -11,14 +11,7 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     let v3 = (v3.as_ptr() as *mut CxxVector<i32>);
     {
         temporary!(__tmp_0: i32 );
-        CxxVector::push_back_rvalue(
-            (v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 20);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
-        )
+        CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_0 = 20)).bind_rvalue())
     };
     let mut x: i32 = 0_i32;
     object!(v2, CxxVector<i32>, |v2| {
@@ -29,33 +22,21 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 0)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = 1);
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = 1)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = 3);
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = 3)).bind_rvalue(),
         )
     };
     x = (*CxxVector::element((v).bind_lvalue(), 2_usize));
@@ -78,14 +59,7 @@ pub unsafe fn fn_0(v: *mut CxxVector<i32>, v3: ParameterObject<CxxVector<i32>>) 
     assert!(((*CxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
     {
         temporary!(__tmp_4: i32 );
-        CxxVector::push_back_rvalue(
-            (v).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = 20);
-                &mut __tmp_4
-            })
-            .bind_rvalue(),
-        )
+        CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_4 = 20)).bind_rvalue())
     };
 }
 pub fn main() {
@@ -105,55 +79,35 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_5 = 4);
-                &mut __tmp_5
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_5 = 4)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_6 = 5);
-                &mut __tmp_6
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_6 = 5)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_7: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_7 = 6);
-                &mut __tmp_7
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_7 = 6)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_8: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_8 = 8);
-                &mut __tmp_8
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_8 = 8)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_9: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_9 = 9);
-                &mut __tmp_9
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_9 = 9)).bind_rvalue(),
         )
     };
     {

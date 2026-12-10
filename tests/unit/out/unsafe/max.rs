@@ -209,14 +209,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: Bag  = ZeroInitialization::zero_init());
         assert!(
             (((*match (
-                ({
-                    temporary!(__tmp_5, make_5(&raw mut __tmp_5, 1,));
-                    &mut __tmp_5
-                } as *const Bag),
-                ({
-                    temporary!(__tmp_7, make_5(&raw mut __tmp_7, 2,));
-                    &mut __tmp_7
-                } as *const Bag),
+                (temporary!(__tmp_5, make_5(&raw mut __tmp_5, 1,)) as *const Bag),
+                (temporary!(__tmp_7, make_5(&raw mut __tmp_7, 2,)) as *const Bag),
             ) {
                 (__tmp_4, __tmp_6) => {
                     {
@@ -235,14 +229,8 @@ unsafe fn main_0() -> i32 {
             })
             .n) == (2))
                 && (((*match (
-                    ({
-                        temporary!(__tmp_9, make_5(&raw mut __tmp_9, 1,));
-                        &mut __tmp_9
-                    } as *const Bag),
-                    ({
-                        temporary!(__tmp_11, make_5(&raw mut __tmp_11, 2,));
-                        &mut __tmp_11
-                    } as *const Bag),
+                    (temporary!(__tmp_9, make_5(&raw mut __tmp_9, 1,)) as *const Bag),
+                    (temporary!(__tmp_11, make_5(&raw mut __tmp_11, 2,)) as *const Bag),
                 ) {
                     (__tmp_8, __tmp_10) => {
                         {
@@ -273,11 +261,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_14: u64 );
                     largest = (({
                         temporary!(__tmp_14 = (largest as u64));
-                        (*match (({
-                            temporary!(__tmp_13 = (size_of_2(i,) as u64));
-                            &mut __tmp_13
-                        } as *const u64),)
-                        {
+                        (*match ((temporary!(__tmp_13 = (size_of_2(i,) as u64)) as *const u64),) {
                             (__tmp_12,) => {
                                 let __a: *const _ = &mut __tmp_14;
                                 let __b: *const _ = __tmp_12;

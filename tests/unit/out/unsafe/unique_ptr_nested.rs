@@ -62,21 +62,11 @@ unsafe fn main_0() -> i32 {
     .y));
     let mut a: Option<Box<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_0 = 100);
-                &mut __tmp_0
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_0 = 100))))
     };
     let mut b: Option<Box<i32>> = {
         temporary!(__tmp_1: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_1 = 0))))
     };
     (*b.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a

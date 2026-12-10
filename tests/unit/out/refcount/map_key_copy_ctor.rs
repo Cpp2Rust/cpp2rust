@@ -99,16 +99,12 @@ fn main_0() -> i32 {
         ok = {
             ((ok as i32)
                 & (((*(*Indirection::indirection(
-                    ({
-                        temporary!(
-                            __tmp_3 = Rc::new(RefCell::new(m.as_pointer().with(
-                                |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
-                                    __m.find(&a.as_pointer())
-                                }
-                            )))
-                        );
-                        __tmp_3.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_3 = Rc::new(RefCell::new(m.as_pointer().with(
+                            |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer())
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )
                 .as_pointer()
@@ -137,22 +133,14 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     {
         temporary!(__tmp_5: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ({
-            temporary!(__tmp_5, ({ make_key_3(__tmp_5.as_pointer(), 4,) }));
-            __tmp_5.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_5, ({ make_key_3(__tmp_5.as_pointer(), 4,) })).as_pointer(),) {
             (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
         }
         .write(40)
     };
     {
         temporary!(__tmp_7: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ({
-            temporary!(__tmp_7, ({ make_key_3(__tmp_7.as_pointer(), 4,) }));
-            __tmp_7.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_7, ({ make_key_3(__tmp_7.as_pointer(), 4,) })).as_pointer(),) {
             (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_i32) }),
         }
         .write(41)
@@ -182,15 +170,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_11: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
         {
             match ((*Indirection::indirection(
-                ({
-                    temporary!(
-                        __tmp_11 = Rc::new(RefCell::new(
-                            m.as_pointer()
-                                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                        ))
-                    );
-                    __tmp_11.as_pointer()
-                })
+                (temporary!(
+                    __tmp_11 = Rc::new(RefCell::new(
+                        m.as_pointer()
+                            .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
+                    ))
+                )
+                .as_pointer())
                 .bind_lvalue_const(),
             )
             .as_pointer()
@@ -217,15 +203,13 @@ fn main_0() -> i32 {
     let mut first: Ptr<Key> = {
         temporary!(__tmp_13: Value<BidirectionalIterator<(Value<Key>, Value<i32>)> >);
         ((*Indirection::indirection(
-            ({
-                temporary!(
-                    __tmp_13 = Rc::new(RefCell::new(
-                        m.as_pointer()
-                            .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                    ))
-                );
-                __tmp_13.as_pointer()
-            })
+            (temporary!(
+                __tmp_13 = Rc::new(RefCell::new(
+                    m.as_pointer()
+                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
+                ))
+            )
+            .as_pointer())
             .bind_lvalue_const(),
         )
         .as_pointer()
@@ -236,11 +220,7 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_15: Value<Key > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ({
-            temporary!(__tmp_15, Key::constructor_1(__tmp_15.as_pointer(), 0));
-            __tmp_15.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_15, Key::constructor_1(__tmp_15.as_pointer(), 0)).as_pointer(),) {
             (__tmp_14,) => ({ (*m.borrow_mut()).subscript_move(__tmp_14, || 0_i32) }),
         }
         .write(0)
@@ -252,16 +232,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & (({
                     ((*Indirection::indirection(
-                        ({
-                            temporary!(
-                                __tmp_16 = Rc::new(RefCell::new(m.as_pointer().with(
-                                    |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
-                                        __m.find(&a.as_pointer())
-                                    }
-                                )))
-                            );
-                            __tmp_16.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_16 = Rc::new(RefCell::new(m.as_pointer().with(
+                                |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
+                                    __m.find(&a.as_pointer())
+                                }
+                            )))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )
                     .as_pointer()
@@ -303,15 +281,13 @@ fn main_0() -> i32 {
                 & ((Map::erase_key(
                     m.as_pointer(),
                     &(*Indirection::indirection(
-                        ({
-                            temporary!(
-                                __tmp_18 =
-                                    Rc::new(RefCell::new(m.as_pointer().with(
-                                        |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()
-                                    )))
-                            );
-                            __tmp_18.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_18 = Rc::new(RefCell::new(
+                                m.as_pointer()
+                                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
+                            ))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )
                     .as_pointer()

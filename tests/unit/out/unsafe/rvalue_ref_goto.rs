@@ -18,10 +18,7 @@ unsafe fn main_0() -> i32 {
     let mut r: *mut i32 = <*mut i32>::default();
     goto_block!({
         '__entry: {
-            r = {
-                temporary!(__tmp_0 = 5);
-                &mut __tmp_0
-            };
+            r = temporary!(__tmp_0 = 5);
             goto!('body);
         }
         'body: {

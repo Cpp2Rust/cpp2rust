@@ -173,36 +173,19 @@ pub unsafe fn test_6() {
     assert!(((converted.value) == (15)));
     {
         temporary!(__tmp_0: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
-        assert!(
-            (((*{
-                temporary!(__tmp_0, pick_4(&raw mut __tmp_0, true,));
-                &mut __tmp_0
-            })
-            .value)
-                == (1))
-        )
+        assert!((((*temporary!(__tmp_0, pick_4(&raw mut __tmp_0, true,))).value) == (1)))
     };
     {
         temporary!(__tmp_1: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
-        assert!(
-            (((*{
-                temporary!(__tmp_1, pick_4(&raw mut __tmp_1, false,));
-                &mut __tmp_1
-            })
-            .value)
-                == (2))
-        )
+        assert!((((*temporary!(__tmp_1, pick_4(&raw mut __tmp_1, false,))).value) == (2)))
     };
     {
         temporary!(__tmp_2: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_2,
-                    p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_2, true)
-                );
-                &mut __tmp_2
-            })
+            (((*temporary!(
+                __tmp_2,
+                p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_2, true)
+            ))
             .held
             .value)
                 == (3))
@@ -211,13 +194,10 @@ pub unsafe fn test_6() {
     {
         temporary!(__tmp_3: p7_1_class_prvalue_operands_Holder  = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_3,
-                    p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_3, false)
-                );
-                &mut __tmp_3
-            })
+            (((*temporary!(
+                __tmp_3,
+                p7_1_class_prvalue_operands_Holder::constructor_1(&raw mut __tmp_3, false)
+            ))
             .held
             .value)
                 == (4))
@@ -242,17 +222,14 @@ pub unsafe fn test_6() {
     {
         temporary!(__tmp_5: p7_1_class_prvalue_operands_S  = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_5,
-                    if yes {
-                        make_3(&raw mut __tmp_5, 18);
-                    } else {
-                        p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_5, 19);
-                    }
-                );
-                &mut __tmp_5
-            })
+            (((*temporary!(
+                __tmp_5,
+                if yes {
+                    make_3(&raw mut __tmp_5, 18);
+                } else {
+                    p7_1_class_prvalue_operands_S::constructor_1(&raw mut __tmp_5, 19);
+                }
+            ))
             .value)
                 == (18))
         )

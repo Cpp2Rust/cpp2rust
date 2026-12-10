@@ -29,18 +29,12 @@ pub unsafe fn make_0(__return: *mut Outer) {
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
-                (({
-                    temporary!(
-                        __tmp_0 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_1 = [1, 2, 3, 4,]);
-                                &mut __tmp_1
-                            } as *const i32),
-                            4
-                        )
-                    );
-                    &mut __tmp_0
-                })
+                ((temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        (temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32),
+                        4
+                    )
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -72,13 +66,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: Outer  = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
-            LvalueRef::bind(
-                &(*({
-                    temporary!(__tmp_2, make_0(&raw mut __tmp_2,));
-                    &mut __tmp_2
-                }))
-                .values,
-            ),
+            LvalueRef::bind(&(*(temporary!(__tmp_2, make_0(&raw mut __tmp_2,)))).values),
         )
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last));

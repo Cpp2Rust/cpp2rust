@@ -100,11 +100,9 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Bar > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ({
-                temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2));
-                __tmp_0.as_pointer()
-            }
-            .with(|__s| __s.v)
+            (temporary!(__tmp_0, Bar::constructor_1(__tmp_0.as_pointer(), 2))
+                .as_pointer()
+                .with(|__s| __s.v)
                 == 2)
         )
     };

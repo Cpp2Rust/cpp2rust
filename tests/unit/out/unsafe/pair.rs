@@ -16,35 +16,19 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p1: (f64, i32) = {
         temporary!(__tmp_0: i32 );
-        (
-            ((*{
-                temporary!(__tmp_0 = 1);
-                &mut __tmp_0
-            }) as f64),
-            2,
-        )
+        (((*temporary!(__tmp_0 = 1)) as f64), 2)
     };
     assert!(((p1.0) == (1_f64)));
     assert!(((p1.1) == (2)));
     let mut p2: (f64, i32) = {
         temporary!(__tmp_1: i32 );
-        (
-            ((*{
-                temporary!(__tmp_1 = 3);
-                &mut __tmp_1
-            }) as f64),
-            4,
-        )
+        (((*temporary!(__tmp_1 = 3)) as f64), 4)
     };
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
     object!(p3, (f64, i32), |p3| {
         temporary!(__tmp_3: (i32, i32) );
-        match (({
-            temporary!(__tmp_3 = (5, 6));
-            &mut __tmp_3
-        } as *mut (i32, i32)),)
-        {
+        match ((temporary!(__tmp_3 = (5, 6)) as *mut (i32, i32)),) {
             (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_2).0,));
@@ -71,10 +55,8 @@ unsafe fn main_0() -> i32 {
         match (
             (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
                 as *mut (*const i32, u64)),
-            ({
-                temporary!(__tmp_6 = (arr.as_ptr().offset((1) as isize), n));
-                &mut __tmp_6
-            } as *mut (*const i32, u32)),
+            (temporary!(__tmp_6 = (arr.as_ptr().offset((1) as isize), n))
+                as *mut (*const i32, u32)),
         ) {
             (__tmp_4, __tmp_5) => {
                 {
@@ -132,14 +114,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_7: i32 );
         temporary!(__tmp_8: i32 );
         (
-            ((*{
-                temporary!(__tmp_7 = 1);
-                &mut __tmp_7
-            }) as i64),
-            ((*{
-                temporary!(__tmp_8 = 2);
-                &mut __tmp_8
-            }) as i64),
+            ((*temporary!(__tmp_7 = 1)) as i64),
+            ((*temporary!(__tmp_8 = 2)) as i64),
         )
     };
     let mut narrow: (i32, i32) = (3, 4);

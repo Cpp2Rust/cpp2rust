@@ -367,11 +367,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: SelfPtr  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut selfs).bind_lvalue(),
-            ({
-                temporary!(__tmp_1, SelfPtr::constructor_1(&raw mut __tmp_1));
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1, SelfPtr::constructor_1(&raw mut __tmp_1))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
@@ -394,11 +390,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: Counted  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut temps).bind_lvalue(),
-            ({
-                temporary!(__tmp_2, Counted::constructor_1(&raw mut __tmp_2, 30));
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2, Counted::constructor_1(&raw mut __tmp_2, 30))).bind_rvalue(),
         )
     };
     assert!(

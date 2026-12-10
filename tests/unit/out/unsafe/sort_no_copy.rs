@@ -208,13 +208,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_1 = 2);
-                        &mut __tmp_1
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_1 = 2)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -230,13 +224,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_2 = 7);
-                        &mut __tmp_2
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_2 = 7)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -252,13 +240,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_3 = 1);
-                        &mut __tmp_3
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_3 = 1)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -274,13 +256,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_4 = 8);
-                        &mut __tmp_4
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_4 = 8)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -431,11 +407,8 @@ unsafe fn main_0() -> i32 {
                     let mut __v: RandomAccessIterator<Tracked> = ZeroInitialization::zero_init();
                     Addition::addition(
                         (&raw mut __v),
-                        ({
-                            temporary!(__tmp_9 = CxxVector::begin((&mut vec_).bind_lvalue()));
-                            &mut __tmp_9
-                        })
-                        .bind_lvalue_const(),
+                        (temporary!(__tmp_9 = CxxVector::begin((&mut vec_).bind_lvalue())))
+                            .bind_lvalue_const(),
                         (&1_isize).bind_lvalue_const(),
                     );
                     __v
@@ -492,13 +465,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_11 = 1);
-                        &mut __tmp_11
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_11 = 1)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -514,13 +481,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_12 = 2);
-                        &mut __tmp_12
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_12 = 2)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -536,13 +497,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_13 = 3);
-                        &mut __tmp_13
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_13 = 3)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -603,13 +558,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_15 = 4);
-                        &mut __tmp_15
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_15 = 4)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -626,13 +575,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_16 = 5);
-                        &mut __tmp_16
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_16 = 5)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -649,13 +592,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_17 = 6);
-                        &mut __tmp_17
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_17 = 6)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -721,44 +658,35 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_23: RandomAccessIterator<Bag> );
         temporary!(__tmp_22: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
-            ({
-                temporary!(
-                    __tmp_19 = {
-                        let mut __tmp_20 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
-                        let mut __tmp_21 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
-                        let mut __it = (__tmp_20).clone();
-                        while NotEqualComparable::is_not_equal(
-                            (&__it).bind_lvalue_const(),
-                            (&__tmp_21).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            (&bags[(1) as usize]).bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                        }
-                        __it
+            (temporary!(
+                __tmp_19 = {
+                    let mut __tmp_20 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
+                    let mut __tmp_21 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
+                    let mut __it = (__tmp_20).clone();
+                    while NotEqualComparable::is_not_equal(
+                        (&__it).bind_lvalue_const(),
+                        (&__tmp_21).bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection((&__it).bind_lvalue_const())
+                            .as_ptr()
+                            .bind_lvalue_const(),
+                        (&bags[(1) as usize]).bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
-                );
-                &mut __tmp_19
-            })
+                    __it
+                }
+            ))
             .bind_lvalue_const(),
-            ({
-                temporary!(
-                    __tmp_22,
-                    Addition::addition(
-                        (&raw mut __tmp_22),
-                        ({
-                            temporary!(__tmp_23 = CxxVector::begin((&mut bag_vec).bind_lvalue()));
-                            &mut __tmp_23
-                        })
+            (temporary!(
+                __tmp_22,
+                Addition::addition(
+                    (&raw mut __tmp_22),
+                    (temporary!(__tmp_23 = CxxVector::begin((&mut bag_vec).bind_lvalue())))
                         .bind_lvalue_const(),
-                        (&1_isize).bind_lvalue_const()
-                    )
-                );
-                &mut __tmp_22
-            })
+                    (&1_isize).bind_lvalue_const()
+                )
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -767,59 +695,50 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_28: RandomAccessIterator<Bag> );
         temporary!(__tmp_27: RandomAccessIterator<Bag>  = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
-            ({
-                temporary!(
-                    __tmp_24 = {
-                        let mut __tmp_25 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
-                        let mut __tmp_26 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
-                        let mut __best = copy_constructed(&raw const __tmp_25);
-                        if NotEqualComparable::is_not_equal(
-                            (&__tmp_25).bind_lvalue_const(),
+            (temporary!(
+                __tmp_24 = {
+                    let mut __tmp_25 = { CxxVector::begin((&mut bag_vec).bind_lvalue()) };
+                    let mut __tmp_26 = { CxxVector::end((&mut bag_vec).bind_lvalue()) };
+                    let mut __best = copy_constructed(&raw const __tmp_25);
+                    if NotEqualComparable::is_not_equal(
+                        (&__tmp_25).bind_lvalue_const(),
+                        (&__tmp_26).bind_lvalue_const(),
+                    ) {
+                        let mut __it = (__tmp_25).clone();
+                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                        while NotEqualComparable::is_not_equal(
+                            (&__it).bind_lvalue_const(),
                             (&__tmp_26).bind_lvalue_const(),
                         ) {
-                            let mut __it = (__tmp_25).clone();
-                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                            while NotEqualComparable::is_not_equal(
-                                (&__it).bind_lvalue_const(),
-                                (&__tmp_26).bind_lvalue_const(),
+                            if LessThanComparable::is_less(
+                                Indirection::indirection((&__best).bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
+                                Indirection::indirection((&__it).bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
                             ) {
-                                if LessThanComparable::is_less(
-                                    Indirection::indirection((&__best).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                    Indirection::indirection((&__it).bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
-                                ) {
-                                    CopyAssignable::copy_assign(
-                                        &raw mut __best,
-                                        (&raw const __it).bind_lvalue_const(),
-                                    );
-                                }
-                                PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
+                                CopyAssignable::copy_assign(
+                                    &raw mut __best,
+                                    (&raw const __it).bind_lvalue_const(),
+                                );
                             }
+                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                         }
-                        __best
                     }
-                );
-                &mut __tmp_24
-            })
+                    __best
+                }
+            ))
             .bind_lvalue_const(),
-            ({
-                temporary!(
-                    __tmp_27,
-                    Addition::addition(
-                        (&raw mut __tmp_27),
-                        ({
-                            temporary!(__tmp_28 = CxxVector::begin((&mut bag_vec).bind_lvalue()));
-                            &mut __tmp_28
-                        })
+            (temporary!(
+                __tmp_27,
+                Addition::addition(
+                    (&raw mut __tmp_27),
+                    (temporary!(__tmp_28 = CxxVector::begin((&mut bag_vec).bind_lvalue())))
                         .bind_lvalue_const(),
-                        (&2_isize).bind_lvalue_const()
-                    )
-                );
-                &mut __tmp_27
-            })
+                    (&2_isize).bind_lvalue_const()
+                )
+            ))
             .bind_lvalue_const()
         ))
     };
@@ -859,11 +778,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_29: BidirectionalIterator<(Bag, i32)> );
         assert!(
             (((*Indirection::indirection(
-                ({
-                    temporary!(__tmp_29 = bag_map.find(&bags[(2) as usize]));
-                    &mut __tmp_29
-                })
-                .bind_lvalue_const()
+                (temporary!(__tmp_29 = bag_map.find(&bags[(2) as usize]))).bind_lvalue_const()
             )
             .as_ptr())
             .1) == (2))
@@ -873,16 +788,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_30: BidirectionalIterator<(Bag, i32)> );
         temporary!(__tmp_31: BidirectionalIterator<(Bag, i32)> );
         assert!(Cpp17EqualityComparable::is_equal(
-            ({
-                temporary!(__tmp_30 = bag_map.find(&bags[(1) as usize]));
-                &mut __tmp_30
-            })
-            .bind_lvalue_const(),
-            ({
-                temporary!(__tmp_31 = bag_map.end());
-                &mut __tmp_31
-            })
-            .bind_lvalue_const()
+            (temporary!(__tmp_30 = bag_map.find(&bags[(1) as usize]))).bind_lvalue_const(),
+            (temporary!(__tmp_31 = bag_map.end())).bind_lvalue_const()
         ))
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -894,13 +801,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();
-                MoveOnly::constructor_1(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_32 = 3);
-                        &mut __tmp_32
-                    }),
-                );
+                MoveOnly::constructor_1(&raw mut __v, (*temporary!(__tmp_32 = 3)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -916,13 +817,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();
-                MoveOnly::constructor_1(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_33 = 1);
-                        &mut __tmp_33
-                    }),
-                );
+                MoveOnly::constructor_1(&raw mut __v, (*temporary!(__tmp_33 = 1)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -938,13 +833,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: MoveOnly = {
                 let mut __v: MoveOnly = ZeroInitialization::zero_init();
-                MoveOnly::constructor_1(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_34 = 2);
-                        &mut __tmp_34
-                    }),
-                );
+                MoveOnly::constructor_1(&raw mut __v, (*temporary!(__tmp_34 = 2)));
                 __v
             };
             let __elem = CxxVector::emplace_back(

@@ -9,10 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn foo_0() -> Ptr<i32> {
     {
         temporary!(__tmp_0: Value<i32 >);
-        return {
-            temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
-            __tmp_0.as_pointer()
-        };
+        return temporary!(__tmp_0 = Rc::new(RefCell::new(5))).as_pointer();
     };
 }
 pub fn main() {

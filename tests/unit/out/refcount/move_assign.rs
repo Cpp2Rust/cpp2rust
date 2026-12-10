@@ -112,11 +112,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_3, MoveOnly::constructor_1(__tmp_3.as_pointer(), 7));
-                __tmp_3.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3, MoveOnly::constructor_1(__tmp_3.as_pointer(), 7)).as_pointer())
+                .bind_rvalue(),
         )
     };
     object!(d, MoveOnly::constructor_1(8));

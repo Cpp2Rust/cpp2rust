@@ -33,16 +33,13 @@ impl Default for S {
                 k: {
                     temporary!(__tmp_0: FnPtr<fn() -> i32 > );
                     (({
-                        (*{
-                            temporary!(
-                                __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                    {
-                                        return 3;
-                                    }
-                                })
-                            );
-                            &mut __tmp_0
-                        })
+                        (*temporary!(
+                            __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                {
+                                    return 3;
+                                }
+                            })
+                        ))
                         .call()
                     }) + 1)
                 },
@@ -56,26 +53,23 @@ thread_local!(
             ({
                 temporary!(__tmp_1: FnPtr<fn() -> i32 > );
                 ({
-                    (*{
-                        temporary!(
-                            __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                    (*temporary!(
+                        __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                            {
+                                let mut s: i32 = 0;
                                 {
-                                    let mut s: i32 = 0;
-                                    {
-                                        let mut i: i32 = 1;
-                                        'loop_: while (i <= 4) {
-                                            'for_body: {
-                                                s += i;
-                                            }
-                                            i.postfix_inc();
+                                    let mut i: i32 = 1;
+                                    'loop_: while (i <= 4) {
+                                        'for_body: {
+                                            s += i;
                                         }
+                                        i.postfix_inc();
                                     }
-                                    return s;
                                 }
-                            })
-                        );
-                        &mut __tmp_1
-                    })
+                                return s;
+                            }
+                        })
+                    ))
                     .call()
                 })
             })
@@ -98,16 +92,13 @@ fn main_0() -> i32 {
             (({
                 pick_0(
                     ({
-                        (*{
-                            temporary!(
-                                __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                    {
-                                        return 237;
-                                    }
-                                })
-                            );
-                            &mut __tmp_2
-                        })
+                        (*temporary!(
+                            __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                                {
+                                    return 237;
+                                }
+                            })
+                        ))
                         .call()
                     })
                     .clone(),
@@ -123,20 +114,17 @@ fn main_0() -> i32 {
     let mut c: i32 = ({
         temporary!(__tmp_3: FnPtr<fn() -> i32 > );
         ({
-            (*{
-                temporary!(
-                    __tmp_3 = lambda!(
-                        {
-                            let a: Ptr<i32> = a.as_pointer();
-                        },
-                        || -> i32 {
-                            a.with_mut(|__v| __v.postfix_inc());
-                            return ((a.read()) * 10);
-                        }
-                    )
-                );
-                &mut __tmp_3
-            })
+            (*temporary!(
+                __tmp_3 = lambda!(
+                    {
+                        let a: Ptr<i32> = a.as_pointer();
+                    },
+                    || -> i32 {
+                        a.with_mut(|__v| __v.postfix_inc());
+                        return ((a.read()) * 10);
+                    }
+                )
+            ))
             .call()
         })
     })

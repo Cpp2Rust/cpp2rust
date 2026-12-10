@@ -57,18 +57,13 @@ pub unsafe fn test_1() {
         temporary!(__tmp_0: CxxInitializerList<p18_copy_insertable_only_Fixed> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [p18_copy_insertable_only_Fixed { v: 1 },]);
-                            &mut __tmp_1
-                        } as *const p18_copy_insertable_only_Fixed),
-                        1
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new(
+                    (temporary!(__tmp_1 = [p18_copy_insertable_only_Fixed { v: 1 },])
+                        as *const p18_copy_insertable_only_Fixed),
+                    1
+                )
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -93,11 +88,7 @@ pub unsafe fn test_1() {
         CxxVector::resize_value(
             (&mut v).bind_lvalue(),
             2_usize,
-            ({
-                temporary!(__tmp_2 = p18_copy_insertable_only_Fixed { v: 9 });
-                &mut __tmp_2
-            })
-            .bind_lvalue_const(),
+            (temporary!(__tmp_2 = p18_copy_insertable_only_Fixed { v: 9 })).bind_lvalue_const(),
         )
     };
     assert!(

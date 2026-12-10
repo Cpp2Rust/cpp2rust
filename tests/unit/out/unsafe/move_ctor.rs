@@ -169,11 +169,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: MoveOnly  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
-            ({
-                temporary!(__tmp_2, MoveOnly::constructor_1(&raw mut __tmp_2, 7));
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2, MoveOnly::constructor_1(&raw mut __tmp_2, 7))).bind_rvalue(),
         )
     };
     object!(f, MoveOnly::constructor_1(8));
@@ -212,11 +208,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: NoexceptMove  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut nv).bind_lvalue(),
-            ({
-                temporary!(__tmp_3, NoexceptMove::constructor_1(&raw mut __tmp_3, 4));
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3, NoexceptMove::constructor_1(&raw mut __tmp_3, 4))).bind_rvalue(),
         )
     };
     assert!(

@@ -97,11 +97,7 @@ pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         )
     };
     MoveConstructible::move_constructor((__return.clone()), (v.as_pointer()).bind_rvalue());
@@ -154,19 +150,17 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::size(
-                ({
-                    temporary!(
-                        __tmp_1,
-                        ({
-                            temporary!(__tmp_2, ({ ret_vec_local_13(__tmp_2.as_pointer(),) }));
-                            ret_vec_12(
-                                __tmp_1.as_pointer(),
-                                ParameterObject::bind(__tmp_2.as_pointer()),
-                            )
-                        })
-                    );
-                    __tmp_1.as_pointer()
-                })
+                (temporary!(
+                    __tmp_1,
+                    ({
+                        temporary!(__tmp_2, ({ ret_vec_local_13(__tmp_2.as_pointer(),) }));
+                        ret_vec_12(
+                            __tmp_1.as_pointer(),
+                            ParameterObject::bind(__tmp_2.as_pointer()),
+                        )
+                    })
+                )
+                .as_pointer())
                 .bind_lvalue_const()
             ) == 1_usize)
         )

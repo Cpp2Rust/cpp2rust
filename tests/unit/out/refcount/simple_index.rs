@@ -16,29 +16,21 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<CxxInitializerList<bool> >);
         Constructor::constructor(
             (v.clone()),
-            (({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,]))));
-                            __tmp_1.decay()
-                        },
-                        1
-                    )))
-                );
-                __tmp_0.as_pointer()
-            })
+            ((temporary!(
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([true,])))).decay(),
+                    1
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
     {
         temporary!(__tmp_2: Ptr<bool> );
         assert!(
-            (*{
-                temporary!(__tmp_2 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize));
-                &mut __tmp_2
-            })
-            .read()
+            (*temporary!(__tmp_2 = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)))
+                .read()
         )
     };
     let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);

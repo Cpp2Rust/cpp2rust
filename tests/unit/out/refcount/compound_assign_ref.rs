@@ -18,11 +18,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(10)));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
         )
     };
     {

@@ -56,22 +56,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Ptr< i32 > >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::alloc(2))));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::alloc(2)))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Value<Ptr< i32 > >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::alloc(3))));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(Ptr::alloc(3)))).as_pointer()).bind_rvalue(),
         )
     };
     {

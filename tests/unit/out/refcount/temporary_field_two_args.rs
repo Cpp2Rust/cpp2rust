@@ -53,37 +53,26 @@ pub fn make_0(__return: Ptr<Outer>) {
         {
             Constructor::constructor(
                 (field_ptr!(__return.clone(), values)),
-                (({
-                    temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));
-                                __tmp_1.decay()
-                            },
-                            3
-                        )))
-                    );
-                    __tmp_0.as_pointer()
-                })
+                ((temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
+                        3
+                    )))
+                )
+                .as_pointer())
                 .bind_parameter_object(),),
             );
             {
                 Constructor::constructor(
                     (field_ptr!(field_ptr!(__return.clone(), inner), values)),
-                    (({
-                        temporary!(
-                            __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                {
-                                    temporary!(
-                                        __tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,])))
-                                    );
-                                    __tmp_3.decay()
-                                },
-                                3
-                            )))
-                        );
-                        __tmp_2.as_pointer()
-                    })
+                    ((temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                            temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5, 6,]))))
+                                .decay(),
+                            3
+                        )))
+                    )
+                    .as_pointer())
                     .bind_parameter_object(),),
                 );
             };
@@ -108,16 +97,10 @@ fn main_0() -> i32 {
             b"%d\n",
             ({
                 two_1(
-                    (match {
-                        temporary!(__tmp_5, ({ make_0(__tmp_5.as_pointer(),) }));
-                        __tmp_5.as_pointer()
-                    } {
+                    (match temporary!(__tmp_5, ({ make_0(__tmp_5.as_pointer(),) })).as_pointer() {
                         __tmp_4 => field_ptr!(__tmp_4, values),
                     }),
-                    (match {
-                        temporary!(__tmp_7, ({ make_0(__tmp_7.as_pointer(),) }));
-                        __tmp_7.as_pointer()
-                    } {
+                    (match temporary!(__tmp_7, ({ make_0(__tmp_7.as_pointer(),) })).as_pointer() {
                         __tmp_6 => field_ptr!(field_ptr!(__tmp_6, inner), values),
                     }),
                 )

@@ -51,13 +51,11 @@ pub fn test_0() {
         temporary!(__tmp_0: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_0,
-                    p2_push_back_nothrow_move_Element::constructor_1(__tmp_0.as_pointer(), 1)
-                );
-                __tmp_0.as_pointer()
-            })
+            (temporary!(
+                __tmp_0,
+                p2_push_back_nothrow_move_Element::constructor_1(__tmp_0.as_pointer(), 1)
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };
@@ -65,13 +63,11 @@ pub fn test_0() {
         temporary!(__tmp_1: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_1,
-                    p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 2)
-                );
-                __tmp_1.as_pointer()
-            })
+            (temporary!(
+                __tmp_1,
+                p2_push_back_nothrow_move_Element::constructor_1(__tmp_1.as_pointer(), 2)
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };
@@ -138,16 +134,11 @@ pub fn test_1() {
         temporary!(__tmp_2: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_2,
-                    p2_push_back_throwing_move_copyable_Element::constructor_1(
-                        __tmp_2.as_pointer(),
-                        1
-                    )
-                );
-                __tmp_2.as_pointer()
-            })
+            (temporary!(
+                __tmp_2,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_2.as_pointer(), 1)
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };
@@ -155,16 +146,11 @@ pub fn test_1() {
         temporary!(__tmp_3: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_3,
-                    p2_push_back_throwing_move_copyable_Element::constructor_1(
-                        __tmp_3.as_pointer(),
-                        2
-                    )
-                );
-                __tmp_3.as_pointer()
-            })
+            (temporary!(
+                __tmp_3,
+                p2_push_back_throwing_move_copyable_Element::constructor_1(__tmp_3.as_pointer(), 2)
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };
@@ -217,16 +203,14 @@ pub fn test_2() {
         temporary!(__tmp_4: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_4,
-                    p2_push_back_throwing_move_not_copyable_Element::constructor_1(
-                        __tmp_4.as_pointer(),
-                        1
-                    )
-                );
-                __tmp_4.as_pointer()
-            })
+            (temporary!(
+                __tmp_4,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                    __tmp_4.as_pointer(),
+                    1
+                )
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };
@@ -234,16 +218,14 @@ pub fn test_2() {
         temporary!(__tmp_5: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_5,
-                    p2_push_back_throwing_move_not_copyable_Element::constructor_1(
-                        __tmp_5.as_pointer(),
-                        2
-                    )
-                );
-                __tmp_5.as_pointer()
-            })
+            (temporary!(
+                __tmp_5,
+                p2_push_back_throwing_move_not_copyable_Element::constructor_1(
+                    __tmp_5.as_pointer(),
+                    2
+                )
+            )
+            .as_pointer())
             .bind_rvalue(),
         )
     };

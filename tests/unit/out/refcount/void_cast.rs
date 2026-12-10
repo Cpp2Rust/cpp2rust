@@ -118,12 +118,7 @@ fn main_0() -> i32 {
     let g: Value<NonCopyable> = Rc::new(RefCell::new({
         temporary!(__tmp_0: i32 );
         NonCopyable {
-            value: Some(Rc::new(RefCell::new(
-                (*{
-                    temporary!(__tmp_0 = 9);
-                    &mut __tmp_0
-                }),
-            ))),
+            value: Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 9))))),
         }
     }));
     ();

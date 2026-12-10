@@ -193,13 +193,11 @@ fn main_0() -> i32 {
                     temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     CxxVector::push_back_rvalue(
                         (m1.as_pointer()).bind_lvalue(),
-                        ({
-                            temporary!(
-                                __tmp_0,
-                                Constructor::constructor((__tmp_0.as_pointer()), (10_usize,))
-                            );
-                            __tmp_0.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((__tmp_0.as_pointer()), (10_usize,))
+                        )
+                        .as_pointer())
                         .bind_rvalue(),
                     )
                 };
@@ -427,11 +425,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         )
     };
     (*(*pair4.borrow()).1.borrow_mut()) = 1;

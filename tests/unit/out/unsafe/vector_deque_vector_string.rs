@@ -46,16 +46,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Vec<libc::c_char> );
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_0 = std::slice::from_raw_parts(
-                        c"a".as_ptr(),
-                        (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                );
-                &mut __tmp_0
-            })
+            (temporary!(
+                __tmp_0 = std::slice::from_raw_parts(
+                    c"a".as_ptr(),
+                    (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1
+                )
+                .to_vec()
+            ))
             .bind_rvalue(),
         )
     };
@@ -63,16 +60,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: Vec<libc::c_char> );
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_1 = std::slice::from_raw_parts(
-                        c"bc".as_ptr(),
-                        (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                );
-                &mut __tmp_1
-            })
+            (temporary!(
+                __tmp_1 = std::slice::from_raw_parts(
+                    c"bc".as_ptr(),
+                    (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1
+                )
+                .to_vec()
+            ))
             .bind_rvalue(),
         )
     };
@@ -81,16 +75,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: Vec<libc::c_char> );
         CxxVector::push_back_rvalue(
             (&mut row).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_2 = std::slice::from_raw_parts(
-                        c"def".as_ptr(),
-                        (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                );
-                &mut __tmp_2
-            })
+            (temporary!(
+                __tmp_2 = std::slice::from_raw_parts(
+                    c"def".as_ptr(),
+                    (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1
+                )
+                .to_vec()
+            ))
             .bind_rvalue(),
         )
     };
@@ -112,29 +103,23 @@ unsafe fn main_0() -> i32 {
                 }
             })
             .bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_4 = {
-                        let mut __tmp2 = (*CxxVector::element(
-                            (&raw mut (&mut (*CxxVector::element(
-                                (&mut v).bind_lvalue(),
-                                0_usize,
-                            )))[0])
-                                .bind_lvalue(),
-                            1_usize,
-                        ))
-                        .clone();
-                        __tmp2.pop();
-                        __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                            c"x".as_ptr(),
-                            (0..).position(|i| *c"x".as_ptr().add(i) == 0).unwrap(),
-                        ));
-                        __tmp2.push(0);
-                        __tmp2
-                    }
-                );
-                &mut __tmp_4
-            })
+            (temporary!(
+                __tmp_4 = {
+                    let mut __tmp2 = (*CxxVector::element(
+                        (&raw mut (&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)))[0])
+                            .bind_lvalue(),
+                        1_usize,
+                    ))
+                    .clone();
+                    __tmp2.pop();
+                    __tmp2.extend_from_slice(::std::slice::from_raw_parts(
+                        c"x".as_ptr(),
+                        (0..).position(|i| *c"x".as_ptr().add(i) == 0).unwrap(),
+                    ));
+                    __tmp2.push(0);
+                    __tmp2
+                }
+            ))
             .bind_rvalue(),
         )
     };
@@ -194,16 +179,13 @@ unsafe fn main_0() -> i32 {
                     .bind_lvalue(),
                 0_usize,
             ) as *mut Vec<libc::c_char>),
-            ({
-                temporary!(
-                    __tmp_8 = std::slice::from_raw_parts(
-                        c"z".as_ptr(),
-                        (0..).take_while(|&i| *c"z".as_ptr().add(i) != 0).count() + 1
-                    )
-                    .to_vec()
-                );
-                &mut __tmp_8
-            } as *mut Vec<libc::c_char>),
+            (temporary!(
+                __tmp_8 = std::slice::from_raw_parts(
+                    c"z".as_ptr(),
+                    (0..).take_while(|&i| *c"z".as_ptr().add(i) != 0).count() + 1
+                )
+                .to_vec()
+            ) as *mut Vec<libc::c_char>),
         ) {
             (__tmp_6, __tmp_7) => {
                 (*__tmp_6) = std::mem::replace(&mut (*__tmp_7), vec![0]);

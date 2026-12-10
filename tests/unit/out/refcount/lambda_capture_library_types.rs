@@ -16,18 +16,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (v.clone()),
-            (({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,]))));
-                            __tmp_1.decay()
-                        },
-                        2
-                    )))
-                );
-                __tmp_0.as_pointer()
-            })
+            ((temporary!(
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
+                    2
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
@@ -56,13 +51,9 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: i32 );
         Rc::new(RefCell::new(lambda!(
             {
-                let u: Value<Option<Value<i32>>> =
-                    Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                        (*{
-                            temporary!(__tmp_2 = 5);
-                            &mut __tmp_2
-                        }),
-                    )))));
+                let u: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(
+                    RefCell::new((*temporary!(__tmp_2 = 5))),
+                ))));
             },
             || -> i32 {
                 return if !({ (*u.borrow()).as_pointer() }).is_null() {

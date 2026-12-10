@@ -65,12 +65,7 @@ pub fn test_1() {
     {
         temporary!(__tmp_0: libcc2rs::StrongOrdering );
         assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
-            (*{
-                temporary!(
-                    __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
-                );
-                &mut __tmp_0
-            })
+            (*temporary!(__tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))))
         )))
     };
 }

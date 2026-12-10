@@ -259,11 +259,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Elem >);
         CxxVector::push_back_rvalue(
             (ev.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(Elem { i: 2 })));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(Elem { i: 2 }))).as_pointer()).bind_rvalue(),
         )
     };
     assert!((CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.i) == 2));
@@ -273,13 +269,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<Outer_int__Inner_int_ >);
         assert!(
             (({
-                Outer_int__Inner_int_::sum({
+                Outer_int__Inner_int_::sum(
                     temporary!(
                         __tmp_1 =
                             Rc::new(RefCell::new(({ Outer_int_::with(oi.as_pointer(), 4,) })))
-                    );
-                    __tmp_1.as_pointer()
-                })
+                    )
+                    .as_pointer(),
+                )
             }) == 7)
         )
     };
@@ -292,13 +288,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Outer_long__Inner_int_ >);
         assert!(
             (({
-                Outer_long__Inner_int_::sum({
+                Outer_long__Inner_int_::sum(
                     temporary!(
                         __tmp_2 =
                             Rc::new(RefCell::new(({ Outer_long_::with(ol.as_pointer(), 2,) })))
-                    );
-                    __tmp_2.as_pointer()
-                })
+                    )
+                    .as_pointer(),
+                )
             }) == 7)
         )
     };

@@ -204,19 +204,17 @@ pub fn test_4() {
     {
         temporary!(__tmp_0: Value<p4_2_elements_from_initializer_clauses_Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ({
-                temporary!(__tmp_0, {
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        field_ptr!(__tmp_0.as_pointer(), first),
-                        9,
-                    );
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        field_ptr!(__tmp_0.as_pointer(), second),
-                        10,
-                    );
-                });
-                __tmp_0.as_pointer()
-            }
+            (temporary!(__tmp_0, {
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    field_ptr!(__tmp_0.as_pointer(), first),
+                    9,
+                );
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    field_ptr!(__tmp_0.as_pointer(), second),
+                    10,
+                );
+            })
+            .as_pointer()
             .with(|__s| __s.second.value)
                 == 10)
         )

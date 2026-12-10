@@ -71,11 +71,8 @@ unsafe fn main_0() -> i32 {
                 let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_0 = CxxVector::end((&mut v).bind_lvalue()));
-                        &mut __tmp_0
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_0 = CxxVector::end((&mut v).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },
@@ -90,11 +87,8 @@ unsafe fn main_0() -> i32 {
                 let mut __v: RandomAccessIterator<Elem> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue()));
-                        &mut __tmp_1
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },

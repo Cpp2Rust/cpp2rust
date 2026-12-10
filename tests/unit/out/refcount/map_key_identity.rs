@@ -110,16 +110,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (a_it.as_pointer()).bind_lvalue_const(),
-                    ({
-                        temporary!(
-                            __tmp_0 = Rc::new(RefCell::new(distinct.as_pointer().with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&distinct_a.as_pointer())
-                                }
-                            )))
-                        );
-                        __tmp_0.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(distinct.as_pointer().with(
+                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                __m.find(&distinct_a.as_pointer())
+                            }
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -131,16 +129,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (b_it.as_pointer()).bind_lvalue_const(),
-                    ({
-                        temporary!(
-                            __tmp_1 = Rc::new(RefCell::new(distinct.as_pointer().with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&distinct_b.as_pointer())
-                                }
-                            )))
-                        );
-                        __tmp_1.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_1 = Rc::new(RefCell::new(distinct.as_pointer().with(
+                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                __m.find(&distinct_b.as_pointer())
+                            }
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -152,15 +148,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((NotEqualComparable::is_not_equal(
                     (b_it.as_pointer()).bind_lvalue_const(),
-                    ({
-                        temporary!(
-                            __tmp_2 =
-                                Rc::new(RefCell::new(distinct.as_pointer().with(
-                                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()
-                                )))
-                        );
-                        __tmp_2.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(
+                            distinct
+                                .as_pointer()
+                                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
+                        ))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -277,14 +272,13 @@ fn main_0() -> i32 {
                 ((ok as i32)
                     & ((NotEqualComparable::is_not_equal(
                         (first_it.as_pointer()).bind_lvalue_const(),
-                        ({
-                            temporary!(
-                                __tmp_3 = Rc::new(RefCell::new(equivalent.as_pointer().with(
+                        (temporary!(
+                            __tmp_3 =
+                                Rc::new(RefCell::new(equivalent.as_pointer().with(
                                     |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()
                                 )))
-                            );
-                            __tmp_3.as_pointer()
-                        })
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -297,16 +291,14 @@ fn main_0() -> i32 {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
                         (first_it.as_pointer()).bind_lvalue_const(),
-                        ({
-                            temporary!(
-                                __tmp_4 = Rc::new(RefCell::new(equivalent.as_pointer().with(
-                                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                        __m.find(&equivalent_a.as_pointer())
-                                    }
-                                )))
-                            );
-                            __tmp_4.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_4 = Rc::new(RefCell::new(equivalent.as_pointer().with(
+                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                    __m.find(&equivalent_a.as_pointer())
+                                }
+                            )))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -318,16 +310,14 @@ fn main_0() -> i32 {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
                         (first_it.as_pointer()).bind_lvalue_const(),
-                        ({
-                            temporary!(
-                                __tmp_5 = Rc::new(RefCell::new(equivalent.as_pointer().with(
-                                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                        __m.find(&equivalent_b.as_pointer())
-                                    }
-                                )))
-                            );
-                            __tmp_5.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_5 = Rc::new(RefCell::new(equivalent.as_pointer().with(
+                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                    __m.find(&equivalent_b.as_pointer())
+                                }
+                            )))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -405,16 +395,14 @@ fn main_0() -> i32 {
                 ((ok as i32)
                     & ((Cpp17EqualityComparable::is_equal(
                         (first_it.as_pointer()).bind_lvalue_const(),
-                        ({
-                            temporary!(
-                                __tmp_6 = Rc::new(RefCell::new(equivalent.as_pointer().with(
-                                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                        __m.find(&equivalent_a.as_pointer())
-                                    }
-                                )))
-                            );
-                            __tmp_6.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_6 = Rc::new(RefCell::new(equivalent.as_pointer().with(
+                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                    __m.find(&equivalent_a.as_pointer())
+                                }
+                            )))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const(),
                     )) as i32))
                     != 0
@@ -493,16 +481,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (matched_it.as_pointer()).bind_lvalue_const(),
-                    ({
-                        temporary!(
-                            __tmp_7 = Rc::new(RefCell::new(matching.as_pointer().with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&matching_b.as_pointer())
-                                }
-                            )))
-                        );
-                        __tmp_7.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_7 = Rc::new(RefCell::new(matching.as_pointer().with(
+                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                __m.find(&matching_b.as_pointer())
+                            }
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0
@@ -545,16 +531,14 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (matched_it.as_pointer()).bind_lvalue_const(),
-                    ({
-                        temporary!(
-                            __tmp_8 = Rc::new(RefCell::new(matching.as_pointer().with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&matching_a.as_pointer())
-                                }
-                            )))
-                        );
-                        __tmp_8.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_8 = Rc::new(RefCell::new(matching.as_pointer().with(
+                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                                __m.find(&matching_a.as_pointer())
+                            }
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 )) as i32))
                 != 0

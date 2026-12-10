@@ -200,105 +200,84 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_0 = ({
-                        let _a: *const S = &a;
-                        operator_add_9(_a, &b)
-                    })
-                );
-                &mut __tmp_0
-            })
+            (((*temporary!(
+                __tmp_0 = ({
+                    let _a: *const S = &a;
+                    operator_add_9(_a, &b)
+                })
+            ))
             .v) == (9))
         )
     };
     {
         temporary!(__tmp_1: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_1 = ({
-                        let _a: *const S = &a;
-                        operator_sub_10(_a, &b)
-                    })
-                );
-                &mut __tmp_1
-            })
+            (((*temporary!(
+                __tmp_1 = ({
+                    let _a: *const S = &a;
+                    operator_sub_10(_a, &b)
+                })
+            ))
             .v) == (5))
         )
     };
     {
         temporary!(__tmp_2: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_2 = ({
-                        let _a: *const S = &a;
-                        operator_mul_6(_a, &b)
-                    })
-                );
-                &mut __tmp_2
-            })
+            (((*temporary!(
+                __tmp_2 = ({
+                    let _a: *const S = &a;
+                    operator_mul_6(_a, &b)
+                })
+            ))
             .v) == (14))
         )
     };
     {
         temporary!(__tmp_3: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_3 = ({
-                        let _a: *const S = &a;
-                        operator_div_7(_a, &b)
-                    })
-                );
-                &mut __tmp_3
-            })
+            (((*temporary!(
+                __tmp_3 = ({
+                    let _a: *const S = &a;
+                    operator_div_7(_a, &b)
+                })
+            ))
             .v) == (3))
         )
     };
     {
         temporary!(__tmp_4: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_4 = ({
-                        let _a: *const S = &a;
-                        operator_rem_8(_a, &b)
-                    })
-                );
-                &mut __tmp_4
-            })
+            (((*temporary!(
+                __tmp_4 = ({
+                    let _a: *const S = &a;
+                    operator_rem_8(_a, &b)
+                })
+            ))
             .v) == (1))
         )
     };
     {
         temporary!(__tmp_5: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_5 = ({
-                        let _a: *const S = &a;
-                        operator_pos_0(_a)
-                    })
-                );
-                &mut __tmp_5
-            })
+            (((*temporary!(
+                __tmp_5 = ({
+                    let _a: *const S = &a;
+                    operator_pos_0(_a)
+                })
+            ))
             .v) == (7))
         )
     };
     {
         temporary!(__tmp_6: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_6 = ({
-                        let _a: *const S = &a;
-                        operator_neg_1(_a)
-                    })
-                );
-                &mut __tmp_6
-            })
+            (((*temporary!(
+                __tmp_6 = ({
+                    let _a: *const S = &a;
+                    operator_neg_1(_a)
+                })
+            ))
             .v) == (-7_i32))
         )
     };
@@ -312,15 +291,12 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_7: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_7 = ({
-                        let _a: *mut S = &mut a;
-                        operator_post_inc_3(_a, 0)
-                    })
-                );
-                &mut __tmp_7
-            })
+            (((*temporary!(
+                __tmp_7 = ({
+                    let _a: *mut S = &mut a;
+                    operator_post_inc_3(_a, 0)
+                })
+            ))
             .v) == (8))
         )
     };
@@ -335,15 +311,12 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_8: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_8 = ({
-                        let _a: *mut S = &mut a;
-                        operator_post_dec_5(_a, 0)
-                    })
-                );
-                &mut __tmp_8
-            })
+            (((*temporary!(
+                __tmp_8 = ({
+                    let _a: *mut S = &mut a;
+                    operator_post_dec_5(_a, 0)
+                })
+            ))
             .v) == (8))
         )
     };
@@ -351,27 +324,18 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_9: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_9 = ({
-                        let _a: *const S = &a;
-                        operator_add_11(_a, 1)
-                    })
-                );
-                &mut __tmp_9
-            })
+            (((*temporary!(
+                __tmp_9 = ({
+                    let _a: *const S = &a;
+                    operator_add_11(_a, 1)
+                })
+            ))
             .v) == (8))
         )
     };
     {
         temporary!(__tmp_10: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_10 = (operator_add_12(1, &a,)));
-                &mut __tmp_10
-            })
-            .v) == (8))
-        )
+        assert!((((*temporary!(__tmp_10 = (operator_add_12(1, &a,)))).v) == (8)))
     };
     return 0;
 }

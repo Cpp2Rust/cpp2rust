@@ -348,7 +348,7 @@ pub fn test_15() {
         temporary!(__tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >);
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ))); __tmp_0.as_pointer() } , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( temporary!(__tmp_0 = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload >::default() ))).as_pointer() , 2 , )
             }) == 112)
         )
     };
@@ -405,10 +405,7 @@ pub fn test_18() {
         temporary!(__tmp_1: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >);
         assert!(
             (({
-                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2({
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() )));
-                    __tmp_1.as_pointer()
-                })
+                p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads :: get_2 ( temporary!(__tmp_1 = Rc::new(RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads >::default() ))).as_pointer() , )
             }) == 4)
         )
     };
@@ -537,7 +534,7 @@ pub fn test_22() {
         temporary!(__tmp_2: Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >);
         assert!(
             (({
-                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( { temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ))); __tmp_2.as_pointer() } , 10 , )
+                p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( temporary!(__tmp_2 = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() ))).as_pointer() , 10 , )
             }) == 14)
         )
     };

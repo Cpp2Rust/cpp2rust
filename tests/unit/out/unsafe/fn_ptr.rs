@@ -105,15 +105,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 > );
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh,
-            LvalueRef::bind({
-                temporary!(
-                    __tmp_0 = std::mem::transmute::<
-                        Option<unsafe fn(bool) -> usize>,
-                        Option<unsafe fn(bool) -> u64>,
-                    >(Some(identity_hash_6))
-                );
-                &mut __tmp_0
-            }),
+            LvalueRef::bind(temporary!(
+                __tmp_0 = std::mem::transmute::<
+                    Option<unsafe fn(bool) -> usize>,
+                    Option<unsafe fn(bool) -> u64>,
+                >(Some(identity_hash_6))
+            )),
         )
     });
     assert!((((hh.h).unwrap()(true,)) == (1_u64)));
@@ -159,18 +156,12 @@ unsafe fn main_0() -> i32 {
                     __tmp_3,
                     Constructor::constructor(
                         (&raw mut __tmp_3),
-                        (({
-                            temporary!(
-                                __tmp_4 = CxxInitializerList::new(
-                                    ({
-                                        temporary!(__tmp_5 = [1, 2,]);
-                                        &mut __tmp_5
-                                    } as *const i32),
-                                    2
-                                )
-                            );
-                            &mut __tmp_4
-                        })
+                        ((temporary!(
+                            __tmp_4 = CxxInitializerList::new(
+                                (temporary!(__tmp_5 = [1, 2,]) as *const i32),
+                                2
+                            )
+                        ))
                         .bind_parameter_object(),)
                     )
                 );

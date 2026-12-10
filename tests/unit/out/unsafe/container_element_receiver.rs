@@ -41,11 +41,8 @@ pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
             temporary!(__tmp_0: RandomAccessIterator<i32> );
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_0 = CxxVector::end_const((v).bind_lvalue_const()));
-                    &mut __tmp_0
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_0 = CxxVector::end_const((v).bind_lvalue_const())))
+                    .bind_lvalue_const(),
             )
         } {
             'for_body: {
@@ -68,18 +65,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_1 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_2 = [1, 2, 3,]);
-                            &mut __tmp_2
-                        } as *const i32),
-                        3
-                    )
-                );
-                &mut __tmp_1
-            })
+            ((temporary!(
+                __tmp_1 =
+                    CxxInitializerList::new((temporary!(__tmp_2 = [1, 2, 3,]) as *const i32), 3)
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -90,18 +79,10 @@ unsafe fn main_0() -> i32 {
             (&raw mut (*h).ref_).write(&mut v);
             Constructor::constructor(
                 (&raw mut (*h).vec_),
-                (({
-                    temporary!(
-                        __tmp_3 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_4 = [4, 5,]);
-                                &mut __tmp_4
-                            } as *const i32),
-                            2
-                        )
-                    );
-                    &mut __tmp_3
-                })
+                ((temporary!(
+                    __tmp_3 =
+                        CxxInitializerList::new((temporary!(__tmp_4 = [4, 5,]) as *const i32), 2)
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -120,19 +101,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: i32 );
         temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
-            (&mut (*m.subscript_move(
-                {
-                    temporary!(__tmp_5 = 1);
-                    &mut __tmp_5
-                },
-                || ZeroInitialization::zero_init(),
-            )))
+            (&mut (*m.subscript_move(temporary!(__tmp_5 = 1), || ZeroInitialization::zero_init())))
                 .bind_lvalue(),
-            ({
-                temporary!(__tmp_6 = 8);
-                &mut __tmp_6
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_6 = 8)).bind_rvalue(),
         )
     };
     {
@@ -140,21 +111,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_7: RandomAccessIterator<i32> );
         assert!(
             ((*Indirection::indirection(
-                ({
-                    temporary!(
-                        __tmp_7 = CxxVector::begin(
-                            (&mut (*m.subscript_move(
-                                {
-                                    temporary!(__tmp_8 = 1);
-                                    &mut __tmp_8
-                                },
-                                || ZeroInitialization::zero_init()
-                            )))
-                                .bind_lvalue()
-                        )
-                    );
-                    &mut __tmp_7
-                })
+                (temporary!(
+                    __tmp_7 = CxxVector::begin(
+                        (&mut (*m.subscript_move(temporary!(__tmp_8 = 1), || {
+                            ZeroInitialization::zero_init()
+                        })))
+                            .bind_lvalue()
+                    )
+                ))
                 .bind_lvalue_const()
             )
             .as_ptr())

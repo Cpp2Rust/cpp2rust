@@ -46,21 +46,11 @@ impl Pair {
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
     let mut x1: Option<Box<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_0 = 0);
-                &mut __tmp_0
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_0 = 0))))
     };
     let mut x2: Option<Box<i32>> = {
         temporary!(__tmp_1: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_1 = 0))))
     };
     (*x2.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
@@ -94,21 +84,11 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
     );
     let mut x3: Option<Box<i32>> = {
         temporary!(__tmp_3: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_3 = 10);
-                &mut __tmp_3
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_3 = 10))))
     };
     let mut x4: Option<Box<i32>> = {
         temporary!(__tmp_4: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_4 = 20);
-                &mut __tmp_4
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_4 = 20))))
     };
     (*x3.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = ((*x3
@@ -329,12 +309,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = {
         temporary!(__tmp_5: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_5 = 0);
-                &mut __tmp_5
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_5 = 0))))
     };
     let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: x.take() }));
     DoStuffWithSafePointer_0(&mut safe_ptr);

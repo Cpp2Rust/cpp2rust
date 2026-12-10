@@ -19,18 +19,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: CxxInitializerList<u8> );
         Constructor::constructor(
             (vec_),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [195_u8, 167_u8,]);
-                            &mut __tmp_1
-                        } as *const u8),
-                        2
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new(
+                    (temporary!(__tmp_1 = [195_u8, 167_u8,]) as *const u8),
+                    2
+                )
+            ))
             .bind_parameter_object(),),
         )
     });

@@ -30,13 +30,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S, |s| {
         temporary!(__tmp_0: i32 );
-        S::constructor_1(
-            s,
-            LvalueRef::bind({
-                temporary!(__tmp_0 = 5);
-                &mut __tmp_0
-            }),
-        )
+        S::constructor_1(s, LvalueRef::bind(temporary!(__tmp_0 = 5)))
     });
     assert!(((*s.r) == (5)));
     return 0;

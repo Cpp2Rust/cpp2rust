@@ -31,14 +31,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 );
         Constructor::constructor(
             (v),
-            (
-                4_usize,
-                ({
-                    temporary!(__tmp_0 = 1);
-                    &mut __tmp_0
-                })
-                .bind_lvalue_const(),
-            ),
+            (4_usize, (temporary!(__tmp_0 = 1)).bind_lvalue_const()),
         )
     });
     object!(items, CxxVector<u32>, |items| Constructor::constructor(

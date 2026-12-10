@@ -166,33 +166,21 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     {
         temporary!(__tmp_1: Value<i32 >);
-        match ({
-            temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
-            __tmp_1.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_i32) }),
         }
         .write(10)
     };
     {
         temporary!(__tmp_3: Value<i32 >);
-        match ({
-            temporary!(__tmp_3 = Rc::new(RefCell::new(2)));
-            __tmp_3.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_3 = Rc::new(RefCell::new(2))).as_pointer(),) {
             (__tmp_2,) => ({ (*m.borrow_mut()).subscript_move(__tmp_2, || 0_i32) }),
         }
         .write(20)
     };
     {
         temporary!(__tmp_5: Value<i32 >);
-        match ({
-            temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
-            __tmp_5.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_5 = Rc::new(RefCell::new(3))).as_pointer(),) {
             (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_i32) }),
         }
         .write(30)
@@ -270,25 +258,21 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
-                    ({
-                        temporary!(__tmp_6, {
-                            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
-                            Addition::addition(
-                                (__tmp_6.as_pointer()),
-                                ({
-                                    temporary!(
-                                        __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
-                                            (v6.as_pointer()).bind_lvalue()
-                                        )))
-                                    );
-                                    __tmp_7.as_pointer()
-                                })
-                                .bind_lvalue_const(),
-                                __n.as_pointer().bind_lvalue_const(),
+                    (temporary!(__tmp_6, {
+                        let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+                        Addition::addition(
+                            (__tmp_6.as_pointer()),
+                            (temporary!(
+                                __tmp_7 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v6.as_pointer()).bind_lvalue()
+                                )))
                             )
-                        });
-                        __tmp_6.as_pointer()
+                            .as_pointer())
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
                     })
+                    .as_pointer())
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

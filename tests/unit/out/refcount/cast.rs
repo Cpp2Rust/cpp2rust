@@ -253,11 +253,7 @@ pub fn vector_capacity_4() {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         )
     };
     let mut i0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
@@ -265,22 +261,14 @@ pub fn vector_capacity_4() {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
-                __tmp_2.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
         )
     };
     assert!(
@@ -368,22 +356,14 @@ pub fn nested_5() {
         temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = Rc::new(RefCell::new(1)));
-                __tmp_3.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_4: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = Rc::new(RefCell::new(2)));
-                __tmp_4.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_4 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
         )
     };
     let mut ib: usize =
@@ -396,11 +376,7 @@ pub fn nested_5() {
         temporary!(__tmp_5: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(b.as_pointer(), items)).bind_lvalue(),
-            ({
-                temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
-                __tmp_5.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_5 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
         )
     };
     assert!(
@@ -429,23 +405,18 @@ pub fn nested_5() {
             (vv.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(
-                        __tmp_6,
-                        Constructor::constructor(
-                            (__tmp_6.as_pointer()),
-                            (
-                                3_usize,
-                                ({
-                                    temporary!(__tmp_7 = Rc::new(RefCell::new(5)));
-                                    __tmp_7.as_pointer()
-                                })
+                (temporary!(
+                    __tmp_6,
+                    Constructor::constructor(
+                        (__tmp_6.as_pointer()),
+                        (
+                            3_usize,
+                            (temporary!(__tmp_7 = Rc::new(RefCell::new(5))).as_pointer())
                                 .bind_lvalue_const()
-                            )
                         )
-                    );
-                    __tmp_6.as_pointer()
-                })
+                    )
+                )
+                .as_pointer())
                 .bind_lvalue_const(),
             ),
         )

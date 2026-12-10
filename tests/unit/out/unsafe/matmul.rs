@@ -27,13 +27,9 @@ pub unsafe fn matalloc_0(
                                 s.as_ptr() as *mut Option<Box<[i32]>>
                             })
                             .add((i as usize)) as *mut Option<Box<[i32]>>),
-                        ({
-                            temporary!(
-                                __tmp_2 =
-                                    Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-                            );
-                            &mut __tmp_2
-                        } as *mut Option<Box<[i32]>>),
+                        (temporary!(
+                            __tmp_2 = Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
+                        ) as *mut Option<Box<[i32]>>),
                     ) {
                         (__tmp_0, __tmp_1) => {
                             (*__tmp_0) = (*__tmp_1).take();

@@ -38,12 +38,9 @@ pub unsafe fn run_1(mut h: *mut S) {
         temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (pv).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)
-                );
-                &mut __tmp_0
-            })
+            (temporary!(
+                __tmp_0 = ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)
+            ))
             .bind_rvalue(),
         )
     };

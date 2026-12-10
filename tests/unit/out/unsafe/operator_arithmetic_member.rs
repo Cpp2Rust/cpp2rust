@@ -112,96 +112,42 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 2 };
     {
         temporary!(__tmp_0: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_0 = (S::operator_add_1(&raw const a, &b,)));
-                &mut __tmp_0
-            })
-            .v) == (9))
-        )
+        assert!((((*temporary!(__tmp_0 = (S::operator_add_1(&raw const a, &b,)))).v) == (9)))
     };
     {
         temporary!(__tmp_1: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_1 = (S::operator_sub_2(&raw const a, &b,)));
-                &mut __tmp_1
-            })
-            .v) == (5))
-        )
+        assert!((((*temporary!(__tmp_1 = (S::operator_sub_2(&raw const a, &b,)))).v) == (5)))
     };
     {
         temporary!(__tmp_2: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_2 = (S::operator_mul(&raw const a, &b,)));
-                &mut __tmp_2
-            })
-            .v) == (14))
-        )
+        assert!((((*temporary!(__tmp_2 = (S::operator_mul(&raw const a, &b,)))).v) == (14)))
     };
     {
         temporary!(__tmp_3: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_3 = (S::operator_div(&raw const a, &b,)));
-                &mut __tmp_3
-            })
-            .v) == (3))
-        )
+        assert!((((*temporary!(__tmp_3 = (S::operator_div(&raw const a, &b,)))).v) == (3)))
     };
     {
         temporary!(__tmp_4: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_4 = (S::operator_rem(&raw const a, &b,)));
-                &mut __tmp_4
-            })
-            .v) == (1))
-        )
+        assert!((((*temporary!(__tmp_4 = (S::operator_rem(&raw const a, &b,)))).v) == (1)))
     };
     {
         temporary!(__tmp_5: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_5 = (S::operator_pos_6(&raw const a,)));
-                &mut __tmp_5
-            })
-            .v) == (7))
-        )
+        assert!((((*temporary!(__tmp_5 = (S::operator_pos_6(&raw const a,)))).v) == (7)))
     };
     {
         temporary!(__tmp_6: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_6 = (S::operator_neg_7(&raw const a,)));
-                &mut __tmp_6
-            })
-            .v) == (-7_i32))
-        )
+        assert!((((*temporary!(__tmp_6 = (S::operator_neg_7(&raw const a,)))).v) == (-7_i32)))
     };
     assert!((((*S::operator_inc_8(&raw mut a,)).v) == (8)));
     {
         temporary!(__tmp_7: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_7 = (S::operator_post_inc_9(&raw mut a, 0,)));
-                &mut __tmp_7
-            })
-            .v) == (8))
-        )
+        assert!((((*temporary!(__tmp_7 = (S::operator_post_inc_9(&raw mut a, 0,)))).v) == (8)))
     };
     assert!(((a.v) == (9)));
     assert!((((*S::operator_dec_10(&raw mut a,)).v) == (8)));
     {
         temporary!(__tmp_8: S );
-        assert!(
-            (((*{
-                temporary!(__tmp_8 = (S::operator_post_dec_11(&raw mut a, 0,)));
-                &mut __tmp_8
-            })
-            .v) == (8))
-        )
+        assert!((((*temporary!(__tmp_8 = (S::operator_post_dec_11(&raw mut a, 0,)))).v) == (8)))
     };
     assert!(((a.v) == (7)));
     assert!((((*S::operator_inc_8(&raw mut (*S::operator_inc_8(&raw mut a,)),)).v) == (9)));
@@ -210,21 +156,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: S );
         temporary!(__tmp_9: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_9 = ({
-                        temporary!(__tmp_10 = S { v: 4 });
-                        S::operator_add_1(
-                            &(*{
-                                temporary!(__tmp_11 = S { v: 3 });
-                                &mut __tmp_11
-                            }),
-                            &mut __tmp_10,
-                        )
-                    })
-                );
-                &mut __tmp_9
-            })
+            (((*temporary!(
+                __tmp_9 = ({
+                    temporary!(__tmp_10 = S { v: 4 });
+                    S::operator_add_1(&(*temporary!(__tmp_11 = S { v: 3 })), &mut __tmp_10)
+                })
+            ))
             .v) == (7))
         )
     };

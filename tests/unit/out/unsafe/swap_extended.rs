@@ -89,12 +89,7 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
     let mut l: Option<Box<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_0 = 11);
-                &mut __tmp_0
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_0 = 11))))
     };
     let mut m: *mut i32 = l
         .as_deref_mut()

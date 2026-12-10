@@ -110,10 +110,10 @@ unsafe fn main_0() -> i32 {
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
                     &raw mut __v,
-                    RvalueRef::bind({
-                        temporary!(__tmp_0, Elem::constructor_1(&raw mut __tmp_0, 7));
-                        &mut __tmp_0
-                    }),
+                    RvalueRef::bind(temporary!(
+                        __tmp_0,
+                        Elem::constructor_1(&raw mut __tmp_0, 7)
+                    )),
                 );
                 __v
             },
@@ -121,10 +121,10 @@ unsafe fn main_0() -> i32 {
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
                     &raw mut __v,
-                    RvalueRef::bind({
-                        temporary!(__tmp_1, Elem::constructor_1(&raw mut __tmp_1, 8));
-                        &mut __tmp_1
-                    }),
+                    RvalueRef::bind(temporary!(
+                        __tmp_1,
+                        Elem::constructor_1(&raw mut __tmp_1, 8)
+                    )),
                 );
                 __v
             },

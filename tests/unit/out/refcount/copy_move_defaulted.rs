@@ -583,11 +583,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Explicit > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0, Explicit::constructor_1(__tmp_0.as_pointer(), 9));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0, Explicit::constructor_1(__tmp_0.as_pointer(), 9)).as_pointer())
+                .bind_rvalue(),
         )
     };
     assert!(
@@ -708,11 +705,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(o1.as_pointer(), data)).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(5)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
         )
     };
     (*o1.borrow_mut()).n = 5;
@@ -753,18 +746,13 @@ fn main_0() -> i32 {
         {
             Constructor::constructor(
                 (field_ptr!(c1.clone(), data)),
-                (({
-                    temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([1, 2,]))));
-                                __tmp_3.decay()
-                            },
-                            2
-                        )))
-                    );
-                    __tmp_2.as_pointer()
-                })
+                ((temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([1, 2,])))).decay(),
+                        2
+                    )))
+                )
+                .as_pointer())
                 .bind_parameter_object(),),
             );
         }
@@ -903,11 +891,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_4: Value<i32 >);
             CxxVector::push_back_rvalue(
                 (field_ptr!(a1.as_pointer(), w)).bind_lvalue(),
-                ({
-                    temporary!(__tmp_4 = Rc::new(RefCell::new(4)));
-                    __tmp_4.as_pointer()
-                })
-                .bind_rvalue(),
+                (temporary!(__tmp_4 = Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
             )
         };
         assign!(a2 = a1);

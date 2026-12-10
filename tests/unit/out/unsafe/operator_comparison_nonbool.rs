@@ -242,15 +242,12 @@ operators!(
         {
             temporary!(__tmp_0: MyBool );
             MyBool::to_bool(
-                &(*{
-                    temporary!(
-                        __tmp_0 = ({
-                            let _a: Boolish = (*__lhs);
-                            operator_eq_6(_a, (*__rhs))
-                        })
-                    );
-                    &mut __tmp_0
-                }),
+                &(*temporary!(
+                    __tmp_0 = ({
+                        let _a: Boolish = (*__lhs);
+                        operator_eq_6(_a, (*__rhs))
+                    })
+                )),
             )
         }
     },
@@ -266,15 +263,12 @@ operators!(
         {
             temporary!(__tmp_1: MyBool );
             MyBool::to_bool(
-                &(*{
-                    temporary!(
-                        __tmp_1 = ({
-                            let _a: Boolish = (*__lhs);
-                            operator_lt_7(_a, (*__rhs))
-                        })
-                    );
-                    &mut __tmp_1
-                }),
+                &(*temporary!(
+                    __tmp_1 = ({
+                        let _a: Boolish = (*__lhs);
+                        operator_lt_7(_a, (*__rhs))
+                    })
+                )),
             )
         }
     },
@@ -479,13 +473,7 @@ unsafe fn main_0() -> i32 {
     assert!(((Mixed::operator_eq(&raw const m, &n,)) == (9)));
     {
         temporary!(__tmp_3: Result );
-        assert!(
-            (((*{
-                temporary!(__tmp_3 = (Mixed::operator_cmp(&raw const m, &n,)));
-                &mut __tmp_3
-            })
-            .r) == (0))
-        )
+        assert!((((*temporary!(__tmp_3 = (Mixed::operator_cmp(&raw const m, &n,)))).r) == (0)))
     };
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
@@ -536,30 +524,24 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_5: MyBool );
         assert!(MyBool::to_bool(
-            &(*{
-                temporary!(
-                    __tmp_5 = ({
-                        let _a: Boolish = b1;
-                        operator_eq_6(_a, Boolish { v: 1 })
-                    })
-                );
-                &mut __tmp_5
-            }),
+            &(*temporary!(
+                __tmp_5 = ({
+                    let _a: Boolish = b1;
+                    operator_eq_6(_a, Boolish { v: 1 })
+                })
+            )),
         ))
     };
     {
         temporary!(__tmp_6: MyBool );
         assert!(
             !(MyBool::to_bool(
-                &(*{
-                    temporary!(
-                        __tmp_6 = ({
-                            let _a: Boolish = b2;
-                            operator_lt_7(_a, b1)
-                        })
-                    );
-                    &mut __tmp_6
-                }),
+                &(*temporary!(
+                    __tmp_6 = ({
+                        let _a: Boolish = b2;
+                        operator_lt_7(_a, b1)
+                    })
+                )),
             ))
         )
     };

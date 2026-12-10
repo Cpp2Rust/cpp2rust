@@ -99,11 +99,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
                             .coeffs)
                             .bind_lvalue(),
                         4_usize,
-                        ({
-                            temporary!(__tmp_0 = (i as i16));
-                            &mut __tmp_0
-                        })
-                        .bind_lvalue_const(),
+                        (temporary!(__tmp_0 = (i as i16))).bind_lvalue_const(),
                     )
                 };
             }
@@ -116,28 +112,19 @@ pub unsafe fn fill_1(mut s: *mut State) {
         temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut (*s).rows).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_1,
-                    Constructor::constructor(
-                        (&raw mut __tmp_1),
-                        (({
-                            temporary!(
-                                __tmp_2 = CxxInitializerList::new(
-                                    ({
-                                        temporary!(__tmp_3 = [1, 2, 3,]);
-                                        &mut __tmp_3
-                                    } as *const i32),
-                                    3
-                                )
-                            );
-                            &mut __tmp_2
-                        })
-                        .bind_parameter_object(),)
-                    )
-                );
-                &mut __tmp_1
-            })
+            (temporary!(
+                __tmp_1,
+                Constructor::constructor(
+                    (&raw mut __tmp_1),
+                    ((temporary!(
+                        __tmp_2 = CxxInitializerList::new(
+                            (temporary!(__tmp_3 = [1, 2, 3,]) as *const i32),
+                            3
+                        )
+                    ))
+                    .bind_parameter_object(),)
+                )
+            ))
             .bind_rvalue(),
         )
     };
@@ -466,11 +453,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
             (&mut va[(0_usize)]).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = 1);
-                &mut __tmp_4
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_4 = 1)).bind_rvalue(),
         )
     };
     object!(vb, [CxxVector<i32>; 2], |vb| for __i in 0..2 {

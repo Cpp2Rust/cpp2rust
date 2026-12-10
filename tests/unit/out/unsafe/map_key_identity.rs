@@ -112,11 +112,7 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut a_it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_0 = distinct.find(&distinct_a));
-                    &mut __tmp_0
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_0 = distinct.find(&distinct_a))).bind_lvalue_const(),
             )) as i32))
             != 0
     };
@@ -125,11 +121,7 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut b_it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_1 = distinct.find(&distinct_b));
-                    &mut __tmp_1
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_1 = distinct.find(&distinct_b))).bind_lvalue_const(),
             )) as i32))
             != 0
     };
@@ -138,11 +130,7 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((NotEqualComparable::is_not_equal(
                 (&mut b_it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_2 = distinct.end());
-                    &mut __tmp_2
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_2 = distinct.end())).bind_lvalue_const(),
             )) as i32))
             != 0
     };
@@ -221,11 +209,7 @@ unsafe fn main_0() -> i32 {
             ok = ((ok as i32)
                 & ((NotEqualComparable::is_not_equal(
                     (&mut first_it).bind_lvalue_const(),
-                    ({
-                        temporary!(__tmp_3 = equivalent.end());
-                        &mut __tmp_3
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_3 = equivalent.end())).bind_lvalue_const(),
                 )) as i32))
                 != 0
         };
@@ -235,11 +219,7 @@ unsafe fn main_0() -> i32 {
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
-                    ({
-                        temporary!(__tmp_4 = equivalent.find(&equivalent_a));
-                        &mut __tmp_4
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_4 = equivalent.find(&equivalent_a))).bind_lvalue_const(),
                 )) as i32))
                 != 0
         };
@@ -248,11 +228,7 @@ unsafe fn main_0() -> i32 {
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
-                    ({
-                        temporary!(__tmp_5 = equivalent.find(&equivalent_b));
-                        &mut __tmp_5
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_5 = equivalent.find(&equivalent_b))).bind_lvalue_const(),
                 )) as i32))
                 != 0
         };
@@ -305,11 +281,7 @@ unsafe fn main_0() -> i32 {
             ok = ((ok as i32)
                 & ((Cpp17EqualityComparable::is_equal(
                     (&mut first_it).bind_lvalue_const(),
-                    ({
-                        temporary!(__tmp_6 = equivalent.find(&equivalent_a));
-                        &mut __tmp_6
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_6 = equivalent.find(&equivalent_a))).bind_lvalue_const(),
                 )) as i32))
                 != 0
         };
@@ -364,11 +336,7 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut matched_it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_7 = matching.find(&matching_b));
-                    &mut __tmp_7
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_7 = matching.find(&matching_b))).bind_lvalue_const(),
             )) as i32))
             != 0
     };
@@ -396,11 +364,7 @@ unsafe fn main_0() -> i32 {
         ok = ((ok as i32)
             & ((Cpp17EqualityComparable::is_equal(
                 (&mut matched_it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_8 = matching.find(&matching_a));
-                    &mut __tmp_8
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_8 = matching.find(&matching_a))).bind_lvalue_const(),
             )) as i32))
             != 0
     };

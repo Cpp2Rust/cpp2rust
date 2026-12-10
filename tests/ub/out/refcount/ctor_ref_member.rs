@@ -31,10 +31,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         S::constructor_1(
             s.clone(),
-            LvalueRef::bind({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
-                __tmp_0.as_pointer()
-            }),
+            LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(5))).as_pointer()),
         )
     });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));

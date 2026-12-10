@@ -56,21 +56,11 @@ fn main_0() -> i32 {
             .with(|__s| __s.y));
     let mut a: Option<Value<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_0 = 100);
-                &mut __tmp_0
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 100)))))
     };
     let mut b: Option<Value<i32>> = {
         temporary!(__tmp_1: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_1 = 0)))))
     };
     b.as_pointer().write((a.as_pointer().read()));
     assert!(((sum + (b.as_pointer().read())) == 135));

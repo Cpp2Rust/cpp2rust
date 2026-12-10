@@ -35,33 +35,21 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Item );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Item { key: 3, value: 30 });
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Item { key: 3, value: 30 })).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Item );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Item { key: 1, value: 10 });
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Item { key: 1, value: 10 })).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: Item );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = Item { key: 2, value: 20 });
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = Item { key: 2, value: 20 })).bind_rvalue(),
         )
     };
     {

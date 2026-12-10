@@ -32,11 +32,7 @@ fn main_0() -> i32 {
             (v.clone()),
             (
                 4_usize,
-                ({
-                    temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
-                    __tmp_0.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });

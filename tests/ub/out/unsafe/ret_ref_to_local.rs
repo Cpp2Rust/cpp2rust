@@ -10,10 +10,7 @@ use std::rc::Rc;
 pub unsafe fn foo_0() -> *const i32 {
     return {
         temporary!(__tmp_0: i32 );
-        {
-            temporary!(__tmp_0 = 5);
-            &mut __tmp_0
-        }
+        temporary!(__tmp_0 = 5)
     };
 }
 pub fn main() {

@@ -53,21 +53,11 @@ impl Pair {
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let mut x1: Option<Value<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_0 = 0);
-                &mut __tmp_0
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 0)))))
     };
     let mut x2: Option<Value<i32>> = {
         temporary!(__tmp_1: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_1 = 0)))))
     };
     x2.as_pointer().write(1);
     {
@@ -90,21 +80,11 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let mut x3: Option<Value<i32>> = {
         temporary!(__tmp_3: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_3 = 10);
-                &mut __tmp_3
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_3 = 10)))))
     };
     let mut x4: Option<Value<i32>> = {
         temporary!(__tmp_4: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_4 = 20);
-                &mut __tmp_4
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_4 = 20)))))
     };
     x3.as_pointer()
         .write(((x3.as_pointer().read()) + (x4.as_pointer().read())));
@@ -260,12 +240,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut x: Option<Value<i32>> = {
         temporary!(__tmp_5: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_5 = 0);
-                &mut __tmp_5
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_5 = 0)))))
     };
     let safe_ptr: Value<Option<Value<SafePointer>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(SafePointer {

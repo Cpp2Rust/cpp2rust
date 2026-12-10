@@ -107,13 +107,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (1)));
     {
         temporary!(__tmp_0: Bar  = ZeroInitialization::zero_init());
-        assert!(
-            (((*{
-                temporary!(__tmp_0, Bar::constructor_1(&raw mut __tmp_0, 2));
-                &mut __tmp_0
-            })
-            .v) == (2))
-        )
+        assert!((((*temporary!(__tmp_0, Bar::constructor_1(&raw mut __tmp_0, 2))).v) == (2)))
     };
     let mut arr: [Bar; 3] = ZeroInitialization::zero_init();
     {

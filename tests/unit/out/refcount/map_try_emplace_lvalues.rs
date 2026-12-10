@@ -265,13 +265,13 @@ thread_local!(
     )> = {
         let __static = Rc::new(RefCell::new({
             temporary!(__tmp_2: Value<Temporary >);
-            match ((match {
-                temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() }))));
-                __tmp_2.as_pointer()
-            } {
-                __tmp_1 => field_ptr!(__tmp_1, n),
-            }),)
-            {
+            match (
+                (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() }))))
+                    .as_pointer()
+                {
+                    __tmp_1 => field_ptr!(__tmp_1, n),
+                }),
+            ) {
                 (__tmp_0,) => {
                     let (__it, __inserted) = Map::emplace(
                         global_values_7.with(|v| v.as_pointer()),
@@ -356,17 +356,14 @@ thread_local!(
         let __static = Rc::new(RefCell::new({
             temporary!(__tmp_7: Option<Value<Temporary>> );
             match (field_ptr!(
-                (*{
-                    temporary!(
-                        __tmp_7 = Some(Rc::new(RefCell::new({
-                            let __v: Value<Temporary> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Temporary::constructor_1(__v.as_pointer());
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })))
-                    );
-                    &mut __tmp_7
-                })
+                (*temporary!(
+                    __tmp_7 = Some(Rc::new(RefCell::new({
+                        let __v: Value<Temporary> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Temporary::constructor_1(__v.as_pointer());
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    })))
+                ))
                 .as_pointer(),
                 n
             ),)
@@ -470,11 +467,7 @@ fn main_0() -> i32 {
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {
         temporary!(__tmp_9: Value<i32 >);
-        match ({
-            temporary!(__tmp_9 = Rc::new(RefCell::new(3)));
-            __tmp_9.as_pointer()
-        },)
-        {
+        match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))).as_pointer(),) {
             (__tmp_8,) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
                     (
@@ -513,10 +506,7 @@ fn main_0() -> i32 {
                 });
                 __tmp_12
             },
-            {
-                temporary!(__tmp_14 = Rc::new(RefCell::new(2)));
-                __tmp_14.as_pointer()
-            },
+            temporary!(__tmp_14 = Rc::new(RefCell::new(2))).as_pointer(),
         ) {
             (__tmp_10, __tmp_11, __tmp_13) => {
                 let (__it, __inserted) =
@@ -563,10 +553,7 @@ fn main_0() -> i32 {
                 });
                 __tmp_16
             },
-            {
-                temporary!(__tmp_18 = Rc::new(RefCell::new(2)));
-                __tmp_18.as_pointer()
-            },
+            temporary!(__tmp_18 = Rc::new(RefCell::new(2))).as_pointer(),
         ) {
             (__tmp_15, __tmp_17) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -609,10 +596,7 @@ fn main_0() -> i32 {
                     __tmp_20
                 }
             },
-            {
-                temporary!(__tmp_23 = Rc::new(RefCell::new(2)));
-                __tmp_23.as_pointer()
-            },
+            temporary!(__tmp_23 = Rc::new(RefCell::new(2))).as_pointer(),
         ) {
             (__tmp_19, __tmp_22) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -656,10 +640,7 @@ fn main_0() -> i32 {
                     __tmp_25
                 }
             },
-            {
-                temporary!(__tmp_28 = Rc::new(RefCell::new(2)));
-                __tmp_28.as_pointer()
-            },
+            temporary!(__tmp_28 = Rc::new(RefCell::new(2))).as_pointer(),
         ) {
             (__tmp_24, __tmp_27) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -719,10 +700,7 @@ fn main_0() -> i32 {
                 });
                 __tmp_30
             },
-            {
-                temporary!(__tmp_32 = Rc::new(RefCell::new(3)));
-                __tmp_32.as_pointer()
-            },
+            temporary!(__tmp_32 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_29, __tmp_31) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -763,10 +741,7 @@ fn main_0() -> i32 {
                     __tmp_34
                 }
             },
-            {
-                temporary!(__tmp_37 = Rc::new(RefCell::new(3)));
-                __tmp_37.as_pointer()
-            },
+            temporary!(__tmp_37 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_33, __tmp_36) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -806,10 +781,7 @@ fn main_0() -> i32 {
                     __tmp_39
                 }
             },
-            {
-                temporary!(__tmp_42 = Rc::new(RefCell::new(3)));
-                __tmp_42.as_pointer()
-            },
+            temporary!(__tmp_42 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_38, __tmp_41) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -858,10 +830,7 @@ fn main_0() -> i32 {
                     __tmp_45
                 })
             },
-            {
-                temporary!(__tmp_47 = Rc::new(RefCell::new(3)));
-                __tmp_47.as_pointer()
-            },
+            temporary!(__tmp_47 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_43, __tmp_46) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -912,10 +881,7 @@ fn main_0() -> i32 {
                     __tmp_50
                 })
             },
-            {
-                temporary!(__tmp_52 = Rc::new(RefCell::new(3)));
-                __tmp_52.as_pointer()
-            },
+            temporary!(__tmp_52 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_48, __tmp_51) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -952,10 +918,7 @@ fn main_0() -> i32 {
                 (*counter.borrow_mut()).postfix_inc();
                 counter.as_pointer()
             },
-            {
-                temporary!(__tmp_55 = Rc::new(RefCell::new(3)));
-                __tmp_55.as_pointer()
-            },
+            temporary!(__tmp_55 = Rc::new(RefCell::new(3))).as_pointer(),
         ) {
             (__tmp_53, __tmp_54) => {
                 let (__it, __inserted) = Map::emplace(m.as_pointer(), &key.as_pointer(), || {
@@ -1501,10 +1464,7 @@ fn main_0() -> i32 {
                                             __tmp_85
                                         })
                                     },
-                                    {
-                                        temporary!(__tmp_87 = Rc::new(RefCell::new(2)));
-                                        __tmp_87.as_pointer()
-                                    },
+                                    temporary!(__tmp_87 = Rc::new(RefCell::new(2))).as_pointer(),
                                 ) {
                                     (__tmp_83, __tmp_86) => {
                                         let (__it, __inserted) = Map::emplace(
@@ -1561,10 +1521,7 @@ fn main_0() -> i32 {
                                             }
                                         })
                                     },
-                                    {
-                                        temporary!(__tmp_94 = Rc::new(RefCell::new(2)));
-                                        __tmp_94.as_pointer()
-                                    },
+                                    temporary!(__tmp_94 = Rc::new(RefCell::new(2))).as_pointer(),
                                 ) {
                                     (__tmp_88, __tmp_93) => {
                                         let (__it, __inserted) = Map::emplace(
@@ -1621,10 +1578,7 @@ fn main_0() -> i32 {
                                             }
                                         })
                                     },
-                                    {
-                                        temporary!(__tmp_101 = Rc::new(RefCell::new(2)));
-                                        __tmp_101.as_pointer()
-                                    },
+                                    temporary!(__tmp_101 = Rc::new(RefCell::new(2))).as_pointer(),
                                 ) {
                                     (__tmp_95, __tmp_100) => {
                                         let (__it, __inserted) = Map::emplace(
@@ -1783,10 +1737,11 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_104: Value<Temporary >);
-                    match ((match {
-                        temporary!(__tmp_104 = Rc::new(RefCell::new(({ make_temporary_5() }))));
-                        __tmp_104.as_pointer()
-                    } {
+                    match ((match temporary!(
+                        __tmp_104 = Rc::new(RefCell::new(({ make_temporary_5() })))
+                    )
+                    .as_pointer()
+                    {
                         __tmp_103 => field_ptr!(__tmp_103, n),
                     }),)
                     {
@@ -1812,10 +1767,11 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_107: Value<Nested >);
-                    match ((match {
-                        temporary!(__tmp_107 = Rc::new(RefCell::new(({ make_nested_6() }))));
-                        __tmp_107.as_pointer()
-                    } {
+                    match ((match temporary!(
+                        __tmp_107 = Rc::new(RefCell::new(({ make_nested_6() })))
+                    )
+                    .as_pointer()
+                    {
                         __tmp_106 => field_ptr!(field_ptr!(__tmp_106, inner), n),
                     }),)
                     {
@@ -1841,10 +1797,11 @@ fn main_0() -> i32 {
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_110: Value<Temporary >);
-                    match ((match {
-                        temporary!(__tmp_110 = Rc::new(RefCell::new(({ make_temporary_5() }))));
-                        __tmp_110.as_pointer()
-                    } {
+                    match ((match temporary!(
+                        __tmp_110 = Rc::new(RefCell::new(({ make_temporary_5() })))
+                    )
+                    .as_pointer()
+                    {
                         __tmp_109 => array_field_ptr!(__tmp_109, data),
                     })
                     .offset((index.postfix_inc()) as isize),)
@@ -1951,25 +1908,23 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_115: Value<Temporary >);
                                 {
                                     match (if (choose != 0) {
-                                        (match {
-                                            temporary!(
-                                                __tmp_113 =
-                                                    Rc::new(RefCell::new(({ make_nested_6() })))
-                                            );
-                                            __tmp_113.as_pointer()
-                                        } {
+                                        (match temporary!(
+                                            __tmp_113 =
+                                                Rc::new(RefCell::new(({ make_nested_6() })))
+                                        )
+                                        .as_pointer()
+                                        {
                                             __tmp_112 => {
                                                 field_ptr!(field_ptr!(__tmp_112, inner), n)
                                             }
                                         })
                                     } else {
-                                        (match {
-                                            temporary!(
-                                                __tmp_115 =
-                                                    Rc::new(RefCell::new(({ make_temporary_5() })))
-                                            );
-                                            __tmp_115.as_pointer()
-                                        } {
+                                        (match temporary!(
+                                            __tmp_115 =
+                                                Rc::new(RefCell::new(({ make_temporary_5() })))
+                                        )
+                                        .as_pointer()
+                                        {
                                             __tmp_114 => array_field_ptr!(__tmp_114, data),
                                         })
                                         .offset((index.postfix_inc()) as isize)
@@ -2038,10 +1993,8 @@ fn main_0() -> i32 {
                             if (hit != 0) {
                                 {
                                     temporary!(__tmp_117: Value<i32 >);
-                                    match ({
-                                        temporary!(__tmp_117 = Rc::new(RefCell::new(0)));
-                                        __tmp_117.as_pointer()
-                                    },)
+                                    match (temporary!(__tmp_117 = Rc::new(RefCell::new(0)))
+                                        .as_pointer(),)
                                     {
                                         (__tmp_116,) => {
                                             let (__it, __inserted) = Map::emplace(
@@ -2086,35 +2039,29 @@ fn main_0() -> i32 {
                                 {
                                     match (
                                         if (choose != 0) {
-                                            (match {
-                                                temporary!(
-                                                    __tmp_120 = Rc::new(RefCell::new(
-                                                        ({ make_nested_6() })
-                                                    ))
-                                                );
-                                                __tmp_120.as_pointer()
-                                            } {
+                                            (match temporary!(
+                                                __tmp_120 =
+                                                    Rc::new(RefCell::new(({ make_nested_6() })))
+                                            )
+                                            .as_pointer()
+                                            {
                                                 __tmp_119 => array_field_ptr!(
                                                     field_ptr!(__tmp_119, inner),
                                                     data
                                                 ),
                                             })
                                         } else {
-                                            (match {
-                                                temporary!(
-                                                    __tmp_122 = Rc::new(RefCell::new(
-                                                        ({ make_temporary_5() })
-                                                    ))
-                                                );
-                                                __tmp_122.as_pointer()
-                                            } {
+                                            (match temporary!(
+                                                __tmp_122 =
+                                                    Rc::new(RefCell::new(({ make_temporary_5() })))
+                                            )
+                                            .as_pointer()
+                                            {
                                                 __tmp_121 => array_field_ptr!(__tmp_121, data),
                                             })
                                         },
-                                        {
-                                            temporary!(__tmp_124 = Rc::new(RefCell::new(0)));
-                                            __tmp_124.as_pointer()
-                                        },
+                                        temporary!(__tmp_124 = Rc::new(RefCell::new(0)))
+                                            .as_pointer(),
                                     ) {
                                         (__tmp_118, __tmp_123) => {
                                             let (__it, __inserted) = Map::emplace(
@@ -2200,17 +2147,14 @@ fn main_0() -> i32 {
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_126: Option<Value<Temporary>> );
                     match (field_ptr!(
-                        (*{
-                            temporary!(
-                                __tmp_126 = Some(Rc::new(RefCell::new({
-                                    let __v: Value<Temporary> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Temporary::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))
-                            );
-                            &mut __tmp_126
-                        })
+                        (*temporary!(
+                            __tmp_126 = Some(Rc::new(RefCell::new({
+                                let __v: Value<Temporary> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Temporary::constructor_1(__v.as_pointer());
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })))
+                        ))
                         .as_pointer(),
                         n
                     ),)
@@ -2239,17 +2183,14 @@ fn main_0() -> i32 {
                     temporary!(__tmp_128: Option<Value<Nested>> );
                     match (field_ptr!(
                         field_ptr!(
-                            (*{
-                                temporary!(
-                                    __tmp_128 = Some(Rc::new(RefCell::new({
-                                        let __v: Value<Nested> =
-                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        Nested::constructor_1(__v.as_pointer());
-                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                    })))
-                                );
-                                &mut __tmp_128
-                            })
+                            (*temporary!(
+                                __tmp_128 = Some(Rc::new(RefCell::new({
+                                    let __v: Value<Nested> =
+                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                    Nested::constructor_1(__v.as_pointer());
+                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                })))
+                            ))
                             .as_pointer(),
                             inner
                         ),
@@ -2279,17 +2220,14 @@ fn main_0() -> i32 {
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_130: Option<Value<Temporary>> );
                     match (array_field_ptr!(
-                        (*{
-                            temporary!(
-                                __tmp_130 = Some(Rc::new(RefCell::new({
-                                    let __v: Value<Temporary> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Temporary::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))
-                            );
-                            &mut __tmp_130
-                        })
+                        (*temporary!(
+                            __tmp_130 = Some(Rc::new(RefCell::new({
+                                let __v: Value<Temporary> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Temporary::constructor_1(__v.as_pointer());
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })))
+                        ))
                         .as_pointer(),
                         data
                     )
@@ -2318,17 +2256,14 @@ fn main_0() -> i32 {
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_132: Option<Value<Temporary>> );
                     match (field_ptr!(
-                        (*{
-                            temporary!(
-                                __tmp_132 = Some(Rc::new(RefCell::new({
-                                    let __v: Value<Temporary> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Temporary::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))
-                            );
-                            &mut __tmp_132
-                        })
+                        (*temporary!(
+                            __tmp_132 = Some(Rc::new(RefCell::new({
+                                let __v: Value<Temporary> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Temporary::constructor_1(__v.as_pointer());
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })))
+                        ))
                         .as_pointer(),
                         n
                     ),)
@@ -2356,17 +2291,14 @@ fn main_0() -> i32 {
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_134: Option<Value<Temporary>> );
                     match (field_ptr!(
-                        ((*{
-                            temporary!(
-                                __tmp_134 = Some(Rc::new(RefCell::new({
-                                    let __v: Value<Temporary> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Temporary::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))
-                            );
-                            &mut __tmp_134
-                        })
+                        ((*temporary!(
+                            __tmp_134 = Some(Rc::new(RefCell::new({
+                                let __v: Value<Temporary> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Temporary::constructor_1(__v.as_pointer());
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            })))
+                        ))
                         .as_pointer()),
                         n
                     ),)
@@ -2394,18 +2326,14 @@ fn main_0() -> i32 {
                 )> = Rc::new(RefCell::new({
                     temporary!(__tmp_136: Option<Value<Option<Value<Temporary>>>> );
                     match (field_ptr!(
-                        ((*(*{
-                            temporary!(
-                                __tmp_136 =
-                                    Some(Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                        let __v: Value<Temporary> =
-                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        Temporary::constructor_1(__v.as_pointer());
-                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                    }))))))
-                            );
-                            &mut __tmp_136
-                        })
+                        ((*(*temporary!(
+                            __tmp_136 = Some(Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+                                let __v: Value<Temporary> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Temporary::constructor_1(__v.as_pointer());
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }))))))
+                        ))
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -2506,43 +2434,31 @@ fn main_0() -> i32 {
                                 {
                                     match (if (choose != 0) {
                                         (field_ptr!(
-                                            (*{
-                                                temporary!(
-                                                    __tmp_138 = Some(Rc::new(RefCell::new({
-                                                        let __v: Value<Temporary> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Temporary::constructor_1(__v.as_pointer());
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })))
-                                                );
-                                                &mut __tmp_138
-                                            })
+                                            (*temporary!(
+                                                __tmp_138 = Some(Rc::new(RefCell::new({
+                                                    let __v: Value<Temporary> =
+                                                        Rc::new(RefCell::new(
+                                                            ZeroInitialization::zero_init(),
+                                                        ));
+                                                    Temporary::constructor_1(__v.as_pointer());
+                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                                })))
+                                            ))
                                             .as_pointer(),
                                             n
                                         ))
                                     } else {
                                         (array_field_ptr!(
-                                            (*{
-                                                temporary!(
-                                                    __tmp_139 = Some(Rc::new(RefCell::new({
-                                                        let __v: Value<Temporary> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Temporary::constructor_1(__v.as_pointer());
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })))
-                                                );
-                                                &mut __tmp_139
-                                            })
+                                            (*temporary!(
+                                                __tmp_139 = Some(Rc::new(RefCell::new({
+                                                    let __v: Value<Temporary> =
+                                                        Rc::new(RefCell::new(
+                                                            ZeroInitialization::zero_init(),
+                                                        ));
+                                                    Temporary::constructor_1(__v.as_pointer());
+                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                                })))
+                                            ))
                                             .as_pointer(),
                                             data
                                         )
@@ -2611,13 +2527,13 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value({
+                                        Owner::value(
                                             temporary!(
                                                 __tmp_141,
                                                 Owner::constructor_1(__tmp_141.as_pointer())
-                                            );
-                                            __tmp_141.as_pointer()
-                                        })
+                                            )
+                                            .as_pointer(),
+                                        )
                                     }),)
                                     {
                                         (__tmp_140,) => {
@@ -2693,18 +2609,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_143: Value<Option<Value<Noncopy>> >);
         temporary!(__tmp_145: Value<i32 >);
         match (
-            {
-                temporary!(
-                    __tmp_143 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                        <Noncopy>::default()
-                    )))))
-                );
-                __tmp_143.as_pointer()
-            },
-            {
-                temporary!(__tmp_145 = Rc::new(RefCell::new(7)));
-                __tmp_145.as_pointer()
-            },
+            temporary!(
+                __tmp_143 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                    <Noncopy>::default()
+                )))))
+            )
+            .as_pointer(),
+            temporary!(__tmp_145 = Rc::new(RefCell::new(7))).as_pointer(),
         ) {
             (__tmp_142, __tmp_144) => {
                 let (__it, __inserted) =
@@ -2739,18 +2650,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_147: Value<Option<Value<Noncopy>> >);
         temporary!(__tmp_149: Value<i32 >);
         match (
-            {
-                temporary!(
-                    __tmp_147 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                        <Noncopy>::default()
-                    )))))
-                );
-                __tmp_147.as_pointer()
-            },
-            {
-                temporary!(__tmp_149 = Rc::new(RefCell::new(9)));
-                __tmp_149.as_pointer()
-            },
+            temporary!(
+                __tmp_147 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
+                    <Noncopy>::default()
+                )))))
+            )
+            .as_pointer(),
+            temporary!(__tmp_149 = Rc::new(RefCell::new(9))).as_pointer(),
         ) {
             (__tmp_146, __tmp_148) => {
                 let (__it, __inserted) =

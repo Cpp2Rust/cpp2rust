@@ -42,11 +42,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(42)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
         )
     };
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));

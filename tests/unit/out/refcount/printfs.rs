@@ -78,26 +78,23 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%s\n",
-            {
-                temporary!(
-                    __tmp_1,
-                    ({
-                        temporary!(
-                            __tmp_2 = Rc::new(RefCell::new({
-                                let mut __bytes =
-                                    Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
-                                __bytes.push(0);
-                                __bytes
-                            }))
-                        );
-                        fn_0(
-                            __tmp_1.as_pointer(),
-                            ParameterObject::bind(__tmp_2.as_pointer()),
-                        )
-                    })
-                );
-                __tmp_1.as_pointer()
-            }
+            temporary!(
+                __tmp_1,
+                ({
+                    temporary!(
+                        __tmp_2 = Rc::new(RefCell::new({
+                            let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
+                            __bytes.push(0);
+                            __bytes
+                        }))
+                    );
+                    fn_0(
+                        __tmp_1.as_pointer(),
+                        ParameterObject::bind(__tmp_2.as_pointer()),
+                    )
+                })
+            )
+            .as_pointer()
             .decay()
         )
     };

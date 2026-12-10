@@ -19,18 +19,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [1, 2,]);
-                            &mut __tmp_1
-                        } as *const i32),
-                        2
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1, 2,]) as *const i32), 2)
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -55,12 +46,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: i32 );
         lambda!(
             {
-                let u: Option<Box<i32>> = Some(Box::new(
-                    (*{
-                        temporary!(__tmp_2 = 5);
-                        &mut __tmp_2
-                    }),
-                ));
+                let u: Option<Box<i32>> = Some(Box::new((*temporary!(__tmp_2 = 5))));
             },
             || -> i32 {
                 return if !(u

@@ -182,19 +182,16 @@ pub unsafe fn test_4() {
     {
         temporary!(__tmp_0: p4_2_elements_from_initializer_clauses_Pair  = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                temporary!(__tmp_0, {
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        &raw mut (*&raw mut __tmp_0).first,
-                        9,
-                    );
-                    p4_2_elements_from_initializer_clauses_S::constructor_1(
-                        &raw mut (*&raw mut __tmp_0).second,
-                        10,
-                    );
-                });
-                &mut __tmp_0
-            })
+            (((*temporary!(__tmp_0, {
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    &raw mut (*&raw mut __tmp_0).first,
+                    9,
+                );
+                p4_2_elements_from_initializer_clauses_S::constructor_1(
+                    &raw mut (*&raw mut __tmp_0).second,
+                    10,
+                );
+            }))
             .second
             .value)
                 == (10))

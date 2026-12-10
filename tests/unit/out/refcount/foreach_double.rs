@@ -18,33 +18,21 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
-                __tmp_2.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
         )
     };
     let mut square: i32 = 0;

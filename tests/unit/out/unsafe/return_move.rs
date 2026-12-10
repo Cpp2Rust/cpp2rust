@@ -92,11 +92,7 @@ pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
         temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 1);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = 1)).bind_rvalue(),
         )
     };
     MoveConstructible::move_constructor((__return), (&mut v).bind_rvalue());
@@ -149,16 +145,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: CxxVector<i32>  = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::size(
-                ({
-                    temporary!(
-                        __tmp_1,
-                        ({
-                            temporary!(__tmp_2, ret_vec_local_13(&raw mut __tmp_2,));
-                            ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
-                        })
-                    );
-                    &mut __tmp_1
-                })
+                (temporary!(
+                    __tmp_1,
+                    ({
+                        temporary!(__tmp_2, ret_vec_local_13(&raw mut __tmp_2,));
+                        ret_vec_12(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
+                    })
+                ))
                 .bind_lvalue_const()
             )) == (1_usize))
         )

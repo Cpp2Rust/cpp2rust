@@ -14,12 +14,7 @@ fn main_0() -> i32 {
     let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
         temporary!(__tmp_0: i32 );
         (
-            Rc::new(RefCell::new(
-                ((*{
-                    temporary!(__tmp_0 = 1);
-                    &mut __tmp_0
-                }) as f64),
-            )),
+            Rc::new(RefCell::new(((*temporary!(__tmp_0 = 1)) as f64))),
             Rc::new(RefCell::new(2)),
         )
     }));
@@ -28,12 +23,7 @@ fn main_0() -> i32 {
     let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new({
         temporary!(__tmp_1: i32 );
         (
-            Rc::new(RefCell::new(
-                ((*{
-                    temporary!(__tmp_1 = 3);
-                    &mut __tmp_1
-                }) as f64),
-            )),
+            Rc::new(RefCell::new(((*temporary!(__tmp_1 = 3)) as f64))),
             Rc::new(RefCell::new(4)),
         )
     }));
@@ -41,15 +31,13 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
     object!(p3, (Value<f64>, Value<i32>), |p3| {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) >);
-        match ({
-            temporary!(
-                __tmp_3 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(5)),
-                    Rc::new(RefCell::new(6))
-                )))
-            );
-            __tmp_3.as_pointer()
-        },)
+        match (temporary!(
+            __tmp_3 = Rc::new(RefCell::new((
+                Rc::new(RefCell::new(5)),
+                Rc::new(RefCell::new(6))
+            )))
+        )
+        .as_pointer(),)
         {
             (__tmp_2,) => {
                 {
@@ -82,15 +70,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<(Value<Ptr< i32 >>, Value<u32>) >);
         match (
             CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
-            {
-                temporary!(
-                    __tmp_6 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
-                        Rc::new(RefCell::new(n))
-                    )))
-                );
-                __tmp_6.as_pointer()
-            },
+            temporary!(
+                __tmp_6 = Rc::new(RefCell::new((
+                    Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
+                    Rc::new(RefCell::new(n))
+                )))
+            )
+            .as_pointer(),
         ) {
             (__tmp_4, __tmp_5) => {
                 {
@@ -187,18 +173,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_7: i32 );
         temporary!(__tmp_8: i32 );
         (
-            Rc::new(RefCell::new(
-                ((*{
-                    temporary!(__tmp_7 = 1);
-                    &mut __tmp_7
-                }) as i64),
-            )),
-            Rc::new(RefCell::new(
-                ((*{
-                    temporary!(__tmp_8 = 2);
-                    &mut __tmp_8
-                }) as i64),
-            )),
+            Rc::new(RefCell::new(((*temporary!(__tmp_7 = 1)) as i64))),
+            Rc::new(RefCell::new(((*temporary!(__tmp_8 = 2)) as i64))),
         )
     }));
     let narrow: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((

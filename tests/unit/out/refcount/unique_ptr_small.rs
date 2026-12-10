@@ -9,12 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn change_0(n: Ptr<Option<Value<i32>>>) {
     let mut m: Option<Value<i32>> = {
         temporary!(__tmp_0: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_0 = 20);
-                &mut __tmp_0
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_0 = 20)))))
     };
     n.with_mut(|__b0| {
         (*__b0) = m.take();
@@ -27,12 +22,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let n: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_1 = 10);
-                &mut __tmp_1
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_1 = 10)))))
     }));
     ({ change_0(n.as_pointer()) });
     assert!(((({ (*n.borrow()).as_pointer() }).read()) == 20));

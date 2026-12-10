@@ -80,13 +80,7 @@ pub unsafe fn size_t_in_rules_3() {
     let mut m: Map<u64, (u64, u64)> = Map::new();
     {
         temporary!(__tmp_1: u64 );
-        (*m.subscript_move(
-            {
-                temporary!(__tmp_1 = 1_u64);
-                &mut __tmp_1
-            },
-            || 0_u64,
-        )) = 2_u64
+        (*m.subscript_move(temporary!(__tmp_1 = 1_u64), || 0_u64)) = 2_u64
     };
     let mut key: usize = 3_usize;
     (*m.subscript_move((&mut key as *mut usize).cast::<u64>(), || 0_u64)) = 4_u64;
@@ -95,36 +89,15 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_2: BidirectionalIterator<(u64, u64)> );
         temporary!(__tmp_4: BidirectionalIterator<(u64, u64)> );
         assert!(NotEqualComparable::is_not_equal(
-            ({
-                temporary!(
-                    __tmp_2 = m.find(
-                        &(*{
-                            temporary!(__tmp_3 = 1_u64);
-                            &mut __tmp_3
-                        })
-                    )
-                );
-                &mut __tmp_2
-            })
-            .bind_lvalue_const(),
-            ({
-                temporary!(__tmp_4 = m.end());
-                &mut __tmp_4
-            })
-            .bind_lvalue_const()
+            (temporary!(__tmp_2 = m.find(&(*temporary!(__tmp_3 = 1_u64))))).bind_lvalue_const(),
+            (temporary!(__tmp_4 = m.end())).bind_lvalue_const()
         ))
     };
     {
         temporary!(__tmp_5: BidirectionalIterator<(u64, u64)> );
         assert!(
-            (((*Indirection::indirection(
-                ({
-                    temporary!(__tmp_5 = m.begin());
-                    &mut __tmp_5
-                })
-                .bind_lvalue_const()
-            )
-            .as_ptr())
+            (((*Indirection::indirection((temporary!(__tmp_5 = m.begin())).bind_lvalue_const())
+                .as_ptr())
             .0) == (1_u64))
         )
     };
@@ -134,24 +107,14 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_6: i32 );
         temporary!(__tmp_7: i32 );
         (
-            ((*{
-                temporary!(__tmp_6 = 1);
-                &mut __tmp_6
-            }) as u64),
-            ((*{
-                temporary!(__tmp_7 = 2);
-                &mut __tmp_7
-            }) as u64),
+            ((*temporary!(__tmp_6 = 1)) as u64),
+            ((*temporary!(__tmp_7 = 2)) as u64),
         )
     };
     assert!(((*p.get_mut::<0>()) == (1_u64)));
     object!(p2, (u64, u64), |p2| {
         temporary!(__tmp_9: (i32, i32) );
-        match (({
-            temporary!(__tmp_9 = (3, 4));
-            &mut __tmp_9
-        } as *mut (i32, i32)),)
-        {
+        match ((temporary!(__tmp_9 = (3, 4)) as *mut (i32, i32)),) {
             (__tmp_8,) => {
                 {
                     let (__return, (__arg0,)) = (&raw mut (*(p2)).0, (&raw mut (*__tmp_8).0,));
@@ -187,11 +150,7 @@ pub unsafe fn size_t_in_rules_3() {
     };
     {
         temporary!(__tmp_11: (i32, i32) );
-        match (({
-            temporary!(__tmp_11 = (7, 8));
-            &mut __tmp_11
-        } as *mut (i32, i32)),)
-        {
+        match ((temporary!(__tmp_11 = (7, 8)) as *mut (i32, i32)),) {
             (__tmp_10,) => {
                 {
                     let (__lhs, __arg0) = (&raw mut p.0, &raw mut (*__tmp_10).0);
@@ -247,11 +206,8 @@ pub unsafe fn size_t_in_rules_3() {
             let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                ({
-                    temporary!(__tmp_13 = CxxVector::begin((&mut v).bind_lvalue()));
-                    &mut __tmp_13
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_13 = CxxVector::begin((&mut v).bind_lvalue())))
+                    .bind_lvalue_const(),
             );
             __v
         })
@@ -278,11 +234,7 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_14: u64 );
         CxxVector::push_back(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_14 = (k as u64));
-                &mut __tmp_14
-            })
-            .bind_lvalue_const(),
+            (temporary!(__tmp_14 = (k as u64))).bind_lvalue_const(),
         )
     };
     {
@@ -335,11 +287,7 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> );
         assert!(
             ((((*Indirection::indirection(
-                ({
-                    temporary!(__tmp_18 = m2.find(&(k as u64)));
-                    &mut __tmp_18
-                })
-                .bind_lvalue_const()
+                (temporary!(__tmp_18 = m2.find(&(k as u64)))).bind_lvalue_const()
             )
             .as_ptr())
             .1) as usize)
@@ -363,18 +311,12 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_19: CxxInitializerList<u64> );
         Constructor::constructor(
             (v3),
-            (({
-                temporary!(
-                    __tmp_19 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_20 = [(k as u64), (k as u64),]);
-                            &mut __tmp_20
-                        } as *const u64),
-                        2
-                    )
-                );
-                &mut __tmp_19
-            })
+            ((temporary!(
+                __tmp_19 = CxxInitializerList::new(
+                    (temporary!(__tmp_20 = [(k as u64), (k as u64),]) as *const u64),
+                    2
+                )
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -387,19 +329,12 @@ pub unsafe fn size_t_in_rules_3() {
                 let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_21 = CxxVector::begin((&mut v3).bind_lvalue()));
-                        &mut __tmp_21
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_21 = CxxVector::begin((&mut v3).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },
-            ({
-                temporary!(__tmp_22 = (k as u64));
-                &mut __tmp_22
-            })
-            .bind_lvalue_const(),
+            (temporary!(__tmp_22 = (k as u64))).bind_lvalue_const(),
         )
     };
     {
@@ -407,45 +342,34 @@ pub unsafe fn size_t_in_rules_3() {
         CxxVector::resize_value(
             (&mut v3).bind_lvalue(),
             5_usize,
-            ({
-                temporary!(__tmp_23 = (k as u64));
-                &mut __tmp_23
-            })
-            .bind_lvalue_const(),
+            (temporary!(__tmp_23 = (k as u64))).bind_lvalue_const(),
         )
     };
     {
         temporary!(__tmp_24: RandomAccessIterator<u64> );
         temporary!(__tmp_27: RandomAccessIterator<u64> );
         assert!(NotEqualComparable::is_not_equal(
-            ({
-                temporary!(
-                    __tmp_24 = {
-                        let mut __tmp_25 = { CxxVector::begin((&mut v3).bind_lvalue()) };
-                        let mut __tmp_26 = { CxxVector::end((&mut v3).bind_lvalue()) };
-                        let mut __it = (__tmp_25).clone();
-                        while NotEqualComparable::is_not_equal(
-                            (&__it).bind_lvalue_const(),
-                            (&__tmp_26).bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection((&__it).bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            (&(k as u64)).bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
-                        }
-                        __it
+            (temporary!(
+                __tmp_24 = {
+                    let mut __tmp_25 = { CxxVector::begin((&mut v3).bind_lvalue()) };
+                    let mut __tmp_26 = { CxxVector::end((&mut v3).bind_lvalue()) };
+                    let mut __it = (__tmp_25).clone();
+                    while NotEqualComparable::is_not_equal(
+                        (&__it).bind_lvalue_const(),
+                        (&__tmp_26).bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection((&__it).bind_lvalue_const())
+                            .as_ptr()
+                            .bind_lvalue_const(),
+                        (&(k as u64)).bind_lvalue_const(),
+                    ) {
+                        PrefixIncrement::prefix_increment((&raw mut __it).bind_lvalue());
                     }
-                );
-                &mut __tmp_24
-            })
+                    __it
+                }
+            ))
             .bind_lvalue_const(),
-            ({
-                temporary!(__tmp_27 = CxxVector::end((&mut v3).bind_lvalue()));
-                &mut __tmp_27
-            })
-            .bind_lvalue_const()
+            (temporary!(__tmp_27 = CxxVector::end((&mut v3).bind_lvalue()))).bind_lvalue_const()
         ))
     };
     assert!(
@@ -456,11 +380,7 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_28: RandomAccessIterator<u64> );
         CopyConstructible::copy_constructor(
             (ci),
-            ({
-                temporary!(__tmp_28 = CxxVector::begin((&mut v).bind_lvalue()));
-                &mut __tmp_28
-            })
-            .bind_lvalue_const(),
+            (temporary!(__tmp_28 = CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
         )
     });
     assert!(((*Indirection::indirection((&mut ci).bind_lvalue_const()).as_ptr()) == (9_u64)));

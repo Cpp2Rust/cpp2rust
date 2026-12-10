@@ -260,12 +260,7 @@ pub static mut global_temporary_14: std::cell::LazyCell<(BidirectionalIterator<(
         {
             let __static = {
                 temporary!(__tmp_1: Temporary );
-                match ((&mut (*{
-                    temporary!(__tmp_1 = make_temporary_5());
-                    &mut __tmp_1
-                })
-                .n as *mut i32),)
-                {
+                match ((&mut (*temporary!(__tmp_1 = make_temporary_5())).n as *mut i32),) {
                     (__tmp_0,) => (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7))
                         .try_emplace(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)),
@@ -314,16 +309,13 @@ pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32,
         {
             let __static = {
                 temporary!(__tmp_4: Option<Box<Temporary>> );
-                match ((&mut (*(*{
-                    temporary!(
-                        __tmp_4 = Some(Box::new({
-                            let mut __v: Temporary = ZeroInitialization::zero_init();
-                            Temporary::constructor_1(&raw mut __v);
-                            __v
-                        }))
-                    );
-                    &mut __tmp_4
-                })
+                match ((&mut (*(*temporary!(
+                    __tmp_4 = Some(Box::new({
+                        let mut __v: Temporary = ZeroInitialization::zero_init();
+                        Temporary::constructor_1(&raw mut __v);
+                        __v
+                    }))
+                ))
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| {
                     v as *const Temporary as *mut Temporary
@@ -386,11 +378,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     {
         temporary!(__tmp_6: i32 );
-        match (({
-            temporary!(__tmp_6 = 3);
-            &mut __tmp_6
-        } as *mut i32),)
-        {
+        match ((temporary!(__tmp_6 = 3) as *mut i32),) {
             (__tmp_5,) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
                 Item::constructor_2(&raw mut __v, LvalueRef::bind(&mut counter), (*__tmp_5));
@@ -408,10 +396,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_9).prefix_inc();
                 __tmp_9
             } as *mut i32),
-            ({
-                temporary!(__tmp_11 = 2);
-                &mut __tmp_11
-            } as *mut i32),
+            (temporary!(__tmp_11 = 2) as *mut i32),
         ) {
             (__tmp_7, __tmp_8, __tmp_10) => (*__tmp_7).try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -434,10 +419,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_13).prefix_inc();
                 __tmp_13
             } as *mut i32),
-            ({
-                temporary!(__tmp_15 = 2);
-                &mut __tmp_15
-            } as *mut i32),
+            (temporary!(__tmp_15 = 2) as *mut i32),
         ) {
             (__tmp_12, __tmp_14) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -459,10 +441,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_17
                 }
             } as *mut i32),
-            ({
-                temporary!(__tmp_20 = 2);
-                &mut __tmp_20
-            } as *mut i32),
+            (temporary!(__tmp_20 = 2) as *mut i32),
         ) {
             (__tmp_16, __tmp_19) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -485,10 +464,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_22
                 }
             } as *mut i32),
-            ({
-                temporary!(__tmp_25 = 2);
-                &mut __tmp_25
-            } as *mut i32),
+            (temporary!(__tmp_25 = 2) as *mut i32),
         ) {
             (__tmp_21, __tmp_24) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -522,10 +498,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_27).prefix_inc();
                 __tmp_27
             } as *mut i32),
-            ({
-                temporary!(__tmp_29 = 3);
-                &mut __tmp_29
-            } as *mut i32),
+            (temporary!(__tmp_29 = 3) as *mut i32),
         ) {
             (__tmp_26, __tmp_28) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -551,10 +524,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_31
                 }
             } as *mut i32),
-            ({
-                temporary!(__tmp_34 = 3);
-                &mut __tmp_34
-            } as *mut i32),
+            (temporary!(__tmp_34 = 3) as *mut i32),
         ) {
             (__tmp_30, __tmp_33) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -576,10 +546,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_36
                 }
             } as *mut i32),
-            ({
-                temporary!(__tmp_39 = 3);
-                &mut __tmp_39
-            } as *mut i32),
+            (temporary!(__tmp_39 = 3) as *mut i32),
         ) {
             (__tmp_35, __tmp_38) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -602,10 +569,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 (&mut (*b.prefix_inc()) as *mut i32)
             } as *mut i32),
-            ({
-                temporary!(__tmp_42 = 3);
-                &mut __tmp_42
-            } as *mut i32),
+            (temporary!(__tmp_42 = 3) as *mut i32),
         ) {
             (__tmp_40, __tmp_41) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -627,10 +591,7 @@ unsafe fn main_0() -> i32 {
             } else {
                 (&mut (*b.prefix_inc()) as *mut i32)
             } as *mut i32),
-            ({
-                temporary!(__tmp_45 = 3);
-                &mut __tmp_45
-            } as *mut i32),
+            (temporary!(__tmp_45 = 3) as *mut i32),
         ) {
             (__tmp_43, __tmp_44) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -650,10 +611,7 @@ unsafe fn main_0() -> i32 {
                 counter.postfix_inc();
                 &mut counter
             } as *mut i32),
-            ({
-                temporary!(__tmp_48 = 3);
-                &mut __tmp_48
-            } as *mut i32),
+            (temporary!(__tmp_48 = 3) as *mut i32),
         ) {
             (__tmp_46, __tmp_47) => m.try_emplace(key, || {
                 let mut __v: Item = ZeroInitialization::zero_init();
@@ -902,10 +860,7 @@ unsafe fn main_0() -> i32 {
                                     } else {
                                         (&mut (*b.prefix_inc()) as *mut i32)
                                     } as *mut i32),
-                                    ({
-                                        temporary!(__tmp_78 = 2);
-                                        &mut __tmp_78
-                                    } as *mut i32),
+                                    (temporary!(__tmp_78 = 2) as *mut i32),
                                 ) {
                                     (__tmp_76, __tmp_77) => {
                                         selected.try_emplace(keys[(0) as usize], || {
@@ -938,10 +893,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         })) as *mut i32)
                                     } as *mut i32),
-                                    ({
-                                        temporary!(__tmp_85 = 2);
-                                        &mut __tmp_85
-                                    } as *mut i32),
+                                    (temporary!(__tmp_85 = 2) as *mut i32),
                                 ) {
                                     (__tmp_79, __tmp_84) => {
                                         selected.try_emplace(keys[(1) as usize], || {
@@ -974,10 +926,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         })) as *mut i32)
                                     } as *mut i32),
-                                    ({
-                                        temporary!(__tmp_92 = 2);
-                                        &mut __tmp_92
-                                    } as *mut i32),
+                                    (temporary!(__tmp_92 = 2) as *mut i32),
                                 ) {
                                     (__tmp_86, __tmp_91) => {
                                         selected.try_emplace(keys[(2) as usize], || {
@@ -1089,34 +1038,23 @@ unsafe fn main_0() -> i32 {
                 let mut index: i32 = 0;
                 let mut member: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_94: Temporary );
-                    match ((&mut (*{
-                        temporary!(__tmp_94 = make_temporary_5());
-                        &mut __tmp_94
-                    })
-                    .n as *mut i32),)
-                    {
+                    match ((&mut (*temporary!(__tmp_94 = make_temporary_5())).n as *mut i32),) {
                         (__tmp_93,) => values.try_emplace(keys[(0) as usize], || (*__tmp_93)),
                     }
                 };
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_96: Nested );
-                    match ((&mut (*&mut (*{
-                        temporary!(__tmp_96 = make_nested_6());
-                        &mut __tmp_96
-                    })
-                    .inner)
-                        .n as *mut i32),)
-                    {
+                    match (
+                        (&mut (*&mut (*temporary!(__tmp_96 = make_nested_6())).inner).n
+                            as *mut i32),
+                    ) {
                         (__tmp_95,) => values.try_emplace(keys[(1) as usize], || (*__tmp_95)),
                     }
                 };
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_98: Temporary );
-                    match ((&mut (*{
-                        temporary!(__tmp_98 = make_temporary_5());
-                        &mut __tmp_98
-                    })
-                    .data[(index.postfix_inc()) as usize] as *mut i32),)
+                    match ((&mut (*temporary!(__tmp_98 = make_temporary_5())).data
+                        [(index.postfix_inc()) as usize] as *mut i32),)
                     {
                         (__tmp_97,) => values.try_emplace(keys[(2) as usize], || (*__tmp_97)),
                     }
@@ -1164,18 +1102,11 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_101: Temporary );
                                 {
                                     match ((if (choose != 0) {
-                                        (&mut (*&mut (*{
-                                            temporary!(__tmp_100 = make_nested_6());
-                                            &mut __tmp_100
-                                        })
-                                        .inner)
+                                        (&mut (*&mut (*temporary!(__tmp_100 = make_nested_6()))
+                                            .inner)
                                             .n as *mut i32)
                                     } else {
-                                        (&mut (*{
-                                            temporary!(__tmp_101 = make_temporary_5());
-                                            &mut __tmp_101
-                                        })
-                                        .data
+                                        (&mut (*temporary!(__tmp_101 = make_temporary_5())).data
                                             [(index.postfix_inc()) as usize]
                                             as *mut i32)
                                     } as *mut i32),)
@@ -1213,11 +1144,7 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 {
                                     temporary!(__tmp_103: i32 );
-                                    match (({
-                                        temporary!(__tmp_103 = 0);
-                                        &mut __tmp_103
-                                    } as *mut i32),)
-                                    {
+                                    match ((temporary!(__tmp_103 = 0) as *mut i32),) {
                                         (__tmp_102,) => arrays.try_emplace(key, || {
                                             let mut __v: Held = ZeroInitialization::zero_init();
                                             Held::constructor_3(
@@ -1239,26 +1166,16 @@ unsafe fn main_0() -> i32 {
                                 {
                                     match (
                                         (if (choose != 0) {
-                                            (&mut (*&mut (*{
-                                                temporary!(__tmp_105 = make_nested_6());
-                                                &mut __tmp_105
-                                            })
-                                            .inner)
+                                            (&mut (*&mut (*temporary!(__tmp_105 = make_nested_6()))
+                                                .inner)
                                                 .data
                                                 as *mut [i32; 2])
                                         } else {
-                                            (&mut (*{
-                                                temporary!(__tmp_106 = make_temporary_5());
-                                                &mut __tmp_106
-                                            })
-                                            .data
+                                            (&mut (*temporary!(__tmp_106 = make_temporary_5())).data
                                                 as *mut [i32; 2])
                                         }
                                             as *mut [i32; 2]),
-                                        ({
-                                            temporary!(__tmp_108 = 0);
-                                            &mut __tmp_108
-                                        } as *mut i32),
+                                        (temporary!(__tmp_108 = 0) as *mut i32),
                                     ) {
                                         (__tmp_104, __tmp_107) => arrays.try_emplace(key, || {
                                             let mut __v: Held = ZeroInitialization::zero_init();
@@ -1311,16 +1228,13 @@ unsafe fn main_0() -> i32 {
                 let mut index: i32 = 0;
                 let mut arrow: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_110: Option<Box<Temporary>> );
-                    match ((&mut (*(*{
-                        temporary!(
-                            __tmp_110 = Some(Box::new({
-                                let mut __v: Temporary = ZeroInitialization::zero_init();
-                                Temporary::constructor_1(&raw mut __v);
-                                __v
-                            }))
-                        );
-                        &mut __tmp_110
-                    })
+                    match ((&mut (*(*temporary!(
+                        __tmp_110 = Some(Box::new({
+                            let mut __v: Temporary = ZeroInitialization::zero_init();
+                            Temporary::constructor_1(&raw mut __v);
+                            __v
+                        }))
+                    ))
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Temporary as *mut Temporary
@@ -1332,16 +1246,13 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_112: Option<Box<Nested>> );
-                    match ((&mut (*&mut (*(*{
-                        temporary!(
-                            __tmp_112 = Some(Box::new({
-                                let mut __v: Nested = ZeroInitialization::zero_init();
-                                Nested::constructor_1(&raw mut __v);
-                                __v
-                            }))
-                        );
-                        &mut __tmp_112
-                    })
+                    match ((&mut (*&mut (*(*temporary!(
+                        __tmp_112 = Some(Box::new({
+                            let mut __v: Nested = ZeroInitialization::zero_init();
+                            Nested::constructor_1(&raw mut __v);
+                            __v
+                        }))
+                    ))
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Nested as *mut Nested
@@ -1354,16 +1265,13 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_114: Option<Box<Temporary>> );
-                    match ((&mut (*(*{
-                        temporary!(
-                            __tmp_114 = Some(Box::new({
-                                let mut __v: Temporary = ZeroInitialization::zero_init();
-                                Temporary::constructor_1(&raw mut __v);
-                                __v
-                            }))
-                        );
-                        &mut __tmp_114
-                    })
+                    match ((&mut (*(*temporary!(
+                        __tmp_114 = Some(Box::new({
+                            let mut __v: Temporary = ZeroInitialization::zero_init();
+                            Temporary::constructor_1(&raw mut __v);
+                            __v
+                        }))
+                    ))
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Temporary as *mut Temporary
@@ -1375,16 +1283,13 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut get: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_116: Option<Box<Temporary>> );
-                    match ((&mut (*(*{
-                        temporary!(
-                            __tmp_116 = Some(Box::new({
-                                let mut __v: Temporary = ZeroInitialization::zero_init();
-                                Temporary::constructor_1(&raw mut __v);
-                                __v
-                            }))
-                        );
-                        &mut __tmp_116
-                    })
+                    match ((&mut (*(*temporary!(
+                        __tmp_116 = Some(Box::new({
+                            let mut __v: Temporary = ZeroInitialization::zero_init();
+                            Temporary::constructor_1(&raw mut __v);
+                            __v
+                        }))
+                    ))
                     .as_deref_mut()
                     .map_or(::std::ptr::null_mut(), |v| v as *mut Temporary))
                     .n as *mut i32),)
@@ -1394,16 +1299,13 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut deref: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_118: Option<Box<Temporary>> );
-                    match ((&mut (*((*{
-                        temporary!(
-                            __tmp_118 = Some(Box::new({
-                                let mut __v: Temporary = ZeroInitialization::zero_init();
-                                Temporary::constructor_1(&raw mut __v);
-                                __v
-                            }))
-                        );
-                        &mut __tmp_118
-                    })
+                    match ((&mut (*((*temporary!(
+                        __tmp_118 = Some(Box::new({
+                            let mut __v: Temporary = ZeroInitialization::zero_init();
+                            Temporary::constructor_1(&raw mut __v);
+                            __v
+                        }))
+                    ))
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Temporary as *mut Temporary
@@ -1415,16 +1317,13 @@ unsafe fn main_0() -> i32 {
                 };
                 let mut indirect: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_120: Option<Box<Option<Box<Temporary>>>> );
-                    match ((&mut (*((*(*{
-                        temporary!(
-                            __tmp_120 = Some(Box::new(Some(Box::new({
-                                let mut __v: Temporary = ZeroInitialization::zero_init();
-                                Temporary::constructor_1(&raw mut __v);
-                                __v
-                            }))))
-                        );
-                        &mut __tmp_120
-                    })
+                    match ((&mut (*((*(*temporary!(
+                        __tmp_120 = Some(Box::new(Some(Box::new({
+                            let mut __v: Temporary = ZeroInitialization::zero_init();
+                            Temporary::constructor_1(&raw mut __v);
+                            __v
+                        }))))
+                    ))
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |v| {
                         v as *const Option<Box<Temporary>> as *mut Option<Box<Temporary>>
@@ -1488,34 +1387,28 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_123: Option<Box<Temporary>> );
                                 {
                                     match ((if (choose != 0) {
-                                        (&mut (*(*{
-                                            temporary!(
-                                                __tmp_122 = Some(Box::new({
-                                                    let mut __v: Temporary =
-                                                        ZeroInitialization::zero_init();
-                                                    Temporary::constructor_1(&raw mut __v);
-                                                    __v
-                                                }))
-                                            );
-                                            &mut __tmp_122
-                                        })
+                                        (&mut (*(*temporary!(
+                                            __tmp_122 = Some(Box::new({
+                                                let mut __v: Temporary =
+                                                    ZeroInitialization::zero_init();
+                                                Temporary::constructor_1(&raw mut __v);
+                                                __v
+                                            }))
+                                        ))
                                         .as_deref()
                                         .map_or(::std::ptr::null_mut(), |v| {
                                             v as *const Temporary as *mut Temporary
                                         }))
                                         .n as *mut i32)
                                     } else {
-                                        (&mut (*(*{
-                                            temporary!(
-                                                __tmp_123 = Some(Box::new({
-                                                    let mut __v: Temporary =
-                                                        ZeroInitialization::zero_init();
-                                                    Temporary::constructor_1(&raw mut __v);
-                                                    __v
-                                                }))
-                                            );
-                                            &mut __tmp_123
-                                        })
+                                        (&mut (*(*temporary!(
+                                            __tmp_123 = Some(Box::new({
+                                                let mut __v: Temporary =
+                                                    ZeroInitialization::zero_init();
+                                                Temporary::constructor_1(&raw mut __v);
+                                                __v
+                                            }))
+                                        ))
                                         .as_deref()
                                         .map_or(::std::ptr::null_mut(), |v| {
                                             v as *const Temporary as *mut Temporary
@@ -1558,13 +1451,10 @@ unsafe fn main_0() -> i32 {
                                 temporary!(__tmp_125: Owner  = ZeroInitialization::zero_init());
                                 {
                                     match ((Owner::value(
-                                        &mut (*({
-                                            temporary!(
-                                                __tmp_125,
-                                                Owner::constructor_1(&raw mut __tmp_125)
-                                            );
-                                            &mut __tmp_125
-                                        })),
+                                        &mut (*(temporary!(
+                                            __tmp_125,
+                                            Owner::constructor_1(&raw mut __tmp_125)
+                                        ))),
                                     ) as *const i32),)
                                     {
                                         (__tmp_124,) => owners.try_emplace(key, || {
@@ -1598,14 +1488,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_127: Option<Box<Noncopy>> );
         temporary!(__tmp_129: i32 );
         match (
-            ({
-                temporary!(__tmp_127 = Some(Box::new(<Noncopy>::default())));
-                &mut __tmp_127
-            } as *mut Option<Box<Noncopy>>),
-            ({
-                temporary!(__tmp_129 = 7);
-                &mut __tmp_129
-            } as *mut i32),
+            (temporary!(__tmp_127 = Some(Box::new(<Noncopy>::default())))
+                as *mut Option<Box<Noncopy>>),
+            (temporary!(__tmp_129 = 7) as *mut i32),
         ) {
             (__tmp_126, __tmp_128) => {
                 move_only.try_emplace(key, || ((*__tmp_126).take(), cpp_move!(__tmp_128)))
@@ -1619,14 +1504,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_131: Option<Box<Noncopy>> );
         temporary!(__tmp_133: i32 );
         match (
-            ({
-                temporary!(__tmp_131 = Some(Box::new(<Noncopy>::default())));
-                &mut __tmp_131
-            } as *mut Option<Box<Noncopy>>),
-            ({
-                temporary!(__tmp_133 = 9);
-                &mut __tmp_133
-            } as *mut i32),
+            (temporary!(__tmp_131 = Some(Box::new(<Noncopy>::default())))
+                as *mut Option<Box<Noncopy>>),
+            (temporary!(__tmp_133 = 9) as *mut i32),
         ) {
             (__tmp_130, __tmp_132) => {
                 move_only.try_emplace(key, || ((*__tmp_130).take(), cpp_move!(__tmp_132)))

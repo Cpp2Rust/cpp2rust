@@ -119,12 +119,7 @@ unsafe fn main_0() -> i32 {
     let mut g: NonCopyable = {
         temporary!(__tmp_0: i32 );
         NonCopyable {
-            value: Some(Box::new(
-                (*{
-                    temporary!(__tmp_0 = 9);
-                    &mut __tmp_0
-                }),
-            )),
+            value: Some(Box::new((*temporary!(__tmp_0 = 9)))),
         }
     };
     ();

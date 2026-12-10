@@ -48,35 +48,23 @@ pub unsafe fn make_0(__return: *mut Outer) {
         {
             Constructor::constructor(
                 (&raw mut (*__return).values),
-                (({
-                    temporary!(
-                        __tmp_0 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_1 = [1, 2, 3,]);
-                                &mut __tmp_1
-                            } as *const i32),
-                            3
-                        )
-                    );
-                    &mut __tmp_0
-                })
+                ((temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
+                        3
+                    )
+                ))
                 .bind_parameter_object(),),
             );
             {
                 Constructor::constructor(
                     (&raw mut (*&raw mut (*__return).inner).values),
-                    (({
-                        temporary!(
-                            __tmp_2 = CxxInitializerList::new(
-                                ({
-                                    temporary!(__tmp_3 = [4, 5, 6,]);
-                                    &mut __tmp_3
-                                } as *const i32),
-                                3
-                            )
-                        );
-                        &mut __tmp_2
-                    })
+                    ((temporary!(
+                        __tmp_2 = CxxInitializerList::new(
+                            (temporary!(__tmp_3 = [4, 5, 6,]) as *const i32),
+                            3
+                        )
+                    ))
                     .bind_parameter_object(),),
                 );
             };
@@ -101,17 +89,12 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const CxxVector<i32> = &(*({
-                    temporary!(__tmp_4, make_0(&raw mut __tmp_4,));
-                    &mut __tmp_4
-                }))
-                .values;
-                let _b: *const CxxVector<i32> = &(*({
-                    temporary!(__tmp_5, make_0(&raw mut __tmp_5,));
-                    &mut __tmp_5
-                }))
-                .inner
-                .values;
+                let _a: *const CxxVector<i32> =
+                    &(*(temporary!(__tmp_4, make_0(&raw mut __tmp_4,)))).values;
+                let _b: *const CxxVector<i32> =
+                    &(*(temporary!(__tmp_5, make_0(&raw mut __tmp_5,))))
+                        .inner
+                        .values;
                 two_1(_a, _b)
             }),
         )

@@ -40,14 +40,7 @@ impl Holder {
 pub unsafe fn push_and_index_0(v: *mut CxxVector<i32>) -> i32 {
     {
         temporary!(__tmp_0: i32 );
-        CxxVector::push_back_rvalue(
-            (v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 42);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
-        )
+        CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_0 = 42)).bind_rvalue())
     };
     return (((CxxVector::size((v).bind_lvalue_const())) as i32) - (1));
 }
@@ -76,18 +69,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_1 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_2 = [1, 2, 3,]);
-                            &mut __tmp_2
-                        } as *const i32),
-                        3
-                    )
-                );
-                &mut __tmp_1
-            })
+            ((temporary!(
+                __tmp_1 =
+                    CxxInitializerList::new((temporary!(__tmp_2 = [1, 2, 3,]) as *const i32), 3)
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -132,11 +117,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: Point );
         CxxVector::push_back_rvalue(
             (&mut (*&mut h).points).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = Point { x: 1, y: 2 });
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = Point { x: 1, y: 2 })).bind_rvalue(),
         )
     };
     (*CxxVector::element((&mut (*&mut h).points).bind_lvalue(), 0_usize)).y = 5;
@@ -166,23 +147,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_4,
-                    Constructor::constructor(
-                        (&raw mut __tmp_4),
-                        (
-                            3_usize,
-                            ({
-                                temporary!(__tmp_5 = 0);
-                                &mut __tmp_5
-                            })
-                            .bind_lvalue_const()
-                        )
-                    )
-                );
-                &mut __tmp_4
-            })
+            (temporary!(
+                __tmp_4,
+                Constructor::constructor(
+                    (&raw mut __tmp_4),
+                    (3_usize, (temporary!(__tmp_5 = 0)).bind_lvalue_const())
+                )
+            ))
             .bind_rvalue(),
         )
     };
@@ -191,23 +162,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: CxxVector<i32>  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut grid).bind_lvalue(),
-            ({
-                temporary!(
-                    __tmp_6,
-                    Constructor::constructor(
-                        (&raw mut __tmp_6),
-                        (
-                            3_usize,
-                            ({
-                                temporary!(__tmp_7 = 0);
-                                &mut __tmp_7
-                            })
-                            .bind_lvalue_const()
-                        )
-                    )
-                );
-                &mut __tmp_6
-            })
+            (temporary!(
+                __tmp_6,
+                Constructor::constructor(
+                    (&raw mut __tmp_6),
+                    (3_usize, (temporary!(__tmp_7 = 0)).bind_lvalue_const())
+                )
+            ))
             .bind_rvalue(),
         )
     };

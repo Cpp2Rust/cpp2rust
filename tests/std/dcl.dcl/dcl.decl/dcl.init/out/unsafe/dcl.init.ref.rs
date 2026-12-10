@@ -27,28 +27,16 @@ pub unsafe fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
 }
 pub unsafe fn test_2() {
     temporary!(__tmp_0: p5_3_reference_to_rvalue_Counter );
-    let kept: *const p5_3_reference_to_rvalue_Counter = {
-        temporary!(__tmp_0 = make_1(3,));
-        &mut __tmp_0
-    };
+    let kept: *const p5_3_reference_to_rvalue_Counter = temporary!(__tmp_0 = make_1(3,));
     temporary!(__tmp_1: p5_3_reference_to_rvalue_Counter );
-    let owned: *mut p5_3_reference_to_rvalue_Counter = {
-        temporary!(__tmp_1 = make_1(4,));
-        &mut __tmp_1
-    };
+    let owned: *mut p5_3_reference_to_rvalue_Counter = temporary!(__tmp_1 = make_1(4,));
     (*owned).count += 1;
     assert!((((*kept).count) == (3)));
     assert!((((*owned).count) == (5)));
     temporary!(__tmp_2: i32 );
-    let number: *const i32 = {
-        temporary!(__tmp_2 = 7);
-        &mut __tmp_2
-    };
+    let number: *const i32 = temporary!(__tmp_2 = 7);
     temporary!(__tmp_3: i32 );
-    let temporary: *mut i32 = {
-        temporary!(__tmp_3 = 8);
-        &mut __tmp_3
-    };
+    let temporary: *mut i32 = temporary!(__tmp_3 = 8);
     (*temporary) += 1;
     assert!(((*number) == (7)));
     assert!(((*temporary) == (9)));

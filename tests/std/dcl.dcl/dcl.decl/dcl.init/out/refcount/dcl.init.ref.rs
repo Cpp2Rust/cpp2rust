@@ -27,30 +27,20 @@ pub fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
 }
 pub fn test_2() {
     temporary!(__tmp_0: Value<p5_3_reference_to_rvalue_Counter >);
-    let kept: Ptr<p5_3_reference_to_rvalue_Counter> = {
-        temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_1(3,) }))));
-        __tmp_0.as_pointer()
-    };
+    let kept: Ptr<p5_3_reference_to_rvalue_Counter> =
+        temporary!(__tmp_0 = Rc::new(RefCell::new(({ make_1(3,) })))).as_pointer();
     temporary!(__tmp_1: Value<p5_3_reference_to_rvalue_Counter >);
-    let owned: Ptr<p5_3_reference_to_rvalue_Counter> = {
-        temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_1(4,) }))));
-        __tmp_1.as_pointer()
-    };
+    let owned: Ptr<p5_3_reference_to_rvalue_Counter> =
+        temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_1(4,) })))).as_pointer();
     {
         field!(owned, count).with_mut(|__v| *__v = *__v + 1)
     };
     assert!((kept.with(|__s| __s.count) == 3));
     assert!((owned.with(|__s| __s.count) == 5));
     temporary!(__tmp_2: Value<i32 >);
-    let number: Ptr<i32> = {
-        temporary!(__tmp_2 = Rc::new(RefCell::new(7)));
-        __tmp_2.as_pointer()
-    };
+    let number: Ptr<i32> = temporary!(__tmp_2 = Rc::new(RefCell::new(7))).as_pointer();
     temporary!(__tmp_3: Value<i32 >);
-    let temporary: Ptr<i32> = {
-        temporary!(__tmp_3 = Rc::new(RefCell::new(8)));
-        __tmp_3.as_pointer()
-    };
+    let temporary: Ptr<i32> = temporary!(__tmp_3 = Rc::new(RefCell::new(8))).as_pointer();
     {
         temporary.with_mut(|__v| *__v = *__v + 1)
     };

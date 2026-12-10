@@ -106,31 +106,25 @@ unsafe fn main_0() -> i32 {
     let mut returned: i32 = {
         temporary!(__tmp_1: FnPtr<fn(*mut Counted ,)> );
         temporary!(__tmp_0: Counted  = ZeroInitialization::zero_init());
-        (*{
-            temporary!(
-                __tmp_0,
-                (*{
-                    temporary!(
-                        __tmp_1 = lambda!(
-                            {
-                                let c: Counted = {
-                                    let mut __v: Counted = ZeroInitialization::zero_init();
-                                    Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
-                                    __v
-                                };
-                            },
-                            |__return: *mut Counted| {
-                                Counted::constructor_2(__return, LvalueRef::bind(&c));
-                                return;
-                            }
-                        )
-                    );
-                    &mut __tmp_1
-                })
-                .call(&raw mut __tmp_0,)
-            );
-            &mut __tmp_0
-        })
+        (*temporary!(
+            __tmp_0,
+            (*temporary!(
+                __tmp_1 = lambda!(
+                    {
+                        let c: Counted = {
+                            let mut __v: Counted = ZeroInitialization::zero_init();
+                            Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
+                            __v
+                        };
+                    },
+                    |__return: *mut Counted| {
+                        Counted::constructor_2(__return, LvalueRef::bind(&c));
+                        return;
+                    }
+                )
+            ))
+            .call(&raw mut __tmp_0,)
+        ))
         .copies
     };
     assert!(((returned) == (2)));

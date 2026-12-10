@@ -294,20 +294,14 @@ pub fn test_20() {
         temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (values.clone()),
-            (({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(
-                                __tmp_1 = Rc::new(RefCell::new(Box::new([3, -1_i32, 4, 1, 5,])))
-                            );
-                            __tmp_1.decay()
-                        },
-                        5
-                    )))
-                );
-                __tmp_0.as_pointer()
-            })
+            ((temporary!(
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([3, -1_i32, 4, 1, 5,]))))
+                        .decay(),
+                    5
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });

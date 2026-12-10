@@ -21,110 +21,70 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 10);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = 10)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 1);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 1)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = 9);
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = 9)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = 2);
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = 2)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = 8);
-                &mut __tmp_4
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_4 = 8)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_5: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_5 = 3);
-                &mut __tmp_5
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_5 = 3)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_6 = 7);
-                &mut __tmp_6
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_6 = 7)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_7: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_7 = 4);
-                &mut __tmp_7
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_7 = 4)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_8: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_8 = 5);
-                &mut __tmp_8
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_8 = 5)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_9: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_9 = 6);
-                &mut __tmp_9
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_9 = 6)).bind_rvalue(),
         )
     };
     {

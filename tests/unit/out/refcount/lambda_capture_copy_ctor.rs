@@ -105,40 +105,35 @@ fn main_0() -> i32 {
     let mut returned: i32 = {
         temporary!(__tmp_1: FnPtr<fn(Ptr< Counted > ,)> );
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_0,
-                ({
-                    (*{
-                        temporary!(
-                            __tmp_1 = lambda!(
-                                {
-                                    let c: Value<Counted> = Rc::new(RefCell::new({
-                                        let __v: Value<Counted> =
-                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        Counted::constructor_2(
-                                            __v.as_pointer(),
-                                            LvalueRef::bind(c.as_pointer()),
-                                        );
-                                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                    }));
-                                },
-                                |__return: Ptr<Counted>| {
-                                    Counted::constructor_2(
-                                        __return.clone(),
-                                        LvalueRef::bind(c.as_pointer()),
-                                    );
-                                    return;
-                                }
-                            )
-                        );
-                        &mut __tmp_1
-                    })
-                    .call(__tmp_0.as_pointer())
-                })
-            );
-            __tmp_0.as_pointer()
-        }
+        temporary!(
+            __tmp_0,
+            ({
+                (*temporary!(
+                    __tmp_1 = lambda!(
+                        {
+                            let c: Value<Counted> = Rc::new(RefCell::new({
+                                let __v: Value<Counted> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                Counted::constructor_2(
+                                    __v.as_pointer(),
+                                    LvalueRef::bind(c.as_pointer()),
+                                );
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }));
+                        },
+                        |__return: Ptr<Counted>| {
+                            Counted::constructor_2(
+                                __return.clone(),
+                                LvalueRef::bind(c.as_pointer()),
+                            );
+                            return;
+                        }
+                    )
+                ))
+                .call(__tmp_0.as_pointer())
+            })
+        )
+        .as_pointer()
         .with(|__s| __s.copies)
     };
     assert!((returned == 2));

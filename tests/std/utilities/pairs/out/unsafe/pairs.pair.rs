@@ -67,14 +67,7 @@ pub unsafe fn test_1() {
         temporary!(__tmp_0: i32 );
         Constructor::constructor(
             (values),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_0 = 7);
-                    &mut __tmp_0
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_0 = 7)).bind_lvalue_const()),
         )
     });
     let mut copied: (CxxVector<i32>, i32) = ((values).clone(), 3);

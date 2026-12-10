@@ -289,18 +289,12 @@ pub unsafe fn test_20() {
         temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (values),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [3, -1_i32, 4, 1, 5,]);
-                            &mut __tmp_1
-                        } as *const i32),
-                        5
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new(
+                    (temporary!(__tmp_1 = [3, -1_i32, 4, 1, 5,]) as *const i32),
+                    5
+                )
+            ))
             .bind_parameter_object(),),
         )
     });

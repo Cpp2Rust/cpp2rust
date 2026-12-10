@@ -35,14 +35,8 @@ fn main_0() -> i32 {
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(
                 __v.as_pointer(),
-                (*{
-                    temporary!(__tmp_0 = 3);
-                    &mut __tmp_0
-                }),
-                (*{
-                    temporary!(__tmp_1 = 4);
-                    &mut __tmp_1
-                }),
+                (*temporary!(__tmp_0 = 3)),
+                (*temporary!(__tmp_1 = 4)),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))
@@ -89,14 +83,8 @@ fn main_0() -> i32 {
                     let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Point::constructor_1(
                         __v.as_pointer(),
-                        (*{
-                            temporary!(__tmp_4 = 5);
-                            &mut __tmp_4
-                        }),
-                        (*{
-                            temporary!(__tmp_5 = 6);
-                            &mut __tmp_5
-                        }),
+                        (*temporary!(__tmp_4 = 5)),
+                        (*temporary!(__tmp_5 = 6)),
                     );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
@@ -127,12 +115,7 @@ fn main_0() -> i32 {
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
         temporary!(__tmp_8: i32 );
-        Some(Rc::new(RefCell::new(
-            (*{
-                temporary!(__tmp_8 = 7);
-                &mut __tmp_8
-            }),
-        )))
+        Some(Rc::new(RefCell::new((*temporary!(__tmp_8 = 7)))))
     }));
     assert!(
         (({

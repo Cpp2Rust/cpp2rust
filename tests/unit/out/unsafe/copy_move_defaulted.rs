@@ -516,11 +516,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Explicit  = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
-            ({
-                temporary!(__tmp_0, Explicit::constructor_1(&raw mut __tmp_0, 9));
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0, Explicit::constructor_1(&raw mut __tmp_0, 9))).bind_rvalue(),
         )
     };
     assert!(
@@ -612,11 +608,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut o1).data).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 5);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 5)).bind_rvalue(),
         )
     };
     o1.n = 5;
@@ -677,18 +669,10 @@ unsafe fn main_0() -> i32 {
         {
             Constructor::constructor(
                 (&raw mut (*c1).data),
-                (({
-                    temporary!(
-                        __tmp_3 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_4 = [1, 2,]);
-                                &mut __tmp_4
-                            } as *const i32),
-                            2
-                        )
-                    );
-                    &mut __tmp_3
-                })
+                ((temporary!(
+                    __tmp_3 =
+                        CxxInitializerList::new((temporary!(__tmp_4 = [1, 2,]) as *const i32), 2)
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -812,11 +796,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_6: i32 );
             CxxVector::push_back_rvalue(
                 (&mut (*&mut a1).w).bind_lvalue(),
-                ({
-                    temporary!(__tmp_6 = 4);
-                    &mut __tmp_6
-                })
-                .bind_rvalue(),
+                (temporary!(__tmp_6 = 4)).bind_rvalue(),
             )
         };
         assign!(a2 = a1);

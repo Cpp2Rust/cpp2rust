@@ -21,14 +21,15 @@ pub fn matalloc_0(
             'for_body: {
                 {
                     temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> >);
-                    match (m.decay().offset((i as usize)), {
+                    match (
+                        m.decay().offset((i as usize)),
                         temporary!(
                             __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                                 (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
                             )))))
-                        );
-                        __tmp_2.as_pointer()
-                    }) {
+                        )
+                        .as_pointer(),
+                    ) {
                         (__tmp_0, __tmp_1) => __tmp_0.with_mut(|__b0| {
                             (*__b0) =
                                 __tmp_1.with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());

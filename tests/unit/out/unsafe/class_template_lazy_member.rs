@@ -76,13 +76,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_0: Point );
-        assert!(
-            (((*{
-                temporary!(__tmp_0 = Box_Point_::get(&raw mut p,));
-                &mut __tmp_0
-            })
-            .x) == (4))
-        )
+        assert!((((*temporary!(__tmp_0 = Box_Point_::get(&raw mut p,))).x) == (4)))
     };
     let mut d: Deduced_int_ = Deduced_int_ { val: 5 };
     assert!(((Deduced_int_::twice(&raw mut d,)) == (10)));
@@ -91,13 +85,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_1: Point );
-        assert!(
-            (((*{
-                temporary!(__tmp_1 = Deduced_Point_::get(&raw mut dp,));
-                &mut __tmp_1
-            })
-            .x) == (6))
-        )
+        assert!((((*temporary!(__tmp_1 = Deduced_Point_::get(&raw mut dp,))).x) == (6)))
     };
     return 0;
 }

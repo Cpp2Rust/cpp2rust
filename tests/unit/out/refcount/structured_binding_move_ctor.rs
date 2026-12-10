@@ -113,34 +113,24 @@ fn main_0() -> i32 {
         {
             Constructor::constructor(
                 (field_ptr!(h.clone(), xs)),
-                (({
-                    temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));
-                                __tmp_1.decay()
-                            },
-                            3
-                        )))
-                    );
-                    __tmp_0.as_pointer()
-                })
+                ((temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
+                        3
+                    )))
+                )
+                .as_pointer())
                 .bind_parameter_object(),),
             );
             Constructor::constructor(
                 (field_ptr!(h.clone(), ys)),
-                (({
-                    temporary!(
-                        __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5,]))));
-                                __tmp_3.decay()
-                            },
-                            2
-                        )))
-                    );
-                    __tmp_2.as_pointer()
-                })
+                ((temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        temporary!(__tmp_3 = Rc::new(RefCell::new(Box::new([4, 5,])))).decay(),
+                        2
+                    )))
+                )
+                .as_pointer())
                 .bind_parameter_object(),),
             );
         }

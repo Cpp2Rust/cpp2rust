@@ -38,22 +38,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(10)));
-                __tmp_0.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_1: Value<i32 >);
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(20)));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
         )
     };
     let mut p: Ptr<CxxVector<i32>> = (v.as_pointer());
@@ -64,22 +56,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = Rc::new(RefCell::new(40)));
-                __tmp_2.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(40))).as_pointer()).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: Value<i32 >);
         CxxVector::push_back_rvalue(
             (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = Rc::new(RefCell::new(50)));
-                __tmp_3.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(50))).as_pointer()).bind_rvalue(),
         )
     };
     let mut hp: Ptr<Holder> = (h.as_pointer());

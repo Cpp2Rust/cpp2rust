@@ -62,17 +62,8 @@ pub unsafe fn from_local_class_6() -> i32 {
     return {
         temporary!(__tmp_0: S_8 );
         temporary!(__tmp_1: S_8 );
-        ((S_8::get(
-            &(*{
-                temporary!(__tmp_0 = <S_8>::default());
-                &mut __tmp_0
-            }),
-        )) + (S_8::get(
-            &(*{
-                temporary!(__tmp_1 = <S_8>::default());
-                &mut __tmp_1
-            }),
-        )))
+        ((S_8::get(&(*temporary!(__tmp_0 = <S_8>::default()))))
+            + (S_8::get(&(*temporary!(__tmp_1 = <S_8>::default())))))
     };
 }
 static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {

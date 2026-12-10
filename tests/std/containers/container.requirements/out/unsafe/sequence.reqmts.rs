@@ -62,11 +62,8 @@ pub unsafe fn test_0() {
                 let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_0 = CxxVector::end((&mut longs).bind_lvalue()));
-                        &mut __tmp_0
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_0 = CxxVector::end((&mut longs).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },
@@ -117,11 +114,8 @@ pub unsafe fn test_1() {
                 let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_1 = CxxVector::end((&mut ints).bind_lvalue()));
-                        &mut __tmp_1
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_1 = CxxVector::end((&mut ints).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },

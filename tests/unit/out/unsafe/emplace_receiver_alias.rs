@@ -28,36 +28,23 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: CxxInitializerList<CxxVector<i32>> );
         Constructor::constructor(
             (rows),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1, {
-                                Constructor::constructor(
-                                    (&raw mut (*&raw mut __tmp_1)[0]),
-                                    (({
-                                        temporary!(
-                                            __tmp_2 = CxxInitializerList::new(
-                                                ({
-                                                    temporary!(__tmp_3 = [1, 2, 3,]);
-                                                    &mut __tmp_3
-                                                }
-                                                    as *const i32),
-                                                3
-                                            )
-                                        );
-                                        &mut __tmp_2
-                                    })
-                                    .bind_parameter_object(),),
-                                );
-                            });
-                            &mut __tmp_1
-                        } as *const CxxVector<i32>),
-                        1
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new(
+                    (temporary!(__tmp_1, {
+                        Constructor::constructor(
+                            (&raw mut (*&raw mut __tmp_1)[0]),
+                            ((temporary!(
+                                __tmp_2 = CxxInitializerList::new(
+                                    (temporary!(__tmp_3 = [1, 2, 3,]) as *const i32),
+                                    3
+                                )
+                            ))
+                            .bind_parameter_object(),),
+                        );
+                    }) as *const CxxVector<i32>),
+                    1
+                )
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -76,25 +63,19 @@ unsafe fn main_0() -> i32 {
                     CxxVector::<i32, CxxStdAllocator<i32>>::insert_iterators(
                         (&raw mut __v).bind_lvalue(),
                         CxxVector::<i32, CxxStdAllocator<i32>>::end((&raw mut __v).bind_lvalue()),
-                        (*{
-                            temporary!(
-                                __tmp_5 = CxxVector::data(
-                                    (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
-                                        .bind_lvalue()
-                                )
-                            );
-                            &mut __tmp_5
-                        }),
-                        (*{
-                            temporary!(
-                                __tmp_6 = CxxVector::data(
-                                    (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
-                                        .bind_lvalue()
-                                )
-                                .offset((3) as isize)
-                            );
-                            &mut __tmp_6
-                        }),
+                        (*temporary!(
+                            __tmp_5 = CxxVector::data(
+                                (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
+                                    .bind_lvalue()
+                            )
+                        )),
+                        (*temporary!(
+                            __tmp_6 = CxxVector::data(
+                                (&mut *CxxVector::element((alias).bind_lvalue(), 0_usize))
+                                    .bind_lvalue()
+                            )
+                            .offset((3) as isize)
+                        )),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
                             __return.write((*__arg0));

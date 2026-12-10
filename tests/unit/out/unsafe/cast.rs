@@ -231,11 +231,7 @@ pub unsafe fn vector_capacity_4() {
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 1);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 1)).bind_rvalue(),
         )
     };
     let mut i0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) as *mut i32)
@@ -244,22 +240,14 @@ pub unsafe fn vector_capacity_4() {
         temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = 2);
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = 2)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = 3);
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = 3)).bind_rvalue(),
         )
     };
     assert!(
@@ -332,22 +320,14 @@ pub unsafe fn nested_5() {
         temporary!(__tmp_4: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = 1);
-                &mut __tmp_4
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_4 = 1)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_5: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
-            ({
-                temporary!(__tmp_5 = 2);
-                &mut __tmp_5
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_5 = 2)).bind_rvalue(),
         )
     };
     let mut ib: usize = ((&mut (*CxxVector::element((&mut (*&mut b).items).bind_lvalue(), 0_usize))
@@ -361,11 +341,7 @@ pub unsafe fn nested_5() {
         temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut b).items).bind_lvalue(),
-            ({
-                temporary!(__tmp_6 = 3);
-                &mut __tmp_6
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_6 = 3)).bind_rvalue(),
         )
     };
     assert!(
@@ -390,23 +366,13 @@ pub unsafe fn nested_5() {
             (vv),
             (
                 2_usize,
-                ({
-                    temporary!(
-                        __tmp_7,
-                        Constructor::constructor(
-                            (&raw mut __tmp_7),
-                            (
-                                3_usize,
-                                ({
-                                    temporary!(__tmp_8 = 5);
-                                    &mut __tmp_8
-                                })
-                                .bind_lvalue_const()
-                            )
-                        )
-                    );
-                    &mut __tmp_7
-                })
+                (temporary!(
+                    __tmp_7,
+                    Constructor::constructor(
+                        (&raw mut __tmp_7),
+                        (3_usize, (temporary!(__tmp_8 = 5)).bind_lvalue_const())
+                    )
+                ))
                 .bind_lvalue_const(),
             ),
         )

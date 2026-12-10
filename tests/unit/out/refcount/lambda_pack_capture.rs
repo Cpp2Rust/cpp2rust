@@ -109,20 +109,17 @@ pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
     return ({
         temporary!(__tmp_0: FnPtr<fn() -> i32 > );
         ({
-            (*{
-                temporary!(
-                    __tmp_0 = lambda!(
-                        {
-                            let t_0: Value<i32> = Rc::new(RefCell::new((*t_0.borrow())));
-                            let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
-                        },
-                        || -> i32 {
-                            return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
-                        }
-                    )
-                );
-                &mut __tmp_0
-            })
+            (*temporary!(
+                __tmp_0 = lambda!(
+                    {
+                        let t_0: Value<i32> = Rc::new(RefCell::new((*t_0.borrow())));
+                        let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
+                    },
+                    || -> i32 {
+                        return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
+                    }
+                )
+            ))
             .call()
         })
     })

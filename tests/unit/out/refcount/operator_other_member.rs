@@ -82,11 +82,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: S );
         assert!(
             ({
-                (*{
-                    temporary!(__tmp_0 = ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }));
-                    &mut __tmp_0
-                })
-                .v
+                (*temporary!(__tmp_0 = ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }))).v
             } == 34)
         )
     };
@@ -108,10 +104,9 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<S >);
         assert!(
             (({
-                S::operator_call_1({
-                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 })));
-                    __tmp_1.as_pointer()
-                })
+                S::operator_call_1(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(S { v: 5 }))).as_pointer(),
+                )
             }) == 5)
         )
     };
@@ -120,10 +115,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 S::operator_call_3(
-                    {
-                        temporary!(__tmp_2 = Rc::new(RefCell::new(S { v: 5 })));
-                        __tmp_2.as_pointer()
-                    },
+                    temporary!(__tmp_2 = Rc::new(RefCell::new(S { v: 5 }))).as_pointer(),
                     1,
                     1,
                 )

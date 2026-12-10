@@ -34,20 +34,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<CxxInitializerList<u8> >);
         Constructor::constructor(
             (vec_.clone()),
-            (({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(
-                                __tmp_1 = Rc::new(RefCell::new(Box::new([195_u8, 167_u8,])))
-                            );
-                            __tmp_1.decay()
-                        },
-                        2
-                    )))
-                );
-                __tmp_0.as_pointer()
-            })
+            ((temporary!(
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([195_u8, 167_u8,]))))
+                        .decay(),
+                    2
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
@@ -102,18 +96,16 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
             &([
-                (&(*{
-                    temporary!(
-                        __tmp_2,
-                        ({
-                            make_1(
-                                __tmp_2.as_pointer(),
-                                Ptr::<i8>::from_string_literal(b"once"),
-                            )
-                        })
-                    );
-                    __tmp_2.as_pointer()
-                }
+                (&(*temporary!(
+                    __tmp_2,
+                    ({
+                        make_1(
+                            __tmp_2.as_pointer(),
+                            Ptr::<i8>::from_string_literal(b"once"),
+                        )
+                    })
+                )
+                .as_pointer()
                 .upgrade()
                 .deref())
                 .split_last()
@@ -130,18 +122,16 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         libcc2rs::cout().write_all(
-            &(*{
-                temporary!(
-                    __tmp_3,
-                    ({
-                        make_1(
-                            __tmp_3.as_pointer(),
-                            Ptr::<i8>::from_string_literal(b"alone"),
-                        )
-                    })
-                );
-                __tmp_3.as_pointer()
-            }
+            &(*temporary!(
+                __tmp_3,
+                ({
+                    make_1(
+                        __tmp_3.as_pointer(),
+                        Ptr::<i8>::from_string_literal(b"alone"),
+                    )
+                })
+            )
+            .as_pointer()
             .upgrade()
             .deref())
             .split_last()

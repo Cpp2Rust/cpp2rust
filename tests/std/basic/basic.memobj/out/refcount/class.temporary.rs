@@ -257,20 +257,15 @@ pub fn test_15() {
     ({ reset_3() });
     let mut id: i32 = {
         temporary!(__tmp_8: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(__tmp_8, Tracked::constructor_1(__tmp_8.as_pointer(), 1));
-            __tmp_8.as_pointer()
-        }
-        .with(|__s| __s.id)
+        temporary!(__tmp_8, Tracked::constructor_1(__tmp_8.as_pointer(), 1))
+            .as_pointer()
+            .with(|__s| __s.id)
     };
     assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
         temporary!(__tmp_9: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            Tracked::get({
-                temporary!(__tmp_9, ({ make_7(__tmp_9.as_pointer(), 2,) }));
-                __tmp_9.as_pointer()
-            })
+            Tracked::get(temporary!(__tmp_9, ({ make_7(__tmp_9.as_pointer(), 2,) })).as_pointer())
         }) == 2)
             && (({ count_4() }) == 1)
     };
@@ -285,10 +280,9 @@ pub fn test_15() {
     let mut bumped: i32 = {
         temporary!(__tmp_10: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            Tracked::bump({
-                temporary!(__tmp_10, ({ make_7(__tmp_10.as_pointer(), 3,) }));
-                __tmp_10.as_pointer()
-            })
+            Tracked::bump(
+                temporary!(__tmp_10, ({ make_7(__tmp_10.as_pointer(), 3,) })).as_pointer(),
+            )
         })
     };
     assert!(
@@ -300,11 +294,9 @@ pub fn test_15() {
     );
     let mut plain: i32 = {
         temporary!(__tmp_11: Value<Plain >);
-        {
-            temporary!(__tmp_11 = Rc::new(RefCell::new(Plain { id: 5 })));
-            __tmp_11.as_pointer()
-        }
-        .with(|__s| __s.id)
+        temporary!(__tmp_11 = Rc::new(RefCell::new(Plain { id: 5 })))
+            .as_pointer()
+            .with(|__s| __s.id)
     };
     assert!(
         ((plain == 5) && (({ count_4() }) == 4))
@@ -315,11 +307,9 @@ pub fn test_15() {
     );
     let mut inner: i32 = {
         temporary!(__tmp_12: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(__tmp_12, ({ make_nested_9(__tmp_12.as_pointer(), 6,) }));
-            __tmp_12.as_pointer()
-        }
-        .with(|__s| __s.inner.id)
+        temporary!(__tmp_12, ({ make_nested_9(__tmp_12.as_pointer(), 6,) }))
+            .as_pointer()
+            .with(|__s| __s.inner.id)
     };
     assert!(
         ((inner == 6) && (({ count_4() }) == 5))
@@ -334,13 +324,11 @@ pub fn test_16() {
     let mut id: i32 = {
         temporary!(__tmp_13: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         elem!(
-            {
-                temporary!(__tmp_13, {
-                    Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(0), 1);
-                    Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(1), 2);
-                });
-                __tmp_13.decay()
-            },
+            temporary!(__tmp_13, {
+                Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(0), 1);
+                Tracked::constructor_1(__tmp_13.as_pointer().decay().offset(1), 2);
+            })
+            .decay(),
             1
         )
         .with(|__s| __s.id)
@@ -358,13 +346,11 @@ pub fn test_16() {
     );
     let mut alive: bool = {
         temporary!(__tmp_14: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        (({
-            temporary!(__tmp_14, {
-                Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(0), 3);
-                Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(1), 4);
-            });
-            __tmp_14.decay()
-        }
+        ((temporary!(__tmp_14, {
+            Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(0), 3);
+            Tracked::constructor_1(__tmp_14.as_pointer().decay().offset(1), 4);
+        })
+        .decay()
         .offset((1) as isize))
         .with(|__s| __s.id)
             == 4)
@@ -404,13 +390,11 @@ pub fn test_18() {
         (({
             temporary!(
                 __tmp_15 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        temporary!(__tmp_16, {
-                            Tracked::constructor_1(__tmp_16.as_pointer().decay().offset(0), 1);
-                            Tracked::constructor_1(__tmp_16.as_pointer().decay().offset(1), 2);
-                        });
-                        __tmp_16.decay()
-                    },
+                    temporary!(__tmp_16, {
+                        Tracked::constructor_1(__tmp_16.as_pointer().decay().offset(0), 1);
+                        Tracked::constructor_1(__tmp_16.as_pointer().decay().offset(1), 2);
+                    })
+                    .decay(),
                     2
                 )))
             );
@@ -1038,10 +1022,10 @@ impl Constructor<()> for p4_array_initializer_default_arguments_Element {
             temporary!(__tmp_50: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             p4_array_initializer_default_arguments_Element::constructor_1(
                 this.clone(),
-                LvalueRef::bind({
-                    temporary!(__tmp_50, Tracked::constructor_1(__tmp_50.as_pointer(), 1));
-                    __tmp_50.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_50, Tracked::constructor_1(__tmp_50.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             )
         };
     }
@@ -1057,17 +1041,17 @@ pub fn test_46() {
         {
             p4_array_initializer_default_arguments_Element::constructor_1(
                 elements.as_pointer().decay().offset(0),
-                LvalueRef::bind({
-                    temporary!(__tmp_51, Tracked::constructor_1(__tmp_51.as_pointer(), 1));
-                    __tmp_51.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_51, Tracked::constructor_1(__tmp_51.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             );
             p4_array_initializer_default_arguments_Element::constructor_1(
                 elements.as_pointer().decay().offset(1),
-                LvalueRef::bind({
-                    temporary!(__tmp_52, Tracked::constructor_1(__tmp_52.as_pointer(), 1));
-                    __tmp_52.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_52, Tracked::constructor_1(__tmp_52.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             );
         }
     };
@@ -1101,10 +1085,9 @@ pub fn test_47() {
         temporary!(__tmp_53: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         p4_constructor_argument_Wrapper::constructor_1(
             direct.clone(),
-            LvalueRef::bind({
-                temporary!(__tmp_53, Tracked::constructor_1(__tmp_53.as_pointer(), 1));
-                __tmp_53.as_pointer()
-            }),
+            LvalueRef::bind(
+                temporary!(__tmp_53, Tracked::constructor_1(__tmp_53.as_pointer(), 1)).as_pointer(),
+            ),
         )
     });
     assert!(
@@ -1115,10 +1098,9 @@ pub fn test_47() {
         temporary!(__tmp_54: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         p4_constructor_argument_Wrapper::constructor_1(
             copied.clone(),
-            LvalueRef::bind({
-                temporary!(__tmp_54, Tracked::constructor_1(__tmp_54.as_pointer(), 2));
-                __tmp_54.as_pointer()
-            }),
+            LvalueRef::bind(
+                temporary!(__tmp_54, Tracked::constructor_1(__tmp_54.as_pointer(), 2)).as_pointer(),
+            ),
         )
     });
     assert!(
@@ -1183,14 +1165,8 @@ pub fn test_50() {
         temporary!(__tmp_60: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_62: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (
-            {
-                temporary!(__tmp_60, Tracked::constructor_1(__tmp_60.as_pointer(), 1));
-                __tmp_60.as_pointer()
-            },
-            {
-                temporary!(__tmp_62, Tracked::constructor_1(__tmp_62.as_pointer(), 2));
-                __tmp_62.as_pointer()
-            },
+            temporary!(__tmp_60, Tracked::constructor_1(__tmp_60.as_pointer(), 1)).as_pointer(),
+            temporary!(__tmp_62, Tracked::constructor_1(__tmp_62.as_pointer(), 2)).as_pointer(),
         ) {
             (__tmp_59, __tmp_61) => {
                 if LessThanComparable::is_less(
@@ -1219,10 +1195,8 @@ pub fn test_50() {
             temporary!(__tmp_63: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             CxxVector::push_back_rvalue(
                 (values.as_pointer()).bind_lvalue(),
-                ({
-                    temporary!(__tmp_63, Tracked::constructor_1(__tmp_63.as_pointer(), 3));
-                    __tmp_63.as_pointer()
-                })
+                (temporary!(__tmp_63, Tracked::constructor_1(__tmp_63.as_pointer(), 3))
+                    .as_pointer())
                 .bind_rvalue(),
             )
         };
@@ -1239,11 +1213,7 @@ pub fn test_50() {
             temporary!(__tmp_64: Value<i32 >);
             CxxVector::push_back_rvalue(
                 (numbers.as_pointer()).bind_lvalue(),
-                ({
-                    temporary!(__tmp_64 = Rc::new(RefCell::new(5)));
-                    __tmp_64.as_pointer()
-                })
-                .bind_rvalue(),
+                (temporary!(__tmp_64 = Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
             )
         };
         assert!(((CxxVector::element((numbers.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
@@ -1281,17 +1251,15 @@ pub fn test_52(mut flag: bool) {
     ({ reset_3() });
     let mut id: i32 = {
         temporary!(__tmp_67: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_67,
-                if flag {
-                    ({ make_7(__tmp_67.as_pointer(), 1) });
-                } else {
-                    ({ make_7(__tmp_67.as_pointer(), 2) });
-                }
-            );
-            __tmp_67.as_pointer()
-        }
+        temporary!(
+            __tmp_67,
+            if flag {
+                ({ make_7(__tmp_67.as_pointer(), 1) });
+            } else {
+                ({ make_7(__tmp_67.as_pointer(), 2) });
+            }
+        )
+        .as_pointer()
         .with(|__s| __s.id)
     };
     assert!(
@@ -1303,17 +1271,15 @@ pub fn test_52(mut flag: bool) {
     );
     let mut plain: i32 = {
         temporary!(__tmp_68: Value<Plain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            temporary!(
-                __tmp_68,
-                if flag {
-                    ({ make_plain_8(__tmp_68.as_pointer(), 3) });
-                } else {
-                    (__tmp_68.as_pointer()).write(Plain { id: 4 });
-                }
-            );
-            __tmp_68.as_pointer()
-        }
+        temporary!(
+            __tmp_68,
+            if flag {
+                ({ make_plain_8(__tmp_68.as_pointer(), 3) });
+            } else {
+                (__tmp_68.as_pointer()).write(Plain { id: 4 });
+            }
+        )
+        .as_pointer()
         .with(|__s| __s.id)
     };
     assert!(
@@ -1386,10 +1352,10 @@ pub fn test_54() {
             temporary!(__tmp_71: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p.clone(),
-                LvalueRef::bind({
-                    temporary!(__tmp_71, Tracked::constructor_1(__tmp_71.as_pointer(), 1));
-                    __tmp_71.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_71, Tracked::constructor_1(__tmp_71.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             )
         };
         __p
@@ -1462,10 +1428,7 @@ pub fn test_61() {
                 __tmp_74,
                 ({
                     Source::to_Tracked(
-                        {
-                            temporary!(__tmp_75 = Rc::new(RefCell::new(Source { id: 1 })));
-                            __tmp_75.as_pointer()
-                        },
+                        temporary!(__tmp_75 = Rc::new(RefCell::new(Source { id: 1 }))).as_pointer(),
                         __tmp_74.as_pointer(),
                     )
                 })
@@ -1557,10 +1520,10 @@ pub fn build_63() -> p4_return_order_Snapshot {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p4_return_order_Snapshot::constructor_1(
                 __v.as_pointer(),
-                LvalueRef::bind({
-                    temporary!(__tmp_79, Tracked::constructor_1(__tmp_79.as_pointer(), 2));
-                    __tmp_79.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_79, Tracked::constructor_1(__tmp_79.as_pointer(), 2))
+                        .as_pointer(),
+                ),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
@@ -1611,12 +1574,12 @@ pub fn test_65() {
     if {
         temporary!(__tmp_80: Value<p4_contextual_conversion_Truthy > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            p4_contextual_conversion_Truthy::to_bool({
+            p4_contextual_conversion_Truthy::to_bool(
                 temporary!(__tmp_80, {
                     Tracked::constructor_1(field_ptr!(__tmp_80.as_pointer(), tracked), 1);
-                });
-                __tmp_80.as_pointer()
-            })
+                })
+                .as_pointer(),
+            )
         })
     } {
         assert!((({ count_4() }) == 1));
@@ -1629,24 +1592,22 @@ pub fn test_66() {
     let mut id: i32 = ({
         temporary!(__tmp_81: Value<FnPtr<fn() -> i32 > >);
         ({
-            (*{
-                temporary!(
-                    __tmp_81 = Rc::new(RefCell::new(lambda!(
-                        {
-                            let tracked: Value<Tracked> = Rc::new(RefCell::new({
-                                let __v: Value<Tracked> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Tracked::constructor_1(__v.as_pointer(), 1);
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            }));
-                        },
-                        || -> i32 {
-                            return { (*tracked.borrow()).id };
-                        }
-                    )))
-                );
-                __tmp_81.as_pointer()
-            }
+            (*temporary!(
+                __tmp_81 = Rc::new(RefCell::new(lambda!(
+                    {
+                        let tracked: Value<Tracked> = Rc::new(RefCell::new({
+                            let __v: Value<Tracked> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Tracked::constructor_1(__v.as_pointer(), 1);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    || -> i32 {
+                        return { (*tracked.borrow()).id };
+                    }
+                )))
+            )
+            .as_pointer()
             .upgrade()
             .deref())
             .call()
@@ -1657,24 +1618,22 @@ pub fn test_66() {
     let mut alive: bool = {
         temporary!(__tmp_82: Value<FnPtr<fn() -> bool > >);
         ({
-            (*{
-                temporary!(
-                    __tmp_82 = Rc::new(RefCell::new(lambda!(
-                        {
-                            let tracked: Value<Tracked> = Rc::new(RefCell::new({
-                                let __v: Value<Tracked> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Tracked::constructor_1(__v.as_pointer(), 2);
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            }));
-                        },
-                        || -> bool {
-                            return (({ count_4() }) == 1);
-                        }
-                    )))
-                );
-                __tmp_82.as_pointer()
-            }
+            (*temporary!(
+                __tmp_82 = Rc::new(RefCell::new(lambda!(
+                    {
+                        let tracked: Value<Tracked> = Rc::new(RefCell::new({
+                            let __v: Value<Tracked> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            Tracked::constructor_1(__v.as_pointer(), 2);
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    || -> bool {
+                        return (({ count_4() }) == 1);
+                    }
+                )))
+            )
+            .as_pointer()
             .upgrade()
             .deref())
             .call()
@@ -1709,10 +1668,10 @@ impl Constructor<()> for p5_default_argument_of_array_element_Element {
             temporary!(__tmp_83: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             p5_default_argument_of_array_element_Element::constructor_1(
                 this.clone(),
-                LvalueRef::bind({
-                    temporary!(__tmp_83, Tracked::constructor_1(__tmp_83.as_pointer(), 1));
-                    __tmp_83.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_83, Tracked::constructor_1(__tmp_83.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             )
         };
     }
@@ -1727,10 +1686,10 @@ pub fn test_67() {
         for __tmp_84 in 0..2 {
             p5_default_argument_of_array_element_Element::constructor_1(
                 elements.as_pointer().decay().offset(__tmp_84),
-                LvalueRef::bind({
-                    temporary!(__tmp_85, Tracked::constructor_1(__tmp_85.as_pointer(), 1));
-                    __tmp_85.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_85, Tracked::constructor_1(__tmp_85.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             );
         }
     };
@@ -1761,10 +1720,10 @@ impl Constructor<()> for p5_default_argument_of_new_array_Element {
             temporary!(__tmp_86: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             p5_default_argument_of_new_array_Element::constructor_1(
                 this.clone(),
-                LvalueRef::bind({
-                    temporary!(__tmp_86, Tracked::constructor_1(__tmp_86.as_pointer(), 1));
-                    __tmp_86.as_pointer()
-                }),
+                LvalueRef::bind(
+                    temporary!(__tmp_86, Tracked::constructor_1(__tmp_86.as_pointer(), 1))
+                        .as_pointer(),
+                ),
             )
         };
     }
@@ -1783,10 +1742,10 @@ pub fn test_68() {
                 temporary!(__tmp_87: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 p5_default_argument_of_new_array_Element::constructor_1(
                     __p.offset(__i),
-                    LvalueRef::bind({
-                        temporary!(__tmp_87, Tracked::constructor_1(__tmp_87.as_pointer(), 1));
-                        __tmp_87.as_pointer()
-                    }),
+                    LvalueRef::bind(
+                        temporary!(__tmp_87, Tracked::constructor_1(__tmp_87.as_pointer(), 1))
+                            .as_pointer(),
+                    ),
                 )
             };
         }
@@ -1803,10 +1762,8 @@ pub fn test_69() {
     ({ reset_3() });
     {
         temporary!(__tmp_88: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let bound: Ptr<Tracked> = {
-            temporary!(__tmp_88, Tracked::constructor_1(__tmp_88.as_pointer(), 1));
-            __tmp_88.as_pointer()
-        };
+        let bound: Ptr<Tracked> =
+            temporary!(__tmp_88, Tracked::constructor_1(__tmp_88.as_pointer(), 1)).as_pointer();
         assert!((({ count_4() }) == 0) && (bound.with(|__s| __s.id) == 1));
     }
     assert!(
@@ -1821,25 +1778,17 @@ pub fn test_70() {
     ({ reset_3() });
     {
         temporary!(__tmp_89: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let constant: Ptr<Tracked> = {
-            temporary!(__tmp_89, Tracked::constructor_1(__tmp_89.as_pointer(), 1));
-            __tmp_89.as_pointer()
-        };
+        let constant: Ptr<Tracked> =
+            temporary!(__tmp_89, Tracked::constructor_1(__tmp_89.as_pointer(), 1)).as_pointer();
         temporary!(__tmp_90: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let dynamic: Ptr<Tracked> = {
-            temporary!(__tmp_90, Tracked::constructor_1(__tmp_90.as_pointer(), 2));
-            __tmp_90.as_pointer()
-        };
+        let dynamic: Ptr<Tracked> =
+            temporary!(__tmp_90, Tracked::constructor_1(__tmp_90.as_pointer(), 2)).as_pointer();
         temporary!(__tmp_91: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let reinterpreted: Ptr<Tracked> = {
-            temporary!(__tmp_91, Tracked::constructor_1(__tmp_91.as_pointer(), 3));
-            __tmp_91.as_pointer()
-        };
+        let reinterpreted: Ptr<Tracked> =
+            temporary!(__tmp_91, Tracked::constructor_1(__tmp_91.as_pointer(), 3)).as_pointer();
         temporary!(__tmp_92: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let explicit_conversion: Ptr<Tracked> = {
-            temporary!(__tmp_92, Tracked::constructor_1(__tmp_92.as_pointer(), 4));
-            __tmp_92.as_pointer()
-        };
+        let explicit_conversion: Ptr<Tracked> =
+            temporary!(__tmp_92, Tracked::constructor_1(__tmp_92.as_pointer(), 4)).as_pointer();
         assert!((({ count_4() }) == 0));
         assert!((constant.with(|__s| __s.id) == 1) && (dynamic.with(|__s| __s.id) == 2));
         assert!(
@@ -1875,13 +1824,11 @@ pub fn test_71() {
         temporary!(__tmp_93: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         let list: Value<CxxInitializerList<Tracked>> =
             Rc::new(RefCell::new(CxxInitializerList::new(
-                {
-                    temporary!(__tmp_93, {
-                        Tracked::constructor_1(__tmp_93.as_pointer().decay().offset(0), 1);
-                        Tracked::constructor_1(__tmp_93.as_pointer().decay().offset(1), 2);
-                    });
-                    __tmp_93.decay()
-                },
+                temporary!(__tmp_93, {
+                    Tracked::constructor_1(__tmp_93.as_pointer().decay().offset(0), 1);
+                    Tracked::constructor_1(__tmp_93.as_pointer().decay().offset(1), 2);
+                })
+                .decay(),
                 2,
             )));
         assert!(
@@ -1908,10 +1855,9 @@ pub fn test_72() {
         'loop_: while (i < 2) {
             'for_body: {
                 temporary!(__tmp_94: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let bound: Ptr<Tracked> = {
-                    temporary!(__tmp_94, Tracked::constructor_1(__tmp_94.as_pointer(), i));
-                    __tmp_94.as_pointer()
-                };
+                let bound: Ptr<Tracked> =
+                    temporary!(__tmp_94, Tracked::constructor_1(__tmp_94.as_pointer(), i))
+                        .as_pointer();
                 assert!((({ count_4() }) == i) && ({ bound.with(|__s| __s.id) } == { i }));
             }
             i.prefix_inc();
@@ -1921,10 +1867,8 @@ pub fn test_72() {
 }
 pub fn leave_early_73() -> i32 {
     temporary!(__tmp_95: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-    let bound: Ptr<Tracked> = {
-        temporary!(__tmp_95, Tracked::constructor_1(__tmp_95.as_pointer(), 2));
-        __tmp_95.as_pointer()
-    };
+    let bound: Ptr<Tracked> =
+        temporary!(__tmp_95, Tracked::constructor_1(__tmp_95.as_pointer(), 2)).as_pointer();
     if (bound.with(|__s| __s.id) == 2) {
         return ({ count_4() });
     }
@@ -1936,10 +1880,9 @@ pub fn test_74() {
             ({ reset_3() });
             'loop_: while true {
                 temporary!(__tmp_96: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let bound: Ptr<Tracked> = {
-                    temporary!(__tmp_96, Tracked::constructor_1(__tmp_96.as_pointer(), 1));
-                    __tmp_96.as_pointer()
-                };
+                let bound: Ptr<Tracked> =
+                    temporary!(__tmp_96, Tracked::constructor_1(__tmp_96.as_pointer(), 1))
+                        .as_pointer();
                 if (bound.with(|__s| __s.id) == 1) {
                     break;
                 };
@@ -1948,10 +1891,9 @@ pub fn test_74() {
             assert!((({ leave_early_73() }) == 1) && (({ count_4() }) == 2));
             {
                 temporary!(__tmp_97: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                let bound: Ptr<Tracked> = {
-                    temporary!(__tmp_97, Tracked::constructor_1(__tmp_97.as_pointer(), 3));
-                    __tmp_97.as_pointer()
-                };
+                let bound: Ptr<Tracked> =
+                    temporary!(__tmp_97, Tracked::constructor_1(__tmp_97.as_pointer(), 3))
+                        .as_pointer();
                 if (bound.with(|__s| __s.id) == 3) {
                     goto!('out);
                 }
@@ -1972,10 +1914,8 @@ pub fn test_75() {
     ({ reset_3() });
     {
         temporary!(__tmp_98: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let bound: Ptr<Tracked> = {
-            temporary!(__tmp_98, Tracked::constructor_1(__tmp_98.as_pointer(), 1));
-            __tmp_98.as_pointer()
-        };
+        let bound: Ptr<Tracked> =
+            temporary!(__tmp_98, Tracked::constructor_1(__tmp_98.as_pointer(), 1)).as_pointer();
         if (bound.with(|__s| __s.id) == 1) {
             assert!((({ count_4() }) == 0));
         }
@@ -1996,21 +1936,17 @@ pub fn test_76() {
         temporary!(__tmp_99: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let converted: Ptr<Tracked> = {
             temporary!(__tmp_100: Value<Source >);
-            {
-                temporary!(
-                    __tmp_99,
-                    ({
-                        Source::to_Tracked(
-                            {
-                                temporary!(__tmp_100 = Rc::new(RefCell::new(Source { id: 1 })));
-                                __tmp_100.as_pointer()
-                            },
-                            __tmp_99.as_pointer(),
-                        )
-                    })
-                );
-                __tmp_99.as_pointer()
-            }
+            temporary!(
+                __tmp_99,
+                ({
+                    Source::to_Tracked(
+                        temporary!(__tmp_100 = Rc::new(RefCell::new(Source { id: 1 })))
+                            .as_pointer(),
+                        __tmp_99.as_pointer(),
+                    )
+                })
+            )
+            .as_pointer()
         };
         assert!(
             ((({ count_4() }) == 1)
@@ -2021,34 +1957,23 @@ pub fn test_76() {
                 && (converted.with(|__s| __s.id) == 1)
         );
         temporary!(__tmp_101: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let constructed: Ptr<Tracked> = {
-            temporary!(__tmp_101, Tracked::constructor_1(__tmp_101.as_pointer(), 2));
-            __tmp_101.as_pointer()
-        };
+        let constructed: Ptr<Tracked> =
+            temporary!(__tmp_101, Tracked::constructor_1(__tmp_101.as_pointer(), 2)).as_pointer();
         temporary!(__tmp_102: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let listed: Ptr<Tracked> = {
-            temporary!(__tmp_102, Tracked::constructor_1(__tmp_102.as_pointer(), 3));
-            __tmp_102.as_pointer()
-        };
+        let listed: Ptr<Tracked> =
+            temporary!(__tmp_102, Tracked::constructor_1(__tmp_102.as_pointer(), 3)).as_pointer();
         temporary!(__tmp_103: Value<f64 >);
-        let widened: Ptr<f64> = {
-            temporary!(__tmp_103 = Rc::new(RefCell::new(4_f64)));
-            __tmp_103.as_pointer()
-        };
+        let widened: Ptr<f64> = temporary!(__tmp_103 = Rc::new(RefCell::new(4_f64))).as_pointer();
         let mut narrow: i32 = 5;
         temporary!(__tmp_104: Value<i64 >);
-        let copied: Ptr<i64> = {
-            temporary!(__tmp_104 = Rc::new(RefCell::new((narrow as i64))));
-            __tmp_104.as_pointer()
-        };
+        let copied: Ptr<i64> =
+            temporary!(__tmp_104 = Rc::new(RefCell::new((narrow as i64)))).as_pointer();
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
         temporary!(__tmp_105: Value<i32 >);
-        let field: Ptr<i32> = {
-            temporary!(__tmp_105 = Rc::new(RefCell::new(bits.field)));
-            __tmp_105.as_pointer()
-        };
+        let field: Ptr<i32> =
+            temporary!(__tmp_105 = Rc::new(RefCell::new(bits.field))).as_pointer();
         bits.field = 1;
         assert!(
             ((({ count_4() }) == 1) && (constructed.with(|__s| __s.id) == 2))
@@ -2078,10 +2003,8 @@ pub fn test_77() {
     ({ reset_3() });
     {
         temporary!(__tmp_106: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __decomp_78: Ptr<Tracked> = {
-            temporary!(__tmp_106, ({ make_7(__tmp_106.as_pointer(), 1,) }));
-            __tmp_106.as_pointer()
-        };
+        let __decomp_78: Ptr<Tracked> =
+            temporary!(__tmp_106, ({ make_7(__tmp_106.as_pointer(), 1,) })).as_pointer();
         object!(__decomp_79, Tracked, |__decomp_79| ({
             make_7(__decomp_79.clone(), 2)
         }));
@@ -2107,10 +2030,7 @@ pub fn test_80() {
     {
         temporary!(__tmp_107: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let id: Ptr<i32> = field_ptr!(
-            {
-                temporary!(__tmp_107, Tracked::constructor_1(__tmp_107.as_pointer(), 1));
-                __tmp_107.as_pointer()
-            },
+            temporary!(__tmp_107, Tracked::constructor_1(__tmp_107.as_pointer(), 1)).as_pointer(),
             id
         );
         assert!((({ count_4() }) == 0) && ((id.read()) == 1));
@@ -2127,50 +2047,35 @@ pub fn test_81(mut flag: bool) {
     ({ reset_3() });
     {
         temporary!(__tmp_108: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let parenthesized: Ptr<Tracked> = {
-            temporary!(__tmp_108, Tracked::constructor_1(__tmp_108.as_pointer(), 1));
-            __tmp_108.as_pointer()
-        };
+        let parenthesized: Ptr<Tracked> =
+            temporary!(__tmp_108, Tracked::constructor_1(__tmp_108.as_pointer(), 1)).as_pointer();
         temporary!(__tmp_109: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        let element: Ptr<Tracked> = {
-            temporary!(__tmp_109, {
-                Tracked::constructor_1(__tmp_109.as_pointer().decay().offset(0), 2);
-                Tracked::constructor_1(__tmp_109.as_pointer().decay().offset(1), 3);
-            });
-            __tmp_109.decay()
-        }
+        let element: Ptr<Tracked> = temporary!(__tmp_109, {
+            Tracked::constructor_1(__tmp_109.as_pointer().decay().offset(0), 2);
+            Tracked::constructor_1(__tmp_109.as_pointer().decay().offset(1), 3);
+        })
+        .decay()
         .offset((0) as isize);
         temporary!(__tmp_110: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let member: Ptr<i32> = ({
-            temporary!(__tmp_110, Tracked::constructor_1(__tmp_110.as_pointer(), 4));
-            __tmp_110.as_pointer()
-        })
-        .member::<i32>((DataMemberPointer::from_offset(offset_of_field!(Tracked, id) as isize)));
+        let member: Ptr<i32> =
+            (temporary!(__tmp_110, Tracked::constructor_1(__tmp_110.as_pointer(), 4)).as_pointer())
+                .member::<i32>(
+                    (DataMemberPointer::from_offset(offset_of_field!(Tracked, id) as isize)),
+                );
         temporary!(__tmp_111: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let cast: Ptr<Tracked> = {
-            temporary!(__tmp_111, Tracked::constructor_1(__tmp_111.as_pointer(), 5));
-            __tmp_111.as_pointer()
-        };
+        let cast: Ptr<Tracked> =
+            temporary!(__tmp_111, Tracked::constructor_1(__tmp_111.as_pointer(), 5)).as_pointer();
         temporary!(__tmp_112: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_113: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let chosen: Ptr<Tracked> = if flag {
-            {
-                temporary!(__tmp_112, Tracked::constructor_1(__tmp_112.as_pointer(), 6));
-                __tmp_112.as_pointer()
-            }
+            temporary!(__tmp_112, Tracked::constructor_1(__tmp_112.as_pointer(), 6)).as_pointer()
         } else {
-            {
-                temporary!(__tmp_113, Tracked::constructor_1(__tmp_113.as_pointer(), 7));
-                __tmp_113.as_pointer()
-            }
+            temporary!(__tmp_113, Tracked::constructor_1(__tmp_113.as_pointer(), 7)).as_pointer()
         };
         temporary!(__tmp_114: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let last: Ptr<Tracked> = {
             0;
-            {
-                temporary!(__tmp_114, Tracked::constructor_1(__tmp_114.as_pointer(), 8));
-                __tmp_114.as_pointer()
-            }
+            temporary!(__tmp_114, Tracked::constructor_1(__tmp_114.as_pointer(), 8)).as_pointer()
         };
         assert!((({ count_4() }) == 0));
         assert!(
@@ -2232,17 +2137,13 @@ pub fn test_82() {
     {
         temporary!(__tmp_116: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_115: Value<p6_recursive_extension_Holder >);
-        let holder: Ptr<p6_recursive_extension_Holder> = {
-            temporary!(
-                __tmp_115 = Rc::new(RefCell::new(p6_recursive_extension_Holder {
-                    tracked: {
-                        temporary!(__tmp_116, Tracked::constructor_1(__tmp_116.as_pointer(), 1));
-                        __tmp_116.as_pointer()
-                    },
-                }))
-            );
-            __tmp_115.as_pointer()
-        };
+        let holder: Ptr<p6_recursive_extension_Holder> = temporary!(
+            __tmp_115 = Rc::new(RefCell::new(p6_recursive_extension_Holder {
+                tracked: temporary!(__tmp_116, Tracked::constructor_1(__tmp_116.as_pointer(), 1))
+                    .as_pointer(),
+            }))
+        )
+        .as_pointer();
         assert!(
             (({ count_4() }) == 0)
                 && (holder.with(|__s| __s.tracked.clone()).with(|__s| __s.id) == 1)
@@ -2288,10 +2189,10 @@ pub fn test_85() {
     {
         temporary!(__tmp_119: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         alive = (({
-            take_84({
-                temporary!(__tmp_119, Tracked::constructor_1(__tmp_119.as_pointer(), 2));
-                __tmp_119.as_pointer()
-            })
+            take_84(
+                temporary!(__tmp_119, Tracked::constructor_1(__tmp_119.as_pointer(), 2))
+                    .as_pointer(),
+            )
         }) == 2)
             && (({ count_4() }) == 1)
     };
@@ -2312,20 +2213,16 @@ pub fn test_86() {
         temporary!(__tmp_120: Value<p6_10_parenthesized_aggregate_Holder >);
         let holder: Ptr<p6_10_parenthesized_aggregate_Holder> = {
             temporary!(__tmp_121: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                temporary!(
-                    __tmp_120 = Rc::new(RefCell::new(p6_10_parenthesized_aggregate_Holder {
-                        tracked: {
-                            temporary!(
-                                __tmp_121,
-                                Tracked::constructor_1(__tmp_121.as_pointer(), 1)
-                            );
-                            __tmp_121.as_pointer()
-                        },
-                    }))
-                );
-                __tmp_120.as_pointer()
-            }
+            temporary!(
+                __tmp_120 = Rc::new(RefCell::new(p6_10_parenthesized_aggregate_Holder {
+                    tracked: temporary!(
+                        __tmp_121,
+                        Tracked::constructor_1(__tmp_121.as_pointer(), 1)
+                    )
+                    .as_pointer(),
+                }))
+            )
+            .as_pointer()
         };
         assert!((({ count_4() }) == 1));
     }
@@ -2348,10 +2245,8 @@ pub fn test_87() {
         temporary!(__tmp_122: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Ptr::alloc(p6_12_new_initializer_Holder {
             id: 1,
-            tracked: {
-                temporary!(__tmp_122, Tracked::constructor_1(__tmp_122.as_pointer(), 2));
-                __tmp_122.as_pointer()
-            },
+            tracked: temporary!(__tmp_122, Tracked::constructor_1(__tmp_122.as_pointer(), 2))
+                .as_pointer(),
         })
     };
     assert!((({ count_4() }) == 1) && (holder.with(|__s| __s.id) == 1));
@@ -2393,13 +2288,13 @@ pub fn test_88() {
         temporary!(__tmp_123: Value<p7_range_initializer_Holder > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1: Ptr<i32> = array_field_ptr!(
             ({
-                p7_range_initializer_Holder::self_({
+                p7_range_initializer_Holder::self_(
                     temporary!(__tmp_123, {
                         Tracked::constructor_1(field_ptr!(__tmp_123.as_pointer(), tracked), 1);
                         (field_ptr!(__tmp_123.as_pointer(), values)).write(Box::new([2, 3]));
-                    });
-                    __tmp_123.as_pointer()
-                })
+                    })
+                    .as_pointer(),
+                )
             }),
             values
         );
@@ -2472,21 +2367,17 @@ pub fn test_91() {
     {
         temporary!(__tmp_126: Value<Box<[ Tracked ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_125: Value<CxxInitializerList<Tracked> >);
-        let __range1: Ptr<CxxInitializerList<Tracked>> = {
-            temporary!(
-                __tmp_125 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    {
-                        temporary!(__tmp_126, {
-                            Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(0), 1);
-                            Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(1), 2);
-                        });
-                        __tmp_126.decay()
-                    },
-                    2
-                )))
-            );
-            __tmp_125.as_pointer()
-        };
+        let __range1: Ptr<CxxInitializerList<Tracked>> = temporary!(
+            __tmp_125 = Rc::new(RefCell::new(CxxInitializerList::new(
+                temporary!(__tmp_126, {
+                    Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(0), 1);
+                    Tracked::constructor_1(__tmp_126.as_pointer().decay().offset(1), 2);
+                })
+                .decay(),
+                2
+            )))
+        )
+        .as_pointer();
         'loop_: for __begin1 in Iterator::new(
             CxxInitializerList::begin(((__range1).clone()).bind_lvalue_const()),
             CxxInitializerList::end(((__range1).clone()).bind_lvalue_const()),
@@ -2619,10 +2510,8 @@ pub fn test_97() {
     {
         object!(first, Tracked::constructor_1(1));
         temporary!(__tmp_132: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let bound: Ptr<Tracked> = {
-            temporary!(__tmp_132, Tracked::constructor_1(__tmp_132.as_pointer(), 2));
-            __tmp_132.as_pointer()
-        };
+        let bound: Ptr<Tracked> =
+            temporary!(__tmp_132, Tracked::constructor_1(__tmp_132.as_pointer(), 2)).as_pointer();
         object!(last, Tracked::constructor_1(3));
         assert!((bound.with(|__s| __s.id) == 2));
     }

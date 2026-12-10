@@ -70,14 +70,12 @@ pub fn test_0() {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
-                    ({
-                        temporary!(
-                            __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
-                                (longs.as_pointer()).bind_lvalue()
-                            )))
-                        );
-                        __tmp_0.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
+                            (longs.as_pointer()).bind_lvalue()
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -132,14 +130,12 @@ pub fn test_1() {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 CopyConstructible::copy_constructor(
                     (__v.as_pointer()),
-                    ({
-                        temporary!(
-                            __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
-                                (ints.as_pointer()).bind_lvalue()
-                            )))
-                        );
-                        __tmp_1.as_pointer()
-                    })
+                    (temporary!(
+                        __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
+                            (ints.as_pointer()).bind_lvalue()
+                        )))
+                    )
+                    .as_pointer())
                     .bind_lvalue_const(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

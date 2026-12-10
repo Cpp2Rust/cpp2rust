@@ -84,27 +84,23 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     temporary!(__tmp_0: Value<RandomAccessIterator<u32> >);
                     assert!(NotEqualComparable::is_not_equal(
                         (it.as_pointer()).bind_lvalue_const(),
-                        ({
-                            temporary!(
-                                __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
-                                    (items.as_pointer()).bind_lvalue()
-                                )))
-                            );
-                            __tmp_0.as_pointer()
-                        })
+                        (temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(CxxVector::end(
+                                (items.as_pointer()).bind_lvalue()
+                            )))
+                        )
+                        .as_pointer())
                         .bind_lvalue_const()
                     ))
                 };
                 {
                     temporary!(__tmp_2: Value<RandomAccessIterator<u32> >);
-                    let __rhs = ((match ({
-                        temporary!(
-                            __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
-                                (items.as_pointer()).bind_lvalue()
-                            )))
-                        );
-                        __tmp_2.as_pointer()
-                    },)
+                    let __rhs = ((match (temporary!(
+                        __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
+                            (items.as_pointer()).bind_lvalue()
+                        )))
+                    )
+                    .as_pointer(),)
                     {
                         (__tmp_1,) => {
                             let __r: Value<isize> = Rc::new(RefCell::new(0));
@@ -141,13 +137,10 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
             temporary!(__tmp_3: Value<RandomAccessIterator<i32> >);
             NotEqualComparable::is_not_equal(
                 (it.as_pointer()).bind_lvalue_const(),
-                ({
-                    temporary!(
-                        __tmp_3 =
-                            Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue())))
-                    );
-                    __tmp_3.as_pointer()
-                })
+                (temporary!(
+                    __tmp_3 = Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue())))
+                )
+                .as_pointer())
                 .bind_lvalue_const(),
             )
         } {
@@ -190,18 +183,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<CxxInitializerList<i32> >);
         Constructor::constructor(
             (v.clone()),
-            (({
-                temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))));
-                            __tmp_5.decay()
-                        },
-                        3
-                    )))
-                );
-                __tmp_4.as_pointer()
-            })
+            ((temporary!(
+                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))).decay(),
+                    3
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });

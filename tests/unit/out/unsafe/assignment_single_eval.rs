@@ -1185,14 +1185,7 @@ pub unsafe fn test_borrows_29() {
         temporary!(__tmp_97: i32 );
         Constructor::constructor(
             (values),
-            (
-                1_usize,
-                ({
-                    temporary!(__tmp_97 = 10);
-                    &mut __tmp_97
-                })
-                .bind_lvalue_const(),
-            ),
+            (1_usize, (temporary!(__tmp_97 = 10)).bind_lvalue_const()),
         )
     });
     libc::printf(
@@ -1893,14 +1886,7 @@ pub unsafe fn test_stable_containers_58() {
         temporary!(__tmp_137: u8 );
         Constructor::constructor(
             (buf),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_137 = 10_u8);
-                    &mut __tmp_137
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_137 = 10_u8)).bind_lvalue_const()),
         )
     });
     match (
@@ -1925,18 +1911,12 @@ pub unsafe fn test_stable_containers_58() {
         {
             Constructor::constructor(
                 (&raw mut (*owner).counts),
-                (({
-                    temporary!(
-                        __tmp_140 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_141 = [10_u32, 20_u32,]);
-                                &mut __tmp_141
-                            } as *const u32),
-                            2
-                        )
-                    );
-                    &mut __tmp_140
-                })
+                ((temporary!(
+                    __tmp_140 = CxxInitializerList::new(
+                        (temporary!(__tmp_141 = [10_u32, 20_u32,]) as *const u32),
+                        2
+                    )
+                ))
                 .bind_parameter_object(),),
             );
         }
@@ -1953,14 +1933,7 @@ pub unsafe fn test_stable_containers_58() {
         temporary!(__tmp_144: i32 );
         Constructor::constructor(
             (v),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_144 = 10);
-                    &mut __tmp_144
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_144 = 10)).bind_lvalue_const()),
         )
     });
     object!(vector_values, CxxVector<u32>, |vector_values| {
@@ -1969,11 +1942,7 @@ pub unsafe fn test_stable_containers_58() {
             (vector_values),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_145 = 10_u32);
-                    &mut __tmp_145
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_145 = 10_u32)).bind_lvalue_const(),
             ),
         )
     });
@@ -1992,11 +1961,7 @@ pub unsafe fn test_stable_containers_58() {
             (ps),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_148 = Pair_60 { u: 10_u32, f: 20 });
-                    &mut __tmp_148
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_148 = Pair_60 { u: 10_u32, f: 20 })).bind_lvalue_const(),
             ),
         )
     });
@@ -2042,23 +2007,13 @@ pub unsafe fn test_stable_containers_58() {
             (g),
             (
                 2_usize,
-                ({
-                    temporary!(
-                        __tmp_157,
-                        Constructor::constructor(
-                            (&raw mut __tmp_157),
-                            (
-                                2_usize,
-                                ({
-                                    temporary!(__tmp_158 = 10);
-                                    &mut __tmp_158
-                                })
-                                .bind_lvalue_const()
-                            )
-                        )
-                    );
-                    &mut __tmp_157
-                })
+                (temporary!(
+                    __tmp_157,
+                    Constructor::constructor(
+                        (&raw mut __tmp_157),
+                        (2_usize, (temporary!(__tmp_158 = 10)).bind_lvalue_const())
+                    )
+                ))
                 .bind_lvalue_const(),
             ),
         )

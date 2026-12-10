@@ -404,11 +404,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (selfs.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_1, SelfPtr::constructor_1(__tmp_1.as_pointer()));
-                __tmp_1.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1, SelfPtr::constructor_1(__tmp_1.as_pointer())).as_pointer())
+                .bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
@@ -434,11 +431,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (temps.as_pointer()).bind_lvalue(),
-            ({
-                temporary!(__tmp_2, Counted::constructor_1(__tmp_2.as_pointer(), 30));
-                __tmp_2.as_pointer()
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2, Counted::constructor_1(__tmp_2.as_pointer(), 30)).as_pointer())
+                .bind_rvalue(),
         )
     };
     assert!(

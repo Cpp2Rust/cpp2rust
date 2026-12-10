@@ -1344,11 +1344,7 @@ pub fn test_borrows_29() {
             (values.clone()),
             (
                 1_usize,
-                ({
-                    temporary!(__tmp_97 = Rc::new(RefCell::new(10)));
-                    __tmp_97.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_97 = Rc::new(RefCell::new(10))).as_pointer()).bind_lvalue_const(),
             ),
         )
     });
@@ -2227,11 +2223,8 @@ pub fn test_stable_containers_58() {
             (buf.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_137 = Rc::new(RefCell::new(10_u8)));
-                    __tmp_137.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_137 = Rc::new(RefCell::new(10_u8))).as_pointer())
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -2262,20 +2255,14 @@ pub fn test_stable_containers_58() {
         {
             Constructor::constructor(
                 (field_ptr!(owner.clone(), counts)),
-                (({
-                    temporary!(
-                        __tmp_140 = Rc::new(RefCell::new(CxxInitializerList::new(
-                            {
-                                temporary!(
-                                    __tmp_141 = Rc::new(RefCell::new(Box::new([10_u32, 20_u32,])))
-                                );
-                                __tmp_141.decay()
-                            },
-                            2
-                        )))
-                    );
-                    __tmp_140.as_pointer()
-                })
+                ((temporary!(
+                    __tmp_140 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        temporary!(__tmp_141 = Rc::new(RefCell::new(Box::new([10_u32, 20_u32,]))))
+                            .decay(),
+                        2
+                    )))
+                )
+                .as_pointer())
                 .bind_parameter_object(),),
             );
         }
@@ -2298,11 +2285,8 @@ pub fn test_stable_containers_58() {
             (v.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_144 = Rc::new(RefCell::new(10)));
-                    __tmp_144.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_144 = Rc::new(RefCell::new(10))).as_pointer())
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -2312,11 +2296,8 @@ pub fn test_stable_containers_58() {
             (vector_values.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_145 = Rc::new(RefCell::new(10_u32)));
-                    __tmp_145.as_pointer()
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_145 = Rc::new(RefCell::new(10_u32))).as_pointer())
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -2336,10 +2317,8 @@ pub fn test_stable_containers_58() {
             (ps.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(__tmp_148 = Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })));
-                    __tmp_148.as_pointer()
-                })
+                (temporary!(__tmp_148 = Rc::new(RefCell::new(Pair_60 { u: 10_u32, f: 20 })))
+                    .as_pointer())
                 .bind_lvalue_const(),
             ),
         )
@@ -2408,23 +2387,18 @@ pub fn test_stable_containers_58() {
             (g.clone()),
             (
                 2_usize,
-                ({
-                    temporary!(
-                        __tmp_157,
-                        Constructor::constructor(
-                            (__tmp_157.as_pointer()),
-                            (
-                                2_usize,
-                                ({
-                                    temporary!(__tmp_158 = Rc::new(RefCell::new(10)));
-                                    __tmp_158.as_pointer()
-                                })
+                (temporary!(
+                    __tmp_157,
+                    Constructor::constructor(
+                        (__tmp_157.as_pointer()),
+                        (
+                            2_usize,
+                            (temporary!(__tmp_158 = Rc::new(RefCell::new(10))).as_pointer())
                                 .bind_lvalue_const()
-                            )
                         )
-                    );
-                    __tmp_157.as_pointer()
-                })
+                    )
+                )
+                .as_pointer())
                 .bind_lvalue_const(),
             ),
         )

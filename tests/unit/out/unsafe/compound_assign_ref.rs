@@ -21,11 +21,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 10);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = 10)).bind_rvalue(),
         )
     };
     (*CxxVector::front((&mut v).bind_lvalue())) += 5;

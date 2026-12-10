@@ -19,23 +19,14 @@ unsafe fn main_0() -> i32 {
     assert!(((i1) == (3)));
     assert!(((i2) == (3)));
     temporary!(__tmp_0: i32 );
-    let i3: *mut i32 = {
-        temporary!(__tmp_0 = 40);
-        &mut __tmp_0
-    };
+    let i3: *mut i32 = temporary!(__tmp_0 = 40);
     (*i3) += 2;
     assert!(((*i3) == (42)));
     temporary!(__tmp_1: i32 );
-    let i4: *mut i32 = {
-        temporary!(__tmp_1 = ((2) + (3)));
-        &mut __tmp_1
-    };
+    let i4: *mut i32 = temporary!(__tmp_1 = ((2) + (3)));
     assert!(((*i4) == (5)));
     temporary!(__tmp_2: i32 );
-    let i5: *const i32 = {
-        temporary!(__tmp_2 = 40);
-        &mut __tmp_2
-    };
+    let i5: *const i32 = temporary!(__tmp_2 = 40);
     let i6: *mut i32 = i3;
     let i7: *mut i32 = i4;
     assert!(((*i6) == (*i3)));

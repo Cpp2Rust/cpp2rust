@@ -425,11 +425,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*&mut e1).w).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 5);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 5)).bind_rvalue(),
         )
     };
     assign!(e2 = e1);

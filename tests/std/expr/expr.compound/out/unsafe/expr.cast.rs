@@ -25,18 +25,9 @@ pub unsafe fn test_2() {
         temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (vec_),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [1,]);
-                            &mut __tmp_1
-                        } as *const i32),
-                        1
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 = CxxInitializerList::new((temporary!(__tmp_1 = [1,]) as *const i32), 1)
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -45,11 +36,7 @@ pub unsafe fn test_2() {
         temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             ((cvec).cast_mut()).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = 2);
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = 2)).bind_rvalue(),
         )
     };
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));

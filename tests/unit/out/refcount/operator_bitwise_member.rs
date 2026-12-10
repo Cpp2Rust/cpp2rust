@@ -81,24 +81,14 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: S );
         assert!(
-            ({
-                (*{
-                    temporary!(__tmp_0 = ({ S::operator_bitnot(a.as_pointer(),) }));
-                    &mut __tmp_0
-                })
-                .v
-            } == !12_u32)
+            ({ (*temporary!(__tmp_0 = ({ S::operator_bitnot(a.as_pointer(),) }))).v } == !12_u32)
         )
     };
     {
         temporary!(__tmp_1: S );
         assert!(
             ({
-                (*{
-                    temporary!(__tmp_1 = ({ S::operator_bitand(a.as_pointer(), b.as_pointer(),) }));
-                    &mut __tmp_1
-                })
-                .v
+                (*temporary!(__tmp_1 = ({ S::operator_bitand(a.as_pointer(), b.as_pointer(),) }))).v
             } == 8_u32)
         )
     };
@@ -106,11 +96,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: S );
         assert!(
             ({
-                (*{
-                    temporary!(__tmp_2 = ({ S::operator_bitor(a.as_pointer(), b.as_pointer(),) }));
-                    &mut __tmp_2
-                })
-                .v
+                (*temporary!(__tmp_2 = ({ S::operator_bitor(a.as_pointer(), b.as_pointer(),) }))).v
             } == 14_u32)
         )
     };
@@ -118,37 +104,19 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: S );
         assert!(
             ({
-                (*{
-                    temporary!(__tmp_3 = ({ S::operator_bitxor(a.as_pointer(), b.as_pointer(),) }));
-                    &mut __tmp_3
-                })
-                .v
+                (*temporary!(__tmp_3 = ({ S::operator_bitxor(a.as_pointer(), b.as_pointer(),) }))).v
             } == 6_u32)
         )
     };
     {
         temporary!(__tmp_4: S );
         assert!(
-            ({
-                (*{
-                    temporary!(__tmp_4 = ({ S::operator_shl(a.as_pointer(), 2,) }));
-                    &mut __tmp_4
-                })
-                .v
-            } == 48_u32)
+            ({ (*temporary!(__tmp_4 = ({ S::operator_shl(a.as_pointer(), 2,) }))).v } == 48_u32)
         )
     };
     {
         temporary!(__tmp_5: S );
-        assert!(
-            ({
-                (*{
-                    temporary!(__tmp_5 = ({ S::operator_shr(a.as_pointer(), 2,) }));
-                    &mut __tmp_5
-                })
-                .v
-            } == 3_u32)
-        )
+        assert!(({ (*temporary!(__tmp_5 = ({ S::operator_shr(a.as_pointer(), 2,) }))).v } == 3_u32))
     };
     return 0;
 }

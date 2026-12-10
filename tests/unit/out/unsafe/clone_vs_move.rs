@@ -160,13 +160,10 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_0: CxxVector<i32>  = ZeroInitialization::zero_init());
                     CxxVector::push_back_rvalue(
                         (&mut m1).bind_lvalue(),
-                        ({
-                            temporary!(
-                                __tmp_0,
-                                Constructor::constructor((&raw mut __tmp_0), (10_usize,))
-                            );
-                            &mut __tmp_0
-                        })
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((&raw mut __tmp_0), (10_usize,))
+                        ))
                         .bind_rvalue(),
                     )
                 };
@@ -365,11 +362,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut pair4.0).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 1);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 1)).bind_rvalue(),
         )
     };
     pair4.1 = 1;

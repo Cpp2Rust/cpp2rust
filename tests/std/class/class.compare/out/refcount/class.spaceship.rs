@@ -227,15 +227,12 @@ impl p2_common_comparison_category_Reading {
             let cmp: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new({
                 temporary!(__tmp_0: libcc2rs::StrongOrdering );
                 libcc2rs::PartialOrdering::from(
-                    (*{
-                        temporary!(
-                            __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                                &(this.with(|__s| __s.sensor)),
-                                &(_a0.with(|__s| __s.sensor))
-                            ))
-                        );
-                        &mut __tmp_0
-                    }),
+                    (*temporary!(
+                        __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                            &(this.with(|__s| __s.sensor)),
+                            &(_a0.with(|__s| __s.sensor))
+                        ))
+                    )),
                 )
             }));
             if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
@@ -370,19 +367,16 @@ impl weak_ordering_from_user_operator_Fraction {
         return {
             temporary!(__tmp_1: libcc2rs::StrongOrdering );
             libcc2rs::WeakOrdering::from(
-                (*{
-                    temporary!(
-                        __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-                            &({ this.with(|__s| __s.numerator) } * {
-                                other.with(|__s| __s.denominator)
-                            }),
-                            &({ other.with(|__s| __s.numerator) } * {
-                                this.with(|__s| __s.denominator)
-                            })
-                        ))
-                    );
-                    &mut __tmp_1
-                }),
+                (*temporary!(
+                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                        &({ this.with(|__s| __s.numerator) } * {
+                            other.with(|__s| __s.denominator)
+                        }),
+                        &({ other.with(|__s| __s.numerator) } * {
+                            this.with(|__s| __s.denominator)
+                        })
+                    ))
+                )),
             )
         };
     }

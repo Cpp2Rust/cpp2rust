@@ -42,18 +42,12 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_0: CxxInitializerList<i32> );
                     Constructor::constructor(
                         (v),
-                        (({
-                            temporary!(
-                                __tmp_0 = CxxInitializerList::new(
-                                    ({
-                                        temporary!(__tmp_1 = [1, 2, 3,]);
-                                        &mut __tmp_1
-                                    } as *const i32),
-                                    3
-                                )
-                            );
-                            &mut __tmp_0
-                        })
+                        ((temporary!(
+                            __tmp_0 = CxxInitializerList::new(
+                                (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
+                                3
+                            )
+                        ))
                         .bind_parameter_object(),),
                     )
                 });
@@ -76,17 +70,13 @@ unsafe fn main_0() -> i32 {
                                         ZeroInitialization::zero_init();
                                     CopyConstructible::copy_constructor(
                                         (&raw mut __v),
-                                        ({
-                                            temporary!(
-                                                __tmp_4 = hint_1(
-                                                    (&mut m
-                                                        as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                                    (&mut v as *mut CxxVector<i32>),
-                                                    (&mut b as *mut i32),
-                                                )
-                                            );
-                                            &mut __tmp_4
-                                        })
+                                        (temporary!(
+                                            __tmp_4 = hint_1(
+                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                                (&mut v as *mut CxxVector<i32>),
+                                                (&mut b as *mut i32),
+                                            )
+                                        ))
                                         .bind_lvalue_const(),
                                     );
                                     __v
@@ -106,16 +96,13 @@ unsafe fn main_0() -> i32 {
                                     ZeroInitialization::zero_init();
                                 CopyConstructible::copy_constructor(
                                     (&raw mut __v),
-                                    ({
-                                        temporary!(
-                                            __tmp_6 = hint_1(
-                                                (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
-                                                (&mut v as *mut CxxVector<i32>),
-                                                (&mut b as *mut i32),
-                                            )
-                                        );
-                                        &mut __tmp_6
-                                    })
+                                    (temporary!(
+                                        __tmp_6 = hint_1(
+                                            (&mut m as *mut Map<i32, (i32, CxxVector<i32>)>),
+                                            (&mut v as *mut CxxVector<i32>),
+                                            (&mut b as *mut i32),
+                                        )
+                                    ))
                                     .bind_lvalue_const(),
                                 );
                                 __v
@@ -126,15 +113,7 @@ unsafe fn main_0() -> i32 {
                 }
                 let inserted: *const CxxVector<i32> = {
                     temporary!(__tmp_7: i32 );
-                    &raw const (*m
-                        .get(
-                            &(*{
-                                temporary!(__tmp_7 = 1);
-                                &mut __tmp_7
-                            }),
-                        )
-                        .expect("out of range!"))
-                    .1
+                    &raw const (*m.get(&(*temporary!(__tmp_7 = 1))).expect("out of range!")).1
                 };
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,

@@ -107,34 +107,20 @@ unsafe fn main_0() -> i32 {
         {
             Constructor::constructor(
                 (&raw mut (*h).xs),
-                (({
-                    temporary!(
-                        __tmp_0 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_1 = [1, 2, 3,]);
-                                &mut __tmp_1
-                            } as *const i32),
-                            3
-                        )
-                    );
-                    &mut __tmp_0
-                })
+                ((temporary!(
+                    __tmp_0 = CxxInitializerList::new(
+                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
+                        3
+                    )
+                ))
                 .bind_parameter_object(),),
             );
             Constructor::constructor(
                 (&raw mut (*h).ys),
-                (({
-                    temporary!(
-                        __tmp_2 = CxxInitializerList::new(
-                            ({
-                                temporary!(__tmp_3 = [4, 5,]);
-                                &mut __tmp_3
-                            } as *const i32),
-                            2
-                        )
-                    );
-                    &mut __tmp_2
-                })
+                ((temporary!(
+                    __tmp_2 =
+                        CxxInitializerList::new((temporary!(__tmp_3 = [4, 5,]) as *const i32), 2)
+                ))
                 .bind_parameter_object(),),
             );
         }

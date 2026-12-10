@@ -67,22 +67,19 @@ pub fn test_1() {
         temporary!(__tmp_0: Value<CxxInitializerList<p18_copy_insertable_only_Fixed> >);
         Constructor::constructor(
             (v.clone()),
-            (({
-                temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        {
-                            temporary!(
-                                __tmp_1 = Rc::new(RefCell::new(Box::new([
-                                    p18_copy_insertable_only_Fixed { v: 1 },
-                                ])))
-                            );
-                            __tmp_1.decay()
-                        },
-                        1
-                    )))
-                );
-                __tmp_0.as_pointer()
-            })
+            ((temporary!(
+                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(
+                        __tmp_1 =
+                            Rc::new(RefCell::new(Box::new([p18_copy_insertable_only_Fixed {
+                                v: 1,
+                            },])))
+                    )
+                    .decay(),
+                    1
+                )))
+            )
+            .as_pointer())
             .bind_parameter_object(),),
         )
     });
@@ -107,12 +104,8 @@ pub fn test_1() {
         CxxVector::resize_value(
             (v.as_pointer()).bind_lvalue(),
             2_usize,
-            ({
-                temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 }))
-                );
-                __tmp_2.as_pointer()
-            })
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(p18_copy_insertable_only_Fixed { v: 9 })))
+                .as_pointer())
             .bind_lvalue_const(),
         )
     };

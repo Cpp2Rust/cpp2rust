@@ -20,30 +20,12 @@ pub unsafe fn test_1() {
     let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
     {
         temporary!(__tmp_0: i32 );
-        assert!(
-            (((*m.subscript_move(
-                {
-                    temporary!(__tmp_0 = 1);
-                    &mut __tmp_0
-                },
-                || vec![0]
-            ))
-            .len()
-                - 1)
-                == (0_usize))
-        )
+        assert!((((*m.subscript_move(temporary!(__tmp_0 = 1), || vec![0])).len() - 1) == (0_usize)))
     };
     {
         temporary!(__tmp_1: i32 );
         assert!(
-            (((*(*m.subscript_move(
-                {
-                    temporary!(__tmp_1 = 1);
-                    &mut __tmp_1
-                },
-                || vec![0]
-            ))
-            .as_ptr()) as i32)
+            (((*(*m.subscript_move(temporary!(__tmp_1 = 1), || vec![0])).as_ptr()) as i32)
                 == (('\0' as libc::c_char) as i32))
         )
     };

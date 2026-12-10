@@ -275,7 +275,7 @@ operators!(
         {
             temporary!(__tmp_0: Value<MyBool >);
             ({
-                MyBool::to_bool({
+                MyBool::to_bool(
                     temporary!(
                         __tmp_0 = Rc::new(RefCell::new(
                             ({
@@ -284,9 +284,9 @@ operators!(
                                 })
                             })
                         ))
-                    );
-                    __tmp_0.as_pointer()
-                })
+                    )
+                    .as_pointer(),
+                )
             })
         }
     },
@@ -303,7 +303,7 @@ operators!(
         {
             temporary!(__tmp_1: Value<MyBool >);
             ({
-                MyBool::to_bool({
+                MyBool::to_bool(
                     temporary!(
                         __tmp_1 = Rc::new(RefCell::new(
                             ({
@@ -312,9 +312,9 @@ operators!(
                                 })
                             })
                         ))
-                    );
-                    __tmp_1.as_pointer()
-                })
+                    )
+                    .as_pointer(),
+                )
             })
         }
     },
@@ -481,13 +481,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Result );
         assert!(
             ({
-                (*{
-                    temporary!(
-                        __tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })
-                    );
-                    &mut __tmp_2
-                })
-                .r
+                (*temporary!(__tmp_2 = ({ Mixed::operator_cmp(m.as_pointer(), n.as_pointer(),) })))
+                    .r
             } == 0)
         )
     };
@@ -529,12 +524,12 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<MyBool >);
         assert!(
             ({
-                MyBool::to_bool({
+                MyBool::to_bool(
                     temporary!(
                         __tmp_3 = Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 },) })))
-                    );
-                    __tmp_3.as_pointer()
-                })
+                    )
+                    .as_pointer(),
+                )
             })
         )
     };
@@ -542,10 +537,10 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<MyBool >);
         assert!(
             !({
-                MyBool::to_bool({
-                    temporary!(__tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))));
-                    __tmp_4.as_pointer()
-                })
+                MyBool::to_bool(
+                    temporary!(__tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))))
+                        .as_pointer(),
+                )
             })
         )
     };

@@ -61,14 +61,7 @@ pub unsafe fn fn_1(
     let v3 = (v3.as_ptr() as *mut CxxVector<i32, TestAllocator_int_>);
     {
         temporary!(__tmp_0: i32 );
-        CxxVector::push_back_rvalue(
-            (v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = 20);
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
-        )
+        CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_0 = 20)).bind_rvalue())
     };
     let mut x: i32 = 0_i32;
     let mut v4: *mut CxxVector<i32, TestAllocator_int_> = (v3);
@@ -77,33 +70,21 @@ pub unsafe fn fn_1(
         temporary!(__tmp_1: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_1 = 0);
-                &mut __tmp_1
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_1 = 0)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_2: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_2 = 1);
-                &mut __tmp_2
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_2 = 1)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_3: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_3 = 3);
-                &mut __tmp_3
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_3 = 3)).bind_rvalue(),
         )
     };
     x = (*CxxVector::element((v).bind_lvalue(), 2_usize));
@@ -119,14 +100,7 @@ pub unsafe fn fn_1(
     assert!(((*CxxVector::element((v3).bind_lvalue(), 1_usize)) == (13)));
     {
         temporary!(__tmp_4: i32 );
-        CxxVector::push_back_rvalue(
-            (v).bind_lvalue(),
-            ({
-                temporary!(__tmp_4 = 20);
-                &mut __tmp_4
-            })
-            .bind_rvalue(),
-        )
+        CxxVector::push_back_rvalue((v).bind_lvalue(), (temporary!(__tmp_4 = 20)).bind_rvalue())
     };
 }
 pub fn main() {
@@ -143,11 +117,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: i32 );
         CxxVector::push_back_rvalue(
             (&mut v1).bind_lvalue(),
-            ({
-                temporary!(__tmp_5 = 1);
-                &mut __tmp_5
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_5 = 1)).bind_rvalue(),
         )
     };
     assert!(!(CxxVector::empty((&mut v1).bind_lvalue_const())));
@@ -167,33 +137,21 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_6 = 1);
-                &mut __tmp_6
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_6 = 1)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_7: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_7 = 2);
-                &mut __tmp_7
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_7 = 2)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_8: i32 );
         CxxVector::push_back_rvalue(
             (&mut v2).bind_lvalue(),
-            ({
-                temporary!(__tmp_8 = 3);
-                &mut __tmp_8
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_8 = 3)).bind_rvalue(),
         )
     };
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
@@ -203,11 +161,8 @@ unsafe fn main_0() -> i32 {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                ({
-                    temporary!(__tmp_9 = CxxVector::begin((&mut v2).bind_lvalue()));
-                    &mut __tmp_9
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_9 = CxxVector::begin((&mut v2).bind_lvalue())))
+                    .bind_lvalue_const(),
             );
             __v
         })
@@ -224,19 +179,12 @@ unsafe fn main_0() -> i32 {
                 let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(__tmp_10 = CxxVector::begin((&mut v2).bind_lvalue()));
-                        &mut __tmp_10
-                    })
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_10 = CxxVector::begin((&mut v2).bind_lvalue())))
+                        .bind_lvalue_const(),
                 );
                 __v
             },
-            ({
-                temporary!(__tmp_11 = 100);
-                &mut __tmp_11
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_11 = 100)).bind_rvalue(),
         )
     };
     {
@@ -257,7 +205,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 1_usize)) == (2)));
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), 2_usize)) == (3)));
     let mut s2: usize = CxxVector::size((&mut v2).bind_lvalue_const());
-    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { temporary!(__tmp_13: i32 );Constructor::constructor((v3), (100_usize , ({ temporary!(__tmp_13 = 1 ); & mut __tmp_13 }).bind_lvalue_const()))  });
+    object!(v3, CxxVector<i32, TestAllocator_int_> , |v3| { temporary!(__tmp_13: i32 );Constructor::constructor((v3), (100_usize , (temporary!(__tmp_13 = 1 )).bind_lvalue_const()))  });
     assert!(((CxxVector::size((&mut v3).bind_lvalue_const())) == (100_usize)));
     {
         let mut i: i32 = 0;
@@ -268,7 +216,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { temporary!(__tmp_14: f64 );Constructor::constructor((v6), (s2 , ({ temporary!(__tmp_14 = 2_f64 ); & mut __tmp_14 }).bind_lvalue_const()))  });
+    object!(v6, CxxVector<f64, TestAllocator_double_> , |v6| { temporary!(__tmp_14: f64 );Constructor::constructor((v6), (s2 , (temporary!(__tmp_14 = 2_f64 )).bind_lvalue_const()))  });
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (s2)));
     {
         let mut i: u32 = 0_u32;
@@ -333,55 +281,35 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_15: i32 );
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
-            ({
-                temporary!(__tmp_15 = 4);
-                &mut __tmp_15
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_15 = 4)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_16: i32 );
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
-            ({
-                temporary!(__tmp_16 = 5);
-                &mut __tmp_16
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_16 = 5)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_17: i32 );
         CxxVector::push_back_rvalue(
             (&mut v7).bind_lvalue(),
-            ({
-                temporary!(__tmp_17 = 6);
-                &mut __tmp_17
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_17 = 6)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_18: i32 );
         CxxVector::push_back_rvalue(
             (&mut v8).bind_lvalue(),
-            ({
-                temporary!(__tmp_18 = 8);
-                &mut __tmp_18
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_18 = 8)).bind_rvalue(),
         )
     };
     {
         temporary!(__tmp_19: i32 );
         CxxVector::push_back_rvalue(
             (&mut v8).bind_lvalue(),
-            ({
-                temporary!(__tmp_19 = 9);
-                &mut __tmp_19
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_19 = 9)).bind_rvalue(),
         )
     };
     {

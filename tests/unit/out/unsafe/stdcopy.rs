@@ -53,14 +53,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i64 );
         Constructor::constructor(
             (widened),
-            (
-                3_usize,
-                ({
-                    temporary!(__tmp_1 = 0_i64);
-                    &mut __tmp_1
-                })
-                .bind_lvalue_const(),
-            ),
+            (3_usize, (temporary!(__tmp_1 = 0_i64)).bind_lvalue_const()),
         )
     });
     {
@@ -93,11 +86,8 @@ unsafe fn main_0() -> i32 {
             (constructed),
             (
                 3_usize,
-                ({
-                    temporary!(__tmp_3, Degrees::constructor_1(&raw mut __tmp_3, 0));
-                    &mut __tmp_3
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_3, Degrees::constructor_1(&raw mut __tmp_3, 0)))
+                    .bind_lvalue_const(),
             ),
         )
     });
@@ -134,14 +124,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: f64 );
         Constructor::constructor(
             (floating),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_5 = 0_f64);
-                    &mut __tmp_5
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_5 = 0_f64)).bind_lvalue_const()),
         )
     });
     {

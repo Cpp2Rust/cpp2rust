@@ -46,15 +46,12 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_0 = ({
-                        let _a: *const S = &s;
-                        operator_comma_0(_a, &t)
-                    })
-                );
-                &mut __tmp_0
-            })
+            (((*temporary!(
+                __tmp_0 = ({
+                    let _a: *const S = &s;
+                    operator_comma_0(_a, &t)
+                })
+            ))
             .v) == (34))
         )
     };
@@ -62,21 +59,18 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: S );
         temporary!(__tmp_1: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_1 = ({
-                        temporary!(
-                            __tmp_2 = ({
-                                let _a: *const S = &s;
-                                operator_comma_0(_a, &t)
-                            })
-                        );
-                        let _b: *const S = &s;
-                        operator_comma_0(&mut __tmp_2, _b)
-                    })
-                );
-                &mut __tmp_1
-            })
+            (((*temporary!(
+                __tmp_1 = ({
+                    temporary!(
+                        __tmp_2 = ({
+                            let _a: *const S = &s;
+                            operator_comma_0(_a, &t)
+                        })
+                    );
+                    let _b: *const S = &s;
+                    operator_comma_0(&mut __tmp_2, _b)
+                })
+            ))
             .v) == (343))
         )
     };

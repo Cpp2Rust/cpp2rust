@@ -90,22 +90,19 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Vec<libc::c_char>  = ZeroInitialization::zero_init());
         libc::printf(
             c"%s\n".as_ptr() as *const libc::c_char,
-            ((*{
-                temporary!(
-                    __tmp_0,
-                    ({
-                        temporary!(
-                            __tmp_1 = std::slice::from_raw_parts(
-                                c"foo".as_ptr(),
-                                (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
-                            )
-                            .to_vec()
-                        );
-                        fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
-                    })
-                );
-                &mut __tmp_0
-            })
+            ((*temporary!(
+                __tmp_0,
+                ({
+                    temporary!(
+                        __tmp_1 = std::slice::from_raw_parts(
+                            c"foo".as_ptr(),
+                            (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+                        )
+                        .to_vec()
+                    );
+                    fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+                })
+            ))
             .as_ptr()),
         )
     };

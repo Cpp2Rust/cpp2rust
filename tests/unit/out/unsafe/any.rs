@@ -36,14 +36,8 @@ unsafe fn main_0() -> i32 {
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(
                 &raw mut __v,
-                (*{
-                    temporary!(__tmp_0 = 3);
-                    &mut __tmp_0
-                }),
-                (*{
-                    temporary!(__tmp_1 = 4);
-                    &mut __tmp_1
-                }),
+                (*temporary!(__tmp_0 = 3)),
+                (*temporary!(__tmp_1 = 4)),
             );
             __v
         }))
@@ -79,14 +73,8 @@ unsafe fn main_0() -> i32 {
                 let mut __v: Point = ZeroInitialization::zero_init();
                 Point::constructor_1(
                     &raw mut __v,
-                    (*{
-                        temporary!(__tmp_2 = 5);
-                        &mut __tmp_2
-                    }),
-                    (*{
-                        temporary!(__tmp_3 = 6);
-                        &mut __tmp_3
-                    }),
+                    (*temporary!(__tmp_2 = 5)),
+                    (*temporary!(__tmp_3 = 6)),
                 );
                 __v
             }));
@@ -107,12 +95,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut b: Option<Box<dyn std::any::Any>> = {
         temporary!(__tmp_4: i32 );
-        Some(Box::new(
-            (*{
-                temporary!(__tmp_4 = 7);
-                &mut __tmp_4
-            }),
-        ))
+        Some(Box::new((*temporary!(__tmp_4 = 7))))
     };
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)

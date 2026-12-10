@@ -19,18 +19,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_1 = [1, 2, 3, 4,]);
-                            &mut __tmp_1
-                        } as *const i32),
-                        4
-                    )
-                );
-                &mut __tmp_0
-            })
+            ((temporary!(
+                __tmp_0 =
+                    CxxInitializerList::new((temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32), 4)
+            ))
             .bind_parameter_object(),),
         )
     });
@@ -42,16 +34,13 @@ unsafe fn main_0() -> i32 {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             CopyConstructible::copy_constructor(
                 (&raw mut __v),
-                ({
-                    temporary!(
-                        __tmp_2,
-                        PostfixIncrement::postfix_increment(
-                            (&raw mut __tmp_2),
-                            (&mut it).bind_lvalue()
-                        )
-                    );
-                    &mut __tmp_2
-                })
+                (temporary!(
+                    __tmp_2,
+                    PostfixIncrement::postfix_increment(
+                        (&raw mut __tmp_2),
+                        (&mut it).bind_lvalue()
+                    )
+                ))
                 .bind_lvalue_const(),
             );
             __v
@@ -66,38 +55,27 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: RandomAccessIterator<i32> );
         &mut *MoveAssignable::move_assign(
             (&mut r).bind_lvalue().as_ptr(),
-            ({
-                temporary!(
-                    __tmp_3 = CxxVector::insert_rvalue(
-                        (&mut v).bind_lvalue(),
-                        {
-                            let mut __v: RandomAccessIterator<i32> =
-                                ZeroInitialization::zero_init();
-                            CopyConstructible::copy_constructor(
-                                (&raw mut __v),
-                                ({
-                                    temporary!(
-                                        __tmp_4,
-                                        PostfixIncrement::postfix_increment(
-                                            (&raw mut __tmp_4),
-                                            (&mut it2).bind_lvalue()
-                                        )
-                                    );
-                                    &mut __tmp_4
-                                })
-                                .bind_lvalue_const(),
-                            );
-                            __v
-                        },
-                        ({
-                            temporary!(__tmp_5 = 9);
-                            &mut __tmp_5
-                        })
-                        .bind_rvalue()
-                    )
-                );
-                &mut __tmp_3
-            })
+            (temporary!(
+                __tmp_3 = CxxVector::insert_rvalue(
+                    (&mut v).bind_lvalue(),
+                    {
+                        let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+                        CopyConstructible::copy_constructor(
+                            (&raw mut __v),
+                            (temporary!(
+                                __tmp_4,
+                                PostfixIncrement::postfix_increment(
+                                    (&raw mut __tmp_4),
+                                    (&mut it2).bind_lvalue()
+                                )
+                            ))
+                            .bind_lvalue_const(),
+                        );
+                        __v
+                    },
+                    (temporary!(__tmp_5 = 9)).bind_rvalue()
+                )
+            ))
             .bind_rvalue(),
         )
     };
@@ -117,18 +95,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: CxxInitializerList<i32> );
         Constructor::constructor(
             (w),
-            (({
-                temporary!(
-                    __tmp_6 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_7 = [10, 20, 30, 40,]);
-                            &mut __tmp_7
-                        } as *const i32),
-                        4
-                    )
-                );
-                &mut __tmp_6
-            })
+            ((temporary!(
+                __tmp_6 = CxxInitializerList::new(
+                    (temporary!(__tmp_7 = [10, 20, 30, 40,]) as *const i32),
+                    4
+                )
+            ))
             .bind_parameter_object(),),
         )
     });

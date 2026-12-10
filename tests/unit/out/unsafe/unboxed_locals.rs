@@ -150,14 +150,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 );
         Constructor::constructor(
             (vec_),
-            (
-                3_usize,
-                ({
-                    temporary!(__tmp_0 = 1);
-                    &mut __tmp_0
-                })
-                .bind_lvalue_const(),
-            ),
+            (3_usize, (temporary!(__tmp_0 = 1)).bind_lvalue_const()),
         )
     });
     let mut four: i32 = 4;
@@ -191,14 +184,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: i32 );
         Constructor::constructor(
             (by_ref),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_2 = 3);
-                    &mut __tmp_2
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_2 = 3)).bind_lvalue_const()),
         )
     });
     assert!(((total_2(&by_ref,)) == (6)));
@@ -206,14 +192,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: i32 );
         Constructor::constructor(
             (elem_ptr),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_3 = 0);
-                    &mut __tmp_3
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_3 = 0)).bind_lvalue_const()),
         )
     });
     set_0(
@@ -225,14 +204,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: i32 );
         Constructor::constructor(
             (data),
-            (
-                2_usize,
-                ({
-                    temporary!(__tmp_4 = 0);
-                    &mut __tmp_4
-                })
-                .bind_lvalue_const(),
-            ),
+            (2_usize, (temporary!(__tmp_4 = 0)).bind_lvalue_const()),
         )
     });
     set_0(CxxVector::data((&mut data).bind_lvalue()), 8);

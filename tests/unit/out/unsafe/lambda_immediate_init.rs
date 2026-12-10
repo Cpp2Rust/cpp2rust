@@ -31,16 +31,13 @@ impl Default for S {
                 j: 10,
                 k: {
                     temporary!(__tmp_0: FnPtr<fn() -> i32 > );
-                    (((*{
-                        temporary!(
-                            __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                                unsafe {
-                                    return 3;
-                                }
-                            })
-                        );
-                        &mut __tmp_0
-                    })
+                    (((*temporary!(
+                        __tmp_0 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                            unsafe {
+                                return 3;
+                            }
+                        })
+                    ))
                     .call())
                         + (1))
                 },
@@ -52,26 +49,23 @@ pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
     {
         let __static = {
             temporary!(__tmp_1: FnPtr<fn() -> i32 > );
-            (*{
-                temporary!(
-                    __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        unsafe {
-                            let mut s: i32 = 0;
-                            {
-                                let mut i: i32 = 1;
-                                'loop_: while ((i) <= (4)) {
-                                    'for_body: {
-                                        s += i;
-                                    }
-                                    i.postfix_inc();
+            (*temporary!(
+                __tmp_1 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                    unsafe {
+                        let mut s: i32 = 0;
+                        {
+                            let mut i: i32 = 1;
+                            'loop_: while ((i) <= (4)) {
+                                'for_body: {
+                                    s += i;
                                 }
+                                i.postfix_inc();
                             }
-                            return s;
                         }
-                    })
-                );
-                &mut __tmp_1
-            })
+                        return s;
+                    }
+                })
+            ))
             .call()
         };
         libcc2rs::register_static_destructor(|| {
@@ -91,16 +85,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: FnPtr<fn() -> i32 > );
         assert!(
             ((pick_0(
-                (*{
-                    temporary!(
-                        __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
-                            unsafe {
-                                return 237;
-                            }
-                        })
-                    );
-                    &mut __tmp_2
-                })
+                (*temporary!(
+                    __tmp_2 = FnPtr::<fn() -> i32>::new(|| -> i32 {
+                        unsafe {
+                            return 237;
+                        }
+                    })
+                ))
                 .call(),
             )) == (237))
         )
@@ -112,20 +103,17 @@ unsafe fn main_0() -> i32 {
     let mut a: i32 = 2;
     let c: i32 = {
         temporary!(__tmp_3: FnPtr<fn() -> i32 > );
-        (*{
-            temporary!(
-                __tmp_3 = lambda!(
-                    {
-                        let a: *mut i32 = &mut a;
-                    },
-                    || -> i32 {
-                        (*a).postfix_inc();
-                        return ((*a) * (10));
-                    }
-                )
-            );
-            &mut __tmp_3
-        })
+        (*temporary!(
+            __tmp_3 = lambda!(
+                {
+                    let a: *mut i32 = &mut a;
+                },
+                || -> i32 {
+                    (*a).postfix_inc();
+                    return ((*a) * (10));
+                }
+            )
+        ))
         .call()
     };
     assert!(((c) == (30)));

@@ -109,90 +109,72 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_0 = ({
-                        let _a: *const S = &a;
-                        operator_bitnot_0(_a)
-                    })
-                );
-                &mut __tmp_0
-            })
+            (((*temporary!(
+                __tmp_0 = ({
+                    let _a: *const S = &a;
+                    operator_bitnot_0(_a)
+                })
+            ))
             .v) == (!12_u32))
         )
     };
     {
         temporary!(__tmp_1: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_1 = ({
-                        let _a: *const S = &a;
-                        operator_bitand_1(_a, &b)
-                    })
-                );
-                &mut __tmp_1
-            })
+            (((*temporary!(
+                __tmp_1 = ({
+                    let _a: *const S = &a;
+                    operator_bitand_1(_a, &b)
+                })
+            ))
             .v) == (8_u32))
         )
     };
     {
         temporary!(__tmp_2: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_2 = ({
-                        let _a: *const S = &a;
-                        operator_bitor_3(_a, &b)
-                    })
-                );
-                &mut __tmp_2
-            })
+            (((*temporary!(
+                __tmp_2 = ({
+                    let _a: *const S = &a;
+                    operator_bitor_3(_a, &b)
+                })
+            ))
             .v) == (14_u32))
         )
     };
     {
         temporary!(__tmp_3: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_3 = ({
-                        let _a: *const S = &a;
-                        operator_bitxor_2(_a, &b)
-                    })
-                );
-                &mut __tmp_3
-            })
+            (((*temporary!(
+                __tmp_3 = ({
+                    let _a: *const S = &a;
+                    operator_bitxor_2(_a, &b)
+                })
+            ))
             .v) == (6_u32))
         )
     };
     {
         temporary!(__tmp_4: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_4 = ({
-                        let _a: *const S = &a;
-                        operator_shl_4(_a, 2)
-                    })
-                );
-                &mut __tmp_4
-            })
+            (((*temporary!(
+                __tmp_4 = ({
+                    let _a: *const S = &a;
+                    operator_shl_4(_a, 2)
+                })
+            ))
             .v) == (48_u32))
         )
     };
     {
         temporary!(__tmp_5: S );
         assert!(
-            (((*{
-                temporary!(
-                    __tmp_5 = ({
-                        let _a: *const S = &a;
-                        operator_shr_5(_a, 2)
-                    })
-                );
-                &mut __tmp_5
-            })
+            (((*temporary!(
+                __tmp_5 = ({
+                    let _a: *const S = &a;
+                    operator_shr_5(_a, 2)
+                })
+            ))
             .v) == (3_u32))
         )
     };

@@ -100,15 +100,15 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<FnPtr<fn(bool ,) -> u64 > >);
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
             hh.clone(),
-            LvalueRef::bind({
+            LvalueRef::bind(
                 temporary!(
                     __tmp_0 = Rc::new(RefCell::new(
                         (FnPtr::<fn(bool) -> usize>::new(identity_hash_6))
                             .cast::<fn(bool) -> u64>()
                     ))
-                );
-                __tmp_0.as_pointer()
-            }),
+                )
+                .as_pointer(),
+            ),
         )
     });
     assert!((({ { (*hh.borrow()).h.clone() }.call(true,) }) == 1_u64));
@@ -161,20 +161,14 @@ fn main_0() -> i32 {
                     __tmp_3,
                     Constructor::constructor(
                         (__tmp_3.as_pointer()),
-                        (({
-                            temporary!(
-                                __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                    {
-                                        temporary!(
-                                            __tmp_5 = Rc::new(RefCell::new(Box::new([1, 2,])))
-                                        );
-                                        __tmp_5.decay()
-                                    },
-                                    2
-                                )))
-                            );
-                            __tmp_4.as_pointer()
-                        })
+                        ((temporary!(
+                            __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                temporary!(__tmp_5 = Rc::new(RefCell::new(Box::new([1, 2,]))))
+                                    .decay(),
+                                2
+                            )))
+                        )
+                        .as_pointer())
                         .bind_parameter_object(),)
                     )
                 );

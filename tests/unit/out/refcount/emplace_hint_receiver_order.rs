@@ -44,20 +44,14 @@ fn main_0() -> i32 {
                     temporary!(__tmp_0: Value<CxxInitializerList<i32> >);
                     Constructor::constructor(
                         (v.clone()),
-                        (({
-                            temporary!(
-                                __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                    {
-                                        temporary!(
-                                            __tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,])))
-                                        );
-                                        __tmp_1.decay()
-                                    },
-                                    3
-                                )))
-                            );
-                            __tmp_0.as_pointer()
-                        })
+                        ((temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                temporary!(__tmp_1 = Rc::new(RefCell::new(Box::new([1, 2, 3,]))))
+                                    .decay(),
+                                3
+                            )))
+                        )
+                        .as_pointer())
                         .bind_parameter_object(),),
                     )
                 });
@@ -79,20 +73,18 @@ fn main_0() -> i32 {
                                     > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                     CopyConstructible::copy_constructor(
                                         (__v.as_pointer()),
-                                        ({
-                                            temporary!(
-                                                __tmp_4 = Rc::new(RefCell::new(
-                                                    ({
-                                                        hint_1(
-                                                            (m.as_pointer()),
-                                                            (v.as_pointer()),
-                                                            (b.as_pointer()),
-                                                        )
-                                                    })
-                                                ))
-                                            );
-                                            __tmp_4.as_pointer()
-                                        })
+                                        (temporary!(
+                                            __tmp_4 = Rc::new(RefCell::new(
+                                                ({
+                                                    hint_1(
+                                                        (m.as_pointer()),
+                                                        (v.as_pointer()),
+                                                        (b.as_pointer()),
+                                                    )
+                                                })
+                                            ))
+                                        )
+                                        .as_pointer())
                                         .bind_lvalue_const(),
                                     );
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -119,20 +111,18 @@ fn main_0() -> i32 {
                                     > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                     CopyConstructible::copy_constructor(
                                         (__v.as_pointer()),
-                                        ({
-                                            temporary!(
-                                                __tmp_7 = Rc::new(RefCell::new(
-                                                    ({
-                                                        hint_1(
-                                                            (m.as_pointer()),
-                                                            (v.as_pointer()),
-                                                            (b.as_pointer()),
-                                                        )
-                                                    })
-                                                ))
-                                            );
-                                            __tmp_7.as_pointer()
-                                        })
+                                        (temporary!(
+                                            __tmp_7 = Rc::new(RefCell::new(
+                                                ({
+                                                    hint_1(
+                                                        (m.as_pointer()),
+                                                        (v.as_pointer()),
+                                                        (b.as_pointer()),
+                                                    )
+                                                })
+                                            ))
+                                        )
+                                        .as_pointer())
                                         .bind_lvalue_const(),
                                     );
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -152,10 +142,7 @@ fn main_0() -> i32 {
                 let inserted: Ptr<CxxVector<i32>> = {
                     temporary!(__tmp_9: Value<i32 >);
                     (*m.borrow())
-                        .get(&{
-                            temporary!(__tmp_9 = Rc::new(RefCell::new(1)));
-                            __tmp_9.as_pointer()
-                        })
+                        .get(&temporary!(__tmp_9 = Rc::new(RefCell::new(1))).as_pointer())
                         .expect("out of range!")
                         .borrow()
                         .1

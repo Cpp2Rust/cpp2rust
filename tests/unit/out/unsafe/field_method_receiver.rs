@@ -83,11 +83,7 @@ pub unsafe fn run_0(mut o: *mut S) {
         temporary!(__tmp_0: i32 );
         CxxVector::push_back_rvalue(
             (&mut (*o).v).bind_lvalue(),
-            ({
-                temporary!(__tmp_0 = Counter::get(&raw const (*o).c,));
-                &mut __tmp_0
-            })
-            .bind_rvalue(),
+            (temporary!(__tmp_0 = Counter::get(&raw const (*o).c,))).bind_rvalue(),
         )
     };
     assert!(

@@ -322,13 +322,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_0, Tracked::constructor_2(&raw mut __tmp_0, 10));
             assign!(
-                (*m1.subscript_move(
-                    {
-                        temporary!(__tmp_1 = 1);
-                        &mut __tmp_1
-                    },
-                    || <Tracked>::default_constructed()
-                )) = RvalueRef(__tmp_0)
+                (*m1.subscript_move(temporary!(__tmp_1 = 1), || <Tracked>::default_constructed(
+                ))) = RvalueRef(__tmp_0)
             )
         })
     };
@@ -338,13 +333,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_2, Tracked::constructor_2(&raw mut __tmp_2, 20));
             assign!(
-                (*m1.subscript_move(
-                    {
-                        temporary!(__tmp_3 = 2);
-                        &mut __tmp_3
-                    },
-                    || <Tracked>::default_constructed()
-                )) = RvalueRef(__tmp_2)
+                (*m1.subscript_move(temporary!(__tmp_3 = 2), || <Tracked>::default_constructed(
+                ))) = RvalueRef(__tmp_2)
             )
         })
     };
@@ -355,13 +345,8 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_4, Tracked::constructor_2(&raw mut __tmp_4, 30));
             assign!(
-                (*m2.subscript_move(
-                    {
-                        temporary!(__tmp_5 = 3);
-                        &mut __tmp_5
-                    },
-                    || <Tracked>::default_constructed()
-                )) = RvalueRef(__tmp_4)
+                (*m2.subscript_move(temporary!(__tmp_5 = 3), || <Tracked>::default_constructed(
+                ))) = RvalueRef(__tmp_4)
             )
         })
     };
@@ -370,21 +355,11 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: i32 );
         temporary!(__tmp_7: i32 );
         Swappable::swap(
-            (&mut (*m1.subscript_move(
-                {
-                    temporary!(__tmp_6 = 1);
-                    &mut __tmp_6
-                },
-                || <Tracked>::default_constructed(),
-            )))
+            (&mut (*m1
+                .subscript_move(temporary!(__tmp_6 = 1), || <Tracked>::default_constructed())))
                 .bind_lvalue(),
-            (&mut (*m1.subscript_move(
-                {
-                    temporary!(__tmp_7 = 2);
-                    &mut __tmp_7
-                },
-                || <Tracked>::default_constructed(),
-            )))
+            (&mut (*m1
+                .subscript_move(temporary!(__tmp_7 = 2), || <Tracked>::default_constructed())))
                 .bind_lvalue(),
         )
     };
@@ -392,21 +367,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_8: i32 );
         temporary!(__tmp_9: i32 );
         assert!(
-            (((*m1.subscript_move(
-                {
-                    temporary!(__tmp_8 = 1);
-                    &mut __tmp_8
-                },
-                || <Tracked>::default_constructed()
-            ))
-            .v) == (20))
-                && (((*m1.subscript_move(
-                    {
-                        temporary!(__tmp_9 = 2);
-                        &mut __tmp_9
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+            (((*m1.subscript_move(temporary!(__tmp_8 = 1), || <Tracked>::default_constructed()))
+                .v)
+                == (20))
+                && (((*m1
+                    .subscript_move(temporary!(__tmp_9 = 2), || <Tracked>::default_constructed(
+                    )))
                 .v) == (10))
         )
     };
@@ -416,13 +382,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_10: i32 );
         assert!(
             ((m1.len()) == (1_usize))
-                && (((*m1.subscript_move(
-                    {
-                        temporary!(__tmp_10 = 3);
-                        &mut __tmp_10
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+                && (((*m1.subscript_move(temporary!(__tmp_10 = 3), || {
+                    <Tracked>::default_constructed()
+                }))
                 .v) == (30))
         )
     };
@@ -431,21 +393,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_12: i32 );
         assert!(
             (((m2.len()) == (2_usize))
-                && (((*m2.subscript_move(
-                    {
-                        temporary!(__tmp_11 = 1);
-                        &mut __tmp_11
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+                && (((*m2.subscript_move(temporary!(__tmp_11 = 1), || {
+                    <Tracked>::default_constructed()
+                }))
                 .v) == (20)))
-                && (((*m2.subscript_move(
-                    {
-                        temporary!(__tmp_12 = 2);
-                        &mut __tmp_12
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+                && (((*m2.subscript_move(temporary!(__tmp_12 = 2), || {
+                    <Tracked>::default_constructed()
+                }))
                 .v) == (10))
         )
     };
@@ -475,13 +429,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_13 = 4);
-                        &mut __tmp_13
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_13 = 4)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -497,13 +445,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_14 = 5);
-                        &mut __tmp_14
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_14 = 5)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -582,13 +524,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_15 = 1);
-                        &mut __tmp_15
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_15 = 1)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -604,13 +540,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_16 = 2);
-                        &mut __tmp_16
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_16 = 2)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -626,13 +556,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __init: Tracked = {
                 let mut __v: Tracked = ZeroInitialization::zero_init();
-                Tracked::constructor_2(
-                    &raw mut __v,
-                    (*{
-                        temporary!(__tmp_17 = 3);
-                        &mut __tmp_17
-                    }),
-                );
+                Tracked::constructor_2(&raw mut __v, (*temporary!(__tmp_17 = 3)));
                 __v
             };
             let __elem = CxxVector::emplace_back(
@@ -689,13 +613,9 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_18, Tracked::constructor_2(&raw mut __tmp_18, 1));
             assign!(
-                (*maps[(0) as usize].subscript_move(
-                    {
-                        temporary!(__tmp_19 = 1);
-                        &mut __tmp_19
-                    },
-                    || <Tracked>::default_constructed()
-                )) = RvalueRef(__tmp_18)
+                (*maps[(0) as usize].subscript_move(temporary!(__tmp_19 = 1), || {
+                    <Tracked>::default_constructed()
+                })) = RvalueRef(__tmp_18)
             )
         })
     };
@@ -705,13 +625,9 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(__tmp_20, Tracked::constructor_2(&raw mut __tmp_20, 2));
             assign!(
-                (*maps[(1) as usize].subscript_move(
-                    {
-                        temporary!(__tmp_21 = 2);
-                        &mut __tmp_21
-                    },
-                    || <Tracked>::default_constructed()
-                )) = RvalueRef(__tmp_20)
+                (*maps[(1) as usize].subscript_move(temporary!(__tmp_21 = 2), || {
+                    <Tracked>::default_constructed()
+                })) = RvalueRef(__tmp_20)
             )
         })
     };
@@ -723,13 +639,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_22: i32 );
         assert!(
             ((maps[(0) as usize].len()) == (1_usize))
-                && (((*maps[(0) as usize].subscript_move(
-                    {
-                        temporary!(__tmp_22 = 2);
-                        &mut __tmp_22
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+                && (((*maps[(0) as usize].subscript_move(temporary!(__tmp_22 = 2), || {
+                    <Tracked>::default_constructed()
+                }))
                 .v) == (2))
         )
     };
@@ -737,13 +649,9 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_23: i32 );
         assert!(
             ((maps[(1) as usize].len()) == (1_usize))
-                && (((*maps[(1) as usize].subscript_move(
-                    {
-                        temporary!(__tmp_23 = 1);
-                        &mut __tmp_23
-                    },
-                    || <Tracked>::default_constructed()
-                ))
+                && (((*maps[(1) as usize].subscript_move(temporary!(__tmp_23 = 1), || {
+                    <Tracked>::default_constructed()
+                }))
                 .v) == (1))
         )
     };
@@ -816,23 +724,13 @@ unsafe fn main_0() -> i32 {
     let mut o1: Owner = {
         temporary!(__tmp_24: i32 );
         Owner {
-            p: Some(Box::new(
-                (*{
-                    temporary!(__tmp_24 = 1);
-                    &mut __tmp_24
-                }),
-            )),
+            p: Some(Box::new((*temporary!(__tmp_24 = 1)))),
         }
     };
     let mut o2: Owner = {
         temporary!(__tmp_25: i32 );
         Owner {
-            p: Some(Box::new(
-                (*{
-                    temporary!(__tmp_25 = 2);
-                    &mut __tmp_25
-                }),
-            )),
+            p: Some(Box::new((*temporary!(__tmp_25 = 2)))),
         }
     };
     Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());

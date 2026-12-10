@@ -168,33 +168,15 @@ unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
     {
         temporary!(__tmp_1: i32 );
-        (*m.subscript_move(
-            {
-                temporary!(__tmp_1 = 1);
-                &mut __tmp_1
-            },
-            || 0_i32,
-        )) = 10
+        (*m.subscript_move(temporary!(__tmp_1 = 1), || 0_i32)) = 10
     };
     {
         temporary!(__tmp_2: i32 );
-        (*m.subscript_move(
-            {
-                temporary!(__tmp_2 = 2);
-                &mut __tmp_2
-            },
-            || 0_i32,
-        )) = 20
+        (*m.subscript_move(temporary!(__tmp_2 = 2), || 0_i32)) = 20
     };
     {
         temporary!(__tmp_3: i32 );
-        (*m.subscript_move(
-            {
-                temporary!(__tmp_3 = 3);
-                &mut __tmp_3
-            },
-            || 0_i32,
-        )) = 30
+        (*m.subscript_move(temporary!(__tmp_3 = 3), || 0_i32)) = 30
     };
     object!(v6, CxxVector<(i32, i32)>, |v6| {
         Constructor::constructor((v6), ());
@@ -238,21 +220,15 @@ unsafe fn main_0() -> i32 {
                 let mut __v: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init();
                 CopyConstructible::copy_constructor(
                     (&raw mut __v),
-                    ({
-                        temporary!(
-                            __tmp_4,
-                            Addition::addition(
-                                (&raw mut __tmp_4),
-                                ({
-                                    temporary!(__tmp_5 = CxxVector::begin((&mut v6).bind_lvalue()));
-                                    &mut __tmp_5
-                                })
+                    (temporary!(
+                        __tmp_4,
+                        Addition::addition(
+                            (&raw mut __tmp_4),
+                            (temporary!(__tmp_5 = CxxVector::begin((&mut v6).bind_lvalue())))
                                 .bind_lvalue_const(),
-                                (&1_isize).bind_lvalue_const()
-                            )
-                        );
-                        &mut __tmp_4
-                    })
+                            (&1_isize).bind_lvalue_const()
+                        )
+                    ))
                     .bind_lvalue_const(),
                 );
                 __v

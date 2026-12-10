@@ -60,17 +60,10 @@ pub fn from_local_class_6() -> i32 {
     return {
         temporary!(__tmp_0: Value<S_8 >);
         temporary!(__tmp_1: Value<S_8 >);
-        (({
-            S_8::get({
-                temporary!(__tmp_0 = Rc::new(RefCell::new(<S_8>::default())));
-                __tmp_0.as_pointer()
-            })
-        }) + ({
-            S_8::get({
-                temporary!(__tmp_1 = Rc::new(RefCell::new(<S_8>::default())));
-                __tmp_1.as_pointer()
-            })
-        }))
+        (({ S_8::get(temporary!(__tmp_0 = Rc::new(RefCell::new(<S_8>::default()))).as_pointer()) })
+            + ({
+                S_8::get(temporary!(__tmp_1 = Rc::new(RefCell::new(<S_8>::default()))).as_pointer())
+            }))
     };
 }
 thread_local!(

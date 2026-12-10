@@ -127,12 +127,9 @@ pub unsafe fn as_weak_3(mut lhs: i32, mut rhs: i32) -> libcc2rs::WeakOrdering {
     return {
         temporary!(__tmp_0: libcc2rs::StrongOrdering );
         libcc2rs::WeakOrdering::from(
-            (*{
-                temporary!(
-                    __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
-                );
-                &mut __tmp_0
-            }),
+            (*temporary!(
+                __tmp_0 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
+            )),
         )
     };
 }
@@ -140,12 +137,9 @@ pub unsafe fn as_partial_4(mut lhs: i32, mut rhs: i32) -> libcc2rs::PartialOrder
     return {
         temporary!(__tmp_1: libcc2rs::StrongOrdering );
         libcc2rs::PartialOrdering::from(
-            (*{
-                temporary!(
-                    __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
-                );
-                &mut __tmp_1
-            }),
+            (*temporary!(
+                __tmp_1 = libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(lhs), &(rhs)))
+            )),
         )
     };
 }

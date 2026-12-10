@@ -48,57 +48,29 @@ pub unsafe fn note_3(mut v: i32) {
 }
 pub unsafe fn extended_temporaries_4(mut c: bool, mut v: i32) {
     temporary!(__tmp_0: Pair );
-    let field: *const i32 = &(*{
-        temporary!(__tmp_0 = make_pair_1());
-        &mut __tmp_0
-    })
-    .y;
+    let field: *const i32 = &(*temporary!(__tmp_0 = make_pair_1())).y;
     temporary!(__tmp_1: Nested );
-    let nested: *const i32 = &(*{
-        temporary!(__tmp_1 = make_nested_2());
-        &mut __tmp_1
-    })
-    .p
-    .x;
+    let nested: *const i32 = &(*temporary!(__tmp_1 = make_nested_2())).p.x;
     temporary!(__tmp_2: Pair );
-    let element: *const i32 = &(*{
-        temporary!(__tmp_2 = make_pair_1());
-        &mut __tmp_2
-    })
-    .arr[(1) as usize];
+    let element: *const i32 = &(*temporary!(__tmp_2 = make_pair_1())).arr[(1) as usize];
     temporary!(__tmp_3: i32 );
     let chosen: *const i32 = {
         temporary!(__tmp_4: Pair );
-        {
-            temporary!(
-                __tmp_3 = if c {
-                    (*{
-                        temporary!(__tmp_4 = make_pair_1());
-                        &mut __tmp_4
-                    })
-                    .x
-                } else {
-                    v
-                }
-            );
-            &mut __tmp_3
-        }
+        temporary!(
+            __tmp_3 = if c {
+                (*temporary!(__tmp_4 = make_pair_1())).x
+            } else {
+                v
+            }
+        )
     };
     temporary!(__tmp_5: Pair );
     let comma: *const i32 = &(*({
         note_3(10);
-        &mut (*{
-            temporary!(__tmp_5 = make_pair_1());
-            &mut __tmp_5
-        })
-        .x
+        &mut (*temporary!(__tmp_5 = make_pair_1())).x
     }));
     temporary!(__tmp_6: Pair );
-    let rvalue: *const i32 = &(*{
-        temporary!(__tmp_6 = make_pair_1());
-        &mut __tmp_6
-    })
-    .y;
+    let rvalue: *const i32 = &(*temporary!(__tmp_6 = make_pair_1())).y;
     assert!(((*field) == (2)));
     assert!(((*nested) == (1)));
     assert!(((*element) == (4)));

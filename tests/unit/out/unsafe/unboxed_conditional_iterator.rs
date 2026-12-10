@@ -76,19 +76,15 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     temporary!(__tmp_2: RandomAccessIterator<u32> );
                     assert!(NotEqualComparable::is_not_equal(
                         (&mut it).bind_lvalue_const(),
-                        ({
-                            temporary!(__tmp_2 = CxxVector::end((&mut items).bind_lvalue()));
-                            &mut __tmp_2
-                        })
-                        .bind_lvalue_const()
+                        (temporary!(__tmp_2 = CxxVector::end((&mut items).bind_lvalue())))
+                            .bind_lvalue_const()
                     ))
                 };
                 {
                     temporary!(__tmp_4: RandomAccessIterator<u32> );
-                    (*code.offset((i) as isize)) = ((match (({
-                        temporary!(__tmp_4 = CxxVector::begin((&mut items).bind_lvalue()));
-                        &mut __tmp_4
-                    }
+                    (*code.offset((i) as isize)) = ((match ((temporary!(
+                        __tmp_4 = CxxVector::begin((&mut items).bind_lvalue())
+                    )
                         as *const RandomAccessIterator<u32>),)
                     {
                         (__tmp_3,) => {
@@ -123,11 +119,7 @@ pub unsafe fn sum_4(v: *mut CxxVector<i32>) -> i32 {
             temporary!(__tmp_5: RandomAccessIterator<i32> );
             NotEqualComparable::is_not_equal(
                 (&mut it).bind_lvalue_const(),
-                ({
-                    temporary!(__tmp_5 = CxxVector::end((v).bind_lvalue()));
-                    &mut __tmp_5
-                })
-                .bind_lvalue_const(),
+                (temporary!(__tmp_5 = CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
             )
         } {
             'for_body: {
@@ -165,18 +157,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: CxxInitializerList<i32> );
         Constructor::constructor(
             (v),
-            (({
-                temporary!(
-                    __tmp_6 = CxxInitializerList::new(
-                        ({
-                            temporary!(__tmp_7 = [1, 2, 3,]);
-                            &mut __tmp_7
-                        } as *const i32),
-                        3
-                    )
-                );
-                &mut __tmp_6
-            })
+            ((temporary!(
+                __tmp_6 =
+                    CxxInitializerList::new((temporary!(__tmp_7 = [1, 2, 3,]) as *const i32), 3)
+            ))
             .bind_parameter_object(),),
         )
     });
