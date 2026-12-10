@@ -103,24 +103,24 @@ pub fn test_2() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_2: Value<i32>;
-            ({
+    {
+        let mut __tmp_2: Value<i32>;
+        assert!(
+            !({
                 __tmp_2 = Rc::new(RefCell::new(4));
                 p1_2_reversed_operands_Meters::operator_eq(three.as_pointer(), __tmp_2.as_pointer())
             })
-        })
-    );
-    assert!(
-        !({
-            let mut __tmp_3: Value<i32>;
-            ({
+        )
+    };
+    {
+        let mut __tmp_3: Value<i32>;
+        assert!(
+            !({
                 __tmp_3 = Rc::new(RefCell::new(4));
                 p1_2_reversed_operands_Meters::operator_eq(three.as_pointer(), __tmp_3.as_pointer())
             })
-        })
-    );
+        )
+    };
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

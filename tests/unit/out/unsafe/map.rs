@@ -1137,39 +1137,35 @@ unsafe fn main_0() -> i32 {
                 || 0_i32,
             )))
         };
-        assert!(
-            ((((x) == (10))
-                && ({
-                    let mut __tmp_89: i64;
-                    ((*t.subscript_move(
+        {
+            let mut __tmp_89: i64;
+            let mut __tmp_90: i64;
+            let mut __tmp_91: i64;
+            assert!(
+                ((((x) == (10))
+                    && ((*t.subscript_move(
                         {
                             __tmp_89 = 1_i64;
                             &mut __tmp_89
                         },
-                        || 0_i32,
-                    )) == (4))
-                }))
-                && ({
-                    let mut __tmp_90: i64;
-                    ((*t.subscript_move(
+                        || 0_i32
+                    )) == (4)))
+                    && ((*t.subscript_move(
                         {
                             __tmp_90 = 2_i64;
                             &mut __tmp_90
                         },
-                        || 0_i32,
-                    )) == (6))
-                }))
-                && ({
-                    let mut __tmp_91: i64;
-                    ((*t.subscript_move(
+                        || 0_i32
+                    )) == (6)))
+                    && ((*t.subscript_move(
                         {
                             __tmp_91 = 3_i64;
                             &mut __tmp_91
                         },
-                        || 0_i32,
+                        || 0_i32
                     )) == (2))
-                })
-        );
+            )
+        };
     }
     return 0;
 }

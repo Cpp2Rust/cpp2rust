@@ -310,17 +310,17 @@ pub fn test_20() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_3: Value<i32>;
-            let mut __tmp_4: Value<i32>;
-            ({
+    {
+        let mut __tmp_3: Value<i32>;
+        let mut __tmp_4: Value<i32>;
+        assert!(
+            !({
                 __tmp_3 = Rc::new(RefCell::new(-1_i32));
                 __tmp_4 = Rc::new(RefCell::new(0));
                 descending_19(__tmp_3.as_pointer(), __tmp_4.as_pointer())
             })
-        })
-    );
+        )
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

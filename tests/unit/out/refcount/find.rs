@@ -167,14 +167,14 @@ fn main_0() -> i32 {
         (m_begin.as_pointer()).bind_lvalue_const(),
         (m_end.as_pointer()).bind_lvalue_const(),
     );
-    assert!(
-        ((v_result_true) && (m_result_true))
-            && ({
-                let __tmp_12: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                let mut __tmp_14: Value<i32>;
-                let mut __tmp_15: Value<RandomAccessIterator<i32>>;
-                Cpp17EqualityComparable::is_equal(
+    {
+        let __tmp_12: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_14: Value<i32>;
+        let mut __tmp_15: Value<RandomAccessIterator<i32>>;
+        assert!(
+            ((v_result_true) && (m_result_true))
+                && (Cpp17EqualityComparable::is_equal(
                     ({
                         match ({
                             __tmp_14 = Rc::new(RefCell::new(2));
@@ -216,10 +216,10 @@ fn main_0() -> i32 {
                         )));
                         __tmp_15.as_pointer()
                     })
-                    .bind_lvalue_const(),
-                )
-            })
-    );
+                    .bind_lvalue_const()
+                ))
+        )
+    };
     object!(w, CxxVector<i32>, |w| {
         let mut __tmp_16: Value<CxxInitializerList<i32>>;
         Constructor::constructor(

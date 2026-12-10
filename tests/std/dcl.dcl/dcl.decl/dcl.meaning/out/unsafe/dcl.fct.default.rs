@@ -282,17 +282,17 @@ pub unsafe fn test_20() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_4: i32;
-            let mut __tmp_5: i32;
-            ({
+    {
+        let mut __tmp_4: i32;
+        let mut __tmp_5: i32;
+        assert!(
+            !({
                 __tmp_4 = -1_i32;
                 __tmp_5 = 0;
                 descending_19(&mut __tmp_4, &mut __tmp_5)
             })
-        })
-    );
+        )
+    };
 }
 pub fn main() {
     unsafe {

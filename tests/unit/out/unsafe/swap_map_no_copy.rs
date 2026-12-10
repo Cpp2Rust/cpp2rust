@@ -336,70 +336,67 @@ unsafe fn main_0() -> i32 {
                 .bind_lvalue(),
         )
     };
-    assert!(
-        ({
-            let mut __tmp_8: i32;
+    {
+        let mut __tmp_8: i32;
+        let mut __tmp_9: i32;
+        assert!(
             (((*m1.subscript_move(
                 {
                     __tmp_8 = 1;
                     &mut __tmp_8
                 },
-                || <Tracked>::default_constructed(),
+                || <Tracked>::default_constructed()
             ))
             .v) == (20))
-        }) && ({
-            let mut __tmp_9: i32;
-            (((*m1.subscript_move(
-                {
-                    __tmp_9 = 2;
-                    &mut __tmp_9
-                },
-                || <Tracked>::default_constructed(),
-            ))
-            .v) == (10))
-        })
-    );
+                && (((*m1.subscript_move(
+                    {
+                        __tmp_9 = 2;
+                        &mut __tmp_9
+                    },
+                    || <Tracked>::default_constructed()
+                ))
+                .v) == (10))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     Swappable::swap((&mut m1).bind_lvalue(), (&mut m2).bind_lvalue());
-    assert!(
-        ((m1.len()) == (1_usize))
-            && ({
-                let mut __tmp_10: i32;
-                (((*m1.subscript_move(
+    {
+        let mut __tmp_10: i32;
+        assert!(
+            ((m1.len()) == (1_usize))
+                && (((*m1.subscript_move(
                     {
                         __tmp_10 = 3;
                         &mut __tmp_10
                     },
-                    || <Tracked>::default_constructed(),
+                    || <Tracked>::default_constructed()
                 ))
                 .v) == (30))
-            })
-    );
-    assert!(
-        (((m2.len()) == (2_usize))
-            && ({
-                let mut __tmp_11: i32;
-                (((*m2.subscript_move(
+        )
+    };
+    {
+        let mut __tmp_11: i32;
+        let mut __tmp_12: i32;
+        assert!(
+            (((m2.len()) == (2_usize))
+                && (((*m2.subscript_move(
                     {
                         __tmp_11 = 1;
                         &mut __tmp_11
                     },
-                    || <Tracked>::default_constructed(),
+                    || <Tracked>::default_constructed()
                 ))
-                .v) == (20))
-            }))
-            && ({
-                let mut __tmp_12: i32;
-                (((*m2.subscript_move(
+                .v) == (20)))
+                && (((*m2.subscript_move(
                     {
                         __tmp_12 = 2;
                         &mut __tmp_12
                     },
-                    || <Tracked>::default_constructed(),
+                    || <Tracked>::default_constructed()
                 ))
                 .v) == (10))
-            })
-    );
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arr: [Tracked; 3] = ZeroInitialization::zero_init();
     {
@@ -670,34 +667,34 @@ unsafe fn main_0() -> i32 {
         (&mut maps[(0) as usize]).bind_lvalue(),
         (&mut maps[(1) as usize]).bind_lvalue(),
     );
-    assert!(
-        ((maps[(0) as usize].len()) == (1_usize))
-            && ({
-                let mut __tmp_22: i32;
-                (((*maps[(0) as usize].subscript_move(
+    {
+        let mut __tmp_22: i32;
+        assert!(
+            ((maps[(0) as usize].len()) == (1_usize))
+                && (((*maps[(0) as usize].subscript_move(
                     {
                         __tmp_22 = 2;
                         &mut __tmp_22
                     },
-                    || <Tracked>::default_constructed(),
+                    || <Tracked>::default_constructed()
                 ))
                 .v) == (2))
-            })
-    );
-    assert!(
-        ((maps[(1) as usize].len()) == (1_usize))
-            && ({
-                let mut __tmp_23: i32;
-                (((*maps[(1) as usize].subscript_move(
+        )
+    };
+    {
+        let mut __tmp_23: i32;
+        assert!(
+            ((maps[(1) as usize].len()) == (1_usize))
+                && (((*maps[(1) as usize].subscript_move(
                     {
                         __tmp_23 = 1;
                         &mut __tmp_23
                     },
-                    || <Tracked>::default_constructed(),
+                    || <Tracked>::default_constructed()
                 ))
                 .v) == (1))
-            })
-    );
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(c1, CopyOnly::constructor_1(1));
     object!(c2, CopyOnly::constructor_1(2));

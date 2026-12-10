@@ -93,24 +93,24 @@ pub unsafe fn test_2() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_2: i32;
-            ({
+    {
+        let mut __tmp_2: i32;
+        assert!(
+            !({
                 __tmp_2 = 4;
                 p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_2)
             })
-        })
-    );
-    assert!(
-        !({
-            let mut __tmp_3: i32;
-            ({
+        )
+    };
+    {
+        let mut __tmp_3: i32;
+        assert!(
+            !({
                 __tmp_3 = 4;
                 p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut __tmp_3)
             })
-        })
-    );
+        )
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]

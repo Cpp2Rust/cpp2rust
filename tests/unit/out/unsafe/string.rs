@@ -929,10 +929,11 @@ unsafe fn main_0() -> i32 {
     );
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
-    assert!(
-        ({
-            let mut __tmp_15: Vec<libc::c_char>;
-            (*{
+    {
+        let mut __tmp_15: Vec<libc::c_char>;
+        let mut __tmp_16: Vec<libc::c_char>;
+        assert!(
+            ((*{
                 __tmp_15 = (-five)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
@@ -946,10 +947,7 @@ unsafe fn main_0() -> i32 {
                     (0..).take_while(|&i| *c"-5".as_ptr().add(i) != 0).count() + 1,
                 )
                 .to_vec()
-            }
-        }) && ({
-            let mut __tmp_16: Vec<libc::c_char>;
-            (*{
+            }) && ((*{
                 __tmp_16 = (!bits)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
@@ -963,9 +961,9 @@ unsafe fn main_0() -> i32 {
                     (0..).take_while(|&i| *c"15".as_ptr().add(i) != 0).count() + 1,
                 )
                 .to_vec()
-            }
-        })
-    );
+            })
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

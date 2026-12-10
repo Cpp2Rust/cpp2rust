@@ -1628,45 +1628,47 @@ fn main_0() -> i32 {
                 }
                 .read()))
         };
-        assert!(
-            (((x == 10)
-                && ({
-                    let mut __tmp_152: Value<i64>;
-                    ((match ({
+        {
+            let mut __tmp_152: Value<i64>;
+            let mut __tmp_154: Value<i64>;
+            let mut __tmp_156: Value<i64>;
+            assert!(
+                (((x == 10)
+                    && ((match ({
                         __tmp_152 = Rc::new(RefCell::new(1_i64));
                         __tmp_152.as_pointer()
                     },)
                     {
-                        (__tmp_151,) => ({ (*t.borrow_mut()).subscript_move(__tmp_151, || 0_i32) }),
+                        (__tmp_151,) => {
+                            ({ (*t.borrow_mut()).subscript_move(__tmp_151, || 0_i32) })
+                        }
                     }
                     .read())
-                        == 4)
-                }))
-                && ({
-                    let mut __tmp_154: Value<i64>;
-                    ((match ({
+                        == 4))
+                    && ((match ({
                         __tmp_154 = Rc::new(RefCell::new(2_i64));
                         __tmp_154.as_pointer()
                     },)
                     {
-                        (__tmp_153,) => ({ (*t.borrow_mut()).subscript_move(__tmp_153, || 0_i32) }),
+                        (__tmp_153,) => {
+                            ({ (*t.borrow_mut()).subscript_move(__tmp_153, || 0_i32) })
+                        }
                     }
                     .read())
-                        == 6)
-                }))
-                && ({
-                    let mut __tmp_156: Value<i64>;
-                    ((match ({
+                        == 6))
+                    && ((match ({
                         __tmp_156 = Rc::new(RefCell::new(3_i64));
                         __tmp_156.as_pointer()
                     },)
                     {
-                        (__tmp_155,) => ({ (*t.borrow_mut()).subscript_move(__tmp_155, || 0_i32) }),
+                        (__tmp_155,) => {
+                            ({ (*t.borrow_mut()).subscript_move(__tmp_155, || 0_i32) })
+                        }
                     }
                     .read())
                         == 2)
-                })
-        );
+            )
+        };
     }
     return 0;
 }

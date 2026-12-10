@@ -203,10 +203,12 @@ fn main_0() -> i32 {
             && (calls_0.with(|rc| *rc.borrow()) == 4)
     );
     calls_0.with(|rc| *rc.borrow_mut() = 0);
-    assert!(
-        ({
-            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    {
+        let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_11: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_15: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        assert!(
             (match (
                 {
                     ({ make_5(__tmp_9.as_pointer(), 1) });
@@ -230,34 +232,31 @@ fn main_0() -> i32 {
             }
             .with(|__s| __s.n)
                 == 2)
-        }) && ({
-            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            let __tmp_15: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (match (
-                {
-                    ({ make_5(__tmp_13.as_pointer(), 1) });
-                    __tmp_13.as_pointer()
-                },
-                {
-                    ({ make_5(__tmp_15.as_pointer(), 2) });
-                    __tmp_15.as_pointer()
-                },
-            ) {
-                (__tmp_12, __tmp_14) => {
-                    if LessThanComparable::is_less(
-                        (__tmp_14).clone().clone().bind_lvalue_const(),
-                        (__tmp_12).clone().clone().bind_lvalue_const(),
-                    ) {
-                        (__tmp_14).clone()
-                    } else {
-                        (__tmp_12).clone()
+                && (match (
+                    {
+                        ({ make_5(__tmp_13.as_pointer(), 1) });
+                        __tmp_13.as_pointer()
+                    },
+                    {
+                        ({ make_5(__tmp_15.as_pointer(), 2) });
+                        __tmp_15.as_pointer()
+                    },
+                ) {
+                    (__tmp_12, __tmp_14) => {
+                        if LessThanComparable::is_less(
+                            (__tmp_14).clone().clone().bind_lvalue_const(),
+                            (__tmp_12).clone().clone().bind_lvalue_const(),
+                        ) {
+                            (__tmp_14).clone()
+                        } else {
+                            (__tmp_12).clone()
+                        }
                     }
                 }
-            }
-            .with(|__s| __s.n)
-                == 1)
-        })
-    );
+                .with(|__s| __s.n)
+                    == 1)
+        )
+    };
     assert!((calls_0.with(|rc| *rc.borrow()) == 0));
     let mut largest: usize = 0_usize;
     {

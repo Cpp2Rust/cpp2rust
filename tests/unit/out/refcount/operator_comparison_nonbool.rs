@@ -521,17 +521,17 @@ fn main_0() -> i32 {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_4: Value<MyBool>;
-            ({
+    {
+        let mut __tmp_4: Value<MyBool>;
+        assert!(
+            !({
                 MyBool::to_bool({
                     __tmp_4 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1) })));
                     __tmp_4.as_pointer()
                 })
             })
-        })
-    );
+        )
+    };
     let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
     assert!(lt.value);
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::new([

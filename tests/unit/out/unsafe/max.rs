@@ -186,10 +186,12 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (4))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
-    assert!(
-        ({
-            let mut __tmp_5: Bag = ZeroInitialization::zero_init();
-            let mut __tmp_7: Bag = ZeroInitialization::zero_init();
+    {
+        let mut __tmp_5: Bag = ZeroInitialization::zero_init();
+        let mut __tmp_7: Bag = ZeroInitialization::zero_init();
+        let mut __tmp_9: Bag = ZeroInitialization::zero_init();
+        let mut __tmp_11: Bag = ZeroInitialization::zero_init();
+        assert!(
             (((*match (
                 ({
                     make_5(&raw mut __tmp_5, 1);
@@ -201,44 +203,49 @@ unsafe fn main_0() -> i32 {
                 } as *const Bag),
             ) {
                 (__tmp_4, __tmp_6) => {
-                    let __a: *const _ = __tmp_4;
-                    let __b: *const _ = __tmp_6;
-                    if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
-                        __b
-                    } else {
-                        __a
+                        let __a: *const _ = __tmp_4;
+                        let __b: *const _ = __tmp_6;
+                        if LessThanComparable::is_less(
+                            __a.bind_lvalue_const(),
+                            __b.bind_lvalue_const(),
+                        ) {
+                            __b
+                        } else {
+                            __a
+                        }
                     }
                 }
             })
             .n) == (2))
-        }) && ({
-            let mut __tmp_9: Bag = ZeroInitialization::zero_init();
-            let mut __tmp_11: Bag = ZeroInitialization::zero_init();
-            (((*match (
-                ({
-                    make_5(&raw mut __tmp_9, 1);
-                    &mut __tmp_9
-                } as *const Bag),
-                ({
-                    make_5(&raw mut __tmp_11, 2);
-                    &mut __tmp_11
-                } as *const Bag),
-            ) {
-                (__tmp_8, __tmp_10) => {
-                    let __a: *const _ = __tmp_8;
-                    let __b: *const _ = __tmp_10;
-                    if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-                    {
-                        __b
-                    } else {
-                        __a
+                && (((*match (
+                    ({
+                        make_5(&raw mut __tmp_9, 1);
+                        &mut __tmp_9
+                    } as *const Bag),
+                    ({
+                        make_5(&raw mut __tmp_11, 2);
+                        &mut __tmp_11
+                    } as *const Bag),
+                ) {
+                    (__tmp_8, __tmp_10) => {
+                        {
+                            let __a: *const _ = __tmp_8;
+                            let __b: *const _ = __tmp_10;
+                            if LessThanComparable::is_less(
+                                __b.bind_lvalue_const(),
+                                __a.bind_lvalue_const(),
+                            ) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        }
                     }
-                }
-            })
-            .n) == (1))
-        })
-    );
+                })
+                .n) == (1))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (0)));
     let mut largest: usize = 0_usize;
     {

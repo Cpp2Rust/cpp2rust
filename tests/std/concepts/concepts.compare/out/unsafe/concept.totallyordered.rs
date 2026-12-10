@@ -350,18 +350,18 @@ pub unsafe fn test_8() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_1: i32;
-            ({
+    {
+        let mut __tmp_1: i32;
+        assert!(
+            !({
                 __tmp_1 = -10_i32;
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     &raw const cold,
                     &mut __tmp_1,
                 )
             })
-        })
-    );
+        )
+    };
     {
         let mut __tmp_2: i32;
         assert!(
@@ -374,18 +374,18 @@ pub unsafe fn test_8() {
             })
         )
     };
-    assert!(
-        !({
-            let mut __tmp_3: i32;
-            ({
+    {
+        let mut __tmp_3: i32;
+        assert!(
+            !({
                 __tmp_3 = 0;
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     &raw const cold,
                     &mut __tmp_3,
                 )
             })
-        })
-    );
+        )
+    };
 }
 pub fn main() {
     unsafe {

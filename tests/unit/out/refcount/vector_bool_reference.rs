@@ -23,30 +23,31 @@ fn main_0() -> i32 {
         )
     });
     let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
-    assert!(
-        ({
-            let mut __tmp_1: Ptr<bool>;
-            (*{
+    {
+        let mut __tmp_1: Ptr<bool>;
+        assert!(
+            ((*{
                 __tmp_1 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
                 &mut __tmp_1
             })
-            .read()
-        }) && (r1.read())
-    );
+            .read())
+                && (r1.read())
+        )
+    };
     {
         r1.write(false);
         (r1).clone()
     };
-    assert!(
-        !({
-            let mut __tmp_2: Ptr<bool>;
-            (*{
+    {
+        let mut __tmp_2: Ptr<bool>;
+        assert!(
+            !((*{
                 __tmp_2 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
                 &mut __tmp_2
             })
-            .read()
-        })
-    );
+            .read())
+        )
+    };
     let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
         (v1.as_pointer()).bind_lvalue(),
     )));
@@ -86,16 +87,16 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(
-        !({
-            let mut __tmp_6: Ptr<bool>;
-            (*{
+    {
+        let mut __tmp_6: Ptr<bool>;
+        assert!(
+            !((*{
                 __tmp_6 = CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize);
                 &mut __tmp_6
             })
-            .read()
-        })
-    );
+            .read())
+        )
+    };
     {
         object!(v, CxxVector<bool>, |v| {
             let mut __tmp_7: Value<CxxInitializerList<bool>>;

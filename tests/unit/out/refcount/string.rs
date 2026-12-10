@@ -847,10 +847,11 @@ fn main_0() -> i32 {
     );
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
-    assert!(
-        ({
-            let mut __tmp_30: Value<Vec<i8>>;
-            match ({
+    {
+        let mut __tmp_30: Value<Vec<i8>>;
+        let mut __tmp_32: Value<Vec<i8>>;
+        assert!(
+            (match ({
                 __tmp_30 = Rc::new(RefCell::new(
                     (-five)
                         .format_into(&mut std::fmt::NumBuffer::new())
@@ -862,15 +863,14 @@ fn main_0() -> i32 {
                 __tmp_30.as_pointer()
             },)
             {
-                (__tmp_29,) => Ptr::<i8>::from_string_literal(b"-5").with_c_str(|__s| {
-                    (*__tmp_29.upgrade().deref())
-                        [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                }),
-            }
-        }) && ({
-            let mut __tmp_32: Value<Vec<i8>>;
-            match ({
+                (__tmp_29,) => {
+                    Ptr::<i8>::from_string_literal(b"-5").with_c_str(|__s| {
+                        (*__tmp_29.upgrade().deref())
+                            [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
+                }
+            }) && (match ({
                 __tmp_32 = Rc::new(RefCell::new(
                     (!bits)
                         .format_into(&mut std::fmt::NumBuffer::new())
@@ -882,14 +882,16 @@ fn main_0() -> i32 {
                 __tmp_32.as_pointer()
             },)
             {
-                (__tmp_31,) => Ptr::<i8>::from_string_literal(b"15").with_c_str(|__s| {
-                    (*__tmp_31.upgrade().deref())
-                        [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
-                        == *__s
-                }),
-            }
-        })
-    );
+                (__tmp_31,) => {
+                    Ptr::<i8>::from_string_literal(b"15").with_c_str(|__s| {
+                        (*__tmp_31.upgrade().deref())
+                            [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
+                }
+            })
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

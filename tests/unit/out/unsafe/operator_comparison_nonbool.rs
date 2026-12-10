@@ -532,10 +532,10 @@ unsafe fn main_0() -> i32 {
             }),
         ))
     };
-    assert!(
-        !({
-            let mut __tmp_6: MyBool;
-            MyBool::to_bool(
+    {
+        let mut __tmp_6: MyBool;
+        assert!(
+            !(MyBool::to_bool(
                 &(*{
                     __tmp_6 = ({
                         let _a: Boolish = b2;
@@ -543,9 +543,9 @@ unsafe fn main_0() -> i32 {
                     });
                     &mut __tmp_6
                 }),
-            )
-        })
-    );
+            ))
+        )
+    };
     let mut lt: MyBool = ({
         let _a: Boolish = b1;
         operator_lt_7(_a, b2)

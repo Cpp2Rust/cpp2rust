@@ -158,13 +158,13 @@ unsafe fn main_0() -> i32 {
         (&mut m_begin).bind_lvalue_const(),
         (&mut m_end).bind_lvalue_const(),
     );
-    assert!(
-        ((v_result_true) && (m_result_true))
-            && ({
-                let mut __tmp_14: i32;
-                let mut __tmp_10: RandomAccessIterator<i32>;
-                let mut __tmp_15: RandomAccessIterator<i32>;
-                Cpp17EqualityComparable::is_equal(
+    {
+        let mut __tmp_14: i32;
+        let mut __tmp_10: RandomAccessIterator<i32>;
+        let mut __tmp_15: RandomAccessIterator<i32>;
+        assert!(
+            ((v_result_true) && (m_result_true))
+                && (Cpp17EqualityComparable::is_equal(
                     ({
                         __tmp_10 = match (
                             { CxxVector::begin((&mut v).bind_lvalue()) },
@@ -199,10 +199,10 @@ unsafe fn main_0() -> i32 {
                         __tmp_15 = CxxVector::begin((&mut v).bind_lvalue());
                         &mut __tmp_15
                     })
-                    .bind_lvalue_const(),
-                )
-            })
-    );
+                    .bind_lvalue_const()
+                ))
+        )
+    };
     object!(w, CxxVector<i32>, |w| {
         let mut __tmp_16: CxxInitializerList<i32>;
         Constructor::constructor(

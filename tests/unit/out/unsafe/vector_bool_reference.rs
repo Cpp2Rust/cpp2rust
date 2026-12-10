@@ -26,28 +26,28 @@ unsafe fn main_0() -> i32 {
         )
     });
     let mut r1: *mut bool = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
-    assert!(
-        ({
-            let mut __tmp_1: *mut bool;
-            *(*{
+    {
+        let mut __tmp_1: *mut bool;
+        assert!(
+            (*(*{
                 __tmp_1 = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
                 &mut __tmp_1
-            })
-        }) && (*r1)
-    );
+            })) && (*r1)
+        )
+    };
     {
         *r1 = false;
         r1
     };
-    assert!(
-        !({
-            let mut __tmp_2: *mut bool;
-            *(*{
+    {
+        let mut __tmp_2: *mut bool;
+        assert!(
+            !(*(*{
                 __tmp_2 = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
                 &mut __tmp_2
-            })
-        })
-    );
+            }))
+        )
+    };
     let mut it: RandomAccessIterator<bool> = CxxVector::begin((&mut v1).bind_lvalue());
     let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
     {
@@ -76,15 +76,15 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    assert!(
-        !({
-            let mut __tmp_6: *mut bool;
-            *(*{
+    {
+        let mut __tmp_6: *mut bool;
+        assert!(
+            !(*(*{
                 __tmp_6 = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
                 &mut __tmp_6
-            })
-        })
-    );
+            }))
+        )
+    };
     {
         object!(v, CxxVector<bool>, |v| {
             let mut __tmp_7: CxxInitializerList<bool>;
