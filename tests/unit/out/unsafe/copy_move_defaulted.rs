@@ -514,10 +514,14 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut b).bind_lvalue_const());
     {
         let mut __tmp_0: Explicit = ZeroInitialization::zero_init();
+        let mut __tmp_0_dtor = None;
         CxxVector::push_back_rvalue(
             (&mut vec_).bind_lvalue(),
             ({
                 Explicit::constructor_1(&raw mut __tmp_0, 9);
+                __tmp_0_dtor = Some(std::mem::DropGuard::new(&raw mut __tmp_0, |__p| unsafe {
+                    Destructible::destroy(__p)
+                }));
                 &mut __tmp_0
             })
             .bind_rvalue(),

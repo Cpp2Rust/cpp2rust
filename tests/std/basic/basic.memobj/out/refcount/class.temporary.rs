@@ -89,10 +89,18 @@ operators!(
     is_less = |__lhs, __rhs| {
         {
             let __tmp_0: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_0_dtor = None;
             let __tmp_1: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_1_dtor = None;
             ({
                 ({ Source::to_Tracked((__lhs).clone(), __tmp_0.as_pointer()) });
+                __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 ({ Source::to_Tracked((__rhs).clone(), __tmp_1.as_pointer()) });
+                __tmp_1_dtor = Some(std::mem::DropGuard::new(__tmp_1.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 operator_lt_5(__tmp_0.as_pointer(), __tmp_1.as_pointer())
             })
         }
@@ -100,10 +108,18 @@ operators!(
     addition = |__return, __lhs, __rhs| -> i32 {
         __return.write({
             let __tmp_2: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_2_dtor = None;
             let __tmp_3: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_3_dtor = None;
             ({
                 ({ Source::to_Tracked((__lhs).clone(), __tmp_2.as_pointer()) });
+                __tmp_2_dtor = Some(std::mem::DropGuard::new(__tmp_2.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 ({ Source::to_Tracked((__rhs).clone(), __tmp_3.as_pointer()) });
+                __tmp_3_dtor = Some(std::mem::DropGuard::new(__tmp_3.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 operator_add_6(__tmp_2.as_pointer(), __tmp_3.as_pointer())
             })
         });
@@ -150,8 +166,12 @@ pub fn test_11() {
     assert!((seen == 2));
     let mut alive: bool = {
         let __tmp_6: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_6_dtor = None;
         (({
             Tracked::constructor_1(__tmp_6.as_pointer(), 1);
+            __tmp_6_dtor = Some(std::mem::DropGuard::new(__tmp_6.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             id_of_8(__tmp_6.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
@@ -168,8 +188,12 @@ pub fn test_11() {
         object!(local, Tracked::constructor_1(7));
         {
             let mut __tmp_7: Value<Tracked>;
+            let mut __tmp_7_dtor = None;
             alive = (({
                 __tmp_7 = Rc::new(RefCell::new((*local.borrow()).clone()));
+                __tmp_7_dtor = Some(std::mem::DropGuard::new(__tmp_7.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 id_of_8(__tmp_7.as_pointer())
             }) == 7)
                 && (({ count_4() }) == 1)
@@ -187,8 +211,12 @@ pub fn test_12() {
     ({ reset_3() });
     let mut id: i32 = {
         let __tmp_8: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_8_dtor = None;
         {
             Tracked::constructor_1(__tmp_8.as_pointer(), 1);
+            __tmp_8_dtor = Some(std::mem::DropGuard::new(__tmp_8.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             __tmp_8.as_pointer()
         }
         .with(|__s| __s.id)
@@ -196,9 +224,13 @@ pub fn test_12() {
     assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
         let __tmp_9: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_9_dtor = None;
         (({
             Tracked::get({
                 ({ make_7(__tmp_9.as_pointer(), 2) });
+                __tmp_9_dtor = Some(std::mem::DropGuard::new(__tmp_9.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 __tmp_9.as_pointer()
             })
         }) == 2)
@@ -214,9 +246,13 @@ pub fn test_12() {
     );
     let mut bumped: i32 = {
         let __tmp_10: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_10_dtor = None;
         ({
             Tracked::bump({
                 ({ make_7(__tmp_10.as_pointer(), 3) });
+                __tmp_10_dtor = Some(std::mem::DropGuard::new(__tmp_10.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 __tmp_10.as_pointer()
             })
         })
@@ -235,12 +271,16 @@ pub fn test_13() {
         let __tmp_11: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
             (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
         ));
+        let mut __tmp_11_dtor = None;
         elem!(
             {
                 {
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(0), 1);
                     Tracked::constructor_1(__tmp_11.as_pointer().decay().offset(1), 2);
                 };
+                __tmp_11_dtor = Some(std::mem::DropGuard::new(__tmp_11.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 __tmp_11.decay()
             },
             1
@@ -262,11 +302,15 @@ pub fn test_13() {
         let __tmp_12: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
             (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
         ));
+        let mut __tmp_12_dtor = None;
         (({
             {
                 Tracked::constructor_1(__tmp_12.as_pointer().decay().offset(0), 3);
                 Tracked::constructor_1(__tmp_12.as_pointer().decay().offset(1), 4);
             };
+            __tmp_12_dtor = Some(std::mem::DropGuard::new(__tmp_12.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             __tmp_12.decay()
         }
         .offset((1) as isize))
@@ -346,19 +390,37 @@ pub fn test_16() {
 pub fn test_17() {
     ({ reset_3() });
     {
-        let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Tracked::constructor_1(__v.as_pointer(), 1);
+        let __tmp_14: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_14_dtor = None;
+        {
+            Tracked::constructor_1(__tmp_14.as_pointer(), 1);
+            __tmp_14_dtor = Some(std::mem::DropGuard::new(__tmp_14.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+        }
     };
     assert!((({ count_4() }) == 1));
     {
-        let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ make_7(__v.as_pointer(), 2) });
+        let __tmp_15: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_15_dtor = None;
+        {
+            ({ make_7(__tmp_15.as_pointer(), 2) });
+            __tmp_15_dtor = Some(std::mem::DropGuard::new(__tmp_15.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+        }
     };
     assert!((({ count_4() }) == 2));
-    &({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        ({ make_7(__v.as_pointer(), 3) });
-    });
+    {
+        let __tmp_16: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_16_dtor = None;
+        &({
+            ({ make_7(__tmp_16.as_pointer(), 3) });
+            __tmp_16_dtor = Some(std::mem::DropGuard::new(__tmp_16.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+        })
+    };
     assert!(
         (({ count_4() }) == 3)
             && (({
@@ -386,10 +448,14 @@ pub fn test_19() {
     assert!((({ count_4() }) == 3));
     ({ reset_3() });
     let mut id: i32 = {
-        let __tmp_14: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_17: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_17_dtor = None;
         ({
-            Tracked::constructor_1(__tmp_14.as_pointer(), 3);
-            by_value_18(ParameterObject::bind(__tmp_14.as_pointer()))
+            Tracked::constructor_1(__tmp_17.as_pointer(), 3);
+            __tmp_17_dtor = Some(std::mem::DropGuard::new(__tmp_17.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            by_value_18(ParameterObject::bind(__tmp_17.as_pointer()))
         })
     };
     assert!((id == 3) && (({ count_4() }) == 1));
@@ -433,11 +499,11 @@ pub fn make_21(__return: Ptr<p4_pointer_into_argument_temporary_Text>) {
 }
 pub fn test_22() {
     let mut first: i8 = {
-        let __tmp_15: Value<p4_pointer_into_argument_temporary_Text> =
+        let __tmp_18: Value<p4_pointer_into_argument_temporary_Text> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         (({
-            ({ make_21(__tmp_15.as_pointer()) });
-            data_of_20(__tmp_15.as_pointer())
+            ({ make_21(__tmp_18.as_pointer()) });
+            data_of_20(__tmp_18.as_pointer())
         })
         .read())
     };
@@ -446,10 +512,14 @@ pub fn test_22() {
 pub fn test_23() {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_16: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_19: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_19_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_16.as_pointer(), 1);
-            id_of_8(__tmp_16.as_pointer())
+            Tracked::constructor_1(__tmp_19.as_pointer(), 1);
+            __tmp_19_dtor = Some(std::mem::DropGuard::new(__tmp_19.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_19.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     };
@@ -498,12 +568,16 @@ pub fn make_25(__return: Ptr<p4_pointer_into_conditional_temporary_Text>, mut fi
 pub fn test_26(mut flag: bool) {
     let mut other: Ptr<i8> = Ptr::<i8>::from_string_literal(b"x");
     let mut first: i8 = {
-        let __tmp_17: Value<p4_pointer_into_conditional_temporary_Text> =
+        let __tmp_20: Value<p4_pointer_into_conditional_temporary_Text> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_20_dtor = None;
         ((if flag {
             ({
-                ({ make_25(__tmp_17.as_pointer(), ('h' as i8)) });
-                data_of_24(__tmp_17.as_pointer())
+                ({ make_25(__tmp_20.as_pointer(), ('h' as i8)) });
+                __tmp_20_dtor = Some(std::mem::DropGuard::new(__tmp_20.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                data_of_24(__tmp_20.as_pointer())
             })
         } else {
             (other).clone()
@@ -515,11 +589,15 @@ pub fn test_26(mut flag: bool) {
 pub fn test_27(mut flag: bool) {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_18: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_21: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_21_dtor = None;
         ((if flag {
             ({
-                Tracked::constructor_1(__tmp_18.as_pointer(), 1);
-                id_of_8(__tmp_18.as_pointer())
+                Tracked::constructor_1(__tmp_21.as_pointer(), 1);
+                __tmp_21_dtor = Some(std::mem::DropGuard::new(__tmp_21.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_21.as_pointer())
             })
         } else {
             0
@@ -538,26 +616,38 @@ pub fn test_27(mut flag: bool) {
 pub fn test_28(mut flag: bool) {
     ({ reset_3() });
     let mut taken: bool = {
-        let __tmp_19: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_22: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_22_dtor = None;
         (flag)
             && (({
-                Tracked::constructor_1(__tmp_19.as_pointer(), 1);
-                id_of_8(__tmp_19.as_pointer())
+                Tracked::constructor_1(__tmp_22.as_pointer(), 1);
+                __tmp_22_dtor = Some(std::mem::DropGuard::new(__tmp_22.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_22.as_pointer())
             }) == 1)
     };
     assert!((!(taken)) && (({ count_4() }) == 0));
     let mut seen: i32 = {
-        let __tmp_20: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_21: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_23: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_23_dtor = None;
+        let __tmp_24: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_24_dtor = None;
         if flag {
             ({
-                Tracked::constructor_1(__tmp_20.as_pointer(), 2);
-                id_of_8(__tmp_20.as_pointer())
+                Tracked::constructor_1(__tmp_23.as_pointer(), 2);
+                __tmp_23_dtor = Some(std::mem::DropGuard::new(__tmp_23.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_23.as_pointer())
             })
         } else {
             ({
-                Tracked::constructor_1(__tmp_21.as_pointer(), 3);
-                id_of_8(__tmp_21.as_pointer())
+                Tracked::constructor_1(__tmp_24.as_pointer(), 3);
+                __tmp_24_dtor = Some(std::mem::DropGuard::new(__tmp_24.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_24.as_pointer())
             })
         }
     };
@@ -569,11 +659,15 @@ pub fn test_28(mut flag: bool) {
             }) == 3)
     );
     let mut skipped: bool = {
-        let __tmp_22: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_25: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_25_dtor = None;
         (!(flag))
             || (({
-                Tracked::constructor_1(__tmp_22.as_pointer(), 4);
-                id_of_8(__tmp_22.as_pointer())
+                Tracked::constructor_1(__tmp_25.as_pointer(), 4);
+                __tmp_25_dtor = Some(std::mem::DropGuard::new(__tmp_25.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_25.as_pointer())
             }) == 4)
     };
     assert!(
@@ -583,11 +677,15 @@ pub fn test_28(mut flag: bool) {
 pub fn test_29() {
     ({ reset_3() });
     let mut seen: i32 = {
-        let __tmp_23: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_26: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_26_dtor = None;
         {
             &({
-                Tracked::constructor_1(__tmp_23.as_pointer(), 1);
-                id_of_8(__tmp_23.as_pointer())
+                Tracked::constructor_1(__tmp_26.as_pointer(), 1);
+                __tmp_26_dtor = Some(std::mem::DropGuard::new(__tmp_26.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_26.as_pointer())
             });
             ({ count_4() })
         }
@@ -598,10 +696,14 @@ pub fn test_30() {
     ({ reset_3() });
     let mut iterations: i32 = 0;
     'loop_: while {
-        let __tmp_24: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_27: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_27_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_24.as_pointer(), iterations);
-            id_of_8(__tmp_24.as_pointer())
+            Tracked::constructor_1(__tmp_27.as_pointer(), iterations);
+            __tmp_27_dtor = Some(std::mem::DropGuard::new(__tmp_27.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_27.as_pointer())
         }) < 3)
     } {
         assert!((({ count_4() }) == (iterations + 1)));
@@ -612,10 +714,14 @@ pub fn test_30() {
 pub fn test_31() {
     ({ reset_3() });
     let mut id: i32 = {
-        let __tmp_25: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_28: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_28_dtor = None;
         ({
-            Tracked::constructor_1(__tmp_25.as_pointer(), 1);
-            id_of_8(__tmp_25.as_pointer())
+            Tracked::constructor_1(__tmp_28.as_pointer(), 1);
+            __tmp_28_dtor = Some(std::mem::DropGuard::new(__tmp_28.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_28.as_pointer())
         })
     };
     let mut seen: i32 = ({ count_4() });
@@ -624,10 +730,14 @@ pub fn test_31() {
 pub fn test_32() {
     ({ reset_3() });
     if {
-        let __tmp_26: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_29: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_29_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_26.as_pointer(), 1);
-            id_of_8(__tmp_26.as_pointer())
+            Tracked::constructor_1(__tmp_29.as_pointer(), 1);
+            __tmp_29_dtor = Some(std::mem::DropGuard::new(__tmp_29.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_29.as_pointer())
         }) == 1)
     } {
         assert!((({ count_4() }) == 1));
@@ -639,28 +749,40 @@ pub fn test_33() {
     ({ reset_3() });
     {
         let mut i: i32 = {
-            let __tmp_27: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_30: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_30_dtor = None;
             ({
-                Tracked::constructor_1(__tmp_27.as_pointer(), 0);
-                id_of_8(__tmp_27.as_pointer())
+                Tracked::constructor_1(__tmp_30.as_pointer(), 0);
+                __tmp_30_dtor = Some(std::mem::DropGuard::new(__tmp_30.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_30.as_pointer())
             })
         };
         'loop_: while {
-            let __tmp_28: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_31: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_31_dtor = None;
             (i < ({
-                Tracked::constructor_1(__tmp_28.as_pointer(), 2);
-                id_of_8(__tmp_28.as_pointer())
+                Tracked::constructor_1(__tmp_31.as_pointer(), 2);
+                __tmp_31_dtor = Some(std::mem::DropGuard::new(__tmp_31.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_31.as_pointer())
             }))
         } {
             'for_body: {
                 assert!((({ count_4() }) == ((2 * i) + 2)));
             }
             {
-                let __tmp_29: Value<Tracked> =
+                let __tmp_32: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_32_dtor = None;
                 i += ({
-                    Tracked::constructor_1(__tmp_29.as_pointer(), 1);
-                    id_of_8(__tmp_29.as_pointer())
+                    Tracked::constructor_1(__tmp_32.as_pointer(), 1);
+                    __tmp_32_dtor = Some(std::mem::DropGuard::new(__tmp_32.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    id_of_8(__tmp_32.as_pointer())
                 })
             };
         }
@@ -669,10 +791,14 @@ pub fn test_33() {
 }
 pub fn alive_in_return_34() -> bool {
     return {
-        let __tmp_30: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_33: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_33_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_30.as_pointer(), 1);
-            id_of_8(__tmp_30.as_pointer())
+            Tracked::constructor_1(__tmp_33.as_pointer(), 1);
+            __tmp_33_dtor = Some(std::mem::DropGuard::new(__tmp_33.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_33.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     };
@@ -688,10 +814,14 @@ pub fn seen_by_36(tracked: Ptr<Tracked>) -> i32 {
 pub fn test_37() {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_31: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_34: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_34_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_31.as_pointer(), 1);
-            seen_by_36(__tmp_31.as_pointer())
+            Tracked::constructor_1(__tmp_34.as_pointer(), 1);
+            __tmp_34_dtor = Some(std::mem::DropGuard::new(__tmp_34.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            seen_by_36(__tmp_34.as_pointer())
         }) == 0)
             && (({ count_4() }) == 0)
     };
@@ -719,11 +849,15 @@ impl Default for p4_mem_initializer_Wrapper {
         {
             p4_mem_initializer_Wrapper {
                 id: {
-                    let __tmp_32: Value<Tracked> =
+                    let __tmp_35: Value<Tracked> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    let mut __tmp_35_dtor = None;
                     ({
-                        Tracked::constructor_1(__tmp_32.as_pointer(), 1);
-                        id_of_8(__tmp_32.as_pointer())
+                        Tracked::constructor_1(__tmp_35.as_pointer(), 1);
+                        __tmp_35_dtor = Some(std::mem::DropGuard::new(__tmp_35.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        id_of_8(__tmp_35.as_pointer())
                     })
                 },
                 seen: ({ count_4() }),
@@ -739,10 +873,14 @@ pub fn test_38() {
 pub fn test_39() {
     ({ reset_3() });
     switch!(match {
-        let __tmp_33: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_36: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_36_dtor = None;
         ({
-            Tracked::constructor_1(__tmp_33.as_pointer(), 1);
-            id_of_8(__tmp_33.as_pointer())
+            Tracked::constructor_1(__tmp_36.as_pointer(), 1);
+            __tmp_36_dtor = Some(std::mem::DropGuard::new(__tmp_36.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_36.as_pointer())
         })
     } {
         __v if __v == 1 => {
@@ -755,10 +893,14 @@ pub fn test_39() {
     });
     {
         let mut id: i32 = {
-            let __tmp_34: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_37: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_37_dtor = None;
             ({
-                Tracked::constructor_1(__tmp_34.as_pointer(), 2);
-                id_of_8(__tmp_34.as_pointer())
+                Tracked::constructor_1(__tmp_37.as_pointer(), 2);
+                __tmp_37_dtor = Some(std::mem::DropGuard::new(__tmp_37.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_37.as_pointer())
             })
         };
         if (id != 0) {
@@ -767,10 +909,14 @@ pub fn test_39() {
     }
     {
         let mut id: i32 = {
-            let __tmp_35: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_38: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_38_dtor = None;
             ({
-                Tracked::constructor_1(__tmp_35.as_pointer(), 3);
-                id_of_8(__tmp_35.as_pointer())
+                Tracked::constructor_1(__tmp_38.as_pointer(), 3);
+                __tmp_38_dtor = Some(std::mem::DropGuard::new(__tmp_38.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_38.as_pointer())
             })
         };
         if (id == 3) {
@@ -781,10 +927,14 @@ pub fn test_39() {
     let mut __do_while = true;
     'loop_: while __do_while
         || ({
-            let __tmp_36: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_39: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_39_dtor = None;
             (({
-                Tracked::constructor_1(__tmp_36.as_pointer(), iterations);
-                id_of_8(__tmp_36.as_pointer())
+                Tracked::constructor_1(__tmp_39.as_pointer(), iterations);
+                __tmp_39_dtor = Some(std::mem::DropGuard::new(__tmp_39.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_39.as_pointer())
             }) < 2)
         })
     {
@@ -802,11 +952,15 @@ pub fn test_40() {
         }
         'again: {
             let mut alive: bool = {
-                let __tmp_37: Value<Tracked> =
+                let __tmp_40: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_40_dtor = None;
                 (({
-                    Tracked::constructor_1(__tmp_37.as_pointer(), round);
-                    id_of_8(__tmp_37.as_pointer())
+                    Tracked::constructor_1(__tmp_40.as_pointer(), round);
+                    __tmp_40_dtor = Some(std::mem::DropGuard::new(__tmp_40.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    id_of_8(__tmp_40.as_pointer())
                 }) == round)
                     && (({ count_4() }) == round)
             };
@@ -821,11 +975,15 @@ pub fn test_40() {
 pub fn test_41() {
     ({ reset_3() });
     let mut values: [i32; 2] = {
-        let __tmp_38: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_41: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_41_dtor = None;
         [
             ({
-                Tracked::constructor_1(__tmp_38.as_pointer(), 1);
-                id_of_8(__tmp_38.as_pointer())
+                Tracked::constructor_1(__tmp_41.as_pointer(), 1);
+                __tmp_41_dtor = Some(std::mem::DropGuard::new(__tmp_41.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_41.as_pointer())
             }),
             ({ count_4() }),
         ]
@@ -853,11 +1011,15 @@ impl Default for p4_default_member_initializer_of_constructor_Defaults {
         {
             p4_default_member_initializer_of_constructor_Defaults {
                 id: {
-                    let __tmp_39: Value<Tracked> =
+                    let __tmp_42: Value<Tracked> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    let mut __tmp_42_dtor = None;
                     ({
-                        Tracked::constructor_1(__tmp_39.as_pointer(), 1);
-                        id_of_8(__tmp_39.as_pointer())
+                        Tracked::constructor_1(__tmp_42.as_pointer(), 1);
+                        __tmp_42_dtor = Some(std::mem::DropGuard::new(__tmp_42.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        id_of_8(__tmp_42.as_pointer())
                     })
                 },
                 seen: ({ count_4() }),
@@ -889,12 +1051,16 @@ impl p4_array_initializer_default_arguments_Element {
 impl Constructor<()> for p4_array_initializer_default_arguments_Element {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
-            let __tmp_40: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_43: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_43_dtor = None;
             p4_array_initializer_default_arguments_Element::constructor_1(
                 this.clone(),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_40.as_pointer(), 1);
-                    __tmp_40.as_pointer()
+                    Tracked::constructor_1(__tmp_43.as_pointer(), 1);
+                    __tmp_43_dtor = Some(std::mem::DropGuard::new(__tmp_43.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_43.as_pointer()
                 }),
             )
         };
@@ -906,21 +1072,29 @@ pub fn test_43() {
         RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
     );
     {
-        let __tmp_41: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_42: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_44: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_44_dtor = None;
+        let __tmp_45: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_45_dtor = None;
         {
             p4_array_initializer_default_arguments_Element::constructor_1(
                 elements.as_pointer().decay().offset(0),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_41.as_pointer(), 1);
-                    __tmp_41.as_pointer()
+                    Tracked::constructor_1(__tmp_44.as_pointer(), 1);
+                    __tmp_44_dtor = Some(std::mem::DropGuard::new(__tmp_44.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_44.as_pointer()
                 }),
             );
             p4_array_initializer_default_arguments_Element::constructor_1(
                 elements.as_pointer().decay().offset(1),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_42.as_pointer(), 1);
-                    __tmp_42.as_pointer()
+                    Tracked::constructor_1(__tmp_45.as_pointer(), 1);
+                    __tmp_45_dtor = Some(std::mem::DropGuard::new(__tmp_45.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_45.as_pointer()
                 }),
             );
         }
@@ -952,12 +1126,16 @@ impl p4_constructor_argument_Wrapper {
 pub fn test_44() {
     ({ reset_3() });
     object!(direct, p4_constructor_argument_Wrapper, |direct| {
-        let __tmp_43: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_46: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_46_dtor = None;
         p4_constructor_argument_Wrapper::constructor_1(
             direct.clone(),
             LvalueRef::bind({
-                Tracked::constructor_1(__tmp_43.as_pointer(), 1);
-                __tmp_43.as_pointer()
+                Tracked::constructor_1(__tmp_46.as_pointer(), 1);
+                __tmp_46_dtor = Some(std::mem::DropGuard::new(__tmp_46.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_46.as_pointer()
             }),
         )
     });
@@ -966,12 +1144,16 @@ pub fn test_44() {
             && (({ count_4() }) == 1)
     );
     object!(copied, p4_constructor_argument_Wrapper, |copied| {
-        let __tmp_44: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_47: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_47_dtor = None;
         p4_constructor_argument_Wrapper::constructor_1(
             copied.clone(),
             LvalueRef::bind({
-                Tracked::constructor_1(__tmp_44.as_pointer(), 2);
-                __tmp_44.as_pointer()
+                Tracked::constructor_1(__tmp_47.as_pointer(), 2);
+                __tmp_47_dtor = Some(std::mem::DropGuard::new(__tmp_47.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_47.as_pointer()
             }),
         )
     });
@@ -986,11 +1168,15 @@ pub fn test_45() {
         Rc::new(RefCell::new(FnPtr::<fn() -> bool>::new(|| -> bool {
             {
                 return {
-                    let __tmp_45: Value<Tracked> =
+                    let __tmp_48: Value<Tracked> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    let mut __tmp_48_dtor = None;
                     (({
-                        Tracked::constructor_1(__tmp_45.as_pointer(), 1);
-                        id_of_8(__tmp_45.as_pointer())
+                        Tracked::constructor_1(__tmp_48.as_pointer(), 1);
+                        __tmp_48_dtor = Some(std::mem::DropGuard::new(__tmp_48.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        id_of_8(__tmp_48.as_pointer())
                     }) == 1)
                         && (({ count_4() }) == 0)
                 };
@@ -1010,10 +1196,14 @@ pub fn test_46() {
             },
         )));
     let mut alive: bool = {
-        let __tmp_46: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_49: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_49_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_46.as_pointer(), 1);
-            (*id.borrow()).call(__tmp_46.as_pointer())
+            Tracked::constructor_1(__tmp_49.as_pointer(), 1);
+            __tmp_49_dtor = Some(std::mem::DropGuard::new(__tmp_49.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            (*id.borrow()).call(__tmp_49.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     };
@@ -1023,37 +1213,53 @@ pub fn test_46() {
 pub fn test_47() {
     ({ reset_3() });
     let mut sum: i32 = {
-        let __tmp_47: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_48: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_50: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_50_dtor = None;
+        let __tmp_51: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_51_dtor = None;
         ({
-            Tracked::constructor_1(__tmp_47.as_pointer(), 1);
-            Tracked::constructor_1(__tmp_48.as_pointer(), 2);
-            operator_add_6(__tmp_47.as_pointer(), __tmp_48.as_pointer())
+            Tracked::constructor_1(__tmp_50.as_pointer(), 1);
+            __tmp_50_dtor = Some(std::mem::DropGuard::new(__tmp_50.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            Tracked::constructor_1(__tmp_51.as_pointer(), 2);
+            __tmp_51_dtor = Some(std::mem::DropGuard::new(__tmp_51.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            operator_add_6(__tmp_50.as_pointer(), __tmp_51.as_pointer())
         })
     };
     assert!((sum == 3) && (({ count_4() }) == 2));
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_50: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_52: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_53: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_53_dtor = None;
+        let __tmp_55: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_55_dtor = None;
         (match (
             {
-                Tracked::constructor_1(__tmp_50.as_pointer(), 1);
-                __tmp_50.as_pointer()
+                Tracked::constructor_1(__tmp_53.as_pointer(), 1);
+                __tmp_53_dtor = Some(std::mem::DropGuard::new(__tmp_53.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_53.as_pointer()
             },
             {
-                Tracked::constructor_1(__tmp_52.as_pointer(), 2);
-                __tmp_52.as_pointer()
+                Tracked::constructor_1(__tmp_55.as_pointer(), 2);
+                __tmp_55_dtor = Some(std::mem::DropGuard::new(__tmp_55.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_55.as_pointer()
             },
         ) {
-            (__tmp_49, __tmp_51) => {
+            (__tmp_52, __tmp_54) => {
                 if LessThanComparable::is_less(
-                    (__tmp_49).clone().clone().bind_lvalue_const(),
-                    (__tmp_51).clone().clone().bind_lvalue_const(),
+                    (__tmp_52).clone().clone().bind_lvalue_const(),
+                    (__tmp_54).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_51).clone()
+                    (__tmp_54).clone()
                 } else {
-                    (__tmp_49).clone()
+                    (__tmp_52).clone()
                 }
             }
         }
@@ -1070,12 +1276,16 @@ pub fn test_47() {
         });
         CxxVector::reserve((values.as_pointer()).bind_lvalue(), 1_usize);
         {
-            let __tmp_53: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_56: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_56_dtor = None;
             CxxVector::push_back_rvalue(
                 (values.as_pointer()).bind_lvalue(),
                 ({
-                    Tracked::constructor_1(__tmp_53.as_pointer(), 3);
-                    __tmp_53.as_pointer()
+                    Tracked::constructor_1(__tmp_56.as_pointer(), 3);
+                    __tmp_56_dtor = Some(std::mem::DropGuard::new(__tmp_56.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_56.as_pointer()
                 })
                 .bind_rvalue(),
             )
@@ -1090,12 +1300,12 @@ pub fn test_47() {
             DefaultConstructible::default_constructor((numbers.clone()))
         });
         {
-            let mut __tmp_54: Value<i32>;
+            let mut __tmp_57: Value<i32>;
             CxxVector::push_back_rvalue(
                 (numbers.as_pointer()).bind_lvalue(),
                 ({
-                    __tmp_54 = Rc::new(RefCell::new(5));
-                    __tmp_54.as_pointer()
+                    __tmp_57 = Rc::new(RefCell::new(5));
+                    __tmp_57.as_pointer()
                 })
                 .bind_rvalue(),
             )
@@ -1107,21 +1317,29 @@ pub fn test_47() {
 pub fn test_48(mut flag: bool) {
     ({ reset_3() });
     let mut late: bool = {
-        let __tmp_55: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_58: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_58_dtor = None;
         ((constructions_2.with(|rc| *rc.borrow()) == 0)
             && (({
-                Tracked::constructor_1(__tmp_55.as_pointer(), 1);
-                id_of_8(__tmp_55.as_pointer())
+                Tracked::constructor_1(__tmp_58.as_pointer(), 1);
+                __tmp_58_dtor = Some(std::mem::DropGuard::new(__tmp_58.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_58.as_pointer())
             }) == 1))
             && (constructions_2.with(|rc| *rc.borrow()) == 1)
     };
     assert!(late);
     let mut seen: i32 = {
-        let __tmp_56: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_59: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_59_dtor = None;
         if flag {
             ({
-                Tracked::constructor_1(__tmp_56.as_pointer(), 2);
-                id_of_8(__tmp_56.as_pointer())
+                Tracked::constructor_1(__tmp_59.as_pointer(), 2);
+                __tmp_59_dtor = Some(std::mem::DropGuard::new(__tmp_59.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                id_of_8(__tmp_59.as_pointer())
             })
         } else {
             constructions_2.with(|rc| *rc.borrow())
@@ -1134,14 +1352,18 @@ pub fn test_48(mut flag: bool) {
 pub fn test_49(mut flag: bool) {
     ({ reset_3() });
     let mut id: i32 = {
-        let __tmp_57: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_60: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_60_dtor = None;
         {
             if flag {
-                ({ make_7(__tmp_57.as_pointer(), 1) });
+                ({ make_7(__tmp_60.as_pointer(), 1) });
             } else {
-                ({ make_7(__tmp_57.as_pointer(), 2) });
+                ({ make_7(__tmp_60.as_pointer(), 2) });
             };
-            __tmp_57.as_pointer()
+            __tmp_60_dtor = Some(std::mem::DropGuard::new(__tmp_60.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_60.as_pointer()
         }
         .with(|__s| __s.id)
     };
@@ -1169,12 +1391,16 @@ pub fn test_50() {
         <p4_member_function_and_pointer_arguments_Receiver>::default(),
     ));
     let mut alive: bool = {
-        let __tmp_58: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_61: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_61_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_58.as_pointer(), 1);
+            Tracked::constructor_1(__tmp_61.as_pointer(), 1);
+            __tmp_61_dtor = Some(std::mem::DropGuard::new(__tmp_61.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
                 receiver.as_pointer(),
-                __tmp_58.as_pointer(),
+                __tmp_61.as_pointer(),
             )
         }) == 1)
             && (({ count_4() }) == 0)
@@ -1183,10 +1409,14 @@ pub fn test_50() {
     let mut pointer: FnPtr<fn(Ptr<Tracked>) -> i32> =
         FnPtr::<fn(Ptr<Tracked>) -> i32>::new(id_of_8);
     {
-        let __tmp_59: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_62: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_62_dtor = None;
         alive = (({
-            Tracked::constructor_1(__tmp_59.as_pointer(), 2);
-            pointer.call(__tmp_59.as_pointer())
+            Tracked::constructor_1(__tmp_62.as_pointer(), 2);
+            __tmp_62_dtor = Some(std::mem::DropGuard::new(__tmp_62.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            pointer.call(__tmp_62.as_pointer())
         }) == 2)
             && (({ count_4() }) == 1)
     };
@@ -1212,12 +1442,16 @@ pub fn test_51() {
     let mut wrapper: Ptr<p4_new_expression_argument_Wrapper> = {
         let __p = Ptr::alloc(<p4_new_expression_argument_Wrapper>::zero_init());
         {
-            let __tmp_60: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_63: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_63_dtor = None;
             p4_new_expression_argument_Wrapper::constructor_1(
                 __p.clone(),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_60.as_pointer(), 1);
-                    __tmp_60.as_pointer()
+                    Tracked::constructor_1(__tmp_63.as_pointer(), 1);
+                    __tmp_63_dtor = Some(std::mem::DropGuard::new(__tmp_63.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_63.as_pointer()
                 }),
             )
         };
@@ -1239,20 +1473,28 @@ pub fn test_54() {
 }
 thread_local!(
     static alive_53: Value<bool> = Rc::new(RefCell::new({
-        let __tmp_61: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_64: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_64_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_61.as_pointer(), 1);
-            id_of_8(__tmp_61.as_pointer())
+            Tracked::constructor_1(__tmp_64.as_pointer(), 1);
+            __tmp_64_dtor = Some(std::mem::DropGuard::new(__tmp_64.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_64.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     }));
 );
 thread_local!(
     pub static alive_55: Value<bool> = Rc::new(RefCell::new({
-        let __tmp_62: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_65: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_65_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_62.as_pointer(), 1);
-            id_of_8(__tmp_62.as_pointer())
+            Tracked::constructor_1(__tmp_65.as_pointer(), 1);
+            __tmp_65_dtor = Some(std::mem::DropGuard::new(__tmp_65.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_65.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     }));
@@ -1266,19 +1508,27 @@ pub fn test_57() {
 pub fn test_58() {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_63: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_64: Value<Source>;
+        let __tmp_66: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_67: Value<Source>;
+        let mut __tmp_67_dtor = None;
+        let mut __tmp_66_dtor = None;
         (({
             ({
                 Source::to_Tracked(
                     {
-                        __tmp_64 = Rc::new(RefCell::new(Source { id: 1 }));
-                        __tmp_64.as_pointer()
+                        __tmp_67 = Rc::new(RefCell::new(Source { id: 1 }));
+                        __tmp_67_dtor = Some(std::mem::DropGuard::new(__tmp_67.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        __tmp_67.as_pointer()
                     },
-                    __tmp_63.as_pointer(),
+                    __tmp_66.as_pointer(),
                 )
             });
-            id_of_8(__tmp_63.as_pointer())
+            __tmp_66_dtor = Some(std::mem::DropGuard::new(__tmp_66.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_66.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     };
@@ -1294,10 +1544,14 @@ pub fn test_58() {
             }) == -1_i32)
     );
     {
-        let __tmp_65: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_68: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_68_dtor = None;
         alive = (({
-            Tracked::constructor_1(__tmp_65.as_pointer(), 2);
-            id_of_8(__tmp_65.as_pointer())
+            Tracked::constructor_1(__tmp_68.as_pointer(), 2);
+            __tmp_68_dtor = Some(std::mem::DropGuard::new(__tmp_68.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_68.as_pointer())
         }) == 2)
             && (({ count_4() }) == 2)
     };
@@ -1313,10 +1567,14 @@ pub fn test_59() {
     ({ reset_3() });
     object!(target, Tracked::constructor_1(0));
     {
-        let __tmp_66: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_69: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_69_dtor = None;
         ({
-            ({ make_7(__tmp_66.as_pointer(), 1) });
-            assign!(target = __tmp_66)
+            ({ make_7(__tmp_69.as_pointer(), 1) });
+            __tmp_69_dtor = Some(std::mem::DropGuard::new(__tmp_69.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            assign!(target = __tmp_69)
         })
     };
     assert!(
@@ -1327,10 +1585,14 @@ pub fn test_59() {
             }) == 1)
     );
     {
-        let __tmp_67: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_70: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_70_dtor = None;
         ({
-            Tracked::constructor_1(__tmp_67.as_pointer(), 2);
-            assign!(target = __tmp_67)
+            Tracked::constructor_1(__tmp_70.as_pointer(), 2);
+            __tmp_70_dtor = Some(std::mem::DropGuard::new(__tmp_70.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            assign!(target = __tmp_70)
         })
     };
     assert!(
@@ -1359,15 +1621,19 @@ impl p4_return_order_Snapshot {
 pub fn build_60() -> p4_return_order_Snapshot {
     object!(local, Tracked::constructor_1(1));
     return {
-        let __tmp_68: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_71: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_71_dtor = None;
         {
             let __v: Value<p4_return_order_Snapshot> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             p4_return_order_Snapshot::constructor_1(
                 __v.as_pointer(),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_68.as_pointer(), 2);
-                    __tmp_68.as_pointer()
+                    Tracked::constructor_1(__tmp_71.as_pointer(), 2);
+                    __tmp_71_dtor = Some(std::mem::DropGuard::new(__tmp_71.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_71.as_pointer()
                 }),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1417,14 +1683,18 @@ impl p4_contextual_conversion_Truthy {
 pub fn test_62() {
     ({ reset_3() });
     if {
-        let __tmp_69: Value<p4_contextual_conversion_Truthy> =
+        let __tmp_72: Value<p4_contextual_conversion_Truthy> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_72_dtor = None;
         ({
             p4_contextual_conversion_Truthy::to_bool({
                 {
-                    Tracked::constructor_1(field_ptr!(__tmp_69.as_pointer(), tracked), 1);
+                    Tracked::constructor_1(field_ptr!(__tmp_72.as_pointer(), tracked), 1);
                 };
-                __tmp_69.as_pointer()
+                __tmp_72_dtor = Some(std::mem::DropGuard::new(__tmp_72.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_72.as_pointer()
             })
         })
     } {
@@ -1436,10 +1706,10 @@ pub fn test_62() {
 pub fn test_63() {
     ({ reset_3() });
     let mut id: i32 = ({
-        let mut __tmp_70: FnPtr<fn() -> i32>;
+        let mut __tmp_73: FnPtr<fn() -> i32>;
         ({
             (*{
-                __tmp_70 = lambda!(
+                __tmp_73 = lambda!(
                     {
                         let tracked: Value<Tracked> = Rc::new(RefCell::new({
                             let __v: Value<Tracked> =
@@ -1452,7 +1722,7 @@ pub fn test_63() {
                         return { (*tracked.borrow()).id };
                     }
                 );
-                &mut __tmp_70
+                &mut __tmp_73
             })
             .call()
         })
@@ -1460,10 +1730,10 @@ pub fn test_63() {
     .clone();
     assert!((id == 1) && (({ count_4() }) == 1));
     let mut alive: bool = {
-        let mut __tmp_71: FnPtr<fn() -> bool>;
+        let mut __tmp_74: FnPtr<fn() -> bool>;
         ({
             (*{
-                __tmp_71 = lambda!(
+                __tmp_74 = lambda!(
                     {
                         let tracked: Value<Tracked> = Rc::new(RefCell::new({
                             let __v: Value<Tracked> =
@@ -1476,7 +1746,7 @@ pub fn test_63() {
                         return (({ count_4() }) == 1);
                     }
                 );
-                &mut __tmp_71
+                &mut __tmp_74
             })
             .call()
         }) && (({ count_4() }) == 1)
@@ -1507,12 +1777,16 @@ impl p5_default_argument_of_array_element_Element {
 impl Constructor<()> for p5_default_argument_of_array_element_Element {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
-            let __tmp_72: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_75: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_75_dtor = None;
             p5_default_argument_of_array_element_Element::constructor_1(
                 this.clone(),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_72.as_pointer(), 1);
-                    __tmp_72.as_pointer()
+                    Tracked::constructor_1(__tmp_75.as_pointer(), 1);
+                    __tmp_75_dtor = Some(std::mem::DropGuard::new(__tmp_75.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_75.as_pointer()
                 }),
             )
         };
@@ -1524,13 +1798,17 @@ pub fn test_64() {
         RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect()),
     );
     {
-        let __tmp_74: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        for __tmp_73 in 0..2 {
+        let __tmp_77: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_77_dtor = None;
+        for __tmp_76 in 0..2 {
             p5_default_argument_of_array_element_Element::constructor_1(
-                elements.as_pointer().decay().offset(__tmp_73),
+                elements.as_pointer().decay().offset(__tmp_76),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_74.as_pointer(), 1);
-                    __tmp_74.as_pointer()
+                    Tracked::constructor_1(__tmp_77.as_pointer(), 1);
+                    __tmp_77_dtor = Some(std::mem::DropGuard::new(__tmp_77.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_77.as_pointer()
                 }),
             );
         }
@@ -1559,12 +1837,16 @@ impl p5_default_argument_of_new_array_Element {
 impl Constructor<()> for p5_default_argument_of_new_array_Element {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
-            let __tmp_75: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_78: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_78_dtor = None;
             p5_default_argument_of_new_array_Element::constructor_1(
                 this.clone(),
                 LvalueRef::bind({
-                    Tracked::constructor_1(__tmp_75.as_pointer(), 1);
-                    __tmp_75.as_pointer()
+                    Tracked::constructor_1(__tmp_78.as_pointer(), 1);
+                    __tmp_78_dtor = Some(std::mem::DropGuard::new(__tmp_78.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_78.as_pointer()
                 }),
             )
         };
@@ -1581,13 +1863,17 @@ pub fn test_65() {
         );
         for __i in 0..__n {
             {
-                let __tmp_76: Value<Tracked> =
+                let __tmp_79: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_79_dtor = None;
                 p5_default_argument_of_new_array_Element::constructor_1(
                     __p.offset(__i),
                     LvalueRef::bind({
-                        Tracked::constructor_1(__tmp_76.as_pointer(), 1);
-                        __tmp_76.as_pointer()
+                        Tracked::constructor_1(__tmp_79.as_pointer(), 1);
+                        __tmp_79_dtor = Some(std::mem::DropGuard::new(__tmp_79.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        __tmp_79.as_pointer()
                     }),
                 )
             };
@@ -1604,10 +1890,14 @@ pub fn test_65() {
 pub fn test_66() {
     ({ reset_3() });
     {
-        let __tmp_77: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_80: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_80_dtor = None;
         let bound: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_77.as_pointer(), 1);
-            __tmp_77.as_pointer()
+            Tracked::constructor_1(__tmp_80.as_pointer(), 1);
+            __tmp_80_dtor = Some(std::mem::DropGuard::new(__tmp_80.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_80.as_pointer()
         };
         assert!((({ count_4() }) == 0) && (bound.with(|__s| __s.id) == 1));
     }
@@ -1622,25 +1912,41 @@ pub fn test_66() {
 pub fn test_67() {
     ({ reset_3() });
     {
-        let __tmp_78: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let constant: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_78.as_pointer(), 1);
-            __tmp_78.as_pointer()
-        };
-        let __tmp_79: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let dynamic: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_79.as_pointer(), 2);
-            __tmp_79.as_pointer()
-        };
-        let __tmp_80: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let reinterpreted: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_80.as_pointer(), 3);
-            __tmp_80.as_pointer()
-        };
         let __tmp_81: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let explicit_conversion: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_81.as_pointer(), 4);
+        let mut __tmp_81_dtor = None;
+        let constant: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_81.as_pointer(), 1);
+            __tmp_81_dtor = Some(std::mem::DropGuard::new(__tmp_81.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             __tmp_81.as_pointer()
+        };
+        let __tmp_82: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_82_dtor = None;
+        let dynamic: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_82.as_pointer(), 2);
+            __tmp_82_dtor = Some(std::mem::DropGuard::new(__tmp_82.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_82.as_pointer()
+        };
+        let __tmp_83: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_83_dtor = None;
+        let reinterpreted: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_83.as_pointer(), 3);
+            __tmp_83_dtor = Some(std::mem::DropGuard::new(__tmp_83.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_83.as_pointer()
+        };
+        let __tmp_84: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_84_dtor = None;
+        let explicit_conversion: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_84.as_pointer(), 4);
+            __tmp_84_dtor = Some(std::mem::DropGuard::new(__tmp_84.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_84.as_pointer()
         };
         assert!((({ count_4() }) == 0));
         assert!((constant.with(|__s| __s.id) == 1) && (dynamic.with(|__s| __s.id) == 2));
@@ -1710,11 +2016,15 @@ pub fn test_69() {
         let mut i: i32 = 0;
         'loop_: while (i < 2) {
             'for_body: {
-                let __tmp_82: Value<Tracked> =
+                let __tmp_85: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_85_dtor = None;
                 let bound: Ptr<Tracked> = {
-                    Tracked::constructor_1(__tmp_82.as_pointer(), i);
-                    __tmp_82.as_pointer()
+                    Tracked::constructor_1(__tmp_85.as_pointer(), i);
+                    __tmp_85_dtor = Some(std::mem::DropGuard::new(__tmp_85.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_85.as_pointer()
                 };
                 assert!((({ count_4() }) == i) && ({ bound.with(|__s| __s.id) } == { i }));
             }
@@ -1724,10 +2034,14 @@ pub fn test_69() {
     assert!((({ count_4() }) == 2));
 }
 pub fn leave_early_70() -> i32 {
-    let __tmp_83: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    let __tmp_86: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+    let mut __tmp_86_dtor = None;
     let bound: Ptr<Tracked> = {
-        Tracked::constructor_1(__tmp_83.as_pointer(), 2);
-        __tmp_83.as_pointer()
+        Tracked::constructor_1(__tmp_86.as_pointer(), 2);
+        __tmp_86_dtor = Some(std::mem::DropGuard::new(__tmp_86.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        }));
+        __tmp_86.as_pointer()
     };
     if (bound.with(|__s| __s.id) == 2) {
         return ({ count_4() });
@@ -1739,11 +2053,15 @@ pub fn test_71() {
         '__entry: {
             ({ reset_3() });
             'loop_: while true {
-                let __tmp_84: Value<Tracked> =
+                let __tmp_87: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_87_dtor = None;
                 let bound: Ptr<Tracked> = {
-                    Tracked::constructor_1(__tmp_84.as_pointer(), 1);
-                    __tmp_84.as_pointer()
+                    Tracked::constructor_1(__tmp_87.as_pointer(), 1);
+                    __tmp_87_dtor = Some(std::mem::DropGuard::new(__tmp_87.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_87.as_pointer()
                 };
                 if (bound.with(|__s| __s.id) == 1) {
                     break;
@@ -1752,11 +2070,15 @@ pub fn test_71() {
             assert!((({ count_4() }) == 1));
             assert!((({ leave_early_70() }) == 1) && (({ count_4() }) == 2));
             {
-                let __tmp_85: Value<Tracked> =
+                let __tmp_88: Value<Tracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                let mut __tmp_88_dtor = None;
                 let bound: Ptr<Tracked> = {
-                    Tracked::constructor_1(__tmp_85.as_pointer(), 3);
-                    __tmp_85.as_pointer()
+                    Tracked::constructor_1(__tmp_88.as_pointer(), 3);
+                    __tmp_88_dtor = Some(std::mem::DropGuard::new(__tmp_88.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_88.as_pointer()
                 };
                 if (bound.with(|__s| __s.id) == 3) {
                     goto!('out);
@@ -1777,10 +2099,14 @@ pub fn test_71() {
 pub fn test_72() {
     ({ reset_3() });
     {
-        let __tmp_86: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_89: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_89_dtor = None;
         let bound: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_86.as_pointer(), 1);
-            __tmp_86.as_pointer()
+            Tracked::constructor_1(__tmp_89.as_pointer(), 1);
+            __tmp_89_dtor = Some(std::mem::DropGuard::new(__tmp_89.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_89.as_pointer()
         };
         if (bound.with(|__s| __s.id) == 1) {
             assert!((({ count_4() }) == 0));
@@ -1799,20 +2125,29 @@ pub struct p6_1_converted_initializer_Bits {
 pub fn test_73() {
     ({ reset_3() });
     {
-        let __tmp_87: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_90: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_90_dtor = None;
         let converted: Ptr<Tracked> = {
-            let mut __tmp_88: Value<Source>;
+            let mut __tmp_91: Value<Source>;
+            let mut __tmp_91_dtor = None;
             {
                 ({
                     Source::to_Tracked(
                         {
-                            __tmp_88 = Rc::new(RefCell::new(Source { id: 1 }));
-                            __tmp_88.as_pointer()
+                            __tmp_91 = Rc::new(RefCell::new(Source { id: 1 }));
+                            __tmp_91_dtor =
+                                Some(std::mem::DropGuard::new(__tmp_91.clone(), |__p| {
+                                    Destructible::destroy(__p.as_pointer())
+                                }));
+                            __tmp_91.as_pointer()
                         },
-                        __tmp_87.as_pointer(),
+                        __tmp_90.as_pointer(),
                     )
                 });
-                __tmp_87.as_pointer()
+                __tmp_90_dtor = Some(std::mem::DropGuard::new(__tmp_90.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_90.as_pointer()
             }
         };
         assert!(
@@ -1823,34 +2158,42 @@ pub fn test_73() {
                 }) == -1_i32))
                 && (converted.with(|__s| __s.id) == 1)
         );
-        let __tmp_89: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_92: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_92_dtor = None;
         let constructed: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_89.as_pointer(), 2);
-            __tmp_89.as_pointer()
+            Tracked::constructor_1(__tmp_92.as_pointer(), 2);
+            __tmp_92_dtor = Some(std::mem::DropGuard::new(__tmp_92.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_92.as_pointer()
         };
-        let __tmp_90: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_93: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_93_dtor = None;
         let listed: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_90.as_pointer(), 3);
-            __tmp_90.as_pointer()
+            Tracked::constructor_1(__tmp_93.as_pointer(), 3);
+            __tmp_93_dtor = Some(std::mem::DropGuard::new(__tmp_93.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_93.as_pointer()
         };
-        let mut __tmp_91: Value<f64>;
+        let mut __tmp_94: Value<f64>;
         let widened: Ptr<f64> = {
-            __tmp_91 = Rc::new(RefCell::new(4_f64));
-            __tmp_91.as_pointer()
+            __tmp_94 = Rc::new(RefCell::new(4_f64));
+            __tmp_94.as_pointer()
         };
         let mut narrow: i32 = 5;
-        let mut __tmp_92: Value<i64>;
+        let mut __tmp_95: Value<i64>;
         let copied: Ptr<i64> = {
-            __tmp_92 = Rc::new(RefCell::new((narrow as i64)));
-            __tmp_92.as_pointer()
+            __tmp_95 = Rc::new(RefCell::new((narrow as i64)));
+            __tmp_95.as_pointer()
         };
         narrow = 6;
         let mut bits: p6_1_converted_initializer_Bits =
             p6_1_converted_initializer_Bits { field: 7 };
-        let mut __tmp_93: Value<i32>;
+        let mut __tmp_96: Value<i32>;
         let field: Ptr<i32> = {
-            __tmp_93 = Rc::new(RefCell::new(bits.field));
-            __tmp_93.as_pointer()
+            __tmp_96 = Rc::new(RefCell::new(bits.field));
+            __tmp_96.as_pointer()
         };
         bits.field = 1;
         assert!(
@@ -1880,10 +2223,14 @@ pub fn test_73() {
 pub fn test_74() {
     ({ reset_3() });
     {
-        let __tmp_94: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_97: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_97_dtor = None;
         let __decomp_75: Ptr<Tracked> = {
-            ({ make_7(__tmp_94.as_pointer(), 1) });
-            __tmp_94.as_pointer()
+            ({ make_7(__tmp_97.as_pointer(), 1) });
+            __tmp_97_dtor = Some(std::mem::DropGuard::new(__tmp_97.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_97.as_pointer()
         };
         object!(__decomp_76, Tracked, |__decomp_76| ({
             make_7(__decomp_76.clone(), 2)
@@ -1908,11 +2255,15 @@ pub fn test_74() {
 pub fn test_77() {
     ({ reset_3() });
     {
-        let __tmp_95: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_98: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_98_dtor = None;
         let id: Ptr<i32> = field_ptr!(
             {
-                Tracked::constructor_1(__tmp_95.as_pointer(), 1);
-                __tmp_95.as_pointer()
+                Tracked::constructor_1(__tmp_98.as_pointer(), 1);
+                __tmp_98_dtor = Some(std::mem::DropGuard::new(__tmp_98.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_98.as_pointer()
             },
             id
         );
@@ -1929,52 +2280,80 @@ pub fn test_77() {
 pub fn test_78(mut flag: bool) {
     ({ reset_3() });
     {
-        let __tmp_96: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let parenthesized: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_96.as_pointer(), 1);
-            __tmp_96.as_pointer()
-        };
-        let __tmp_97: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
-            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
-        ));
-        let element: Ptr<Tracked> = {
-            {
-                Tracked::constructor_1(__tmp_97.as_pointer().decay().offset(0), 2);
-                Tracked::constructor_1(__tmp_97.as_pointer().decay().offset(1), 3);
-            };
-            __tmp_97.decay()
-        }
-        .offset((0) as isize);
-        let __tmp_98: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let member: Ptr<i32> = ({
-            Tracked::constructor_1(__tmp_98.as_pointer(), 4);
-            __tmp_98.as_pointer()
-        })
-        .member::<i32>((DataMemberPointer::from_offset(offset_of_field!(Tracked, id) as isize)));
         let __tmp_99: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let cast: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_99.as_pointer(), 5);
+        let mut __tmp_99_dtor = None;
+        let parenthesized: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_99.as_pointer(), 1);
+            __tmp_99_dtor = Some(std::mem::DropGuard::new(__tmp_99.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
             __tmp_99.as_pointer()
         };
-        let __tmp_100: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_100: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
+        let mut __tmp_100_dtor = None;
+        let element: Ptr<Tracked> = {
+            {
+                Tracked::constructor_1(__tmp_100.as_pointer().decay().offset(0), 2);
+                Tracked::constructor_1(__tmp_100.as_pointer().decay().offset(1), 3);
+            };
+            __tmp_100_dtor = Some(std::mem::DropGuard::new(__tmp_100.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_100.decay()
+        }
+        .offset((0) as isize);
         let __tmp_101: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_101_dtor = None;
+        let member: Ptr<i32> = ({
+            Tracked::constructor_1(__tmp_101.as_pointer(), 4);
+            __tmp_101_dtor = Some(std::mem::DropGuard::new(__tmp_101.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_101.as_pointer()
+        })
+        .member::<i32>((DataMemberPointer::from_offset(offset_of_field!(Tracked, id) as isize)));
+        let __tmp_102: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_102_dtor = None;
+        let cast: Ptr<Tracked> = {
+            Tracked::constructor_1(__tmp_102.as_pointer(), 5);
+            __tmp_102_dtor = Some(std::mem::DropGuard::new(__tmp_102.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_102.as_pointer()
+        };
+        let __tmp_103: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_103_dtor = None;
+        let __tmp_104: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_104_dtor = None;
         let chosen: Ptr<Tracked> = if flag {
             {
-                Tracked::constructor_1(__tmp_100.as_pointer(), 6);
-                __tmp_100.as_pointer()
+                Tracked::constructor_1(__tmp_103.as_pointer(), 6);
+                __tmp_103_dtor = Some(std::mem::DropGuard::new(__tmp_103.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_103.as_pointer()
             }
         } else {
             {
-                Tracked::constructor_1(__tmp_101.as_pointer(), 7);
-                __tmp_101.as_pointer()
+                Tracked::constructor_1(__tmp_104.as_pointer(), 7);
+                __tmp_104_dtor = Some(std::mem::DropGuard::new(__tmp_104.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_104.as_pointer()
             }
         };
-        let __tmp_102: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_105: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_105_dtor = None;
         let last: Ptr<Tracked> = {
             0;
             {
-                Tracked::constructor_1(__tmp_102.as_pointer(), 8);
-                __tmp_102.as_pointer()
+                Tracked::constructor_1(__tmp_105.as_pointer(), 8);
+                __tmp_105_dtor = Some(std::mem::DropGuard::new(__tmp_105.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_105.as_pointer()
             }
         };
         assert!((({ count_4() }) == 0));
@@ -2035,16 +2414,20 @@ pub struct p6_recursive_extension_Holder {
 pub fn test_79() {
     ({ reset_3() });
     {
-        let __tmp_104: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let mut __tmp_103: Value<p6_recursive_extension_Holder>;
+        let __tmp_107: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_107_dtor = None;
+        let mut __tmp_106: Value<p6_recursive_extension_Holder>;
         let holder: Ptr<p6_recursive_extension_Holder> = {
-            __tmp_103 = Rc::new(RefCell::new(p6_recursive_extension_Holder {
+            __tmp_106 = Rc::new(RefCell::new(p6_recursive_extension_Holder {
                 tracked: {
-                    Tracked::constructor_1(__tmp_104.as_pointer(), 1);
-                    __tmp_104.as_pointer()
+                    Tracked::constructor_1(__tmp_107.as_pointer(), 1);
+                    __tmp_107_dtor = Some(std::mem::DropGuard::new(__tmp_107.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_107.as_pointer()
                 },
             }));
-            __tmp_103.as_pointer()
+            __tmp_106.as_pointer()
         };
         assert!(
             (({ count_4() }) == 0)
@@ -2056,10 +2439,14 @@ pub fn test_79() {
 pub fn test_80() {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_105: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_108: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_108_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_105.as_pointer(), 1);
-            identity_9(__tmp_105.as_pointer())
+            Tracked::constructor_1(__tmp_108.as_pointer(), 1);
+            __tmp_108_dtor = Some(std::mem::DropGuard::new(__tmp_108.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            identity_9(__tmp_108.as_pointer())
         })
         .with(|__s| __s.id)
             == 1)
@@ -2080,20 +2467,28 @@ pub fn take_81(tracked: Ptr<Tracked>) -> i32 {
 pub fn test_82() {
     ({ reset_3() });
     let mut alive: bool = {
-        let __tmp_106: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_109: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_109_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_106.as_pointer(), 1);
-            take_81(__tmp_106.as_pointer())
+            Tracked::constructor_1(__tmp_109.as_pointer(), 1);
+            __tmp_109_dtor = Some(std::mem::DropGuard::new(__tmp_109.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            take_81(__tmp_109.as_pointer())
         }) == 1)
             && (({ count_4() }) == 0)
     };
     assert!((alive) && (({ count_4() }) == 1));
     {
-        let __tmp_107: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_110: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_110_dtor = None;
         alive = (({
             take_81({
-                Tracked::constructor_1(__tmp_107.as_pointer(), 2);
-                __tmp_107.as_pointer()
+                Tracked::constructor_1(__tmp_110.as_pointer(), 2);
+                __tmp_110_dtor = Some(std::mem::DropGuard::new(__tmp_110.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_110.as_pointer()
             })
         }) == 2)
             && (({ count_4() }) == 1)
@@ -2112,17 +2507,21 @@ pub struct p6_10_parenthesized_aggregate_Holder {
 pub fn test_83() {
     ({ reset_3() });
     {
-        let mut __tmp_108: Value<p6_10_parenthesized_aggregate_Holder>;
+        let mut __tmp_111: Value<p6_10_parenthesized_aggregate_Holder>;
         let holder: Ptr<p6_10_parenthesized_aggregate_Holder> = {
-            let __tmp_109: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_112: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let mut __tmp_112_dtor = None;
             {
-                __tmp_108 = Rc::new(RefCell::new(p6_10_parenthesized_aggregate_Holder {
+                __tmp_111 = Rc::new(RefCell::new(p6_10_parenthesized_aggregate_Holder {
                     tracked: {
-                        Tracked::constructor_1(__tmp_109.as_pointer(), 1);
-                        __tmp_109.as_pointer()
+                        Tracked::constructor_1(__tmp_112.as_pointer(), 1);
+                        __tmp_112_dtor = Some(std::mem::DropGuard::new(__tmp_112.clone(), |__p| {
+                            Destructible::destroy(__p.as_pointer())
+                        }));
+                        __tmp_112.as_pointer()
                     },
                 }));
-                __tmp_108.as_pointer()
+                __tmp_111.as_pointer()
             }
         };
         assert!((({ count_4() }) == 1));
@@ -2143,12 +2542,16 @@ pub struct p6_12_new_initializer_Holder {
 pub fn test_84() {
     ({ reset_3() });
     let mut holder: Ptr<p6_12_new_initializer_Holder> = {
-        let __tmp_110: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_113: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_113_dtor = None;
         Ptr::alloc(p6_12_new_initializer_Holder {
             id: 1,
             tracked: {
-                Tracked::constructor_1(__tmp_110.as_pointer(), 2);
-                __tmp_110.as_pointer()
+                Tracked::constructor_1(__tmp_113.as_pointer(), 2);
+                __tmp_113_dtor = Some(std::mem::DropGuard::new(__tmp_113.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
+                __tmp_113.as_pointer()
             },
         })
     };
@@ -2188,16 +2591,20 @@ pub fn test_85() {
     ({ reset_3() });
     let mut sum: i32 = 0;
     let __range1: Ptr<i32> = {
-        let __tmp_111: Value<p7_range_initializer_Holder> =
+        let __tmp_114: Value<p7_range_initializer_Holder> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_114_dtor = None;
         array_field_ptr!(
             ({
                 p7_range_initializer_Holder::self_({
                     {
-                        Tracked::constructor_1(field_ptr!(__tmp_111.as_pointer(), tracked), 1);
-                        (field_ptr!(__tmp_111.as_pointer(), values)).write(Box::new([2, 3]));
+                        Tracked::constructor_1(field_ptr!(__tmp_114.as_pointer(), tracked), 1);
+                        (field_ptr!(__tmp_114.as_pointer(), values)).write(Box::new([2, 3]));
                     };
-                    __tmp_111.as_pointer()
+                    __tmp_114_dtor = Some(std::mem::DropGuard::new(__tmp_114.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    __tmp_114.as_pointer()
                 })
             }),
             values
@@ -2247,14 +2654,18 @@ pub fn test_87() {
     ({ reset_3() });
     let mut sum: i32 = 0;
     let __range1: Ptr<i32> = {
-        let __tmp_112: Value<p7_reference_argument_extended_Holder> =
+        let __tmp_115: Value<p7_reference_argument_extended_Holder> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_115_dtor = None;
         ({
             {
-                Tracked::constructor_1(field_ptr!(__tmp_112.as_pointer(), tracked), 1);
-                (field_ptr!(__tmp_112.as_pointer(), values)).write(Box::new([2, 3]));
+                Tracked::constructor_1(field_ptr!(__tmp_115.as_pointer(), tracked), 1);
+                (field_ptr!(__tmp_115.as_pointer(), values)).write(Box::new([2, 3]));
             };
-            values_in_86(__tmp_112.as_pointer())
+            __tmp_115_dtor = Some(std::mem::DropGuard::new(__tmp_115.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            values_in_86(__tmp_115.as_pointer())
         })
     };
     'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize)) {
@@ -2267,9 +2678,9 @@ pub fn test_87() {
 pub fn test_88() {
     ({ reset_3() });
     let mut sum: i32 = 0;
-    let mut __tmp_113: Value<CxxInitializerList<Tracked>>;
+    let mut __tmp_116: Value<CxxInitializerList<Tracked>>;
     let __range1: Ptr<CxxInitializerList<Tracked>> = {
-        __tmp_113 = Rc::new(RefCell::new(CxxInitializerList::new({
+        __tmp_116 = Rc::new(RefCell::new(CxxInitializerList::new({
             let __v: Value<Box<[Tracked]>> = Rc::new(RefCell::new(
                 (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
             ));
@@ -2281,7 +2692,7 @@ pub fn test_88() {
                 .ok()
                 .unwrap()
         })));
-        __tmp_113.as_pointer()
+        __tmp_116.as_pointer()
     };
     'loop_: for __begin1 in Iterator::new(
         CxxInitializerList::begin(((__range1).clone()).bind_lvalue_const()),
@@ -2321,13 +2732,17 @@ pub fn test_91() {
     ({ reset_3() });
     let mut sum: i32 = 0;
     let __range1: Ptr<i32> = {
-        let __tmp_114: Value<p7_parameter_object_not_extended_Holder> =
+        let __tmp_117: Value<p7_parameter_object_not_extended_Holder> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_117_dtor = None;
         ({
             {
-                Tracked::constructor_1(field_ptr!(__tmp_114.as_pointer(), tracked), 1);
+                Tracked::constructor_1(field_ptr!(__tmp_117.as_pointer(), tracked), 1);
             };
-            values_of_89(ParameterObject::bind(__tmp_114.as_pointer()))
+            __tmp_117_dtor = Some(std::mem::DropGuard::new(__tmp_117.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            values_of_89(ParameterObject::bind(__tmp_117.as_pointer()))
         })
     };
     'loop_: for __begin1 in Iterator::new((__range1).clone(), __range1.offset((2_i64) as isize)) {
@@ -2343,17 +2758,25 @@ thread_local!(
 pub fn test_92() {
     ({ reset_3() });
     let mut seen: i32 = {
-        let __tmp_115: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_116: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_118: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_119: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_119_dtor = None;
+        let mut __tmp_118_dtor = None;
         ({
             Tracked::constructor_1(
-                __tmp_115.as_pointer(),
+                __tmp_118.as_pointer(),
                 (({
-                    Tracked::constructor_1(__tmp_116.as_pointer(), 1);
-                    id_of_8(__tmp_116.as_pointer())
+                    Tracked::constructor_1(__tmp_119.as_pointer(), 1);
+                    __tmp_119_dtor = Some(std::mem::DropGuard::new(__tmp_119.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    id_of_8(__tmp_119.as_pointer())
                 }) + 1),
             );
-            id_of_8(__tmp_115.as_pointer())
+            __tmp_118_dtor = Some(std::mem::DropGuard::new(__tmp_118.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_118.as_pointer())
         })
     };
     assert!((seen == 2) && (({ count_4() }) == 2));
@@ -2371,16 +2794,24 @@ pub fn test_92() {
 pub fn test_93(mut flag: bool) {
     ({ reset_3() });
     let mut both: bool = {
-        let __tmp_117: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        let __tmp_118: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_120: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_120_dtor = None;
+        let __tmp_121: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_121_dtor = None;
         (({
-            Tracked::constructor_1(__tmp_117.as_pointer(), 1);
-            id_of_8(__tmp_117.as_pointer())
+            Tracked::constructor_1(__tmp_120.as_pointer(), 1);
+            __tmp_120_dtor = Some(std::mem::DropGuard::new(__tmp_120.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            id_of_8(__tmp_120.as_pointer())
         }) == 1)
             && ((if flag {
                 ({
-                    Tracked::constructor_1(__tmp_118.as_pointer(), 2);
-                    id_of_8(__tmp_118.as_pointer())
+                    Tracked::constructor_1(__tmp_121.as_pointer(), 2);
+                    __tmp_121_dtor = Some(std::mem::DropGuard::new(__tmp_121.clone(), |__p| {
+                        Destructible::destroy(__p.as_pointer())
+                    }));
+                    id_of_8(__tmp_121.as_pointer())
                 })
             } else {
                 0
@@ -2402,10 +2833,14 @@ pub fn test_94() {
     ({ reset_3() });
     {
         object!(first, Tracked::constructor_1(1));
-        let __tmp_119: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_122: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_122_dtor = None;
         let bound: Ptr<Tracked> = {
-            Tracked::constructor_1(__tmp_119.as_pointer(), 2);
-            __tmp_119.as_pointer()
+            Tracked::constructor_1(__tmp_122.as_pointer(), 2);
+            __tmp_122_dtor = Some(std::mem::DropGuard::new(__tmp_122.clone(), |__p| {
+                Destructible::destroy(__p.as_pointer())
+            }));
+            __tmp_122.as_pointer()
         };
         object!(last, Tracked::constructor_1(3));
         assert!((bound.with(|__s| __s.id) == 2));
@@ -2428,7 +2863,7 @@ pub fn test_94() {
 }
 thread_local!(
     pub static order_95: Value<Box<[i32]>> =
-        Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
+        Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
 thread_local!(
     pub static next_96: Value<i32> = Rc::new(RefCell::new(0_i32));
@@ -2456,13 +2891,17 @@ impl Destructible for p8_extended_order_with_statics_Static {
             this.with(|__s| __s.id);
         if (this.with(|__s| __s.id) == 1) {
             assert!(
-                ((next_96.with(|rc| *rc.borrow()) == 3)
+                (((next_96.with(|rc| *rc.borrow()) == 4)
                     && (({
                         let __idx0 = (0) as usize;
                         order_95.with(|rc| rc.borrow()[__idx0])
-                    }) == 3))
+                    }) == 4))
                     && (({
                         let __idx0 = (1) as usize;
+                        order_95.with(|rc| rc.borrow()[__idx0])
+                    }) == 3))
+                    && (({
+                        let __idx0 = (2) as usize;
                         order_95.with(|rc| rc.borrow()[__idx0])
                     }) == 2)
             );
@@ -2484,14 +2923,20 @@ thread_local!(
     };
 );
 thread_local!(
-    static __tmp_120: Value<p8_extended_order_with_statics_Static> = Rc::new(RefCell::new({
-        let __v: Value<p8_extended_order_with_statics_Static> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 2);
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    static __tmp_123: Value<p8_extended_order_with_statics_Static> = {
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<p8_extended_order_with_statics_Static> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 2);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(__tmp_123.with(Value::clone).as_pointer())
+        });
+        __static
+    };
     pub static bound_98: Ptr<p8_extended_order_with_statics_Static> =
-        __tmp_120.with(Value::as_pointer);
+        __tmp_123.with(Value::as_pointer);
 );
 thread_local!(
     pub static last_99: Value<p8_extended_order_with_statics_Static> = {
@@ -2507,14 +2952,34 @@ thread_local!(
         __static
     };
 );
-pub fn test_100() {
+pub fn bind_local_100() {
+    assert!((local_101.with(Ptr::clone).with(|__s| __s.id) == 4));
+}
+pub fn test_102() {
     assert!(
         ((({ (*first_97.with(Value::clone).borrow()).id } == 1)
             && (bound_98.with(Ptr::clone).with(|__s| __s.id) == 2))
             && ({ (*last_99.with(Value::clone).borrow()).id } == 3))
             && (next_96.with(|rc| *rc.borrow()) == 0)
     );
+    ({ bind_local_100() });
 }
+thread_local!(
+    static __tmp_124: Value<p8_extended_order_with_statics_Static> = {
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<p8_extended_order_with_statics_Static> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            p8_extended_order_with_statics_Static::constructor_1(__v.as_pointer(), 4);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(__tmp_124.with(Value::clone).as_pointer())
+        });
+        __static
+    };
+    static local_101: Ptr<p8_extended_order_with_statics_Static> =
+        __tmp_124.with(Value::as_pointer);
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -2584,7 +3049,7 @@ fn main_0() -> i32 {
     ({ test_92() });
     ({ test_93(true) });
     ({ test_94() });
-    ({ test_100() });
+    ({ test_102() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

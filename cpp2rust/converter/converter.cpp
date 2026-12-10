@@ -1941,7 +1941,8 @@ bool Converter::VisitMaterializeTemporaryExpr(
   }
   bool pointer = isAddrOf();
   if (!pointer &&
-      GetTemporaryPlacementInitializer(ctx_, expr, expr->getType())) {
+      (GetTemporaryPlacementInitializer(ctx_, expr, expr->getType()) ||
+       TypeNeedsDestruction(expr->getType()))) {
     if (isLValue()) {
       EmitPointee(std::format("({})", ConvertFreshPointer(expr)),
                   expr->getType(), /*fresh=*/true);
@@ -3049,6 +3050,15 @@ bool Converter::IsCastRedundantInRust(clang::Expr *expr,
 }
 
 bool Converter::VisitCXXBindTemporaryExpr(clang::CXXBindTemporaryExpr *expr) {
+  if (isVoid() && full_expression_temporaries_) {
+    auto temporary = CreateTemporary(
+        expr->getSubExpr(), ctx_.getLValueReferenceType(expr->getType()),
+        TemporaryLifetime::kFullExpression);
+    PushBrace block(*this);
+    StrCat(temporary.binding);
+    MarkFresh();
+    return false;
+  }
   ForwardsStorage(expr, expr->getSubExpr());
   return true;
 }
@@ -4997,16 +5007,6 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   assert(BuildsInStorage(producer));
   if (in_place_.expr == producer) {
     return false;
-  }
-  if (isVoid() && full_expression_temporaries_ &&
-      TypeNeedsDestruction(producer->getType())) {
-    auto temporary = CreateTemporary(
-        producer, ctx_.getLValueReferenceType(producer->getType()),
-        TemporaryLifetime::kFullExpression);
-    PushBrace block(*this);
-    StrCat(temporary.binding);
-    MarkFresh();
-    return true;
   }
   PushBrace block(*this);
   StrCat(CreatePlacementStorage(producer->getType()));

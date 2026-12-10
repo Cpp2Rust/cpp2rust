@@ -581,10 +581,14 @@ fn main_0() -> i32 {
     );
     {
         let __tmp_0: Value<Explicit> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let mut __tmp_0_dtor = None;
         CxxVector::push_back_rvalue(
             (vec_.as_pointer()).bind_lvalue(),
             ({
                 Explicit::constructor_1(__tmp_0.as_pointer(), 9);
+                __tmp_0_dtor = Some(std::mem::DropGuard::new(__tmp_0.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                }));
                 __tmp_0.as_pointer()
             })
             .bind_rvalue(),

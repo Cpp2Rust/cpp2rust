@@ -31,6 +31,16 @@ struct Source {
   operator Tracked() const { return Tracked(id); }
 };
 
+struct Plain {
+  int id;
+  ~Plain() { destroyed[destructions++] = id; }
+};
+
+struct Nested {
+  Plain inner;
+  int other;
+};
+
 bool operator<(const Tracked &left, const Tracked &right) {
   return left.id < right.id;
 }
@@ -40,6 +50,12 @@ int operator+(const Tracked &left, const Tracked &right) {
 }
 
 Tracked make(int id) { return Tracked(id); }
+
+Plain make_plain(int id) { return Plain{id}; }
+
+Nested make_nested(int id) { return Nested{{id}, 0}; }
+
+int plain_id_of(const Plain &plain) { return plain.id; }
 
 int id_of(const Tracked &tracked) { return tracked.id; }
 
@@ -80,6 +96,10 @@ void test() {
   assert(count() == 2 && destroyed[1] == 2);
   int bumped = make(3).bump();
   assert(bumped == 4 && count() == 3 && destroyed[2] == 4);
+  int plain = Plain{5}.id;
+  assert(plain == 5 && count() == 4 && destroyed[3] == 5);
+  int inner = make_nested(6).inner.id;
+  assert(inner == 6 && count() == 5 && destroyed[4] == 6);
 }
 } // namespace p2_2_member_access_on_prvalue
 
@@ -140,6 +160,10 @@ void test() {
   assert(count() == 2);
   (void)make(3);
   assert(count() == 3 && destroyed[2] == 3);
+  Plain{4};
+  assert(count() == 4 && destroyed[3] == 4);
+  make_plain(5);
+  assert(count() == 5 && destroyed[4] == 5);
 }
 } // namespace p2_6_discarded_value
 
@@ -193,6 +217,8 @@ void test() {
   bool alive = id_of(Tracked(1)) == 1 && count() == 0;
   assert(alive);
   assert(count() == 1 && destroyed[0] == 1);
+  int sum = plain_id_of(Plain{2}) + plain_id_of(make_plain(3));
+  assert(sum == 5 && count() == 3);
 }
 } // namespace p4_destroyed_at_end_of_full_expression
 
@@ -514,6 +540,8 @@ void test(bool flag) {
   reset();
   int id = (flag ? make(1) : make(2)).id;
   assert(id == 1 && count() == 1 && destroyed[0] == 1);
+  int plain = (flag ? make_plain(3) : Plain{4}).id;
+  assert(plain == 3 && count() == 2 && destroyed[1] == 3);
 }
 } // namespace p4_conditional_prvalue
 
@@ -1079,7 +1107,7 @@ void test() {
 // duration is destroyed in order with the objects of static storage duration
 // around it (Example 6).
 namespace p8_extended_order_with_statics {
-int order[3];
+int order[4];
 int next;
 
 struct Static {
@@ -1088,7 +1116,7 @@ struct Static {
   ~Static() {
     order[next++] = id;
     if (id == 1) {
-      assert(next == 3 && order[0] == 3 && order[1] == 2);
+      assert(next == 4 && order[0] == 4 && order[1] == 3 && order[2] == 2);
     }
   }
 };
@@ -1097,8 +1125,14 @@ Static first(1);
 const Static &bound = Static(2);
 Static last(3);
 
+void bind_local() {
+  static const Static &local = Static(4);
+  assert(local.id == 4);
+}
+
 void test() {
   assert(first.id == 1 && bound.id == 2 && last.id == 3 && next == 0);
+  bind_local();
 }
 } // namespace p8_extended_order_with_statics
 
