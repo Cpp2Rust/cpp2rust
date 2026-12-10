@@ -74,6 +74,8 @@ bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl);
 
 bool ExprHasUserDefinedDecl(const clang::Expr *expr);
 
+const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr);
+
 bool IsUnsignedArithOp(const clang::BinaryOperator *expr);
 
 llvm::APSInt GetIntegerLiteralValue(const clang::ASTContext &ctx,

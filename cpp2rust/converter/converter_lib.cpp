@@ -410,6 +410,16 @@ bool ExprHasUserDefinedDecl(const clang::Expr *expr) {
   return decl && IsUserDefinedDecl(decl);
 }
 
+const clang::NamedDecl *GetFoundMemberDecl(const clang::MemberExpr *expr) {
+  auto *member = expr->getMemberDecl();
+  if (auto *shadow = llvm::dyn_cast<clang::UsingShadowDecl>(
+          expr->getFoundDecl().getDecl());
+      shadow && !IsUserDefinedDecl(member)) {
+    return shadow;
+  }
+  return member;
+}
+
 llvm::APSInt GetIntegerLiteralValue(const clang::ASTContext &ctx,
                                     const clang::IntegerLiteral *expr,
                                     const clang::QualType *type,

@@ -501,6 +501,10 @@ std::string ExprKey(clang::ASTContext &ctx, const clang::Expr *expr) {
         .str();
   }
   if (auto call = llvm::dyn_cast<clang::CallExpr>(expr)) {
+    if (auto member = llvm::dyn_cast<clang::MemberExpr>(
+            call->getCallee()->IgnoreParenImpCasts())) {
+      return DeclKey(GetFoundMemberDecl(member));
+    }
     if (auto callee = call->getDirectCallee()) {
       return FunctionKey(callee);
     }
@@ -523,7 +527,7 @@ std::string ExprKey(clang::ASTContext &ctx, const clang::Expr *expr) {
                                                  ctx.getLangOpts())
           .str();
     }
-    return DeclKey(member->getMemberDecl());
+    return DeclKey(GetFoundMemberDecl(member));
   }
   if (auto ref = llvm::dyn_cast<clang::DeclRefExpr>(expr)) {
     return DeclKey(ref->getDecl());
